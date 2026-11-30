@@ -1,0 +1,8317 @@
+{
+ "bank": {
+  "evaluation_failures": 0,
+  "fixtures": 2751,
+  "generated": 500,
+  "partial_bases": 40,
+  "partial_records": 1294,
+  "return_states": {
+   "completed": 1782,
+   "incomplete": 1242,
+   "refused": 1521
+  },
+  "seed": 20261026
+ },
+ "errors": [
+  {
+   "line": "sa.line8e",
+   "message": "sa.sa.line8e: reference 'sa.line8a' does not resolve"
+  },
+  {
+   "line": "sa.line5d",
+   "message": "sa.sa.__type_gate_0: reference 'sa.unsupported' does not resolve"
+  },
+  {
+   "line": "sa.line5d",
+   "message": "sa.sa.__type_gate_0: comparison operands have incompatible types"
+  },
+  {
+   "line": "sa.line6",
+   "message": "sa.sa.__type_gate_2: reference 'sa.unsupported' does not resolve"
+  },
+  {
+   "line": "sa.line6",
+   "message": "sa.sa.__type_gate_2: comparison operands have incompatible types"
+  },
+  {
+   "line": "sa.line8b",
+   "message": "sa.sa.__type_gate_3: reference 'sa.unsupported' does not resolve"
+  },
+  {
+   "line": "sa.line8b",
+   "message": "sa.sa.__type_gate_3: comparison operands have incompatible types"
+  },
+  {
+   "line": "sa.line8c",
+   "message": "sa.sa.__type_gate_4: reference 'sa.unsupported' does not resolve"
+  },
+  {
+   "line": "sa.line8c",
+   "message": "sa.sa.__type_gate_4: comparison operands have incompatible types"
+  },
+  {
+   "line": "sa.line15",
+   "message": "sa.sa.__type_gate_6: reference 'sa.unsupported' does not resolve"
+  },
+  {
+   "line": "sa.line15",
+   "message": "sa.sa.__type_gate_6: comparison operands have incompatible types"
+  },
+  {
+   "line": "sa.line16",
+   "message": "sa.sa.__type_gate_7: reference 'sa.unsupported' does not resolve"
+  },
+  {
+   "line": "sa.line16",
+   "message": "sa.sa.__type_gate_7: comparison operands have incompatible types"
+  },
+  {
+   "line": "sa.line8e",
+   "message": "sa.sa.__type_gate_8: reference 'sa.unsupported' does not resolve"
+  },
+  {
+   "line": "sa.line8e",
+   "message": "sa.sa.__type_gate_8: comparison operands have incompatible types"
+  },
+  {
+   "line": "sa.h_std",
+   "message": "sa.sa.__type_gate_13: reference 'sa.unsupported' does not resolve"
+  },
+  {
+   "line": "sa.h_std",
+   "message": "sa.sa.__type_gate_13: comparison operands have incompatible types"
+  }
+ ],
+ "failures": [],
+ "family": "claude",
+ "form": "sa",
+ "invalid_lines": [
+  "sa.line8e",
+  "sa.line5d",
+  "sa.line6",
+  "sa.line8b",
+  "sa.line8c",
+  "sa.line15",
+  "sa.line16",
+  "sa.h_std",
+  "sa.line5e",
+  "sa.line7",
+  "sa.line10",
+  "sa.line17",
+  "sa.itemizes",
+  "sa.deduction"
+ ],
+ "lines": [
+  {
+   "absent": 0,
+   "agree": 4451,
+   "branches": {
+    "differing_choose_lines": 0,
+    "untaken": 0,
+    "untaken_examples": []
+   },
+   "candidate": "sa.age65",
+   "candidate_shown_when": null,
+   "compared": 4545,
+   "completed_witnesses": [
+    {
+     "candidate": {
+      "input": "person[taxpayer].blind",
+      "kind": "unknown",
+      "lowerBound": 0,
+      "reason": "no input supplied for person[taxpayer].blind"
+     },
+     "candidate_operands": [
+      {
+       "ref": "sa.h_tp_boxes",
+       "value": {
+        "input": "person[taxpayer].blind",
+        "kind": "unknown",
+        "lowerBound": 0,
+        "reason": "no input supplied for person[taxpayer].blind"
+       }
+      },
+      {
+       "ref": "0",
+       "value": {
+        "kind": "count",
+        "value": 0
+       }
+      },
+      {
+       "ref": "f1040.status",
+       "value": {
+        "kind": "enum",
+        "value": "mfs"
+       }
+      },
+      {
+       "ref": "\"mfj\"",
+       "value": {
+        "kind": "enum",
+        "value": "mfj"
+       }
+      }
+     ],
+     "instance": "sa",
+     "kind": "candidate-unknown",
+     "project": {
+      "kind": "bool",
+      "value": false
+     },
+     "project_operands": [
+      {
+       "ref": "sa.age65_count",
+       "value": {
+        "kind": "count",
+        "value": 0
+       }
+      },
+      {
+       "ref": "0",
+       "value": {
+        "kind": "count",
+        "value": 0
+       }
+      }
+     ],
+     "project_return": "completed",
+     "source": {
+      "id": "classm.f1040.8.deepseek",
+      "kind": "fixture"
+     }
+    },
+    {
+     "candidate": {
+      "kind": "bool",
+      "value": true
+     },
+     "candidate_operands": [
+      {
+       "ref": "sa.h_tp_boxes",
+       "value": {
+        "kind": "count",
+        "value": 0
+       }
+      },
+      {
+       "ref": "0",
+       "value": {
+        "kind": "count",
+        "value": 0
+       }
+      },
+      {
+       "ref": "f1040.status",
+       "value": {
+        "kind": "enum",
+        "value": "mfj"
+       }
+      },
+      {
+       "ref": "\"mfj\"",
+       "value": {
+        "kind": "enum",
+        "value": "mfj"
+       }
+      },
+      {
+       "ref": "sa.h_sp_boxes",
+       "value": {
+        "kind": "count",
+        "value": 1
+       }
+      },
+      {
+       "ref": "0",
+       "value": {
+        "kind": "count",
+        "value": 0
+       }
+      }
+     ],
+     "instance": "sa",
+     "kind": "value",
+     "project": {
+      "kind": "bool",
+      "value": false
+     },
+     "project_operands": [
+      {
+       "ref": "sa.age65_count",
+       "value": {
+        "kind": "count",
+        "value": 0
+       }
+      },
+      {
+       "ref": "0",
+       "value": {
+        "kind": "count",
+        "value": 0
+       }
+      }
+     ],
+     "project_return": "completed",
+     "source": {
+      "id": "classm.sa.1.deepseek",
+      "kind": "fixture"
+     }
+    },
+    {
+     "candidate": {
+      "kind": "bool",
+      "value": true
+     },
+     "candidate_operands": [
+      {
+       "ref": "sa.h_tp_boxes",
+       "value": {
+        "kind": "count",
+        "value": 0
+       }
+      },
+      {
+       "ref": "0",
+       "value": {
+        "kind": "count",
+        "value": 0
+       }
+      },
+      {
+       "ref": "f1040.status",
+       "value": {
+        "kind": "enum",
+        "value": "mfj"
+       }
+      },
+      {
+       "ref": "\"mfj\"",
+       "value": {
+        "kind": "enum",
+        "value": "mfj"
+       }
+      },
+      {
+       "ref": "sa.h_sp_boxes",
+       "value": {
+        "kind": "count",
+        "value": 1
+       }
+      },
+      {
+       "ref": "0",
+       "value": {
+        "kind": "count",
+        "value": 0
+       }
+      }
+     ],
+     "instance": "sa",
+     "kind": "value",
+     "project": {
+      "kind": "bool",
+      "value": false
+     },
+     "project_operands": [
+      {
+       "ref": "sa.age65_count",
+       "value": {
+        "kind": "count",
+        "value": 0
+       }
+      },
+      {
+       "ref": "0",
+       "value": {
+        "kind": "count",
+        "value": 0
+       }
+      }
+     ],
+     "project_return": "completed",
+     "source": {
+      "id": "classm.s3.5",
+      "kind": "fixture"
+     }
+    },
+    {
+     "candidate": {
+      "input": "person[taxpayer].blind",
+      "kind": "unknown",
+      "lowerBound": 0,
+      "reason": "no input supplied for person[taxpayer].blind"
+     },
+     "candidate_operands": [
+      {
+       "ref": "sa.h_tp_boxes",
+       "value": {
+        "input": "person[taxpayer].blind",
+        "kind": "unknown",
+        "lowerBound": 0,
+        "reason": "no input supplied for person[taxpayer].blind"
+       }
+      },
+      {
+       "ref": "0",
+       "value": {
+        "kind": "count",
+        "value": 0
+       }
+      },
+      {
+       "ref": "f1040.status",
+       "value": {
+        "kind": "enum",
+        "value": "mfs"
+       }
+      },
+      {
+       "ref": "\"mfj\"",
+       "value": {
+        "kind": "enum",
+        "value": "mfj"
+       }
+      }
+     ],
+     "instance": "sa",
+     "kind": "candidate-unknown",
+     "project": {
+      "kind": "bool",
+      "value": false
+     },
+     "project_operands": [
+      {
+       "ref": "sa.age65_count",
+       "value": {
+        "kind": "count",
+        "value": 0
+       }
+      },
+      {
+       "ref": "0",
+       "value": {
+        "kind": "count",
+        "value": 0
+       }
+      }
+     ],
+     "project_return": "completed",
+     "source": {
+      "id": "classm.f1040.9",
+      "kind": "fixture"
+     }
+    },
+    {
+     "candidate": {
+      "kind": "bool",
+      "value": true
+     },
+     "candidate_operands": [
+      {
+       "ref": "sa.h_tp_boxes",
+       "value": {
+        "kind": "count",
+        "value": 0
+       }
+      },
+      {
+       "ref": "0",
+       "value": {
+        "kind": "count",
+        "value": 0
+       }
+      },
+      {
+       "ref": "f1040.status",
+       "value": {
+        "kind": "enum",
+        "value": "mfj"
+       }
+      },
+      {
+       "ref": "\"mfj\"",
+       "value": {
+        "kind": "enum",
+        "value": "mfj"
+       }
+      },
+      {
+       "ref": "sa.h_sp_boxes",
+       "value": {
+        "kind": "count",
+        "value": 1
+       }
+      },
+      {
+       "ref": "0",
+       "value": {
+        "kind": "count",
+        "value": 0
+       }
+      }
+     ],
+     "instance": "sa",
+     "kind": "value",
+     "project": {
+      "kind": "bool",
+      "value": false
+     },
+     "project_operands": [
+      {
+       "ref": "sa.age65_count",
+       "value": {
+        "kind": "count",
+        "value": 0
+       }
+      },
+      {
+       "ref": "0",
+       "value": {
+        "kind": "count",
+        "value": 0
+       }
+      }
+     ],
+     "project_return": "completed",
+     "source": {
+      "id": "classm.f8889.3",
+      "kind": "fixture"
+     }
+    },
+    {
+     "candidate": {
+      "kind": "bool",
+      "value": true
+     },
+     "candidate_operands": [
+      {
+       "ref": "sa.h_tp_boxes",
+       "value": {
+        "kind": "count",
+        "value": 0
+       }
+      },
+      {
+       "ref": "0",
+       "value": {
+        "kind": "count",
+        "value": 0
+       }
+      },
+      {
+       "ref": "f1040.status",
+       "value": {
+        "kind": "enum",
+        "value": "mfj"
+       }
+      },
+      {
+       "ref": "\"mfj\"",
+       "value": {
+        "kind": "enum",
+        "value": "mfj"
+       }
+      },
+      {
+       "ref": "sa.h_sp_boxes",
+       "value": {
+        "kind": "count",
+        "value": 1
+       }
+      },
+      {
+       "ref": "0",
+       "value": {
+        "kind": "count",
+        "value": 0
+       }
+      }
+     ],
+     "instance": "sa",
+     "kind": "value",
+     "project": {
+      "kind": "bool",
+      "value": false
+     },
+     "project_operands": [
+      {
+       "ref": "sa.age65_count",
+       "value": {
+        "kind": "count",
+        "value": 0
+       }
+      },
+      {
+       "ref": "0",
+       "value": {
+        "kind": "count",
+        "value": 0
+       }
+      }
+     ],
+     "project_return": "completed",
+     "source": {
+      "id": "stage13.senior_spouse_only",
+      "kind": "fixture"
+     }
+    },
+    {
+     "candidate": {
+      "kind": "bool",
+      "value": true
+     },
+     "candidate_operands": [
+      {
+       "ref": "sa.h_tp_boxes",
+       "value": {
+        "kind": "count",
+        "value": 1
+       }
+      },
+      {
+       "ref": "0",
+       "value": {
+        "kind": "count",
+        "value": 0
+       }
+      }
+     ],
+     "instance": "sa",
+     "kind": "value",
+     "project": {
+      "kind": "bool",
+      "value": false
+     },
+     "project_operands": [
+      {
+       "ref": "sa.age65_count",
+       "value": {
+        "kind": "count",
+        "value": 0
+       }
+      },
+      {
+       "ref": "0",
+       "value": {
+        "kind": "count",
+        "value": 0
+       }
+      }
+     ],
+     "project_return": "completed",
+     "source": {
+      "id": "dep.pub501_ex3_blind",
+      "kind": "fixture"
+     }
+    },
+    {
+     "candidate": {
+      "kind": "bool",
+      "value": true
+     },
+     "candidate_operands": [
+      {
+       "ref": "sa.h_tp_boxes",
+       "value": {
+        "kind": "count",
+        "value": 0
+       }
+      },
+      {
+       "ref": "0",
+       "value": {
+        "kind": "count",
+        "value": 0
+       }
+      },
+      {
+       "ref": "f1040.status",
+       "value": {
+        "kind": "enum",
+        "value": "mfj"
+       }
+      },
+      {
+       "ref": "\"mfj\"",
+       "value": {
+        "kind": "enum",
+        "value": "mfj"
+       }
+      },
+      {
+       "ref": "sa.h_sp_boxes",
+       "value": {
+        "kind": "count",
+        "value": 1
+       }
+      },
+      {
+       "ref": "0",
+       "value": {
+        "kind": "count",
+        "value": 0
+       }
+      }
+     ],
+     "instance": "sa",
+     "kind": "value",
+     "project": {
+      "kind": "bool",
+      "value": false
+     },
+     "project_operands": [
+      {
+       "ref": "sa.age65_count",
+       "value": {
+        "kind": "count",
+        "value": 0
+       }
+      },
+      {
+       "ref": "0",
+       "value": {
+        "kind": "count",
+        "value": 0
+       }
+      }
+     ],
+     "project_return": "completed",
+     "source": {
+      "index": 208,
+      "kind": "generated",
+      "seed": 20261026
+     }
+    },
+    {
+     "candidate": {
+      "input": "person[taxpayer].blind",
+      "kind": "unknown",
+      "lowerBound": 0,
+      "reason": "no input supplied for person[taxpayer].blind"
+     },
+     "candidate_operands": [
+      {
+       "ref": "sa.h_tp_boxes",
+       "value": {
+        "input": "person[taxpayer].blind",
+        "kind": "unknown",
+        "lowerBound": 0,
+        "reason": "no input supplied for person[taxpayer].blind"
+       }
+      },
+      {
+       "ref": "0",
+       "value": {
+        "kind": "count",
+        "value": 0
+       }
+      },
+      {
+       "ref": "f1040.status",
+       "value": {
+        "kind": "enum",
+        "value": "mfs"
+       }
+      },
+      {
+       "ref": "\"mfj\"",
+       "value": {
+        "kind": "enum",
+        "value": "mfj"
+       }
+      }
+     ],
+     "instance": "sa",
+     "kind": "candidate-unknown",
+     "project": {
+      "kind": "bool",
+      "value": false
+     },
+     "project_operands": [
+      {
+       "ref": "sa.age65_count",
+       "value": {
+        "kind": "count",
+        "value": 0
+       }
+      },
+      {
+       "ref": "0",
+       "value": {
+        "kind": "count",
+        "value": 0
+       }
+      }
+     ],
+     "project_return": "completed",
+     "source": {
+      "base": "classm.f1040.8.deepseek",
+      "kind": "partial",
+      "withheld": "sa.elect_itemize"
+     }
+    }
+   ],
+   "differ": 94,
+   "handle": "sa.age65",
+   "in_scope": 4545,
+   "in_scope_agree": 4451,
+   "invalid": 0,
+   "kinds": {
+    "candidate-unknown": 46,
+    "value": 48
+   },
+   "kinds_by_return": {
+    "completed": {
+     "candidate-unknown": 3,
+     "value": 9
+    },
+    "incomplete": {
+     "candidate-unknown": 29,
+     "value": 7
+    },
+    "refused": {
+     "candidate-unknown": 14,
+     "value": 32
+    }
+   },
+   "open_at_triage": false,
+   "project": "sa.age65",
+   "shown_when": null,
+   "sources": {
+    "fixture": 2751,
+    "generated": 500,
+    "partial": 1294
+   },
+   "status": "DISAGREE",
+   "triage": "differs",
+   "witnesses": [
+    {
+     "candidate": {
+      "input": "person[taxpayer].blind",
+      "kind": "unknown",
+      "lowerBound": 0,
+      "reason": "no input supplied for person[taxpayer].blind"
+     },
+     "candidate_operands": [
+      {
+       "ref": "sa.h_tp_boxes",
+       "value": {
+        "input": "person[taxpayer].blind",
+        "kind": "unknown",
+        "lowerBound": 0,
+        "reason": "no input supplied for person[taxpayer].blind"
+       }
+      },
+      {
+       "ref": "0",
+       "value": {
+        "kind": "count",
+        "value": 0
+       }
+      },
+      {
+       "ref": "f1040.status",
+       "value": {
+        "kind": "enum",
+        "value": "qss"
+       }
+      },
+      {
+       "ref": "\"mfj\"",
+       "value": {
+        "kind": "enum",
+        "value": "mfj"
+       }
+      }
+     ],
+     "instance": "sa",
+     "kind": "candidate-unknown",
+     "project": {
+      "kind": "bool",
+      "value": false
+     },
+     "project_operands": [
+      {
+       "ref": "sa.age65_count",
+       "value": {
+        "kind": "count",
+        "value": 0
+       }
+      },
+      {
+       "ref": "0",
+       "value": {
+        "kind": "count",
+        "value": 0
+       }
+      }
+     ],
+     "project_return": "refused",
+     "source": {
+      "id": "classm.f8889.1.deepseek",
+      "kind": "fixture"
+     }
+    },
+    {
+     "candidate": {
+      "input": "person[sample].blind",
+      "kind": "unknown",
+      "lowerBound": 0,
+      "reason": "no input supplied for person[sample].blind"
+     },
+     "candidate_operands": [
+      {
+       "ref": "sa.h_tp_boxes",
+       "value": {
+        "input": "person[sample].blind",
+        "kind": "unknown",
+        "lowerBound": 0,
+        "reason": "no input supplied for person[sample].blind"
+       }
+      },
+      {
+       "ref": "0",
+       "value": {
+        "kind": "count",
+        "value": 0
+       }
+      },
+      {
+       "ref": "f1040.status",
+       "value": {
+        "kind": "enum",
+        "value": "single"
+       }
+      },
+      {
+       "ref": "\"mfj\"",
+       "value": {
+        "kind": "enum",
+        "value": "mfj"
+       }
+      }
+     ],
+     "instance": "sa",
+     "kind": "candidate-unknown",
+     "project": {
+      "kind": "bool",
+      "value": false
+     },
+     "project_operands": [
+      {
+       "ref": "sa.age65_count",
+       "value": {
+        "kind": "count",
+        "value": 0
+       }
+      },
+      {
+       "ref": "0",
+       "value": {
+        "kind": "count",
+        "value": 0
+       }
+      }
+     ],
+     "project_return": "incomplete",
+     "source": {
+      "id": "classm.f8889.2.deepseek",
+      "kind": "fixture"
+     }
+    },
+    {
+     "candidate": {
+      "input": "person[taxpayer].blind",
+      "kind": "unknown",
+      "lowerBound": 0,
+      "reason": "no input supplied for person[taxpayer].blind"
+     },
+     "candidate_operands": [
+      {
+       "ref": "sa.h_tp_boxes",
+       "value": {
+        "input": "person[taxpayer].blind",
+        "kind": "unknown",
+        "lowerBound": 0,
+        "reason": "no input supplied for person[taxpayer].blind"
+       }
+      },
+      {
+       "ref": "0",
+       "value": {
+        "kind": "count",
+        "value": 0
+       }
+      },
+      {
+       "ref": "f1040.status",
+       "value": {
+        "kind": "enum",
+        "value": "mfj"
+       }
+      },
+      {
+       "ref": "\"mfj\"",
+       "value": {
+        "kind": "enum",
+        "value": "mfj"
+       }
+      },
+      {
+       "ref": "sa.h_sp_boxes",
+       "value": {
+        "input": "person[spouse].blind",
+        "kind": "unknown",
+        "lowerBound": 0,
+        "reason": "no input supplied for person[spouse].blind"
+       }
+      },
+      {
+       "ref": "0",
+       "value": {
+        "kind": "count",
+        "value": 0
+       }
+      }
+     ],
+     "instance": "sa",
+     "kind": "candidate-unknown",
+     "project": {
+      "kind": "bool",
+      "value": false
+     },
+     "project_operands": [
+      {
+       "ref": "sa.age65_count",
+       "value": {
+        "kind": "count",
+        "value": 0
+       }
+      },
+      {
+       "ref": "0",
+       "value": {
+        "kind": "count",
+        "value": 0
+       }
+      }
+     ],
+     "project_return": "refused",
+     "source": {
+      "id": "classm.f8889.3.deepseek",
+      "kind": "fixture"
+     }
+    },
+    {
+     "candidate": {
+      "input": "person[taxpayer].blind",
+      "kind": "unknown",
+      "lowerBound": 0,
+      "reason": "no input supplied for person[taxpayer].blind"
+     },
+     "candidate_operands": [
+      {
+       "ref": "sa.h_tp_boxes",
+       "value": {
+        "input": "person[taxpayer].blind",
+        "kind": "unknown",
+        "lowerBound": 0,
+        "reason": "no input supplied for person[taxpayer].blind"
+       }
+      },
+      {
+       "ref": "0",
+       "value": {
+        "kind": "count",
+        "value": 0
+       }
+      },
+      {
+       "ref": "f1040.status",
+       "value": {
+        "kind": "enum",
+        "value": "single"
+       }
+      },
+      {
+       "ref": "\"mfj\"",
+       "value": {
+        "kind": "enum",
+        "value": "mfj"
+       }
+      }
+     ],
+     "instance": "sa",
+     "kind": "candidate-unknown",
+     "project": {
+      "kind": "bool",
+      "value": false
+     },
+     "project_operands": [
+      {
+       "ref": "sa.age65_count",
+       "value": {
+        "kind": "count",
+        "value": 0
+       }
+      },
+      {
+       "ref": "0",
+       "value": {
+        "kind": "count",
+        "value": 0
+       }
+      }
+     ],
+     "project_return": "incomplete",
+     "source": {
+      "id": "classm.f4952.3.deepseek",
+      "kind": "fixture"
+     }
+    },
+    {
+     "candidate": {
+      "kind": "bool",
+      "value": true
+     },
+     "candidate_operands": [
+      {
+       "ref": "sa.h_tp_boxes",
+       "value": {
+        "kind": "count",
+        "value": 1
+       }
+      },
+      {
+       "ref": "0",
+       "value": {
+        "kind": "count",
+        "value": 0
+       }
+      }
+     ],
+     "instance": "sa",
+     "kind": "value",
+     "project": {
+      "kind": "bool",
+      "value": false
+     },
+     "project_operands": [
+      {
+       "ref": "sa.age65_count",
+       "value": {
+        "kind": "count",
+        "value": 0
+       }
+      },
+      {
+       "ref": "0",
+       "value": {
+        "kind": "count",
+        "value": 0
+       }
+      }
+     ],
+     "project_return": "refused",
+     "source": {
+      "id": "classm.clcw.4.deepseek",
+      "kind": "fixture"
+     }
+    },
+    {
+     "candidate": {
+      "input": "person[taxpayer].blind",
+      "kind": "unknown",
+      "lowerBound": 0,
+      "reason": "no input supplied for person[taxpayer].blind"
+     },
+     "candidate_operands": [
+      {
+       "ref": "sa.h_tp_boxes",
+       "value": {
+        "input": "person[taxpayer].blind",
+        "kind": "unknown",
+        "lowerBound": 0,
+        "reason": "no input supplied for person[taxpayer].blind"
+       }
+      },
+      {
+       "ref": "0",
+       "value": {
+        "kind": "count",
+        "value": 0
+       }
+      },
+      {
+       "ref": "f1040.status",
+       "value": {
+        "kind": "enum",
+        "value": "mfs"
+       }
+      },
+      {
+       "ref": "\"mfj\"",
+       "value": {
+        "kind": "enum",
+        "value": "mfj"
+       }
+      }
+     ],
+     "instance": "sa",
+     "kind": "candidate-unknown",
+     "project": {
+      "kind": "bool",
+      "value": false
+     },
+     "project_operands": [
+      {
+       "ref": "sa.age65_count",
+       "value": {
+        "kind": "count",
+        "value": 0
+       }
+      },
+      {
+       "ref": "0",
+       "value": {
+        "kind": "count",
+        "value": 0
+       }
+      }
+     ],
+     "project_return": "completed",
+     "source": {
+      "id": "classm.f1040.8.deepseek",
+      "kind": "fixture"
+     }
+    },
+    {
+     "candidate": {
+      "kind": "bool",
+      "value": true
+     },
+     "candidate_operands": [
+      {
+       "ref": "sa.h_tp_boxes",
+       "value": {
+        "kind": "count",
+        "value": 1
+       }
+      },
+      {
+       "ref": "0",
+       "value": {
+        "kind": "count",
+        "value": 0
+       }
+      }
+     ],
+     "instance": "sa",
+     "kind": "value",
+     "project": {
+      "kind": "bool",
+      "value": false
+     },
+     "project_operands": [
+      {
+       "ref": "sa.age65_count",
+       "value": {
+        "kind": "count",
+        "value": 0
+       }
+      },
+      {
+       "ref": "0",
+       "value": {
+        "kind": "count",
+        "value": 0
+       }
+      }
+     ],
+     "project_return": "refused",
+     "source": {
+      "id": "classm.eic.7.deepseek",
+      "kind": "fixture"
+     }
+    },
+    {
+     "candidate": {
+      "kind": "bool",
+      "value": true
+     },
+     "candidate_operands": [
+      {
+       "ref": "sa.h_tp_boxes",
+       "value": {
+        "kind": "count",
+        "value": 0
+       }
+      },
+      {
+       "ref": "0",
+       "value": {
+        "kind": "count",
+        "value": 0
+       }
+      },
+      {
+       "ref": "f1040.status",
+       "value": {
+        "kind": "enum",
+        "value": "mfj"
+       }
+      },
+      {
+       "ref": "\"mfj\"",
+       "value": {
+        "kind": "enum",
+        "value": "mfj"
+       }
+      },
+      {
+       "ref": "sa.h_sp_boxes",
+       "value": {
+        "kind": "count",
+        "value": 1
+       }
+      },
+      {
+       "ref": "0",
+       "value": {
+        "kind": "count",
+        "value": 0
+       }
+      }
+     ],
+     "instance": "sa",
+     "kind": "value",
+     "project": {
+      "kind": "bool",
+      "value": false
+     },
+     "project_operands": [
+      {
+       "ref": "sa.age65_count",
+       "value": {
+        "kind": "count",
+        "value": 0
+       }
+      },
+      {
+       "ref": "0",
+       "value": {
+        "kind": "count",
+        "value": 0
+       }
+      }
+     ],
+     "project_return": "completed",
+     "source": {
+      "id": "classm.sa.1.deepseek",
+      "kind": "fixture"
+     }
+    },
+    {
+     "candidate": {
+      "input": "person[taxpayer].blind",
+      "kind": "unknown",
+      "lowerBound": 0,
+      "reason": "no input supplied for person[taxpayer].blind"
+     },
+     "candidate_operands": [
+      {
+       "ref": "sa.h_tp_boxes",
+       "value": {
+        "input": "person[taxpayer].blind",
+        "kind": "unknown",
+        "lowerBound": 0,
+        "reason": "no input supplied for person[taxpayer].blind"
+       }
+      },
+      {
+       "ref": "0",
+       "value": {
+        "kind": "count",
+        "value": 0
+       }
+      },
+      {
+       "ref": "f1040.status",
+       "value": {
+        "kind": "enum",
+        "value": "mfs"
+       }
+      },
+      {
+       "ref": "\"mfj\"",
+       "value": {
+        "kind": "enum",
+        "value": "mfj"
+       }
+      }
+     ],
+     "instance": "sa",
+     "kind": "candidate-unknown",
+     "project": {
+      "kind": "bool",
+      "value": false
+     },
+     "project_operands": [
+      {
+       "ref": "sa.age65_count",
+       "value": {
+        "kind": "count",
+        "value": 0
+       }
+      },
+      {
+       "ref": "0",
+       "value": {
+        "kind": "count",
+        "value": 0
+       }
+      }
+     ],
+     "project_return": "refused",
+     "source": {
+      "id": "classm.dependent.5.deepseek",
+      "kind": "fixture"
+     }
+    },
+    {
+     "candidate": {
+      "kind": "bool",
+      "value": true
+     },
+     "candidate_operands": [
+      {
+       "ref": "sa.h_tp_boxes",
+       "value": {
+        "kind": "count",
+        "value": 0
+       }
+      },
+      {
+       "ref": "0",
+       "value": {
+        "kind": "count",
+        "value": 0
+       }
+      },
+      {
+       "ref": "f1040.status",
+       "value": {
+        "kind": "enum",
+        "value": "mfj"
+       }
+      },
+      {
+       "ref": "\"mfj\"",
+       "value": {
+        "kind": "enum",
+        "value": "mfj"
+       }
+      },
+      {
+       "ref": "sa.h_sp_boxes",
+       "value": {
+        "kind": "count",
+        "value": 1
+       }
+      },
+      {
+       "ref": "0",
+       "value": {
+        "kind": "count",
+        "value": 0
+       }
+      }
+     ],
+     "instance": "sa",
+     "kind": "value",
+     "project": {
+      "kind": "bool",
+      "value": false
+     },
+     "project_operands": [
+      {
+       "ref": "sa.age65_count",
+       "value": {
+        "kind": "count",
+        "value": 0
+       }
+      },
+      {
+       "ref": "0",
+       "value": {
+        "kind": "count",
+        "value": 0
+       }
+      }
+     ],
+     "project_return": "incomplete",
+     "source": {
+      "id": "classm.f8962.5.gpt",
+      "kind": "fixture"
+     }
+    },
+    {
+     "candidate": {
+      "kind": "bool",
+      "value": true
+     },
+     "candidate_operands": [
+      {
+       "ref": "sa.h_tp_boxes",
+       "value": {
+        "kind": "count",
+        "value": 0
+       }
+      },
+      {
+       "ref": "0",
+       "value": {
+        "kind": "count",
+        "value": 0
+       }
+      },
+      {
+       "ref": "f1040.status",
+       "value": {
+        "kind": "enum",
+        "value": "mfj"
+       }
+      },
+      {
+       "ref": "\"mfj\"",
+       "value": {
+        "kind": "enum",
+        "value": "mfj"
+       }
+      },
+      {
+       "ref": "sa.h_sp_boxes",
+       "value": {
+        "kind": "count",
+        "value": 1
+       }
+      },
+      {
+       "ref": "0",
+       "value": {
+        "kind": "count",
+        "value": 0
+       }
+      }
+     ],
+     "instance": "sa",
+     "kind": "value",
+     "project": {
+      "kind": "bool",
+      "value": false
+     },
+     "project_operands": [
+      {
+       "ref": "sa.age65_count",
+       "value": {
+        "kind": "count",
+        "value": 0
+       }
+      },
+      {
+       "ref": "0",
+       "value": {
+        "kind": "count",
+        "value": 0
+       }
+      }
+     ],
+     "project_return": "incomplete",
+     "source": {
+      "id": "classm.ira.2",
+      "kind": "fixture"
+     }
+    },
+    {
+     "candidate": {
+      "kind": "bool",
+      "value": true
+     },
+     "candidate_operands": [
+      {
+       "ref": "sa.h_tp_boxes",
+       "value": {
+        "kind": "count",
+        "value": 0
+       }
+      },
+      {
+       "ref": "0",
+       "value": {
+        "kind": "count",
+        "value": 0
+       }
+      },
+      {
+       "ref": "f1040.status",
+       "value": {
+        "kind": "enum",
+        "value": "mfj"
+       }
+      },
+      {
+       "ref": "\"mfj\"",
+       "value": {
+        "kind": "enum",
+        "value": "mfj"
+       }
+      },
+      {
+       "ref": "sa.h_sp_boxes",
+       "value": {
+        "kind": "count",
+        "value": 1
+       }
+      },
+      {
+       "ref": "0",
+       "value": {
+        "kind": "count",
+        "value": 0
+       }
+      }
+     ],
+     "instance": "sa",
+     "kind": "value",
+     "project": {
+      "kind": "bool",
+      "value": false
+     },
+     "project_operands": [
+      {
+       "ref": "sa.age65_count",
+       "value": {
+        "kind": "count",
+        "value": 0
+       }
+      },
+      {
+       "ref": "0",
+       "value": {
+        "kind": "count",
+        "value": 0
+       }
+      }
+     ],
+     "project_return": "refused",
+     "source": {
+      "id": "classm.otjob.1",
+      "kind": "fixture"
+     }
+    }
+   ]
+  },
+  {
+   "absent": 0,
+   "agree": 4566,
+   "branches": {
+    "differing_choose_lines": 0,
+    "untaken": 0,
+    "untaken_examples": []
+   },
+   "candidate": "sa.home_asked",
+   "candidate_shown_when": null,
+   "compared": 4566,
+   "completed_witnesses": [],
+   "differ": 0,
+   "handle": "sa.home_asked",
+   "in_scope": 4566,
+   "in_scope_agree": 4566,
+   "invalid": 0,
+   "kinds": {},
+   "kinds_by_return": {},
+   "open_at_triage": false,
+   "pass": "a9e1a8c8fc0e",
+   "project": "sa.home_asked",
+   "shown_when": null,
+   "sources": {
+    "fixture": 2751,
+    "generated": 500,
+    "partial": 1315
+   },
+   "status": "DISAGREE",
+   "triage": "agrees on sample",
+   "witnesses": []
+  },
+  {
+   "absent": 0,
+   "agree": 0,
+   "branches": {
+    "differing_choose_lines": 0,
+    "untaken": 0,
+    "untaken_examples": []
+   },
+   "candidate": "sa.itemizes",
+   "candidate_shown_when": null,
+   "compared": 0,
+   "completed_witnesses": [
+    {
+     "candidate_error": "invalid candidate declaration",
+     "instance": "sa",
+     "kind": "candidate-invalid",
+     "project": {
+      "kind": "bool",
+      "value": false
+     },
+     "project_return": "completed",
+     "source": {
+      "id": "stage14.asset.hy_5yr",
+      "kind": "fixture"
+     }
+    },
+    {
+     "candidate_error": "invalid candidate declaration",
+     "instance": "sa",
+     "kind": "candidate-invalid",
+     "project": {
+      "kind": "bool",
+      "value": false
+     },
+     "project_return": "completed",
+     "source": {
+      "id": "stage14.asset.mq_7yr",
+      "kind": "fixture"
+     }
+    },
+    {
+     "candidate_error": "invalid candidate declaration",
+     "instance": "sa",
+     "kind": "candidate-invalid",
+     "project": {
+      "kind": "bool",
+      "value": false
+     },
+     "project_return": "completed",
+     "source": {
+      "id": "stage14.asset.mq_mixed",
+      "kind": "fixture"
+     }
+    },
+    {
+     "candidate_error": "invalid candidate declaration",
+     "instance": "sa",
+     "kind": "candidate-invalid",
+     "project": {
+      "kind": "bool",
+      "value": false
+     },
+     "project_return": "completed",
+     "source": {
+      "id": "stage14.asset.mq_not",
+      "kind": "fixture"
+     }
+    },
+    {
+     "candidate_error": "invalid candidate declaration",
+     "instance": "sa",
+     "kind": "candidate-invalid",
+     "project": {
+      "kind": "bool",
+      "value": false
+     },
+     "project_return": "completed",
+     "source": {
+      "id": "stage14.asset.bonus_100",
+      "kind": "fixture"
+     }
+    },
+    {
+     "candidate_error": "invalid candidate declaration",
+     "instance": "sa",
+     "kind": "candidate-invalid",
+     "project": {
+      "kind": "bool",
+      "value": false
+     },
+     "project_return": "completed",
+     "source": {
+      "id": "mut.asset.prior_bonus_assets.this_year_ignored",
+      "kind": "fixture"
+     }
+    }
+   ],
+   "differ": 0,
+   "handle": "sa.itemizes",
+   "in_scope": 0,
+   "in_scope_agree": 0,
+   "invalid": 4545,
+   "kinds": {
+    "candidate-invalid": 4545
+   },
+   "kinds_by_return": {
+    "completed": {
+     "candidate-invalid": 1782
+    },
+    "incomplete": {
+     "candidate-invalid": 1242
+    },
+    "refused": {
+     "candidate-invalid": 1521
+    }
+   },
+   "open_at_triage": false,
+   "pass": "8d1c7332dffb",
+   "project": "sa.itemizes",
+   "shown_when": null,
+   "sources": {},
+   "status": "DISAGREE",
+   "triage": "candidate invalid",
+   "witnesses": [
+    {
+     "candidate_error": "invalid candidate declaration",
+     "instance": "sa",
+     "kind": "candidate-invalid",
+     "project": {
+      "kind": "bool",
+      "value": false
+     },
+     "project_return": "completed",
+     "source": {
+      "id": "stage14.asset.hy_5yr",
+      "kind": "fixture"
+     }
+    },
+    {
+     "candidate_error": "invalid candidate declaration",
+     "instance": "sa",
+     "kind": "candidate-invalid",
+     "project": {
+      "kind": "bool",
+      "value": false
+     },
+     "project_return": "completed",
+     "source": {
+      "id": "stage14.asset.mq_7yr",
+      "kind": "fixture"
+     }
+    },
+    {
+     "candidate_error": "invalid candidate declaration",
+     "instance": "sa",
+     "kind": "candidate-invalid",
+     "project": {
+      "kind": "bool",
+      "value": false
+     },
+     "project_return": "completed",
+     "source": {
+      "id": "stage14.asset.mq_mixed",
+      "kind": "fixture"
+     }
+    },
+    {
+     "candidate_error": "invalid candidate declaration",
+     "instance": "sa",
+     "kind": "candidate-invalid",
+     "project": {
+      "kind": "bool",
+      "value": false
+     },
+     "project_return": "completed",
+     "source": {
+      "id": "stage14.asset.mq_not",
+      "kind": "fixture"
+     }
+    },
+    {
+     "candidate_error": "invalid candidate declaration",
+     "instance": "sa",
+     "kind": "candidate-invalid",
+     "project": {
+      "kind": "bool",
+      "value": false
+     },
+     "project_return": "completed",
+     "source": {
+      "id": "stage14.asset.bonus_100",
+      "kind": "fixture"
+     }
+    },
+    {
+     "candidate_error": "invalid candidate declaration",
+     "instance": "sa",
+     "kind": "candidate-invalid",
+     "project": {
+      "kind": "bool",
+      "value": false
+     },
+     "project_return": "completed",
+     "source": {
+      "id": "mut.asset.prior_bonus_assets.this_year_ignored",
+      "kind": "fixture"
+     }
+    }
+   ]
+  },
+  {
+   "absent": 0,
+   "agree": 0,
+   "branches": {
+    "differing_choose_lines": 0,
+    "untaken": 0,
+    "untaken_examples": []
+   },
+   "candidate": "sa.deduction",
+   "candidate_shown_when": null,
+   "compared": 0,
+   "completed_witnesses": [
+    {
+     "candidate_error": "invalid candidate declaration",
+     "instance": "sa",
+     "kind": "candidate-invalid",
+     "project": {
+      "cents": 1575000,
+      "kind": "money"
+     },
+     "project_return": "completed",
+     "source": {
+      "id": "stage14.asset.hy_5yr",
+      "kind": "fixture"
+     }
+    },
+    {
+     "candidate_error": "invalid candidate declaration",
+     "instance": "sa",
+     "kind": "candidate-invalid",
+     "project": {
+      "cents": 1575000,
+      "kind": "money"
+     },
+     "project_return": "completed",
+     "source": {
+      "id": "stage14.asset.mq_7yr",
+      "kind": "fixture"
+     }
+    },
+    {
+     "candidate_error": "invalid candidate declaration",
+     "instance": "sa",
+     "kind": "candidate-invalid",
+     "project": {
+      "cents": 1575000,
+      "kind": "money"
+     },
+     "project_return": "completed",
+     "source": {
+      "id": "stage14.asset.mq_mixed",
+      "kind": "fixture"
+     }
+    },
+    {
+     "candidate_error": "invalid candidate declaration",
+     "instance": "sa",
+     "kind": "candidate-invalid",
+     "project": {
+      "cents": 1575000,
+      "kind": "money"
+     },
+     "project_return": "completed",
+     "source": {
+      "id": "stage14.asset.mq_not",
+      "kind": "fixture"
+     }
+    },
+    {
+     "candidate_error": "invalid candidate declaration",
+     "instance": "sa",
+     "kind": "candidate-invalid",
+     "project": {
+      "cents": 1575000,
+      "kind": "money"
+     },
+     "project_return": "completed",
+     "source": {
+      "id": "stage14.asset.bonus_100",
+      "kind": "fixture"
+     }
+    },
+    {
+     "candidate_error": "invalid candidate declaration",
+     "instance": "sa",
+     "kind": "candidate-invalid",
+     "project": {
+      "cents": 1575000,
+      "kind": "money"
+     },
+     "project_return": "completed",
+     "source": {
+      "id": "mut.asset.prior_bonus_assets.this_year_ignored",
+      "kind": "fixture"
+     }
+    }
+   ],
+   "differ": 0,
+   "handle": "sa.deduction",
+   "in_scope": 0,
+   "in_scope_agree": 0,
+   "invalid": 3251,
+   "kinds": {
+    "candidate-invalid": 3251
+   },
+   "kinds_by_return": {
+    "completed": {
+     "candidate-invalid": 1608
+    },
+    "incomplete": {
+     "candidate-invalid": 392
+    },
+    "refused": {
+     "candidate-invalid": 1251
+    }
+   },
+   "open_at_triage": false,
+   "pass": "90fdb64a0f7e",
+   "project": "sa.deduction",
+   "shown_when": null,
+   "sources": {},
+   "status": "DISAGREE",
+   "triage": "candidate invalid",
+   "witnesses": [
+    {
+     "candidate_error": "invalid candidate declaration",
+     "instance": "sa",
+     "kind": "candidate-invalid",
+     "project": {
+      "cents": 1575000,
+      "kind": "money"
+     },
+     "project_return": "completed",
+     "source": {
+      "id": "stage14.asset.hy_5yr",
+      "kind": "fixture"
+     }
+    },
+    {
+     "candidate_error": "invalid candidate declaration",
+     "instance": "sa",
+     "kind": "candidate-invalid",
+     "project": {
+      "cents": 1575000,
+      "kind": "money"
+     },
+     "project_return": "completed",
+     "source": {
+      "id": "stage14.asset.mq_7yr",
+      "kind": "fixture"
+     }
+    },
+    {
+     "candidate_error": "invalid candidate declaration",
+     "instance": "sa",
+     "kind": "candidate-invalid",
+     "project": {
+      "cents": 1575000,
+      "kind": "money"
+     },
+     "project_return": "completed",
+     "source": {
+      "id": "stage14.asset.mq_mixed",
+      "kind": "fixture"
+     }
+    },
+    {
+     "candidate_error": "invalid candidate declaration",
+     "instance": "sa",
+     "kind": "candidate-invalid",
+     "project": {
+      "cents": 1575000,
+      "kind": "money"
+     },
+     "project_return": "completed",
+     "source": {
+      "id": "stage14.asset.mq_not",
+      "kind": "fixture"
+     }
+    },
+    {
+     "candidate_error": "invalid candidate declaration",
+     "instance": "sa",
+     "kind": "candidate-invalid",
+     "project": {
+      "cents": 1575000,
+      "kind": "money"
+     },
+     "project_return": "completed",
+     "source": {
+      "id": "stage14.asset.bonus_100",
+      "kind": "fixture"
+     }
+    },
+    {
+     "candidate_error": "invalid candidate declaration",
+     "instance": "sa",
+     "kind": "candidate-invalid",
+     "project": {
+      "cents": 1575000,
+      "kind": "money"
+     },
+     "project_return": "completed",
+     "source": {
+      "id": "mut.asset.prior_bonus_assets.this_year_ignored",
+      "kind": "fixture"
+     }
+    }
+   ]
+  },
+  {
+   "absent": 0,
+   "agree": 4544,
+   "branches": {
+    "differing_choose_lines": 1,
+    "untaken": 0,
+    "untaken_examples": []
+   },
+   "candidate": "sa.mfs_spouse_itemizes",
+   "candidate_shown_when": null,
+   "compared": 4545,
+   "completed_witnesses": [],
+   "differ": 1,
+   "handle": "sa.mfs_spouse_itemizes",
+   "in_scope": 4545,
+   "in_scope_agree": 4544,
+   "invalid": 0,
+   "kinds": {
+    "project-unknown": 1
+   },
+   "kinds_by_return": {
+    "refused": {
+     "project-unknown": 1
+    }
+   },
+   "open_at_triage": false,
+   "pass": "8d1c7332dffb",
+   "project": "sa.mfs_spouse_itemizes",
+   "shown_when": null,
+   "sources": {
+    "fixture": 2751,
+    "generated": 500,
+    "partial": 1294
+   },
+   "status": "DISAGREE",
+   "triage": "differs",
+   "witnesses": [
+    {
+     "candidate": {
+      "kind": "bool",
+      "value": false
+     },
+     "candidate_operands": [
+      {
+       "ref": "f1040.status",
+       "value": {
+        "input": "f1040.status",
+        "kind": "unknown",
+        "reason": "no input supplied for f1040.status"
+       }
+      },
+      {
+       "ref": "\"mfs\"",
+       "value": {
+        "kind": "enum",
+        "value": "mfs"
+       }
+      },
+      {
+       "ref": "sa.spouse_itemizes",
+       "value": {
+        "kind": "bool",
+        "value": false
+       }
+      },
+      {
+       "ref": "true",
+       "value": {
+        "kind": "bool",
+        "value": true
+       }
+      }
+     ],
+     "instance": "sa",
+     "kind": "project-unknown",
+     "project": {
+      "input": "f1040.status",
+      "kind": "unknown",
+      "reason": "no input supplied for f1040.status"
+     },
+     "project_operands": [
+      {
+       "ref": "sa.mfs",
+       "value": {
+        "input": "f1040.status",
+        "kind": "unknown",
+        "reason": "no input supplied for f1040.status"
+       }
+      },
+      {
+       "ref": "true",
+       "value": {
+        "kind": "bool",
+        "value": true
+       }
+      },
+      {
+       "ref": "sa.spouse_itemizes",
+       "value": {
+        "kind": "bool",
+        "value": false
+       }
+      },
+      {
+       "ref": "sa.mfs",
+       "value": {
+        "input": "f1040.status",
+        "kind": "unknown",
+        "reason": "no input supplied for f1040.status"
+       }
+      },
+      {
+       "ref": "false",
+       "value": {
+        "kind": "bool",
+        "value": false
+       }
+      },
+      {
+       "ref": "sa.no",
+       "value": {
+        "kind": "bool",
+        "value": false
+       }
+      }
+     ],
+     "project_return": "refused",
+     "source": {
+      "id": "stage21.choose.eic_limit_status_unanswered",
+      "kind": "fixture"
+     }
+    }
+   ]
+  },
+  {
+   "absent": 0,
+   "agree": 4569,
+   "branches": {
+    "differing_choose_lines": 1,
+    "untaken": 0,
+    "untaken_examples": []
+   },
+   "candidate": "sa.line1_total",
+   "candidate_shown_when": null,
+   "compared": 4570,
+   "completed_witnesses": [
+    {
+     "candidate": {
+      "cents": 0,
+      "kind": "money"
+     },
+     "candidate_operands": [
+      {
+       "ref": "sa.h_medical_entered",
+       "value": {
+        "cents": 0,
+        "kind": "money"
+       }
+      },
+      {
+       "ref": "sa.h_sehi_unused",
+       "value": {
+        "cents": 0,
+        "kind": "money"
+       }
+      }
+     ],
+     "instance": "sa",
+     "kind": "value",
+     "project": {
+      "cents": 1500000,
+      "kind": "money"
+     },
+     "project_operands": [
+      {
+       "ref": "sa.line1_if_medical",
+       "value": {
+        "cents": 1500000,
+        "kind": "money"
+       }
+      },
+      {
+       "ref": "sa.sehi_unused",
+       "value": {
+        "cents": 0,
+        "kind": "money"
+       }
+      }
+     ],
+     "project_return": "completed",
+     "source": {
+      "id": "advland.retirement.e05_medical_asked",
+      "kind": "fixture"
+     }
+    }
+   ],
+   "differ": 1,
+   "handle": "1",
+   "in_scope": 4559,
+   "in_scope_agree": 4558,
+   "invalid": 0,
+   "kinds": {
+    "value": 1
+   },
+   "kinds_by_return": {
+    "completed": {
+     "value": 1
+    }
+   },
+   "open_at_triage": true,
+   "pass": "f7c58bd58590",
+   "project": "sa.line1_total",
+   "shown_when": null,
+   "sources": {
+    "fixture": 2751,
+    "generated": 500,
+    "partial": 1319
+   },
+   "status": "DISAGREE",
+   "triage": "differs",
+   "witnesses": [
+    {
+     "candidate": {
+      "cents": 0,
+      "kind": "money"
+     },
+     "candidate_operands": [
+      {
+       "ref": "sa.h_medical_entered",
+       "value": {
+        "cents": 0,
+        "kind": "money"
+       }
+      },
+      {
+       "ref": "sa.h_sehi_unused",
+       "value": {
+        "cents": 0,
+        "kind": "money"
+       }
+      }
+     ],
+     "instance": "sa",
+     "kind": "value",
+     "project": {
+      "cents": 1500000,
+      "kind": "money"
+     },
+     "project_operands": [
+      {
+       "ref": "sa.line1_if_medical",
+       "value": {
+        "cents": 1500000,
+        "kind": "money"
+       }
+      },
+      {
+       "ref": "sa.sehi_unused",
+       "value": {
+        "cents": 0,
+        "kind": "money"
+       }
+      }
+     ],
+     "project_return": "completed",
+     "source": {
+      "id": "advland.retirement.e05_medical_asked",
+      "kind": "fixture"
+     }
+    }
+   ]
+  },
+  {
+   "absent": 0,
+   "agree": 2551,
+   "branches": {
+    "differing_choose_lines": 2,
+    "untaken": 0,
+    "untaken_examples": []
+   },
+   "candidate": "sa.line5b_total",
+   "candidate_shown_when": null,
+   "compared": 4570,
+   "completed_witnesses": [
+    {
+     "candidate": {
+      "input": "$rental",
+      "kind": "unknown",
+      "reason": "collection roster not confirmed"
+     },
+     "candidate_operands": [
+      {
+       "ref": "sa.h_re_gross",
+       "value": {
+        "input": "$rental",
+        "kind": "unknown",
+        "reason": "collection roster not confirmed"
+       }
+      },
+      {
+       "ref": "sa.h_re_leave_out",
+       "value": {
+        "cents": 0,
+        "kind": "money"
+       }
+      }
+     ],
+     "instance": "sa",
+     "kind": "candidate-unknown",
+     "project": {
+      "cents": 0,
+      "kind": "money"
+     },
+     "project_operands": [
+      {
+       "ref": "sa.line5b_net",
+       "value": {
+        "cents": 0,
+        "kind": "money"
+       }
+      }
+     ],
+     "project_return": "completed",
+     "source": {
+      "id": "classm.f8960.1.deepseek",
+      "kind": "fixture"
+     }
+    },
+    {
+     "candidate": {
+      "input": "$rental",
+      "kind": "unknown",
+      "reason": "collection roster not confirmed"
+     },
+     "candidate_operands": [
+      {
+       "ref": "sa.h_re_gross",
+       "value": {
+        "input": "$rental",
+        "kind": "unknown",
+        "reason": "collection roster not confirmed"
+       }
+      },
+      {
+       "ref": "sa.h_re_leave_out",
+       "value": {
+        "cents": 0,
+        "kind": "money"
+       }
+      }
+     ],
+     "instance": "sa",
+     "kind": "candidate-unknown",
+     "project": {
+      "cents": 373800,
+      "kind": "money"
+     },
+     "project_operands": [
+      {
+       "ref": "sa.line5b_net",
+       "value": {
+        "cents": 373800,
+        "kind": "money"
+       }
+      }
+     ],
+     "project_return": "completed",
+     "source": {
+      "id": "classm.f8960.2.deepseek",
+      "kind": "fixture"
+     }
+    },
+    {
+     "candidate": {
+      "input": "$rental",
+      "kind": "unknown",
+      "reason": "collection roster not confirmed"
+     },
+     "candidate_operands": [
+      {
+       "ref": "sa.h_re_gross",
+       "value": {
+        "input": "$rental",
+        "kind": "unknown",
+        "reason": "collection roster not confirmed"
+       }
+      },
+      {
+       "ref": "sa.h_re_leave_out",
+       "value": {
+        "cents": 0,
+        "kind": "money"
+       }
+      }
+     ],
+     "instance": "sa",
+     "kind": "candidate-unknown",
+     "project": {
+      "cents": 1427800,
+      "kind": "money"
+     },
+     "project_operands": [
+      {
+       "ref": "sa.line5b_net",
+       "value": {
+        "cents": 1427800,
+        "kind": "money"
+       }
+      }
+     ],
+     "project_return": "completed",
+     "source": {
+      "id": "classm.s2.1.deepseek",
+      "kind": "fixture"
+     }
+    },
+    {
+     "candidate": {
+      "input": "$rental",
+      "kind": "unknown",
+      "reason": "collection roster not confirmed"
+     },
+     "candidate_operands": [
+      {
+       "ref": "sa.h_re_gross",
+       "value": {
+        "input": "$rental",
+        "kind": "unknown",
+        "reason": "collection roster not confirmed"
+       }
+      },
+      {
+       "ref": "sa.h_re_leave_out",
+       "value": {
+        "input": "sa.property_tax_other_any",
+        "kind": "unknown",
+        "reason": "no input supplied for sa.property_tax_other_any"
+       }
+      }
+     ],
+     "instance": "sa",
+     "kind": "candidate-unknown",
+     "project": {
+      "cents": 0,
+      "kind": "money"
+     },
+     "project_operands": [
+      {
+       "ref": "sa.line5b_net",
+       "value": {
+        "cents": 0,
+        "kind": "money"
+       }
+      }
+     ],
+     "project_return": "completed",
+     "source": {
+      "id": "classm.s2.2.deepseek",
+      "kind": "fixture"
+     }
+    },
+    {
+     "candidate": {
+      "input": "$rental",
+      "kind": "unknown",
+      "reason": "collection roster not confirmed"
+     },
+     "candidate_operands": [
+      {
+       "ref": "sa.h_re_gross",
+       "value": {
+        "input": "$rental",
+        "kind": "unknown",
+        "reason": "collection roster not confirmed"
+       }
+      },
+      {
+       "ref": "sa.h_re_leave_out",
+       "value": {
+        "cents": 0,
+        "kind": "money"
+       }
+      }
+     ],
+     "instance": "sa",
+     "kind": "candidate-unknown",
+     "project": {
+      "cents": 1733500,
+      "kind": "money"
+     },
+     "project_operands": [
+      {
+       "ref": "sa.line5b_net",
+       "value": {
+        "cents": 1733500,
+        "kind": "money"
+       }
+      }
+     ],
+     "project_return": "completed",
+     "source": {
+      "id": "classm.s2.3.deepseek",
+      "kind": "fixture"
+     }
+    },
+    {
+     "candidate": {
+      "input": "$rental",
+      "kind": "unknown",
+      "reason": "collection roster not confirmed"
+     },
+     "candidate_operands": [
+      {
+       "ref": "sa.h_re_gross",
+       "value": {
+        "input": "$rental",
+        "kind": "unknown",
+        "reason": "collection roster not confirmed"
+       }
+      },
+      {
+       "ref": "sa.h_re_leave_out",
+       "value": {
+        "cents": 0,
+        "kind": "money"
+       }
+      }
+     ],
+     "instance": "sa",
+     "kind": "candidate-unknown",
+     "project": {
+      "cents": 0,
+      "kind": "money"
+     },
+     "project_operands": [
+      {
+       "ref": "sa.line5b_net",
+       "value": {
+        "cents": 0,
+        "kind": "money"
+       }
+      }
+     ],
+     "project_return": "completed",
+     "source": {
+      "id": "classm.s2.4.deepseek",
+      "kind": "fixture"
+     }
+    },
+    {
+     "candidate": {
+      "cents": 952381,
+      "kind": "money"
+     },
+     "candidate_operands": [
+      {
+       "ref": "sa.h_re_leave_out_over",
+       "value": {
+        "kind": "bool",
+        "value": false
+       }
+      },
+      {
+       "ref": "sa.h_re_gross",
+       "value": {
+        "cents": 952381,
+        "kind": "money"
+       }
+      },
+      {
+       "ref": "sa.h_re_leave_out",
+       "value": {
+        "cents": 0,
+        "kind": "money"
+       }
+      }
+     ],
+     "instance": "sa",
+     "kind": "value",
+     "project": {
+      "cents": 0,
+      "kind": "money"
+     },
+     "project_operands": [
+      {
+       "ref": "sa.line5b_net",
+       "value": {
+        "cents": 0,
+        "kind": "money"
+       }
+      }
+     ],
+     "project_return": "completed",
+     "source": {
+      "id": "mrental.rental.excluded_home_with_costs",
+      "kind": "fixture"
+     }
+    }
+   ],
+   "differ": 2019,
+   "handle": "5b",
+   "in_scope": 4570,
+   "in_scope_agree": 2551,
+   "invalid": 0,
+   "kinds": {
+    "candidate-unknown": 1997,
+    "project-unknown": 21,
+    "value": 1
+   },
+   "kinds_by_return": {
+    "completed": {
+     "candidate-unknown": 391,
+     "value": 1
+    },
+    "incomplete": {
+     "candidate-unknown": 857,
+     "project-unknown": 10
+    },
+    "refused": {
+     "candidate-unknown": 749,
+     "project-unknown": 11
+    }
+   },
+   "open_at_triage": true,
+   "pass": "f7c58bd58590",
+   "project": "sa.line5b_total",
+   "shown_when": null,
+   "sources": {
+    "fixture": 2751,
+    "generated": 500,
+    "partial": 1319
+   },
+   "status": "DISAGREE",
+   "triage": "differs",
+   "witnesses": [
+    {
+     "candidate": {
+      "input": "$rental",
+      "kind": "unknown",
+      "reason": "collection roster not confirmed"
+     },
+     "candidate_operands": [
+      {
+       "ref": "sa.h_re_gross",
+       "value": {
+        "input": "$rental",
+        "kind": "unknown",
+        "reason": "collection roster not confirmed"
+       }
+      },
+      {
+       "ref": "sa.h_re_leave_out",
+       "value": {
+        "input": "sa.property_tax_other_any",
+        "kind": "unknown",
+        "reason": "no input supplied for sa.property_tax_other_any"
+       }
+      }
+     ],
+     "instance": "sa",
+     "kind": "candidate-unknown",
+     "project": {
+      "cents": 0,
+      "kind": "money"
+     },
+     "project_operands": [
+      {
+       "ref": "sa.line5b_net",
+       "value": {
+        "cents": 0,
+        "kind": "money"
+       }
+      }
+     ],
+     "project_return": "incomplete",
+     "source": {
+      "id": "classm.f2441.1.deepseek",
+      "kind": "fixture"
+     }
+    },
+    {
+     "candidate": {
+      "input": "$rental",
+      "kind": "unknown",
+      "reason": "collection roster not confirmed"
+     },
+     "candidate_operands": [
+      {
+       "ref": "sa.h_re_gross",
+       "value": {
+        "input": "$rental",
+        "kind": "unknown",
+        "reason": "collection roster not confirmed"
+       }
+      },
+      {
+       "ref": "sa.h_re_leave_out",
+       "value": {
+        "input": "sa.property_tax_other_any",
+        "kind": "unknown",
+        "reason": "no input supplied for sa.property_tax_other_any"
+       }
+      }
+     ],
+     "instance": "sa",
+     "kind": "candidate-unknown",
+     "project": {
+      "cents": 0,
+      "kind": "money"
+     },
+     "project_operands": [
+      {
+       "ref": "sa.line5b_net",
+       "value": {
+        "cents": 0,
+        "kind": "money"
+       }
+      }
+     ],
+     "project_return": "incomplete",
+     "source": {
+      "id": "classm.f2441.2.deepseek",
+      "kind": "fixture"
+     }
+    },
+    {
+     "candidate": {
+      "input": "$rental",
+      "kind": "unknown",
+      "reason": "collection roster not confirmed"
+     },
+     "candidate_operands": [
+      {
+       "ref": "sa.h_re_gross",
+       "value": {
+        "input": "$rental",
+        "kind": "unknown",
+        "reason": "collection roster not confirmed"
+       }
+      },
+      {
+       "ref": "sa.h_re_leave_out",
+       "value": {
+        "input": "sa.property_tax_other_any",
+        "kind": "unknown",
+        "reason": "no input supplied for sa.property_tax_other_any"
+       }
+      }
+     ],
+     "instance": "sa",
+     "kind": "candidate-unknown",
+     "project": {
+      "cents": 0,
+      "kind": "money"
+     },
+     "project_operands": [
+      {
+       "ref": "sa.line5b_net",
+       "value": {
+        "cents": 0,
+        "kind": "money"
+       }
+      }
+     ],
+     "project_return": "incomplete",
+     "source": {
+      "id": "classm.f2441.3.deepseek",
+      "kind": "fixture"
+     }
+    },
+    {
+     "candidate": {
+      "input": "$rental",
+      "kind": "unknown",
+      "reason": "collection roster not confirmed"
+     },
+     "candidate_operands": [
+      {
+       "ref": "sa.h_re_gross",
+       "value": {
+        "input": "$rental",
+        "kind": "unknown",
+        "reason": "collection roster not confirmed"
+       }
+      },
+      {
+       "ref": "sa.h_re_leave_out",
+       "value": {
+        "input": "sa.property_tax_other_any",
+        "kind": "unknown",
+        "reason": "no input supplied for sa.property_tax_other_any"
+       }
+      }
+     ],
+     "instance": "sa",
+     "kind": "candidate-unknown",
+     "project": {
+      "cents": 0,
+      "kind": "money"
+     },
+     "project_operands": [
+      {
+       "ref": "sa.line5b_net",
+       "value": {
+        "cents": 0,
+        "kind": "money"
+       }
+      }
+     ],
+     "project_return": "incomplete",
+     "source": {
+      "id": "classm.f2441.4.deepseek",
+      "kind": "fixture"
+     }
+    },
+    {
+     "candidate": {
+      "input": "$rental",
+      "kind": "unknown",
+      "reason": "collection roster not confirmed"
+     },
+     "candidate_operands": [
+      {
+       "ref": "sa.h_re_gross",
+       "value": {
+        "input": "$rental",
+        "kind": "unknown",
+        "reason": "collection roster not confirmed"
+       }
+      },
+      {
+       "ref": "sa.h_re_leave_out",
+       "value": {
+        "input": "sa.property_tax_other_any",
+        "kind": "unknown",
+        "reason": "no input supplied for sa.property_tax_other_any"
+       }
+      }
+     ],
+     "instance": "sa",
+     "kind": "candidate-unknown",
+     "project": {
+      "cents": 0,
+      "kind": "money"
+     },
+     "project_operands": [
+      {
+       "ref": "sa.line5b_net",
+       "value": {
+        "cents": 0,
+        "kind": "money"
+       }
+      }
+     ],
+     "project_return": "incomplete",
+     "source": {
+      "id": "classm.f2441.5.deepseek",
+      "kind": "fixture"
+     }
+    },
+    {
+     "candidate": {
+      "input": "$rental",
+      "kind": "unknown",
+      "reason": "collection roster not confirmed"
+     },
+     "candidate_operands": [
+      {
+       "ref": "sa.h_re_gross",
+       "value": {
+        "input": "$rental",
+        "kind": "unknown",
+        "reason": "collection roster not confirmed"
+       }
+      },
+      {
+       "ref": "sa.h_re_leave_out",
+       "value": {
+        "input": "sa.property_tax_other_any",
+        "kind": "unknown",
+        "reason": "no input supplied for sa.property_tax_other_any"
+       }
+      }
+     ],
+     "instance": "sa",
+     "kind": "candidate-unknown",
+     "project": {
+      "cents": 0,
+      "kind": "money"
+     },
+     "project_operands": [
+      {
+       "ref": "sa.line5b_net",
+       "value": {
+        "cents": 0,
+        "kind": "money"
+       }
+      }
+     ],
+     "project_return": "incomplete",
+     "source": {
+      "id": "classm.f2441.6.deepseek",
+      "kind": "fixture"
+     }
+    },
+    {
+     "candidate": {
+      "cents": 0,
+      "kind": "money"
+     },
+     "candidate_operands": [
+      {
+       "ref": "sa.h_re_leave_out_over",
+       "value": {
+        "kind": "bool",
+        "value": false
+       }
+      },
+      {
+       "ref": "sa.h_re_gross",
+       "value": {
+        "cents": 0,
+        "kind": "money"
+       }
+      },
+      {
+       "ref": "sa.h_re_leave_out",
+       "value": {
+        "cents": 0,
+        "kind": "money"
+       }
+      }
+     ],
+     "instance": "sa",
+     "kind": "project-unknown",
+     "project": {
+      "input": "scope.rental",
+      "kind": "unknown",
+      "reason": "no input supplied for scope.rental"
+     },
+     "project_operands": [
+      {
+       "ref": "sa.line5b_net",
+       "value": {
+        "input": "scope.rental",
+        "kind": "unknown",
+        "reason": "no input supplied for scope.rental"
+       }
+      }
+     ],
+     "project_return": "refused",
+     "source": {
+      "id": "stage9.eic.refuse.other_income.schedule1_unanswered",
+      "kind": "fixture"
+     }
+    },
+    {
+     "candidate": {
+      "cents": 0,
+      "kind": "money"
+     },
+     "candidate_operands": [
+      {
+       "ref": "sa.h_re_leave_out_over",
+       "value": {
+        "kind": "bool",
+        "value": false
+       }
+      },
+      {
+       "ref": "sa.h_re_gross",
+       "value": {
+        "cents": 0,
+        "kind": "money"
+       }
+      },
+      {
+       "ref": "sa.h_re_leave_out",
+       "value": {
+        "cents": 0,
+        "kind": "money"
+       }
+      }
+     ],
+     "instance": "sa",
+     "kind": "project-unknown",
+     "project": {
+      "input": "scope.rental",
+      "kind": "unknown",
+      "reason": "no input supplied for scope.rental"
+     },
+     "project_operands": [
+      {
+       "ref": "sa.line5b_net",
+       "value": {
+        "input": "scope.rental",
+        "kind": "unknown",
+        "reason": "no input supplied for scope.rental"
+       }
+      }
+     ],
+     "project_return": "refused",
+     "source": {
+      "id": "stage9.eic.refuse.f1040_line16.separated_spouses",
+      "kind": "fixture"
+     }
+    },
+    {
+     "candidate": {
+      "cents": 0,
+      "kind": "money"
+     },
+     "candidate_operands": [
+      {
+       "ref": "sa.h_re_leave_out_over",
+       "value": {
+        "kind": "bool",
+        "value": false
+       }
+      },
+      {
+       "ref": "sa.h_re_gross",
+       "value": {
+        "cents": 0,
+        "kind": "money"
+       }
+      },
+      {
+       "ref": "sa.h_re_leave_out",
+       "value": {
+        "cents": 0,
+        "kind": "money"
+       }
+      }
+     ],
+     "instance": "sa",
+     "kind": "project-unknown",
+     "project": {
+      "input": "scope.rental",
+      "kind": "unknown",
+      "reason": "no input supplied for scope.rental"
+     },
+     "project_operands": [
+      {
+       "ref": "sa.line5b_net",
+       "value": {
+        "input": "scope.rental",
+        "kind": "unknown",
+        "reason": "no input supplied for scope.rental"
+       }
+      }
+     ],
+     "project_return": "refused",
+     "source": {
+      "id": "stage16.cleanup.refuse.f1040_line16",
+      "kind": "fixture"
+     }
+    },
+    {
+     "candidate": {
+      "cents": 0,
+      "kind": "money"
+     },
+     "candidate_operands": [
+      {
+       "ref": "sa.h_re_leave_out_over",
+       "value": {
+        "kind": "bool",
+        "value": false
+       }
+      },
+      {
+       "ref": "sa.h_re_gross",
+       "value": {
+        "cents": 0,
+        "kind": "money"
+       }
+      },
+      {
+       "ref": "sa.h_re_leave_out",
+       "value": {
+        "cents": 0,
+        "kind": "money"
+       }
+      }
+     ],
+     "instance": "sa",
+     "kind": "project-unknown",
+     "project": {
+      "input": "scope.rental",
+      "kind": "unknown",
+      "reason": "no input supplied for scope.rental"
+     },
+     "project_operands": [
+      {
+       "ref": "sa.line5b_net",
+       "value": {
+        "input": "scope.rental",
+        "kind": "unknown",
+        "reason": "no input supplied for scope.rental"
+       }
+      }
+     ],
+     "project_return": "refused",
+     "source": {
+      "id": "stage16.cleanup.refuse.scope_credits",
+      "kind": "fixture"
+     }
+    },
+    {
+     "candidate": {
+      "cents": 0,
+      "kind": "money"
+     },
+     "candidate_operands": [
+      {
+       "ref": "sa.h_re_leave_out_over",
+       "value": {
+        "kind": "bool",
+        "value": false
+       }
+      },
+      {
+       "ref": "sa.h_re_gross",
+       "value": {
+        "cents": 0,
+        "kind": "money"
+       }
+      },
+      {
+       "ref": "sa.h_re_leave_out",
+       "value": {
+        "cents": 0,
+        "kind": "money"
+       }
+      }
+     ],
+     "instance": "sa",
+     "kind": "project-unknown",
+     "project": {
+      "input": "scope.rental",
+      "kind": "unknown",
+      "reason": "no input supplied for scope.rental"
+     },
+     "project_operands": [
+      {
+       "ref": "sa.line5b_net",
+       "value": {
+        "input": "scope.rental",
+        "kind": "unknown",
+        "reason": "no input supplied for scope.rental"
+       }
+      }
+     ],
+     "project_return": "refused",
+     "source": {
+      "id": "mexist.f8960.line5d.no_gains",
+      "kind": "fixture"
+     }
+    },
+    {
+     "candidate": {
+      "cents": 952381,
+      "kind": "money"
+     },
+     "candidate_operands": [
+      {
+       "ref": "sa.h_re_leave_out_over",
+       "value": {
+        "kind": "bool",
+        "value": false
+       }
+      },
+      {
+       "ref": "sa.h_re_gross",
+       "value": {
+        "cents": 952381,
+        "kind": "money"
+       }
+      },
+      {
+       "ref": "sa.h_re_leave_out",
+       "value": {
+        "cents": 0,
+        "kind": "money"
+       }
+      }
+     ],
+     "instance": "sa",
+     "kind": "value",
+     "project": {
+      "cents": 0,
+      "kind": "money"
+     },
+     "project_operands": [
+      {
+       "ref": "sa.line5b_net",
+       "value": {
+        "cents": 0,
+        "kind": "money"
+       }
+      }
+     ],
+     "project_return": "completed",
+     "source": {
+      "id": "mrental.rental.excluded_home_with_costs",
+      "kind": "fixture"
+     }
+    },
+    {
+     "candidate": {
+      "cents": 0,
+      "kind": "money"
+     },
+     "candidate_operands": [
+      {
+       "ref": "sa.h_re_leave_out_over",
+       "value": {
+        "kind": "bool",
+        "value": false
+       }
+      },
+      {
+       "ref": "sa.h_re_gross",
+       "value": {
+        "cents": 0,
+        "kind": "money"
+       }
+      },
+      {
+       "ref": "sa.h_re_leave_out",
+       "value": {
+        "cents": 0,
+        "kind": "money"
+       }
+      }
+     ],
+     "instance": "sa",
+     "kind": "project-unknown",
+     "project": {
+      "input": "scope.rental",
+      "kind": "unknown",
+      "reason": "no input supplied for scope.rental"
+     },
+     "project_operands": [
+      {
+       "ref": "sa.line5b_net",
+       "value": {
+        "input": "scope.rental",
+        "kind": "unknown",
+        "reason": "no input supplied for scope.rental"
+       }
+      }
+     ],
+     "project_return": "refused",
+     "source": {
+      "id": "ss.single.over",
+      "kind": "fixture"
+     }
+    }
+   ]
+  },
+  {
+   "absent": 0,
+   "agree": 4566,
+   "branches": {
+    "differing_choose_lines": 2,
+    "untaken": 0,
+    "untaken_examples": []
+   },
+   "candidate": "sa.line5c_if_taxed",
+   "candidate_shown_when": null,
+   "compared": 4566,
+   "completed_witnesses": [],
+   "differ": 0,
+   "handle": "5c",
+   "in_scope": 4566,
+   "in_scope_agree": 4566,
+   "invalid": 0,
+   "kinds": {},
+   "kinds_by_return": {},
+   "open_at_triage": false,
+   "pass": "a4485d8179f7",
+   "project": "sa.line5c_if_taxed",
+   "shown_when": null,
+   "sources": {
+    "fixture": 2751,
+    "generated": 500,
+    "partial": 1315
+   },
+   "status": "DISAGREE",
+   "triage": "agrees on sample",
+   "witnesses": []
+  },
+  {
+   "absent": 0,
+   "agree": 4378,
+   "branches": {
+    "differing_choose_lines": 2,
+    "untaken": 0,
+    "untaken_examples": []
+   },
+   "candidate": "sa.line8a",
+   "candidate_shown_when": null,
+   "compared": 4566,
+   "completed_witnesses": [
+    {
+     "candidate": {
+      "input": "sa.mortgage_over_limit",
+      "kind": "unknown",
+      "reason": "no input supplied for sa.mortgage_over_limit"
+     },
+     "candidate_operands": [
+      {
+       "ref": "sa.h_mortgage_limited",
+       "value": {
+        "input": "sa.mortgage_over_limit",
+        "kind": "unknown",
+        "reason": "no input supplied for sa.mortgage_over_limit"
+       }
+      }
+     ],
+     "instance": "sa",
+     "kind": "candidate-unknown",
+     "project": {
+      "cents": 0,
+      "kind": "money"
+     },
+     "project_operands": [
+      {
+       "ref": "sa.home_asked",
+       "value": {
+        "kind": "bool",
+        "value": true
+       }
+      },
+      {
+       "ref": "true",
+       "value": {
+        "kind": "bool",
+        "value": true
+       }
+      },
+      {
+       "ref": "sa.mortgage_interest",
+       "value": {
+        "cents": 0,
+        "kind": "money"
+       }
+      }
+     ],
+     "project_return": "completed",
+     "source": {
+      "id": "classm.f8960.2.deepseek",
+      "kind": "fixture"
+     }
+    },
+    {
+     "candidate": {
+      "input": "sa.mortgage_over_limit",
+      "kind": "unknown",
+      "reason": "no input supplied for sa.mortgage_over_limit"
+     },
+     "candidate_operands": [
+      {
+       "ref": "sa.h_mortgage_limited",
+       "value": {
+        "input": "sa.mortgage_over_limit",
+        "kind": "unknown",
+        "reason": "no input supplied for sa.mortgage_over_limit"
+       }
+      }
+     ],
+     "instance": "sa",
+     "kind": "candidate-unknown",
+     "project": {
+      "cents": 0,
+      "kind": "money"
+     },
+     "project_operands": [
+      {
+       "ref": "sa.home_asked",
+       "value": {
+        "kind": "bool",
+        "value": true
+       }
+      },
+      {
+       "ref": "true",
+       "value": {
+        "kind": "bool",
+        "value": true
+       }
+      },
+      {
+       "ref": "sa.mortgage_interest",
+       "value": {
+        "cents": 0,
+        "kind": "money"
+       }
+      }
+     ],
+     "project_return": "completed",
+     "source": {
+      "id": "classm.s2.4.deepseek",
+      "kind": "fixture"
+     }
+    },
+    {
+     "candidate": {
+      "input": "sa.mortgage_over_limit",
+      "kind": "unknown",
+      "reason": "no input supplied for sa.mortgage_over_limit"
+     },
+     "candidate_operands": [
+      {
+       "ref": "sa.h_mortgage_limited",
+       "value": {
+        "input": "sa.mortgage_over_limit",
+        "kind": "unknown",
+        "reason": "no input supplied for sa.mortgage_over_limit"
+       }
+      }
+     ],
+     "instance": "sa",
+     "kind": "candidate-unknown",
+     "project": {
+      "cents": 0,
+      "kind": "money"
+     },
+     "project_operands": [
+      {
+       "ref": "sa.home_asked",
+       "value": {
+        "kind": "bool",
+        "value": true
+       }
+      },
+      {
+       "ref": "true",
+       "value": {
+        "kind": "bool",
+        "value": true
+       }
+      },
+      {
+       "ref": "sa.mortgage_interest",
+       "value": {
+        "cents": 0,
+        "kind": "money"
+       }
+      }
+     ],
+     "project_return": "completed",
+     "source": {
+      "id": "classm.f1040.2.deepseek",
+      "kind": "fixture"
+     }
+    },
+    {
+     "candidate": {
+      "input": "sa.mortgage_over_limit",
+      "kind": "unknown",
+      "reason": "no input supplied for sa.mortgage_over_limit"
+     },
+     "candidate_operands": [
+      {
+       "ref": "sa.h_mortgage_limited",
+       "value": {
+        "input": "sa.mortgage_over_limit",
+        "kind": "unknown",
+        "reason": "no input supplied for sa.mortgage_over_limit"
+       }
+      }
+     ],
+     "instance": "sa",
+     "kind": "candidate-unknown",
+     "project": {
+      "cents": 0,
+      "kind": "money"
+     },
+     "project_operands": [
+      {
+       "ref": "sa.home_asked",
+       "value": {
+        "kind": "bool",
+        "value": true
+       }
+      },
+      {
+       "ref": "true",
+       "value": {
+        "kind": "bool",
+        "value": true
+       }
+      },
+      {
+       "ref": "sa.mortgage_interest",
+       "value": {
+        "cents": 0,
+        "kind": "money"
+       }
+      }
+     ],
+     "project_return": "completed",
+     "source": {
+      "id": "classm.f8960.2",
+      "kind": "fixture"
+     }
+    },
+    {
+     "candidate": {
+      "input": "sa.mortgage_over_limit",
+      "kind": "unknown",
+      "reason": "no input supplied for sa.mortgage_over_limit"
+     },
+     "candidate_operands": [
+      {
+       "ref": "sa.h_mortgage_limited",
+       "value": {
+        "input": "sa.mortgage_over_limit",
+        "kind": "unknown",
+        "reason": "no input supplied for sa.mortgage_over_limit"
+       }
+      }
+     ],
+     "instance": "sa",
+     "kind": "candidate-unknown",
+     "project": {
+      "cents": 0,
+      "kind": "money"
+     },
+     "project_operands": [
+      {
+       "ref": "sa.home_asked",
+       "value": {
+        "kind": "bool",
+        "value": true
+       }
+      },
+      {
+       "ref": "true",
+       "value": {
+        "kind": "bool",
+        "value": true
+       }
+      },
+      {
+       "ref": "sa.mortgage_interest",
+       "value": {
+        "cents": 0,
+        "kind": "money"
+       }
+      }
+     ],
+     "project_return": "completed",
+     "source": {
+      "id": "classm.f8995a.2",
+      "kind": "fixture"
+     }
+    },
+    {
+     "candidate": {
+      "input": "sa.mortgage_over_limit",
+      "kind": "unknown",
+      "reason": "no input supplied for sa.mortgage_over_limit"
+     },
+     "candidate_operands": [
+      {
+       "ref": "sa.h_mortgage_limited",
+       "value": {
+        "input": "sa.mortgage_over_limit",
+        "kind": "unknown",
+        "reason": "no input supplied for sa.mortgage_over_limit"
+       }
+      }
+     ],
+     "instance": "sa",
+     "kind": "candidate-unknown",
+     "project": {
+      "cents": 0,
+      "kind": "money"
+     },
+     "project_operands": [
+      {
+       "ref": "sa.home_asked",
+       "value": {
+        "kind": "bool",
+        "value": true
+       }
+      },
+      {
+       "ref": "true",
+       "value": {
+        "kind": "bool",
+        "value": true
+       }
+      },
+      {
+       "ref": "sa.mortgage_interest",
+       "value": {
+        "cents": 0,
+        "kind": "money"
+       }
+      }
+     ],
+     "project_return": "completed",
+     "source": {
+      "id": "classm.oi8z.2",
+      "kind": "fixture"
+     }
+    }
+   ],
+   "differ": 188,
+   "handle": "8a",
+   "in_scope": 4564,
+   "in_scope_agree": 4378,
+   "invalid": 0,
+   "kinds": {
+    "candidate-refuses": 2,
+    "candidate-unknown": 186
+   },
+   "kinds_by_return": {
+    "completed": {
+     "candidate-unknown": 17
+    },
+    "incomplete": {
+     "candidate-unknown": 80
+    },
+    "refused": {
+     "candidate-refuses": 2,
+     "candidate-unknown": 89
+    }
+   },
+   "open_at_triage": false,
+   "pass": "a9e1a8c8fc0e",
+   "project": "sa.line8a",
+   "shown_when": null,
+   "sources": {
+    "fixture": 2751,
+    "generated": 500,
+    "partial": 1315
+   },
+   "status": "DISAGREE",
+   "triage": "differs",
+   "witnesses": [
+    {
+     "candidate": {
+      "input": "sa.mortgage_over_limit",
+      "kind": "unknown",
+      "reason": "no input supplied for sa.mortgage_over_limit"
+     },
+     "candidate_operands": [
+      {
+       "ref": "sa.h_mortgage_limited",
+       "value": {
+        "input": "sa.mortgage_over_limit",
+        "kind": "unknown",
+        "reason": "no input supplied for sa.mortgage_over_limit"
+       }
+      }
+     ],
+     "instance": "sa",
+     "kind": "candidate-unknown",
+     "project": {
+      "cents": 0,
+      "kind": "money"
+     },
+     "project_operands": [
+      {
+       "ref": "sa.home_asked",
+       "value": {
+        "kind": "bool",
+        "value": true
+       }
+      },
+      {
+       "ref": "true",
+       "value": {
+        "kind": "bool",
+        "value": true
+       }
+      },
+      {
+       "ref": "sa.mortgage_interest",
+       "value": {
+        "cents": 0,
+        "kind": "money"
+       }
+      }
+     ],
+     "project_return": "completed",
+     "source": {
+      "id": "classm.f8960.2.deepseek",
+      "kind": "fixture"
+     }
+    },
+    {
+     "candidate": {
+      "input": "s3.mcc",
+      "kind": "unknown",
+      "reason": "no input supplied for s3.mcc"
+     },
+     "candidate_operands": [
+      {
+       "ref": "sa.h_mortgage_limited",
+       "value": {
+        "kind": "bool",
+        "value": false
+       }
+      },
+      {
+       "ref": "sa.h_mortgage_credit",
+       "value": {
+        "input": "s3.mcc",
+        "kind": "unknown",
+        "reason": "no input supplied for s3.mcc"
+       }
+      }
+     ],
+     "instance": "sa",
+     "kind": "candidate-unknown",
+     "project": {
+      "cents": 0,
+      "kind": "money"
+     },
+     "project_operands": [
+      {
+       "ref": "sa.home_asked",
+       "value": {
+        "kind": "bool",
+        "value": true
+       }
+      },
+      {
+       "ref": "true",
+       "value": {
+        "kind": "bool",
+        "value": true
+       }
+      },
+      {
+       "ref": "sa.mortgage_interest",
+       "value": {
+        "cents": 0,
+        "kind": "money"
+       }
+      }
+     ],
+     "project_return": "refused",
+     "source": {
+      "id": "classm.g28.2.deepseek",
+      "kind": "fixture"
+     }
+    },
+    {
+     "candidate": {
+      "input": "s3.mcc",
+      "kind": "unknown",
+      "reason": "no input supplied for s3.mcc"
+     },
+     "candidate_operands": [
+      {
+       "ref": "sa.h_mortgage_limited",
+       "value": {
+        "kind": "bool",
+        "value": false
+       }
+      },
+      {
+       "ref": "sa.h_mortgage_credit",
+       "value": {
+        "input": "s3.mcc",
+        "kind": "unknown",
+        "reason": "no input supplied for s3.mcc"
+       }
+      }
+     ],
+     "instance": "sa",
+     "kind": "candidate-unknown",
+     "project": {
+      "cents": 0,
+      "kind": "money"
+     },
+     "project_operands": [
+      {
+       "ref": "sa.home_asked",
+       "value": {
+        "kind": "bool",
+        "value": true
+       }
+      },
+      {
+       "ref": "true",
+       "value": {
+        "kind": "bool",
+        "value": true
+       }
+      },
+      {
+       "ref": "sa.mortgage_interest",
+       "value": {
+        "cents": 0,
+        "kind": "money"
+       }
+      }
+     ],
+     "project_return": "refused",
+     "source": {
+      "id": "classm.sd.3.deepseek",
+      "kind": "fixture"
+     }
+    },
+    {
+     "candidate": {
+      "input": "s3.mcc",
+      "kind": "unknown",
+      "reason": "no input supplied for s3.mcc"
+     },
+     "candidate_operands": [
+      {
+       "ref": "sa.h_mortgage_limited",
+       "value": {
+        "kind": "bool",
+        "value": false
+       }
+      },
+      {
+       "ref": "sa.h_mortgage_credit",
+       "value": {
+        "input": "s3.mcc",
+        "kind": "unknown",
+        "reason": "no input supplied for s3.mcc"
+       }
+      }
+     ],
+     "instance": "sa",
+     "kind": "candidate-unknown",
+     "project": {
+      "cents": 0,
+      "kind": "money"
+     },
+     "project_operands": [
+      {
+       "ref": "sa.home_asked",
+       "value": {
+        "kind": "bool",
+        "value": true
+       }
+      },
+      {
+       "ref": "true",
+       "value": {
+        "kind": "bool",
+        "value": true
+       }
+      },
+      {
+       "ref": "sa.mortgage_interest",
+       "value": {
+        "cents": 0,
+        "kind": "money"
+       }
+      }
+     ],
+     "project_return": "incomplete",
+     "source": {
+      "id": "classm.u1250.2.deepseek",
+      "kind": "fixture"
+     }
+    },
+    {
+     "candidate": {
+      "input": "s3.mcc",
+      "kind": "unknown",
+      "reason": "no input supplied for s3.mcc"
+     },
+     "candidate_operands": [
+      {
+       "ref": "sa.h_mortgage_limited",
+       "value": {
+        "kind": "bool",
+        "value": false
+       }
+      },
+      {
+       "ref": "sa.h_mortgage_credit",
+       "value": {
+        "input": "s3.mcc",
+        "kind": "unknown",
+        "reason": "no input supplied for s3.mcc"
+       }
+      }
+     ],
+     "instance": "sa",
+     "kind": "candidate-unknown",
+     "project": {
+      "cents": 0,
+      "kind": "money"
+     },
+     "project_operands": [
+      {
+       "ref": "sa.home_asked",
+       "value": {
+        "kind": "bool",
+        "value": true
+       }
+      },
+      {
+       "ref": "true",
+       "value": {
+        "kind": "bool",
+        "value": true
+       }
+      },
+      {
+       "ref": "sa.mortgage_interest",
+       "value": {
+        "cents": 0,
+        "kind": "money"
+       }
+      }
+     ],
+     "project_return": "refused",
+     "source": {
+      "id": "classm.clcw.4.deepseek",
+      "kind": "fixture"
+     }
+    },
+    {
+     "candidate": {
+      "input": "s3.mcc",
+      "kind": "unknown",
+      "reason": "no input supplied for s3.mcc"
+     },
+     "candidate_operands": [
+      {
+       "ref": "sa.h_mortgage_limited",
+       "value": {
+        "kind": "bool",
+        "value": false
+       }
+      },
+      {
+       "ref": "sa.h_mortgage_credit",
+       "value": {
+        "input": "s3.mcc",
+        "kind": "unknown",
+        "reason": "no input supplied for s3.mcc"
+       }
+      }
+     ],
+     "instance": "sa",
+     "kind": "candidate-unknown",
+     "project": {
+      "cents": 0,
+      "kind": "money"
+     },
+     "project_operands": [
+      {
+       "ref": "sa.home_asked",
+       "value": {
+        "kind": "bool",
+        "value": true
+       }
+      },
+      {
+       "ref": "true",
+       "value": {
+        "kind": "bool",
+        "value": true
+       }
+      },
+      {
+       "ref": "sa.mortgage_interest",
+       "value": {
+        "cents": 0,
+        "kind": "money"
+       }
+      }
+     ],
+     "project_return": "refused",
+     "source": {
+      "id": "classm.clcw_next_year.3.deepseek",
+      "kind": "fixture"
+     }
+    },
+    {
+     "candidate": {
+      "cite": null,
+      "form": "model-declared refusal",
+      "gate": "sa.h_mortgage_credit",
+      "kind": "refusal",
+      "remedy": "Outside candidate scope"
+     },
+     "candidate_operands": [
+      {
+       "ref": "sa.h_mortgage_limited",
+       "value": {
+        "kind": "bool",
+        "value": false
+       }
+      },
+      {
+       "ref": "sa.h_mortgage_credit",
+       "value": {
+        "kind": "bool",
+        "value": true
+       }
+      }
+     ],
+     "instance": "sa",
+     "kind": "candidate-refuses",
+     "project": {
+      "cents": 400000,
+      "kind": "money"
+     },
+     "project_operands": [
+      {
+       "ref": "sa.home_asked",
+       "value": {
+        "kind": "bool",
+        "value": true
+       }
+      },
+      {
+       "ref": "true",
+       "value": {
+        "kind": "bool",
+        "value": true
+       }
+      },
+      {
+       "ref": "sa.mortgage_interest",
+       "value": {
+        "cents": 400000,
+        "kind": "money"
+       }
+      }
+     ],
+     "project_return": "refused",
+     "source": {
+      "id": "redesign.credits.refuse.mcc",
+      "kind": "fixture"
+     }
+    },
+    {
+     "candidate": {
+      "cite": null,
+      "form": "model-declared refusal",
+      "gate": "sa.h_mortgage_limited",
+      "kind": "refusal",
+      "remedy": "Outside candidate scope"
+     },
+     "candidate_operands": [
+      {
+       "ref": "sa.h_mortgage_limited",
+       "value": {
+        "kind": "bool",
+        "value": true
+       }
+      }
+     ],
+     "instance": "sa",
+     "kind": "candidate-refuses",
+     "project": {
+      "cents": 1200000,
+      "kind": "money"
+     },
+     "project_operands": [
+      {
+       "ref": "sa.home_asked",
+       "value": {
+        "kind": "bool",
+        "value": true
+       }
+      },
+      {
+       "ref": "true",
+       "value": {
+        "kind": "bool",
+        "value": true
+       }
+      },
+      {
+       "ref": "sa.mortgage_interest",
+       "value": {
+        "cents": 1200000,
+        "kind": "money"
+       }
+      }
+     ],
+     "project_return": "refused",
+     "source": {
+      "id": "mint.sa.mortgage_limit.over_limit_1098_only",
+      "kind": "fixture"
+     }
+    }
+   ]
+  },
+  {
+   "absent": 0,
+   "agree": 3998,
+   "branches": {
+    "differing_choose_lines": 1,
+    "untaken": 1,
+    "untaken_examples": [
+     "candidate line6 alternative 0"
+    ]
+   },
+   "candidate": "sa.line6",
+   "candidate_shown_when": null,
+   "compared": 4570,
+   "completed_witnesses": [],
+   "differ": 572,
+   "handle": "6",
+   "in_scope": 4491,
+   "in_scope_agree": 3996,
+   "invalid": 0,
+   "kinds": {
+    "project-refuses": 77,
+    "project-unknown": 495
+   },
+   "kinds_by_return": {
+    "incomplete": {
+     "project-unknown": 363
+    },
+    "refused": {
+     "project-refuses": 77,
+     "project-unknown": 132
+    }
+   },
+   "open_at_triage": true,
+   "pass": "f7c58bd58590",
+   "project": "sa.line6",
+   "shown_when": null,
+   "sources": {
+    "fixture": 2751,
+    "generated": 500,
+    "partial": 1319
+   },
+   "status": "DISAGREE",
+   "triage": "differs",
+   "witnesses": [
+    {
+     "candidate": {
+      "cents": 0,
+      "kind": "money"
+     },
+     "candidate_operands": [
+      {
+       "ref": "sa.gst_paid",
+       "value": {
+        "kind": "bool",
+        "value": false
+       }
+      },
+      {
+       "ref": "sa.foreign_tax_noncreditable",
+       "value": {
+        "kind": "bool",
+        "value": false
+       }
+      },
+      {
+       "ref": "sa.foreign_tax_deduct",
+       "value": {
+        "kind": "bool",
+        "value": false
+       }
+      },
+      {
+       "ref": "true",
+       "value": {
+        "kind": "bool",
+        "value": true
+       }
+      },
+      {
+       "ref": "sa.foreign_tax_deduct",
+       "value": {
+        "kind": "bool",
+        "value": false
+       }
+      },
+      {
+       "ref": "true",
+       "value": {
+        "kind": "bool",
+        "value": true
+       }
+      },
+      {
+       "ref": "sa.h_zero",
+       "value": {
+        "cents": 0,
+        "kind": "money"
+       }
+      }
+     ],
+     "instance": "sa",
+     "kind": "project-unknown",
+     "project": {
+      "input": "div.any",
+      "kind": "unknown",
+      "reason": "no input supplied for div.any"
+     },
+     "project_operands": [
+      {
+       "ref": "sa.charity_limited_if_gifts",
+       "value": {
+        "kind": "bool",
+        "value": false
+       }
+      },
+      {
+       "ref": "sa.unsupported",
+       "value": {
+        "input": "div.any",
+        "kind": "unknown",
+        "reason": "no input supplied for div.any"
+       }
+      }
+     ],
+     "project_return": "incomplete",
+     "source": {
+      "id": "classm.f8889.4.deepseek",
+      "kind": "fixture"
+     }
+    },
+    {
+     "candidate": {
+      "cents": 0,
+      "kind": "money"
+     },
+     "candidate_operands": [
+      {
+       "ref": "sa.gst_paid",
+       "value": {
+        "kind": "bool",
+        "value": false
+       }
+      },
+      {
+       "ref": "sa.foreign_tax_noncreditable",
+       "value": {
+        "kind": "bool",
+        "value": false
+       }
+      },
+      {
+       "ref": "sa.foreign_tax_deduct",
+       "value": {
+        "kind": "bool",
+        "value": false
+       }
+      },
+      {
+       "ref": "true",
+       "value": {
+        "kind": "bool",
+        "value": true
+       }
+      },
+      {
+       "ref": "sa.foreign_tax_deduct",
+       "value": {
+        "kind": "bool",
+        "value": false
+       }
+      },
+      {
+       "ref": "true",
+       "value": {
+        "kind": "bool",
+        "value": true
+       }
+      },
+      {
+       "ref": "sa.h_zero",
+       "value": {
+        "cents": 0,
+        "kind": "money"
+       }
+      }
+     ],
+     "instance": "sa",
+     "kind": "project-refuses",
+     "project": {
+      "cite": {
+       "doc": "f1040sa",
+       "locator": "Schedule A (2025), lines 1\u201318"
+      },
+      "form": "Schedule A charitable limitation / carryover",
+      "gate": "sa.charity_limited_if_gifts",
+      "kind": "refusal",
+      "remedy": "Income-limited and carried-over charitable deductions are outside scope."
+     },
+     "project_operands": [
+      {
+       "ref": "sa.charity_limited_if_gifts",
+       "value": {
+        "kind": "bool",
+        "value": true
+       }
+      }
+     ],
+     "project_return": "refused",
+     "source": {
+      "id": "classm.f8889.5.deepseek",
+      "kind": "fixture"
+     }
+    },
+    {
+     "candidate": {
+      "cents": 0,
+      "kind": "money"
+     },
+     "candidate_operands": [
+      {
+       "ref": "sa.gst_paid",
+       "value": {
+        "kind": "bool",
+        "value": false
+       }
+      },
+      {
+       "ref": "sa.foreign_tax_noncreditable",
+       "value": {
+        "kind": "bool",
+        "value": false
+       }
+      },
+      {
+       "ref": "sa.foreign_tax_deduct",
+       "value": {
+        "kind": "bool",
+        "value": false
+       }
+      },
+      {
+       "ref": "true",
+       "value": {
+        "kind": "bool",
+        "value": true
+       }
+      },
+      {
+       "ref": "sa.foreign_tax_deduct",
+       "value": {
+        "kind": "bool",
+        "value": false
+       }
+      },
+      {
+       "ref": "true",
+       "value": {
+        "kind": "bool",
+        "value": true
+       }
+      },
+      {
+       "ref": "sa.h_zero",
+       "value": {
+        "cents": 0,
+        "kind": "money"
+       }
+      }
+     ],
+     "instance": "sa",
+     "kind": "project-refuses",
+     "project": {
+      "cite": {
+       "doc": "f1040sa",
+       "locator": "Schedule A (2025), lines 1\u201318"
+      },
+      "form": "Schedule A unsupported item",
+      "gate": "sa.unsupported",
+      "kind": "refusal",
+      "remedy": "Prepare the applicable deduction or limitation; only the listed Schedule A items are supported."
+     },
+     "project_operands": [
+      {
+       "ref": "sa.charity_limited_if_gifts",
+       "value": {
+        "kind": "bool",
+        "value": false
+       }
+      },
+      {
+       "ref": "sa.unsupported",
+       "value": {
+        "kind": "bool",
+        "value": true
+       }
+      }
+     ],
+     "project_return": "refused",
+     "source": {
+      "id": "classm.clcw.4.deepseek",
+      "kind": "fixture"
+     }
+    },
+    {
+     "candidate": {
+      "cents": 0,
+      "kind": "money"
+     },
+     "candidate_operands": [
+      {
+       "ref": "sa.gst_paid",
+       "value": {
+        "kind": "bool",
+        "value": false
+       }
+      },
+      {
+       "ref": "sa.foreign_tax_noncreditable",
+       "value": {
+        "kind": "bool",
+        "value": false
+       }
+      },
+      {
+       "ref": "sa.foreign_tax_deduct",
+       "value": {
+        "kind": "bool",
+        "value": false
+       }
+      },
+      {
+       "ref": "true",
+       "value": {
+        "kind": "bool",
+        "value": true
+       }
+      },
+      {
+       "ref": "sa.foreign_tax_deduct",
+       "value": {
+        "kind": "bool",
+        "value": false
+       }
+      },
+      {
+       "ref": "true",
+       "value": {
+        "kind": "bool",
+        "value": true
+       }
+      },
+      {
+       "ref": "sa.h_zero",
+       "value": {
+        "cents": 0,
+        "kind": "money"
+       }
+      }
+     ],
+     "instance": "sa",
+     "kind": "project-unknown",
+     "project": {
+      "input": "sa.home_owner",
+      "kind": "unknown",
+      "reason": "no input supplied for sa.home_owner"
+     },
+     "project_operands": [
+      {
+       "ref": "sa.charity_limited_if_gifts",
+       "value": {
+        "kind": "bool",
+        "value": false
+       }
+      },
+      {
+       "ref": "sa.unsupported",
+       "value": {
+        "input": "sa.home_owner",
+        "kind": "unknown",
+        "reason": "no input supplied for sa.home_owner"
+       }
+      }
+     ],
+     "project_return": "refused",
+     "source": {
+      "id": "classm.dependent.1.deepseek",
+      "kind": "fixture"
+     }
+    },
+    {
+     "candidate": {
+      "cents": 0,
+      "kind": "money"
+     },
+     "candidate_operands": [
+      {
+       "ref": "sa.gst_paid",
+       "value": {
+        "kind": "bool",
+        "value": false
+       }
+      },
+      {
+       "ref": "sa.foreign_tax_noncreditable",
+       "value": {
+        "kind": "bool",
+        "value": false
+       }
+      },
+      {
+       "ref": "sa.foreign_tax_deduct",
+       "value": {
+        "kind": "bool",
+        "value": false
+       }
+      },
+      {
+       "ref": "true",
+       "value": {
+        "kind": "bool",
+        "value": true
+       }
+      },
+      {
+       "ref": "sa.foreign_tax_deduct",
+       "value": {
+        "kind": "bool",
+        "value": false
+       }
+      },
+      {
+       "ref": "true",
+       "value": {
+        "kind": "bool",
+        "value": true
+       }
+      },
+      {
+       "ref": "sa.h_zero",
+       "value": {
+        "cents": 0,
+        "kind": "money"
+       }
+      }
+     ],
+     "instance": "sa",
+     "kind": "project-unknown",
+     "project": {
+      "input": "sa.home_owner",
+      "kind": "unknown",
+      "reason": "no input supplied for sa.home_owner"
+     },
+     "project_operands": [
+      {
+       "ref": "sa.charity_limited_if_gifts",
+       "value": {
+        "kind": "bool",
+        "value": false
+       }
+      },
+      {
+       "ref": "sa.unsupported",
+       "value": {
+        "input": "sa.home_owner",
+        "kind": "unknown",
+        "reason": "no input supplied for sa.home_owner"
+       }
+      }
+     ],
+     "project_return": "refused",
+     "source": {
+      "id": "classm.dependent.2.deepseek",
+      "kind": "fixture"
+     }
+    },
+    {
+     "candidate": {
+      "cents": 0,
+      "kind": "money"
+     },
+     "candidate_operands": [
+      {
+       "ref": "sa.gst_paid",
+       "value": {
+        "kind": "bool",
+        "value": false
+       }
+      },
+      {
+       "ref": "sa.foreign_tax_noncreditable",
+       "value": {
+        "kind": "bool",
+        "value": false
+       }
+      },
+      {
+       "ref": "sa.foreign_tax_deduct",
+       "value": {
+        "kind": "bool",
+        "value": false
+       }
+      },
+      {
+       "ref": "true",
+       "value": {
+        "kind": "bool",
+        "value": true
+       }
+      },
+      {
+       "ref": "sa.foreign_tax_deduct",
+       "value": {
+        "kind": "bool",
+        "value": false
+       }
+      },
+      {
+       "ref": "true",
+       "value": {
+        "kind": "bool",
+        "value": true
+       }
+      },
+      {
+       "ref": "sa.h_zero",
+       "value": {
+        "cents": 0,
+        "kind": "money"
+       }
+      }
+     ],
+     "instance": "sa",
+     "kind": "project-unknown",
+     "project": {
+      "input": "sa.home_owner",
+      "kind": "unknown",
+      "reason": "no input supplied for sa.home_owner"
+     },
+     "project_operands": [
+      {
+       "ref": "sa.charity_limited_if_gifts",
+       "value": {
+        "kind": "bool",
+        "value": false
+       }
+      },
+      {
+       "ref": "sa.unsupported",
+       "value": {
+        "input": "sa.home_owner",
+        "kind": "unknown",
+        "reason": "no input supplied for sa.home_owner"
+       }
+      }
+     ],
+     "project_return": "refused",
+     "source": {
+      "id": "classm.dependent.3.deepseek",
+      "kind": "fixture"
+     }
+    },
+    {
+     "candidate": {
+      "cents": 0,
+      "kind": "money"
+     },
+     "candidate_operands": [
+      {
+       "ref": "sa.gst_paid",
+       "value": {
+        "kind": "bool",
+        "value": false
+       }
+      },
+      {
+       "ref": "sa.foreign_tax_noncreditable",
+       "value": {
+        "kind": "bool",
+        "value": false
+       }
+      },
+      {
+       "ref": "sa.foreign_tax_deduct",
+       "value": {
+        "kind": "bool",
+        "value": false
+       }
+      },
+      {
+       "ref": "true",
+       "value": {
+        "kind": "bool",
+        "value": true
+       }
+      },
+      {
+       "ref": "sa.foreign_tax_deduct",
+       "value": {
+        "kind": "bool",
+        "value": false
+       }
+      },
+      {
+       "ref": "true",
+       "value": {
+        "kind": "bool",
+        "value": true
+       }
+      },
+      {
+       "ref": "sa.h_zero",
+       "value": {
+        "cents": 0,
+        "kind": "money"
+       }
+      }
+     ],
+     "instance": "sa",
+     "kind": "project-unknown",
+     "project": {
+      "input": "sa.home_owner",
+      "kind": "unknown",
+      "reason": "no input supplied for sa.home_owner"
+     },
+     "project_operands": [
+      {
+       "ref": "sa.charity_limited_if_gifts",
+       "value": {
+        "kind": "bool",
+        "value": false
+       }
+      },
+      {
+       "ref": "sa.unsupported",
+       "value": {
+        "input": "sa.home_owner",
+        "kind": "unknown",
+        "reason": "no input supplied for sa.home_owner"
+       }
+      }
+     ],
+     "project_return": "refused",
+     "source": {
+      "id": "classm.dependent.4.deepseek",
+      "kind": "fixture"
+     }
+    },
+    {
+     "candidate": {
+      "cents": 0,
+      "kind": "money"
+     },
+     "candidate_operands": [
+      {
+       "ref": "sa.gst_paid",
+       "value": {
+        "kind": "bool",
+        "value": false
+       }
+      },
+      {
+       "ref": "sa.foreign_tax_noncreditable",
+       "value": {
+        "kind": "bool",
+        "value": false
+       }
+      },
+      {
+       "ref": "sa.foreign_tax_deduct",
+       "value": {
+        "kind": "bool",
+        "value": false
+       }
+      },
+      {
+       "ref": "true",
+       "value": {
+        "kind": "bool",
+        "value": true
+       }
+      },
+      {
+       "ref": "sa.foreign_tax_deduct",
+       "value": {
+        "kind": "bool",
+        "value": false
+       }
+      },
+      {
+       "ref": "true",
+       "value": {
+        "kind": "bool",
+        "value": true
+       }
+      },
+      {
+       "ref": "sa.h_zero",
+       "value": {
+        "cents": 0,
+        "kind": "money"
+       }
+      }
+     ],
+     "instance": "sa",
+     "kind": "project-refuses",
+     "project": {
+      "cite": {
+       "doc": "i1040sca",
+       "locator": "p. 7, State and Local Tax Deduction Worksheet"
+      },
+      "form": "Schedule A SALT Worksheet / Forms 2555 and 4563",
+      "gate": "sa.excluded_income",
+      "kind": "refusal",
+      "remedy": "Excluded-income addbacks are outside scope."
+     },
+     "project_operands": [
+      {
+       "ref": "sa.charity_limited_if_gifts",
+       "value": {
+        "kind": "bool",
+        "value": false
+       }
+      },
+      {
+       "ref": "sa.unsupported",
+       "value": {
+        "kind": "bool",
+        "value": false
+       }
+      },
+      {
+       "ref": "sa.excluded_income",
+       "value": {
+        "kind": "bool",
+        "value": true
+       }
+      }
+     ],
+     "project_return": "refused",
+     "source": {
+      "id": "classm.eic.6.deepseek",
+      "kind": "fixture"
+     }
+    },
+    {
+     "candidate": {
+      "cents": 0,
+      "kind": "money"
+     },
+     "candidate_operands": [
+      {
+       "ref": "sa.gst_paid",
+       "value": {
+        "kind": "bool",
+        "value": false
+       }
+      },
+      {
+       "ref": "sa.foreign_tax_noncreditable",
+       "value": {
+        "kind": "bool",
+        "value": false
+       }
+      },
+      {
+       "ref": "sa.foreign_tax_deduct",
+       "value": {
+        "kind": "bool",
+        "value": false
+       }
+      },
+      {
+       "ref": "true",
+       "value": {
+        "kind": "bool",
+        "value": true
+       }
+      },
+      {
+       "ref": "sa.foreign_tax_deduct",
+       "value": {
+        "kind": "bool",
+        "value": false
+       }
+      },
+      {
+       "ref": "true",
+       "value": {
+        "kind": "bool",
+        "value": true
+       }
+      },
+      {
+       "ref": "sa.h_zero",
+       "value": {
+        "cents": 0,
+        "kind": "money"
+       }
+      }
+     ],
+     "instance": "sa",
+     "kind": "project-refuses",
+     "project": {
+      "cite": {
+       "doc": "f1040sa",
+       "locator": "Schedule A (2025), lines 1\u201318"
+      },
+      "form": "Schedule A unsupported item",
+      "gate": "sa.unsupported",
+      "kind": "refusal",
+      "remedy": "Prepare the applicable deduction or limitation; only the listed Schedule A items are supported."
+     },
+     "project_operands": [
+      {
+       "ref": "sa.charity_limited_if_gifts",
+       "value": {
+        "kind": "bool",
+        "value": false
+       }
+      },
+      {
+       "ref": "sa.unsupported",
+       "value": {
+        "kind": "bool",
+        "value": true
+       }
+      }
+     ],
+     "project_return": "refused",
+     "source": {
+      "id": "classm.eic.7.deepseek",
+      "kind": "fixture"
+     }
+    },
+    {
+     "candidate": {
+      "cents": 0,
+      "kind": "money"
+     },
+     "candidate_operands": [
+      {
+       "ref": "sa.gst_paid",
+       "value": {
+        "kind": "bool",
+        "value": false
+       }
+      },
+      {
+       "ref": "sa.foreign_tax_noncreditable",
+       "value": {
+        "kind": "bool",
+        "value": false
+       }
+      },
+      {
+       "ref": "sa.foreign_tax_deduct",
+       "value": {
+        "kind": "bool",
+        "value": false
+       }
+      },
+      {
+       "ref": "true",
+       "value": {
+        "kind": "bool",
+        "value": true
+       }
+      },
+      {
+       "ref": "sa.foreign_tax_deduct",
+       "value": {
+        "kind": "bool",
+        "value": false
+       }
+      },
+      {
+       "ref": "true",
+       "value": {
+        "kind": "bool",
+        "value": true
+       }
+      },
+      {
+       "ref": "sa.h_zero",
+       "value": {
+        "cents": 0,
+        "kind": "money"
+       }
+      }
+     ],
+     "instance": "sa",
+     "kind": "project-refuses",
+     "project": {
+      "cite": {
+       "doc": "i1040sca",
+       "locator": "p. 7, State and Local Tax Deduction Worksheet"
+      },
+      "form": "Schedule A SALT Worksheet / Forms 2555 and 4563",
+      "gate": "sa.excluded_income",
+      "kind": "refusal",
+      "remedy": "Excluded-income addbacks are outside scope."
+     },
+     "project_operands": [
+      {
+       "ref": "sa.charity_limited_if_gifts",
+       "value": {
+        "kind": "bool",
+        "value": false
+       }
+      },
+      {
+       "ref": "sa.unsupported",
+       "value": {
+        "kind": "bool",
+        "value": false
+       }
+      },
+      {
+       "ref": "sa.excluded_income",
+       "value": {
+        "kind": "bool",
+        "value": true
+       }
+      }
+     ],
+     "project_return": "refused",
+     "source": {
+      "id": "classm.f5329.3.deepseek",
+      "kind": "fixture"
+     }
+    },
+    {
+     "candidate": {
+      "cents": 0,
+      "kind": "money"
+     },
+     "candidate_operands": [
+      {
+       "ref": "sa.gst_paid",
+       "value": {
+        "kind": "bool",
+        "value": false
+       }
+      },
+      {
+       "ref": "sa.foreign_tax_noncreditable",
+       "value": {
+        "kind": "bool",
+        "value": false
+       }
+      },
+      {
+       "ref": "sa.foreign_tax_deduct",
+       "value": {
+        "kind": "bool",
+        "value": false
+       }
+      },
+      {
+       "ref": "true",
+       "value": {
+        "kind": "bool",
+        "value": true
+       }
+      },
+      {
+       "ref": "sa.foreign_tax_deduct",
+       "value": {
+        "kind": "bool",
+        "value": false
+       }
+      },
+      {
+       "ref": "true",
+       "value": {
+        "kind": "bool",
+        "value": true
+       }
+      },
+      {
+       "ref": "sa.h_zero",
+       "value": {
+        "cents": 0,
+        "kind": "money"
+       }
+      }
+     ],
+     "instance": "sa",
+     "kind": "project-unknown",
+     "project": {
+      "input": "sa.home_owner",
+      "kind": "unknown",
+      "reason": "no input supplied for sa.home_owner"
+     },
+     "project_operands": [
+      {
+       "ref": "sa.charity_limited_if_gifts",
+       "value": {
+        "kind": "bool",
+        "value": false
+       }
+      },
+      {
+       "ref": "sa.unsupported",
+       "value": {
+        "input": "sa.home_owner",
+        "kind": "unknown",
+        "reason": "no input supplied for sa.home_owner"
+       }
+      }
+     ],
+     "project_return": "refused",
+     "source": {
+      "id": "classm.dependent.5.deepseek",
+      "kind": "fixture"
+     }
+    },
+    {
+     "candidate": {
+      "cents": 0,
+      "kind": "money"
+     },
+     "candidate_operands": [
+      {
+       "ref": "sa.gst_paid",
+       "value": {
+        "kind": "bool",
+        "value": false
+       }
+      },
+      {
+       "ref": "sa.foreign_tax_noncreditable",
+       "value": {
+        "kind": "bool",
+        "value": false
+       }
+      },
+      {
+       "ref": "sa.foreign_tax_deduct",
+       "value": {
+        "kind": "bool",
+        "value": false
+       }
+      },
+      {
+       "ref": "true",
+       "value": {
+        "kind": "bool",
+        "value": true
+       }
+      },
+      {
+       "ref": "sa.foreign_tax_deduct",
+       "value": {
+        "kind": "bool",
+        "value": false
+       }
+      },
+      {
+       "ref": "true",
+       "value": {
+        "kind": "bool",
+        "value": true
+       }
+      },
+      {
+       "ref": "sa.h_zero",
+       "value": {
+        "cents": 0,
+        "kind": "money"
+       }
+      }
+     ],
+     "instance": "sa",
+     "kind": "project-refuses",
+     "project": {
+      "cite": {
+       "doc": "i1040sca",
+       "locator": "p. 7, State and Local Tax Deduction Worksheet"
+      },
+      "form": "Schedule A SALT Worksheet / Forms 2555 and 4563",
+      "gate": "sa.excluded_income",
+      "kind": "refusal",
+      "remedy": "Excluded-income addbacks are outside scope."
+     },
+     "project_operands": [
+      {
+       "ref": "sa.charity_limited_if_gifts",
+       "value": {
+        "kind": "bool",
+        "value": false
+       }
+      },
+      {
+       "ref": "sa.unsupported",
+       "value": {
+        "kind": "bool",
+        "value": false
+       }
+      },
+      {
+       "ref": "sa.excluded_income",
+       "value": {
+        "kind": "bool",
+        "value": true
+       }
+      }
+     ],
+     "project_return": "refused",
+     "source": {
+      "id": "classm.dcprov.1",
+      "kind": "fixture"
+     }
+    }
+   ]
+  },
+  {
+   "absent": 0,
+   "agree": 0,
+   "branches": {
+    "differing_choose_lines": 0,
+    "untaken": 0,
+    "untaken_examples": []
+   },
+   "candidate": "sa.dep_line2",
+   "candidate_shown_when": "sa.dependent",
+   "compared": 0,
+   "completed_witnesses": [
+    {
+     "candidate_error": "invalid candidate declaration",
+     "instance": "sa",
+     "kind": "candidate-invalid",
+     "project": {
+      "cents": 4636000,
+      "kind": "money"
+     },
+     "project_return": "completed",
+     "source": {
+      "id": "stage14.asset.hy_5yr",
+      "kind": "fixture"
+     }
+    },
+    {
+     "candidate_error": "invalid candidate declaration",
+     "instance": "sa",
+     "kind": "candidate-invalid",
+     "project": {
+      "cents": 4658583,
+      "kind": "money"
+     },
+     "project_return": "completed",
+     "source": {
+      "id": "stage14.asset.mq_7yr",
+      "kind": "fixture"
+     }
+    },
+    {
+     "candidate_error": "invalid candidate declaration",
+     "instance": "sa",
+     "kind": "candidate-invalid",
+     "project": {
+      "cents": 4480008,
+      "kind": "money"
+     },
+     "project_return": "completed",
+     "source": {
+      "id": "stage14.asset.mq_mixed",
+      "kind": "fixture"
+     }
+    },
+    {
+     "candidate_error": "invalid candidate declaration",
+     "instance": "sa",
+     "kind": "candidate-invalid",
+     "project": {
+      "cents": 4540397,
+      "kind": "money"
+     },
+     "project_return": "completed",
+     "source": {
+      "id": "stage14.asset.mq_not",
+      "kind": "fixture"
+     }
+    },
+    {
+     "candidate_error": "invalid candidate declaration",
+     "instance": "sa",
+     "kind": "candidate-invalid",
+     "project": {
+      "cents": 2833056,
+      "kind": "money"
+     },
+     "project_return": "completed",
+     "source": {
+      "id": "stage14.asset.bonus_100",
+      "kind": "fixture"
+     }
+    },
+    {
+     "candidate_error": "invalid candidate declaration",
+     "instance": "sa",
+     "kind": "candidate-invalid",
+     "project": {
+      "cents": 2833056,
+      "kind": "money"
+     },
+     "project_return": "completed",
+     "source": {
+      "id": "mut.asset.prior_bonus_assets.this_year_ignored",
+      "kind": "fixture"
+     }
+    }
+   ],
+   "differ": 0,
+   "handle": "2 (sa.dep_line2)",
+   "in_scope": 0,
+   "in_scope_agree": 0,
+   "invalid": 4545,
+   "kinds": {
+    "candidate-invalid": 4545
+   },
+   "kinds_by_return": {
+    "completed": {
+     "candidate-invalid": 1782
+    },
+    "incomplete": {
+     "candidate-invalid": 1242
+    },
+    "refused": {
+     "candidate-invalid": 1521
+    }
+   },
+   "open_at_triage": false,
+   "pass": "8d1c7332dffb",
+   "project": "sa.dep_line2",
+   "shown_when": null,
+   "sources": {},
+   "status": "DISAGREE",
+   "triage": "candidate invalid",
+   "witnesses": [
+    {
+     "candidate_error": "invalid candidate declaration",
+     "instance": "sa",
+     "kind": "candidate-invalid",
+     "project": {
+      "cents": 4636000,
+      "kind": "money"
+     },
+     "project_return": "completed",
+     "source": {
+      "id": "stage14.asset.hy_5yr",
+      "kind": "fixture"
+     }
+    },
+    {
+     "candidate_error": "invalid candidate declaration",
+     "instance": "sa",
+     "kind": "candidate-invalid",
+     "project": {
+      "cents": 4658583,
+      "kind": "money"
+     },
+     "project_return": "completed",
+     "source": {
+      "id": "stage14.asset.mq_7yr",
+      "kind": "fixture"
+     }
+    },
+    {
+     "candidate_error": "invalid candidate declaration",
+     "instance": "sa",
+     "kind": "candidate-invalid",
+     "project": {
+      "cents": 4480008,
+      "kind": "money"
+     },
+     "project_return": "completed",
+     "source": {
+      "id": "stage14.asset.mq_mixed",
+      "kind": "fixture"
+     }
+    },
+    {
+     "candidate_error": "invalid candidate declaration",
+     "instance": "sa",
+     "kind": "candidate-invalid",
+     "project": {
+      "cents": 4540397,
+      "kind": "money"
+     },
+     "project_return": "completed",
+     "source": {
+      "id": "stage14.asset.mq_not",
+      "kind": "fixture"
+     }
+    },
+    {
+     "candidate_error": "invalid candidate declaration",
+     "instance": "sa",
+     "kind": "candidate-invalid",
+     "project": {
+      "cents": 2833056,
+      "kind": "money"
+     },
+     "project_return": "completed",
+     "source": {
+      "id": "stage14.asset.bonus_100",
+      "kind": "fixture"
+     }
+    },
+    {
+     "candidate_error": "invalid candidate declaration",
+     "instance": "sa",
+     "kind": "candidate-invalid",
+     "project": {
+      "cents": 2833056,
+      "kind": "money"
+     },
+     "project_return": "completed",
+     "source": {
+      "id": "mut.asset.prior_bonus_assets.this_year_ignored",
+      "kind": "fixture"
+     }
+    }
+   ]
+  },
+  {
+   "absent": 0,
+   "agree": 46,
+   "branches": {
+    "differing_choose_lines": 0,
+    "untaken": 0,
+    "untaken_examples": []
+   },
+   "candidate": "sa.dep_line3",
+   "candidate_shown_when": "sa.dependent",
+   "compared": 4545,
+   "completed_witnesses": [
+    {
+     "candidate": {
+      "kind": "hidden"
+     },
+     "candidate_operands": [
+      {
+       "ref": "#sa.standard_base",
+       "value": {
+        "cents": 1575000,
+        "kind": "money"
+       }
+      }
+     ],
+     "instance": "sa",
+     "kind": "candidate-hides-shown",
+     "project": {
+      "cents": 1575000,
+      "kind": "money"
+     },
+     "project_operands": [
+      {
+       "ref": "sa.standardbase",
+       "value": {
+        "cents": 1575000,
+        "kind": "money"
+       }
+      }
+     ],
+     "project_return": "completed",
+     "source": {
+      "id": "stage14.asset.hy_5yr",
+      "kind": "fixture"
+     }
+    },
+    {
+     "candidate": {
+      "kind": "hidden"
+     },
+     "candidate_operands": [
+      {
+       "ref": "#sa.standard_base",
+       "value": {
+        "cents": 1575000,
+        "kind": "money"
+       }
+      }
+     ],
+     "instance": "sa",
+     "kind": "candidate-hides-shown",
+     "project": {
+      "cents": 1575000,
+      "kind": "money"
+     },
+     "project_operands": [
+      {
+       "ref": "sa.standardbase",
+       "value": {
+        "cents": 1575000,
+        "kind": "money"
+       }
+      }
+     ],
+     "project_return": "completed",
+     "source": {
+      "id": "stage14.asset.mq_7yr",
+      "kind": "fixture"
+     }
+    },
+    {
+     "candidate": {
+      "kind": "hidden"
+     },
+     "candidate_operands": [
+      {
+       "ref": "#sa.standard_base",
+       "value": {
+        "cents": 1575000,
+        "kind": "money"
+       }
+      }
+     ],
+     "instance": "sa",
+     "kind": "candidate-hides-shown",
+     "project": {
+      "cents": 1575000,
+      "kind": "money"
+     },
+     "project_operands": [
+      {
+       "ref": "sa.standardbase",
+       "value": {
+        "cents": 1575000,
+        "kind": "money"
+       }
+      }
+     ],
+     "project_return": "completed",
+     "source": {
+      "id": "stage14.asset.mq_mixed",
+      "kind": "fixture"
+     }
+    },
+    {
+     "candidate": {
+      "kind": "hidden"
+     },
+     "candidate_operands": [
+      {
+       "ref": "#sa.standard_base",
+       "value": {
+        "cents": 1575000,
+        "kind": "money"
+       }
+      }
+     ],
+     "instance": "sa",
+     "kind": "candidate-hides-shown",
+     "project": {
+      "cents": 1575000,
+      "kind": "money"
+     },
+     "project_operands": [
+      {
+       "ref": "sa.standardbase",
+       "value": {
+        "cents": 1575000,
+        "kind": "money"
+       }
+      }
+     ],
+     "project_return": "completed",
+     "source": {
+      "id": "stage14.asset.mq_not",
+      "kind": "fixture"
+     }
+    },
+    {
+     "candidate": {
+      "kind": "hidden"
+     },
+     "candidate_operands": [
+      {
+       "ref": "#sa.standard_base",
+       "value": {
+        "cents": 1575000,
+        "kind": "money"
+       }
+      }
+     ],
+     "instance": "sa",
+     "kind": "candidate-hides-shown",
+     "project": {
+      "cents": 1575000,
+      "kind": "money"
+     },
+     "project_operands": [
+      {
+       "ref": "sa.standardbase",
+       "value": {
+        "cents": 1575000,
+        "kind": "money"
+       }
+      }
+     ],
+     "project_return": "completed",
+     "source": {
+      "id": "stage14.asset.bonus_100",
+      "kind": "fixture"
+     }
+    },
+    {
+     "candidate": {
+      "kind": "hidden"
+     },
+     "candidate_operands": [
+      {
+       "ref": "#sa.standard_base",
+       "value": {
+        "cents": 1575000,
+        "kind": "money"
+       }
+      }
+     ],
+     "instance": "sa",
+     "kind": "candidate-hides-shown",
+     "project": {
+      "cents": 1575000,
+      "kind": "money"
+     },
+     "project_operands": [
+      {
+       "ref": "sa.standardbase",
+       "value": {
+        "cents": 1575000,
+        "kind": "money"
+       }
+      }
+     ],
+     "project_return": "completed",
+     "source": {
+      "id": "mut.asset.prior_bonus_assets.this_year_ignored",
+      "kind": "fixture"
+     }
+    },
+    {
+     "candidate": {
+      "kind": "unknown"
+     },
+     "candidate_operands": [
+      {
+       "ref": "#sa.standard_base",
+       "value": {
+        "cents": 1575000,
+        "kind": "money"
+       }
+      }
+     ],
+     "instance": "sa",
+     "kind": "candidate-unknown",
+     "project": {
+      "cents": 1575000,
+      "kind": "money"
+     },
+     "project_operands": [
+      {
+       "ref": "sa.standardbase",
+       "value": {
+        "cents": 1575000,
+        "kind": "money"
+       }
+      }
+     ],
+     "project_return": "completed",
+     "source": {
+      "id": "classm.f1040.8.deepseek",
+      "kind": "fixture"
+     }
+    },
+    {
+     "candidate": {
+      "kind": "unknown"
+     },
+     "candidate_operands": [
+      {
+       "ref": "#sa.standard_base",
+       "value": {
+        "cents": 1575000,
+        "kind": "money"
+       }
+      }
+     ],
+     "instance": "sa",
+     "kind": "candidate-unknown",
+     "project": {
+      "cents": 1575000,
+      "kind": "money"
+     },
+     "project_operands": [
+      {
+       "ref": "sa.standardbase",
+       "value": {
+        "cents": 1575000,
+        "kind": "money"
+       }
+      }
+     ],
+     "project_return": "completed",
+     "source": {
+      "id": "classm.f1040.9",
+      "kind": "fixture"
+     }
+    },
+    {
+     "candidate": {
+      "kind": "unknown"
+     },
+     "candidate_operands": [
+      {
+       "ref": "#sa.standard_base",
+       "value": {
+        "cents": 1575000,
+        "kind": "money"
+       }
+      }
+     ],
+     "instance": "sa",
+     "kind": "candidate-unknown",
+     "project": {
+      "cents": 1575000,
+      "kind": "money"
+     },
+     "project_operands": [
+      {
+       "ref": "sa.standardbase",
+       "value": {
+        "cents": 1575000,
+        "kind": "money"
+       }
+      }
+     ],
+     "project_return": "completed",
+     "source": {
+      "id": "classm.sa.5",
+      "kind": "fixture"
+     }
+    },
+    {
+     "candidate": {
+      "kind": "unknown"
+     },
+     "candidate_operands": [
+      {
+       "ref": "#sa.standard_base",
+       "value": {
+        "cents": 1575000,
+        "kind": "money"
+       }
+      }
+     ],
+     "instance": "sa",
+     "kind": "candidate-unknown",
+     "project": {
+      "cents": 1575000,
+      "kind": "money"
+     },
+     "project_operands": [
+      {
+       "ref": "sa.standardbase",
+       "value": {
+        "cents": 1575000,
+        "kind": "money"
+       }
+      }
+     ],
+     "project_return": "completed",
+     "source": {
+      "base": "classm.f1040.8.deepseek",
+      "kind": "partial",
+      "withheld": "sa.elect_itemize"
+     }
+    }
+   ],
+   "differ": 4499,
+   "handle": "3 (sa.dep_line3)",
+   "in_scope": 4545,
+   "in_scope_agree": 46,
+   "invalid": 0,
+   "kinds": {
+    "candidate-hides-shown": 4415,
+    "candidate-unknown": 82,
+    "project-unknown": 2
+   },
+   "kinds_by_return": {
+    "completed": {
+     "candidate-hides-shown": 1757,
+     "candidate-unknown": 4
+    },
+    "incomplete": {
+     "candidate-hides-shown": 1178,
+     "candidate-unknown": 57,
+     "project-unknown": 1
+    },
+    "refused": {
+     "candidate-hides-shown": 1480,
+     "candidate-unknown": 21,
+     "project-unknown": 1
+    }
+   },
+   "open_at_triage": false,
+   "pass": "8d1c7332dffb",
+   "project": "sa.dep_line3",
+   "shown_when": null,
+   "sources": {
+    "fixture": 2751,
+    "generated": 500,
+    "partial": 1294
+   },
+   "status": "DISAGREE",
+   "triage": "differs",
+   "witnesses": [
+    {
+     "candidate": {
+      "kind": "hidden"
+     },
+     "candidate_operands": [
+      {
+       "ref": "#sa.standard_base",
+       "value": {
+        "cents": 1575000,
+        "kind": "money"
+       }
+      }
+     ],
+     "instance": "sa",
+     "kind": "candidate-hides-shown",
+     "project": {
+      "cents": 1575000,
+      "kind": "money"
+     },
+     "project_operands": [
+      {
+       "ref": "sa.standardbase",
+       "value": {
+        "cents": 1575000,
+        "kind": "money"
+       }
+      }
+     ],
+     "project_return": "completed",
+     "source": {
+      "id": "stage14.asset.hy_5yr",
+      "kind": "fixture"
+     }
+    },
+    {
+     "candidate": {
+      "kind": "hidden"
+     },
+     "candidate_operands": [
+      {
+       "ref": "#sa.standard_base",
+       "value": {
+        "cents": 1575000,
+        "kind": "money"
+       }
+      }
+     ],
+     "instance": "sa",
+     "kind": "candidate-hides-shown",
+     "project": {
+      "cents": 1575000,
+      "kind": "money"
+     },
+     "project_operands": [
+      {
+       "ref": "sa.standardbase",
+       "value": {
+        "cents": 1575000,
+        "kind": "money"
+       }
+      }
+     ],
+     "project_return": "completed",
+     "source": {
+      "id": "stage14.asset.mq_7yr",
+      "kind": "fixture"
+     }
+    },
+    {
+     "candidate": {
+      "kind": "hidden"
+     },
+     "candidate_operands": [
+      {
+       "ref": "#sa.standard_base",
+       "value": {
+        "cents": 1575000,
+        "kind": "money"
+       }
+      }
+     ],
+     "instance": "sa",
+     "kind": "candidate-hides-shown",
+     "project": {
+      "cents": 1575000,
+      "kind": "money"
+     },
+     "project_operands": [
+      {
+       "ref": "sa.standardbase",
+       "value": {
+        "cents": 1575000,
+        "kind": "money"
+       }
+      }
+     ],
+     "project_return": "completed",
+     "source": {
+      "id": "stage14.asset.mq_mixed",
+      "kind": "fixture"
+     }
+    },
+    {
+     "candidate": {
+      "kind": "hidden"
+     },
+     "candidate_operands": [
+      {
+       "ref": "#sa.standard_base",
+       "value": {
+        "cents": 1575000,
+        "kind": "money"
+       }
+      }
+     ],
+     "instance": "sa",
+     "kind": "candidate-hides-shown",
+     "project": {
+      "cents": 1575000,
+      "kind": "money"
+     },
+     "project_operands": [
+      {
+       "ref": "sa.standardbase",
+       "value": {
+        "cents": 1575000,
+        "kind": "money"
+       }
+      }
+     ],
+     "project_return": "completed",
+     "source": {
+      "id": "stage14.asset.mq_not",
+      "kind": "fixture"
+     }
+    },
+    {
+     "candidate": {
+      "kind": "hidden"
+     },
+     "candidate_operands": [
+      {
+       "ref": "#sa.standard_base",
+       "value": {
+        "cents": 1575000,
+        "kind": "money"
+       }
+      }
+     ],
+     "instance": "sa",
+     "kind": "candidate-hides-shown",
+     "project": {
+      "cents": 1575000,
+      "kind": "money"
+     },
+     "project_operands": [
+      {
+       "ref": "sa.standardbase",
+       "value": {
+        "cents": 1575000,
+        "kind": "money"
+       }
+      }
+     ],
+     "project_return": "completed",
+     "source": {
+      "id": "stage14.asset.bonus_100",
+      "kind": "fixture"
+     }
+    },
+    {
+     "candidate": {
+      "kind": "hidden"
+     },
+     "candidate_operands": [
+      {
+       "ref": "#sa.standard_base",
+       "value": {
+        "cents": 1575000,
+        "kind": "money"
+       }
+      }
+     ],
+     "instance": "sa",
+     "kind": "candidate-hides-shown",
+     "project": {
+      "cents": 1575000,
+      "kind": "money"
+     },
+     "project_operands": [
+      {
+       "ref": "sa.standardbase",
+       "value": {
+        "cents": 1575000,
+        "kind": "money"
+       }
+      }
+     ],
+     "project_return": "completed",
+     "source": {
+      "id": "mut.asset.prior_bonus_assets.this_year_ignored",
+      "kind": "fixture"
+     }
+    },
+    {
+     "candidate": {
+      "kind": "unknown"
+     },
+     "candidate_operands": [
+      {
+       "ref": "#sa.standard_base",
+       "value": {
+        "cents": 1575000,
+        "kind": "money"
+       }
+      }
+     ],
+     "instance": "sa",
+     "kind": "candidate-unknown",
+     "project": {
+      "cents": 1575000,
+      "kind": "money"
+     },
+     "project_operands": [
+      {
+       "ref": "sa.standardbase",
+       "value": {
+        "cents": 1575000,
+        "kind": "money"
+       }
+      }
+     ],
+     "project_return": "incomplete",
+     "source": {
+      "id": "classm.f8889.2.deepseek",
+      "kind": "fixture"
+     }
+    },
+    {
+     "candidate": {
+      "kind": "unknown"
+     },
+     "candidate_operands": [
+      {
+       "ref": "#sa.standard_base",
+       "value": {
+        "cents": 1575000,
+        "kind": "money"
+       }
+      }
+     ],
+     "instance": "sa",
+     "kind": "candidate-unknown",
+     "project": {
+      "cents": 1575000,
+      "kind": "money"
+     },
+     "project_operands": [
+      {
+       "ref": "sa.standardbase",
+       "value": {
+        "cents": 1575000,
+        "kind": "money"
+       }
+      }
+     ],
+     "project_return": "completed",
+     "source": {
+      "id": "classm.f1040.8.deepseek",
+      "kind": "fixture"
+     }
+    },
+    {
+     "candidate": {
+      "kind": "unknown"
+     },
+     "candidate_operands": [
+      {
+       "ref": "#sa.standard_base",
+       "value": {
+        "cents": 1575000,
+        "kind": "money"
+       }
+      }
+     ],
+     "instance": "sa",
+     "kind": "candidate-unknown",
+     "project": {
+      "cents": 1575000,
+      "kind": "money"
+     },
+     "project_operands": [
+      {
+       "ref": "sa.standardbase",
+       "value": {
+        "cents": 1575000,
+        "kind": "money"
+       }
+      }
+     ],
+     "project_return": "incomplete",
+     "source": {
+      "id": "classm.sa.4.deepseek",
+      "kind": "fixture"
+     }
+    },
+    {
+     "candidate": {
+      "kind": "unknown"
+     },
+     "candidate_operands": [
+      {
+       "ref": "#sa.standard_base",
+       "value": {
+        "cents": 2362500,
+        "kind": "money"
+       }
+      }
+     ],
+     "instance": "sa",
+     "kind": "candidate-unknown",
+     "project": {
+      "cents": 2362500,
+      "kind": "money"
+     },
+     "project_operands": [
+      {
+       "ref": "sa.standardbase",
+       "value": {
+        "cents": 2362500,
+        "kind": "money"
+       }
+      }
+     ],
+     "project_return": "refused",
+     "source": {
+      "id": "classm.asset.2",
+      "kind": "fixture"
+     }
+    },
+    {
+     "candidate": {
+      "kind": "unknown"
+     },
+     "candidate_operands": [
+      {
+       "ref": "#sa.standard_base",
+       "value": {
+        "cents": 1575000,
+        "kind": "money"
+       }
+      }
+     ],
+     "instance": "sa",
+     "kind": "candidate-unknown",
+     "project": {
+      "cents": 1575000,
+      "kind": "money"
+     },
+     "project_operands": [
+      {
+       "ref": "sa.standardbase",
+       "value": {
+        "cents": 1575000,
+        "kind": "money"
+       }
+      }
+     ],
+     "project_return": "refused",
+     "source": {
+      "id": "classm.s179.4",
+      "kind": "fixture"
+     }
+    },
+    {
+     "candidate": {
+      "kind": "unknown"
+     },
+     "candidate_operands": [
+      {
+       "ref": "#sa.standard_base",
+       "value": {
+        "cents": 3150000,
+        "kind": "money"
+       }
+      }
+     ],
+     "instance": "sa",
+     "kind": "candidate-unknown",
+     "project": {
+      "cents": 3150000,
+      "kind": "money"
+     },
+     "project_operands": [
+      {
+       "ref": "sa.standardbase",
+       "value": {
+        "cents": 3150000,
+        "kind": "money"
+       }
+      }
+     ],
+     "project_return": "incomplete",
+     "source": {
+      "id": "classm.sli.3",
+      "kind": "fixture"
+     }
+    },
+    {
+     "candidate": {
+      "kind": "hidden"
+     },
+     "candidate_operands": [
+      {
+       "ref": "#sa.standard_base",
+       "value": {
+        "kind": "unknown",
+        "reason": "filing status not supplied for status-keyed parameter"
+       }
+      }
+     ],
+     "instance": "sa",
+     "kind": "project-unknown",
+     "project": {
+      "kind": "unknown",
+      "reason": "filing status not supplied for status-keyed parameter"
+     },
+     "project_operands": [
+      {
+       "ref": "sa.standardbase",
+       "value": {
+        "kind": "unknown",
+        "reason": "filing status not supplied for status-keyed parameter"
+       }
+      }
+     ],
+     "project_return": "refused",
+     "source": {
+      "id": "stage21.choose.eic_limit_status_unanswered",
+      "kind": "fixture"
+     }
+    },
+    {
+     "candidate": {
+      "kind": "hidden"
+     },
+     "candidate_operands": [
+      {
+       "ref": "#sa.standard_base",
+       "value": {
+        "kind": "unknown",
+        "reason": "filing status not supplied for status-keyed parameter"
+       }
+      }
+     ],
+     "instance": "sa",
+     "kind": "project-unknown",
+     "project": {
+      "kind": "unknown",
+      "reason": "filing status not supplied for status-keyed parameter"
+     },
+     "project_operands": [
+      {
+       "ref": "sa.standardbase",
+       "value": {
+        "kind": "unknown",
+        "reason": "filing status not supplied for status-keyed parameter"
+       }
+      }
+     ],
+     "project_return": "incomplete",
+     "source": {
+      "id": "mutation.t2.sd.line7a_gain_no_status",
+      "kind": "fixture"
+     }
+    }
+   ]
+  },
+  {
+   "absent": 0,
+   "agree": 0,
+   "branches": {
+    "differing_choose_lines": 0,
+    "untaken": 0,
+    "untaken_examples": []
+   },
+   "candidate": "sa.dep_line4a",
+   "candidate_shown_when": "sa.dependent",
+   "compared": 0,
+   "completed_witnesses": [
+    {
+     "candidate_error": "invalid candidate declaration",
+     "instance": "sa",
+     "kind": "candidate-invalid",
+     "project": {
+      "cents": 1575000,
+      "kind": "money"
+     },
+     "project_return": "completed",
+     "source": {
+      "id": "stage14.asset.hy_5yr",
+      "kind": "fixture"
+     }
+    },
+    {
+     "candidate_error": "invalid candidate declaration",
+     "instance": "sa",
+     "kind": "candidate-invalid",
+     "project": {
+      "cents": 1575000,
+      "kind": "money"
+     },
+     "project_return": "completed",
+     "source": {
+      "id": "stage14.asset.mq_7yr",
+      "kind": "fixture"
+     }
+    },
+    {
+     "candidate_error": "invalid candidate declaration",
+     "instance": "sa",
+     "kind": "candidate-invalid",
+     "project": {
+      "cents": 1575000,
+      "kind": "money"
+     },
+     "project_return": "completed",
+     "source": {
+      "id": "stage14.asset.mq_mixed",
+      "kind": "fixture"
+     }
+    },
+    {
+     "candidate_error": "invalid candidate declaration",
+     "instance": "sa",
+     "kind": "candidate-invalid",
+     "project": {
+      "cents": 1575000,
+      "kind": "money"
+     },
+     "project_return": "completed",
+     "source": {
+      "id": "stage14.asset.mq_not",
+      "kind": "fixture"
+     }
+    },
+    {
+     "candidate_error": "invalid candidate declaration",
+     "instance": "sa",
+     "kind": "candidate-invalid",
+     "project": {
+      "cents": 1575000,
+      "kind": "money"
+     },
+     "project_return": "completed",
+     "source": {
+      "id": "stage14.asset.bonus_100",
+      "kind": "fixture"
+     }
+    },
+    {
+     "candidate_error": "invalid candidate declaration",
+     "instance": "sa",
+     "kind": "candidate-invalid",
+     "project": {
+      "cents": 1575000,
+      "kind": "money"
+     },
+     "project_return": "completed",
+     "source": {
+      "id": "mut.asset.prior_bonus_assets.this_year_ignored",
+      "kind": "fixture"
+     }
+    }
+   ],
+   "differ": 0,
+   "handle": "4a",
+   "in_scope": 0,
+   "in_scope_agree": 0,
+   "invalid": 4545,
+   "kinds": {
+    "candidate-invalid": 4545
+   },
+   "kinds_by_return": {
+    "completed": {
+     "candidate-invalid": 1782
+    },
+    "incomplete": {
+     "candidate-invalid": 1242
+    },
+    "refused": {
+     "candidate-invalid": 1521
+    }
+   },
+   "open_at_triage": false,
+   "pass": "8d1c7332dffb",
+   "project": "sa.dep_line4a",
+   "shown_when": null,
+   "sources": {},
+   "status": "DISAGREE",
+   "triage": "candidate invalid",
+   "witnesses": [
+    {
+     "candidate_error": "invalid candidate declaration",
+     "instance": "sa",
+     "kind": "candidate-invalid",
+     "project": {
+      "cents": 1575000,
+      "kind": "money"
+     },
+     "project_return": "completed",
+     "source": {
+      "id": "stage14.asset.hy_5yr",
+      "kind": "fixture"
+     }
+    },
+    {
+     "candidate_error": "invalid candidate declaration",
+     "instance": "sa",
+     "kind": "candidate-invalid",
+     "project": {
+      "cents": 1575000,
+      "kind": "money"
+     },
+     "project_return": "completed",
+     "source": {
+      "id": "stage14.asset.mq_7yr",
+      "kind": "fixture"
+     }
+    },
+    {
+     "candidate_error": "invalid candidate declaration",
+     "instance": "sa",
+     "kind": "candidate-invalid",
+     "project": {
+      "cents": 1575000,
+      "kind": "money"
+     },
+     "project_return": "completed",
+     "source": {
+      "id": "stage14.asset.mq_mixed",
+      "kind": "fixture"
+     }
+    },
+    {
+     "candidate_error": "invalid candidate declaration",
+     "instance": "sa",
+     "kind": "candidate-invalid",
+     "project": {
+      "cents": 1575000,
+      "kind": "money"
+     },
+     "project_return": "completed",
+     "source": {
+      "id": "stage14.asset.mq_not",
+      "kind": "fixture"
+     }
+    },
+    {
+     "candidate_error": "invalid candidate declaration",
+     "instance": "sa",
+     "kind": "candidate-invalid",
+     "project": {
+      "cents": 1575000,
+      "kind": "money"
+     },
+     "project_return": "completed",
+     "source": {
+      "id": "stage14.asset.bonus_100",
+      "kind": "fixture"
+     }
+    },
+    {
+     "candidate_error": "invalid candidate declaration",
+     "instance": "sa",
+     "kind": "candidate-invalid",
+     "project": {
+      "cents": 1575000,
+      "kind": "money"
+     },
+     "project_return": "completed",
+     "source": {
+      "id": "mut.asset.prior_bonus_assets.this_year_ignored",
+      "kind": "fixture"
+     }
+    }
+   ]
+  },
+  {
+   "absent": 0,
+   "agree": 4365,
+   "branches": {
+    "differing_choose_lines": 1,
+    "untaken": 0,
+    "untaken_examples": []
+   },
+   "candidate": "sa.dep_line4b",
+   "candidate_shown_when": "sa.h_dep_show4b",
+   "compared": 4545,
+   "completed_witnesses": [
+    {
+     "candidate": {
+      "kind": "hidden"
+     },
+     "candidate_operands": [
+      {
+       "ref": "sa.h_extra_total",
+       "value": {
+        "input": "sa.spouse_extra",
+        "kind": "unknown",
+        "reason": "no input supplied for sa.spouse_extra"
+       }
+      }
+     ],
+     "instance": "sa",
+     "kind": "candidate-hides-shown",
+     "project": {
+      "cents": 160000,
+      "kind": "money"
+     },
+     "project_operands": [
+      {
+       "ref": "sa.extra_age65",
+       "value": {
+        "cents": 160000,
+        "kind": "money"
+       }
+      },
+      {
+       "ref": "sa.extra_blind",
+       "value": {
+        "cents": 0,
+        "kind": "money"
+       }
+      }
+     ],
+     "project_return": "completed",
+     "source": {
+      "id": "classm.f8960.1.deepseek",
+      "kind": "fixture"
+     }
+    },
+    {
+     "candidate": {
+      "kind": "hidden"
+     },
+     "candidate_operands": [
+      {
+       "ref": "sa.h_extra_total",
+       "value": {
+        "input": "sa.spouse_extra",
+        "kind": "unknown",
+        "reason": "no input supplied for sa.spouse_extra"
+       }
+      }
+     ],
+     "instance": "sa",
+     "kind": "candidate-hides-shown",
+     "project": {
+      "cents": 160000,
+      "kind": "money"
+     },
+     "project_operands": [
+      {
+       "ref": "sa.extra_age65",
+       "value": {
+        "cents": 160000,
+        "kind": "money"
+       }
+      },
+      {
+       "ref": "sa.extra_blind",
+       "value": {
+        "cents": 0,
+        "kind": "money"
+       }
+      }
+     ],
+     "project_return": "completed",
+     "source": {
+      "id": "classm.sa.1.deepseek",
+      "kind": "fixture"
+     }
+    },
+    {
+     "candidate": {
+      "kind": "hidden"
+     },
+     "candidate_operands": [
+      {
+       "ref": "sa.h_extra_total",
+       "value": {
+        "input": "sa.spouse_extra",
+        "kind": "unknown",
+        "reason": "no input supplied for sa.spouse_extra"
+       }
+      }
+     ],
+     "instance": "sa",
+     "kind": "candidate-hides-shown",
+     "project": {
+      "cents": 200000,
+      "kind": "money"
+     },
+     "project_operands": [
+      {
+       "ref": "sa.extra_age65",
+       "value": {
+        "cents": 200000,
+        "kind": "money"
+       }
+      },
+      {
+       "ref": "sa.extra_blind",
+       "value": {
+        "cents": 0,
+        "kind": "money"
+       }
+      }
+     ],
+     "project_return": "completed",
+     "source": {
+      "id": "classm.s1a.3",
+      "kind": "fixture"
+     }
+    },
+    {
+     "candidate": {
+      "kind": "hidden"
+     },
+     "candidate_operands": [
+      {
+       "ref": "sa.h_extra_total",
+       "value": {
+        "cents": 160000,
+        "kind": "money"
+       }
+      }
+     ],
+     "instance": "sa",
+     "kind": "candidate-hides-shown",
+     "project": {
+      "cents": 160000,
+      "kind": "money"
+     },
+     "project_operands": [
+      {
+       "ref": "sa.extra_age65",
+       "value": {
+        "cents": 160000,
+        "kind": "money"
+       }
+      },
+      {
+       "ref": "sa.extra_blind",
+       "value": {
+        "cents": 0,
+        "kind": "money"
+       }
+      }
+     ],
+     "project_return": "completed",
+     "source": {
+      "id": "classm.s1a.4",
+      "kind": "fixture"
+     }
+    },
+    {
+     "candidate": {
+      "kind": "hidden"
+     },
+     "candidate_operands": [
+      {
+       "ref": "sa.h_extra_total",
+       "value": {
+        "input": "sa.spouse_extra",
+        "kind": "unknown",
+        "reason": "no input supplied for sa.spouse_extra"
+       }
+      }
+     ],
+     "instance": "sa",
+     "kind": "candidate-hides-shown",
+     "project": {
+      "cents": 320000,
+      "kind": "money"
+     },
+     "project_operands": [
+      {
+       "ref": "sa.extra_age65",
+       "value": {
+        "cents": 320000,
+        "kind": "money"
+       }
+      },
+      {
+       "ref": "sa.extra_blind",
+       "value": {
+        "cents": 0,
+        "kind": "money"
+       }
+      }
+     ],
+     "project_return": "completed",
+     "source": {
+      "id": "classm.s1a.7",
+      "kind": "fixture"
+     }
+    },
+    {
+     "candidate": {
+      "kind": "hidden"
+     },
+     "candidate_operands": [
+      {
+       "ref": "sa.h_extra_total",
+       "value": {
+        "input": "sa.spouse_extra",
+        "kind": "unknown",
+        "reason": "no input supplied for sa.spouse_extra"
+       }
+      }
+     ],
+     "instance": "sa",
+     "kind": "candidate-hides-shown",
+     "project": {
+      "cents": 200000,
+      "kind": "money"
+     },
+     "project_operands": [
+      {
+       "ref": "sa.extra_age65",
+       "value": {
+        "cents": 200000,
+        "kind": "money"
+       }
+      },
+      {
+       "ref": "sa.extra_blind",
+       "value": {
+        "cents": 0,
+        "kind": "money"
+       }
+      }
+     ],
+     "project_return": "completed",
+     "source": {
+      "id": "classm.s1a.9",
+      "kind": "fixture"
+     }
+    },
+    {
+     "candidate": {
+      "kind": "unknown"
+     },
+     "candidate_operands": [
+      {
+       "ref": "sa.h_extra_total",
+       "value": {
+        "input": "sa.spouse_extra",
+        "kind": "unknown",
+        "reason": "no input supplied for sa.spouse_extra"
+       }
+      }
+     ],
+     "instance": "sa",
+     "kind": "candidate-unknown",
+     "project": {
+      "cents": 0,
+      "kind": "money"
+     },
+     "project_operands": [
+      {
+       "ref": "sa.extra_age65",
+       "value": {
+        "cents": 0,
+        "kind": "money"
+       }
+      },
+      {
+       "ref": "sa.extra_blind",
+       "value": {
+        "cents": 0,
+        "kind": "money"
+       }
+      }
+     ],
+     "project_return": "completed",
+     "source": {
+      "id": "classm.sa.5",
+      "kind": "fixture"
+     }
+    }
+   ],
+   "differ": 180,
+   "handle": "4b",
+   "in_scope": 4542,
+   "in_scope_agree": 4365,
+   "invalid": 0,
+   "kinds": {
+    "candidate-hides-shown": 145,
+    "candidate-refuses": 3,
+    "candidate-unknown": 19,
+    "project-unknown": 13
+   },
+   "kinds_by_return": {
+    "completed": {
+     "candidate-hides-shown": 42,
+     "candidate-unknown": 1
+    },
+    "incomplete": {
+     "candidate-hides-shown": 16,
+     "candidate-refuses": 1,
+     "candidate-unknown": 16,
+     "project-unknown": 2
+    },
+    "refused": {
+     "candidate-hides-shown": 87,
+     "candidate-refuses": 2,
+     "candidate-unknown": 2,
+     "project-unknown": 11
+    }
+   },
+   "open_at_triage": false,
+   "pass": "8d1c7332dffb",
+   "project": "sa.dep_line4b",
+   "shown_when": null,
+   "sources": {
+    "fixture": 2751,
+    "generated": 500,
+    "partial": 1294
+   },
+   "status": "DISAGREE",
+   "triage": "differs",
+   "witnesses": [
+    {
+     "candidate": {
+      "kind": "hidden"
+     },
+     "candidate_operands": [
+      {
+       "ref": "sa.h_extra_total",
+       "value": {
+        "cents": 320000,
+        "kind": "money"
+       }
+      }
+     ],
+     "instance": "sa",
+     "kind": "candidate-hides-shown",
+     "project": {
+      "cents": 320000,
+      "kind": "money"
+     },
+     "project_operands": [
+      {
+       "ref": "sa.extra_age65",
+       "value": {
+        "cents": 320000,
+        "kind": "money"
+       }
+      },
+      {
+       "ref": "sa.extra_blind",
+       "value": {
+        "cents": 0,
+        "kind": "money"
+       }
+      }
+     ],
+     "project_return": "refused",
+     "source": {
+      "id": "classm.w2.1.deepseek",
+      "kind": "fixture"
+     }
+    },
+    {
+     "candidate": {
+      "kind": "hidden"
+     },
+     "candidate_operands": [
+      {
+       "ref": "sa.h_extra_total",
+       "value": {
+        "input": "sa.spouse_extra",
+        "kind": "unknown",
+        "reason": "no input supplied for sa.spouse_extra"
+       }
+      }
+     ],
+     "instance": "sa",
+     "kind": "project-unknown",
+     "project": {
+      "input": "person[spouse].blind",
+      "kind": "unknown",
+      "lowerBound": 0,
+      "reason": "no input supplied for person[spouse].blind"
+     },
+     "project_operands": [
+      {
+       "ref": "sa.extra_age65",
+       "value": {
+        "cents": 0,
+        "kind": "money"
+       }
+      },
+      {
+       "ref": "sa.extra_blind",
+       "value": {
+        "input": "person[spouse].blind",
+        "kind": "unknown",
+        "lowerBound": 0,
+        "reason": "no input supplied for person[spouse].blind"
+       }
+      }
+     ],
+     "project_return": "refused",
+     "source": {
+      "id": "classm.f8889.3.deepseek",
+      "kind": "fixture"
+     }
+    },
+    {
+     "candidate": {
+      "kind": "hidden"
+     },
+     "candidate_operands": [
+      {
+       "ref": "sa.h_extra_total",
+       "value": {
+        "input": "sa.spouse_extra",
+        "kind": "unknown",
+        "reason": "no input supplied for sa.spouse_extra"
+       }
+      }
+     ],
+     "instance": "sa",
+     "kind": "candidate-hides-shown",
+     "project": {
+      "cents": 160000,
+      "kind": "money"
+     },
+     "project_operands": [
+      {
+       "ref": "sa.extra_age65",
+       "value": {
+        "cents": 160000,
+        "kind": "money"
+       }
+      },
+      {
+       "ref": "sa.extra_blind",
+       "value": {
+        "cents": 0,
+        "kind": "money"
+       }
+      }
+     ],
+     "project_return": "completed",
+     "source": {
+      "id": "classm.f8960.1.deepseek",
+      "kind": "fixture"
+     }
+    },
+    {
+     "candidate": {
+      "kind": "hidden"
+     },
+     "candidate_operands": [
+      {
+       "ref": "sa.h_extra_total",
+       "value": {
+        "cents": 200000,
+        "kind": "money"
+       }
+      }
+     ],
+     "instance": "sa",
+     "kind": "candidate-hides-shown",
+     "project": {
+      "cents": 200000,
+      "kind": "money"
+     },
+     "project_operands": [
+      {
+       "ref": "sa.extra_age65",
+       "value": {
+        "cents": 200000,
+        "kind": "money"
+       }
+      },
+      {
+       "ref": "sa.extra_blind",
+       "value": {
+        "cents": 0,
+        "kind": "money"
+       }
+      }
+     ],
+     "project_return": "incomplete",
+     "source": {
+      "id": "classm.sd.2.deepseek",
+      "kind": "fixture"
+     }
+    },
+    {
+     "candidate": {
+      "kind": "hidden"
+     },
+     "candidate_operands": [
+      {
+       "ref": "sa.h_extra_total",
+       "value": {
+        "cents": 200000,
+        "kind": "money"
+       }
+      }
+     ],
+     "instance": "sa",
+     "kind": "candidate-hides-shown",
+     "project": {
+      "cents": 200000,
+      "kind": "money"
+     },
+     "project_operands": [
+      {
+       "ref": "sa.extra_age65",
+       "value": {
+        "cents": 0,
+        "kind": "money"
+       }
+      },
+      {
+       "ref": "sa.extra_blind",
+       "value": {
+        "cents": 200000,
+        "kind": "money"
+       }
+      }
+     ],
+     "project_return": "refused",
+     "source": {
+      "id": "classm.clcw.4.deepseek",
+      "kind": "fixture"
+     }
+    },
+    {
+     "candidate": {
+      "kind": "hidden"
+     },
+     "candidate_operands": [
+      {
+       "ref": "sa.h_extra_total",
+       "value": {
+        "cents": 200000,
+        "kind": "money"
+       }
+      }
+     ],
+     "instance": "sa",
+     "kind": "candidate-hides-shown",
+     "project": {
+      "cents": 200000,
+      "kind": "money"
+     },
+     "project_operands": [
+      {
+       "ref": "sa.extra_age65",
+       "value": {
+        "cents": 0,
+        "kind": "money"
+       }
+      },
+      {
+       "ref": "sa.extra_blind",
+       "value": {
+        "cents": 200000,
+        "kind": "money"
+       }
+      }
+     ],
+     "project_return": "refused",
+     "source": {
+      "id": "classm.eic.7.deepseek",
+      "kind": "fixture"
+     }
+    },
+    {
+     "candidate": {
+      "kind": "hidden"
+     },
+     "candidate_operands": [
+      {
+       "ref": "sa.h_extra_total",
+       "value": {
+        "input": "sa.spouse_extra",
+        "kind": "unknown",
+        "reason": "no input supplied for sa.spouse_extra"
+       }
+      }
+     ],
+     "instance": "sa",
+     "kind": "candidate-hides-shown",
+     "project": {
+      "cents": 160000,
+      "kind": "money"
+     },
+     "project_operands": [
+      {
+       "ref": "sa.extra_age65",
+       "value": {
+        "cents": 160000,
+        "kind": "money"
+       }
+      },
+      {
+       "ref": "sa.extra_blind",
+       "value": {
+        "cents": 0,
+        "kind": "money"
+       }
+      }
+     ],
+     "project_return": "completed",
+     "source": {
+      "id": "classm.sa.1.deepseek",
+      "kind": "fixture"
+     }
+    },
+    {
+     "candidate": {
+      "kind": "unknown"
+     },
+     "candidate_operands": [
+      {
+       "ref": "sa.h_extra_total",
+       "value": {
+        "input": "sa.spouse_extra",
+        "kind": "unknown",
+        "reason": "no input supplied for sa.spouse_extra"
+       }
+      }
+     ],
+     "instance": "sa",
+     "kind": "candidate-unknown",
+     "project": {
+      "cents": 0,
+      "kind": "money"
+     },
+     "project_operands": [
+      {
+       "ref": "sa.extra_age65",
+       "value": {
+        "cents": 0,
+        "kind": "money"
+       }
+      },
+      {
+       "ref": "sa.extra_blind",
+       "value": {
+        "cents": 0,
+        "kind": "money"
+       }
+      }
+     ],
+     "project_return": "incomplete",
+     "source": {
+      "id": "classm.sa.4.deepseek",
+      "kind": "fixture"
+     }
+    },
+    {
+     "candidate": {
+      "kind": "hidden"
+     },
+     "candidate_operands": [
+      {
+       "ref": "sa.h_extra_total",
+       "value": {
+        "input": "sa.spouse_extra",
+        "kind": "unknown",
+        "reason": "no input supplied for sa.spouse_extra"
+       }
+      }
+     ],
+     "instance": "sa",
+     "kind": "project-unknown",
+     "project": {
+      "input": "person[taxpayer].blind",
+      "kind": "unknown",
+      "lowerBound": 0,
+      "reason": "no input supplied for person[taxpayer].blind"
+     },
+     "project_operands": [
+      {
+       "ref": "sa.extra_age65",
+       "value": {
+        "cents": 0,
+        "kind": "money"
+       }
+      },
+      {
+       "ref": "sa.extra_blind",
+       "value": {
+        "input": "person[taxpayer].blind",
+        "kind": "unknown",
+        "lowerBound": 0,
+        "reason": "no input supplied for person[taxpayer].blind"
+       }
+      }
+     ],
+     "project_return": "refused",
+     "source": {
+      "id": "classm.dependent.5.deepseek",
+      "kind": "fixture"
+     }
+    },
+    {
+     "candidate": {
+      "kind": "hidden"
+     },
+     "candidate_operands": [
+      {
+       "ref": "sa.h_extra_total",
+       "value": {
+        "input": "sa.spouse_extra",
+        "kind": "unknown",
+        "reason": "no input supplied for sa.spouse_extra"
+       }
+      }
+     ],
+     "instance": "sa",
+     "kind": "project-unknown",
+     "project": {
+      "input": "person[taxpayer].blind",
+      "kind": "unknown",
+      "lowerBound": 0,
+      "reason": "no input supplied for person[taxpayer].blind"
+     },
+     "project_operands": [
+      {
+       "ref": "sa.extra_age65",
+       "value": {
+        "cents": 0,
+        "kind": "money"
+       }
+      },
+      {
+       "ref": "sa.extra_blind",
+       "value": {
+        "input": "person[taxpayer].blind",
+        "kind": "unknown",
+        "lowerBound": 0,
+        "reason": "no input supplied for person[taxpayer].blind"
+       }
+      }
+     ],
+     "project_return": "refused",
+     "source": {
+      "id": "classm.s179.3",
+      "kind": "fixture"
+     }
+    },
+    {
+     "candidate": {
+      "kind": "unknown"
+     },
+     "candidate_operands": [
+      {
+       "ref": "sa.h_extra_total",
+       "value": {
+        "input": "sa.spouse_extra",
+        "kind": "unknown",
+        "reason": "no input supplied for sa.spouse_extra"
+       }
+      }
+     ],
+     "instance": "sa",
+     "kind": "candidate-unknown",
+     "project": {
+      "cents": 0,
+      "kind": "money"
+     },
+     "project_operands": [
+      {
+       "ref": "sa.extra_age65",
+       "value": {
+        "cents": 0,
+        "kind": "money"
+       }
+      },
+      {
+       "ref": "sa.extra_blind",
+       "value": {
+        "cents": 0,
+        "kind": "money"
+       }
+      }
+     ],
+     "project_return": "completed",
+     "source": {
+      "id": "classm.sa.5",
+      "kind": "fixture"
+     }
+    },
+    {
+     "candidate": {
+      "kind": "hidden"
+     },
+     "candidate_operands": [
+      {
+       "ref": "sa.h_extra_total",
+       "value": {
+        "kind": "unknown",
+        "reason": "filing status not supplied for status-keyed parameter"
+       }
+      }
+     ],
+     "instance": "sa",
+     "kind": "project-unknown",
+     "project": {
+      "kind": "unknown",
+      "reason": "filing status not supplied for status-keyed parameter"
+     },
+     "project_operands": [
+      {
+       "ref": "sa.extra_age65",
+       "value": {
+        "kind": "unknown",
+        "reason": "filing status not supplied for status-keyed parameter"
+       }
+      },
+      {
+       "ref": "sa.extra_blind",
+       "value": {
+        "kind": "unknown",
+        "reason": "filing status not supplied for status-keyed parameter"
+       }
+      }
+     ],
+     "project_return": "refused",
+     "source": {
+      "id": "stage21.choose.eic_limit_status_unanswered",
+      "kind": "fixture"
+     }
+    },
+    {
+     "candidate": {
+      "kind": "hidden"
+     },
+     "candidate_operands": [
+      {
+       "ref": "sa.h_extra_total",
+       "value": {
+        "input": "person[taxpayer].birth_year",
+        "kind": "unknown",
+        "lowerBound": 0,
+        "reason": "no input supplied for person[taxpayer].birth_year"
+       }
+      }
+     ],
+     "instance": "sa",
+     "kind": "project-unknown",
+     "project": {
+      "input": "person[taxpayer].birth_year",
+      "kind": "unknown",
+      "lowerBound": 0,
+      "reason": "no input supplied for person[taxpayer].birth_year"
+     },
+     "project_operands": [
+      {
+       "ref": "sa.extra_age65",
+       "value": {
+        "input": "person[taxpayer].birth_year",
+        "kind": "unknown",
+        "lowerBound": 0,
+        "reason": "no input supplied for person[taxpayer].birth_year"
+       }
+      },
+      {
+       "ref": "sa.extra_blind",
+       "value": {
+        "cents": 0,
+        "kind": "money"
+       }
+      }
+     ],
+     "project_return": "incomplete",
+     "source": {
+      "id": "redesign.hsa.testing_kept_age_unanswered",
+      "kind": "fixture"
+     }
+    },
+    {
+     "candidate": {
+      "kind": "hidden"
+     },
+     "candidate_operands": [
+      {
+       "ref": "sa.h_extra_total",
+       "value": {
+        "kind": "unknown",
+        "reason": "filing status not supplied for status-keyed parameter"
+       }
+      }
+     ],
+     "instance": "sa",
+     "kind": "project-unknown",
+     "project": {
+      "kind": "unknown",
+      "reason": "filing status not supplied for status-keyed parameter"
+     },
+     "project_operands": [
+      {
+       "ref": "sa.extra_age65",
+       "value": {
+        "kind": "unknown",
+        "reason": "filing status not supplied for status-keyed parameter"
+       }
+      },
+      {
+       "ref": "sa.extra_blind",
+       "value": {
+        "kind": "unknown",
+        "reason": "filing status not supplied for status-keyed parameter"
+       }
+      }
+     ],
+     "project_return": "incomplete",
+     "source": {
+      "id": "mutation.t2.sd.line7a_gain_no_status",
+      "kind": "fixture"
+     }
+    },
+    {
+     "candidate": {
+      "kind": "refusal"
+     },
+     "candidate_operands": [
+      {
+       "ref": "sa.h_extra_total",
+       "value": {
+        "cite": null,
+        "form": "model-declared refusal",
+        "gate": "sa.spouse_extra",
+        "kind": "refusal",
+        "remedy": "Outside candidate scope"
+       }
+      }
+     ],
+     "instance": "sa",
+     "kind": "candidate-refuses",
+     "project": {
+      "cents": 0,
+      "kind": "money"
+     },
+     "project_operands": [
+      {
+       "ref": "sa.extra_age65",
+       "value": {
+        "cents": 0,
+        "kind": "money"
+       }
+      },
+      {
+       "ref": "sa.extra_blind",
+       "value": {
+        "cents": 0,
+        "kind": "money"
+       }
+      }
+     ],
+     "project_return": "refused",
+     "source": {
+      "index": 297,
+      "kind": "generated",
+      "seed": 20261026
+     }
+    },
+    {
+     "candidate": {
+      "kind": "unknown"
+     },
+     "candidate_operands": [
+      {
+       "ref": "sa.h_extra_total",
+       "value": {
+        "input": "sa.spouse_extra",
+        "kind": "unknown",
+        "reason": "no input supplied for sa.spouse_extra"
+       }
+      }
+     ],
+     "instance": "sa",
+     "kind": "candidate-unknown",
+     "project": {
+      "cents": 0,
+      "kind": "money"
+     },
+     "project_operands": [
+      {
+       "ref": "sa.extra_age65",
+       "value": {
+        "cents": 0,
+        "kind": "money"
+       }
+      },
+      {
+       "ref": "sa.extra_blind",
+       "value": {
+        "cents": 0,
+        "kind": "money"
+       }
+      }
+     ],
+     "project_return": "incomplete",
+     "source": {
+      "base": "classm.f2441.3.deepseek",
+      "kind": "partial",
+      "withheld": "sa.dependent"
+     }
+    },
+    {
+     "candidate": {
+      "kind": "unknown"
+     },
+     "candidate_operands": [
+      {
+       "ref": "sa.h_extra_total",
+       "value": {
+        "cents": 320000,
+        "kind": "money"
+       }
+      }
+     ],
+     "instance": "sa",
+     "kind": "candidate-unknown",
+     "project": {
+      "cents": 320000,
+      "kind": "money"
+     },
+     "project_operands": [
+      {
+       "ref": "sa.extra_age65",
+       "value": {
+        "cents": 320000,
+        "kind": "money"
+       }
+      },
+      {
+       "ref": "sa.extra_blind",
+       "value": {
+        "cents": 0,
+        "kind": "money"
+       }
+      }
+     ],
+     "project_return": "refused",
+     "source": {
+      "base": "classm.w2.1.deepseek",
+      "kind": "partial",
+      "withheld": "sa.dependent"
+     }
+    },
+    {
+     "candidate": {
+      "kind": "unknown"
+     },
+     "candidate_operands": [
+      {
+       "ref": "sa.h_extra_total",
+       "value": {
+        "input": "sa.spouse_extra",
+        "kind": "unknown",
+        "reason": "no input supplied for sa.spouse_extra"
+       }
+      }
+     ],
+     "instance": "sa",
+     "kind": "candidate-unknown",
+     "project": {
+      "cents": 0,
+      "kind": "money"
+     },
+     "project_operands": [
+      {
+       "ref": "sa.extra_age65",
+       "value": {
+        "cents": 0,
+        "kind": "money"
+       }
+      },
+      {
+       "ref": "sa.extra_blind",
+       "value": {
+        "cents": 0,
+        "kind": "money"
+       }
+      }
+     ],
+     "project_return": "incomplete",
+     "source": {
+      "base": "classm.f8889.4.deepseek",
+      "kind": "partial",
+      "withheld": "sa.dependent"
+     }
+    },
+    {
+     "candidate": {
+      "kind": "refusal"
+     },
+     "candidate_operands": [
+      {
+       "ref": "sa.h_extra_total",
+       "value": {
+        "cite": null,
+        "form": "model-declared refusal",
+        "gate": "sa.spouse_extra",
+        "kind": "refusal",
+        "remedy": "Outside candidate scope"
+       }
+      }
+     ],
+     "instance": "sa",
+     "kind": "candidate-refuses",
+     "project": {
+      "cents": 0,
+      "kind": "money"
+     },
+     "project_operands": [
+      {
+       "ref": "sa.extra_age65",
+       "value": {
+        "cents": 0,
+        "kind": "money"
+       }
+      },
+      {
+       "ref": "sa.extra_blind",
+       "value": {
+        "cents": 0,
+        "kind": "money"
+       }
+      }
+     ],
+     "project_return": "incomplete",
+     "source": {
+      "base": "classm.clcw.2.deepseek",
+      "kind": "partial",
+      "withheld": "sa.dependent"
+     }
+    },
+    {
+     "candidate": {
+      "kind": "refusal"
+     },
+     "candidate_operands": [
+      {
+       "ref": "sa.h_extra_total",
+       "value": {
+        "cite": null,
+        "form": "model-declared refusal",
+        "gate": "sa.spouse_extra",
+        "kind": "refusal",
+        "remedy": "Outside candidate scope"
+       }
+      }
+     ],
+     "instance": "sa",
+     "kind": "candidate-refuses",
+     "project": {
+      "cents": 0,
+      "kind": "money"
+     },
+     "project_operands": [
+      {
+       "ref": "sa.extra_age65",
+       "value": {
+        "cents": 0,
+        "kind": "money"
+       }
+      },
+      {
+       "ref": "sa.extra_blind",
+       "value": {
+        "cents": 0,
+        "kind": "money"
+       }
+      }
+     ],
+     "project_return": "refused",
+     "source": {
+      "base": "classm.clcw_next_year.3.deepseek",
+      "kind": "partial",
+      "withheld": "sa.dependent"
+     }
+    },
+    {
+     "candidate": {
+      "kind": "unknown"
+     },
+     "candidate_operands": [
+      {
+       "ref": "sa.h_extra_total",
+       "value": {
+        "input": "sa.spouse_extra",
+        "kind": "unknown",
+        "reason": "no input supplied for sa.spouse_extra"
+       }
+      }
+     ],
+     "instance": "sa",
+     "kind": "candidate-unknown",
+     "project": {
+      "cents": 0,
+      "kind": "money"
+     },
+     "project_operands": [
+      {
+       "ref": "sa.extra_age65",
+       "value": {
+        "cents": 0,
+        "kind": "money"
+       }
+      },
+      {
+       "ref": "sa.extra_blind",
+       "value": {
+        "cents": 0,
+        "kind": "money"
+       }
+      }
+     ],
+     "project_return": "refused",
+     "source": {
+      "base": "classm.dependent.3.deepseek",
+      "kind": "partial",
+      "withheld": "sa.dependent"
+     }
+    }
+   ]
+  },
+  {
+   "absent": 0,
+   "agree": 0,
+   "branches": {
+    "differing_choose_lines": 0,
+    "untaken": 0,
+    "untaken_examples": []
+   },
+   "candidate": "sa.dep_line4c",
+   "candidate_shown_when": "sa.h_dep_show4b",
+   "compared": 0,
+   "completed_witnesses": [
+    {
+     "candidate_error": "invalid candidate declaration",
+     "instance": "sa",
+     "kind": "candidate-invalid",
+     "project": {
+      "cents": 1575000,
+      "kind": "money"
+     },
+     "project_return": "completed",
+     "source": {
+      "id": "stage14.asset.hy_5yr",
+      "kind": "fixture"
+     }
+    },
+    {
+     "candidate_error": "invalid candidate declaration",
+     "instance": "sa",
+     "kind": "candidate-invalid",
+     "project": {
+      "cents": 1575000,
+      "kind": "money"
+     },
+     "project_return": "completed",
+     "source": {
+      "id": "stage14.asset.mq_7yr",
+      "kind": "fixture"
+     }
+    },
+    {
+     "candidate_error": "invalid candidate declaration",
+     "instance": "sa",
+     "kind": "candidate-invalid",
+     "project": {
+      "cents": 1575000,
+      "kind": "money"
+     },
+     "project_return": "completed",
+     "source": {
+      "id": "stage14.asset.mq_mixed",
+      "kind": "fixture"
+     }
+    },
+    {
+     "candidate_error": "invalid candidate declaration",
+     "instance": "sa",
+     "kind": "candidate-invalid",
+     "project": {
+      "cents": 1575000,
+      "kind": "money"
+     },
+     "project_return": "completed",
+     "source": {
+      "id": "stage14.asset.mq_not",
+      "kind": "fixture"
+     }
+    },
+    {
+     "candidate_error": "invalid candidate declaration",
+     "instance": "sa",
+     "kind": "candidate-invalid",
+     "project": {
+      "cents": 1575000,
+      "kind": "money"
+     },
+     "project_return": "completed",
+     "source": {
+      "id": "stage14.asset.bonus_100",
+      "kind": "fixture"
+     }
+    },
+    {
+     "candidate_error": "invalid candidate declaration",
+     "instance": "sa",
+     "kind": "candidate-invalid",
+     "project": {
+      "cents": 1575000,
+      "kind": "money"
+     },
+     "project_return": "completed",
+     "source": {
+      "id": "mut.asset.prior_bonus_assets.this_year_ignored",
+      "kind": "fixture"
+     }
+    }
+   ],
+   "differ": 0,
+   "handle": "4c",
+   "in_scope": 0,
+   "in_scope_agree": 0,
+   "invalid": 4545,
+   "kinds": {
+    "candidate-invalid": 4545
+   },
+   "kinds_by_return": {
+    "completed": {
+     "candidate-invalid": 1782
+    },
+    "incomplete": {
+     "candidate-invalid": 1242
+    },
+    "refused": {
+     "candidate-invalid": 1521
+    }
+   },
+   "open_at_triage": false,
+   "pass": "8d1c7332dffb",
+   "project": "sa.dep_line4c",
+   "shown_when": null,
+   "sources": {},
+   "status": "DISAGREE",
+   "triage": "candidate invalid",
+   "witnesses": [
+    {
+     "candidate_error": "invalid candidate declaration",
+     "instance": "sa",
+     "kind": "candidate-invalid",
+     "project": {
+      "cents": 1575000,
+      "kind": "money"
+     },
+     "project_return": "completed",
+     "source": {
+      "id": "stage14.asset.hy_5yr",
+      "kind": "fixture"
+     }
+    },
+    {
+     "candidate_error": "invalid candidate declaration",
+     "instance": "sa",
+     "kind": "candidate-invalid",
+     "project": {
+      "cents": 1575000,
+      "kind": "money"
+     },
+     "project_return": "completed",
+     "source": {
+      "id": "stage14.asset.mq_7yr",
+      "kind": "fixture"
+     }
+    },
+    {
+     "candidate_error": "invalid candidate declaration",
+     "instance": "sa",
+     "kind": "candidate-invalid",
+     "project": {
+      "cents": 1575000,
+      "kind": "money"
+     },
+     "project_return": "completed",
+     "source": {
+      "id": "stage14.asset.mq_mixed",
+      "kind": "fixture"
+     }
+    },
+    {
+     "candidate_error": "invalid candidate declaration",
+     "instance": "sa",
+     "kind": "candidate-invalid",
+     "project": {
+      "cents": 1575000,
+      "kind": "money"
+     },
+     "project_return": "completed",
+     "source": {
+      "id": "stage14.asset.mq_not",
+      "kind": "fixture"
+     }
+    },
+    {
+     "candidate_error": "invalid candidate declaration",
+     "instance": "sa",
+     "kind": "candidate-invalid",
+     "project": {
+      "cents": 1575000,
+      "kind": "money"
+     },
+     "project_return": "completed",
+     "source": {
+      "id": "stage14.asset.bonus_100",
+      "kind": "fixture"
+     }
+    },
+    {
+     "candidate_error": "invalid candidate declaration",
+     "instance": "sa",
+     "kind": "candidate-invalid",
+     "project": {
+      "cents": 1575000,
+      "kind": "money"
+     },
+     "project_return": "completed",
+     "source": {
+      "id": "mut.asset.prior_bonus_assets.this_year_ignored",
+      "kind": "fixture"
+     }
+    }
+   ]
+  }
+ ],
+ "log_sha256_at_triage": "f135a9c20e445c3d52aae78bcba6cc62ed959835ee09f71d682480f41f1a43cb",
+ "passes": {
+  "8d1c7332dffb": {
+   "bank": {
+    "evaluation_failures": 0,
+    "fixtures": 2751,
+    "generated": 500,
+    "partial_bases": 40,
+    "partial_records": 1294,
+    "return_states": {
+     "completed": 1782,
+     "incomplete": 1242,
+     "refused": 1521
+    },
+    "seed": 20261026
+   },
+   "errors": [
+    {
+     "line": "sa.line17",
+     "message": "sa.sa.line17: reference 'sa.line14' does not resolve"
+    },
+    {
+     "line": "sa.h_dep_earned_sum",
+     "message": "sa.sa.h_dep_earned_sum: reference 's1.line8u' does not resolve"
+    },
+    {
+     "line": "sa.gifts_deduction",
+     "message": "sa.sa.gifts_deduction: reference 'sa.gift_carryover_amount' does not resolve"
+    }
+   ],
+   "failures": [],
+   "invalid_lines": [
+    "sa.line17",
+    "sa.h_dep_earned_sum",
+    "sa.gifts_deduction",
+    "sa.itemizes",
+    "sa.deduction",
+    "sa.h_dep_earned",
+    "sa.h_dep_plus",
+    "sa.h_dep_plus_floor",
+    "sa.charity_over_if_itemizing",
+    "sa.mfs_itemizing",
+    "sa.mfs_joint_paid_if_itemizing",
+    "sa.dep_line2",
+    "sa.dep_line4a",
+    "sa.dep_line4c",
+    "sa.h_std",
+    "sa.standard_amount",
+    "sa.standard"
+   ],
+   "receipt": ".transcription/sa.lines-693a5651763e",
+   "response_sha256": "2c24ce5bfb4801682bcbd31664f588cb6c2b51fdece900cb5189ed2889434aee",
+   "review_scope": [
+    "sa.itemizes",
+    "sa.deduction",
+    "sa.mfs_spouse_itemizes",
+    "2 (sa.line2)",
+    "3 (sa.line3)",
+    "6",
+    "8b",
+    "8c",
+    "13",
+    "15",
+    "16",
+    "12",
+    "17",
+    "2 (sa.dep_line2)",
+    "3 (sa.dep_line3)",
+    "4a",
+    "4b",
+    "4c"
+   ],
+   "state": "evaluated"
+  },
+  "90fdb64a0f7e": {
+   "bank": {
+    "evaluation_failures": 0,
+    "fixtures": 2751,
+    "generated": 500,
+    "partial_bases": 40,
+    "partial_records": 0,
+    "return_states": {
+     "completed": 1608,
+     "incomplete": 392,
+     "refused": 1251
+    },
+    "seed": 20261026
+   },
+   "errors": [
+    {
+     "line": "sa.line17",
+     "message": "sa.sa.line17: reference 'sa.line14' does not resolve"
+    },
+    {
+     "line": "sa.gifts_deduction",
+     "message": "sa.sa.gifts_deduction: reference 'sa.gift_carryover_amount' does not resolve"
+    },
+    {
+     "line": "sa.itemizes",
+     "message": "sa.sa.itemizes: reference 'sa.total_itemized' does not resolve"
+    }
+   ],
+   "failures": [],
+   "invalid_lines": [
+    "sa.line17",
+    "sa.gifts_deduction",
+    "sa.itemizes",
+    "sa.h_larger",
+    "sa.deduction",
+    "sa.charity_over_if_itemizing",
+    "sa.mfs_itemizing",
+    "sa.mfs_joint_paid_if_itemizing"
+   ],
+   "receipt": ".transcription/sa.lines-7885a5ad9b72",
+   "response_sha256": "512872ba1f263469ba69d62c15fc987b3b7d0eabe679df1fe07a3551691fe820",
+   "review_scope": [
+    "sa.deduction",
+    "5b",
+    "5d",
+    "6",
+    "8b",
+    "8c",
+    "13",
+    "15",
+    "16",
+    "12",
+    "17"
+   ],
+   "state": "evaluated"
+  },
+  "a4485d8179f7": {
+   "bank": {
+    "evaluation_failures": 0,
+    "fixtures": 2751,
+    "generated": 500,
+    "partial_bases": 40,
+    "partial_records": 1315,
+    "return_states": {
+     "completed": 1783,
+     "incomplete": 1283,
+     "refused": 1500
+    },
+    "seed": 20261026
+   },
+   "errors": [
+    {
+     "line": "sa.line17",
+     "message": "sa.sa.line17: reference 'sa.line14' does not resolve"
+    },
+    {
+     "line": "sa.gifts_deduction",
+     "message": "sa.sa.gifts_deduction: reference 'sa.gift_carryover_amount' does not resolve"
+    }
+   ],
+   "failures": [],
+   "invalid_lines": [
+    "sa.line17",
+    "sa.gifts_deduction",
+    "sa.itemizes",
+    "sa.deduction",
+    "sa.charity_over_if_itemizing",
+    "sa.mfs_itemizing",
+    "sa.mfs_joint_paid_if_itemizing"
+   ],
+   "receipt": ".transcription/sa.lines-c528684a38a4",
+   "response_sha256": "c7d048be9648f556bfdf2cedae3ef7b53e3243f6948db5e039213714e14e9b93",
+   "review_scope": [
+    "sa.itemizes",
+    "sa.deduction",
+    "1",
+    "5a",
+    "5b",
+    "5c",
+    "8a",
+    "11",
+    "4",
+    "5d",
+    "6",
+    "8b",
+    "8c",
+    "13",
+    "15",
+    "16",
+    "8e",
+    "12",
+    "17"
+   ],
+   "state": "evaluated"
+  },
+  "a9e1a8c8fc0e": {
+   "bank": {
+    "evaluation_failures": 0,
+    "fixtures": 2751,
+    "generated": 500,
+    "partial_bases": 40,
+    "partial_records": 1315,
+    "return_states": {
+     "completed": 1783,
+     "incomplete": 1283,
+     "refused": 1500
+    },
+    "seed": 20261026
+   },
+   "errors": [
+    {
+     "line": "sa.itemizes",
+     "message": "sa.sa.itemizes: reference 'sa.line17' does not resolve"
+    },
+    {
+     "line": "sa.deduction",
+     "message": "sa.sa.deduction: reference 'sa.line17' does not resolve"
+    },
+    {
+     "line": "sa.total_itemized",
+     "message": "sa.sa.total_itemized: reference 'sa.other_itemized' does not resolve"
+    }
+   ],
+   "failures": [],
+   "invalid_lines": [
+    "sa.itemizes",
+    "sa.deduction",
+    "sa.total_itemized",
+    "sa.charity_over_if_itemizing",
+    "sa.mfs_itemizing",
+    "sa.mfs_joint_paid_if_itemizing"
+   ],
+   "receipt": ".transcription/sa.lines-a98484186936",
+   "response_sha256": "1db3146fda146b0781d0dc528019c80030786e90586ee0f2744112c1c50a306b",
+   "review_scope": [
+    "sa.home_asked",
+    "sa.itemizes",
+    "sa.deduction",
+    "5a",
+    "8a",
+    "11",
+    "16"
+   ],
+   "state": "evaluated"
+  },
+  "f7c58bd58590": {
+   "bank": {
+    "evaluation_failures": 0,
+    "fixtures": 2751,
+    "generated": 500,
+    "partial_bases": 40,
+    "partial_records": 1319,
+    "return_states": {
+     "completed": 1781,
+     "incomplete": 1221,
+     "refused": 1568
+    },
+    "seed": 20261026
+   },
+   "errors": [],
+   "failures": [],
+   "invalid_lines": [],
+   "receipt": ".transcription/sa.lines-5268e0def9f4",
+   "response_sha256": "0bee1600411d362cb1b28173c12ba4f7442a5a83aa9dc2634cdcdbb4ca13af3a",
+   "review_scope": [
+    "1",
+    "5b",
+    "11",
+    "6",
+    "8b",
+    "8c",
+    "13",
+    "15",
+    "16",
+    "12",
+    "17"
+   ],
+   "state": "evaluated"
+  }
+ },
+ "policy": "executable-triage-v2",
+ "response_sha256": "bacb5dede358ca1616386436ff1f3f66e0f9eca4f183f13c86fb57db7547f9db",
+ "scope": "host-only executable triage; evidence for adjudication, no qualification or scoreboard credit",
+ "state": "evaluated",
+ "subject_sha256": "2c871db2bb8db38d6c98a5f9aa55a7c94f4b8aa336d0b7ac98335f1811c98021"
+}

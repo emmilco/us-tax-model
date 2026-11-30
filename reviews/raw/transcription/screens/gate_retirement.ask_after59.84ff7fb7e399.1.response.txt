@@ -1,0 +1,12 @@
+```yaml
+verdict: "NARROW"
+findings:
+  - kind: "NARROW"
+    situation: "A Roth IRA distribution coded J in box 7 was paid to a filer or spouse born in 1965 or 1966, after they turned 59½ in 2025, but the gate requires code 1 or S, so the age question is never reached."
+    irs_text: "i5329 (2025) p. 5, exception 12: \"Distributions incorrectly indicated as early distributions by code 1, J, or S in box 7 of Form 1099-R. Include on line 2 the amount you received when you were age 59 1/2 or older.\""
+    why: "The cited exception names code J alongside codes 1 and S. The computed condition checks only codes 1 and S, so the exception-12 amount for a code-J payment received at 59½ or older is dropped."
+  - kind: "NARROW"
+    situation: "A code 1 distribution in several payments, where some payments before 59½ qualify for another exception the tool already knows (e.g., higher education) and later payments were received at 59½ or older, makes the 'no known exception' helper false, so the age question is skipped."
+    irs_text: "i5329 (2025) p. 5, Line 2: \"Enter on line 2 the amount that you can exclude... If more than one exception applies, enter 99.\"; exception 12: \"Include on line 2 the amount you received when you were age 59 1/2 or older.\""
+    why: "The IRS text allows exception 12 to cover the post-59½ part even when another exception covers other parts. Requiring 'no known exception' can drop that part and the 99 coding."
+```

@@ -1,0 +1,90 @@
+lines:
+  - id: sales.e
+    printed: "(e)"
+    label: "Cost or other basis. See the Note below and see Column (e) in the separate instructions."
+    type: NonNegDollars
+    expr:
+      op: choose
+      alternatives:
+        - guard: {op: test, eq: [sales.h_basis_reported, {const: true}]}
+          then: sales.reported_basis
+        - guard: {op: test, eq: [sales.h_basis_reported, {const: false}]}
+          then: sales.correct_basis
+    note: "Column (e) uses the basis shown on the broker report for boxes A, D, G and J, where basis was reported to the IRS; otherwise it uses the correct basis from records."
+  - id: sales.g
+    printed: "(g)"
+    label: "Amount of adjustment"
+    type: Dollars
+    expr:
+      op: choose
+      alternatives:
+        - guard: {op: test, eq: [sales.code, {const: "none"}]}
+          then: sales.h_g_zero
+        - guard: {op: test, eq: [sales.code, {const: "B"}]}
+          then: sales.h_basis_adjust
+        - guard: {op: test, eq: [sales.code, {const: "W"}]}
+          then: sales.wash_loss
+        - guard: {op: test, eq: [sales.code, {const: "BW"}]}
+          then: sales.h_g_bw
+        - guard: {op: test, eq: [sales.code, {const: "other"}]}
+          then: sales.h_g_zero
+    refuses: [sales.h_code_other]
+    note: "Code other, such as code E for an unreflected selling expense or option premium, needs an adjustment amount not supplied by this interface; the line refuses when sales.code is other."
+  - id: sales.h
+    printed: "(h)"
+    label: "Gain or (loss). Subtract column (e) from column (d) and combine the result with column (g)."
+    type: Dollars
+    expr:
+      op: sum
+      of: [sales.h_before_adjustment, sales.g]
+    refuses: [sales.h_code_other]
+  - id: sales.one
+    printed: "(helper)"
+    label: "One sale"
+    type: Count
+    expr: {op: param, ref: sales.one}
+    note: "Per-sale count of one, used to count sales entries in a collection."
+  - id: sales.h_basis_reported
+    printed: "(helper)"
+    label: "Basis was reported to the IRS for this box"
+    type: Bool
+    expr:
+      op: test
+      any:
+        - {op: test, eq: [sales.box, {const: "A"}]}
+        - {op: test, eq: [sales.box, {const: "D"}]}
+        - {op: test, eq: [sales.box, {const: "G"}]}
+        - {op: test, eq: [sales.box, {const: "J"}]}
+  - id: sales.h_code_other
+    printed: "(helper)"
+    label: "Adjustment code is other"
+    type: Bool
+    expr: {op: test, eq: [sales.code, {const: "other"}]}
+  - id: sales.h_g_zero
+    printed: "(helper)"
+    label: "Zero adjustment"
+    type: NonNegDollars
+    expr: {op: param, ref: sales.zero}
+  - id: sales.h_basis_adjust
+    printed: "(helper)"
+    label: "Basis adjustment"
+    type: Dollars
+    expr:
+      op: subtract
+      from: sales.reported_basis
+      take: sales.correct_basis
+  - id: sales.h_g_bw
+    printed: "(helper)"
+    label: "Basis and wash-sale adjustment"
+    type: Dollars
+    expr:
+      op: sum
+      of: [sales.h_basis_adjust, sales.wash_loss]
+  - id: sales.h_before_adjustment
+    printed: "(helper)"
+    label: "Proceeds minus cost or other basis"
+    type: Dollars
+    expr:
+      op: subtract
+      from: sales.proceeds
+      take: sales.e

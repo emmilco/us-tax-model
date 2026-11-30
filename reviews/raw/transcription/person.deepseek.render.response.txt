@@ -1,0 +1,97 @@
+lines:
+  - key: "rrta"
+    status: MATCH
+    reason: "The IRS excess Social Security/RRTA instructions identify W-2 box 14 and Form CT-2 RRTA data, so this screening question matches."
+  - key: "employers"
+    status: MATCH
+    reason: "IRS line 11 turns on having more than one employer; counting one per confirmed W-2 entry matches that condition."
+  - key: "overcount"
+    status: MATCH
+    reason: "IRS line 11 says the credit cannot be claimed if any one employer withheld more than $10,918.20."
+  - key: "over"
+    status: MATCH
+    reason: "This correctly tests whether any employer met the overwithholding condition in IRS line 11."
+  - key: "wages"
+    status: MATCH
+    reason: "IRS line 11 compares total social security wages and tips with the $176,100 wage base."
+  - key: "withheld"
+    status: MATCH
+    reason: "IRS line 11 uses Social Security tax withheld, which is W-2 box 4."
+  - key: "eligible"
+    status: MATCH
+    reason: "IRS line 11 requires more than one employer and total wages over $176,100."
+  - key: "excess"
+    status: MATCH
+    reason: "IRS line 11 allows the credit for withheld tax in excess of $10,918.20, not below zero."
+  - key: "zero"
+    status: MATCH
+    reason: "Zero is the correct amount when no excess Social Security credit is allowable."
+  - key: "credit"
+    status: MATCH
+    reason: "The choice of excess when eligible and zero otherwise matches IRS line 11; the RRTA and one-employer-overwithholding refusals are proper exclusions."
+  - key: "(screen) (person.se_screen)"
+    status: MATCH
+    reason: "The listed self-employment items are the Schedule SE situations outside the regular Schedule C computation described in the IRS text."
+  - key: "(screen) (person.plan_screen)"
+    status: MATCH
+    reason: "The listed SEP, SIMPLE, Roth, multiple-plan and excess-contribution items match the Pub. 560 limits outside the supported single-plan calculation."
+  - key: "Step 1"
+    status: MATCH
+    reason: "Pub. 560 Deduction Worksheet Step 1 uses the Schedule C net profit; non-Schedule C self-employment items are properly refused."
+  - key: "Step 2"
+    status: MATCH
+    reason: "Pub. 560 Step 2 uses the Schedule 1 line 15 deduction, which is Schedule SE line 13."
+  - key: "Step 3"
+    status: MATCH
+    reason: "Pub. 560 Step 3 subtracts Step 2 from Step 1 to get net earnings from self-employment."
+  - key: "Step 5"
+    status: MATCH
+    reason: "This implements the Pub. 560 rate worksheet and Step 5 multiplication using plan rate divided by plan rate plus 100%."
+  - key: "Step 6"
+    status: MATCH
+    reason: "Pub. 560 Step 6 multiplies $350,000 by the plan contribution rate, not the reduced rate."
+  - key: "Step 7"
+    status: MATCH
+    reason: "Pub. 560 Step 7 takes the smaller of Step 5 or Step 6."
+  - key: "Step 8"
+    status: MATCH
+    reason: "Pub. 560 Step 8 sets the $70,000 contribution dollar limit."
+  - key: "Step 21"
+    status: MATCH
+    reason: "Where no elective deferrals apply, Pub. 560 directs the smaller of Step 7 or Step 8 onto Step 21."
+  - key: "(screen) (person.sav_able)"
+    status: MATCH
+    reason: "Form 8880 lines 1 and 4 cover designated-beneficiary ABLE contributions and post-2022 ABLE distributions."
+  - key: "(screen) (person.sav_excess)"
+    status: MATCH
+    reason: "The 2025 401(k) elective deferral and designated Roth limit described in the IRS text is $23,500 plus catch-up."
+  - key: "(screen) (person.ira_excess)"
+    status: MATCH
+    reason: "Pub. 590-A and Form 8606 describe the $7,000 or $8,000 IRA limit, taxable compensation, Roth limits, recharacterizations, and prior-year excesses."
+  - key: "23"
+    status: MATCH
+    reason: "Form 8863 line 23 and the instructions use the same any-four-prior-years American opportunity credit test, including claims by anyone."
+  - key: "24"
+    status: MATCH
+    reason: "Form 8863 line 24 uses at least half-time enrollment in an academic period beginning or treated as beginning in 2025."
+  - key: "25"
+    status: MATCH
+    reason: "Form 8863 line 25 uses completion of the first four years before 2025 and disregards proficiency-exam credit."
+  - key: "26"
+    status: MATCH
+    reason: "Form 8863 line 26 uses a federal or state felony controlled-substance conviction before the end of 2025."
+  - key: "27"
+    status: MATCH
+    reason: "Form 8863 line 27 and the AQEE worksheet use the student's adjusted qualified expenses, with the period-by-period refusal."
+  - key: "28"
+    status: MATCH
+    reason: "Form 8863 line 28 subtracts $2,000 from line 27, with a zero floor."
+  - key: "29"
+    status: MATCH
+    reason: "Form 8863 line 29 multiplies line 28 by 25%."
+  - key: "30"
+    status: MATCH
+    reason: "Form 8863 line 30 uses line 27 if line 28 is zero, otherwise $2,000 plus line 29."
+  - key: "31"
+    status: MATCH
+    reason: "Form 8863 line 31 uses lifetime-learning adjusted expenses from the AQEE worksheet, excluding other course materials."

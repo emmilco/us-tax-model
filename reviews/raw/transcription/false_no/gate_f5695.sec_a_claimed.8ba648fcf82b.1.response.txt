@@ -1,0 +1,10 @@
+verdict: "SOUND"
+findings:
+  - kind: "UNCLEAR"
+    pattern: "5"
+    who: "A filer whose only 2025 Section A work was air sealing, such as caulking, weatherstripping, spray-foam sealing or a vapor retarder, with no insulation, doors, windows or skylights."
+    why_no: "The parent helper names only 'Insulation, exterior doors or exterior windows or skylights'. A filer who did only air sealing can read that list as complete, answer no, and never reach lines 17a through 17c or 17e."
+    line: "f5695.sec_a_new_home (no wrong value results; the Section A credit lost through the parent helper is the real omission, outside this gated line)"
+    irs_text: "i5695 (2025) p. 5, Line 18a: 'Enter the amounts you paid for any insulation material or air sealing material or system (including any vapor retarder or seal to limit infiltration)...'"
+    severity: "low"
+    fix: "Reword the parent helper to 'Insulation or air sealing (caulking, weatherstripping, vapor retarders), exterior doors, or exterior windows or skylights were installed'. Line 17e still matters only after 17a through 17c are all Yes, so the gate on this line is correct as written. A truthful No to 17a, 17b or 17c bars Section A entirely (f5695 p. 2, 'Do not complete Part II, Section A'), so a skipped line 17e drops no amount and misses no refusal."

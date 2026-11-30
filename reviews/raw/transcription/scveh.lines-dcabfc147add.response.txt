@@ -1,0 +1,646 @@
+```yaml
+lines:
+  - id: scveh.line9
+    printed: "9 (scveh.line9)"
+    label: "Car and truck expenses (see instructions)"
+    type: NonNegDollars
+    expr:
+      op: choose
+      alternatives:
+        - guard: {op: test, eq: [scveh.method, {const: "standard"}]}
+          then: scveh.h_smr_total
+        - guard: {op: test, eq: [scveh.method, {const: "actual"}]}
+          then: scveh.h_actual_total
+    refuses: [scveh.h_smr_bad, scveh.h_lease_bad, scveh.h_emp]
+    note: "For actual expenses, the i1040sc text names gasoline, oil, repairs, insurance, license plates, 'etc.', and does not mention parking and tolls. I add the business parking and tolls in full, because that input is already limited to business use. The business portion of operating expenses uses the mileage business-use ratio (Form 4562 column (c) method). No rounding is printed, so I round it to 4 places (a percentage to two decimals)."
+
+  - id: scveh.line20a
+    printed: "20a"
+    label: "Rent or lease: Vehicles, machinery, and equipment (business portion of your rental cost) — this vehicle"
+    type: NonNegDollars
+    expr:
+      op: choose
+      alternatives:
+        - guard: {op: test, all: [{op: test, eq: [scveh.method, {const: "actual"}]}, {op: test, eq: [scveh.owned, {const: false}]}]}
+          then: scveh.h_lease_bus
+        - guard: {op: test, not: {op: test, all: [{op: test, eq: [scveh.method, {const: "actual"}]}, {op: test, eq: [scveh.owned, {const: false}]}]}}
+          then: scveh.h_zero
+    refuses: [scveh.h_lease_bad, scveh.h_emp]
+    note: "Under the standard mileage rate, lease payments are not deducted, and an owned vehicle has no rent, so both give zero. The lease inclusion amount is not encoded here; it falls under the Schedule C-level screen sc.special, which cannot be referenced from this entry."
+
+  - id: scveh.bus_cost
+    printed: "13"
+    label: "Multiply line 12 by line 8. This is your business/investment cost"
+    type: NonNegDollars
+    expr:
+      op: choose
+      alternatives:
+        - guard: {op: test, eq: [scveh.h_depr, {const: true}]}
+          then: scveh.h_bus_cost_calc
+        - guard: {op: test, eq: [scveh.h_depr, {const: false}]}
+          then: scveh.h_zero
+    refuses: [scveh.h_screen_on, scveh.h_emp]
+    shown_when: scveh.h_depr
+
+  - id: scveh.line7
+    printed: "7"
+    label: "Maximum depreciation deduction for this year from the appropriate table"
+    type: NonNegDollars
+    expr:
+      op: choose
+      alternatives:
+        - guard: {op: test, eq: [scveh.h_depr, {const: false}]}
+          then: scveh.h_zero
+        - guard: {op: test, all: [{op: test, eq: [scveh.h_depr, {const: true}]}, {op: test, eq: [scveh.passenger, {const: false}]}]}
+          then: scveh.cost
+        - guard: {op: test, all: [{op: test, eq: [scveh.h_depr, {const: true}]}, {op: test, eq: [scveh.passenger, {const: true}]}, {op: test, eq: [scveh.h_nb, {const: true}]}]}
+          then: scveh.h_lim_first_nb
+        - guard: {op: test, all: [{op: test, eq: [scveh.h_depr, {const: true}]}, {op: test, eq: [scveh.passenger, {const: true}]}, {op: test, eq: [scveh.h_nb, {const: false}]}, {op: test, ge: [scveh.h_year, {const: 4, type: Count}]}]}
+          then: scveh.h_lim_y4
+        - guard: {op: test, all: [{op: test, eq: [scveh.h_depr, {const: true}]}, {op: test, eq: [scveh.passenger, {const: true}]}, {op: test, eq: [scveh.h_nb, {const: false}]}, {op: test, lt: [scveh.h_year, {const: 4, type: Count}]}]}
+          then: scveh.h_lim_year
+    refuses: [scveh.h_screen_on]
+    shown_when: scveh.h_depr
+    note: "The worksheet covers passenger automobiles only. Other vehicles have no limit, so I enter the full cost; the limit-driven lines (9, 11, 17) then never bind, and line 20 equals line 19. A 2025 vehicle with no special allowance uses the footnote limit ($12,200). Rows for the 4th and later years are read with year key 4 ('4 or more')."
+
+  - id: scveh.line9w
+    printed: "9 (scveh.line9w)"
+    label: "Multiply line 7 by line 8. This is your adjusted maximum depreciation deduction"
+    type: NonNegDollars
+    expr: {op: prorate, amount: scveh.line7, part: scveh.h_mb_c, whole: scveh.h_mt_c, places: 4}
+    refuses: [scveh.h_emp]
+    shown_when: scveh.h_depr
+    note: "Line 8 (business/investment-use percentage) is business miles divided by total miles (i4562 column (c)). No rounding is printed, so I round it to 4 places."
+
+  - id: scveh.line10
+    printed: "10"
+    label: "Section 179 deduction claimed this year (not more than line 9). Enter -0- if this is not the year you placed the car in service"
+    type: NonNegDollars
+    expr: {op: smaller_of, of: [scveh.s179_2025, scveh.line9w]}
+    shown_when: scveh.h_depr
+    note: "I use the elected amount (Form 4562 column (i)). The return-level dollar and business-income limits are applied on Form 4562 Part I (line 12), not here."
+
+  - id: scveh.line14
+    printed: "14"
+    label: "Section 179 deduction claimed in the year you placed the car in service"
+    type: NonNegDollars
+    expr:
+      op: choose
+      alternatives:
+        - guard: {op: test, eq: [scveh.h_new_depr, {const: true}]}
+          then: scveh.line10
+        - guard: {op: test, all: [{op: test, eq: [scveh.h_depr, {const: true}]}, {op: test, eq: [scveh.h_new_depr, {const: false}]}]}
+          then: scveh.prior_179
+        - guard: {op: test, eq: [scveh.h_depr, {const: false}]}
+          then: scveh.h_zero
+    shown_when: scveh.h_depr
+
+  - id: scveh.line16
+    printed: "16"
+    label: "Multiply line 15 by the applicable percentage if the special depreciation allowance applies. This is your special depreciation allowance. Enter -0- if this is not the year you placed the car in service, the car is not qualified property, or you elected not to claim a special depreciation allowance"
+    type: NonNegDollars
+    expr:
+      op: choose
+      alternatives:
+        - guard: {op: test, eq: [scveh.h_new_depr, {const: false}]}
+          then: scveh.h_zero
+        - guard: {op: test, all: [{op: test, eq: [scveh.h_new_depr, {const: true}]}, {op: test, eq: [scveh.bonus_choice, {const: "none"}]}]}
+          then: scveh.h_zero
+        - guard: {op: test, all: [{op: test, eq: [scveh.h_new_depr, {const: true}]}, {op: test, eq: [scveh.bonus_choice, {const: "full"}]}, {op: test, eq: [scveh.after_jan19, {const: true}]}]}
+          then: scveh.line15
+        - guard: {op: test, all: [{op: test, eq: [scveh.h_new_depr, {const: true}]}, {op: test, any: [{op: test, all: [{op: test, eq: [scveh.bonus_choice, {const: "full"}]}, {op: test, eq: [scveh.after_jan19, {const: false}]}]}, {op: test, eq: [scveh.bonus_choice, {const: "forty"}]}]}]}
+          then: scveh.h_bonus40
+    refuses: [scveh.h_bonus_mixed]
+    shown_when: scveh.h_depr
+    note: "The rate is 100% when the vehicle was acquired after January 19, 2025, and the 40% election was not made. It is 40% for property acquired before January 20, 2025, or when the 40% election was made."
+
+  - id: scveh.line19
+    printed: "19"
+    label: "Multiply line 18 by line 6. This is your tentative MACRS depreciation deduction"
+    type: NonNegDollars
+    expr:
+      op: choose
+      alternatives:
+        - guard: {op: test, eq: [scveh.h_depr, {const: false}]}
+          then: scveh.h_zero
+        - guard: {op: test, all: [{op: test, eq: [scveh.h_depr, {const: true}]}, {op: test, eq: [scveh.h_after, {const: true}]}, {op: test, eq: [scveh.passenger, {const: true}]}]}
+          then: scveh.h_unrec_bus
+        - guard: {op: test, all: [{op: test, eq: [scveh.h_depr, {const: true}]}, {op: test, eq: [scveh.h_after, {const: true}]}, {op: test, eq: [scveh.passenger, {const: false}]}]}
+          then: scveh.h_zero
+        - guard: {op: test, all: [{op: test, eq: [scveh.h_depr, {const: true}]}, {op: test, eq: [scveh.h_after, {const: false}]}, {op: test, eq: [scveh.h_new_depr, {const: true}]}, {op: test, eq: [mq.applies, {const: true}]}]}
+          then: scveh.h_m_mq
+        - guard: {op: test, all: [{op: test, eq: [scveh.h_depr, {const: true}]}, {op: test, eq: [scveh.h_after, {const: false}]}, {op: test, eq: [scveh.h_new_depr, {const: true}]}, {op: test, eq: [mq.applies, {const: false}]}]}
+          then: scveh.h_m_hy
+        - guard: {op: test, all: [{op: test, eq: [scveh.h_depr, {const: true}]}, {op: test, eq: [scveh.h_after, {const: false}]}, {op: test, eq: [scveh.h_new_depr, {const: false}]}]}
+          then: scveh.h_m_prior
+    refuses: [scveh.h_screen_on]
+    shown_when: scveh.h_depr
+    note: "Line 6 comes from the GDS 5-year tables: half-year or mid-quarter for 2025 (mq.applies), and the original convention for earlier years. If the recovery period ended before 2025, i4562 says to enter the unrecovered basis. Here that is figured at 100% use under Pub. 946 (cost less the section 179 deduction less the deductions allowable each year at the limits) and multiplied by the business percentage; line 20 then applies the limit from line 17. A non-passenger vehicle has nothing left after its recovery period."
+
+  - id: scveh.s179_2025
+    printed: "(i)"
+    label: "Elected section 179 cost"
+    type: NonNegDollars
+    expr:
+      op: choose
+      alternatives:
+        - guard: {op: test, eq: [scveh.h_new_depr, {const: true}]}
+          then: scveh.h_elect
+        - guard: {op: test, eq: [scveh.h_new_depr, {const: false}]}
+          then: scveh.h_zero
+    shown_when: scveh.h_new_depr
+    note: "The election is capped at the business cost, at the passenger automobile limit (line 9) for a passenger automobile, and at $31,300 for an SUV."
+
+  - id: scveh.macrs
+    printed: "(helper)"
+    label: "Depreciation deduction, Form 4562 line 26 column (h), for this vehicle"
+    type: NonNegDollars
+    expr: {op: copy, from: scveh.line20}
+    note: "Read as the worksheet's line 20 (MACRS depreciation, column (h)). The special allowance (line 25) and the section 179 amount (column (i)) are reported separately."
+
+  - id: scveh.mq_q4
+    printed: "(helper)"
+    label: "Depreciable basis of this vehicle if placed in service in the last 3 months of 2025 (mid-quarter test)"
+    type: NonNegDollars
+    expr:
+      op: choose
+      alternatives:
+        - guard: {op: test, all: [{op: test, eq: [scveh.h_new_depr, {const: true}]}, {op: test, eq: [scveh.quarter, {const: "q4"}]}]}
+          then: scveh.line15
+        - guard: {op: test, not: {op: test, all: [{op: test, eq: [scveh.h_new_depr, {const: true}]}, {op: test, eq: [scveh.quarter, {const: "q4"}]}]}}
+          then: scveh.h_zero
+    note: "Uses basis after the section 179 reduction and personal use, before any special allowance (Pub. 946 caution). Vehicles under the standard mileage rate are not depreciated under MACRS and are excluded."
+
+  - id: scveh.mq_total
+    printed: "(helper)"
+    label: "Depreciable basis of this vehicle if placed in service in 2025 (mid-quarter test)"
+    type: NonNegDollars
+    expr:
+      op: choose
+      alternatives:
+        - guard: {op: test, eq: [scveh.h_new_depr, {const: true}]}
+          then: scveh.line15
+        - guard: {op: test, eq: [scveh.h_new_depr, {const: false}]}
+          then: scveh.h_zero
+
+  - id: scveh.cost179
+    printed: "(helper)"
+    label: "Cost of this vehicle as section 179 property placed in service in 2025 (Form 4562 line 2, listed property from Part V)"
+    type: NonNegDollars
+    expr:
+      op: choose
+      alternatives:
+        - guard: {op: test, eq: [scveh.h_new_depr, {const: true}]}
+          then: scveh.bus_cost
+        - guard: {op: test, eq: [scveh.h_new_depr, {const: false}]}
+          then: scveh.h_zero
+    note: "Two points are open. First, whether the business-use cost is meant: I chose it, as for column (b) 'Cost (business use only)'. Second, whether an owned 2025 vehicle under the standard mileage rate is section 179 property: the closed interface gives no cost for it, so it is excluded."
+
+  # ---------- helpers ----------
+  - id: scveh.h_zero
+    printed: "(helper)"
+    label: "Zero"
+    type: NonNegDollars
+    expr: {op: param, ref: sales.zero}
+
+  - id: scveh.h_cent
+    printed: "(helper)"
+    label: "One cent per mile (to express miles as a money-scaled amount)"
+    type: NonNegDollars
+    expr: {op: param, ref: sc.one_cent}
+
+  - id: scveh.h_mb_c
+    printed: "(helper)"
+    label: "Business miles (scaled)"
+    type: NonNegDollars
+    expr: {op: multiply_count, amount: scveh.h_cent, count: scveh.miles_business}
+
+  - id: scveh.h_mc_c
+    printed: "(helper)"
+    label: "Commuting miles (scaled)"
+    type: NonNegDollars
+    expr: {op: multiply_count, amount: scveh.h_cent, count: scveh.miles_commuting}
+
+  - id: scveh.h_mo_c
+    printed: "(helper)"
+    label: "Other miles (scaled)"
+    type: NonNegDollars
+    expr: {op: multiply_count, amount: scveh.h_cent, count: scveh.miles_other}
+
+  - id: scveh.h_mt_c
+    printed: "(helper)"
+    label: "Total miles driven for all purposes (scaled)"
+    type: NonNegDollars
+    expr: {op: sum, of: [scveh.h_mb_c, scveh.h_mc_c, scveh.h_mo_c]}
+
+  - id: scveh.h_rate70
+    printed: "(helper)"
+    label: "Standard mileage rate, 70 cents per mile"
+    type: NonNegDollars
+    expr: {op: param, ref: sc.mileage_rate}
+
+  - id: scveh.h_smr_amt
+    printed: "(helper)"
+    label: "Multiply the number of business miles driven by 0.70"
+    type: NonNegDollars
+    expr: {op: multiply_count, amount: scveh.h_rate70, count: scveh.miles_business}
+
+  - id: scveh.h_smr_total
+    printed: "(helper)"
+    label: "Add to this amount your parking fees and tolls"
+    type: NonNegDollars
+    expr: {op: sum, of: [scveh.h_smr_amt, scveh.parking]}
+
+  - id: scveh.h_op_bus
+    printed: "(helper)"
+    label: "Business portion of expenses for gasoline, oil, repairs, insurance, license plates, etc."
+    type: NonNegDollars
+    expr: {op: prorate, amount: scveh.operating, part: scveh.h_mb_c, whole: scveh.h_mt_c, places: 4}
+
+  - id: scveh.h_actual_total
+    printed: "(helper)"
+    label: "Actual expenses: business operating expenses plus business parking and tolls"
+    type: NonNegDollars
+    expr: {op: sum, of: [scveh.h_op_bus, scveh.parking]}
+
+  - id: scveh.h_lease_bus
+    printed: "(helper)"
+    label: "Business portion of lease payments for this vehicle"
+    type: NonNegDollars
+    expr: {op: prorate, amount: scveh.lease, part: scveh.h_mb_c, whole: scveh.h_mt_c, places: 4}
+
+  - id: scveh.h_smr_bad
+    printed: "(helper)"
+    label: "Standard mileage rate claimed but not allowed for this vehicle"
+    type: Bool
+    expr: {op: test, all: [{op: test, eq: [scveh.method, {const: "standard"}]}, {op: test, eq: [scveh.smr_ok, {const: false}]}]}
+
+  - id: scveh.h_lease_bad
+    printed: "(helper)"
+    label: "Actual expenses for a leased vehicle after the standard mileage rate was used, or a 2025 conversion"
+    type: Bool
+    expr: {op: test, all: [{op: test, eq: [scveh.method, {const: "actual"}]}, {op: test, eq: [scveh.owned, {const: false}]}, {op: test, eq: [scveh.lease_smr_before, {const: true}]}]}
+
+  - id: scveh.h_emp
+    printed: "(helper)"
+    label: "Actual expenses with employee personal use (business percentage not figured by miles)"
+    type: Bool
+    expr: {op: test, all: [{op: test, eq: [scveh.method, {const: "actual"}]}, {op: test, eq: [scveh.employee_use, {const: true}]}]}
+
+  - id: scveh.h_depr
+    printed: "(helper)"
+    label: "Owned vehicle with actual expenses (depreciation claimed)"
+    type: Bool
+    expr: {op: test, all: [{op: test, eq: [scveh.method, {const: "actual"}]}, {op: test, eq: [scveh.owned, {const: true}]}]}
+
+  - id: scveh.h_new_depr
+    printed: "(helper)"
+    label: "Depreciated vehicle placed in service in 2025"
+    type: Bool
+    expr: {op: test, all: [{op: test, eq: [scveh.h_depr, {const: true}]}, {op: test, eq: [scveh.placed, {const: "y2025"}]}]}
+
+  - id: scveh.h_screen_on
+    printed: "(helper)"
+    label: "Depreciated vehicle outside the tool's scope"
+    type: Bool
+    expr: {op: test, all: [{op: test, eq: [scveh.h_depr, {const: true}]}, {op: test, eq: [scveh.screen, {const: true}]}]}
+
+  - id: scveh.h_bonus_mixed
+    printed: "(helper)"
+    label: "Special allowance choice differs within 2025 5-year property"
+    type: Bool
+    expr: {op: test, all: [{op: test, eq: [scveh.h_new_depr, {const: true}]}, {op: test, eq: [scveh.bonus_same, {const: false}]}]}
+
+  - id: scveh.h_nb
+    printed: "(helper)"
+    label: "Placed in service in 2025 and elected not to claim any special allowance"
+    type: Bool
+    expr: {op: test, all: [{op: test, eq: [scveh.h_new_depr, {const: true}]}, {op: test, eq: [scveh.bonus_choice, {const: "none"}]}]}
+
+  - id: scveh.h_year
+    printed: "(helper)"
+    label: "Number of tax years in which this automobile has been in service (year of recovery in 2025)"
+    type: Count
+    expr: {op: keyed_lookup, table: recovery_year, keys: [scveh.placed]}
+
+  - id: scveh.h_y1
+    printed: "(helper)"
+    label: "Year 1"
+    type: Count
+    expr: {op: param, ref: sc.year1}
+
+  - id: scveh.h_y2
+    printed: "(helper)"
+    label: "Year 2"
+    type: Count
+    expr: {op: param, ref: sc.year2}
+
+  - id: scveh.h_y3
+    printed: "(helper)"
+    label: "Year 3"
+    type: Count
+    expr: {op: param, ref: sc.year3}
+
+  - id: scveh.h_y4
+    printed: "(helper)"
+    label: "Year 4"
+    type: Count
+    expr: {op: param, ref: sc.year4}
+
+  - id: scveh.h_y5
+    printed: "(helper)"
+    label: "Year 5"
+    type: Count
+    expr: {op: param, ref: sc.year5}
+
+  - id: scveh.h_y6
+    printed: "(helper)"
+    label: "Year 6"
+    type: Count
+    expr: {op: param, ref: sc.year6}
+
+  - id: scveh.h_lim_first_nb
+    printed: "(helper)"
+    label: "First-year limit if you elected not to claim any special depreciation allowance"
+    type: NonNegDollars
+    expr: {op: keyed_lookup, table: auto_limit_first_nobonus, keys: [scveh.placed]}
+
+  - id: scveh.h_lim_year
+    printed: "(helper)"
+    label: "Limit for the year of service (1st to 3rd year)"
+    type: NonNegDollars
+    expr: {op: keyed_lookup, table: auto_limit, keys: [scveh.placed, scveh.h_year]}
+
+  - id: scveh.h_lim_y4
+    printed: "(helper)"
+    label: "Limit for the 4th and later years"
+    type: NonNegDollars
+    expr: {op: keyed_lookup, table: auto_limit, keys: [scveh.placed, scveh.h_y4]}
+
+  - id: scveh.h_bus_cost_calc
+    printed: "(helper)"
+    label: "Cost or other basis multiplied by the business/investment-use percentage"
+    type: NonNegDollars
+    expr: {op: prorate, amount: scveh.cost, part: scveh.h_mb_c, whole: scveh.h_mt_c, places: 4}
+
+  - id: scveh.h_elect_cap1
+    printed: "(helper)"
+    label: "Elected section 179 cost, not more than the business cost"
+    type: NonNegDollars
+    expr: {op: smaller_of, of: [scveh.s179_elect, scveh.bus_cost]}
+
+  - id: scveh.h_suv_lim
+    printed: "(helper)"
+    label: "SUV section 179 limit ($31,300)"
+    type: NonNegDollars
+    expr: {op: param, ref: s179.suv_limit}
+
+  - id: scveh.h_elect_suv
+    printed: "(helper)"
+    label: "Elected section 179 cost of an SUV, not more than $31,300"
+    type: NonNegDollars
+    expr: {op: smaller_of, of: [scveh.h_elect_cap1, scveh.h_suv_lim]}
+
+  - id: scveh.h_elect_pass
+    printed: "(helper)"
+    label: "Elected section 179 cost of a passenger automobile, subject to the limit"
+    type: NonNegDollars
+    expr: {op: smaller_of, of: [scveh.h_elect_cap1, scveh.line9w]}
+
+  - id: scveh.h_elect
+    printed: "(helper)"
+    label: "Elected section 179 cost after vehicle limits"
+    type: NonNegDollars
+    expr:
+      op: choose
+      alternatives:
+        - guard: {op: test, eq: [scveh.passenger, {const: true}]}
+          then: scveh.h_elect_pass
+        - guard: {op: test, all: [{op: test, eq: [scveh.passenger, {const: false}]}, {op: test, eq: [scveh.suv, {const: true}]}]}
+          then: scveh.h_elect_suv
+        - guard: {op: test, all: [{op: test, eq: [scveh.passenger, {const: false}]}, {op: test, eq: [scveh.suv, {const: false}]}]}
+          then: scveh.h_elect_cap1
+
+  - id: scveh.h_bonus40
+    printed: "(helper)"
+    label: "Line 15 multiplied by 40%"
+    type: NonNegDollars
+    expr: {op: multiply_rate, amount: scveh.line15, rate: {param: sc.bonus_rate_40}}
+
+  - id: scveh.h_period
+    printed: "(helper)"
+    label: "Recovery period: 5-year property (automobiles)"
+    type: Enum(macrs_period)
+    expr: {op: param, ref: sc.period_y5}
+
+  - id: scveh.h_hy
+    printed: "(helper)"
+    label: "Half-year convention"
+    type: Enum(macrs_convention)
+    expr: {op: param, ref: sc.conv_hy}
+
+  - id: scveh.h_qconv
+    printed: "(helper)"
+    label: "Mid-quarter convention for the quarter placed in service"
+    type: Enum(macrs_convention)
+    expr: {op: keyed_lookup, table: quarter_convention, keys: [scveh.quarter]}
+
+  - id: scveh.h_last
+    printed: "(helper)"
+    label: "Last year of recovery for 5-year property"
+    type: Count
+    expr: {op: keyed_lookup, table: macrs_last_year, keys: [scveh.h_period]}
+
+  - id: scveh.h_after
+    printed: "(helper)"
+    label: "The recovery period ended before 2025"
+    type: Bool
+    expr: {op: test, gt: [scveh.h_year, scveh.h_last]}
+
+  - id: scveh.h_rate_hy
+    printed: "(helper)"
+    label: "Depreciation rate, half-year convention (Table A-1)"
+    type: Rate
+    expr: {op: keyed_lookup, table: macrs_gds, keys: [scveh.h_period, scveh.h_hy, scveh.h_year]}
+
+  - id: scveh.h_rate_mq
+    printed: "(helper)"
+    label: "Depreciation rate, mid-quarter convention (Tables A-2 to A-5)"
+    type: Rate
+    expr: {op: keyed_lookup, table: macrs_gds, keys: [scveh.h_period, scveh.h_qconv, scveh.h_year]}
+
+  - id: scveh.h_rate_prior
+    printed: "(helper)"
+    label: "Depreciation rate, convention used in the year placed in service"
+    type: Rate
+    expr: {op: keyed_lookup, table: macrs_gds, keys: [scveh.h_period, scveh.prior_conv, scveh.h_year]}
+
+  - id: scveh.h_m_hy
+    printed: "(helper)"
+    label: "Line 18 multiplied by the half-year rate"
+    type: NonNegDollars
+    expr: {op: multiply_rate, amount: scveh.line18, rate: scveh.h_rate_hy}
+
+  - id: scveh.h_m_mq
+    printed: "(helper)"
+    label: "Line 18 multiplied by the mid-quarter rate"
+    type: NonNegDollars
+    expr: {op: multiply_rate, amount: scveh.line18, rate: scveh.h_rate_mq}
+
+  - id: scveh.h_m_prior
+    printed: "(helper)"
+    label: "Line 18 multiplied by the rate for the year of recovery"
+    type: NonNegDollars
+    expr: {op: multiply_rate, amount: scveh.line18, rate: scveh.h_rate_prior}
+
+  - id: scveh.h_b0
+    printed: "(helper)"
+    label: "Cost reduced by the section 179 deduction (at 100% business use)"
+    type: NonNegDollars
+    expr: {op: subtract_floor0, from: scveh.cost, take: scveh.prior_179}
+
+  - id: scveh.h_l1net
+    printed: "(helper)"
+    label: "First-year limit less the section 179 deduction"
+    type: NonNegDollars
+    expr: {op: subtract_floor0, from: scveh.h_lim_first_nb, take: scveh.prior_179}
+
+  - id: scveh.h_r1
+    printed: "(helper)"
+    label: "Rate, year 1"
+    type: Rate
+    expr: {op: keyed_lookup, table: macrs_gds, keys: [scveh.h_period, scveh.prior_conv, scveh.h_y1]}
+
+  - id: scveh.h_r2
+    printed: "(helper)"
+    label: "Rate, year 2"
+    type: Rate
+    expr: {op: keyed_lookup, table: macrs_gds, keys: [scveh.h_period, scveh.prior_conv, scveh.h_y2]}
+
+  - id: scveh.h_r3
+    printed: "(helper)"
+    label: "Rate, year 3"
+    type: Rate
+    expr: {op: keyed_lookup, table: macrs_gds, keys: [scveh.h_period, scveh.prior_conv, scveh.h_y3]}
+
+  - id: scveh.h_r4
+    printed: "(helper)"
+    label: "Rate, year 4"
+    type: Rate
+    expr: {op: keyed_lookup, table: macrs_gds, keys: [scveh.h_period, scveh.prior_conv, scveh.h_y4]}
+
+  - id: scveh.h_r5
+    printed: "(helper)"
+    label: "Rate, year 5"
+    type: Rate
+    expr: {op: keyed_lookup, table: macrs_gds, keys: [scveh.h_period, scveh.prior_conv, scveh.h_y5]}
+
+  - id: scveh.h_r6
+    printed: "(helper)"
+    label: "Rate, year 6"
+    type: Rate
+    expr: {op: keyed_lookup, table: macrs_gds, keys: [scveh.h_period, scveh.prior_conv, scveh.h_y6]}
+
+  - id: scveh.h_p1
+    printed: "(helper)"
+    label: "MACRS amount, year 1 (100% use)"
+    type: NonNegDollars
+    expr: {op: multiply_rate, amount: scveh.h_b0, rate: scveh.h_r1}
+
+  - id: scveh.h_p2
+    printed: "(helper)"
+    label: "MACRS amount, year 2 (100% use)"
+    type: NonNegDollars
+    expr: {op: multiply_rate, amount: scveh.h_b0, rate: scveh.h_r2}
+
+  - id: scveh.h_p3
+    printed: "(helper)"
+    label: "MACRS amount, year 3 (100% use)"
+    type: NonNegDollars
+    expr: {op: multiply_rate, amount: scveh.h_b0, rate: scveh.h_r3}
+
+  - id: scveh.h_p4
+    printed: "(helper)"
+    label: "MACRS amount, year 4 (100% use)"
+    type: NonNegDollars
+    expr: {op: multiply_rate, amount: scveh.h_b0, rate: scveh.h_r4}
+
+  - id: scveh.h_p5
+    printed: "(helper)"
+    label: "MACRS amount, year 5 (100% use)"
+    type: NonNegDollars
+    expr: {op: multiply_rate, amount: scveh.h_b0, rate: scveh.h_r5}
+
+  - id: scveh.h_p6
+    printed: "(helper)"
+    label: "MACRS amount, year 6 (100% use)"
+    type: NonNegDollars
+    expr: {op: multiply_rate, amount: scveh.h_b0, rate: scveh.h_r6}
+
+  - id: scveh.h_lim2
+    printed: "(helper)"
+    label: "Limit, 2nd year"
+    type: NonNegDollars
+    expr: {op: keyed_lookup, table: auto_limit, keys: [scveh.placed, scveh.h_y2]}
+
+  - id: scveh.h_lim3
+    printed: "(helper)"
+    label: "Limit, 3rd year"
+    type: NonNegDollars
+    expr: {op: keyed_lookup, table: auto_limit, keys: [scveh.placed, scveh.h_y3]}
+
+  - id: scveh.h_d1
+    printed: "(helper)"
+    label: "Allowable depreciation, year 1"
+    type: NonNegDollars
+    expr: {op: smaller_of, of: [scveh.h_l1net, scveh.h_p1]}
+
+  - id: scveh.h_d2
+    printed: "(helper)"
+    label: "Allowable depreciation, year 2"
+    type: NonNegDollars
+    expr: {op: smaller_of, of: [scveh.h_lim2, scveh.h_p2]}
+
+  - id: scveh.h_d3
+    printed: "(helper)"
+    label: "Allowable depreciation, year 3"
+    type: NonNegDollars
+    expr: {op: smaller_of, of: [scveh.h_lim3, scveh.h_p3]}
+
+  - id: scveh.h_d4
+    printed: "(helper)"
+    label: "Allowable depreciation, year 4"
+    type: NonNegDollars
+    expr: {op: smaller_of, of: [scveh.h_lim_y4, scveh.h_p4]}
+
+  - id: scveh.h_d5
+    printed: "(helper)"
+    label: "Allowable depreciation, year 5"
+    type: NonNegDollars
+    expr: {op: smaller_of, of: [scveh.h_lim_y4, scveh.h_p5]}
+
+  - id: scveh.h_d6
+    printed: "(helper)"
+    label: "Allowable depreciation, year 6"
+    type: NonNegDollars
+    expr: {op: smaller_of, of: [scveh.h_lim_y4, scveh.h_p6]}
+
+  - id: scveh.h_dsum
+    printed: "(helper)"
+    label: "Total depreciation allowable during the recovery period (100% use)"
+    type: NonNegDollars
+    expr: {op: sum, of: [scveh.h_d1, scveh.h_d2, scveh.h_d3, scveh.h_d4, scveh.h_d5, scveh.h_d6]}
+
+  - id: scveh.h_unrec
+    printed: "(helper)"
+    label: "Unrecovered basis at the end of the recovery period"
+    type: NonNegDollars
+    expr: {op: subtract_floor0, from: scveh.h_b0, take: scveh.h_dsum}
+    note: "Pub. 946: cost reduced by the depreciation and section 179 deductions that would have been allowable at 100% business use under the limits. No special allowance is included, because an earlier-year allowance is screened out."
+
+  - id: scveh.h_unrec_bus
+    printed: "(helper)"
+    label: "Unrecovered basis multiplied by the business/investment-use percentage"
+    type: NonNegDollars
+    expr: {op: prorate, amount: scveh.h_unrec, part: scveh.h_mb_c, whole: scveh.h_mt_c, places: 4}
+```

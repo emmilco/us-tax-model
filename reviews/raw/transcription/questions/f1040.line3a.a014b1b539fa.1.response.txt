@@ -1,0 +1,14 @@
+```yaml
+verdict: "NARROW"
+findings:
+  - kind: "NARROW"
+    situation: "A parent elects on Form 8814 to report a child's dividends, and the child's qualified dividends must be included in the line 3a total, but the question points the filer only to their own Form 1099-DIV box 1b and the line 3a exceptions."
+    source_text: "i1040gi p. 25, Line 3a: \"If you are including your child's qualified dividends in the total on line 3a, check box 1 on line 3c. For more information, see the Instructions for Form 8814.\""
+    why: "The wording does not mention the child's qualified dividends included through Form 8814. A filer answering truthfully from their own 1099-DIV box 1b would leave them out. The line 3a total that feeds the QDCGT worksheet, Schedule D line 22 and the line 16 tax would then be understated."
+    bound: ""
+  - kind: "UNCLEAR"
+    situation: "A filer whose 1099-DIV box 1b includes dividends on stock held less than 61 days, or dividends received as a nominee, cannot tell whether to remove them."
+    source_text: "Question: \"after the line 3a exceptions. Supplied as a subtotal; qualification checks are outside this stage.\" i1040gi p. 26: \"Some dividends may be reported as qualified dividends in box 1b of Form 1099-DIV but aren't qualified dividends.\""
+    why: "\"After the line 3a exceptions\" tells the filer to remove the excepted dividends, but \"qualification checks are outside this stage\" can be read as \"enter box 1b unchecked.\" Nothing downstream applies the exceptions, so the second reading overstates line 3a."
+    bound: ""
+```

@@ -1,0 +1,551 @@
+```yaml
+lines:
+  - id: sd.h_st_aggregate
+    printed: "(helper)"
+    label: "Short-term transactions reported on Form 1099-B or 1099-DA with basis reported to the IRS and no adjustments, aggregated on line 1a (proceeds)"
+    type: NonNegDollars
+    expr:
+      op: sum_over
+      collection: sales
+      field: sales.proceeds
+      where:
+        op: test
+        all:
+          - op: test
+            any:
+              - {op: test, eq: [sales.box, {const: "A"}]}
+              - {op: test, eq: [sales.box, {const: "G"}]}
+          - {op: test, eq: [sales.route_if_chosen, {const: "aggregate"}]}
+    note: "Line 1a covers only transactions with basis reported to the IRS (boxes A and G) that the filer chose not to list on Form 8949. The effective route is read from sales.route_if_chosen, the routing gate. The same filter is written out again on each line 1a column."
+  - id: sd.line1a.d
+    printed: "1a(d)"
+    label: "Totals for all short-term transactions reported on Form 1099-B or Form 1099-DA for which basis was reported to the IRS and for which you have no adjustments — (d) Proceeds (sales price)"
+    type: NonNegDollars
+    expr: {op: copy, from: sd.h_st_aggregate}
+  - id: sd.line1a.e
+    printed: "1a(e)"
+    label: "Totals for all short-term transactions reported on Form 1099-B or Form 1099-DA for which basis was reported to the IRS and for which you have no adjustments — (e) Cost (or other basis)"
+    type: NonNegDollars
+    expr:
+      op: sum_over
+      collection: sales
+      field: sales.e
+      where:
+        op: test
+        all:
+          - op: test
+            any:
+              - {op: test, eq: [sales.box, {const: "A"}]}
+              - {op: test, eq: [sales.box, {const: "G"}]}
+          - {op: test, eq: [sales.route_if_chosen, {const: "aggregate"}]}
+  - id: sd.line1a.g
+    printed: "1a(g)"
+    label: "Totals for all short-term transactions reported on Form 1099-B or Form 1099-DA for which basis was reported to the IRS and for which you have no adjustments — (g) Adjustments to gain or loss"
+    type: Dollars
+    expr:
+      op: sum_over
+      collection: sales
+      field: sales.g
+      where:
+        op: test
+        all:
+          - op: test
+            any:
+              - {op: test, eq: [sales.box, {const: "A"}]}
+              - {op: test, eq: [sales.box, {const: "G"}]}
+          - {op: test, eq: [sales.route_if_chosen, {const: "aggregate"}]}
+    note: "Transactions on line 1a have no adjustments, so this total is zero. It is summed from the entries' column (g) so that the line uses the same rule as the other rows."
+  - id: sd.h_1a_de
+    printed: "(helper)"
+    label: "Line 1a: subtract column (e) from column (d)"
+    type: Dollars
+    expr: {op: subtract, from: sd.line1a.d, take: sd.line1a.e}
+  - id: sd.line1a.h
+    printed: "1a(h)"
+    label: "Line 1a — (h) Gain or (loss). Subtract column (e) from column (d) and combine the result with column (g)"
+    type: Dollars
+    expr: {op: sum, of: [sd.h_1a_de, sd.line1a.g]}
+
+  - id: sd.line1b.d
+    printed: "1b(d)"
+    label: "Totals for all transactions reported on Form(s) 8949 with Box A or Box G checked — (d) Proceeds (sales price)"
+    type: NonNegDollars
+    expr:
+      op: sum_over
+      collection: sales
+      field: sales.proceeds
+      where:
+        op: test
+        all:
+          - op: test
+            any:
+              - {op: test, eq: [sales.box, {const: "A"}]}
+              - {op: test, eq: [sales.box, {const: "G"}]}
+          - {op: test, eq: [sales.route_if_chosen, {const: "detail"}]}
+  - id: sd.line1b.e
+    printed: "1b(e)"
+    label: "Totals for all transactions reported on Form(s) 8949 with Box A or Box G checked — (e) Cost (or other basis)"
+    type: NonNegDollars
+    expr:
+      op: sum_over
+      collection: sales
+      field: sales.e
+      where:
+        op: test
+        all:
+          - op: test
+            any:
+              - {op: test, eq: [sales.box, {const: "A"}]}
+              - {op: test, eq: [sales.box, {const: "G"}]}
+          - {op: test, eq: [sales.route_if_chosen, {const: "detail"}]}
+  - id: sd.line1b.g
+    printed: "1b(g)"
+    label: "Totals for all transactions reported on Form(s) 8949 with Box A or Box G checked — (g) Adjustments to gain or loss from Form(s) 8949, Part I, line 2, column (g)"
+    type: Dollars
+    expr:
+      op: sum_over
+      collection: sales
+      field: sales.g
+      where:
+        op: test
+        all:
+          - op: test
+            any:
+              - {op: test, eq: [sales.box, {const: "A"}]}
+              - {op: test, eq: [sales.box, {const: "G"}]}
+          - {op: test, eq: [sales.route_if_chosen, {const: "detail"}]}
+  - id: sd.h_1b_de
+    printed: "(helper)"
+    label: "Line 1b: subtract column (e) from column (d)"
+    type: Dollars
+    expr: {op: subtract, from: sd.line1b.d, take: sd.line1b.e}
+  - id: sd.line1b.h
+    printed: "1b(h)"
+    label: "Line 1b — (h) Gain or (loss). Subtract column (e) from column (d) and combine the result with column (g)"
+    type: Dollars
+    expr: {op: sum, of: [sd.h_1b_de, sd.line1b.g]}
+
+  - id: sd.line2.d
+    printed: "2(d)"
+    label: "Totals for all transactions reported on Form(s) 8949 with Box B or Box H checked — (d) Proceeds (sales price)"
+    type: NonNegDollars
+    expr:
+      op: sum_over
+      collection: sales
+      field: sales.proceeds
+      where:
+        op: test
+        any:
+          - {op: test, eq: [sales.box, {const: "B"}]}
+          - {op: test, eq: [sales.box, {const: "H"}]}
+    note: "Boxes B and H (basis not reported) cannot be aggregated on line 1a, so every such transaction is listed on Form 8949. The filter is on the box alone."
+  - id: sd.line2.e
+    printed: "2(e)"
+    label: "Totals for all transactions reported on Form(s) 8949 with Box B or Box H checked — (e) Cost (or other basis)"
+    type: NonNegDollars
+    expr:
+      op: sum_over
+      collection: sales
+      field: sales.e
+      where:
+        op: test
+        any:
+          - {op: test, eq: [sales.box, {const: "B"}]}
+          - {op: test, eq: [sales.box, {const: "H"}]}
+  - id: sd.line2.g
+    printed: "2(g)"
+    label: "Totals for all transactions reported on Form(s) 8949 with Box B or Box H checked — (g) Adjustments to gain or loss"
+    type: Dollars
+    expr:
+      op: sum_over
+      collection: sales
+      field: sales.g
+      where:
+        op: test
+        any:
+          - {op: test, eq: [sales.box, {const: "B"}]}
+          - {op: test, eq: [sales.box, {const: "H"}]}
+  - id: sd.h_2_de
+    printed: "(helper)"
+    label: "Line 2: subtract column (e) from column (d)"
+    type: Dollars
+    expr: {op: subtract, from: sd.line2.d, take: sd.line2.e}
+  - id: sd.line2.h
+    printed: "2(h)"
+    label: "Line 2 — (h) Gain or (loss). Subtract column (e) from column (d) and combine the result with column (g)"
+    type: Dollars
+    expr: {op: sum, of: [sd.h_2_de, sd.line2.g]}
+
+  - id: sd.line3.d
+    printed: "3(d)"
+    label: "Totals for all transactions reported on Form(s) 8949 with Box C or Box I checked — (d) Proceeds (sales price)"
+    type: NonNegDollars
+    expr:
+      op: sum_over
+      collection: sales
+      field: sales.proceeds
+      where:
+        op: test
+        any:
+          - {op: test, eq: [sales.box, {const: "C"}]}
+          - {op: test, eq: [sales.box, {const: "I"}]}
+  - id: sd.line3.e
+    printed: "3(e)"
+    label: "Totals for all transactions reported on Form(s) 8949 with Box C or Box I checked — (e) Cost (or other basis)"
+    type: NonNegDollars
+    expr:
+      op: sum_over
+      collection: sales
+      field: sales.e
+      where:
+        op: test
+        any:
+          - {op: test, eq: [sales.box, {const: "C"}]}
+          - {op: test, eq: [sales.box, {const: "I"}]}
+  - id: sd.line3.g
+    printed: "3(g)"
+    label: "Totals for all transactions reported on Form(s) 8949 with Box C or Box I checked — (g) Adjustments to gain or loss"
+    type: Dollars
+    expr:
+      op: sum_over
+      collection: sales
+      field: sales.g
+      where:
+        op: test
+        any:
+          - {op: test, eq: [sales.box, {const: "C"}]}
+          - {op: test, eq: [sales.box, {const: "I"}]}
+  - id: sd.h_3_de
+    printed: "(helper)"
+    label: "Line 3: subtract column (e) from column (d)"
+    type: Dollars
+    expr: {op: subtract, from: sd.line3.d, take: sd.line3.e}
+  - id: sd.line3.h
+    printed: "3(h)"
+    label: "Line 3 — (h) Gain or (loss). Subtract column (e) from column (d) and combine the result with column (g)"
+    type: Dollars
+    expr: {op: sum, of: [sd.h_3_de, sd.line3.g]}
+
+  - id: sd.line8a.d
+    printed: "8a(d)"
+    label: "Totals for all long-term transactions reported on Form 1099-B or Form 1099-DA for which basis was reported to the IRS and for which you have no adjustments — (d) Proceeds (sales price)"
+    type: NonNegDollars
+    expr:
+      op: sum_over
+      collection: sales
+      field: sales.proceeds
+      where:
+        op: test
+        all:
+          - op: test
+            any:
+              - {op: test, eq: [sales.box, {const: "D"}]}
+              - {op: test, eq: [sales.box, {const: "J"}]}
+          - {op: test, eq: [sales.route_if_chosen, {const: "aggregate"}]}
+  - id: sd.line8a.e
+    printed: "8a(e)"
+    label: "Totals for all long-term transactions reported on Form 1099-B or Form 1099-DA for which basis was reported to the IRS and for which you have no adjustments — (e) Cost (or other basis)"
+    type: NonNegDollars
+    expr:
+      op: sum_over
+      collection: sales
+      field: sales.e
+      where:
+        op: test
+        all:
+          - op: test
+            any:
+              - {op: test, eq: [sales.box, {const: "D"}]}
+              - {op: test, eq: [sales.box, {const: "J"}]}
+          - {op: test, eq: [sales.route_if_chosen, {const: "aggregate"}]}
+  - id: sd.line8a.g
+    printed: "8a(g)"
+    label: "Totals for all long-term transactions reported on Form 1099-B or Form 1099-DA for which basis was reported to the IRS and for which you have no adjustments — (g) Adjustments to gain or loss"
+    type: Dollars
+    expr:
+      op: sum_over
+      collection: sales
+      field: sales.g
+      where:
+        op: test
+        all:
+          - op: test
+            any:
+              - {op: test, eq: [sales.box, {const: "D"}]}
+              - {op: test, eq: [sales.box, {const: "J"}]}
+          - {op: test, eq: [sales.route_if_chosen, {const: "aggregate"}]}
+  - id: sd.h_8a_de
+    printed: "(helper)"
+    label: "Line 8a: subtract column (e) from column (d)"
+    type: Dollars
+    expr: {op: subtract, from: sd.line8a.d, take: sd.line8a.e}
+  - id: sd.line8a.h
+    printed: "8a(h)"
+    label: "Line 8a — (h) Gain or (loss). Subtract column (e) from column (d) and combine the result with column (g)"
+    type: Dollars
+    expr: {op: sum, of: [sd.h_8a_de, sd.line8a.g]}
+
+  - id: sd.line8b.d
+    printed: "8b(d)"
+    label: "Totals for all transactions reported on Form(s) 8949 with Box D or Box J checked — (d) Proceeds (sales price)"
+    type: NonNegDollars
+    expr:
+      op: sum_over
+      collection: sales
+      field: sales.proceeds
+      where:
+        op: test
+        all:
+          - op: test
+            any:
+              - {op: test, eq: [sales.box, {const: "D"}]}
+              - {op: test, eq: [sales.box, {const: "J"}]}
+          - {op: test, eq: [sales.route_if_chosen, {const: "detail"}]}
+  - id: sd.line8b.e
+    printed: "8b(e)"
+    label: "Totals for all transactions reported on Form(s) 8949 with Box D or Box J checked — (e) Cost (or other basis)"
+    type: NonNegDollars
+    expr:
+      op: sum_over
+      collection: sales
+      field: sales.e
+      where:
+        op: test
+        all:
+          - op: test
+            any:
+              - {op: test, eq: [sales.box, {const: "D"}]}
+              - {op: test, eq: [sales.box, {const: "J"}]}
+          - {op: test, eq: [sales.route_if_chosen, {const: "detail"}]}
+  - id: sd.line8b.g
+    printed: "8b(g)"
+    label: "Totals for all transactions reported on Form(s) 8949 with Box D or Box J checked — (g) Adjustments to gain or loss from Form(s) 8949, Part II, line 2, column (g)"
+    type: Dollars
+    expr:
+      op: sum_over
+      collection: sales
+      field: sales.g
+      where:
+        op: test
+        all:
+          - op: test
+            any:
+              - {op: test, eq: [sales.box, {const: "D"}]}
+              - {op: test, eq: [sales.box, {const: "J"}]}
+          - {op: test, eq: [sales.route_if_chosen, {const: "detail"}]}
+  - id: sd.h_8b_de
+    printed: "(helper)"
+    label: "Line 8b: subtract column (e) from column (d)"
+    type: Dollars
+    expr: {op: subtract, from: sd.line8b.d, take: sd.line8b.e}
+  - id: sd.line8b.h
+    printed: "8b(h)"
+    label: "Line 8b — (h) Gain or (loss). Subtract column (e) from column (d) and combine the result with column (g)"
+    type: Dollars
+    expr: {op: sum, of: [sd.h_8b_de, sd.line8b.g]}
+
+  - id: sd.line9.d
+    printed: "9(d)"
+    label: "Totals for all transactions reported on Form(s) 8949 with Box E or Box K checked — (d) Proceeds (sales price)"
+    type: NonNegDollars
+    expr:
+      op: sum_over
+      collection: sales
+      field: sales.proceeds
+      where:
+        op: test
+        any:
+          - {op: test, eq: [sales.box, {const: "E"}]}
+          - {op: test, eq: [sales.box, {const: "K"}]}
+  - id: sd.line9.e
+    printed: "9(e)"
+    label: "Totals for all transactions reported on Form(s) 8949 with Box E or Box K checked — (e) Cost (or other basis)"
+    type: NonNegDollars
+    expr:
+      op: sum_over
+      collection: sales
+      field: sales.e
+      where:
+        op: test
+        any:
+          - {op: test, eq: [sales.box, {const: "E"}]}
+          - {op: test, eq: [sales.box, {const: "K"}]}
+  - id: sd.line9.g
+    printed: "9(g)"
+    label: "Totals for all transactions reported on Form(s) 8949 with Box E or Box K checked — (g) Adjustments to gain or loss"
+    type: Dollars
+    expr:
+      op: sum_over
+      collection: sales
+      field: sales.g
+      where:
+        op: test
+        any:
+          - {op: test, eq: [sales.box, {const: "E"}]}
+          - {op: test, eq: [sales.box, {const: "K"}]}
+  - id: sd.h_9_de
+    printed: "(helper)"
+    label: "Line 9: subtract column (e) from column (d)"
+    type: Dollars
+    expr: {op: subtract, from: sd.line9.d, take: sd.line9.e}
+  - id: sd.line9.h
+    printed: "9(h)"
+    label: "Line 9 — (h) Gain or (loss). Subtract column (e) from column (d) and combine the result with column (g)"
+    type: Dollars
+    expr: {op: sum, of: [sd.h_9_de, sd.line9.g]}
+
+  - id: sd.line10.d
+    printed: "10(d)"
+    label: "Totals for all transactions reported on Form(s) 8949 with Box F or Box L checked — (d) Proceeds (sales price)"
+    type: NonNegDollars
+    expr:
+      op: sum_over
+      collection: sales
+      field: sales.proceeds
+      where:
+        op: test
+        any:
+          - {op: test, eq: [sales.box, {const: "F"}]}
+          - {op: test, eq: [sales.box, {const: "L"}]}
+  - id: sd.line10.e
+    printed: "10(e)"
+    label: "Totals for all transactions reported on Form(s) 8949 with Box F or Box L checked — (e) Cost (or other basis)"
+    type: NonNegDollars
+    expr:
+      op: sum_over
+      collection: sales
+      field: sales.e
+      where:
+        op: test
+        any:
+          - {op: test, eq: [sales.box, {const: "F"}]}
+          - {op: test, eq: [sales.box, {const: "L"}]}
+  - id: sd.line10.g
+    printed: "10(g)"
+    label: "Totals for all transactions reported on Form(s) 8949 with Box F or Box L checked — (g) Adjustments to gain or loss"
+    type: Dollars
+    expr:
+      op: sum_over
+      collection: sales
+      field: sales.g
+      where:
+        op: test
+        any:
+          - {op: test, eq: [sales.box, {const: "F"}]}
+          - {op: test, eq: [sales.box, {const: "L"}]}
+  - id: sd.h_10_de
+    printed: "(helper)"
+    label: "Line 10: subtract column (e) from column (d)"
+    type: Dollars
+    expr: {op: subtract, from: sd.line10.d, take: sd.line10.e}
+  - id: sd.line10.h
+    printed: "10(h)"
+    label: "Line 10 — (h) Gain or (loss). Subtract column (e) from column (d) and combine the result with column (g)"
+    type: Dollars
+    expr: {op: sum, of: [sd.h_10_de, sd.line10.g]}
+
+  - id: sd.line4
+    printed: "4"
+    label: "Short-term gain from Form 6252 and short-term gain or (loss) from Forms 4684, 6781, and 8824"
+    type: Dollars
+    expr: {op: param, ref: sales.zero}
+    refuses: [sd.installment, sd.casualty, sd.sec1256, sd.like_kind]
+    note: "The tool does not compute Forms 6252, 4684, 6781 and 8824; their screening questions refuse this line. In the case the tool computes, none of those forms applies and the line is zero."
+  - id: sd.h_k1p_st
+    printed: "(helper)"
+    label: "Net short-term capital gain or (loss) from partnership Schedules K-1, all persons"
+    type: Dollars
+    expr: {op: sum_over, collection: person, field: person.k1p_total_st_gain}
+  - id: sd.h_k1s_st
+    printed: "(helper)"
+    label: "Net short-term capital gain or (loss) from S corporation Schedules K-1, all persons"
+    type: Dollars
+    expr: {op: sum_over, collection: person, field: person.k1s_total_st_gain}
+  - id: sd.line5
+    printed: "5"
+    label: "Net short-term gain or (loss) from partnerships, S corporations, estates, and trusts from Schedule(s) K-1"
+    type: Dollars
+    expr: {op: sum, of: [sd.h_k1p_st, sd.h_k1s_st]}
+    note: "No interface supplies Schedules K-1 from estates or trusts (Form 1041). Only the partnership and S corporation totals are added here; estate and trust K-1s are taken to be screened out elsewhere."
+  - id: sd.h_zero
+    printed: "(helper)"
+    label: "Zero"
+    type: NonNegDollars
+    expr: {op: param, ref: sales.zero}
+  - id: sd.h_line6_neg
+    printed: "(helper)"
+    label: "Capital Loss Carryover Worksheet line 8, held as a negative amount"
+    type: Dollars
+    expr: {op: subtract, from: sd.h_zero, take: clcw.line8}
+  - id: sd.line6
+    printed: "6"
+    label: "Short-term capital loss carryover. Enter the amount, if any, from line 8 of your Capital Loss Carryover Worksheet in the instructions"
+    type: Dollars
+    expr:
+      op: choose
+      alternatives:
+        - guard: {op: test, eq: [sd.carryover, {const: true}]}
+          then: sd.h_line6_neg
+        - guard: {op: test, eq: [sd.carryover, {const: false}]}
+          then: sd.h_zero
+    note: "The worksheet is used only when the 2024 Schedule D line 21 was a loss (sd.carryover); otherwise there are no carryovers and the line is zero. The amount is printed in parentheses and held here as a negative amount."
+  - id: sd.line11
+    printed: "11"
+    label: "Gain from Form 4797, Part I; long-term gain from Forms 2439 and 6252; and long-term gain or (loss) from Forms 4684, 6781, and 8824"
+    type: Dollars
+    expr: {op: param, ref: sales.zero}
+    refuses: [sd.business_property, sd.condemned, sd.f2439, sd.installment, sd.casualty, sd.sec1256, sd.like_kind]
+    note: "The tool does not compute Forms 4797, 2439, 6252, 4684, 6781 and 8824; their screening questions refuse this line. In the case the tool computes, the line is zero."
+  - id: sd.h_k1p_lt
+    printed: "(helper)"
+    label: "Net long-term capital gain or (loss) from partnership Schedules K-1, all persons"
+    type: Dollars
+    expr: {op: sum_over, collection: person, field: person.k1p_total_lt_gain}
+  - id: sd.h_k1s_lt
+    printed: "(helper)"
+    label: "Net long-term capital gain or (loss) from S corporation Schedules K-1, all persons"
+    type: Dollars
+    expr: {op: sum_over, collection: person, field: person.k1s_total_lt_gain}
+  - id: sd.line12
+    printed: "12"
+    label: "Net long-term gain or (loss) from partnerships, S corporations, estates, and trusts from Schedule(s) K-1"
+    type: Dollars
+    expr: {op: sum, of: [sd.h_k1p_lt, sd.h_k1s_lt]}
+    note: "No interface supplies estate or trust K-1s; only the partnership and S corporation totals are added. Collectibles gain is taken to be included in the long-term totals already, so it is not added separately."
+  - id: sd.h_line14_neg
+    printed: "(helper)"
+    label: "Capital Loss Carryover Worksheet line 13, held as a negative amount"
+    type: Dollars
+    expr: {op: subtract, from: sd.h_zero, take: clcw.line13}
+  - id: sd.line14
+    printed: "14"
+    label: "Long-term capital loss carryover. Enter the amount, if any, from line 13 of your Capital Loss Carryover Worksheet in the instructions"
+    type: Dollars
+    expr:
+      op: choose
+      alternatives:
+        - guard: {op: test, eq: [sd.carryover, {const: true}]}
+          then: sd.h_line14_neg
+        - guard: {op: test, eq: [sd.carryover, {const: false}]}
+          then: sd.h_zero
+    note: "The amount is printed in parentheses and held here as a negative amount. It is zero when the worksheet does not apply (sd.carryover false)."
+  - id: sd.h_sales_count
+    printed: "(helper)"
+    label: "Number of capital asset sales entered"
+    type: Count
+    expr: {op: sum_over, collection: sales, field: sales.one}
+  - id: sd.filed
+    printed: "(helper)"
+    label: "Schedule D must be filed (Form 1040 instructions, line 7a)"
+    type: Bool
+    expr:
+      op: test
+      any:
+        - {op: test, gt: [sd.h_sales_count, {const: 0, type: Count}]}
+        - {op: test, ne: [sd.line5, {const: 0}]}
+        - {op: test, ne: [sd.line12, {const: 0}]}
+        - {op: test, ne: [sd.line6, {const: 0}]}
+        - {op: test, ne: [sd.line14, {const: 0}]}
+        - {op: test, eq: [sd.qof, {const: true}]}
+    note: "Form 1040 line 7a: anyone who sold a capital asset files Schedule D. Exception 1 lifts this only when there are no capital losses, the only capital gains are Form 1099-DIV box 2a distributions, and no gain is deferred in a QOF. So Schedule D is filed when there is any sale, any K-1 capital gain or loss, a loss carryover, or a QOF investment. Capital gain distributions alone (sd.distributions) do not require it. Exception 1 also requires that no Form 1099-DIV show an amount in box 2b, 2c or 2d; no supplied interface covers those boxes, so that condition is not encoded."
+```

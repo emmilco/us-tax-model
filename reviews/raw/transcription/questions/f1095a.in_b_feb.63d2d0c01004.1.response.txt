@@ -1,0 +1,9 @@
+```yaml
+verdict: "UNCLEAR"
+findings:
+  - kind: "UNCLEAR"
+    situation: "Column B on the Form 1095-A shows -0- for February, the filer paid February's premiums on time, and the correct SLCSP from the Marketplace tool is a positive amount; the filer could enter either 0 or the tool's amount depending on how they read the question."
+    source_text: "p974 p. 27: 'If you did not request financial assistance (APTC) and the Marketplace has an applicable SLCSP premium tool ... Part III, column B, will report -0- or be blank ... you will need to determine the SLCSP premium that applies to your coverage family for each month of coverage.'; i8962 p. 14: 'may be wrong, left blank, or reported as -0-'"
+    why: "The question says 'or the correct applicable SLCSP premium if column B is blank, wrong ..., or zero for a month whose premiums were paid by the due date of your return'. A filer can read the last part as a further condition for looking up the correct premium. A filer can also read it as an instruction to enter zero, which would wrongly zero out a covered, paid month that the line needs at the tool's SLCSP amount."
+    bound: ""
+```

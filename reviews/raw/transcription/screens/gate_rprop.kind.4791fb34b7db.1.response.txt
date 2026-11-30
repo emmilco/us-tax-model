@@ -1,0 +1,12 @@
+```yaml
+verdict: "UNCLEAR"
+findings:
+  - kind: "UNCLEAR"
+    situation: "An owner of a farm building or a gas station is asked what the building is, and the cited definition says such a building is not nonresidential real property, so the owner may not pick 'nonresidential' and never sees the farm/fuel-outlet question."
+    irs_text: "i4562 p. 10: \"Nonresidential real property is any real property that is neither residential rental property nor property with a class life of less than 27.5 years\"; \"20-year property includes ... Farm buildings\"; \"15-year property includes ... Any section 1250 property that is a retail motor fuels outlet\""
+    why: "Under the cited definition, 10-, 15- and 20-year buildings are excluded from nonresidential real property, but the gated question is asked only when the filer picks 'nonresidential'. A filer who follows the definition picks something else and ends the interview, which happens to match the refusal a Yes would give, so the gate works only by accident of wording."
+  - kind: "NARROW"
+    situation: "A building with a retail fuel outlet run by the owner and rented apartments above, where 80% or more of the rent comes from the dwelling units, is reasonably classified 'residential', so rprop.short_class_if_nonres is false and the fuel-outlet question is never asked."
+    irs_text: "i4562 p. 10: \"Residential rental property is a building in which 80% or more of the total rent is from dwelling units\"; p946 p. 31: \"Real property is a retail motor fuels outlet if it is used to a substantial extent in the retail marketing of petroleum or petroleum products ... and meets any one of the following three tests\""
+    why: "The fuel-outlet tests use size, gross revenue or floor space, not the share of rent, so a building can meet them while the filer truthfully answers 'residential'. The gate then drops the 15-year classification and its refusal."
+```

@@ -1,0 +1,19 @@
+lines:
+  - key: "7a"
+    status: MISMATCH
+    reason: "The restatement covers only Question 1; the IRS line also has Line 7a—Question 2, which asks whether you are required to file FinCEN Form 114."
+  - key: "8"
+    status: MATCH
+    reason: "It reflects receiving a foreign-trust distribution, including a loan of cash or marketable securities, or being a grantor or transferor to a foreign trust existing in 2025, as the line 8 instructions state."
+  - key: "2"
+    status: MATCH
+    reason: "For the unadjusted interest cases the program supports, summing taxable interest entries gives the line 2 total; the refusals exclude the special-treatment adjustments named in the instructions."
+  - key: "3"
+    status: MATCH
+    reason: "The program refuses the savings-bond exclusion through sb.unsupported and otherwise enters zero, which is correct for the supported unadjusted case; the refusal names Form 8815."
+  - key: "4"
+    status: UNCLEAR
+    reason: "The provided IRS text contains no line 4 instruction or statement that line 4 is line 2 minus line 3, so the arithmetic cannot be verified from the text given."
+  - key: "6"
+    status: MATCH
+    reason: "The instructions say ordinary dividends are reported from Form 1099-DIV box 1a and, after any nominee subtraction, entered on line 6; the program refuses nominee cases through sb.unsupported."

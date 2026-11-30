@@ -1,0 +1,16 @@
+```yaml
+verdict: "WIDE"
+findings:
+  - kind: "WIDE"
+    situation: "A filer who worked over 100 hours but materially participated under test 6 (personal service activity, 3 prior years) or test 7 (regular, continuous, and substantial) must answer YES, although the activity is not a significant participation activity and its box 1 income is ordinary nonpassive income."
+    irs_text: "i1065sk1 p. 9: \"A significant participation activity is any trade or business activity in which you participated for more than 100 hours during the year and in which you didn't materially participate under any of the material participation tests (other than this test).\" Question: \"Did you (or your spouse ...) work in it more than 100 hours in 2025?\""
+    why: "The gate removes only tests 1, 2, 3 and 5, and the question asks only about hours. A filer who meets test 6 or 7 still answers YES and is refused, even though no recharacterization under 1.469-2T(f) applies."
+  - kind: "UNCLEAR"
+    situation: "A filer whose hours include investor-capacity work, such as reviewing financial statements or monitoring operations in a non-managerial role, or non-owner-type work done mainly to avoid the passive rules, may count those hours toward the 100."
+    irs_text: "i1065sk1 p. 9: \"work in connection with the activity isn't counted toward material participation if either of the following applies ... You do the work in your capacity as an investor and you aren't directly involved in the day-to-day operations\""
+    why: "\"Work in it\" does not say that investor-type or avoidance work is excluded. A filer could therefore cross 100 hours only by counting work that doesn't count, and answer YES when the right answer is NO."
+  - kind: "UNCLEAR"
+    situation: "A partner in a fiscal-year partnership whose tax year ends in 2025 may count hours for calendar 2025 rather than for the partnership's tax year."
+    irs_text: "i1065sk1 p. 9: \"All determinations of material participation are based on your participation during the partnership's tax year.\""
+    why: "\"In 2025\" reads as the calendar year. For a fiscal-year partnership the hours that matter fall in a different period, so the filer could answer either way."
+```

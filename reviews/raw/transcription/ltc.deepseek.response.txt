@@ -1,0 +1,19 @@
+lines:
+  - id: ltc.limit
+    printed: "2(b)"
+    label: "The amount shown below. Use the person's age at the end of the tax year."
+    type: NonNegDollars
+    expr:
+      op: keyed_lookup
+      table: ltc_limit
+      keys:
+        - ltc.age
+  - id: ltc.amount
+    printed: "(helper)"
+    label: "For coverage under a qualified long-term care insurance contract, enter for each person covered the smaller of (a) or (b)."
+    type: NonNegDollars
+    expr:
+      op: smaller_of
+      of:
+        - ltc.payments
+        - ltc.limit

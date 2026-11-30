@@ -1,0 +1,161 @@
+You are checking whether a program's plain-English restatement of each printed line of an IRS form
+or worksheet says what the IRS text says. Work ONLY from the IRS text provided below. Do not rely on
+memory of the tax law or of any software; if the text does not say it, it is not evidence.
+
+# The form
+
+Form id: household
+Title: Household facts for dependents and head of household
+Tax year: 2025
+
+# Restated lines
+
+Each line as the program restates it, with its value type and any refusal rule (a case the program
+declines to compute, naming the form the filer must use instead). Amounts are dollars; a "line N" is
+a line of this form unless another form's id precedes it. A value in quotes after the word helper is
+one of the program's intermediate values; helpers are not printed on the IRS form. Where a line to
+judge is itself a helper (keyed h1, h2, ...), its label states what the program means it to be and
+the restatement is how it is computed; judge both against the text. Other helpers are defined in
+the glossary. "Input" means the filer supplies the amount from the named record.
+
+This is a line-scoped review: only the lines listed here are judged in it; the form's other lines are judged separately.
+
+- credit_disallowed helper "Was your (or, on a joint return, your spouse's) EIC for a year after 1996, or child tax credit, additional child tax credit or credit for other dependents for a year after 2015, reduced or disallowed other than for a math or clerical error, or are you (or, on a joint return, your spouse) in a 2- or 10-year disallowance period?" (Bool): Input — Was your (or, on a joint return, your spouse's) earned income credit for any year after 1996, or child tax credit, additional child tax credit or credit for other dependents for any year after 2015, reduced or disallowed for any reason other than a math or clerical error, or are you (or, on a joint return, your spouse) in a 2- or 10-year period during which one of these credits can't be taken because an earlier claim was found to be reckless, intentional or fraudulent?
+- credit_disallowed_if_claimed helper "Whether an earlier earned income credit, child tax credit, additional child tax credit or credit for other dependents was reduced or disallowed (or a disallowance period applies), asked only when the return claims one of these credits (false otherwise, where Form 8862 does not apply)" (Bool): Choose — [helper "The return claims the earned income credit, the child tax credit, the credit for other dependents or the additional child tax credit (the earned income credit is claimed, or Schedule 8812 line 8 is more than line 11)" = true → helper "Was your (or, on a joint return, your spouse's) EIC for a year after 1996, or child tax credit, additional child tax credit or credit for other dependents for a year after 2015, reduced or disallowed other than for a math or clerical error, or are you (or, on a joint return, your spouse) in a 2- or 10-year disallowance period?"] [helper "The return claims the earned income credit, the child tax credit, the credit for other dependents or the additional child tax credit (the earned income credit is claimed, or Schedule 8812 line 8 is more than line 11)" = false → helper "Year parameter household.no (false)"]
+- ctc_disallowed_claim helper "Schedule 8812 line 8 is more than line 11 (a child tax credit or credit for other dependents is figured) and an earlier credit was reduced or disallowed (or a disallowance period applies)" (Bool): s8812 line 8 > s8812 line 11 and helper "Whether an earlier earned income credit, child tax credit, additional child tax credit or credit for other dependents was reduced or disallowed (or a disallowance period applies), asked only when the return claims one of these credits (false otherwise, where Form 8862 does not apply)" = true
+- eic_disallowed_claim helper "The earned income credit is claimed (Steps 1 to 5 are passed with a credit above zero on Worksheet A line 6 or Worksheet B line 11) and an earlier credit was reduced or disallowed (or a disallowance period applies)" (Bool): helper "The earned income credit is claimed (Steps 1 to 5 are passed and the credit figured in Step 6, Worksheet A line 6 or Worksheet B line 11, is more than zero; false when Steps 1 to 5 are not passed)" = true and helper "Whether an earlier earned income credit, child tax credit, additional child tax credit or credit for other dependents was reduced or disallowed (or a disallowance period applies), asked only when the return claims one of these credits (false otherwise, where Form 8862 does not apply)" = true
+
+# Glossary of helper values and gates
+
+A gate named in a refusal ("when X is true") is listed by its id with its label and restatement.
+Within a glossary entry, an unqualified line name belongs to the form named on that entry.
+
+- household.claims_8862_credit "The return claims the earned income credit, the child tax credit, the credit for other dependents or the additional child tax credit (the earned income credit is claimed, or Schedule 8812 line 8 is more than line 11)" (Bool): (s8812 line 8 > s8812 line 11 or helper "The earned income credit is claimed (Steps 1 to 5 are passed and the credit figured in Step 6, Worksheet A line 6 or Worksheet B line 11, is more than zero; false when Steps 1 to 5 are not passed)" = true)
+- household.no "Year parameter household.no (false)" (Bool): Enter false (household.no).
+- household.eic_claimed "The earned income credit is claimed (Steps 1 to 5 are passed and the credit figured in Step 6, Worksheet A line 6 or Worksheet B line 11, is more than zero; false when Steps 1 to 5 are not passed)" (Bool): Choose — [eic helper "Steps 1 to 5 passed in order (Step 6, figure the credit on Worksheet A)" = true → helper "The earned income credit figured in Step 6 (Worksheet A line 6, or Worksheet B line 11 for a filer who answered Yes to Step 5, question 2) is more than zero"] [eic helper "Steps 1 to 5 passed in order (Step 6, figure the credit on Worksheet A)" = false → helper "Year parameter household.no (false)"]
+
+Lines of other forms named above, with the IRS wording of each:
+- s8812 line 1: "Enter the amount from line 11a of your Form 1040, 1040-SR, or 1040-NR"
+- s8812 line 8: "Add lines 5 and 7"
+- s8812 line 11: "Multiply line 10 by 5% (0.05)"
+
+# What to decide
+
+For each printed line, compare the restatement with what the IRS text says for that line: the line's
+own words on the form or worksheet, and any instruction text for it in the pages given. Decide:
+
+- MATCH: the restatement computes what the IRS line says, allowing for wording. A refusal or a
+  helper may narrow a line to the cases the program supports; that is still a MATCH when the
+  restatement is right within those cases and the refusal names what is excluded.
+- MISMATCH: the restatement computes something different from the IRS line: a different operand,
+  direction, rate, threshold, condition, rounding or omission that would change the value. Quote
+  the IRS words that differ.
+- UNCLEAR: the restatement cannot be judged from the IRS text given. Say what is missing.
+
+Judge every line listed above, in order, exactly once, keyed exactly as shown in quotes after
+"printed" (a printed number, or a marker qualified by a line id when rows share it) or by its helper name.
+
+# Output
+
+Return ONLY a YAML document of the form
+
+lines:
+  - key: "<printed number or helper name>"
+    status: MATCH | MISMATCH | UNCLEAR
+    reason: "<one or two sentences; for MISMATCH quote the IRS text that differs>"
+
+No prose before or after the YAML.
+
+# IRS text (archived snapshots; page markers show document, revision and page)
+
+===== i1040gi (2025; printed date 2026-02-25) page 39 of 126, in reading order =====
+Line 19
+Child Tax Credit and Credit for Other Dependents
+To claim the child tax credit, you must have a valid SSN, which means it must be valid for employment and issued before the due date of your return (including extensions). If you are filing a joint return, only one spouse is required to have a valid SSN to be eligible for the CTC and ACTC. The other spouse must have either an SSN or ITIN, and it must have been issued on or before the due date of the return. To claim the credit for other dependents, you, and your spouse if married filing a joint return, must have either an SSN or ITIN issued on or before the due date of your 2025 return (including extensions).
+!
+CAUTION
+See Schedule 8812 and its instructions for information on figuring and claiming any child tax credit and credit for other dependents that you may qualify to claim. Form 8862, who must file. You must file Form 8862 to claim the child tax credit or credit for other dependents if your child tax credit (refundable or nonrefundable depending on the tax year), additional child tax credit, or credit for other dependents for a year after 2015 was denied or reduced for any reason other than a math or clerical error. Attach a completed Form 8862 to your 2025 return to claim the credit for 2025. Don’t file Form 8862 if you filed Form 8862 for 2024, and the child tax credit, additional child tax credit, or credit for other dependents was allowed for that year. See Form 8862 and its instructions for details.
+If you claim the child tax credit or credit for other dependents even though you aren’t eligible and it is determined that your error is due to reckless or intentional disregard of the rules for these credits, you won’t be allowed to take either credit or the additional child tax credit for 2 years even if you’re otherwise eligible to do so. If you claim the child tax credit or credit for other dependents even though you aren’t eligible and it is later determined that you fraudulently claimed ei-
+!
+CAUTION
+ther credit, you won’t be allowed to take either credit or the additional child tax credit for 10 years. You may also have to pay penalties.
+If your qualifying child didn’t have an SSN valid for employment issued before the due date of your 2025 return (including extensions), you can’t claim the child tax credit for that child on your original or amended return. However, you may be able to claim the credit for other dependents for that child.
+!
+CAUTION
+Payments
+Line 25 Federal Income Tax Withheld
+Line 25a—Form(s) W-2
+Add the amounts shown as federal income tax withheld on your Form(s) W-2. Enter the total on line 25a. The amount withheld should be shown in box 2 of Form W-2. Attach your Form(s) W-2 to your return.
+Line 25b—Form(s) 1099
+Include on line 25b any federal income tax withheld on your Form(s) 1099-R. The amount withheld should be shown in box 4. Attach your Form(s) 1099-R to the front of your return if federal income tax was withheld.
+If you received a 2025 Form 1099 showing federal income tax withheld on dividends, taxable or tax-exempt interest income, unemployment compensation, social security benefits, railroad retirement benefits, or other income you received, include the amount withheld in the total on line 25b. This should be shown in box 4 of Form 1099, box 6, of Form SSA-1099, or box 10 of Form RRB-1099.
+Line 25c—Other Forms
+Include on line 25c any • Federal income tax withheld on your Form(s) W-2G. The amount withheld should be shown in box 4. Attach Form(s) W-2G to the front of your return if federal income tax was withheld.
+• Additional Medicare Tax you had withheld. Include the amount shown on Form 8959, line 24, in the total on line 25c. Attach Form 8959. • Federal income tax withheld that is shown on a Schedule K-1. • Tax withheld that is shown on Form 1042-S, Form 8805, or Form 8288-A. To assist in processing, attach the form to your return to claim a credit for the withholding.
+Line 26
+2025 Estimated Tax Payments
+Enter any estimated federal income tax payments you made for 2025. Include any overpayment that you applied to your 2025 estimated tax from your 2024 return or an amended return.
+If you and your spouse paid joint estimated tax but are now filing separate income tax returns, you can divide the amount paid in any way you choose as long as you both agree. If you can’t agree, you must divide the payments in proportion to each spouse’s individual tax as shown on your separate returns for 2025. For more information, see Pub. 505. Be sure to show both SSNs in the space provided on the separate returns. If you or your spouse paid separate estimated tax but you are now filing a joint return, add the amounts you each paid. Follow these instructions even if your spouse died in 2025 or in 2026 before filing a 2025 return. Divorced taxpayers. If you got divorced in 2025 and you made joint estimated tax payments with your former spouse, enter your former spouse’s SSN in the space provided on line 26. If you were divorced and remarried in 2025, enter your present spouse’s SSN in the space provided on the front of Form 1040 or 1040-SR. Name change. If you changed your name and you made estimated tax payments using your former name, attach a statement to the front of Form 1040 or 1040-SR that explains all the payments you and your spouse made in 2025 and the name(s) and SSN(s) under which you made them.
+39
+Need more information or forms? Visit IRS.gov.
+
+
+===== i1040gi (2025; printed date 2026-02-25) page 43 of 126, in reading order =====
+How To Figure the Credit
+Step 6
+1. Do you want the IRS to figure the credit for you? Yes. See Credit figured No. Go to Worksheet A. by the IRS, later.
+Line 27b
+Check the box on line 27b if you are (1) a minister, member of a religious order who has not taken a vow of poverty, or a Christian Science practitioner; and (2) filing Schedule SE and the amount on line 2 of that schedule includes an amount that was also reported on Form 1040 or 1040-SR, line 1z. See the instructions under Clergy, later, for how to determine the amount of your earned income.
+Line 27c
+Check the box on line 27c if you do not want to claim the earned income credit or if you have been instructed to check the box in the instructions for line 27a.
+Definitions and Special Rules
+Adopted child. An adopted child is always treated as your own child. An adopted child includes a child lawfully placed with you for legal adoption.
+Church employees. Determine how much of the amount on Form 1040 or 1040-SR, line 1a, was also reported on Schedule SE, Part I, line 5a. Subtract that amount from the amount on Form 1040 or 1040-SR, line 1a, and enter the result on line 1 of the worksheet in Step 5 (instead of entering the actual amount from Form 1040 or 1040-SR, line 1a). Be sure to answer “Yes” to question 2 in Step 5. Clergy. The following instructions apply to ministers, members of religious orders who have not taken a vow of poverty, and Christian Science practitioners. If you are filing Schedule SE and the amount on line 2 of that schedule includes an amount that was also reported on Form 1040 or 1040-SR, line 1z, do the following. 1. Check the box on line 27b. 2. Determine how much of the amount on Form 1040 or 1040-SR, line 1z, was also reported on Schedule SE, Part I, line 2. 3. Subtract that amount from the amount on Form 1040 or 1040-SR, line 1z. Enter the result on line 1 of the worksheet in Step 5 (instead of entering the actual amount from Form 1040 or 1040-SR, line 1z). 4. Be sure to answer “Yes” to question 2 in Step 5.
+Combat pay, nontaxable. If you were a member of the U.S. Armed Forces who served in a combat zone, certain pay is excluded from your income. See Combat Zone Exclusion in Pub. 3. You can elect to include this pay in your earned income when figuring the EIC. The amount of your nontaxable combat pay should be shown in box 12 of Form(s) W-2 with code Q. If you are filing a joint return and both you and your spouse received
+nontaxable combat pay, you can each make your own election. In other words, if one of you makes the election, the other one can also make it but doesn’t have to.
+If you elect to use your nontaxable combat pay in figuring your EIC, enter that amount on line 1i.
+!
+CAUTION
+Credit figured by the IRS. To have the IRS figure your EIC, do the following. 1. Enter “EIC” on the dotted line next to line 27a. 2. Be sure you enter the nontaxable combat pay you elect to include in earned income by entering that amount on line 1i. See Combat pay, nontaxable, earlier. 3. If you have a qualifying child, complete and attach Schedule EIC. If your EIC for a year after 1996 was reduced or disallowed, see Form 8862, who must file, later.
+Exception to time lived with you. Temporary absences by you or the child for special circumstances, such as school, vacation, business, medical care, military service, or detention in a juvenile facility, count as time the child lived with you. Also see Kidnapped child under Who Qualifies as Your Dependent, earlier, and Members of the military, later. A child is considered to have lived with you for more than half of 2025 if the child was born or died in 2025 and your home was this child’s home for more than half the time the child was alive in 2025 or, if you adopted the child in 2025, the child was lawfully placed with you for legal adoption by you in 2025, or if the child was an eligible foster child placed with you during 2025 and your main home was the child’s main home for more than half the time since the child was adopted or placed with you in 2025.
+Form 4797 filers. If the amount on Form 1040 or 1040-SR, line 7a, includes an amount from Form 4797, you must use Worksheet 1 in Pub. 596 to see if you can take the EIC. Otherwise, stop; you can’t take the EIC. Form 8862, who must file. You must file Form 8862 if your EIC for a year after 1996 was reduced or disallowed for any reason other than a math or clerical error. But don’t file Form 8862 if either of the following applies. • You filed Form 8862 for another year, the EIC was allowed for that year, and your EIC hasn’t been reduced or disallowed again for any reason other than a math or clerical error. • You are taking the EIC without a qualifying child and the only reason your EIC was reduced or disallowed in the other year was because it was determined that a child listed on Schedule EIC wasn’t your qualifying child. Also, don’t file Form 8862 or take the credit for the: • 2 years after the most recent tax year for which there was a final determination that your EIC claim was due to reckless or intentional disregard of the EIC rules, or • 10 years after the most recent tax year for which there was a final determination that your EIC claim was due to fraud. Foster child. A foster child is any child placed with you by an authorized placement agency or by judgment, decree, or other order of any court of competent jurisdiction. For more details on authorized placement agencies, see Pub. 596.
+43
+Need more information or forms? Visit IRS.gov.
+
+
+===== i1040s8812 (2025; printed date 2026-01-23) page 2 of 9, in reading order =====
+If you apply for an ITIN or ATIN for the dependent on or before the due date of your 2025 return (including extensions) and the IRS issues the ITIN or ATIN as a result of the application, the IRS will consider the ITIN or ATIN as issued on or before the due date of your return.
+Improper Claims
+If you erroneously claim the CTC, ACTC, or ODC and it is later determined that your error was due to reckless or intentional disregard of the CTC, ACTC, or ODC rules, you will not be allowed to claim any of these credits for 2 years even if you are otherwise eligible to do so. If it is determined that your error was due to fraud, you will not be allowed to claim any of these credits for 10 years. You may also have to pay penalties. See How to appeal the disallowance period in the Instructions for Form 8862, Information To Claim Certain Credits After Disallowance, for more information about what to do if you disagree with our determination that you can’t claim the credit for 2 or 10 years.
+Form 8862 may be required.
+If your CTC, ACTC, or ODC for a year after 2015 was denied or reduced for any reason other than a math or clerical error, you must attach Form 8862 to your tax return to claim the CTC, ACTC, or ODC unless an exception applies. See Form 8862 and its instructions for more information, including whether an exception applies.
+Effect of Credit on Welfare Benefits
+Any refund you receive as a result of taking the ACTC can’t be counted as income when determining if you or anyone else is eligible for benefits or assistance, or how much you or anyone else can receive, under any federal program or under any state or local program financed in whole or in part with federal funds. These programs include Temporary Assistance for Needy Families (TANF), Medicaid, Supplemental Security Income (SSI), and Supplemental Nutrition Assistance Program (formerly food stamps). In addition, when determining eligibility, the refund can’t be counted as a resource for at least 12 months after you receive it. Check with your local benefits coordinator to find out if your refund will affect your benefits.
+Credits for Qualifying Children
+The CTC and ACTC are credits for individuals who claim a child as a dependent if the child meets certain conditions. To claim a child for the CTC and ACTC, the child must be your dependent, under age 17 at the end of 2025, and meet all the conditions in Steps 1 through 3 under Who Qualifies as Your Dependent in the Instructions for Form 1040.
+Example 1. Your child turned 17 on December 30, 2025, and is a citizen of the United States and claimed as a dependent on your return. You can’t use the child to claim the CTC or ACTC because the child was not under age 17 at the end of 2025.
+For each qualifying child for whom you are claiming the CTC or ACTC, you must check the “Child tax credit” box in row (7) of the Dependents section on page 1 of Form 1040 or 1040-SR (row (6) on Form 1040-NR) for the child.
+Adopted child.
+An adopted child is always treated as your own child. An adopted child includes a child lawfully placed with you for legal adoption.
+If your child is age 17 or older at the end of 2025, see Credit for Other Dependents (ODC) next.
+TIP
+Credit for Other Dependents (ODC)
+The ODC is for individuals with a dependent who meets the following conditions. 1. The person is claimed as a dependent on your return. To determine if an individual is your dependent, begin with Step 1 under Who Qualifies as Your Dependent in the Instructions for Form 1040. 2. The person can’t be used by you to claim the CTC or ACTC. See Credits for Qualifying Children, earlier. 3. The person was a U.S. citizen, U.S. national, or U.S. resident alien. For more information, see Pub. 519. If the person is your adopted child, see Adopted child, later. 4. The person has an SSN, ITIN, or ATIN issued on or before the due date of your return (including extensions). See Dependent required to have a TIN, earlier.
+Example 2. Your sibling’s 10-year-old child lives in Mexico and qualifies as your dependent. The child is not a U.S. citizen, U.S. national, or U.S. resident alien. You can’t use the child to claim the ODC.
+For each dependent for whom you are claiming the ODC, you must check the “Credit for other dependents” box in row (7) of the Dependents section on page 1 of Form 1040 or 1040-SR (row (6) on Form 1040-NR) for the dependent.
+You can’t use the same child to claim the credits under Credits for Qualifying Children and the ODC.
+!
+CAUTION
+Adopted child.
+An adopted child is always treated as your own child. An adopted child includes a child lawfully placed with you for legal adoption.
+If you are a U.S. citizen or U.S. national and your adopted child lived with you all year as a member of your household in 2025, that child meets condition (3), earlier, to be a qualifying person for the ODC.
+Limits on the CTC and ODC
+The maximum credit amount of your CTC and ODC may be reduced if either (1) or (2) applies. 1. The amount on line 18 of your Form 1040, 1040-SR, or 1040-NR is less than both credits. If the amount is zero, you cannot take either credit because there is no tax to reduce. But you may be able to take the ACTC if you are claiming the CTC (you cannot take the ACTC if you are only claiming the ODC). See Part II-A Additional Child Tax Credit for All Filers, later. 2. Your modified adjusted gross income (AGI) is more than the amount shown below for your filing status. • Married filing jointly –$400,000 • All other filing statuses –$200,000
+Modified AGI.
+For purposes of the CTC and ODC, your modified AGI is the amount on line 3 of Schedule 8812.
+Specific Instructions
+Part I — Child Tax Credit and Credit for Other Dependents
+Line 4
+Add the number of “Child tax credit” boxes checked in row (7) of the Dependents section on Form 1040 or 1040-SR (row (6) on Form 1040-NR) and enter the result on line 4.
+2
+

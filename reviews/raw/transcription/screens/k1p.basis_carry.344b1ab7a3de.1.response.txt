@@ -1,0 +1,10 @@
+verdict: "NARROW"
+findings:
+  - kind: "NARROW"
+    situation: "A prior-year partnership loss was suspended by the at-risk rules rather than the basis rules and is now deductible."
+    irs_text: "i1040se p. 10: 'Losses Not Allowed in Prior Years Due to the Basis or At-Risk Rules' and 'Enter your total prior-year unallowed losses that are now deductible on a separate line in column (i) of line 28.'"
+    why: "The question asks only about a basis-too-low loss, so a filer with an at-risk-suspended loss can truthfully answer NO; the tool then treats the prior-year amount as zero even though the IRS text requires it in column (i)."
+  - kind: "WIDE"
+    situation: "An earlier return showed a basis-limited loss that is not now deductible because it is still suspended or was already allowed in another year."
+    irs_text: "i1040se p. 10: 'Enter your total prior-year unallowed losses that are now deductible on a separate line in column (i) of line 28.'"
+    why: "The question asks whether any earlier return ever showed a loss held back, not whether an amount is now deductible; the filer answers YES and the tool refuses, although the correct current-year Schedule E amount is zero."

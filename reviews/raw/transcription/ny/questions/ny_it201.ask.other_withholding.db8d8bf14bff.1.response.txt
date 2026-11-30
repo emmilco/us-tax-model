@@ -1,0 +1,19 @@
+```yaml
+verdict: "WIDE"
+findings:
+  - kind: "WIDE"
+    situation: "A filer whose only non-W-2 New York withholding is on a Form W-2G for gambling winnings would answer yes, but the cited text does not list Form W-2G as a source for lines 72 to 74."
+    source_text: "ny_it201i p. 21: \"Enter on the appropriate line your total New York State, New York City, and Yonkers tax withheld from any of the following: • Form IT-2, Summary of W-2 Statements • Form IT-1099-R, Summary of Federal Form 1099-R Statements • Form 1099-G, Certain Government Payments\""
+    why: "The label and help name Form W-2G, which is not on the list the text gives. A truthful yes based on a W-2G sets the gate true for a source the cited lines do not include."
+    bound: ""
+  - kind: "WIDE"
+    situation: "A filer who had New York tax withheld from some other non-W-2 payment, such as a Form 1099-MISC or 1099-NEC, would answer yes to the open-ended 'or other payment' wording."
+    source_text: "Question: \"Was New York income tax taken out of any retirement, unemployment or other payment (not pay on a Form W-2)\"; ny_it201i p. 21 limits the sources to IT-2, IT-1099-R and Form 1099-G."
+    why: "'Other payment' covers more than the 1099-R and 1099-G sources the text lists. A yes based on another form opens the gate for withholding the text does not route to lines 72 to 74."
+    bound: ""
+  - kind: "NARROW"
+    situation: "A filer with foreign income and no Form W-2 who reports it on Form IT-2 has withholding that the text counts through IT-2, but the help says the tool counts W-2 withholding only and asks only about 1099-R, 1099-G and W-2G."
+    source_text: "ny_it201i p. 21: \"Foreign income If you received foreign income but did not receive a federal Form W-2, you must complete Form IT-2.\""
+    why: "The question and its help do not cover IT-2 records for foreign income without a W-2. Any withholding reported that way would be missed by both the W-2 path and this question."
+    bound: ""
+```

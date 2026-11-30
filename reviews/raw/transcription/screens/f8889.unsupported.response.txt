@@ -1,0 +1,6 @@
+verdict: "NARROW"
+findings:
+  - kind: "NARROW"
+    situation: "A living filer whose tax year is a fiscal year (not January 1 through December 31) uses the last-month rule or the month-by-month limit. The last month of that filer's tax year is not December, so the testing period and the eligible months the tool assumes for lines 3–13 are wrong. The filer still answers NO, because the screen asks about a different last month only when the person died."
+    irs_text: "i8889 (2025) p.2: \"if you are an eligible individual on the 1st day of the last month of the tax year (December 1, for most individuals)... The testing period begins with the last month of your tax year\"; i1040gi (2025) p.12: \"Fiscal-year filers. If you are a fiscal-year filer using a tax year other than January 1 through December 31, 2025...\""
+    why: "The screen catches a last month other than December only when someone died (\"since the last month of a decedent's tax year is the month of death, not December\"). It never asks about fiscal-year filers. Their line 3/line 12 limit, and so line 13, depend on a last month the tool doesn't model."

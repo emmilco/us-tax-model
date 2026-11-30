@@ -1,0 +1,52 @@
+lines:
+  - key: "1"
+    status: MATCH
+    reason: "The input is the box 1 amount, and its label matches the IRS heading \"Box 1—Wages, tips, other compensation.\" The program takes the reported figure as given."
+  - key: "2"
+    status: MATCH
+    reason: "The input is the box 2 amount, and its label matches \"Box 2—Federal income tax withheld,\" which is the total federal income tax withheld for the year."
+  - key: "3"
+    status: MATCH
+    reason: "The input is the box 3 amount, and its label matches \"Box 3—Social security wages.\" The program takes the reported figure as given."
+  - key: "7"
+    status: MATCH
+    reason: "The input is the box 7 amount, and its label matches \"Box 7—Social security tips,\" which are the tips the employee reported to the employer."
+  - key: "4"
+    status: MATCH
+    reason: "The input is the box 4 amount, and its label matches \"Box 4—Social security tax withheld,\" which is the total employee social security tax withheld."
+  - key: "5"
+    status: MATCH
+    reason: "The input is the box 5 amount, which the text names \"Box 5—Medicare wages and tips.\" The restatement doesn't give the box's name, but it reads the same figure from the same box."
+  - key: "6"
+    status: MATCH
+    reason: "The input is the box 6 amount, which the text names \"Box 6—Medicare tax withheld\" (including any Additional Medicare Tax). The restatement doesn't give the box's name, but it reads the same figure from the same box."
+  - key: "10"
+    status: MATCH
+    reason: "The input is \"Box 10—Dependent care benefits,\" the total dependent care benefits shown. Treating a blank box as zero gives the same value."
+  - key: "12 (D)"
+    status: MATCH
+    reason: "This matches \"Code D—Elective deferrals under a section 401(k) cash or deferred arrangement (plan). Also show deferrals under a SIMPLE retirement account that is part of a section 401(k) arrangement.\""
+  - key: "12 (E)"
+    status: MATCH
+    reason: "This matches \"Code E—Elective deferrals under a section 403(b) salary reduction agreement.\""
+  - key: "12 (F)"
+    status: MATCH
+    reason: "This matches \"Code F—Elective deferrals under a section 408(k)(6) salary reduction SEP (this includes elective deferrals made to a Roth SEP IRA).\""
+  - key: "12 (G)"
+    status: MATCH
+    reason: "This matches \"Code G—Elective deferrals and employer contributions (including nonelective deferrals) to any governmental or nongovernmental section 457(b) deferred compensation plan.\""
+  - key: "12 (H)"
+    status: MATCH
+    reason: "This matches \"Code H—Elective deferrals under section 501(c)(18)(D) tax-exempt organization plan.\""
+  - key: "12 (S)"
+    status: MATCH
+    reason: "This matches \"Code S—Employee salary reduction contributions under a section 408(p) SIMPLE plan (this includes salary reduction contributions made to a Roth SIMPLE IRA).\""
+  - key: "12 (AA)"
+    status: MATCH
+    reason: "This matches \"Code AA—Designated Roth contributions under a section 401(k) plan.\""
+  - key: "12 (BB)"
+    status: MATCH
+    reason: "This matches \"Code BB—Designated Roth contributions under a section 403(b) plan.\""
+  - key: "12 (EE)"
+    status: MATCH
+    reason: "This matches the heading \"Code EE—Designated Roth contributions under a governmental section 457(b) plan.\" The rest of the instruction is cut off in the text given, but the heading alone confirms the line."

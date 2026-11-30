@@ -1,0 +1,103 @@
+```yaml
+lines:
+  - id: clcw.h_zero
+    printed: "(helper)"
+    label: "Zero"
+    type: NonNegDollars
+    expr: {op: param, ref: ss.zero}
+  - id: clcw.h_st_loss
+    printed: "(helper)"
+    label: "Line 7 of your 2024 Schedule D is a loss"
+    type: Bool
+    expr: {op: test, lt: [clcw.prior_sd7, {const: 0}]}
+  - id: clcw.h_lt_loss
+    printed: "(helper)"
+    label: "Line 15 of your 2024 Schedule D is a loss"
+    type: Bool
+    expr: {op: test, lt: [clcw.prior_sd15, {const: 0}]}
+  - id: clcw.line1
+    printed: "1"
+    label: "Enter the amount from your 2024 Form 1040, 1040-SR, or 1040-NR, line 15. If the amount would have been a loss if you could enter a negative number on that line, enclose the amount in parentheses"
+    type: Dollars
+    expr: {op: subtract, from: clcw.prior_11, take: clcw.prior_14}
+    refuses: [clcw.spouse_screen]
+    note: "The worksheet asks for 2024 line 15 as it would be without the zero floor. The closed interface supplies 2024 lines 11 and 14 rather than line 15. This line computes the unfloored figure as line 11 minus line 14, on the reading that 2024 line 15 is line 11 minus line 14. That formula is not stated in the supplied text. Form 1040-NR is outside this interface."
+  - id: clcw.line2
+    printed: "2"
+    label: "Enter the loss from your 2024 Schedule D, line 21, as a positive amount"
+    type: NonNegDollars
+    expr: {op: copy, from: clcw.prior_sd21}
+  - id: clcw.h_line1_plus_2
+    printed: "(helper)"
+    label: "Combine lines 1 and 2"
+    type: Dollars
+    expr: {op: sum, of: [clcw.line1, clcw.line2]}
+  - id: clcw.line3
+    printed: "3"
+    label: "Combine lines 1 and 2. If zero or less, enter -0-"
+    type: NonNegDollars
+    expr: {op: subtract_floor0, from: clcw.h_line1_plus_2, take: {const: 0}}
+  - id: clcw.line4
+    printed: "4"
+    label: "Enter the smaller of line 2 or line 3"
+    type: NonNegDollars
+    expr: {op: smaller_of, of: [clcw.line2, clcw.line3]}
+    note: "The worksheet applies only when 2024 Schedule D line 21 is a loss and condition (a) or (b) holds; otherwise there are no carryovers. This transcription does not test that condition. Read literally, the arithmetic then yields a zero carryover on lines 8 and 13 (line 4 equals the whole line 21 loss, or zero), so no gate was added."
+  - id: clcw.line5
+    printed: "5"
+    label: "Enter the loss from your 2024 Schedule D, line 7, as a positive amount (if line 7 of your 2024 Schedule D is not a loss, enter -0- on line 5)"
+    type: NonNegDollars
+    expr: {op: subtract_floor0, from: clcw.h_zero, take: clcw.prior_sd7}
+  - id: clcw.line6
+    printed: "6"
+    label: "Enter any gain from your 2024 Schedule D, line 15. If a loss, enter -0-"
+    type: NonNegDollars
+    expr: {op: subtract_floor0, from: clcw.prior_sd15, take: {const: 0}}
+    shown_when: clcw.h_st_loss
+  - id: clcw.line7
+    printed: "7"
+    label: "Add lines 4 and 6"
+    type: NonNegDollars
+    expr: {op: sum, of: [clcw.line4, clcw.line6]}
+    shown_when: clcw.h_st_loss
+  - id: clcw.line8
+    printed: "8"
+    label: "Short-term capital loss carryover for 2025. Subtract line 7 from line 5. If zero or less, enter -0-. If more than zero, also enter this amount on Schedule D, line 6"
+    type: NonNegDollars
+    expr: {op: subtract_floor0, from: clcw.line5, take: clcw.line7}
+    refuses: [clcw.spouse_screen]
+    shown_when: clcw.h_st_loss
+    note: "When 2024 Schedule D line 7 is not a loss, the worksheet skips lines 6 to 8. Line 5 is then zero, so the computed carryover is zero."
+  - id: clcw.line9
+    printed: "9"
+    label: "Enter the loss from your 2024 Schedule D, line 15, as a positive amount"
+    type: NonNegDollars
+    expr: {op: subtract_floor0, from: clcw.h_zero, take: clcw.prior_sd15}
+    shown_when: clcw.h_lt_loss
+  - id: clcw.line10
+    printed: "10"
+    label: "Enter any gain from your 2024 Schedule D, line 7. If a loss, enter -0-"
+    type: NonNegDollars
+    expr: {op: subtract_floor0, from: clcw.prior_sd7, take: {const: 0}}
+    shown_when: clcw.h_lt_loss
+  - id: clcw.line11
+    printed: "11"
+    label: "Subtract line 5 from line 4. If zero or less, enter -0-"
+    type: NonNegDollars
+    expr: {op: subtract_floor0, from: clcw.line4, take: clcw.line5}
+    shown_when: clcw.h_lt_loss
+  - id: clcw.line12
+    printed: "12"
+    label: "Add lines 10 and 11"
+    type: NonNegDollars
+    expr: {op: sum, of: [clcw.line10, clcw.line11]}
+    shown_when: clcw.h_lt_loss
+  - id: clcw.line13
+    printed: "13"
+    label: "Long-term capital loss carryover for 2025. Subtract line 12 from line 9. If zero or less, enter -0-. If more than zero, also enter this amount on Schedule D, line 14"
+    type: NonNegDollars
+    expr: {op: subtract_floor0, from: clcw.line9, take: clcw.line12}
+    refuses: [clcw.spouse_screen]
+    shown_when: clcw.h_lt_loss
+    note: "When 2024 Schedule D line 15 is not a loss, the worksheet skips lines 9 to 13. Line 9 is then zero, so the computed carryover is zero."
+```

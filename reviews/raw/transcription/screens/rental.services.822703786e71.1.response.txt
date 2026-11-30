@@ -1,0 +1,16 @@
+```yaml
+verdict: "WIDE"
+findings:
+  - kind: "WIDE"
+    situation: "A filer whose renters get only minor or occasional services, such as fresh linen left at check-in or a one-off meal, must tick YES although such services are not significant and the rental belongs on Schedule E, which the tool computes."
+    irs_text: "i1040se (2025) p. 5, Line 3: \"if you provided significant services to the renter, such as maid service, report the rental activity on Schedule C, not on Schedule E.\""
+    why: "The question asks \"Did you, or someone for you, provide services for renters, such as cleaning during their stay, changing linen or meals?\" with no 'significant' qualifier. Any service at all triggers YES, yet only significant services move the rental to Schedule C."
+  - kind: "UNCLEAR"
+    situation: "A filer who provides landlord services not named in the help, such as lawn care, snow removal, pool upkeep, repairs or parking, cannot tell whether these count."
+    irs_text: "i1040se (2025) p. 5, Line 3: \"Significant services do not include the furnishing of heat and light, cleaning of public areas, trash collection, or similar services.\""
+    why: "The help names the four examples (\"Heat, light, trash collection and cleaning shared areas do not count\") but leaves out the IRS's catch-all \"or similar services\". A filer could read the list as complete and tick YES for routine landlord services that the IRS excludes."
+  - kind: "UNCLEAR"
+    situation: "A filer who provides turnover cleaning between short-term guests cannot tell whether it counts."
+    irs_text: "i1040se (2025) p. 5, Line 3: \"significant services to the renter, such as maid service\""
+    why: "The question's example is \"cleaning during their stay\". A filer could read cleaning between stays as included or excluded, and the IRS gives no bright line between it and maid service."
+```

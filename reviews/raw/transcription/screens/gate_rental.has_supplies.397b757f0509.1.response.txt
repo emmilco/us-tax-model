@@ -1,0 +1,10 @@
+verdict: "COVERS"
+findings:
+  - kind: "WIDE"
+    situation: "A filer who bought items they think of as supplies but that are capital investments or improvements, or that were paid outside 2025, could tick the gate even though line 15 gets no amount for them."
+    irs_text: "Do not deduct the value of your own labor or amounts paid for capital investments or capital improvements. (i1040se 2025 p. 6, General Instructions for Lines 5 Through 21)"
+    why: "The gate is a bare expense-category tick with no year and no capital exclusion, so it can hold when line 15 is zero. Gates are meant to lean yes, so this does not change the verdict."
+  - kind: "WIDE"
+    situation: "A filer who rents out only part of a home and bought supplies used partly for personal purposes would tick the gate, but only the rented-part share is deductible."
+    irs_text: "If you rent out only part of your home or other property, deduct the part of your expenses that applies to the rented part. (i1040se 2025 p. 6)"
+    why: "The gate also covers purely personal supply purchases. The gated helper takes the amount before the personal-use division, so no deductible amount is lost."

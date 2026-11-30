@@ -1,0 +1,6 @@
+verdict: "COVERS"
+findings:
+  - kind: "WIDE"
+    situation: "A joint return includes a noncitizen spouse who is a resident alien, so no section 6013(g) or 6013(h) election is made."
+    irs_text: "i8960 p. 7: If you’re making the section 6013(g) or 6013(h) election ... check the corresponding checkbox."
+    why: "The gate is true because the spouse is a noncitizen, but the IRS line has no amount because no 6013(g)/(h) election is being made."

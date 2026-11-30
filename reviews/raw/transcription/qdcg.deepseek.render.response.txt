@@ -1,0 +1,76 @@
+lines:
+  - key: "1"
+    status: MATCH
+    reason: "The IRS line directs the amount from Form 1040 line 15; the Form 2555 alternative is outside this worksheet’s use as stated in the line 16 instructions."
+  - key: "2"
+    status: MATCH
+    reason: "The IRS line directs the amount from Form 1040 line 3a, qualified dividends."
+  - key: "3"
+    status: MATCH
+    reason: "The Schedule D branch uses the smaller of Schedule D lines 15 and 16 with zero floor, and the no-Schedule D branch corresponds to capital gain distributions reported on Form 1040 line 7a."
+  - key: "4"
+    status: MATCH
+    reason: "The IRS line says to add lines 2 and 3."
+  - key: "5"
+    status: MATCH
+    reason: "The IRS line says to subtract line 4 from line 1 and enter -0- if zero or less."
+  - key: "6"
+    status: MATCH
+    reason: "The dollar thresholds match the IRS line for single, married filing separately, married filing jointly, qualifying surviving spouse, and head of household."
+  - key: "7"
+    status: MATCH
+    reason: "The IRS line says to enter the smaller of line 1 or line 6."
+  - key: "8"
+    status: MATCH
+    reason: "The IRS line says to enter the smaller of line 5 or line 7."
+  - key: "9"
+    status: MATCH
+    reason: "The IRS line says to subtract line 8 from line 7."
+  - key: "10"
+    status: MATCH
+    reason: "The IRS line says to enter the smaller of line 1 or line 4."
+  - key: "11"
+    status: MATCH
+    reason: "The IRS line says to enter the amount from line 9."
+  - key: "12"
+    status: MATCH
+    reason: "The IRS line says to subtract line 11 from line 10."
+  - key: "13"
+    status: MATCH
+    reason: "The dollar thresholds match the IRS line for single, married filing separately, married filing jointly, qualifying surviving spouse, and head of household."
+  - key: "14"
+    status: MATCH
+    reason: "The IRS line says to enter the smaller of line 1 or line 13."
+  - key: "15"
+    status: MATCH
+    reason: "The IRS line says to add lines 5 and 9."
+  - key: "16"
+    status: MATCH
+    reason: "The IRS line says to subtract line 15 from line 14 and enter -0- if zero or less."
+  - key: "17"
+    status: MATCH
+    reason: "The IRS line says to enter the smaller of line 12 or line 16."
+  - key: "18"
+    status: MATCH
+    reason: "The IRS line says to multiply line 17 by 15% (0.15)."
+  - key: "19"
+    status: MATCH
+    reason: "The IRS line says to add lines 9 and 17."
+  - key: "20"
+    status: MATCH
+    reason: "The IRS line says to subtract line 19 from line 10."
+  - key: "21"
+    status: MATCH
+    reason: "The IRS line says to multiply line 20 by 20% (0.20)."
+  - key: "22"
+    status: MATCH
+    reason: "The IRS line requires tax on line 5 using the Tax Table below $100,000 and the Tax Computation Worksheet at $100,000 or more, using the filing status column or section."
+  - key: "23"
+    status: MATCH
+    reason: "The IRS line says to add lines 18, 21, and 22."
+  - key: "24"
+    status: MATCH
+    reason: "The IRS line requires tax on line 1 using the Tax Table below $100,000 and the Tax Computation Worksheet at $100,000 or more, using the filing status column or section."
+  - key: "25"
+    status: MATCH
+    reason: "The IRS line says to enter the smaller of line 23 or line 24 as the tax on all taxable income."

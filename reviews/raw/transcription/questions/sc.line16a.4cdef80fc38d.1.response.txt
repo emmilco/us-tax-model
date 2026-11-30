@@ -1,0 +1,14 @@
+```yaml
+verdict: "WIDE"
+findings:
+  - kind: "WIDE"
+    situation: "A filer who must file Form 8990 has business interest limited for 2025 and truthfully enters all the mortgage interest paid, not the reduced amount."
+    source_text: "i1040sc p. 8: \"If you must file Form 8990, figure the limit on your business interest expenses on Form 8990 before completing lines 16a and 16b. ... report the reduced interest on lines 16a and 16b. The interest you can’t deduct this year will carry forward to next year on Form 8990.\""
+    why: "The question asks for 'Interest you paid for 2025' and never mentions the Form 8990 limit, so the filer reports the full amount. Line 16a needs only the allowed part; the disallowed part is carried forward."
+    bound: ""
+  - kind: "WIDE"
+    situation: "A filer who figures business use of the home on Form 8829 (not the simplified method) includes the business part of the home mortgage interest on line 16a."
+    source_text: "f1040sc p. 1, Part II: \"Enter expenses for business use of your home only on line 30.\"; line 30: \"Expenses for business use of your home. Do not report these expenses elsewhere. Attach Form 8829\""
+    why: "The question excludes home mortgage interest only in a parenthetical tied to the simplified method. A Form 8829 filer can read that as permission to put the business part of home mortgage interest on line 16a. That amount belongs on Form 8829 and line 30, so line 28 would count it twice."
+    bound: ""
+```

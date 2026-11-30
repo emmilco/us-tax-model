@@ -1,0 +1,7 @@
+verdict: "NARROW"
+findings:
+  - kind: "NARROW"
+    situation: "A filer whose home charger was physically installed in late 2024 but only became operational (inspected, energized, ready to use) in 2025, and who got no vehicle in 2025, truthfully answers no to 'In 2025, did you ... install home equipment to charge or fuel a vehicle?'."
+    source_text: "i8911 p. 4, Line 5: \"Generally, property is placed in service when it is ready and available for a specific use, regardless of whether or not it is actually used at the time. For example, an EV charger installed at an individual taxpayer's principal residence will be placed in service when it is operational.\"; i8911 p. 1, Purpose of Form: \"alternative fuel vehicle refueling property you placed in service during your tax year\""
+    why: "The credit year is the year the property is placed in service (operational), not the year it was installed, so the word 'install' with no help on equipment timing makes this filer answer no. The gate then forces s3.ev_equipment_if_ev to false, although the refueling property credit question should be reached for property placed in service at the main home in 2025."
+    bound: ""

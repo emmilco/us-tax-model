@@ -1,0 +1,10 @@
+verdict: "WIDE"
+findings:
+  - kind: "WIDE"
+    situation: "A filer has a Form 1099-LTC showing accelerated death benefits under a life insurance policy (not a qualified LTC insurance contract) with box 4 unchecked, and also has a qualified per diem LTC contract."
+    irs_text: "Line 19: \"Enter the total accelerated death benefits you received with respect to the insured listed on line 14a. These amounts are generally shown in box 2 of Form 1099-LTC. Include only amounts you received while the insured was a chronically ill individual.\" (i8853 (2025), p. 8); line 26: \"Taxable payments. Subtract line 25 from line 20.\" (f8853 (2025), p. 2)"
+    why: "The question makes the filer answer YES to an unchecked \"Qualified contract\" box on that ADB form, so the tool refuses line 26; but lines 18–26 are exactly where chronic accelerated death benefits are included, and the cited refusal is only for an LTC insurance contract that is not qualified."
+  - kind: "UNCLEAR"
+    situation: "The filer cannot tell whether \"those forms\" means all Forms 1099-LTC or only the per-diem Forms 1099-LTC whose box 1 amounts are included in line 17."
+    irs_text: "Line 17: \"Enter the total of the amounts from box 1 of all Forms 1099-LTC you received with respect to the insured on which the “Per diem” box in box 3 is checked\" (f8853 (2025), p. 2)."
+    why: "The question does not define the set of forms, so a filer could reasonably include a reimbursement-only or ADB Form 1099-LTC (and answer YES) or limit the answer to the per-diem forms that actually enter line 17 (and answer NO)."

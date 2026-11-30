@@ -1,0 +1,274 @@
+You are checking whether a program's plain-English restatement of each printed line of an IRS form
+or worksheet says what the IRS text says. Work ONLY from the IRS text provided below. Do not rely on
+memory of the tax law or of any software; if the text does not say it, it is not evidence.
+
+# The form
+
+Form id: retirement
+Title: Form 1099-R distributions (IRAs, pensions and annuities)
+Tax year: 2025
+
+# Restated lines
+
+Each line as the program restates it, with its value type and any refusal rule (a case the program
+declines to compute, naming the form the filer must use instead). Amounts are dollars; a "line N" is
+a line of this form unless another form's id precedes it. A value in quotes after the word helper is
+one of the program's intermediate values; helpers are not printed on the IRS form. Where a line to
+judge is itself a helper (keyed h1, h2, ...), its label states what the program means it to be and
+the restatement is how it is computed; judge both against the text. Other helpers are defined in
+the glossary. "Input" means the filer supplies the amount from the named record.
+
+This is a line-scoped review: only the lines listed here are judged in it; the form's other lines are judged separately.
+
+- printed "(SMW 5)" (NonNegDollars): Multiply column (SMW 4) by the number on helper "Number of months for which this year's payments were made".
+    reported on this line only for an entry where: The Simplified Method Worksheet is completed (a pension or annuity, not an IRA, with some cost left to recover) (otherwise the line is left out for that entry)
+
+# Glossary of helper values and gates
+
+A gate named in a refusal ("when X is true") is listed by its id with its label and restatement.
+Within a glossary entry, an unqualified line name belongs to the form named on that entry.
+
+- retirement.months "Number of months for which this year's payments were made" (Count): Input — Number of months for which this year's payments were made (at most 12) — the months covered by the payments included in box 1 of this Form 1099-R, not the calendar months of 2025 since the payments began; for example, a pension paid monthly in arrears that began in July, with five payments in 2025 for July through November, is 5
+- line (SMW 4) "Divide line 2 by the number on line 3 (or, if you completed this worksheet last year, line 4 of last year's worksheet)" (a line of this form judged separately) (NonNegDollars): Choose — [helper "Did you complete this worksheet for this annuity last year?" = true → helper "Line 4 of last year's Simplified Method Worksheet"] [helper "Did you complete this worksheet for this annuity last year?" = false → helper "Line 2 divided by the number on line 3 (Table 2 for a joint and survivor annuity starting after 1997, Table 1 otherwise)"]
+
+# What to decide
+
+For each printed line, compare the restatement with what the IRS text says for that line: the line's
+own words on the form or worksheet, and any instruction text for it in the pages given. Decide:
+
+- MATCH: the restatement computes what the IRS line says, allowing for wording. A refusal or a
+  helper may narrow a line to the cases the program supports; that is still a MATCH when the
+  restatement is right within those cases and the refusal names what is excluded.
+- MISMATCH: the restatement computes something different from the IRS line: a different operand,
+  direction, rate, threshold, condition, rounding or omission that would change the value. Quote
+  the IRS words that differ.
+- UNCLEAR: the restatement cannot be judged from the IRS text given. Say what is missing.
+
+Judge every line listed above, in order, exactly once, keyed exactly as shown in quotes after
+"printed" (a printed number, or a marker qualified by a line id when rows share it) or by its helper name.
+
+# Output
+
+Return ONLY a YAML document of the form
+
+lines:
+  - key: "<printed number or helper name>"
+    status: MATCH | MISMATCH | UNCLEAR
+    reason: "<one or two sentences; for MISMATCH quote the IRS text that differs>"
+
+No prose before or after the YAML.
+
+# IRS text (archived snapshots; page markers show document, revision and page)
+
+===== i1040gi (2025; printed date 2026-02-25) page 26 of 126, in reading order =====
+Instructions for Form 8814. See Pub. 550 for the definition of qualified dividends if you received dividends not reported on Form 1099-DIV. Exception. Some dividends may be reported as qualified dividends in box 1b of Form 1099-DIV but aren’t qualified dividends. These include the following. • Dividends you received as a nominee. See the Schedule B instructions. • Dividends you received on any share of stock that you held for less than 61 days during the 121-day period that began 60 days before the ex-dividend date. The ex-dividend date is the first date following the declaration of a dividend on which the purchaser of a stock isn’t entitled to receive the next dividend payment. When counting the number of days you held the stock, include the day you disposed of the stock but not the day you acquired it. See the examples that follow. Also, when counting the number of days you held the stock, you can’t count certain days during which your risk of loss was diminished. See Pub. 550 for more details. • Dividends attributable to periods totaling more than 366 days that you received on any share of preferred stock held for less than 91 days during the 181-day period that began 90 days before the ex-dividend date. When counting the number of days you held the stock, you can’t count certain days during which your risk of loss was diminished. See Pub. 550 for more details. Preferred dividends attributable to periods totaling less than 367 days are subject to the 61-day holding period rule just described. • Dividends on any share of stock to the extent that you are under an obligation (including a short sale) to make related payments with respect to positions in substantially similar or related property. • Payments in lieu of dividends, but only if you know or have reason to know that the payments aren’t qualified dividends. • Dividends from a corporation that first became a surrogate foreign corporation after December 22, 2017, other than a foreign corporation that is treated as a domestic corporation under section 7874(b).
+Example 1. You bought 5,000 shares of XYZ Corp. common stock on July 8. XYZ Corp. paid a cash dividend of 10 cents per share. The ex-dividend date was July 16. Your Form 1099-DIV from XYZ Corp. shows $500 in box 1a (ordinary dividends) and in box 1b (qualified dividends). However, you sold the 5,000 shares on August 11. You held your shares of XYZ Corp. for only 34 days of the 121-day period (from July 9 through August 11). The 121-day period began on May 17 (60 days before the ex-dividend date) and ended on September 14. You have no qualified dividends from XYZ Corp. because you held the XYZ stock for less than 61 days.
+Example 2. The facts are the same as in Example 1 except that you bought the stock on July 15 (the day before the ex-dividend date), and you sold the stock on September 16. You held the stock for 63 days (from July 16 through September 16). The $500 of qualified dividends shown in box 1b of Form 1099-DIV are all qualified dividends because you held the stock for 61 days of the 121-day period (from July 16 through September 14).
+Example 3. You bought 10,000 shares of ABC Mutual Fund common stock on July 8. ABC Mutual Fund paid a cash dividend of 10 cents a share. The ex-dividend date was July 16. The ABC Mutual Fund advises you that the part of the dividend eligible to be treated as qualified dividends equals 2 cents a share. Your Form 1099-DIV from ABC Mutual Fund shows total ordinary dividends of $1,000 and qualified dividends of $200. However, you sold the 10,000 shares on August 11. You have no qualified dividends from ABC Mutual Fund because you held the ABC Mutual Fund stock for less than 61 days.
+Use the Qualified Dividends
+and Capital Gain Tax Work-
+TIP
+sheet or the Schedule D Tax Worksheet, whichever applies, to figure your tax. See the instructions for line 16 for details.
+Line 3b
+Ordinary Dividends
+Each payer should send you a Form 1099-DIV. Enter your total ordinary div-
+idends on line 3b. This amount should be shown in box 1a of Form(s) 1099-DIV. If you are including your child’s ordinary dividends in the total on line 3b, check box 2 on line 3c. For more information, see the Instructions for Form 8814.
+You must fill in and attach Schedule B if the total is over $1,500 or you received, as a nominee, ordinary dividends that actually belong to someone else.
+Nondividend Distributions
+Some distributions are a return of your cost (or other basis). They won’t be taxed until you recover your cost (or other basis). You must reduce your cost (or other basis) by these distributions. After you get back all of your cost (or other basis), you must report these distributions as capital gains on Form 8949. For details, see Pub. 550.
+Dividends on insurance poli-
+cies are a partial return of the
+TIP
+premiums you paid. Don’t report them as dividends. Include them in income on Schedule 1, line 8z, only if they exceed the total of all net premiums you paid for the contract.
+If you are including your
+child’s dividends on either
+TIP
+line 3a or 3b, check the applicable box on line 3c.
+Lines 4a, 4b, and 4c
+Lines 4a and 4b IRA Distributions
+You should receive a Form 1099-R showing the total amount of any distribution from your IRA before income tax or other deductions were withheld. This amount should be shown in box 1 of Form 1099-R. Unless otherwise noted in the line 4a and 4b instructions, an IRA includes a traditional IRA (which includes a traditional IRA that receives contributions from a simplified employee pension (SEP) arrangement), Roth IRA (which includes a Roth IRA that receives contributions from a SEP arrangement), and a SIMPLE IRA (a SIM-PLE IRA may either be a traditional SIMPLE IRA or a Roth SIMPLE IRA).
+26
+Need more information or forms? Visit IRS.gov.
+
+
+===== i1040gi (2025; printed date 2026-02-25) page 28 of 126, in reading order =====
+More information. For more information about IRAs, see Pub. 590-A and Pub. 590-B.
+Line 4c
+If Exception 1 applies to you, check box 1 on line 4c. If Exception 3 applies to you, check box 2 on line 4c. If Exception 4 applies to you, check box 3 on line 4c and enter “HFD” in the entry space next to box 3.
+If another publication or instruction tells you to write a word or code next to line 4b, check box 3 on line 4c and enter that word or code on the entry space next to box 3.
+If more than one exception applies, check a box for each exception and include a statement showing the amount of each exception, for example, “Line 4b – $1,000 Rollover and $500 HFD.” You don’t need to attach a statement if only Exception 2 and one other exception apply.
+Lines 5a, 5b, and 5c
+Lines 5a and 5b Pensions and Annuities
+You should receive a Form 1099-R showing the total amount of your pension and annuity payments before income tax or other deductions were withheld. This amount should be shown in box 1 of Form 1099-R. Pension and annuity payments include distributions from 401(k), 403(b), and governmental 457(b) plans. Rollovers and lump-sum distributions are explained later. Don’t include the following payments on lines 5a and 5b. Instead, report them on line 1h. • Disability pensions received before you reach the minimum retirement age set by your employer. • Corrective distributions (including any earnings) of excess elective deferrals or other excess contributions to retirement plans. The plan must advise you of the year(s) the distributions are includible in income.
+1099-R
+to
+Attach
+Form(s)
+Form 1040 or 1040-SR if any
+TIP
+federal income tax was with-
+held.
+Fully Taxable Pensions and Annuities
+Your payments are fully taxable if (a) you didn’t contribute to the cost (see Cost, later) of your pension or annuity, or (b) you got your entire cost back tax free before 2025. But see Insurance Premiums for Retired Public Safety Officers, later. If your pension or annuity is fully taxable, enter the total pension or annuity payments (from Form(s) 1099-R, box 1) on line 5b; don’t make an entry on line 5a. Fully taxable pensions and annuities also include military retirement pay shown on Form 1099-R. For details on military disability pensions, see Pub. 525. If you received a Form RRB-1099-R, see Pub. 575 to find out how to report your benefits.
+Partially Taxable Pensions and Annuities
+Enter the total pension or annuity payments (from Form 1099-R, box 1) on line 5a. If your Form 1099-R doesn’t show the taxable amount, you must use the General Rule explained in Pub. 939 to figure the taxable part to enter on line 5b. But if your annuity starting date (defined later) was after July 1, 1986, see Simplified Method, later, to find out if you must use that method to figure the taxable part. You can ask the IRS to figure the taxable part for you for a $1,000 fee. For details, see Pub. 939. If your Form 1099-R shows a taxable amount, you can report that amount on line 5b. But you may be able to report a lower taxable amount by using the General Rule or the Simplified Method or if the exclusion for retired public safety officers, discussed next, applies.
+Insurance Premiums for Retired Public Safety Officers
+If you are an eligible retired public safety officer (law enforcement officer, firefighter, chaplain, or member of a rescue squad or ambulance crew who is retired because of disability or because you reached normal retirement age), you can elect to exclude from income distributions made from your eligible retirement plan that are used to pay the premiums
+for coverage by an accident or health plan or a long-term care insurance contract. The premiums can be for coverage for you, your spouse, or dependents. The distribution must be from the plan maintained by the employer from which you retired as a public safety officer. The distribution can be made directly from the plan to the provider of the accident or health plan or long-term care insurance contract, or the distribution can be made to you to pay to the provider of the accident or health plan or long-term care insurance contract. You can exclude from income the smaller of the amount of the premiums paid or $3,000. You can make this election only for amounts that would otherwise be included in your income. The amount excluded from your income can’t be used to claim a medical expense deduction. An eligible retirement plan is a governmental plan that is a qualified trust or a section 403(a), 403(b), or 457(b) plan.
+You can exclude from income only the smaller of the amount of the premiums paid or $3,000. This is true if the distribution was made directly from the plan to the provider of the accident or health plan or long-term care insurance contract or if the distribution was made to you and you paid the provider of the accident or health plan or long-term care insurance contract. If you received a distribution from your eligible retirement plan, and you used part of that distribution to pay premiums for an accident or health plan or long-term care insurance contract, you can still exclude from income only the smaller of the amount of the premiums paid or $3,000. The rest of the distribution is taxable to you and must be reported on line 5b.
+!
+CAUTION
+If you make this election, reduce the otherwise taxable amount of your pension or annuity by the amount excluded. The amount shown in box 2a of Form 1099-R doesn’t reflect the exclusion. Report your total distributions on line 5a and the taxable amount on line 5b. Also check box 2 on line 5c. If you are retired on disability and reporting your disability pension on line 1h, include only the taxable amount on that line and enter “PSO” and the
+28
+Need more information or forms? Visit IRS.gov.
+
+
+===== i1040gi (2025; printed date 2026-02-25) page 29 of 126, as laid out =====
+Simplified Method Worksheet—Lines 5a and 5b                                                                           Keep for Your Records
+
+  Before you begin:                   If you are the beneficiary of a deceased employee or former employee who died before August 21, 1996, include
+                                      any death benefit exclusion that you are entitled to (up to $5,000) in the amount entered on line 2 below.
+  More than one pension or annuity. If you had more than one partially taxable pension or annuity, figure the taxable part of each separately. Enter
+  the total of the taxable parts on Form 1040 or 1040-SR, line 5b. Enter the total pension or annuity payments received in 2025 on Form 1040 or
+  1040-SR, line 5a.
+  1. Enter the total pension or annuity payments from Form 1099-R, box 1. Also, enter this amount on Form 1040 or
+     1040-SR, line 5a . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .                                     . .    1.
+  2. Enter your cost in the plan at the annuity starting date . . . . . . . . . . . . .               2.
+     Note. If you completed this worksheet last year, skip line 3 and enter the amount from line 4
+     of last year’s worksheet on line 4 below (even if the amount of your pension or annuity has
+     changed). Otherwise, go to line 3.
+  3. Enter the appropriate number from Table 1 below. But if your annuity starting date was after
+     1997 and the payments are for your life and that of your beneficiary, enter the appropriate
+     number from Table 2 below . . . . . . . . . . . . . . . . . . . . . 3.
+  4. Divide line 2 by the number on line 3 . . . . . . . . . . . . . . . . . . 4.
+  5. Multiply line 4 by the number of months for which this year’s payments were made. If your
+     annuity starting date was before 1987, skip lines 6 and 7 and enter this amount on line 8.
+     Otherwise, go to line 6 . . . . . . . . . . . . . . . . . . . . . . . 5.
+  6. Enter the amount, if any, recovered tax free in years after 1986. If you completed this
+     worksheet last year, enter the amount from line 10 of last year’s worksheet . . . . . . 6.
+  7. Subtract line 6 from line 2 . . . . . . . . . . . . . . . . . . . . . . 7.
+  8. Enter the smaller of line 5 or line 7 . . . . . . . . . . . . . . . . . . . . .                        . . . . . .        8.
+  9. Taxable amount. Subtract line 8 from line 1. Enter the result, but not less than zero. Also, enter this amount on Form
+     1040 or 1040-SR, line 5b. If your Form 1099-R shows a larger amount, use the amount on this line instead of the
+     amount from Form 1099-R. If you are a retired public safety officer, see Insurance Premiums for Retired Public
+     Safety Officers before entering an amount on line 5b . . . . . . . . . . . . . . . . . . . . . .                          9.
+ 10. Was your annuity starting date before 1987?
+          Yes.   STOP   Do not complete the rest of this worksheet.
+
+         No.     Add lines 6 and 8. This is the amount you have recovered tax free through 2025. You will need this
+                 number if you need to fill out this worksheet next year . . . . . . . . . . . . . . .                  . . 10.
+ 11. Balance of cost to be recovered. Subtract line 10 from line 2. If zero, you won’t have to complete this
+     worksheet next year. The payments you receive next year will generally be fully taxable . . . . . .                . . 11.
+
+                                                                Table 1 for Line 3 Above
+                                                                                  AND your annuity starting date was—
+      IF the age at annuity starting                           before November 19, 1996,                    after November 18, 1996,
+      date was...                                              enter on line 3...                           enter on line 3...
+              55 or under                                                    300                                         360
+              56–60                                                          260                                         310
+              61–65                                                          240                                         260
+              66–70                                                          170                                         210
+              71 or older                                                    120                                         160
+
+                                                                Table 2 for Line 3 Above
+      IF the combined ages at annuity
+      starting date were...                                                                 THEN enter on line 3...
+              110 or under                                                                           410
+              111–120                                                                                360
+              121–130                                                                                310
+              131–140                                                                                260
+              141 or older                                                                           210
+
+
+
+
+Need more information or forms? Visit IRS.gov.                                                                                                         29
+
+
+===== i1040gi (2025; printed date 2026-02-25) page 30 of 126, in reading order =====
+amount excluded on the line next to line 1h. Payments when you are disabled. If you receive payments from a retirement or profit-sharing plan that does not provide for disability retirement, do not treat those payments as disability payments. The payments must be reported as a pension or annuity. You must include in your income any amounts that you received that you would have received in retirement had you not become disabled as a result of a terrorist attack. Include in your income any payments you receive from a 401(k), pension, or other retirement plan to the extent that you would have received the amount at the same or later time regardless of whether you had become disabled.
+Example. You were a contractor who was disabled as a direct result of participating in efforts to clean up the World Trade Center and you are eligible for compensation by the September 11 Victim Compensation Fund. You began receiving a disability pension at age 55 when you could no longer work due to your disability. Under your pension plan, you are entitled to an early retirement benefit of $2,500 a month at age 55. If you wait until age 62, the normal retirement age under the plan, you would be entitled to a normal retirement benefit of $3,000 a month. The pension plan provides that a participant who retires early on account of disability is entitled to receive the participant’s normal retirement benefit, which in your case equals $3,000 a month. Until you turn age 62, you can exclude $500 of your monthly retirement benefit from income (the difference between the early retirement benefit and the normal retirement benefit, $3,000 − $2,500) received on account of disability. You must report the remaining $2,500 of monthly pension benefit as taxable. For each month after you turn age 62, you must report the full amount of the monthly pension benefit ($3,000 a month) as taxable.
+Simplified Method
+You must use the Simplified Method if either of the following applies.
+1. Your annuity starting date was after July 1, 1986, and you used this method last year to figure the taxable part. 2. Your annuity starting date was after November 18, 1996, and both of the following apply. a. The payments are from a qualified employee plan, a qualified employee annuity, or a tax-sheltered annuity. b. On your annuity starting date, either you were under age 75 or the number of years of guaranteed payments was fewer than 5. See Pub. 575 for the definition of guaranteed payments.
+If you must use the Simplified Method, complete the Simplified Method Worksheet in these instructions to figure the taxable part of your pension or annuity. For more details on the Simplified Method, see Pub. 575 (or Pub. 721 for U.S. Civil Service retirement benefits).
+If you received U.S. Civil Service retirement benefits and you chose the alternative annuity option, see Pub. 721 to figure the taxable part of your annuity. Do not use the Simplified Method Worksheet in these instructions.
+!
+CAUTION
+Annuity Starting Date
+Your annuity starting date is the later of the first day of the first period for which you received a payment or the date the plan’s obligations became fixed.
+Age (or Combined Ages) at Annuity Starting Date
+If you are the retiree, use your age on the annuity starting date. If you are the survivor of a retiree, use the retiree’s age on their annuity starting date. But if your annuity starting date was after 1997 and the payments are for your life and that of your beneficiary, use your combined ages on the annuity starting date. If you are the beneficiary of an employee who died, see Pub. 575. If there is more than one beneficiary, see Pub. 575 or Pub. 721 to figure each beneficiary’s taxable amount.
+Cost
+Your cost is generally your net investment in the plan as of the annuity starting date. It doesn’t include pre-tax con-
+tributions. Your net investment may be shown in box 9b of Form 1099-R.
+Rollovers
+Generally, a rollover is a tax-free distribution of cash or other assets from one retirement plan that is contributed to another plan within 60 days of receiving the distribution. However, a rollover to a Roth IRA or a designated Roth account is generally not a tax-free distribution. Use lines 5a and 5b to report a rollover, including a direct rollover, from one qualified employer’s plan to another or to an IRA. Enter on line 5a the distribution from Form 1099-R, box 1. From this amount, subtract any contributions (usually shown in box 5) that were taxable to you when made. From that result, subtract the amount of the rollover. Enter the remaining amount on line 5b. If the remaining amount is zero and you have no other distribution to report on line 5b, enter -0- on line 5b. Also check box 1 on line 5c. See Pub. 575 for more details on rollovers, including special rules that apply to rollovers from designated Roth accounts, partial rollovers of property, and distributions under qualified domestic relations orders.
+Lump-Sum Distributions
+If you received a lump-sum distribution from a profit-sharing or retirement plan, your Form 1099-R should have the “Total distribution” box in box 2b checked. You may owe an additional tax if you received an early distribution from a qualified retirement plan and the total amount wasn’t rolled over. For details, see the instructions for Schedule 2, line 8. Enter the total distribution on line 5a and the taxable part on line 5b. For details, see Pub. 575.
+If you or the plan participant
+was born before January 2,
+TIP
+1936, you could pay less tax on the distribution. See Form 4972.
+Line 5c
+If you have a rollover, including a direct rollover, from one qualified employer’s plan to another or to an IRA, check
+30
+Need more information or forms? Visit IRS.gov.
+
+
+===== p575 (None) page 16 of 46, in reading order =====
+can’t be rolled over into another plan, and it isn’t subject to the additional tax on early distributions.
+If your retirement plan made a corrective distribu-
+tion of excess amounts (excess deferrals, excess
+TIP
+contributions, or excess annual additions), your Form 1099-R should have the code “8,” “B,” “E,” or “P” in box 7.
+For information on plan contribution limits and how to report corrective distributions of excess contributions, see Retirement Plan Contributions under Employee Compensation in Pub. 525.
+Figuring the Taxable Amount
+How you figure the taxable amount of a nonperiodic distribution depends on whether it is made before the annuity starting date, or on or after the annuity starting date. If it is made before the annuity starting date, its tax treatment also depends on whether it is made under a qualified or nonqualified plan. If it is made under a nonqualified plan, its tax treatment depends on whether it fully discharges the contract, is received under certain life insurance or endowment contracts, or is allocable to an investment you made before August 14, 1982.
+You may be able to roll over the taxable amount of
+a nonperiodic distribution from a qualified retire-
+TIP
+ment plan into another qualified retirement plan or a traditional IRA tax free. See Rollovers, later. If you don’t make a tax-free rollover and the distribution qualifies as a lump-sum distribution, you may be able to elect an optional method of figuring the tax on the taxable amount. See Lump-Sum Distributions, later.
+Annuity starting date. The annuity starting date is either the first day of the first period for which you receive an annuity payment under the contract or the date on which the obligation under the contract becomes fixed, whichever is later.
+Distributions of employer securities. If you receive a distribution of employer securities from a qualified retirement plan, you may be able to defer the tax on the net unrealized appreciation (NUA) in the securities. The NUA is the net increase in the securities’ value while they were in the trust. This tax deferral applies to distributions of the employer corporation’s stocks, bonds, registered debentures, and debentures with interest coupons attached. If the distribution is a lump-sum distribution, tax is deferred on all of the NUA unless you choose to include it in your income for the year of the distribution. A lump-sum distribution for this purpose is the distribution or payment of a plan participant’s entire balance (within a single tax year) from all of the employer’s qualified plans of one kind (pension, profit-sharing, or stock bonus plans) but only if paid:
+• Because of the plan participant’s death; • After the participant reaches age 59 1 / 2 ;
+• Because the participant, if an employee, separates
+from service; or
+• After the participant, if a self-employed individual, be-
+comes totally and permanently disabled.
+If you choose to include NUA in your income for
+the year of the distribution and the participant was
+TIP
+born before January 2, 1936, you may be able to figure the tax on the NUA using the optional methods. See Lump-Sum Distributions, later.
+If the distribution isn’t a lump-sum distribution, tax is deferred only on the NUA resulting from employee contributions other than deductible voluntary employee contributions. The NUA on which tax is deferred should be shown in box 6 of the Form 1099-R you receive from the payer of the distribution. When you sell or exchange employer securities with tax-deferred NUA, any gain is long-term capital gain up to the amount of the NUA that isn’t included in your basis in the employer securities. Any gain that is more than the NUA is long-term or short-term gain, depending on how long you held the securities after the distribution. Your basis in the employer securities is the total of the following amounts.
+• Your contributions to the plan that are attributable to
+the securities.
+• Your employer’s contributions that were taxed as ordi-
+nary income in the year the securities were distributed.
+• Your NUA in the securities that is attributable to em-
+ployer contributions and taxed as ordinary income in the year the securities were distributed.
+How to report. Enter the total amount of a nonperiodic distribution on Form 1040, 1040-SR, or 1040-NR, line 5a. Enter the taxable amount of the distribution on Form 1040, 1040-SR, or 1040-NR, line 5b. However, if you make a tax-free rollover or elect an optional method of figuring the tax on a lump-sum distribution, see How to report in the discussions of those tax treatments, later.
+Distribution On or After Annuity Starting Date
+If you receive a nonperiodic payment from your annuity contract on or after the annuity starting date, you must generally include all of the payment in gross income. For example, a cost-of-living increase in your pension after the annuity starting date is an amount not received as an annuity and, as such, is fully taxable.
+Reduction in subsequent payments. If the annuity payments you receive are reduced because you received a nonperiodic distribution, you can exclude part of the nonperiodic distribution from gross income. The part you can exclude is equal to your cost in the contract reduced by any tax-free amounts you previously received under the contract, multiplied by a fraction. The numerator is the reduction in each annuity payment because of the
+16
+Publication 575 (2025)
+
+
+===== p575 (None) page 34 of 46, in reading order =====
+Combining multiple accounts to satisfy the minimum distribution requirements. Generally, the RMD must be figured separately for each account. Each qualified employee retirement plan and qualified annuity plan must be considered individually in satisfying its distribution requirements. However, if you have more than one tax-sheltered annuity account, you can total the RMDs and then satisfy the requirement by taking distributions from any one (or more) of the tax-sheltered annuities.
+Survivors and Beneficiaries
+Generally, a survivor or beneficiary reports pension or annuity income in the same way the plan participant would have reported it. However, some special rules apply, and they are covered elsewhere in this publication as well as in this section.
+Estate tax deduction. You may be entitled to a deduction for estate tax if you receive amounts included in your income as income in respect of a decedent under a joint and survivor annuity that was included in the decedent’s estate. You can deduct the part of the total estate tax that was based on the annuity, provided that the decedent died after their annuity starting date. (For details, see Regulations section 1.691(d)-1.) Deduct it in equal amounts over your remaining life expectancy. If the decedent died before the annuity starting date of a deferred annuity contract and you receive a death benefit under that contract, the amount you receive (either in a lump sum or as periodic payments) in excess of the decedent’s cost is included in your gross income as income in respect of a decedent for which you may be able to claim an estate tax deduction. You can take the estate tax deduction as an itemized deduction on Schedule A (Form 1040). This deduction isn’t subject to the 2%-of-adjusted-gross-income limit on miscellaneous deductions. See Pub. 559, Survivors, Executors, and Administrators, for more information on the estate tax deduction.
+Survivors of employees. Distributions the beneficiary of a deceased employee gets may be accrued salary payments; distributions from employee profit-sharing, pension, annuity, or stock bonus plans; or other items. Some of these should be treated separately for tax purposes. The treatment of these distributions depends on what they represent. Salary or wages paid after the death of the employee are usually the beneficiary’s ordinary income. If you are a beneficiary of an employee who was covered by any of the retirement plans mentioned, you can exclude from income nonperiodic distributions received that totally relieve the payer from the obligation to pay an annuity. The amount that you can exclude is equal to the deceased employee’s investment in the contract (cost). If you are entitled to receive a survivor annuity on the death of an employee, you can exclude part of each annuity payment as a tax-free recovery of the employee’s investment in the contract. You must figure the taxable and
+tax-free parts of each payment using the method that applies as if you were the employee. For more information, see Taxation of Periodic Payments, earlier.
+Survivors of retirees. Benefits paid to you as a survivor under a joint and survivor annuity must be included in your gross income. Include them in income in the same way the retiree would have included them in gross income. See Partly Taxable Payments under Taxation of Periodic Payments, earlier. If the retiree reported the annuity under the 3-year Rule and recovered all of the cost tax free, your survivor payments are fully taxable. If the retiree was reporting the annuity under the General Rule, you must apply the same exclusion percentage to your initial survivor annuity payment called for in the contract. The resulting tax-free amount will then remain fixed for the initial and future payments. Increases in the survivor annuity are fully taxable. See Pub. 939 for more information on the General Rule. If the retiree was reporting the annuity under the Simplified Method, the part of each payment that is tax free is the same as the tax-free amount figured by the retiree at the annuity starting date. This amount remains fixed even if the annuity payments are increased or decreased. See Simplified Method under Taxation of Periodic Payments, earlier.
+Guaranteed payments. If you receive guaranteed payments as the decedent’s beneficiary under a life annuity contract, don’t include any amount in your gross income until your distributions plus the tax-free distributions received by the life annuitant equal the cost of the contract. All later distributions are fully taxable. This rule doesn’t apply if it is possible for you to collect more than the guaranteed amount. For example, it doesn’t apply to payments under a joint and survivor annuity.
+Disaster-Related Relief
+Introduction
+The special rules that provide for tax-favored withdrawals and repayments from certain qualified plans for taxpayers who suffered an economic loss as a result of a qualified disaster were made permanent by the SECURE 2.0 Act of 2022. See Qualified disaster recovery distributions, later, for more information.
+The principles set forth in Notice 2005-92, 2005-51 I.R.B. 1165, available at IRS.gov/irb/2005-51_IRB (which provides guidance on the tax-favored treatment of distributions for victims of Hurricane Katrina), generally also apply to these rules.
+If you received a qualified disaster recovery distribution, it is taxable but isn’t subject to the 10% additional tax on early distributions. (Use Form 8915-F to figure the taxable portion of the distribution.) However, the distribution is included in income ratably over 3 years unless you elect to report the entire amount in the year of distribution. For
+34
+Publication 575 (2025)
+

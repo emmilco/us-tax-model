@@ -1,0 +1,352 @@
+```yaml
+lines:
+  - id: f1095a.one
+    printed: "(helper)"
+    label: "One Form 1095-A (a separate Form 1095-A must be furnished for each policy)"
+    type: Count
+    expr: {op: param, ref: person.one}
+    note: "The IRS text does not define a per-form count. This reads 'one' as the count of 1 that each Form 1095-A entry adds when forms are counted. The supplied catalog has no f1095a-specific constant, so it uses the year parameter person.one (Count 1). Void or superseded forms are excluded by the f1095a.void gate and are not entered."
+
+  - id: f1095a.h_zero
+    printed: "(helper)"
+    label: "Zero (-0-)"
+    type: NonNegDollars
+    expr: {op: param, ref: ss.zero}
+
+  - id: f1095a.a_jan
+    printed: "(helper)"
+    label: "Line 21, January, column A. Monthly enrollment premiums"
+    type: NonNegDollars
+    expr:
+      op: choose
+      alternatives:
+        - guard: {op: test, eq: [f1095a.uniform, {const: true}]}
+          then: f1095a.mo_a
+        - guard: {op: test, eq: [f1095a.uniform, {const: false}]}
+          then: f1095a.in_a_jan
+  - id: f1095a.a_feb
+    printed: "(helper)"
+    label: "Line 22, February, column A. Monthly enrollment premiums"
+    type: NonNegDollars
+    expr:
+      op: choose
+      alternatives:
+        - guard: {op: test, eq: [f1095a.uniform, {const: true}]}
+          then: f1095a.mo_a
+        - guard: {op: test, eq: [f1095a.uniform, {const: false}]}
+          then: f1095a.in_a_feb
+  - id: f1095a.a_mar
+    printed: "(helper)"
+    label: "Line 23, March, column A. Monthly enrollment premiums"
+    type: NonNegDollars
+    expr:
+      op: choose
+      alternatives:
+        - guard: {op: test, eq: [f1095a.uniform, {const: true}]}
+          then: f1095a.mo_a
+        - guard: {op: test, eq: [f1095a.uniform, {const: false}]}
+          then: f1095a.in_a_mar
+  - id: f1095a.a_apr
+    printed: "(helper)"
+    label: "Line 24, April, column A. Monthly enrollment premiums"
+    type: NonNegDollars
+    expr:
+      op: choose
+      alternatives:
+        - guard: {op: test, eq: [f1095a.uniform, {const: true}]}
+          then: f1095a.mo_a
+        - guard: {op: test, eq: [f1095a.uniform, {const: false}]}
+          then: f1095a.in_a_apr
+  - id: f1095a.a_may
+    printed: "(helper)"
+    label: "Line 25, May, column A. Monthly enrollment premiums"
+    type: NonNegDollars
+    expr:
+      op: choose
+      alternatives:
+        - guard: {op: test, eq: [f1095a.uniform, {const: true}]}
+          then: f1095a.mo_a
+        - guard: {op: test, eq: [f1095a.uniform, {const: false}]}
+          then: f1095a.in_a_may
+  - id: f1095a.a_jun
+    printed: "(helper)"
+    label: "Line 26, June, column A. Monthly enrollment premiums"
+    type: NonNegDollars
+    expr:
+      op: choose
+      alternatives:
+        - guard: {op: test, eq: [f1095a.uniform, {const: true}]}
+          then: f1095a.mo_a
+        - guard: {op: test, eq: [f1095a.uniform, {const: false}]}
+          then: f1095a.in_a_jun
+  - id: f1095a.a_jul
+    printed: "(helper)"
+    label: "Line 27, July, column A. Monthly enrollment premiums"
+    type: NonNegDollars
+    expr:
+      op: choose
+      alternatives:
+        - guard: {op: test, eq: [f1095a.uniform, {const: true}]}
+          then: f1095a.mo_a
+        - guard: {op: test, eq: [f1095a.uniform, {const: false}]}
+          then: f1095a.in_a_jul
+  - id: f1095a.a_aug
+    printed: "(helper)"
+    label: "Line 28, August, column A. Monthly enrollment premiums"
+    type: NonNegDollars
+    expr:
+      op: choose
+      alternatives:
+        - guard: {op: test, eq: [f1095a.uniform, {const: true}]}
+          then: f1095a.mo_a
+        - guard: {op: test, eq: [f1095a.uniform, {const: false}]}
+          then: f1095a.in_a_aug
+  - id: f1095a.a_sep
+    printed: "(helper)"
+    label: "Line 29, September, column A. Monthly enrollment premiums"
+    type: NonNegDollars
+    expr:
+      op: choose
+      alternatives:
+        - guard: {op: test, eq: [f1095a.uniform, {const: true}]}
+          then: f1095a.mo_a
+        - guard: {op: test, eq: [f1095a.uniform, {const: false}]}
+          then: f1095a.in_a_sep
+  - id: f1095a.a_oct
+    printed: "(helper)"
+    label: "Line 30, October, column A. Monthly enrollment premiums"
+    type: NonNegDollars
+    expr:
+      op: choose
+      alternatives:
+        - guard: {op: test, eq: [f1095a.uniform, {const: true}]}
+          then: f1095a.mo_a
+        - guard: {op: test, eq: [f1095a.uniform, {const: false}]}
+          then: f1095a.in_a_oct
+  - id: f1095a.a_nov
+    printed: "(helper)"
+    label: "Line 31, November, column A. Monthly enrollment premiums"
+    type: NonNegDollars
+    expr:
+      op: choose
+      alternatives:
+        - guard: {op: test, eq: [f1095a.uniform, {const: true}]}
+          then: f1095a.mo_a
+        - guard: {op: test, eq: [f1095a.uniform, {const: false}]}
+          then: f1095a.in_a_nov
+  - id: f1095a.a_dec
+    printed: "(helper)"
+    label: "Line 32, December, column A. Monthly enrollment premiums"
+    type: NonNegDollars
+    expr:
+      op: choose
+      alternatives:
+        - guard: {op: test, eq: [f1095a.uniform, {const: true}]}
+          then: f1095a.mo_a
+        - guard: {op: test, eq: [f1095a.uniform, {const: false}]}
+          then: f1095a.in_a_dec
+
+  - id: f1095a.b_jan
+    printed: "(helper)"
+    label: "Line 21, January, column B. Monthly second lowest cost silver plan (SLCSP) premium"
+    type: NonNegDollars
+    expr:
+      op: choose
+      alternatives:
+        - guard: {op: test, all: [{op: test, eq: [f1095a.b_counted, {const: true}]}, {op: test, eq: [f1095a.uniform, {const: true}]}]}
+          then: f1095a.mo_b
+        - guard: {op: test, all: [{op: test, eq: [f1095a.b_counted, {const: true}]}, {op: test, eq: [f1095a.uniform, {const: false}]}]}
+          then: f1095a.in_b_jan
+        - guard: {op: test, eq: [f1095a.b_counted, {const: false}]}
+          then: f1095a.h_zero
+    note: "The IRS text says: 'Enter the amount from column B of only one Form 1095-A—do not add the amounts from each form' (same state). This reading takes column B of a form that is not counted (f1095a.b_counted false) as zero, so that column B adds up across forms. The same applies to every b_ month."
+  - id: f1095a.b_feb
+    printed: "(helper)"
+    label: "Line 22, February, column B. Monthly second lowest cost silver plan (SLCSP) premium"
+    type: NonNegDollars
+    expr:
+      op: choose
+      alternatives:
+        - guard: {op: test, all: [{op: test, eq: [f1095a.b_counted, {const: true}]}, {op: test, eq: [f1095a.uniform, {const: true}]}]}
+          then: f1095a.mo_b
+        - guard: {op: test, all: [{op: test, eq: [f1095a.b_counted, {const: true}]}, {op: test, eq: [f1095a.uniform, {const: false}]}]}
+          then: f1095a.in_b_feb
+        - guard: {op: test, eq: [f1095a.b_counted, {const: false}]}
+          then: f1095a.h_zero
+  - id: f1095a.b_mar
+    printed: "(helper)"
+    label: "Line 23, March, column B. Monthly second lowest cost silver plan (SLCSP) premium"
+    type: NonNegDollars
+    expr:
+      op: choose
+      alternatives:
+        - guard: {op: test, all: [{op: test, eq: [f1095a.b_counted, {const: true}]}, {op: test, eq: [f1095a.uniform, {const: true}]}]}
+          then: f1095a.mo_b
+        - guard: {op: test, all: [{op: test, eq: [f1095a.b_counted, {const: true}]}, {op: test, eq: [f1095a.uniform, {const: false}]}]}
+          then: f1095a.in_b_mar
+        - guard: {op: test, eq: [f1095a.b_counted, {const: false}]}
+          then: f1095a.h_zero
+  - id: f1095a.b_apr
+    printed: "(helper)"
+    label: "Line 24, April, column B. Monthly second lowest cost silver plan (SLCSP) premium"
+    type: NonNegDollars
+    expr:
+      op: choose
+      alternatives:
+        - guard: {op: test, all: [{op: test, eq: [f1095a.b_counted, {const: true}]}, {op: test, eq: [f1095a.uniform, {const: true}]}]}
+          then: f1095a.mo_b
+        - guard: {op: test, all: [{op: test, eq: [f1095a.b_counted, {const: true}]}, {op: test, eq: [f1095a.uniform, {const: false}]}]}
+          then: f1095a.in_b_apr
+        - guard: {op: test, eq: [f1095a.b_counted, {const: false}]}
+          then: f1095a.h_zero
+  - id: f1095a.b_may
+    printed: "(helper)"
+    label: "Line 25, May, column B. Monthly second lowest cost silver plan (SLCSP) premium"
+    type: NonNegDollars
+    expr:
+      op: choose
+      alternatives:
+        - guard: {op: test, all: [{op: test, eq: [f1095a.b_counted, {const: true}]}, {op: test, eq: [f1095a.uniform, {const: true}]}]}
+          then: f1095a.mo_b
+        - guard: {op: test, all: [{op: test, eq: [f1095a.b_counted, {const: true}]}, {op: test, eq: [f1095a.uniform, {const: false}]}]}
+          then: f1095a.in_b_may
+        - guard: {op: test, eq: [f1095a.b_counted, {const: false}]}
+          then: f1095a.h_zero
+  - id: f1095a.b_jun
+    printed: "(helper)"
+    label: "Line 26, June, column B. Monthly second lowest cost silver plan (SLCSP) premium"
+    type: NonNegDollars
+    expr:
+      op: choose
+      alternatives:
+        - guard: {op: test, all: [{op: test, eq: [f1095a.b_counted, {const: true}]}, {op: test, eq: [f1095a.uniform, {const: true}]}]}
+          then: f1095a.mo_b
+        - guard: {op: test, all: [{op: test, eq: [f1095a.b_counted, {const: true}]}, {op: test, eq: [f1095a.uniform, {const: false}]}]}
+          then: f1095a.in_b_jun
+        - guard: {op: test, eq: [f1095a.b_counted, {const: false}]}
+          then: f1095a.h_zero
+  - id: f1095a.b_jul
+    printed: "(helper)"
+    label: "Line 27, July, column B. Monthly second lowest cost silver plan (SLCSP) premium"
+    type: NonNegDollars
+    expr:
+      op: choose
+      alternatives:
+        - guard: {op: test, all: [{op: test, eq: [f1095a.b_counted, {const: true}]}, {op: test, eq: [f1095a.uniform, {const: true}]}]}
+          then: f1095a.mo_b
+        - guard: {op: test, all: [{op: test, eq: [f1095a.b_counted, {const: true}]}, {op: test, eq: [f1095a.uniform, {const: false}]}]}
+          then: f1095a.in_b_jul
+        - guard: {op: test, eq: [f1095a.b_counted, {const: false}]}
+          then: f1095a.h_zero
+  - id: f1095a.b_aug
+    printed: "(helper)"
+    label: "Line 28, August, column B. Monthly second lowest cost silver plan (SLCSP) premium"
+    type: NonNegDollars
+    expr:
+      op: choose
+      alternatives:
+        - guard: {op: test, all: [{op: test, eq: [f1095a.b_counted, {const: true}]}, {op: test, eq: [f1095a.uniform, {const: true}]}]}
+          then: f1095a.mo_b
+        - guard: {op: test, all: [{op: test, eq: [f1095a.b_counted, {const: true}]}, {op: test, eq: [f1095a.uniform, {const: false}]}]}
+          then: f1095a.in_b_aug
+        - guard: {op: test, eq: [f1095a.b_counted, {const: false}]}
+          then: f1095a.h_zero
+  - id: f1095a.b_sep
+    printed: "(helper)"
+    label: "Line 29, September, column B. Monthly second lowest cost silver plan (SLCSP) premium"
+    type: NonNegDollars
+    expr:
+      op: choose
+      alternatives:
+        - guard: {op: test, all: [{op: test, eq: [f1095a.b_counted, {const: true}]}, {op: test, eq: [f1095a.uniform, {const: true}]}]}
+          then: f1095a.mo_b
+        - guard: {op: test, all: [{op: test, eq: [f1095a.b_counted, {const: true}]}, {op: test, eq: [f1095a.uniform, {const: false}]}]}
+          then: f1095a.in_b_sep
+        - guard: {op: test, eq: [f1095a.b_counted, {const: false}]}
+          then: f1095a.h_zero
+  - id: f1095a.b_oct
+    printed: "(helper)"
+    label: "Line 30, October, column B. Monthly second lowest cost silver plan (SLCSP) premium"
+    type: NonNegDollars
+    expr:
+      op: choose
+      alternatives:
+        - guard: {op: test, all: [{op: test, eq: [f1095a.b_counted, {const: true}]}, {op: test, eq: [f1095a.uniform, {const: true}]}]}
+          then: f1095a.mo_b
+        - guard: {op: test, all: [{op: test, eq: [f1095a.b_counted, {const: true}]}, {op: test, eq: [f1095a.uniform, {const: false}]}]}
+          then: f1095a.in_b_oct
+        - guard: {op: test, eq: [f1095a.b_counted, {const: false}]}
+          then: f1095a.h_zero
+  - id: f1095a.b_nov
+    printed: "(helper)"
+    label: "Line 31, November, column B. Monthly second lowest cost silver plan (SLCSP) premium"
+    type: NonNegDollars
+    expr:
+      op: choose
+      alternatives:
+        - guard: {op: test, all: [{op: test, eq: [f1095a.b_counted, {const: true}]}, {op: test, eq: [f1095a.uniform, {const: true}]}]}
+          then: f1095a.mo_b
+        - guard: {op: test, all: [{op: test, eq: [f1095a.b_counted, {const: true}]}, {op: test, eq: [f1095a.uniform, {const: false}]}]}
+          then: f1095a.in_b_nov
+        - guard: {op: test, eq: [f1095a.b_counted, {const: false}]}
+          then: f1095a.h_zero
+  - id: f1095a.b_dec
+    printed: "(helper)"
+    label: "Line 32, December, column B. Monthly second lowest cost silver plan (SLCSP) premium"
+    type: NonNegDollars
+    expr:
+      op: choose
+      alternatives:
+        - guard: {op: test, all: [{op: test, eq: [f1095a.b_counted, {const: true}]}, {op: test, eq: [f1095a.uniform, {const: true}]}]}
+          then: f1095a.mo_b
+        - guard: {op: test, all: [{op: test, eq: [f1095a.b_counted, {const: true}]}, {op: test, eq: [f1095a.uniform, {const: false}]}]}
+          then: f1095a.in_b_dec
+        - guard: {op: test, eq: [f1095a.b_counted, {const: false}]}
+          then: f1095a.h_zero
+
+  - id: f1095a.line33a
+    printed: "(helper)"
+    label: "Line 33, Annual Totals, column A. Total the amounts on lines 21 through 32 and enter on line 33"
+    type: NonNegDollars
+    expr: {op: sum, of: [f1095a.a_jan, f1095a.a_feb, f1095a.a_mar, f1095a.a_apr, f1095a.a_may, f1095a.a_jun, f1095a.a_jul, f1095a.a_aug, f1095a.a_sep, f1095a.a_oct, f1095a.a_nov, f1095a.a_dec]}
+    note: "Line 33 is the total of lines 21 through 32. For a uniform form, each month is f1095a.mo_a, so the total is 12 times that amount."
+
+  - id: f1095a.line33b
+    printed: "(helper)"
+    label: "Line 33, Annual Totals, column B. Total the amounts on lines 21 through 32 and enter on line 33"
+    type: NonNegDollars
+    expr: {op: sum, of: [f1095a.b_jan, f1095a.b_feb, f1095a.b_mar, f1095a.b_apr, f1095a.b_may, f1095a.b_jun, f1095a.b_jul, f1095a.b_aug, f1095a.b_sep, f1095a.b_oct, f1095a.b_nov, f1095a.b_dec]}
+    note: "This uses the corrected column B, as the Form 8962 instructions direct. It is zero when this form's column B is not counted, so that Form 8962 line 11(b) can add the forms together: 'Enter the amount from column B of only one Form 1095-A' within a state, and 'add together' the forms from different states."
+
+  - id: f1095a.h_c_months
+    printed: "(helper)"
+    label: "Total of lines 21 through 32, column C. Monthly advance payment of premium tax credit"
+    type: NonNegDollars
+    expr: {op: sum, of: [f1095a.in_c_jan, f1095a.in_c_feb, f1095a.in_c_mar, f1095a.in_c_apr, f1095a.in_c_may, f1095a.in_c_jun, f1095a.in_c_jul, f1095a.in_c_aug, f1095a.in_c_sep, f1095a.in_c_oct, f1095a.in_c_nov, f1095a.in_c_dec]}
+
+  - id: f1095a.h_c_mismatch
+    printed: "(helper)"
+    label: "Consistency check: for a form entered month by month, the monthly column C amounts do not total the line 33, column C amount entered"
+    type: Bool
+    expr:
+      op: test
+      all:
+        - {op: test, eq: [f1095a.uniform, {const: false}]}
+        - {op: test, ne: [f1095a.h_c_months, f1095a.c_total]}
+    note: "The instructions say: 'The Marketplace will report the amounts in columns A, B, and C on lines 21–32 for each month and enter the totals on line 33.' The monthly column C entries are checked against the line 33 total only when the months are entered (non-uniform forms)."
+
+  - id: f1095a.line33c
+    printed: "(helper)"
+    label: "Line 33, Annual Totals, column C. Annual total of the monthly advance payment of premium tax credit"
+    type: NonNegDollars
+    expr: {op: copy, from: f1095a.c_total}
+    refuses:
+      - {when: f1095a.h_c_mismatch, when_known: true}
+
+  - id: f1095a.b_used
+    printed: "(helper)"
+    label: "Column B of this Form 1095-A is used (entered from only one Form 1095-A for months several forms from one state cover)"
+    type: Bool
+    expr: {op: test, eq: [f1095a.b_counted, {const: true}]}
+    note: "The IRS text does not define this interface. It is read as whether this form's column B enters Form 8962 column (b), from the filer's answer f1095a.b_counted."
+```

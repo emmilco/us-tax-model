@@ -1,0 +1,40 @@
+lines:
+  - key: "(a)"
+    status: MISMATCH
+    reason: "IRS text says nonresidential real property is any real property that is neither residential rental property nor property with a class life of less than 27.5 years; 'any other building' would include buildings with a class life under 27.5 years."
+  - key: "(b) (rprop.month)"
+    status: MATCH
+    reason: "Matches the placed-in-service month instruction; Pub. 527 says property is placed in service when ready and available for its rental use."
+  - key: "(b) (rprop.year)"
+    status: MATCH
+    reason: "Matches the instruction to enter the year the property was placed in service, with an earlier-than-1987 representation for older property."
+  - key: "(c)"
+    status: MISMATCH
+    reason: "IRS column (c) says to multiply 'the cost or other basis of the property by the percentage of business/investment use' and subtract credits and deductions; the restatement substitutes 'what you paid' and 'your share.'"
+  - key: "(screen) (rprop.qip)"
+    status: MATCH
+    reason: "Matches the qualified improvement property definition—interior improvement after the building was first placed in service, excluding enlargement, elevator/escalator, and internal structural framework—with the helper limiting it to nonresidential property after 2017."
+  - key: "(screen) (rprop.disposed)"
+    status: MATCH
+    reason: "Matches the IRS concepts of disposition and retirement from service, including stopping rental use for good."
+  - key: "(screen) (rprop.fast)"
+    status: MATCH
+    reason: "Matches the special depreciation allowance/section 179 condition and depreciation by a method other than straight line over the real-property recovery period."
+  - key: "(screen) (rprop.ads)"
+    status: UNCLEAR
+    reason: "The provided IRS text describes ADS and says to use the applicable recovery period, but it does not state that the period is 30 or 40 years, so the '30 or 40 years' condition cannot be verified."
+  - key: "(screen) (rprop.basis_changed)"
+    status: MISMATCH
+    reason: "IRS text permits continued use of the tables for an addition or improvement depreciated as a separate item, but the restatement treats 'anything but depreciation' as disqualifying."
+  - key: "(screen) (rprop.credit)"
+    status: MATCH
+    reason: "Matches the IRS rules that credits and special deductions for part of the cost reduce the basis for depreciation, such as the disabled access credit and barrier-removal deduction."
+  - key: "(screen) (rprop.coop)"
+    status: MATCH
+    reason: "Matches the IRS rule for tenant-stockholders in a cooperative housing corporation who rent their cooperative apartment to others."
+  - key: "(screen) (rprop.exchanged)"
+    status: MATCH
+    reason: "Matches the like-kind exchange and involuntary conversion carryover-basis situations described in the Form 4562 instructions."
+  - key: "(g)"
+    status: MISMATCH
+    reason: "IRS text says 'You cannot use the percentage tables for a short tax year,' but the restatement has no refusal for a short tax year and would apply the Table A-6 or A-7a rate."

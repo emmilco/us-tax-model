@@ -1,0 +1,11 @@
+```yaml
+lines:
+  - id: f8880.line12
+    printed: "12"
+    label: "Credit for qualified retirement savings contributions. Enter the smaller of line 10 or line 11 here and on Schedule 3 (Form 1040), line 4"
+    type: NonNegDollars
+    expr:
+      op: smaller_of
+      of: [f8880.line10, f8880.line11]
+    note: "The IRS text has three STOP conditions that lead here. Line 7 zero and line 9 zero both make line 10 (line 7 x line 9) zero. A zero or negative Credit Limit Worksheet line 3 makes line 11 zero, since f8880.line11 is NonNegDollars. In each case the smaller of lines 10 and 11 is zero, so the stops carry through to line 12 as zero without a separate gate. The AGI caution is covered the same way, because the line 9 table gives 0.0 above the limits. The person-level ineligibility caution is left to lines 1 and 2, which are reviewed separately."
+```

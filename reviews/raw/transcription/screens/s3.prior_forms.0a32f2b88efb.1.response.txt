@@ -1,0 +1,10 @@
+verdict: "NARROW"
+findings:
+  - kind: "NARROW"
+    situation: "A filer claims a 2025 alternative fuel vehicle refueling property credit on Form 8911 but has no prior-year listed carryover form."
+    irs_text: "f1040s3 (2025), line 6j: 'Alternative fuel vehicle refueling property credit. Attach Form 8911'; i8911 (Rev. December 2025), p. 1: 'Use Form 8911 ... to figure your credit for alternative fuel vehicle refueling property you placed in service during your tax year.'"
+    why: "The question asks only whether the 2024 return contains one of the listed carryover forms, so this filer truthfully answers NO; the tool then enters $0 on line 7 and omits the current-year line 6j credit. The refusal text covers only credits carried from an earlier year."
+  - kind: "WIDE"
+    situation: "A filer filed 2024 Form 8396 but fully used the mortgage interest credit and has no unused carryforward for 2025, yet the question asks 'Is any of those forms Form 3800, 8396, 8801, 8582-CR, 8839, 8859 or 8912?'"
+    irs_text: "f8396 (2025), p. 2: 'If the amount on line 9 is less than the amount on line 7, you may have an unused credit to carry forward to the next 3 tax years or until used, whichever comes first.'"
+    why: "The wording tests the presence of the form, not whether it produced an unused carryforward; the filer answers YES and the tool refuses even though the correct 2025 amount from that form is zero."

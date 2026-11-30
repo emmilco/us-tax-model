@@ -1,0 +1,9 @@
+```yaml
+verdict: "WIDE"
+findings:
+  - kind: "WIDE"
+    situation: "A person over age 12 became unable to care for themselves partway through 2025 (for example, after an accident in October), and the filer paid for their care earlier in the year while they could still care for themselves."
+    source_text: "p503 p. 3: \"Person qualifying for part of year. You determine a person's qualifying status each day.\"; i2441 p. 3, Column (c): \"was over age 12 at the time the care was provided and was disabled\""
+    why: "The question asks only whether the person was unable to care for themselves at any point \"In 2025\", so a truthful yes makes them a qualifying person and checks 2(c) for the whole year. The text ties both qualifying status and the disability to the time the care was provided, so care paid for before the disability began can be wrongly counted on lines 2, 3 and 16."
+    bound: ""
+```

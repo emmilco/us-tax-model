@@ -1,0 +1,16 @@
+```yaml
+verdict: "NARROW"
+findings:
+  - kind: "NARROW"
+    situation: "A filer whose only ordinary dividends come through a partnership, S corporation, estate or trust (reported on a Schedule K-1) owns no shares directly and receives no Form 1099-DIV, so the filer can truthfully answer no, and Schedule B line 5 is set to zero."
+    irs_text: "i1040sb p. 2, Line 5: \"Report on line 5 all of your ordinary dividends. This amount should be shown in box 1a of your Forms 1099-DIV or substitute statements.\""
+    why: "Line 5 takes all of the filer's ordinary dividends, including dividends passed through on a K-1. The gate asks only about owning shares or getting a Form 1099-DIV, and a partnership, LLC or trust interest is not reasonably read as owning shares."
+  - kind: "UNCLEAR"
+    situation: "A grantor-trust owner, or a beneficial owner whose shares are held in another person's or an entity's name, may read \"own shares\" as legal title and answer no, even though the dividends are theirs."
+    irs_text: "f1099div p. 5, Nominees: \"If this form includes amounts belonging to another person, you are considered a nominee recipient\""
+    why: "The gated questions explicitly include \"your share of amounts paid in someone else's name\". The gate question does not say whether shares held through a nominee or a trust count as owned, so a filer could read it either way."
+  - kind: "WIDE"
+    situation: "A filer who owned shares outside a retirement account (for example in an HSA or 529, or a stock that paid nothing) and received no distributions answers yes, but every gated line is zero."
+    irs_text: "f1099div p. 5: \"Box 1a. Shows total ordinary dividends that are taxable\""
+    why: "Owning shares alone gives no gated line an amount. This only adds questions and is consistent with the gate's lean toward yes."
+```

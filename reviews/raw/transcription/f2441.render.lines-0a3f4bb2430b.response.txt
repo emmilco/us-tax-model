@@ -1,0 +1,36 @@
+```yaml
+lines:
+  - key: "2 (box)"
+    status: MATCH
+    reason: "The line 2 instruction says to check the box if you have more than three qualifying persons. The restatement checks it when the count of qualifying persons is greater than 3."
+  - key: "3"
+    status: MATCH
+    reason: "With Part III completed, line 3 takes line 31, as the form says. Without Part III, it takes column (d) of line 2 capped at $3,000 for one person or $6,000 for two or more. With no benefits there is nothing to exclude, so the 'before excluding benefits' total is the column (d) total."
+  - key: "4"
+    status: MATCH
+    reason: "Your earned income is built from W-2 box 1, Form 1040 lines 1b–1d and 1g–1h, line 1e, and Schedule SE line 3 less Schedule 1 line 15 (or the Schedule C result when no SE is filed). This follows 'line 1z minus' exclusions plus 'Schedule SE line 3 minus Schedule 1 line 15' and Pub. 503's rule to include SE earnings even under $400. Deemed income, combat pay, foreign exclusion and the split of line 1e are refused and named. Line 1f adoption benefits and line 1h items other than strike benefits and disability pensions do not appear in the helpers; no refusal names them."
+  - key: "5"
+    status: MATCH
+    reason: "Joint filers take the spouse's earned income; all others take line 4, which is 'If married filing jointly, enter your spouse's earned income... all others, enter the amount from line 4'. A spouse who was a student or disabled and a spouse who died in 2025 are refused and named."
+  - key: "6"
+    status: MATCH
+    reason: "Takes the smallest of lines 3, 4 and 5 and enters -0- if zero or less, as the line says."
+  - key: "16"
+    status: MATCH
+    reason: "The instruction is 'total of all qualified expenses incurred in 2025... It doesn't matter when the expenses were paid'. The restatement adds expenses incurred and paid in 2025 to expenses incurred in 2025 but not yet counted, including unpaid ones. Employer-furnished care is excluded, and line 17 refuses the case where that would matter."
+  - key: "18"
+    status: MATCH
+    reason: "Earned income is figured as for lines 4 and 5 but without line 1e, matching 'for purposes of lines 18 and 19, earned income doesn't include any dependent care benefits shown on line 12'. The other cases outside the tool are refused and named."
+  - key: "19"
+    status: MATCH
+    reason: "Joint filers take the spouse's line 19 earned income. A married-filing-separately filer not considered unmarried enters the spouse's earned income ('No. Enter your spouse's earned income'). All others take line 18. A separate-return spouse who was a student or disabled is refused and named."
+  - key: "20"
+    status: MATCH
+    reason: "Takes the smallest of lines 17, 18 and 19 and enters -0- if zero or less, as the line says."
+  - key: "27"
+    status: MATCH
+    reason: "Enters $3,000 for one qualifying person or $6,000 for two or more, as the line says."
+  - key: "30"
+    status: MATCH
+    reason: "The line says to total column (d) of line 2 without 'any benefits shown on line 28'. The restatement takes the column (d) total before benefits, subtracts line 28, and floors at zero. Employer-furnished care, whose treatment the instructions leave open, is refused and named."
+```

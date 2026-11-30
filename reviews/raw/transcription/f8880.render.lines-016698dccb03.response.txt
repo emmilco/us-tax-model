@@ -1,0 +1,42 @@
+```yaml
+lines:
+  - key: "1(a)"
+    status: MATCH
+    reason: "This adds your traditional and Roth IRA contributions for 2025, excluding rollovers, which matches 'Traditional and Roth IRA contributions ... Do not include rollover contributions.' ABLE contributions are excluded by a refusal that names them, and so are excess or recharacterized IRA contributions."
+  - key: "1(b)"
+    status: MATCH
+    reason: "This is the same computation for the spouse's entries. It matches column (b), assuming spouse entries exist only on a joint return ('Complete column (b) only if you're filing a joint return'). ABLE and excess cases are refused."
+  - key: "2(a)"
+    status: MATCH
+    reason: "This counts box 12 elective deferrals and designated Roth contributions (D, E, F, S, AA, BB, EE and the governmental 457(b) elective part of G), voluntary employee contributions, and own SIMPLE salary reductions. That matches the line 2 instructions. 501(c)(18)(D) (code H), USERRA make-up amounts and excess deferrals are refused by name."
+  - key: "2(b)"
+    status: MATCH
+    reason: "This is the same computation as 2(a) over the spouse's entries, for column (b). The same refusals apply."
+  - key: "3(a)"
+    status: MATCH
+    reason: "'Add lines 1 and 2' for column (a)."
+  - key: "3(b)"
+    status: MATCH
+    reason: "'Add lines 1 and 2' for column (b)."
+  - key: "4(a)"
+    status: MATCH
+    reason: "Column (a) adds:\n- 2025 distributions of every person on the return (both spouses on a joint return), less rollovers and the excluded kinds;\n- both spouses' distributions from jointly filed years;\n- your own distributions from years not filed jointly.\nThis follows 'include both spouses' amounts in both columns' and the Exception. The excluded kinds the program cannot compute (ABLE, returned contributions, loans, excess distributions, Roth conversions) are refused."
+  - key: "4(b)"
+    status: MATCH
+    reason: "On a joint return this adds the same shared amounts plus the spouse's own distributions from non-joint years, consistent with the instructions' example ($7,000 in column (b)). It is zero otherwise, per 'Complete column (b) only if you're filing a joint return.'"
+  - key: "6(a)"
+    status: MATCH
+    reason: "This enters 'the smaller of line 5 or $2,000' when you can take the credit. It enters zero when you were born after January 1, 2008, are claimed as a dependent, or were a student, which reflects the caution that such a person cannot take the credit."
+  - key: "6(b)"
+    status: MATCH
+    reason: "This is the same as 6(a) for the spouse's column, zeroed when the spouse is ineligible under the caution."
+  - key: "9"
+    status: MATCH
+    reason: "This looks up the decimal for line 8 in the 'Over... But not over...' table, in the filing-status column (MFJ; HOH; Single/MFS/QSS). It is reported only after line 7 is more than zero, consistent with 'If zero, stop.'"
+  - key: "10"
+    status: MATCH
+    reason: "'Multiply line 7 by line 9.' It is omitted when line 9 is zero, per 'If line 9 is zero, stop; you can't take this credit.'"
+  - key: "12"
+    status: MATCH
+    reason: "This enters 'the smaller of line 10 or line 11' when the credit is figured. It enters zero when a stop condition applies: line 8 over the limit, Credit Limit Worksheet line 3 zero or less, or line 7 zero."
+```

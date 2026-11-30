@@ -1,0 +1,895 @@
+You are checking whether a program's plain-English restatement of each printed line of an IRS form
+or worksheet says what the IRS text says. Work ONLY from the IRS text provided below. Do not rely on
+memory of the tax law or of any software; if the text does not say it, it is not evidence.
+
+# The form
+
+Form id: k1p
+Title: Schedule K-1 (Form 1065) — one partner's share from one partnership
+Tax year: 2025
+
+# Restated lines
+
+Each line as the program restates it, with its value type and any refusal rule (a case the program
+declines to compute, naming the form the filer must use instead). Amounts are dollars; a "line N" is
+a line of this form unless another form's id precedes it. A value in quotes after the word helper is
+one of the program's intermediate values; helpers are not printed on the IRS form. Where a line to
+judge is itself a helper (keyed h1, h2, ...), its label states what the program means it to be and
+the restatement is how it is computed; judge both against the text. Other helpers are defined in
+the glossary. "Input" means the filer supplies the amount from the named record.
+
+- printed "1" (Dollars): Input — The amount in box 1, ordinary business income (loss). Enter a loss as a negative amount.
+- printed "2" (Dollars): Input — The amount in box 2, net rental real estate income (loss). Enter a loss as a negative amount.
+- printed "3" (Dollars): Input — The amount in box 3, other net rental income (loss). Enter a loss as a negative amount.
+- printed "4a" (NonNegDollars): Input — The amount in box 4a, guaranteed payments for services.
+- printed "5" (NonNegDollars): Input — The amount in box 5, interest income.
+- printed "6a" (NonNegDollars): Input — The amount in box 6a, ordinary dividends.
+- printed "8" (Dollars): Input — The amount in box 8, net short-term capital gain (loss). Enter a loss as a negative amount.
+- printed "9a" (Dollars): Input — The amount in box 9a, net long-term capital gain (loss). Enter a loss as a negative amount.
+- printed "14 A" (Dollars): Input — The amount in box 14 with code A, net earnings (loss) from self-employment. Enter a loss as a negative amount.
+- printed "15 O" (NonNegDollars): Input — The amount in box 15 with code O, backup withholding.
+- printed "18 A" (NonNegDollars): Input — The amount in box 18 with code A, tax-exempt interest income.
+- printed "20 Z" (Dollars): Input — From the statement for box 20, code Z (section 199A information): the qualified business income (QBI) or loss, all trades or businesses together. Enter a loss as a negative amount.
+- printed "6b" (NonNegDollars): Input — The amount in box 6b, qualified dividends (0 if the box is blank).
+- printed "9b" (Dollars): Input — The amount in box 9b, collectibles (28%) gain or loss (a loss as a negative number; 0 if the box is blank).
+- printed "9c" (NonNegDollars): Input — The amount in box 9c, unrecaptured section 1250 gain (0 if the box is blank).
+- printed "V (a) (k1p.b1_net_income)" (NonNegDollars): Choose — [helper "Box 1 is passive (no material participation)" = true → helper "Box 1 income"] [helper "Box 1 is passive (no material participation)" = false → helper "Zero"]
+- printed "V (b) (k1p.b1_net_loss)" (NonNegDollars): Choose — [helper "Box 1 is passive (no material participation)" = true → helper "Box 1 loss"] [helper "Box 1 is passive (no material participation)" = false → helper "Zero"]
+- printed "IV/V (a)" (NonNegDollars): Enter the amount from helper "Box 2 income".
+- printed "IV/V (b)" (NonNegDollars): Enter the amount from helper "Box 2 loss".
+- printed "V (a) (k1p.b3_net_income)" (NonNegDollars): Enter the amount from helper "Box 3 income".
+- printed "V (b) (k1p.b3_net_loss)" (NonNegDollars): Enter the amount from helper "Box 3 loss".
+- printed "(e) (k1p.b1_overall_loss)" (NonNegDollars): Subtract line V (a) (k1p.b1_net_income) from helper "Box 1 activity: net loss plus prior years unallowed loss". If zero or less, enter -0-.
+- printed "(e) (k1p.b2_overall_loss)" (NonNegDollars): Subtract line IV/V (a) from helper "Box 2 activity: net loss plus prior years unallowed loss". If zero or less, enter -0-.
+- printed "(e) (k1p.b3_overall_loss)" (NonNegDollars): Subtract line V (a) (k1p.b3_net_income) from helper "Box 3 activity: net loss plus prior years unallowed loss". If zero or less, enter -0-.
+- printed "IV (a)" (NonNegDollars): Choose — [helper "Actively participated in the rental real estate activity (box 2): Part IV of Form 8582" = true → line IV/V (a)] [helper "Actively participated in the rental real estate activity (box 2): Part IV of Form 8582" = false → helper "Zero"]
+- printed "IV (b)" (NonNegDollars): Choose — [helper "Actively participated in the rental real estate activity (box 2): Part IV of Form 8582" = true → line IV/V (b)] [helper "Actively participated in the rental real estate activity (box 2): Part IV of Form 8582" = false → helper "Zero"]
+- printed "IV (c)" (NonNegDollars): Choose — [helper "Actively participated in the rental real estate activity (box 2): Part IV of Form 8582" = true → helper "Asked only when a loss was held back from it (zero otherwise)"] [helper "Actively participated in the rental real estate activity (box 2): Part IV of Form 8582" = false → helper "Zero"]
+- printed "VI (a)" (NonNegDollars): Choose — [helper "Actively participated in the rental real estate activity (box 2): Part IV of Form 8582" = true → column (e) (k1p.b2_overall_loss)] [helper "Actively participated in the rental real estate activity (box 2): Part IV of Form 8582" = false → helper "Zero"]
+- printed "V (a) (k1p.p5_income)" (NonNegDollars): Add line V (a) (k1p.b1_net_income), helper "Box 2 net income without active participation (Part V)", and line V (a) (k1p.b3_net_income).
+- printed "V (b) (k1p.p5_loss)" (NonNegDollars): Add line V (b) (k1p.b1_net_loss), helper "Box 2 net loss without active participation (Part V)", and line V (b) (k1p.b3_net_loss).
+- printed "V (c)" (NonNegDollars): Add helper "Asked only when a loss was held back from it (zero otherwise)", helper "Box 2 prior years unallowed loss without active participation (Part V)", and helper "Asked only when a loss was held back from it (zero otherwise)".
+- printed "28 (h)" (NonNegDollars): Add line V (a) (k1p.b1_net_income), line IV/V (a), and line V (a) (k1p.b3_net_income).
+- printed "28 (k)" (NonNegDollars): Add helper "Box 1 income with material participation" and helper "Box 4a, asked only when the box shows an amount (zero otherwise)".
+- printed "28 (i)" (NonNegDollars): Choose — [helper "Box 1 is passive (no material participation)" = true → helper "Zero"] [helper "Box 1 is passive (no material participation)" = false → helper "Box 1 loss"]
+
+# Glossary of helper values and gates
+
+A gate named in a refusal ("when X is true") is listed by its id with its label and restatement.
+Within a glossary entry, an unqualified line name belongs to the form named on that entry.
+
+- k1p.b1_passive "Box 1 is passive (no material participation)" (Bool): helper "Materially participated in the trade or business (box 1) by test 1, 2, 3 or 5" = false
+- k1p.b1_pos "Box 1 income" (NonNegDollars): Subtract helper "Zero" from helper "Box 1, asked only when the box shows an amount (zero otherwise)". If zero or less, enter -0-.
+- k1p.zero "Zero" (NonNegDollars): Enter $0 (sales.zero).
+- k1p.b1_neg "Box 1 loss" (NonNegDollars): Subtract helper "Box 1, asked only when the box shows an amount (zero otherwise)" from helper "Zero". If zero or less, enter -0-.
+- k1p.b2_pos "Box 2 income" (NonNegDollars): Subtract helper "Zero" from helper "Box 2, asked only when the box shows an amount (zero otherwise)". If zero or less, enter -0-.
+- k1p.b2_neg "Box 2 loss" (NonNegDollars): Subtract helper "Box 2, asked only when the box shows an amount (zero otherwise)" from helper "Zero". If zero or less, enter -0-.
+- k1p.b3_pos "Box 3 income" (NonNegDollars): Subtract helper "Zero" from helper "Box 3, asked only when the box shows an amount (zero otherwise)". If zero or less, enter -0-.
+- k1p.b3_neg "Box 3 loss" (NonNegDollars): Subtract helper "Box 3, asked only when the box shows an amount (zero otherwise)" from helper "Zero". If zero or less, enter -0-.
+- k1p.b1_loss_sum "Box 1 activity: net loss plus prior years unallowed loss" (NonNegDollars): Add line V (b) (k1p.b1_net_loss) and helper "Asked only when a loss was held back from it (zero otherwise)".
+- k1p.b2_loss_sum "Box 2 activity: net loss plus prior years unallowed loss" (NonNegDollars): Add line IV/V (b) and helper "Asked only when a loss was held back from it (zero otherwise)".
+- k1p.b3_loss_sum "Box 3 activity: net loss plus prior years unallowed loss" (NonNegDollars): Add line V (b) (k1p.b3_net_loss) and helper "Asked only when a loss was held back from it (zero otherwise)".
+- k1p.active "Actively participated in the rental real estate activity (box 2): Part IV of Form 8582" (Bool): helper "Asked only of a general partner with an amount in box 2 (false otherwise)" = true and helper "Asked only when the partner helped make management decisions (false otherwise)" = true
+- k1p.prior_b1_if "Asked only when a loss was held back from it (zero otherwise)" (NonNegDollars): Choose — [helper "Asked only when a loss was held back (false otherwise)" = true → helper "Prior years unallowed loss, the business (box 1)"] [helper "Asked only when a loss was held back (false otherwise)" = false → helper "Zero"]
+- k1p.prior_b2_if "Asked only when a loss was held back from it (zero otherwise)" (NonNegDollars): Choose — [helper "Asked only when a loss was held back (false otherwise)" = true → helper "Prior years unallowed loss, rental real estate (box 2)"] [helper "Asked only when a loss was held back (false otherwise)" = false → helper "Zero"]
+- k1p.prior_b3_if "Asked only when a loss was held back from it (zero otherwise)" (NonNegDollars): Choose — [helper "Asked only when a loss was held back (false otherwise)" = true → helper "Prior years unallowed loss, other rentals (box 3)"] [helper "Asked only when a loss was held back (false otherwise)" = false → helper "Zero"]
+- k1p.p5_b2_income "Box 2 net income without active participation (Part V)" (NonNegDollars): Choose — [helper "Actively participated in the rental real estate activity (box 2): Part IV of Form 8582" = true → helper "Zero"] [helper "Actively participated in the rental real estate activity (box 2): Part IV of Form 8582" = false → line IV/V (a)]
+- k1p.p5_b2_loss "Box 2 net loss without active participation (Part V)" (NonNegDollars): Choose — [helper "Actively participated in the rental real estate activity (box 2): Part IV of Form 8582" = true → helper "Zero"] [helper "Actively participated in the rental real estate activity (box 2): Part IV of Form 8582" = false → line IV/V (b)]
+- k1p.p5_b2_prior "Box 2 prior years unallowed loss without active participation (Part V)" (NonNegDollars): Choose — [helper "Actively participated in the rental real estate activity (box 2): Part IV of Form 8582" = true → helper "Zero"] [helper "Actively participated in the rental real estate activity (box 2): Part IV of Form 8582" = false → helper "Asked only when a loss was held back from it (zero otherwise)"]
+- k1p.np_b1_income "Box 1 income with material participation" (NonNegDollars): Choose — [helper "Box 1 is passive (no material participation)" = true → helper "Zero"] [helper "Box 1 is passive (no material participation)" = false → helper "Box 1 income"]
+- k1p.box4a_if_any "Box 4a, asked only when the box shows an amount (zero otherwise)" (NonNegDollars): Choose — [helper "Box 4a shows an amount: guaranteed payments for services" = true → line 4a] [helper "Box 4a shows an amount: guaranteed payments for services" = false → helper "Zero"]
+- k1p.material "Materially participated in the trade or business (box 1) by test 1, 2, 3 or 5" (Bool): (helper "Asked only of a partner who worked in the business (false otherwise)" = true or helper "Asked only of a general partner who worked 500 hours or less (false otherwise)" = true or helper "Asked only when test 3 is not met (false otherwise)" = true or helper "Asked only when box 1 shows an amount and tests 1 to 3 are not met (false otherwise)" = true)
+- k1p.box1_if_any "Box 1, asked only when the box shows an amount (zero otherwise)" (Dollars): Choose — [helper "Box 1 shows an amount: ordinary business income (loss)" = true → line 1] [helper "Box 1 shows an amount: ordinary business income (loss)" = false → helper "Zero"]
+- k1p.box2_if_any "Box 2, asked only when the box shows an amount (zero otherwise)" (Dollars): Choose — [helper "Box 2 shows an amount: net rental real estate income (loss)" = true → line 2] [helper "Box 2 shows an amount: net rental real estate income (loss)" = false → helper "Zero"]
+- k1p.box3_if_any "Box 3, asked only when the box shows an amount (zero otherwise)" (Dollars): Choose — [helper "Box 3 shows an amount: other net rental income (loss)" = true → line 3] [helper "Box 3 shows an amount: other net rental income (loss)" = false → helper "Zero"]
+- k1p.decisions_if_asked "Asked only of a general partner with an amount in box 2 (false otherwise)" (Bool): Choose — [helper "Box 2 shows an amount and the partner is a general partner" = true → helper "Helped make management decisions for the rental real estate"] [helper "Box 2 shows an amount and the partner is a general partner" = false → helper "No (false)"]
+- k1p.tenth_if_decisions "Asked only when the partner helped make management decisions (false otherwise)" (Bool): Choose — [helper "Asked only of a general partner with an amount in box 2 (false otherwise)" = true → helper "Owned at least 10% by value all year"] [helper "Asked only of a general partner with an amount in box 2 (false otherwise)" = false → helper "No (false)"]
+- k1p.prior_b1_any_if "Asked only when a loss was held back (false otherwise)" (Bool): Choose — [helper "Asked only when box 1, 2 or 3 shows an amount (false otherwise)" = true → helper "Held-back loss from the business (box 1)"] [helper "Asked only when box 1, 2 or 3 shows an amount (false otherwise)" = false → helper "No (false)"]
+- k1p.prior_b2_any_if "Asked only when a loss was held back (false otherwise)" (Bool): Choose — [helper "Asked only when box 1, 2 or 3 shows an amount (false otherwise)" = true → helper "Held-back loss from rental real estate (box 2)"] [helper "Asked only when box 1, 2 or 3 shows an amount (false otherwise)" = false → helper "No (false)"]
+- k1p.prior_b3_any_if "Asked only when a loss was held back (false otherwise)" (Bool): Choose — [helper "Asked only when box 1, 2 or 3 shows an amount (false otherwise)" = true → helper "Held-back loss from other rentals (box 3)"] [helper "Asked only when box 1, 2 or 3 shows an amount (false otherwise)" = false → helper "No (false)"]
+- k1p.prior_b1 "Prior years unallowed loss, the business (box 1)" (NonNegDollars): Input — The loss held back from the business (box 1), from your 2024 Form 8582, Part VII, column (c)
+- k1p.prior_b2 "Prior years unallowed loss, rental real estate (box 2)" (NonNegDollars): Input — The loss held back from rental real estate (box 2), from your 2024 Form 8582, Part VII, column (c)
+- k1p.prior_b3 "Prior years unallowed loss, other rentals (box 3)" (NonNegDollars): Input — The loss held back from other rentals (box 3), from your 2024 Form 8582, Part VII, column (c)
+- k1p.has_b4a "Box 4a shows an amount: guaranteed payments for services" (Bool): Input — Does box 4a (guaranteed payments for services) show an amount?
+- k1p.hours500_if_work "Asked only of a partner who worked in the business (false otherwise)" (Bool): Choose — [helper "Asked only when box 1 shows an amount (false otherwise)" = true → helper "More than 500 hours (test 1)"] [helper "Asked only when box 1 shows an amount (false otherwise)" = false → helper "No (false)"]
+- k1p.most_hours_if_gp "Asked only of a general partner who worked 500 hours or less (false otherwise)" (Bool): Choose — [helper "A general partner who worked 500 hours or less" = true → helper "More than 100 hours and no one worked more (test 3)"] [helper "A general partner who worked 500 hours or less" = false → helper "No (false)"]
+- k1p.nearly_all_if_asked "Asked only when test 3 is not met (false otherwise)" (Bool): Choose — [helper "A general partner who worked 500 hours or less and less than someone else" = true → helper "Substantially all the work (test 2)"] [helper "A general partner who worked 500 hours or less and less than someone else" = false → helper "No (false)"]
+- k1p.five_of_ten_if_asked "Asked only when box 1 shows an amount and tests 1 to 3 are not met (false otherwise)" (Bool): Choose — [helper "Box 1 shows an amount and tests 1, 2 and 3 are not met (no work in 2025 is needed for tests 5 and 6)" = true → helper "Materially participated in 5 of the 10 preceding years (test 5)"] [helper "Box 1 shows an amount and tests 1, 2 and 3 are not met (no work in 2025 is needed for tests 5 and 6)" = false → helper "No (false)"]
+- k1p.has_b1 "Box 1 shows an amount: ordinary business income (loss)" (Bool): Input — Does box 1 (ordinary business income or loss) show an amount?
+- k1p.has_b2 "Box 2 shows an amount: net rental real estate income (loss)" (Bool): Input — Does box 2 (net rental real estate income or loss) show an amount?
+- k1p.has_b3 "Box 3 shows an amount: other net rental income (loss)" (Bool): Input — Does box 3 (other net rental income or loss) show an amount?
+- k1p.ask_active "Box 2 shows an amount and the partner is a general partner" (Bool): helper "Box 2 shows an amount: net rental real estate income (loss)" = true and helper "General partner or LLC member-manager (item G)" = true
+- k1p.decisions "Helped make management decisions for the rental real estate" (Bool): Input — Did you (or your spouse, whether or not you file jointly) help make decisions for its rental real estate in 2025, such as approving tenants, rents or repairs?
+- k1p.no "No (false)" (Bool): Enter false (household.no).
+- k1p.tenth "Owned at least 10% by value all year" (Bool): Input — All through 2025, did you (and your spouse, whether or not you file jointly) own at least a tenth (by value) of all the interests in that rental real estate?
+- k1p.prior_any_if_activity "Asked only when box 1, 2 or 3 shows an amount (false otherwise)" (Bool): Choose — [helper "Box 1, 2 or 3 shows an amount" = true → helper "A loss from this partnership held back on an earlier return"] [helper "Box 1, 2 or 3 shows an amount" = false → helper "No (false)"]
+- k1p.prior_b1_any "Held-back loss from the business (box 1)" (Bool): Input — Was any of that held-back loss from the business (box 1)?
+- k1p.prior_b2_any "Held-back loss from rental real estate (box 2)" (Bool): Input — Was any of that held-back loss from rental real estate (box 2)?
+- k1p.prior_b3_any "Held-back loss from other rentals (box 3)" (Bool): Input — Was any of that held-back loss from other rentals (box 3)?
+- k1p.trader_if_b1 "Asked only when box 1 shows an amount (false otherwise)" (Bool): Choose — [helper "Box 1 shows an amount: ordinary business income (loss)" = true → helper "The partnership's business is trading investments"] [helper "Box 1 shows an amount: ordinary business income (loss)" = false → helper "No (false)"]
+- k1p.work_if_b1 "Asked only when box 1 shows an amount (false otherwise)" (Bool): Choose — [helper "Box 1 shows an amount: ordinary business income (loss)" = true → helper "Worked in the business in 2025"] [helper "Box 1 shows an amount: ordinary business income (loss)" = false → helper "No (false)"]
+- k1p.hours500 "More than 500 hours (test 1)" (Bool): Input — Did that work add up to more than 500 hours in 2025?
+- k1p.gp_under500 "A general partner who worked 500 hours or less" (Bool): helper "Worked in the business, 500 hours or less" = true and helper "General partner or LLC member-manager (item G)" = true
+- k1p.most_hours "More than 100 hours and no one worked more (test 3)" (Bool): Input — Did you (or your spouse, whether or not you file jointly) work in it more than 100 hours in 2025, and at least as many hours as anyone else, employees included?
+- k1p.ask_nearly_all "A general partner who worked 500 hours or less and less than someone else" (Bool): helper "A general partner who worked 500 hours or less" = true and helper "Asked only of a general partner who worked 500 hours or less (false otherwise)" = false
+- k1p.nearly_all "Substantially all the work (test 2)" (Bool): Input — Did you (and your spouse, whether or not you file jointly) do nearly all of the work in it in 2025, counting the work of employees and anyone else?
+- k1p.ask_five "Box 1 shows an amount and tests 1, 2 and 3 are not met (no work in 2025 is needed for tests 5 and 6)" (Bool): helper "Box 1 shows an amount: ordinary business income (loss)" = true and helper "Asked only of a partner who worked in the business (false otherwise)" = false and helper "Asked only of a general partner who worked 500 hours or less (false otherwise)" = false and helper "Asked only when test 3 is not met (false otherwise)" = false
+- k1p.five_of_ten "Materially participated in 5 of the 10 preceding years (test 5)" (Bool): Input — In at least 5 of the years 2015 to 2024, did you (or your spouse, whether or not you file jointly) materially participate in this business?
+- k1p.general "General partner or LLC member-manager (item G)" (Bool): Input — In item G, is the first box checked: general partner or LLC member-manager?
+- k1p.has_activity "Box 1, 2 or 3 shows an amount" (Bool): (helper "Box 1 shows an amount: ordinary business income (loss)" = true or helper "Box 2 shows an amount: net rental real estate income (loss)" = true or helper "Box 3 shows an amount: other net rental income (loss)" = true)
+- k1p.prior_any "A loss from this partnership held back on an earlier return" (Bool): Input — Was a loss from this partnership held back (not deducted) on your 2024 return or an earlier one, because of the passive activity rules?
+- k1p.trader "The partnership's business is trading investments" (Bool): Input — Is the partnership's business trading stocks, commodities or other investments for its owners?
+- k1p.work "Worked in the business in 2025" (Bool): Input — In 2025, did you (or your spouse, whether or not you file jointly) do any work in the partnership's business?
+- k1p.under500 "Worked in the business, 500 hours or less" (Bool): helper "Asked only when box 1 shows an amount (false otherwise)" = true and helper "Asked only of a partner who worked in the business (false otherwise)" = false
+
+# What to decide
+
+For each printed line, compare the restatement with what the IRS text says for that line: the line's
+own words on the form or worksheet, and any instruction text for it in the pages given. Decide:
+
+- MATCH: the restatement computes what the IRS line says, allowing for wording. A refusal or a
+  helper may narrow a line to the cases the program supports; that is still a MATCH when the
+  restatement is right within those cases and the refusal names what is excluded.
+- MISMATCH: the restatement computes something different from the IRS line: a different operand,
+  direction, rate, threshold, condition, rounding or omission that would change the value. Quote
+  the IRS words that differ.
+- UNCLEAR: the restatement cannot be judged from the IRS text given. Say what is missing.
+
+Judge every line listed above, in order, exactly once, keyed exactly as shown in quotes after
+"printed" (a printed number, or a marker qualified by a line id when rows share it) or by its helper name.
+
+# Output
+
+Return ONLY a YAML document of the form
+
+lines:
+  - key: "<printed number or helper name>"
+    status: MATCH | MISMATCH | UNCLEAR
+    reason: "<one or two sentences; for MISMATCH quote the IRS text that differs>"
+
+No prose before or after the YAML.
+
+# IRS text (archived snapshots; page markers show document, revision and page)
+
+===== f1065sk1 (2025) page 1 of 1, as laid out =====
+                                                                                                                                                                                                       651123
+                                                                                                                                        Final K-1                  Amended K-1                      OMB No. 1545-0123
+Schedule K-1
+(Form 1065)                                                                            2025                                 Part III Partner’s Share of Current Year Income,
+                                                                                                                                     Deductions, Credits, and Other Items
+Department of the Treasury                                                                                                 1            Ordinary business income (loss)        14   Self-employment earnings (loss)
+Internal Revenue Service                                                  For calendar year 2025, or tax year
+
+              beginning              /               /       2025         ending            /      /                       2            Net rental real estate income (loss)
+
+Partner’s Share of Income, Deductions,                                                                                     3            Other net rental income (loss)         15   Credits
+Credits, etc.                   See separate instructions.
+
+      Part I        Information About the Partnership                                                                   4a              Guaranteed payments for services
+ A      Partnership’s employer identification number
+                                                                                                                       4b               Guaranteed payments for capital        16    Schedule K-3 is attached if
+                                                                                                                                                                                     checked . . . . .
+ B      Partnership’s name, address, city, state, and ZIP code
+                                                                                                                        4c              Total guaranteed payments              17   Alternative minimum tax (AMT) items
+
+
+                                                                                                                           5            Interest income
+ C      IRS center where partnership filed return:
+ D            Check if this is a publicly traded partnership (PTP)                                                      6a              Ordinary dividends
+      Part II       Information About the Partner
+ E      Partner’s SSN or TIN (Do not use TIN of a disregarded entity. See instructions.)                               6b               Qualified dividends                    18   Tax-exempt income and
+                                                                                                                                                                                    nondeductible expenses
+
+ F      Name, address, city, state, and ZIP code for partner entered in E. See instructions.                            6c              Dividend equivalents
+
+
+                                                                                                                           7            Royalties
+
+
+ G            General partner or LLC                                      Limited partner or other LLC                     8            Net short-term capital gain (loss)
+              member-manager                                              member                                                                                               19   Distributions
+H1            Domestic partner                                            Foreign partner                               9a              Net long-term capital gain (loss)
+H2            If the partner is a disregarded entity (DE), enter the partner’s:
+        TIN                                      Name                                                                  9b               Collectibles (28%) gain (loss)
+ I1     What type of entity is this partner?                                                                                                                                   20   Other information
+ I2     If this partner is a retirement plan (IRA/SEP/Keogh/etc.), check here                            .              9c              Unrecaptured section 1250 gain
+
+ J      Partner’s share of profit, loss, and capital (see instructions):
+                         Beginning                                 Ending                                               10              Net section 1231 gain (loss)
+        Profit                                                        %                                      %
+        Loss                                                          %                                      %          11              Other income (loss)
+        Capital                                                       %                                      %
+        Check if decrease is due to:
+              Sale or         Exchange of partnership interest. See instructions.
+K1      Partner’s share of liabilities:                                                                                 12              Section 179 deduction                  21   Foreign taxes paid or accrued
+                                                             Beginning                          Ending
+
+        Nonrecourse       .    .             $                                     $                                    13              Other deductions
+
+        Qualified nonrecourse
+        financing . . .                      $                                     $
+        Recourse      .   .    .             $                                     $
+K2      Check this box if item K1 includes liability amounts from lower-tier partnerships
+K3      Check if any of the above liability is subject to guarantees or other
+        payment obligations by the partner. See instructions . . . . .                                                 22                   More than one activity for at-risk purposes*
+ L                                 Partner’s Capital Account Analysis                                                  23                   More than one activity for passive activity purposes*
+        Beginning capital account                        .    .   .   $                                                 *See attached statement for additional information.
+        Capital contributed during the year .                     .   $
+        Current year net income (loss) .                      .   .   $
+
+
+
+
+                                                                                                                     For IRS Use Only
+        Other increase (decrease) (attach explanation) $
+        Withdrawals and distributions .                       .   .   $(                                         )
+        Ending capital account                   .       .    .   .   $
+ M      Did the partner contribute property with a built-in gain (loss)?
+              Yes             No             If “Yes,” attach statement. See instructions.
+ N            Partner’s Share of Net Unrecognized Section 704(c) Gain or (Loss)
+        Beginning     .   .    .         .       .       .    .   .   $
+        Ending .      .   .    .         .       .       .    .   .   $
+For Paperwork Reduction Act Notice, see the Instructions for Form 1065. www.irs.gov/Form1065 Cat. No. 11394R Schedule K-1 (Form 1065) 2025 Created 2/26/25
+
+
+===== i1065sk1 (2025) page 2 of 36, in reading order =====
+Errors
+If you believe the partnership has made an error on your Schedule K-1, notify the partnership and ask for a corrected Schedule K-1. Don’t change any items on your copy of Schedule K-1. Be sure that the partnership sends a copy of the corrected Schedule K-1 to the IRS.
+Decedent’s Schedule K-1
+If you’re the executor of an estate and have received a decedent’s Schedule K-1, then you have the responsibility to notify the partnership of the name and taxpayer identification number (TIN) of the decedent’s estate if the partnership interest is part of the decedent’s estate. If a decedent died in a prior year and the partnership continues to send the decedent a Schedule K-1 after being notified of the decedent’s death, then you should request that the partnership send a corrected Schedule K-1. If you receive an interest in a partnership by reason of a former partner’s death, you must provide the partnership with your name and TIN. For treatment of partnership income upon the death of a partner, see Pub. 559, Survivors, Executors, and Administrators.
+Sale or Exchange of Partnership Interest
+Generally, a partner who sells or exchanges a partnership interest in a section 751(a) exchange must notify the partnership, in writing, within 30 days of the exchange (or, if earlier, by January 15 of the calendar year following the calendar year in which the exchange occurred). A section 751(a) exchange is any sale or exchange of a partnership interest in which any money or other property received by the partner in exchange for that partner’s interest is attributable to unrealized receivables (as defined in section 751(c)) or inventory items (as defined in section 751(d)).
+The written notice to the partnership must include the names and addresses of both parties to the exchange, the identifying numbers of the transferor and (if known) of the transferee, and the exchange date.
+An exception to this rule is made for sales or exchanges of publicly traded partnership interests for which a broker is required to file Form 1099-B, Proceeds From Broker and Barter Exchange Transactions.
+If a partner is required to notify the partnership of a section 751(a) exchange but fails to do so, the partner will be subject to a penalty for each such failure. However, no penalty will be imposed if the partner can show that the failure was due to reasonable cause and not willful neglect. See Form 8308, Report of a Sale or Exchange of Certain Partnership Interests, and its instructions for additional information.
+Tip: Gain or loss from the disposition of your partnership interest may be net investment income (NII) under section 1411 and could be subject to the net investment income tax (NIIT). See Form 8960, Net Investment Income Tax—Individuals, Estates, and Trusts, and its instructions for information about how to report and figure the tax due.
+Caution: Three-year holding period requirement for applicable partnership interests. Section 1061
+increases the required long-term capital gains holding period for an applicable partnership interest from more than 1 year to more than 3 years. The holding period applies only to applicable partnership interests held in connection with the performance of services as defined in section 1061. See section 1061 and Pub. 541, Partnerships, for details.
+Nominee Reporting
+Any person who holds, directly or indirectly, an interest in a partnership as a nominee for another person must furnish a written statement to the partnership by the last day of the month following the end of the partnership’s tax year. This statement must include the name, address, and identifying number of the nominee and such other person; description of the partnership interest held as nominee for that person; and other information required by Temporary Regulations section 1.6031(c)-1T. A nominee that fails to furnish this statement must furnish to the person for whom the nominee holds the partnership interest a copy of Schedule K-1 and related information within 30 days of receiving it from the partnership.
+A nominee who fails to furnish all the information required by Temporary Regulations section 1.6031(c)-1T when due, or who furnishes incorrect information, is subject to a $340 penalty for each failure. The maximum penalty is $4,098,500 ($1,366,000 for a small business) for all such failures during a calendar year. If the nominee intentionally disregards the requirement to report correct information, each $340 penalty increases to $680 or, if greater, 10% of the aggregate amount of items required to be reported, and there is no limit to the amount of the penalty.
+Definitions
+General Partner
+A general partner is a partner who is personally liable for partnership debts.
+Limited Partner
+A limited partner is a partner in a partnership formed under a state limited partnership law, whose personal liability for partnership debts is limited to the amount of money or other property that the partner contributed or is required to contribute to the partnership. Some members of other entities, such as domestic or foreign business trusts or limited liability companies (LLCs) that are classified as partnerships, may be treated as limited partners for certain purposes.
+However, whether a partner qualifies as a limited partner for purposes of self-employment tax depends on whether the partner is considered a limited partner under section 1402(a)(13).
+Nonrecourse Loans
+Nonrecourse loans are those liabilities of the partnership for which no partner or related person bears the economic risk of loss.
+Elections
+Generally, the partnership decides how to figure taxable income from its operations. However, certain elections are
+2
+Partner's Inst. for Sch. K-1 (Form 1065) (2025)
+
+
+===== i1065sk1 (2025) page 3 of 36, in reading order =====
+made by you separately on your income tax return and not by the partnership. These partner-level elections include those made under the following code sections. • Section 59(e) (deduction of certain qualified expenditures ratably over the period of time specified in that section). For details, see Code J under Box 13, later. • Section 108(b)(5) (election related to reduction of tax attributes due to exclusion from gross income of discharge of indebtedness). • Section 263A(d) (preproductive expenses). See Code P under Box 13, later. • Section 469(c)(7)(A) (aggregation election by real estate professional). See Passive Activity Limitations, later. • Section 617 (deduction and recapture of certain mining exploration expenditures). • Section 901 (foreign tax credit). See Schedule K-3. • Section 1062 (election to pay tax in installments for sale of qualified farmland property). See Code ZZ under Box 20, later.
+Additional Information
+To get forms and publications, see the instructions for your tax return or go to IRS.gov.
+Limitations on Losses, Deductions, and Credits
+There are potential limitations on partnership losses that you can deduct on your return. These limitations and the order in which you must apply them are as follows: the basis limitations, the at-risk limitations, the passive activity limitations, and the excess business loss limitations. These limitations are discussed below.
+Other limitations may apply to specific deductions (for example, the section 179 expense deduction). Generally, specific limitations apply before the at-risk and passive loss limitations.
+Basis Limitations
+Generally, a partner may only claim their share of a partnership loss (including a capital loss) to the extent it doesn’t exceed their adjusted basis in the partnership at the end of the partnership’s tax year. Any losses and deductions not allowed can be carried forward.
+It’s the partner’s responsibility to track and maintain the information necessary to figure their adjusted basis in the partnership (also known as outside basis). Regulations section 1.705-1(a)(1) requires a partner to determine the adjusted basis in their partnership interest as necessary to determine their tax liability. For example, a determination is required when a partner sells or exchanges all or part of their partnership interest or when a partner’s entire partnership interest is liquidated. In general, a partner’s adjusted basis is determined under the principles of subchapter K, including sections 705, 722, 733, and 742.
+Although the partnership provides an analysis of the partner’s capital account in item L of Schedule K-1, that information is based on the partnership’s books and records and can’t be used to figure the partner’s adjusted basis.
+Use the Worksheet for Adjusting the Basis of a Partner’s Interest in the Partnership to figure the basis of your interest in the partnership.
+For partnership tax years beginning after 2017, a partner’s share of the adjusted basis in partnership charitable contributions (defined in section 170(c)) and taxes, described in section 901, paid or accrued to foreign countries and to U.S. territories is subject to this basis limitation (defined in section 704(d)).
+Partnership Basis Worksheet Specific Instructions
+There may be some transactions or certain distributions that require you to determine the adjusted basis of your partnership interest at the point in time of the transaction or distribution rather than in the order and amounts specified in these instructions.
+Part I—Partner Basis
+Line 1. Enter your adjusted basis at the beginning of the partnership’s tax year. This will equal your adjusted basis at the end of the prior year. Basis can’t be less than zero. Section A—Increases
+Line 2. Enter the purchase price of any partnership interests acquired during the year plus the amount of money or cash equivalents contributed to the partnership and the adjusted basis of property contributed to the partnership minus any liabilities associated with the property. If liabilities associated with the property are greater than your adjusted basis in the property, then include the excess liabilities as liabilities assumed by the partnership on line 9b. Include the fair market value (FMV) of any partnership interests received in exchange for services provided to the partnership, to the extent the FMV was included in your taxable income. Don’t include the FMV of services performed in exchange for guaranteed payments.
+Line 3a. Enter the total ending liabilities from your Schedule K-1, item K1.
+Line 3b. Enter the total beginning liabilities from your Schedule K-1, item K1.
+Line 3c. Subtract line 3b from line 3a.
+Line 3d. Enter the amount of partnership liabilities you assumed during the tax year. See Regulations section 1.752-1(d).
+Line 3e. Add lines 3c and 3d. If the sum is negative, enter the amount on line 9a. If the sum is zero or positive, enter the amount on line 3e.
+Line 4. Enter on lines 4a through 4n all separately figured and non-separately figured items of income from Schedule K-1. See below for special line item instructions.
+Note: Enter only positive amounts from Schedule K-1 on line 4. Negative amounts (decreases to basis) are entered on lines 8 through 10.
+Line 4d. Reduce interest income reported on this line by any amount included in interest income with respect to the credit to holders of clean renewable energy bonds.
+3
+Partner's Inst. for Sch. K-1 (Form 1065) (2025)
+
+
+===== i1065sk1 (2025) page 8 of 36, in reading order =====
+At-Risk Limitations
+Section 465 provides rules that limit the deduction of certain losses and deductions. These rules apply to partners who are individuals, estates, trusts, and certain closely held C corporations. Generally, if you have (a) a loss or other deduction from any activity carried on as a trade or business or for the production of income by the partnership, and (b) amounts in the activity for which you aren’t at risk, you’ll have to complete Form 6198, At-Risk Limitations, to figure your allowable loss for the activity.
+The at-risk rules generally limit the amount of loss and other deductions that you can claim to the amount you could actually lose in the activity. These losses and deductions include a loss on the disposition of assets and the section 179 expense deduction. However, if you acquired your partnership interest before 1987, the at-risk rules don’t apply to losses from an activity of holding real property placed in service before 1987 by the partnership. The activity of holding mineral property doesn’t qualify for this exception. The partnership should identify on a statement attached to Schedule K-1 any losses that aren’t subject to the at-risk limitations.
+Generally, you aren’t at risk for amounts such as the following. • Nonrecourse loans used to finance the activity, to acquire property used in the activity, or to acquire your interest in the activity that aren’t secured by your own property (other than the property used in the activity). See the instructions for item K1, later, for the exception for qualified nonrecourse financing secured by real property. • Cash, property, or borrowed amounts used in the activity (or contributed to the activity, or used to acquire your interest in the activity) that are protected against loss by a guarantee, a stop-loss agreement, or other similar arrangement (excluding casualty insurance and insurance against tort liability). • Amounts borrowed for use in the activity from a person who has an interest in the activity, other than as a creditor, or who is related, under section 465(b) (3), to a person (other than you) having such an interest.
+You should get a separate statement of income, expenses, and other items for each activity from the partnership.
+Note: Box 22 of Schedule K-1, Part III, will be checked when a statement is attached.
+Passive Activity Limitations
+Section 469 provides rules that limit the deduction of certain losses and credits. These rules apply to partners who: • Are individuals, estates, trusts, closely held C corporations, or personal service corporations; and • Have a passive activity loss or credit for the tax year.
+Generally, passive activities include the following.
+• Trade or business activities in which you didn’t
+materially participate.
+• Activities that meet the definition of rental activities
+under Temporary Regulations section 1.469-1T(e)(3) and Regulations section 1.469-1(e)(3).
+Passive activities don’t include the following.
+1. Trade or business activities in which you materially participated.
+2. Rental real estate activities in which you materially participated if you were a real estate professional for the tax year. If you’re a real estate professional, in determining whether you materially participated in a rental real estate activity, each interest in rental real estate is a separate activity, unless you elect to treat all interests in rental real estate as one activity. For details on making this election, see the Instructions for Schedule E (Form 1040), Supplemental Income and Loss. You were a real estate professional only if you met both of the following conditions.
+a. More than half of the personal services you performed in trades or businesses were performed in real property trades or businesses in which you materially participated.
+b. You performed more than 750 hours of services in real property trades or businesses in which you materially participated.
+Tip: For a closely held C corporation (defined in section 465(a)(1)(B)), the above conditions are treated as met if more than 50% of the corporation’s gross receipts were from real property trades or businesses in which the corporation materially participated. If you’re married filing jointly, either you or your spouse must separately meet both (a) and (b) of the above conditions, without taking into account services performed by the other spouse. A real property trade or business is any real property development, redevelopment, construction, reconstruction, acquisition, conversion, rental, operation, management, leasing, or brokerage trade or business. Services you performed as an employee aren’t treated as performed in a real property trade or business unless you owned more than 5% of the stock (or more than 5% of the capital or profits interest) in the employer.
+3. Working interests in oil or gas wells if you were a general partner.
+4. The rental of a dwelling unit any partner used for personal purposes during the year for more than the greater of 14 days or 10% of the number of days that the residence was rented at fair rental value.
+5. Activities of trading personal property for the account of owners of interests in the activities.
+If you’re an individual, an estate, or a trust, and you have a passive activity loss or credit, use Form 8582, Passive Activity Loss Limitations, to figure your allowable passive losses; and Form 8582-CR, Passive Activity Credit Limitations, to figure your allowable passive credits. For a corporation, use Form 8810, Corporate Passive Activity Loss and Credit Limitations. See the instructions for these forms for details.
+8
+Partner's Inst. for Sch. K-1 (Form 1065) (2025)
+
+
+===== i1065sk1 (2025) page 9 of 36, in reading order =====
+If the partnership had more than one activity, it’ll attach a statement to your Schedule K-1 that identifies each activity (trade or business activity, rental real estate activity, rental activity other than rental real estate, and other activity) and specifies the income (loss), deductions, and credits from each activity.
+Note: Box 23 of Schedule K-1, Part III, will be checked when a statement is attached.
+Material participation. You must determine if you materially participated (a) in each trade or business activity held through the partnership, and (b) if you were a real estate professional (defined earlier) in each rental real estate activity held through the partnership. All determinations of material participation are based on your participation during the partnership’s tax year. Material participation standards for partners who are individuals are listed below. Special rules apply to certain retired or disabled farmers and to the surviving spouses of farmers. See the Instructions for Form 8582 for details. Corporations should refer to the Instructions for Form 8810 for the material participation standards that apply to them. Individuals (other than limited partners). If you’re an individual (either a general partner or a limited partner who owned a general partnership interest at all times during the tax year), you materially participated in an activity only if one or more of the following apply.
+1. You participated in the activity for more than 500 hours during the tax year.
+2. Your participation in the activity for the tax year constituted substantially all the participation in the activity of all individuals (including individuals who aren’t owners of interests in the activity).
+3. You participated in the activity for more than 100 hours during the tax year, and your participation in the activity for the tax year wasn’t less than the participation in the activity of any other individual (including individuals who weren’t owners of interests in the activity) for the tax year.
+4. The activity was a significant participation activity for the tax year, and you participated in all significant participation activities (including activities outside the partnership) during the year for more than 500 hours. A significant participation activity is any trade or business activity in which you participated for more than 100 hours during the year and in which you didn’t materially participate under any of the material participation tests (other than this test).
+5. You materially participated in the activity for any 5 tax years (whether or not consecutive) during the 10 tax years that immediately precede the tax year.
+6. The activity was a personal service activity and you materially participated in the activity for any 3 tax years (whether or not consecutive) preceding the tax year. A personal service activity involves the performance of personal services in the field of health, law, engineering, architecture, accounting, actuarial science, performing arts, or consulting, or
+any other trade or business in which capital isn’t a material income-producing factor.
+7. Based on all the facts and circumstances, you participated in the activity on a regular, continuous, and substantial basis during the tax year.
+Limited partners. If you’re a limited partner, you must meet item 1, 5, or 6 above to qualify as having materially participated. Work counted toward material participation. Generally, any work that you or your spouse does in connection with an activity held through a partnership (where you own your partnership interest at the time the work is done) is counted toward material participation. However, work in connection with the activity isn’t counted toward material participation if either of the following applies.
+1. The work isn’t the type of work that owners of the activity would usually do and one of the principal purposes of the work that you or your spouse does is to avoid the passive loss or credit limitations.
+2. You do the work in your capacity as an investor and you aren’t directly involved in the day-to-day operations of the activity. Examples of work done as an investor that would not count toward material participation include:
+a. Studying and reviewing financial statements or reports on operations of the activity,
+b. Preparing or compiling summaries or analyses of the finances or operations of the activity for your own use, and
+c. Monitoring the finances or operations of the activity in a non-managerial capacity.
+Effect of determination. Income (loss), deductions, and credits from an activity are nonpassive if you determine that: • You materially participated in a trade or business activity of the partnership, or • You were a real estate professional (defined earlier) and materially participated in a rental real estate activity of the partnership.
+If you determine that you didn’t materially participate in a trade or business activity of the partnership or if you have income (loss), deductions, or credits from a rental activity of the partnership (other than a rental real estate activity in which you materially participated as a real estate professional), the amounts from that activity are passive. Report passive income (losses), deductions, and credits as follows. • If you have an overall gain (the excess of income over deductions and losses, including any prior-year unallowed loss) from a passive activity, report the income, deductions, and losses from the activity as indicated in these instructions. • If you have an overall loss (the excess of deductions and losses, including any prior-year unallowed loss, over income) or credits from a passive activity, report the income, deductions, losses, and credits from all passive activities using the Instructions for Form 8582 or the Instructions for Form 8582-CR (or Form 8810)
+9
+Partner's Inst. for Sch. K-1 (Form 1065) (2025)
+
+
+===== i1065sk1 (2025) page 10 of 36, in reading order =====
+to see if your deductions, losses, and credits are limited under the passive activity rules.
+Publicly traded partnerships (PTPs). The passive activity limitations are applied separately for items (other than the low-income housing credit and the rehabilitation credit) from each PTP. Thus, a net passive loss from a PTP may not be deducted from other passive income. Instead, a passive loss from a PTP is suspended and carried forward to be applied against passive income from the same PTP in later years. See item 4, later, regarding a partner’s disposal of the partner’s entire interest in the PTP. If you have an overall gain from a PTP, the net gain is nonpassive income. In addition, the nonpassive income is included in investment income to figure your investment interest expense deduction. Don’t report passive income, gains, or losses from a PTP on Form 8582. Instead, use the following rules to figure and report on the proper form or schedule your income, gains, and losses from passive activities that you held through each PTP you owned during the tax year.
+1. Combine any current-year income, gains, and losses, and any prior-year unallowed losses to see if you have an overall gain or loss from the PTP. Include only the same types of income and losses you would include in your net income or loss from a non-PTP passive activity. See Pub. 925, Passive Activity and At-Risk Rules, for more details.
+2. If you have an overall gain, the net gain portion (total gain minus total losses) is nonpassive income. On the form or schedule you normally use, report the net gain portion as nonpassive income and the remaining income and the total losses as passive income and loss. To the left of the entry space, enter “From PTP.” It’s important to identify the nonpassive income because the nonpassive portion is included in modified adjusted gross income (MAGI) for purposes of figuring on Form 8582 the special allowance for active participation in a non-PTP rental real estate activity. In addition, the nonpassive income is included in investment income when figuring your investment interest expense deduction on Form 4952, Investment Interest Expense Deduction.
+Example. If you have Schedule E (Form 1040) income of $8,000, and a Form 4797, Sales of Business Property, prior-year unallowed loss of $3,500 from the passive activities of a particular PTP, you have a $4,500 overall gain ($8,000 − $3,500). On Schedule E (Form 1040), line 28, report the $4,500 net gain as nonpassive income in column (k). In column (h), report the remaining Schedule E (Form 1040) gain of $3,500 ($8,000 − $4,500). On the appropriate line of Form 4797, report the prior-year unallowed loss of $3,500. Be sure to enter “From PTP” to the left of each entry space.
+3. If you have an overall loss (but didn’t dispose of your entire interest in the PTP to an unrelated person in a fully taxable transaction during the year), the losses are allowed to the extent of the income, and the excess loss is carried forward to use in a future year
+when you have income to offset it. Report as a passive loss on the schedule or form you normally use the portion of the loss equal to the income. Report the income as passive income on the form or schedule you normally use.
+Example. You have a Schedule E (Form 1040) loss of $12,000 (current-year losses plus prior-year unallowed losses) and a Form 4797 gain of $7,200. Report the $7,200 gain on the appropriate line of Form 4797. On Schedule E (Form 1040), line 28, report $7,200 of the losses as a passive loss in column (g). Carry forward the unallowed loss of $4,800 ($12,000 − $7,200). If you have unallowed losses from more than one activity of the PTP or from the same activity of the PTP that must be reported on different forms, you must allocate the unallowed losses on a pro rata basis to figure the amount allowed from each activity or on each form.
+Tip: To allocate and keep a record of the unallowed losses, use Form 8582, Parts VII, VIII, and IX. List each activity of the PTP in Part VII. Enter the overall loss from each activity in column (a). Complete column (b) of Part VII according to its instructions. Multiply the total unallowed loss from the PTP by each ratio in column (b) and enter the result in column (c). Then, complete Part VIII if all the loss from the same activity is to be reported on one form or schedule. Use Part IX instead of Part VIII if you have more than one loss to be reported on different forms or schedules for the same activity. Enter the net loss plus any prior-year unallowed losses in column (a) of Part VIII (or Part IX, if applicable). The losses in column (c) of Part VIII (column (e) of Part IX) are the allowed losses to report on the forms or schedules. Report both these losses and any income from the PTP on the forms and schedules you normally use.
+4. If you have an overall loss and you disposed of your entire interest in the PTP to an unrelated person in a fully taxable transaction during the year, your losses (including prior-year unallowed losses) allocable to the activity for the year aren’t limited by the passive loss rules. A fully taxable transaction is one in which you recognize all your realized gain or loss. Report the income and losses on the forms and schedules you normally use.
+Tip: For rules on the disposition of an entire interest reported using the installment method, see the Instructions for Form 8582.
+Special allowance for a rental real estate activity. If you actively participated in a rental real estate activity, you may be able to deduct up to $25,000 of the loss from the activity from nonpassive income. This special allowance is an exception to the general rule disallowing losses in excess of income from passive activities. The special allowance isn’t available if you were married, file a separate return for the year, and didn’t live apart from your spouse at all times during the year. Only individuals, qualifying estates, and qualifying revocable trusts that made a section 645 election can
+10
+Partner's Inst. for Sch. K-1 (Form 1065) (2025)
+
+
+===== i1065sk1 (2025) page 11 of 36, in reading order =====
+actively participate in a rental real estate activity. Estates (other than qualifying estates), trusts (other than qualifying revocable trusts that made a section 645 election), and corporations can’t actively participate. Limited partners can’t actively participate unless future regulations provide an exception. You aren’t considered to actively participate in a rental real estate activity if, at any time during the tax year, your interest (including your spouse’s interest) in the activity was less than 10% (by value) of all interests in the activity. Active participation is a less stringent requirement than material participation. You may be treated as actively participating if you participated, for example, in making management decisions or arranging for others to provide services (such as repairs) in a significant and bona fide sense. Management decisions that can count as active participation include approving new tenants, deciding rental terms, approving capital or repair expenditures, and other similar decisions. An estate is a qualifying estate if the decedent would have satisfied the active participation requirement for the activity for the tax year the decedent died. A qualifying estate is treated as actively participating for tax years ending less than 2 years after the date of the decedent’s death. Modified adjusted gross income (MAGI) limitation. The maximum special allowance that single individuals and married individuals filing a joint return can qualify for is $25,000. The maximum is $12,500 for married individuals who file separate returns and who lived apart at all times during the year. The maximum special allowance for which an estate can qualify is $25,000 reduced by the special allowance for which the surviving spouse qualifies. If your MAGI is $100,000 or less ($50,000 or less if married filing separately), your loss is deductible up to the maximum special allowance referred to in the preceding paragraph. If your MAGI is more than $100,000 (more than $50,000 if married filing separately), the special allowance is limited to 50% of the difference between $150,000 ($75,000 if married filing separately) and your MAGI. When MAGI is $150,000 or more ($75,000 or more if married filing separately), there is no special allowance. MAGI. For a definition of MAGI, see Special $25,000 allowance in Pub. 925. Also see Line 6 in the Instructions for Form 8582.
+Special rules for certain other activities. If you have net income (loss), deductions, or credits from any activity to which special rules apply, the partnership will identify the activity and all amounts relating to it on Schedule K-1 or on an attached statement. If you have net income subject to recharacterization under Temporary Regulations section 1.469-2T(f) and Regulations sections 1.469-2(f)(5) and (6), report such amounts according to the Instructions for Form 8582 (or Form 8810). If you have net income (loss), deductions, or credits from any of the following activities, treat such amounts as nonpassive and report them as indicated in these instructions.
+1. Working interests in oil and gas wells if you’re a general partner.
+2. The rental of a dwelling unit any partner used for personal purposes during the year for more than the greater of 14 days or 10% of the number of days that the residence was rented at fair rental value.
+3. Trading personal property for the account of owners of interests in the activity.
+Self-charged interest. The partnership will report any self-charged interest income or expense that resulted from loans between you and the partnership (or between the partnership and another partnership or S corporation if both entities have the same owners with the same proportional ownership interest in each entity). If there was more than one activity, the partnership will provide a statement allocating the interest income or expense with respect to each activity. The self-charged interest rules don’t apply to your partnership interest if the partnership made an election under Regulations section 1.469-7(g) to avoid the application of these rules. See the Instructions for Form 8582 for details.
+Excess Business Loss
+Your distributive share of losses attributable to all of the partnership’s trades or businesses may be limited under section 461(l). See Form 461, Limitation on Business Losses, and its instructions for more information.
+Specific Instructions
+Part I. Information About the Partnership
+Item D
+If the box in item D is checked, you’re a partner in a PTP and must follow the rules discussed earlier under Publicly traded partnerships.
+Part II. Information About the Partner
+Item E
+If the partner is an individual, the partnership will enter the partner’s SSN or individual taxpayer identification number (ITIN). For all other partners, the partnership will enter the partner’s employer identification number (EIN). In the case of a disregarded entity (DE), the partnership will enter the TIN of the beneficial owner of the DE in item E and the beneficial owner’s address in item F.
+If the partner is an IRA, the partnership will enter the identifying number of the custodian of the IRA.
+For your protection, this form may show only the last four digits of the TIN in items E and H2, as noted under Purpose of Schedule K-1, earlier. However, the partnership has reported your complete identification number to the IRS.
+Item H2
+If the partner is a DE, such as a single-member LLC that didn’t elect to be treated as a corporation, the partnership
+11
+Partner's Inst. for Sch. K-1 (Form 1065) (2025)
+
+
+===== i1065sk1 (2025) page 13 of 36, in reading order =====
+record of the adjusted tax basis in your partnership interest as determined under the principles and provisions of subchapter K, including, for example, those under sections 705, 722, 733, and 742. Regulations section 1.705-1(a)(1) provides that a partner is required to determine the adjusted basis of its interest in a partnership when necessary to determine its tax liability or that of any other person. For example, a determination is required in ascertaining the extent to which a partner’s share of loss is allowed, when there is a sale or exchange of all or part of a partnership interest, and when a partner’s entire partnership interest is liquidated. The adjusted basis of a partner’s interest in a partnership is determined without regard to any amount shown in the partnership books as the partner’s capital, equity, or similar account.
+Item M
+If you’ve contributed property with a built-in gain or loss during the tax year, the partnership will check “Yes.” Also, the partnership will attach a statement showing the property contributed, the date of the contribution, and the amount of any built-in gain or loss. A built-in gain or loss is the difference between the FMV of the property and your adjusted basis in the property at the time it was contributed to the partnership. If you contributed more than 10 properties on a single date during the tax year, the statement may instead show the number of properties contributed on that date, the total amount of built-in gain, and the total amount of built-in loss.
+The partnership is providing this for your information. Contributions of property with a built-in gain or loss could affect a partner’s tax liability (in matters concerning precontribution gain or loss, and distributions subject to section 737) and may also affect how the partnership allocated certain items on your Schedule K-1. For information on precontribution gain or loss, see the instructions for box 20, code W. For information on distributions subject to section 737, see the instructions for box 19, code B.
+Item N
+If you’re allocated a share of section 704(c) gain or loss, the partnership will report your net unrecognized section 704(c) gain or loss both at the beginning and at the end of the partnership’s tax year in item N. The partnership can use any reasonable method in reporting net unrecognized section 704(c) built-in gain or loss to you. You’ll be allocated unrecognized section 704(c) gain or loss if: • You contributed property with FMV in excess of adjusted tax basis (built-in gain property); • You contributed property with FMV less than adjusted tax basis (built-in loss property); or • The partnership elected, under certain circumstances, to revalue property (book-up or book-down) on its books to reflect changes in the FMV of such property. These revaluations are sometimes referred to as “reverse section 704(c) allocations.”
+The partnership is providing this for your information. If the partnership disposes of the property or there are special allocations due to depreciation, depletion, or amortization, the partnership will report these items on other parts of Schedule K-1.
+Note: Although the partnership is reporting the beginning and ending balances on an aggregate net basis, it’s generally required to keep records of this information on a property-by-property basis.
+Part III. Partner’s Share of Current Year Income, Deductions, Credits, and Other Items
+The amounts shown in boxes 1 through 21 reflect your share of income, loss, deductions, credits, and other items from partnership business or rental activities without reference to limitations on losses or adjustments that may be required of you because of:
+1. The adjusted basis of your partnership interest,
+2. The amount for which you’re at risk,
+3. The passive activity limitations, and
+4. The excess business loss limitations.
+For information on these provisions, see Limitations on Losses, Deductions, and Credits, earlier.
+Other limitations may apply to specific deductions (for example, the section 179 expense deduction). Generally, specific limitations apply before the at-risk, passive loss, and excess business loss limitations.
+If you’re an individual and the passive activity rules don’t apply to the amounts shown on your Schedule K-1, take the amounts shown and enter them on the appropriate lines of your tax return. If the passive activity rules do apply, report the amounts shown as indicated in these instructions.
+If you aren’t an individual, report the amounts in each box as instructed on your tax return.
+If you file your tax return on a calendar-year basis, but your partnership files a return for a fiscal year, report the amounts on your tax return for the year in which the partnership’s fiscal year ends. For example, if the partnership’s tax year ends in February 2026, report the amounts on your 2026 tax return.
+If you have losses, deductions, or credits from a prior year that weren’t deductible or usable because of certain limitations, such as the basis limitations or the at-risk limitations, take them into account in determining your net income, loss, or credits for this year. However, except for passive activity losses and credits, don’t combine the prior-year amounts with any amounts shown on this Schedule K-1 to get a net figure to report on any supporting schedules, statements, or forms attached to your return. Instead, report the amounts on the attached schedule, statement, or form on a year-by-year basis. Section 743(b) adjustments. If the partnership reports a section 743(b) adjustment to partnership items, report these adjustments as separate items on Form 1040 or 1040-SR in accordance with the reporting instructions for the partnership item being adjusted. A section 743(b) adjustment increases or decreases your share of income, deduction, gain, or loss for a partnership item. For example, if the partnership reports a section 743(b) adjustment to depreciation for property used in its trade or
+13
+Partner's Inst. for Sch. K-1 (Form 1065) (2025)
+
+
+===== i1065sk1 (2025) page 14 of 36, in reading order =====
+business, report the adjustment on Schedule E (Form 1040), line 28, in accordance with the instructions for box 1 of Schedule K-1.
+Tip: If you’re required to file Schedule E (Form 1040) and receive a Schedule K-1 from multiple partnerships, report items from each partnership’s Schedule K-1 on a separate line 28 of Schedule E.
+Codes. In box 11, boxes 13 through 15, and boxes 17 through 20, the partnership will identify each item by entering a code in the column to the left of the dollar amount entry space. These codes are identified under List of Codes for Schedule K-1 (Form 1065) at the end of these instructions.
+Attached statements. The partnership will enter an asterisk (*) after the code, if any, in the column to the left of the dollar amount entry space for each item for which it has attached a statement providing additional information. For those informational items that can’t be reported as a single dollar amount, the partnership will enter an asterisk (*) in the left column and enter “STMT” in the dollar amount entry space to indicate the information is provided on an attached statement.
+Income (Loss)
+Box 1. Ordinary Business Income (Loss)
+The amount reported in box 1 is your share of the ordinary income (loss) from trade or business activities of the partnership. Generally, where you report this amount on Form 1040 or 1040-SR depends on whether the amount is from an activity that’s a passive activity to you. If you’re an individual partner filing a 2025 Form 1040 or 1040-SR, find your situation below and report your box 1 income (loss) as instructed, after applying the basis and at-risk limitations on losses. If the partnership had more than one trade or business activity, it will attach a statement identifying the income or loss from each activity.
+1. Report box 1 income (loss) from partnership trade or business activities in which you materially participated in column (i) or (k) of Schedule E (Form 1040), line 28.
+2. Report box 1 income (loss) from partnership trade or business activities in which you didn’t materially participate, as follows.
+a. If income is reported in box 1, report the income in column (h) of Schedule E (Form 1040), line 28. However, if the box in item D is checked, report the income following the rules for PTPs under Publicly traded partnerships, earlier.
+b. If a loss is reported in box 1, follow the Instructions for Form 8582 to figure how much of the loss can be reported in column (g) of Schedule E (Form 1040), line 28. However, if the box in item D is checked, report the loss following the rules for PTPs under Publicly traded partnerships, earlier.
+Box 2. Net Rental Real Estate Income (Loss)
+Generally, the income (loss) reported in box 2 is a passive activity amount for all partners. However, the income
+(loss) in box 2 isn’t from a passive activity if you were a real estate professional (defined earlier) and you materially participated in the activity. If the partnership had more than one rental real estate activity, it’ll attach a statement identifying the income or loss from each activity.
+If you’re filing a 2025 Form 1040 or 1040-SR, use the following instructions to determine where to report a box 2 amount.
+1. If you have a loss from a passive activity in box 2 and you meet all the following conditions, report the loss in column (g) of Schedule E (Form 1040), line 28.
+a. You actively participated in the partnership rental real estate activities. See Special allowance for a rental real estate activity, earlier.
+b. Rental real estate activities with active participation were your only passive activities.
+c. You have no prior-year unallowed losses from these activities.
+d. Your total loss from the rental real estate activities wasn’t more than $25,000 (not more than $12,500 if married filing separately and you lived apart from your spouse all year).
+e. If you’re a married person filing separately, you lived apart from your spouse all year.
+f. You have no current- or prior-year unallowed credits from a passive activity.
+g. Your MAGI wasn’t more than $100,000 (not more than $50,000 if married filing separately and you lived apart from your spouse all year).
+h. Your interest in the rental real estate activity wasn’t held as a limited partner.
+2. If you have a loss from a passive activity in box 2 and you don’t meet all the conditions in (1) above, follow the Instructions for Form 8582 to figure how much of the loss you can report in column (g) of Schedule E (Form 1040), line 28. However, if the box in item D is checked, report the loss following the rules for PTPs under Publicly traded partnerships, earlier.
+3. If you were a real estate professional and you materially participated in the activity, report box 2 income (loss) in column (i) or (k) of Schedule E (Form 1040), line 28.
+4. If you have income from a passive activity in box 2, report the income in column (h) of Schedule E (Form 1040), line 28. However, if the box in item D is checked, report the income following the rules for PTPs under Publicly traded partnerships, earlier.
+Box 3. Other Net Rental Income (Loss)
+The amount in box 3 is a passive activity amount for all partners. If the partnership had more than one rental activity, it’ll attach a statement identifying the income or loss from each activity. Report the income or loss as follows. • If box 3 is a loss, follow the Instructions for Form 8582 to figure how much of the loss can be reported in column (g) of Schedule E (Form 1040), line 28.
+14
+Partner's Inst. for Sch. K-1 (Form 1065) (2025)
+
+
+===== i1065sk1 (2025) page 15 of 36, in reading order =====
+However, if the box in item D is checked, report the loss following the rules for PTPs under Publicly traded partnerships, earlier. • If income is reported in box 3, report the income in column (h) of Schedule E (Form 1040), line 28. However, if the box in item D is checked, report the income following the rules for PTPs under Publicly traded partnerships, earlier.
+Box 4a. Guaranteed Payments for Services
+Guaranteed payments are payments made by a partnership to a partner that are determined without regard to the partnership’s income. Generally, amounts on this line aren’t passive income, and you should report them in column (k) of Schedule E (Form 1040), line 28 (for example, guaranteed payments for personal services).
+Box 4b. Guaranteed Payments for Capital
+These are guaranteed payments other than for services, such as for the use of capital or attributable to section 736(a)(2) payments for unrealized receivables or goodwill. Amounts on this line should be reported in column (k) of Schedule E (Form 1040), line 28 (for example, guaranteed payments for capital).
+Box 4c. Total Guaranteed Payments
+Amounts on this line include total guaranteed payments paid to you by the partnership.
+Portfolio Income
+Portfolio income or loss (shown in boxes 5 through 9b and in box 11, code A) isn’t subject to the passive activity limitations. Portfolio income includes income (not derived in the ordinary course of a trade or business) from interest, ordinary dividends, annuities or royalties, and gain or loss on the sale of property that produces such income or is held for investment.
+Box 5. Interest Income
+Report interest income on Form 1040 or 1040-SR, line 2b. If the amount of interest income included in box 5 includes interest from the credit for holders of clean renewable energy bonds, the partnership will attach a statement to Schedule K-1 showing your share of interest income from these credits. Because the basis of your interest in the partnership has been increased by your share of the interest income from these credits, you must reduce your basis by the same amount. See the line 4d instructions for the Worksheet for Adjusting the Basis of a Partner’s Interest in the Partnership.
+Box 6a. Ordinary Dividends
+Report ordinary dividends on Form 1040 or 1040-SR, line 3b.
+Some of the amounts reported in this box may be attributable to PTEP in annual PTEP accounts that you have with respect to a foreign corporation and are therefore excludable from your gross income. Don’t include the amount attributable to PTEP in your annual PTEP accounts on Form 1040 or 1040-SR, line 3b. Use Schedule K-3, Part V, to determine your share of distributions by foreign corporations to the partnership that
+are attributable to PTEP in your annual PTEP accounts with respect to the foreign corporations.
+Box 6b. Qualified Dividends
+Report any qualified dividends on Form 1040 or 1040-SR, line 3a.
+Some of the amounts reported in this box may be attributable to PTEP in annual PTEP accounts that you have with respect to a foreign corporation and are therefore excludable from your gross income. Don’t include the amount attributable to PTEP in your annual PTEP accounts on Form 1040 or 1040-SR, line 3a. Use Schedule K-3, Part V, to determine your share of distributions by foreign corporations to the partnership that are attributable to PTEP in your annual PTEP accounts with respect to the foreign corporations.
+Tip: Qualified dividends are excluded from investment income, but you may elect to include part or all of these amounts in investment income. See the instructions for Form 4952, line 4g, for important information on making this election.
+Caution: If you have any foreign source qualified dividends, see the Partner’s Instructions for Schedule K-3 for additional information.
+The partnership attached a statement to the Schedule K-1 identifying the dividends included in box 6a or 6b that are: • Eligible for the deduction for dividends received under section 243(a), (b), or (c); • Eligible for the deduction for dividends received under section 245; • Eligible for the deduction for dividends received under section 245A; and • Hybrid dividends as defined in section 245A(e)(4).
+Box 6c. Dividend Equivalents
+Dividend equivalents aren’t reported on Form 1040 or 1040-SR. This information is provided for persons that aren’t U.S. persons, who are generally required to treat dividend equivalents as U.S. source dividends, and domestic partnerships with partners who may need this information. The ordinary dividends amount in box 6a doesn’t include the amount of dividend equivalents.
+Box 7. Royalties
+Report royalties on Schedule E (Form 1040), line 4.
+Box 8. Net Short-Term Capital Gain (Loss)
+Report the net short-term capital gain (loss) on Schedule D (Form 1040), line 5.
+Box 9a. Net Long-Term Capital Gain (Loss)
+Report the net long-term capital gain (loss) on Schedule D (Form 1040), line 12.
+Caution: If you have any foreign source net long-term capital gain (loss), see the Partner’s Instructions for Schedule K-3 for additional information.
+Caution: The information reported in boxes 9b and 9c relates to collectibles (28%) gain (loss) and unrecaptured
+15
+Partner's Inst. for Sch. K-1 (Form 1065) (2025)
+
+
+===== i1065sk1 (2025) page 16 of 36, in reading order =====
+section 1250 gain flowing through the partnership. If you sold an interest in the partnership, separate amounts of collectibles (28%) gain and unrecaptured section 1250 gain may be reported in box 20, under codes AC and AD.
+Box 9b. Collectibles (28%) Gain (Loss)
+Report collectibles gain or loss on line 4 of the 28% Rate Gain Worksheet—Line 18 in the Instructions for Schedule D (Form 1040).
+Caution: If you have any foreign source collectibles (28%) gain (loss), see the Partner’s Instructions for Schedule K-3 for additional information.
+Box 9c. Unrecaptured Section 1250 Gain
+There are three types of unrecaptured section 1250 gain. Report your share of this unrecaptured gain on the Unrecaptured Section 1250 Gain Worksheet—Line 19 in the Instructions for Schedule D (Form 1040) as follows. • Report unrecaptured section 1250 gain from the sale or exchange of the partnership’s business assets on line 5. • Report unrecaptured section 1250 gain from the sale or exchange of an interest in a partnership on line 10. • Report unrecaptured section 1250 gain from an estate, trust, regulated investment company (RIC), or real estate investment trust (REIT) on line 11.
+If the partnership reports only unrecaptured section 1250 gain from the sale or exchange of its business assets, it’ll enter a dollar amount in box 9c. If it reports the other two types of unrecaptured gain, it’ll provide an attached statement that shows the amount for each type of unrecaptured section 1250 gain.
+Caution: If you have any foreign source unrecaptured section 1250 gain, see the Partner’s Instructions for Schedule K-3 for additional information.
+Box 10. Net Section 1231 Gain (Loss)
+The amount in box 10 is generally passive if it’s from a: • Rental activity, or • Trade or business activity in which you didn’t materially participate.
+However, an amount from a rental real estate activity isn’t from a passive activity if you were a real estate professional (defined earlier) and you materially participated in the activity.
+If the amount is either (a) a loss that isn’t from a passive activity or (b) a gain, report it in column (g) of Form 4797, line 2. Don’t complete columns (b) through (f) of Form 4797, line 2. Instead, enter “From Schedule K-1 (Form 1065)” across these columns.
+If the amount is a loss from a passive activity, see Passive Loss Limitations in the Instructions for Form 4797. Report the loss following the Instructions for Form 8582 to figure how much of the loss is allowed on Form 4797. However, if the box in item D of Schedule K-1 is checked, report the loss following the rules for PTPs under Publicly traded partnerships, earlier. If the partnership had net section 1231 gain (loss) from more than one activity, it’ll attach a statement that will identify the section 1231 gain (loss) from each activity.
+Caution: If you have any foreign source net section 1231 gain (loss), see the Partner’s Instructions for Schedule K-3 for additional information.
+Box 11. Other Income (Loss)
+Code A. Other portfolio income (loss). The partnership will report portfolio income other than interest, ordinary dividend, royalty, and capital gain (loss) income, and attach a statement to tell you what kind of portfolio income is reported. If the partnership held a residual interest in a real estate mortgage investment conduit (REMIC), it’ll report on the statement your share of REMIC taxable income (net loss) that you report in column (d) of Schedule E (Form 1040), line 38. The statement will also report your share of any excess inclusion that you report in column (c) of Schedule E (Form 1040), line 38, and your share of section 212 expenses that you report in column (e) of Schedule E (Form 1040), line 38.
+Code B. Involuntary conversions. This is your net gain (loss) from involuntary conversions due to casualty or theft. The partnership will give you a statement that shows the amounts to be reported in columns (b)(i), (b)(ii), and (c) of Form 4684, Casualties and Thefts, Part II, line 34. If there was a gain (loss) from a casualty or theft to property not used in a trade or business or for income-producing purposes, the partnership will provide you with the information you need to complete Form 4684.
+Code C. Section 1256 contracts and straddles. The partnership will report any net gain or loss from section 1256 contracts. Report this amount on Form 6781, Gains and Losses From Section 1256 Contracts and Straddles.
+Code D. Mining exploration costs recapture. The partnership will give you a statement that shows the information needed to recapture certain mining exploration costs (section 617). See the 2022 Pub. 535, Business Expenses, available at IRS.gov/pub/irs-prior/ p535--2022.pdf, for details.
+Code E. Cancellation of debt. Generally, this cancellation of debt (COD) amount is included in your gross income (Schedule 1 (Form 1040), line 8c). Under section 108(b)(5), you may elect to apply any portion of the COD amount excluded from gross income to the reduction of the basis of depreciable property. See Form 982, Reduction of Tax Attributes Due to Discharge of Indebtedness, for more details.
+Code F. Section 743(b) positive income adjustments. The partnership will use this code to report the net positive income adjustment resulting from all section 743(b) basis adjustments. The partnership will provide your section 743(b) adjustment net of cost recovery at year end by asset grouping in box 20, code U. See Section 743(b) adjustments, earlier.
+Codes G and H. Reserved for future use.
+Code I. Gain (loss) from disposition of oil, gas, geothermal, or other mineral properties (section 59(e)). The partnership will attach a statement that provides a description of the property; your share of the amount realized from the disposition; your share of the
+16
+Partner's Inst. for Sch. K-1 (Form 1065) (2025)
+
+
+===== i1065sk1 (2025) page 18 of 36, in reading order =====
+that reduces your share of the replacement QSB stock held by a partnership. The amount of gain that you must recognize is based on the amount of gain that you would recognize upon a sale of the distributed replacement QSB stock for its FMV on the date of the distribution, but not to exceed the amount you previously deferred under section 1045 with respect to the distributed replacement QSB stock. If the partnership distributed your share of replacement QSB stock to another partner, the partnership should give you (a) the name of the corporation that issued the replacement QSB stock, (b) the date the replacement QSB stock was distributed to another partner or partners, and (c) your share of the partnership’s adjusted basis and FMV of the replacement QSB stock on such date. For more information, see Regulations section 1.1045-1.
+Code O. Sale or exchange of QSB stock with section 1202 exclusion. The partnership will provide information on gain from the sale or exchange of QSB stock (as defined in the Instructions for Schedule D (Form 1065)) that’s eligible for a section 1202 exclusion. The partnership should give you (a) the name of the corporation that issued the QSB stock, (b) your share of the partnership’s adjusted basis and sales price of the QSB stock, and (c) the dates the QSB stock was bought and sold. Corporate partners aren’t eligible for the section 1202 exclusion. The following additional limitations apply at the partner level. • You must have held an interest in the partnership when the partnership acquired the QSB stock and at all times thereafter until the partnership disposed of the QSB stock. • Your share of the eligible section 1202 gain can’t exceed the amount that would have been allocated to you based on your interest in the partnership at the time the QSB stock was acquired.
+See the Instructions for Schedule D (Form 1040) and the Instructions for Form 8949 for details on how to report the gain and the amount of the allowable exclusion.
+Code P. Gain or loss on disposition of farm recapture property and other items to which section 1252 applies. The partnership will provide information on gains from the disposition of farm recapture property (see the instructions for Form 4797, Part III, line 27) and other items to which section 1252 applies.
+Code Q. Gain or loss on Fannie Mae or Freddie Mac qualified preferred stock. The partnership will provide information on gain or loss attributable to the sale or exchange of qualified preferred stock of the Federal National Mortgage Association (Fannie Mae) and the Federal Home Loan Mortgage Corporation (Freddie Mac). It will attach a statement with the amount of gain or loss attributable to the sale or exchange of the qualified preferred stock, the date the stock was acquired by the partnership, and the date the stock was sold or exchanged by the partnership. If the partner isn’t a financial institution, report the gain or loss on Schedule D (Form 1040), line 5 or 12, in accordance with the Instructions for Schedule D (Form 1040) and the Instructions for Form 8949. If a partner is a financial
+institution referred to in section 582(c)(2) or a depositary institution holding company (as defined in section 3(w)(1) of the Federal Deposit Insurance Act), report the gain or loss in accordance with the Instructions for Form 4797; and Rev. Proc. 2008-64, 2008-47 I.R.B. 1195.
+Code R. Specially allocated ordinary gain (loss). Report this amount on Form 4797, Part II, line 10.
+Code S. Non-portfolio capital gain (loss). The partnership will provide information on net short-term capital gain (loss) and net long-term capital gain (loss) from Schedule D (Form 1065) that aren’t portfolio income. An example is gain or loss from the disposition of nondepreciable personal property used in a trade or business activity of the partnership. Report total net short-term gain (loss) on Schedule D (Form 1040), line 5. Report the total net long-term gain (loss) on Schedule D (Form 1040), line 12.
+Codes T through X. Reserved for future use.
+Code ZZ. Other. Any other information you may need to file your tax return. Report loss items that are passive activity amounts to you following the Instructions for Form 8582. However, if the box in item D of Schedule K-1 is checked, report the loss following the rules for PTPs under Publicly traded partnerships, earlier.
+Deductions
+Box 12. Section 179 Deduction
+Use this amount, along with the total cost of section 179 property placed in service during the year from other sources, to complete Part I of Form 4562, Depreciation and Amortization. The partnership will report on an attached statement your allowable share of the cost of any qualified enterprise zone or qualified real property it placed in service during the tax year. Report the amount from Form 4562, Part I, line 12, allocable to a passive activity using the Instructions for Form 8582. If the amount isn’t a passive activity deduction, report it in column (j) of Schedule E (Form 1040), line 28. However, if the box in item D of Schedule K-1 is checked, report this amount following the rules for PTPs under Publicly traded partnerships, earlier.
+Box 13. Other Deductions
+Contributions. Codes A through G. The partnership will give you a statement that shows charitable contributions subject to the 100%, 60%, 50%, 30%, and 20% AGI limitations. For more details, see Pub. 526, Charitable Contributions, and the Instructions for Schedule A (Form 1040). If your contributions are subject to more than one of the AGI limitations, see Worksheet 2 in Pub. 526. Charitable contribution deductions aren’t taken into account in figuring your passive activity loss for the year. Don’t include them on Form 8582.
+Code A. Cash contributions (60%). Report this amount, subject to the 60% AGI limitation, on Schedule A (Form 1040), line 11.
+18
+Partner's Inst. for Sch. K-1 (Form 1065) (2025)
+
+
+===== i1065sk1 (2025) page 22 of 36, in reading order =====
+Code A. Net earnings (loss) from self-employment. If you’re a general partner, reduce this amount before entering it on Schedule SE (Form 1040) by any section 179 expense deduction claimed, unreimbursed partnership expenses claimed, and depletion claimed on oil and gas properties. Don’t reduce net earnings from self-employment by any separately stated deduction for health insurance expenses. If the amount in this box is a loss, enter only the deductible amount on Schedule SE (Form 1040). See Limitations on Losses, Deductions, and Credits, earlier. If your partnership is an options dealer or a commodities dealer, see section 1402(i). If your partnership is an investment club, see Rev. Rul. 75-525, 1975-2 C.B. 350.
+Code B. Gross farming or fishing income. If you’re an individual partner, enter the amount from this line, as an item of information, on Schedule E (Form 1040), line 42. Also use this amount to figure net earnings from self-employment under the farm optional method on Schedule SE (Form 1040), Part II.
+Code C. Gross nonfarm income. If you’re an individual partner, use this amount to figure net earnings from self-employment under the nonfarm optional method on Schedule SE (Form 1040), Part II.
+Box 15. Credits
+If you have credits that are passive activity credits to you, you must complete Form 8582-CR (or Form 8810 for corporations) in addition to the credit forms identified below. See Passive Activity Limitations, earlier, and the Instructions for Form 8582-CR (or Form 8810) for details.
+Tip: Generally, you aren’t required to complete the source credit form or attach it to Form 3800 if you’re a taxpayer that isn’t a partnership or S corporation, and your only source for a credit listed in Form 3800, Part III, is from a partnership, S corporation, estate, trust, or cooperative. (Instead, you can report this credit directly in Form 3800, Part III, and enter the EIN of the partnership in column (c) of Part III.) The following exceptions apply. • You’re claiming the investment credit (Form 3468) or the biodiesel, renewable diesel, or sustainable aviation fuels credit (Form 8864). • The taxpayer is an estate or trust and the source credit can be allocated to beneficiaries. For more details, see the instructions for box 13 of Schedule K-1 (Form 1041), Beneficiary’s Share of Income, Deductions, Credits, etc. • The taxpayer is a cooperative and the source credit can or must be allocated to patrons. For more details, see the instructions for Form 1120-C, U.S. Income Tax Return for Cooperative Associations, Schedule J, line 5c.
+Code A. Zero-emission nuclear power production credit. Report this amount on Form 7213, Nuclear Power Production Credit, Part II; or Form 3800, Part III, line 1u.
+Code B. Credit for production from advanced nuclear power facilities. Report this amount on Form 7213, Part I; or Form 3800, Part III, line 1cc.
+Codes C and D. Low-income housing credit. If section 42(j)(5) applies, the partnership will report your share of the low-income housing credit using code C. If section 42(j)(5) doesn’t apply, your share of the credit will be reported using code D. Any allowable low-income housing credit reported using code C or D is reported on Form 8586, line 4; or Form 3800, Part III, line 4d. Keep a separate record of the low-income housing credit from each separate source so that you can correctly figure any recapture of low-income housing credit that may result from the disposition of all or part of your partnership interest. For more information on recapture, see the instructions for Form 8611, Recapture of Low-Income Housing Credit.
+Code E. Qualified rehabilitation expenditures (rental real estate). The partnership will report your share of the qualified rehabilitation expenditures and other information you need to complete Form 3468 related to rental real estate activities using code E. Your share of qualified rehabilitation expenditures from property not related to rental real estate activities will be reported in box 20 using code D. See the Instructions for Form 3468 for details. If the partnership is reporting expenditures from more than one activity, the attached statement will separately identify the expenditures from each activity. Combine the expenditures (for Form 3468 reporting) from box 15, code E, and box 20, code D. The expenditures related to rental real estate activities (box 15, code E) are reported on Schedule K-1 separately from other qualified rehabilitation expenditures (box 20, code D) because they’re subject to different passive activity limitation rules. See the Instructions for Form 8582-CR for details.
+Code F. Other rental real estate credits. The partnership will identify the type of credit and any other information you need to figure these credits from rental real estate activities (other than the low-income housing credit and qualified rehabilitation expenditures). These credits may be limited by the passive activity limitations. If the credits are from more than one activity, the partnership will identify the credits from each activity on an attached statement. See Passive Activity Limitations, earlier, and the Instructions for Form 8582-CR for details.
+Code G. Other rental credits. The partnership will identify the type of credit and any other information you need to figure these rental credits. These credits may be limited by the passive activity limitations. If the credits are from more than one activity, the partnership will identify the credits from each activity on an attached statement. See Passive Activity Limitations, earlier, and the Instructions for Form 8582-CR for details.
+Code H. Undistributed capital gains credit. Code H represents taxes paid on undistributed capital gains by a RIC or REIT. Report these taxes on Schedule 3 (Form 1040), Part II, line 13a.
+Code I. Biofuel producer credit. Report this amount on Form 6478, Biofuel Producer Credit, line 3; or Form 3800, Part III, line 4c (see Tip, earlier).
+22
+Partner's Inst. for Sch. K-1 (Form 1065) (2025)
+
+
+===== i1065sk1 (2025) page 23 of 36, in reading order =====
+Code J. Work opportunity credit. Report this amount on Form 5884, Work Opportunity Credit, line 3; or Form 3800, Part III, line 4b (see Tip, earlier).
+Code K. Disabled access credit. Report this amount on Form 8826, Disabled Access Credit, line 7; or Form 3800, Part III, line 1e (see Tip, earlier).
+Code L. Empowerment zone employment credit. Report this amount on Form 8844, Empowerment Zone Employment Credit, line 3; or Form 3800, Part III, line 3 (see Tip, earlier).
+Code M. Credit for increasing research activities. Report this amount on Form 6765, Credit for Increasing Research Activities, line 29; or Form 3800, Part III (see Tip, earlier) as follows. • The partnership will provide information necessary to determine if it’s an eligible small business under section 38(c)(5)(A). If you and the partnership are eligible small businesses, report the credit on line 4i. For more information, see the Instructions for Form 3800. • All others, report the credit on line 1c.
+Code N. Credit for employer social security and Medicare taxes. Report this amount on Form 8846, Credit for Employer Social Security and Medicare Taxes Paid on Certain Employee Tips, line 5; or Form 3800, Part III, line 4f (see Tip, earlier).
+Code O. Backup withholding. This is your share of the credit for backup withholding on dividends, interest income, and other types of income. Include this amount in the total you enter on Form 1040 or 1040-SR, line 25c, and attach a copy of the Schedule K-1 to your tax return. Instead of attaching a copy of the Schedule K-1 to the tax return, you can include a statement with the return that provides the partnership’s name, address, EIN, and backup withholding amount.
+Other credits. Most credits identified by codes P through ZZ will be reported on Form 3800 (see Tip, earlier).
+Code P. Unused investment credit from the qualifying advanced coal project credit or qualifying gasification project credit allocated from cooperatives. Report this amount on Form 3468, Part II, line 6.
+Code Q. Unused investment credit from the qualifying advanced energy project credit allocated from cooperatives. Report this amount on Form 3468, Part III, line 2.
+Code R. Unused investment credit from the ad- vanced manufacturing investment credit allocated from cooperatives. Report this amount on Form 3468, Part IV, line 2.
+Code S. Unused investment credit from the clean electricity investment credit allocated from cooperatives. Report this amount on Form 3468, Part V, Section C, line 10.
+Code T. Unused investment credit from the energy credit allocated from cooperatives. Report this amount on Form 3468, Part VI, Section N, line 31.
+Code U. Unused investment credit from the rehabilitation credit allocated from cooperatives. Report this amount on Form 3468, Part VII, line 2.
+Code V. Advanced manufacturing production credit. Report this amount on Form 7207; or Form 3800, Part III, line 1b.
+Code W. Clean electricity production credit. Report this amount on Form 7211; or Form 3800, Part III, line 1gg.
+Code X. Clean fuel production credit. Report this amount on Form 7218; or Form 3800, Part III, line 1q.
+Code Y. Clean hydrogen production credit. Report this amount on Form 7210; or Form 3800, Part III, line 1g.
+Code Z. Orphan drug credit. Report this amount on Form 8820; or Form 3800, Part III, line 1h.
+Code AA. Enhanced oil recovery credit. Report this amount on Form 8830; or Form 3800, Part III, line 1t.
+Code AB. Renewable electricity production credit. Report this amount on Form 8835; or Form 3800, Part III, line 1f.
+Code AC. Biodiesel, renewable diesel, or sustainable aviation fuels credit. If this credit includes the small agri-biodiesel producer credit, the partnership will provide additional information on an attached statement. If no statement is attached, report this amount on Form 8864, line 10. If a statement is attached, see the instructions for Form 8864, line 10.
+Code AD. New markets credit. Report this amount on Form 8874; or Form 3800, Part III, line 1i.
+Code AE. Small employer pension plan startup costs credit and contributions credit. Report this amount on Form 8881, Part I; or Form 3800, Part III, line 1j.
+Code AF. Small employer auto-enrollment credit. Report this amount on Form 8881, Part II; or Form 3800, Part III, line 1dd.
+Code AG. Small employer military spouse participation credit. Report this amount on Form 8881, Part III; or Form 3800, Part III, line 1ee.
+Code AH. Credit for employer-provided childcare facilities and services. Report this amount on Form 8882; or Form 3800, Part III, line 1k.
+Code AI. Low sulfur diesel fuel production credit. Report this amount on Form 8896; or Form 3800, Part III, line 1m.
+Code AJ. Qualified railroad track maintenance credit. Report this amount on Form 8900; or Form 3800, Part III, line 4g.
+Code AK. Credit for oil and gas production from marginal wells. Report this amount on Form 8904; or Form 3800, Part III, line 1bb.
+Code AL. Distilled spirits credit. Report this amount on Form 8906; or Form 3800, Part III, line 1n.
+Code AM. Energy efficient home credit. Report this amount on Form 8908; or Form 3800, Part III, line 1p.
+Code AN. Reserved for future use.
+23
+Partner's Inst. for Sch. K-1 (Form 1065) (2025)
+
+
+===== i1065sk1 (2025) page 24 of 36, in reading order =====
+Code AO. Alternative fuel vehicle refueling property credit. Report this amount on Form 8911, Part I; or Form 3800, Part III, line 1s.
+Code AP. Clean renewable energy bond credit. Report this amount on Form 8912.
+Code AQ. New clean renewable energy bond credit. Report this amount on Form 8912.
+Code AR. Qualified energy conservation bond credit. Report this amount on Form 8912.
+Code AS. Qualified zone academy bond credit. Report this amount on Form 8912.
+Code AT. Qualified school construction bond credit. Report this amount on Form 8912.
+Code AU. Build America bond credit. Report this amount on Form 8912.
+Code AV. Credit for employer differential wage payments. Report this amount on Form 8932; or Form 3800, Part III, line 1w.
+Code AW. Carbon oxide sequestration credit. Report this amount on Form 8933, Part III, line 8; or Form 3800, Part III, line 1x.
+Code AX. Carbon oxide sequestration credit recapture. Report this amount on Form 8933, Part III, line 10.
+Code AY. New clean vehicle credit. Report this amount on Form 8936, Part II; or Form 3800, Part III, line 1y. For limitations on this credit that apply to some taxpayers, see New Clean Vehicle Certification and Other Requirements in the Instructions for Form 8936.
+Code AZ. Credit for qualified commercial clean vehicles. Report this amount on Form 8936, Part V; or Form 3800, Part III, line 1aa.
+Code BA. Credit for small employer health insurance premiums. Report this amount on Form 8941; or Form 3800, Part III, line 4h.
+Code BB. Employer credit for paid family and medical leave. Report this amount on Form 8994; or Form 3800, Part III, line 4j.
+Code BC. Eligible credits from transferor(s) under section 6418. Report this amount on Form 3800. See the instructions for Form 3800, Parts III and V, for additional information.
+Codes BD through BG. Reserved for future use.
+Code ZZ. Other. Any other information you may need to file your tax return. Section 6418 transfer election and retained section 48 credit. If the partnership has made an election under section 6418 with regard to a section 48 credit and is using code ZZ to report your share of the credit which was not transferred by the partnership, report this amount on Form 3800, Part III, line 4a. Section 6418 transfer election and retained section 48C credit. If the partnership has made an election under section 6418 with regard to a section 48C credit and is using code ZZ to report your share of the credit which was not transferred by the partnership, report this amount on Form 3800, Part III, line 1d.
+Section 6418 transfer election and retained section 48E credit. If the partnership has made an election under section 6418 with regard to a section 48E credit and is using code ZZ to report your share of the credit which was not transferred by the partnership, report this amount on Form 3800, Part III, line 1v.
+Box 16. International Transactions
+If the partnership checked the box, see the attached Schedule K-3 with respect to items of international tax relevance.
+If the partnership didn’t check the box, the partnership attached a statement to the Schedule K-1 (or issued a statement prior to furnishing the Schedule K-1) notifying the partner that the partner won’t receive Schedule K-3 from the partnership unless the partner requests the schedule.
+For additional information, see the Partner’s Instructions for Schedule K-3.
+Box 17. Alternative Minimum Tax (AMT) Items
+Use the information reported in box 17 (as well as your adjustments and tax preference items from other sources) to prepare your Form 6251; or Schedule I (Form 1041), Alternative Minimum Tax—Estates and Trusts.
+Code A. Post-1986 depreciation adjustment. This amount is your share of the partnership’s post-1986 depreciation adjustment. If you’re an individual partner, report this amount on Form 6251, Part I, line 2l.
+Code B. Adjusted gain or loss. This amount is your share of the partnership’s adjusted gain or loss. If you’re an individual partner, report this amount on Form 6251, Part I, line 2k.
+Code C. Depletion (other than oil & gas). This amount is your share of the partnership’s depletion adjustment. If you’re an individual partner, report this amount on Form 6251, Part I, line 2d.
+Codes D and E. Oil, gas, & geothermal proper- ties—gross income and deductions. The amounts reported on these lines include only the gross income (code D) from, and deductions (code E) allocable to, oil, gas, and geothermal properties included in box 1 of Schedule K-1. The partnership should have attached a statement that shows any income from or deductions allocable to such properties that are included in boxes 2 through 13, 18, and 20 of Schedule K-1. Use the amounts reported and the amounts on the attached statement to help you figure the net amount to enter on Form 6251, Part I, line 2t.
+Code F. Other AMT items. Enter the information on the statement attached by the partnership on the applicable lines of Form 6251, Form 4626, or Schedule I (Form 1041).
+24
+Partner's Inst. for Sch. K-1 (Form 1065) (2025)
+
+
+===== i1065sk1 (2025) page 25 of 36, in reading order =====
+Box 18. Tax-Exempt Income and Nondeductible Expenses
+Code A. Tax-exempt interest income. Report on your return, as an item of information, your share of the tax-exempt interest received or accrued by the partnership during the year. Individual partners include this amount on Form 1040 or 1040-SR, line 2a. Increase the adjusted basis of your interest in the partnership by this amount.
+Code B. Other tax-exempt income. Increase the adjusted basis of your interest in the partnership by the amount shown, but don’t include it in income on your tax return.
+Tip: The partnership will attach a statement for the amount included under code B that’s exempt by reason of section 892 and describe the nature of the income.
+Code C. Nondeductible expenses. The nondeductible expenses paid or incurred by the partnership aren’t deductible on your tax return. Decrease the adjusted basis of your interest in the partnership by this amount.
+Box 19. Distributions
+Code A. Cash and marketable securities other than for services. In general, code A is used to report the distributions the partnership made to you of money, that is, cash and certain marketable securities. Code A, however, doesn’t include deemed distributions of money under section 752(b); see Code D, later. Code A also doesn’t include distributions the partnership made to you for performing services. See the instructions later for codes F and G. For marketable securities that are treated as money, the partnership will use code A in box 19 to report its marketable securities at their FMVs on the date of distribution reduced (but not below zero) by the reduction amount in section 731(c)(3)(B). See section 731(c)(3) and Regulations section 1.731-2 for additional exceptions to treating marketable securities as money. The partnership will also attach a statement separately identifying the following. • The FMVs of the marketable securities when distributed minus the reduction amount (if any). • The partnership’s adjusted basis of those securities immediately before the distribution.
+Gain. To the extent the cash and the FMV of the securities (reduced by the reduction amount) received exceed the adjusted basis of your partnership interest immediately before the distribution, the excess is treated as gain from the sale or exchange of your partnership interest. Generally, this gain is treated as gain from the sale of a capital asset and should be reported on Form 8949 and the Schedule D for your return. However, if you receive cash or property in exchange for any part of a partnership interest, the amount of the distribution attributable to your share of the partnership’s unrealized receivables or inventory items results in ordinary income. See Regulations section 1.751-1(a) and Sale or Exchange of
+Partnership Interest, earlier. For more details, see Form 8308.
+Code B. Distribution subject to section 737. If you contributed section 704(c) built-in gain property to the partnership within the last 7 years and the partnership during the tax year distributed property other than the previously contributed built-in gain property to you (section 737 property), you may be required to recognize gain under section 737. This gain is in addition to any gain you recognized under section 731 on the distribution. When this occurs, the partnership will use code B in box 19 of Schedule K-1 to report the partnership’s adjusted basis of the section 737 property immediately before the property was distributed to you, taking into account any adjustments under section 732(d), 734(b), or 743(b), as applicable. The partnership will also attach a statement providing the information you need to figure the recognized gain under section 737. The partnership must provide the following information. • The FMV of the distributed property (other than money). • The amount of money received in the distribution. • The net precontribution gain of the partner.
+Using the information from the attached statement, complete the following worksheet to figure your recognized gain under section 737.
+Computation of Section 737 Gain
+1. Enter the FMV of the distributed property (other than money) . . . . . . . . . . . . . . 2. Enter your adjusted basis in the partnership immediately before the distribution. See Basis Limitations, earlier . . . . . . . . . . . . . . . 3. Enter the amount of money received in the distribution . . . . . . . . . . . . . . . . . . . 4. Subtract line 3 from line 2. If zero or less, enter -0- . . . . . . . . . . . . . . . . . . . . .
+$
+5. Subtract line 4 from line 1
+. . . . . . . . . .
+6. Enter your net precontribution gain
+. . . .
+7. Section 737 gain. Enter the lesser of the amount reported on line 5 or line 6 . . . . .
+The type of gain (section 1231 gain, capital gain, etc.) generated is determined by the type of gain you would have recognized if you sold the property rather than contributing it to the partnership. However, to the extent section 751(b) applies, the gain will be treated as ordinary income. Accordingly, report the amount from line 7, above, on Form 4797 or Form 8949 and the Schedule D of your tax return.
+Code C. Other property. Code C is used to report the partnership’s adjusted basis in property other than money immediately before the property was distributed to you, taking into account any adjustments under section 732(d), 734(b), or 743(b), as applicable. Code C, however, doesn’t include distributions of marketable securities reported under codes A and F, section 737 property reported under code B, and property reported under code G. In addition, the partnership should report the adjusted
+25
+Partner's Inst. for Sch. K-1 (Form 1065) (2025)
+
+
+===== i1065sk1 (2025) page 27 of 36, in reading order =====
+• The adjusted basis of your partnership interest
+reduced by any cash distributed in the same transaction and increased by any gain recognized on the distribution of the securities.
+If you received the securities in liquidation of your partnership interest, your basis in the marketable securities is equal to the adjusted basis of your partnership interest reduced by any cash distributed in the same transaction and increased by any gain recognized on the distribution of the securities.
+Codes B, C, and G. The following instructions explain the effects of a distribution of property reported using codes B, C, and G. The amounts reported using codes B, C, and G decrease the adjusted basis of your interest in the partnership by the amount of your basis in the distributed property. If you recognized gain under section 737 because of a distribution reported with code B, that will increase the adjusted basis of your partnership interest. Your basis in the distributed property (other than in liquidation of your interest) is the smaller of: • The partnership’s adjusted basis immediately before the distribution, taking into account any adjustments under section 732(d), 734(b), or 743(b), as applicable; or • The adjusted basis of your partnership interest reduced by any cash distributed in the same transaction.
+If you received the property in liquidation of your interest, your basis in the distributed property is equal to the adjusted basis of your partnership interest reduced by any cash distributed in the same transaction. Using the information provided by the partnership and your own records, complete a Form 7217 for each date on which you receive a liquidating or non-liquidating distribution of property from the partnership. Attach the Form(s) 7217 to your income tax return.
+Note: If you receive cash or property in exchange for any part of a partnership interest, the amount of the distribution attributable to your share of the partnership’s unrealized receivables or inventory items results in ordinary income. See Regulations section 1.751-1(a) and Sale or Exchange of Partnership Interest, earlier.
+Box 20. Other Information
+Code A. Investment income. Report this amount on Form 4952, Part II, line 4a.
+Code B. Investment expenses. Report this amount on Form 4952, Part II, line 5.
+Code C. Fuel tax credit information. The partnership will report the number of gallons of each fuel sold or used during the tax year for a nontaxable use qualifying for the credit for taxes paid on fuels, type of use, and the applicable credit per gallon. Use this information to complete Form 4136, Credit for Federal Tax Paid on Fuels.
+Code D. Qualified rehabilitation expenditures (other than rental real estate). The partnership will report your share of qualified rehabilitation expenditures and other information you need to complete Form 3468 for property
+not related to rental real estate activities in box 20 using code D. Your share of qualified rehabilitation expenditures related to rental real estate activities is reported in box 15 using code E. See the Instructions for Form 3468 for details. If the partnership is reporting expenditures from more than one activity, the attached statement will separately identify the expenditures from each activity. Combine the expenditures (for Form 3468 reporting) from box 15, code E, and box 20, code D. The expenditures related to rental real estate activities (box 15, code E) are reported on Schedule K-1 separately from other qualified rehabilitation expenditures (box 20, code D) because they’re subject to different passive activity limitation rules. See the Instructions for Form 8582-CR for details.
+Code E. Basis of energy property. If the partnership provides an attached statement for code E, use the information on the statement to complete the applicable energy credit on Form 3468, Part VI. See Part VI in the Instructions for Form 3468.
+Codes F and G. Recapture of low-income housing credit. A section 42(j)(5) partnership will report recapture of a low-income housing credit with code F. All other partnerships will report recapture of a low-income housing credit with code G. Keep a separate record of recapture from each of these sources so that you’ll be able to correctly figure any recapture of low-income housing credit that may result from the disposition of all or part of your partnership interest. For details, see Form 8611.
+Code H. Recapture of investment credit. The partnership will provide any information you need to figure your recapture tax on Form 4255, Certain Credit Recapture, Excessive Payments, and Penalties. See the Form 3468 you used to take the original credit for other information needed to complete Form 4255. You may also need Form 4255 if you disposed of more than one-third of your interest in a partnership.
+Code I. Recapture of other credits. On a statement attached to Schedule K-1, the partnership will report any information you need to figure the recapture of the new markets credit (see Form 8874; and Form 8874-B, Notice of Recapture Event for New Markets Credit); any credit for employer-provided childcare facilities and services (see Form 8882); the alternative motor vehicle credit (see section 30B(h)(8)); the alternative fuel vehicle refueling property credit (see section 30C(e)(5)); or the clean vehicle credit (see section 30D(f)(5)).
+Code J. Look-back interest—completed long-term contracts. The partnership will report any information you need to figure the interest due or to be refunded under the look-back method of section 460(b)(2) on certain long-term contracts. Use Form 8697, Interest Computation Under the Look-Back Method for Completed Long-Term Contracts, to report any such interest.
+Code K. Look-back interest—income forecast method. The partnership will report any information you need to figure the interest due or to be refunded under the look-back method of section 167(g)(2) for certain property placed in service after September 13, 1995, and depreciated under the income forecast method. Use Form
+27
+Partner's Inst. for Sch. K-1 (Form 1065) (2025)
+
+
+===== i1065sk1 (2025) page 29 of 36, in reading order =====
+Code Q. Section 1260(b) information. The partnership will report any information you need to figure the interest due under section 1260(b). If the partnership had gain from certain constructive ownership transactions, your tax liability must be increased by the interest charge on any deferral of gain recognition under section 1260(b). Report the interest on Schedule 2 (Form 1040), Part II, line 17z. Enter “1260(b)” and the amount of the interest in the space to the left of line 17z. See section 1260(b) for details, including how to figure the interest.
+Code R. Interest allocable to production expendi- tures. The partnership will report any information you need relating to interest you’re required to capitalize under section 263A for production expenditures. See Regulations sections 1.263A-8 through -15 for details.
+Code S. Capital construction fund (CCF) nonqualified withdrawals. The partnership will report your share of nonqualified withdrawals from a CCF. These withdrawals are taxed separately from your other gross income at the highest marginal ordinary income or capital gains tax rate. Attach a statement to your federal income tax return to show your computation of both the tax and interest for a nonqualified withdrawal. Include the tax and interest on Schedule 2 (Form 1040), Part II, line 17z. In the space to the left of line 17z, enter the amount of tax and interest and “CCF.” See Pub. 595 for details.
+Code T. Depletion information—oil and gas. This is your share of gross income from the property, your share of production for the tax year, and other information needed to figure your depletion deduction for oil and gas wells. The partnership should also allocate to you a share of the adjusted basis of each partnership oil or gas property. See the 2022 Pub. 535, available at IRS.gov/pub/irs-prior/p535--2022.pdf, for details on how to figure your depletion deduction.
+Code U. Section 743(b) basis adjustment. The partnership will provide your section 743(b) adjustment, net of cost recovery, by asset grouping. See Section 743(b) adjustments, earlier.
+Code V. Unrelated business taxable income. The partnership will report any information you need to figure unrelated business taxable income under section 512(a) (1) (but excluding any modifications required by section 512(b), paragraphs (8) through (15)) for a partner that’s a tax-exempt organization.
+Tip: A partner is required to notify the partnership of its tax-exempt status.
+Code W. Precontribution gain (loss). If the partnership distributed any property with precontribution gain or loss to any partner other than the contributing partner, and the date of the distribution was within 7 years of the date the property was contributed to the partnership, the contributing partner must recognize a gain or loss under section 704(c)(1)(B). If the partnership made such a distribution during its tax year, it’ll enter code W in box 20 of the contributing partner’s Schedule K-1 and attach a statement providing the amount of the partner’s precontribution gain (loss) and identifying the character of the gain or loss (for example, capital gain (loss) or section 1231 gain (loss)). Report the precontribution gain or loss
+on Form 8949 and/or Schedule D (Form 1040) or Form 4797 in accordance with the information provided by the partnership.
+Code X. Payment obligations including guarantees and deficit obligations (DROs). If a partnership has checked the box in item K3, this indicates that you or a person related to you has a payment obligation with respect to the partnership’s liabilities. The attached statement for box 20, code X, reflects the ending balance of each payment obligation that was included in the aggregate amount reported in box 20 under code X. For purposes of box 20, code X, a payment obligation is defined as an obligation under Regulations section 1.752-2(b)(1) that is recognized under Regulations sections 1.752-2(b)(3)(i)(A) and (B) (such as a recognized guarantee or an obligation to restore a deficit capital account upon liquidation), and a related person is defined as a related person as defined in Regulations section 1.752-4(b).
+Code Y. Net investment income (NII). The partnership may use code Y to report information you may need to determine your NIIT under section 1411 that isn’t reported elsewhere on Schedule K-1 or K-3. Code Y is used to report information not provided elsewhere on Schedule K-3 (or an attachment) regarding income from CFCs and passive foreign investment companies (PFICs) the stock of which is owned by the partnership. For CFCs and PFICs that you treat as qualified electing funds (QEFs), the information that’s relevant to you will depend on whether you, the partnership, or a lower-tier entity has made an election under Regulations section 1.1411-10(g) with respect to the CFC or QEF. For example, if the partnership made an election under Regulations section 1.1411-10(g) with respect to a CFC the stock of which is owned by the partnership, and the relevant income and deduction items derived from that CFC are reported elsewhere on the Schedule K-3, then you won’t need the information provided using code Y to complete your Form 8960. If you’re an individual who is a U.S. citizen or resident, or a domestic trust or estate, follow the Instructions for Form 8960 to figure and report your NII and AGI or MAGI. Corporate partners aren’t subject to the NIIT. See Regulations sections 1.1411-1 through -10 for details.
+Code Z. Section 199A information. Generally, you may be allowed a deduction of up to 20% of your net qualified business income (QBI) plus 20% of your qualified REIT dividends, also known as section 199A dividends, and qualified PTP income from your partnership. The partnership will provide the information you need to figure your deduction. Use one of these forms to figure your QBI deduction.
+1. Use Form 8995, Qualified Business Income Deduction Simplified Computation, if all of the following apply.
+a. You have QBI, section 199A dividends, or PTP income (defined below).
+b. Your 2025 taxable income before the QBI deduction is equal to or less than $197,300 ($394,600 if married filing jointly).
+29
+Partner's Inst. for Sch. K-1 (Form 1065) (2025)
+
+
+===== i1065sk1 (2025) page 30 of 36, in reading order =====
+c. You aren’t a patron in a specified agricultural or horticultural cooperative.
+2. Use Form 8995-A, Qualified Business Income Deduction, if you don’t meet all three of the above requirements.
+Use the information provided by your partnership to complete the appropriate form listed above. For definitions and more information, see the instructions for Form 8995 or 8995-A, as appropriate. QBI/qualified PTP items subject to partner-specific determinations. The amounts reported to you reflect your distributive share of items from the partnership’s trade(s), business(es), or aggregation(s), and may include items that aren’t includible in your calculation of the QBI deduction. When determining QBI or qualified PTP income, you must include only those items that are qualified items of income, gain, deduction, and loss included or allowed in determining taxable income for the tax year. To determine your QBI or your qualified PTP income amounts and for information on where to report them, see the instructions for Form 8995 or 8995-A, as appropriate. W-2 wages. The amounts reported reflect your distributive share of the partnership’s W-2 wages allocable to the QBI of each qualified trade, business, or aggregation. See the instructions for Form 8995 or 8995-A, as appropriate. Unadjusted basis immediately after acquisition (UBIA) of qualified property. The amounts reported reflect your distributive share of the partnership’s UBIA of qualified property of each qualified trade, business, or aggregation. See the instructions for Form 8995 or 8995-A, as applicable. Section 199A dividends. The amount reported reflects your distributive share of the partnership’s net section 199A dividends. See the instructions for Form 8995 or 8995-A, as applicable. Patrons of specified agricultural or horticultural cooperatives. If the partnership was a patron of an agricultural or horticultural cooperative (specified cooperative), you must use Form 8995-A to figure your QBI deduction. You must also complete Schedule D (Form 8995-A), Special Rules for Patrons of Agricultural or Horticultural Cooperatives, to determine your patron reduction. QBI items allocable to qualified payments from specified cooperatives subject to partner-specific determinations. The amounts reported to you reflect your distributive share of items from the partnership’s trade(s), business(es), or aggregation(s), and include items that may not be includible in your calculation of the QBI deduction and patron reduction. When determining QBI items allocable to qualified payments, you must include only qualified items that are included or allowed in determining taxable income for the tax year. To determine your QBI items allocable to qualified payments, see the Instructions for Form 8995-A. W-2 wages allocable to qualified payments from specified cooperatives. The amounts reported reflect your distributive share of the partnership’s W-2 wages allocable to the qualified payments of each qualified trade,
+business, or aggregation. See the Instructions for Form 8995-A. Section 199A(g) deduction from specified cooperatives. The amount reported reflects your distributive share of the partnership’s net section 199A(g) deduction. See the Instructions for Form 8995-A.
+Code AA. Section 704(c) information. The partnership will show the portion of income or deduction items allocated to you under section 704(c). These items are included elsewhere in other income or deduction items on Schedule K-1.
+Code AB. Section 751 gain (loss). This code is used to report the partner’s share of gain or loss on the sale of the partnership interest subject to taxation at ordinary income tax rates.
+Note: For foreign transferors, the information for code AB must also have been reported to you on Schedule K-3, Part XIII. See the Partner’s Instructions for Schedule K-3 (Form 1065).
+Caution: In addition to the information reported in box 20 for codes AC and AD, the partnership may separately report in boxes 9b and 9c the amount of collectibles (28%) gain (loss) and unrecaptured section 1250 gain flowing through the partnership.
+Code AC. Section 1(h)(5) collectibles gain. This code is used to report the partner’s share of gain on the sale of the partnership interest subject to taxation at the rate for collectible assets as defined in section 1(h)(5).
+Code AD. Section 1(h)(6) unrecaptured section 1250 gain. This code is used to report the partner’s share of gain on the sale of the partnership interest subject to taxation at the rate for unrecaptured section 1250 gain assets as defined in section 1(h)(6).
+Note: The information reported for codes AB, AC, and AD is also reported by the partnership on Part IV of Form 8308. Partnerships are required to furnish transferor and transferee partners with Form 8308 with Parts I through III filled out. Partnerships may, but aren’t required to, furnish transferor and transferee partners with Form 8308 with Part IV filled out. Even if this information is reported to a partner on multiple forms, it must only be reported on the partner’s tax return once. For details, see Form 8308 and its instructions.
+Code AE. Excess taxable income. If the partnership was required to file Form 8990, it may determine it has excess taxable income. Report the amount of excess taxable income in column (f) of Form 8990, Schedule A, line 43, if you’re required to file Form 8990. See the Instructions for Form 8990 for additional information.
+Code AF. Excess business interest income. If the partnership is required to file Form 8990, it may determine it has excess business interest income. Enter the amount of excess business interest income in column (g) of Form 8990, Schedule A, line 43, if you’re required to file Form 8990. See the Instructions for Form 8990 for additional information.
+Code AG. Gross receipts for section 448(c). Regulations section 1.163(j)-2(d)(2)(iii) requires that
+30
+Partner's Inst. for Sch. K-1 (Form 1065) (2025)
+
+
+===== i1065sk1 (2025) page 32 of 36, in reading order =====
+on excluding the payment from your calculation of self-employment tax.
+Code AR. IRA disclosure. If the partnership reported an amount in box 20, code V, the partnership also reported an IRA partner’s unique EIN in box 20, code AR. See the Instructions for Form 990-T; and Pub. 598, Tax on Unrelated Business Income of Exempt Organizations.
+Code AS. Qualifying advanced coal project property and qualifying gasification project property. Use the amounts the partnership provides you to figure the amounts to report in Form 3468, Part II.
+Code AT. Qualifying advanced energy project property. Use this amount to figure the amount to report in Form 3468, Part III.
+Code AU. Advanced manufacturing investment property. Use this amount to figure the amount to report in Form 3468, Part IV.
+Code AV. Clean electricity investment property. Use this amount to figure the amount to report in Form 3468, Part V.
+Code AW. Reportable transactions. The partnership will provide any information you need to complete a disclosure statement for reportable transactions in which the partnership participates. If the partnership participates in a transaction that must be disclosed on Form 8886, Reportable Transaction Disclosure Statement, both you and the partnership may be required to file Form 8886 for the transaction. The determination of whether you’re required to disclose a transaction of the partnership is based on the category(ies) under which the transaction qualifies for disclosure and is determined by you and the partnership. You may have to pay a penalty if you’re required to file Form 8886 and don’t do so. See the Instructions for Form 8886 for details.
+Code AX. Corporate alternative minimum tax (CAMT). A partnership that is furnishing information needed for a partner to determine its distributive share of the partnership’s adjusted financial statement income will use code AX.
+Code AY. Foreign partners, Form 8990, Schedule A. The partnership will provide the information needed to complete Form 8990, Schedule A, for foreign partners which are required to report their allocable share of EBIE, excess taxable income, and excess business interest income, if any, that’s attributable to income effectively connected with a U.S. trade or business. When required, the partnership will make this report on an attached statement to partners that are a foreign corporation or a
+nonresident alien or partners that are a partnership (domestic or foreign) in which the reporting partnership knows, or has a reason to know, that one or more of the partners is a foreign corporation or nonresident alien.
+Code AZ. Reimbursement of preformation expenditures. Code AZ represents the reimbursement the partnership made to you for certain preformation capital expenditures, reported by the partnership as an exception to the disguised sales rules. See Regulations section 1.707-4(d).
+Codes BA through BD. Reserved for future use.
+Code ZZ. Other. Any other information you may need to file your return not shown elsewhere on Schedule K-1. Sale of qualified farmland property. The partnership will provide the information you need to make an election under section 1062 to pay in four equal annual installments the tax from the gain from the sale or exchange of qualified farmland property to qualified farmers. You must attach Form 1062, Schedule A (Form 1062), and a copy of the covenant to your income tax return. See section 1062 and the Instructions for Form 1062 for additional information.
+Box 21. Foreign Taxes Paid or Accrued
+Foreign taxes paid or accrued reduce a partner’s basis and are limited to basis. Don’t use this amount to complete your Form 1116, Foreign Tax Credit; or Form 1118, Foreign Tax Credit—Corporations. See Schedule K-3 to complete your Form 1116 or 1118.
+Box 22. More Than One Activity for At-Risk Purposes
+When the partnership has more than one activity for at-risk purposes, it’ll check this box and attach a statement. Use the information in the attached statement to correctly figure your at-risk limitation. For more information, see At-Risk Limitations, earlier.
+Box 23. More Than One Activity for Passive Activity Purposes
+When the partnership has more than one activity for passive activity purposes, it’ll check this box and attach a statement. Use the information in the attached statement to correctly figure your passive activity limitation. For more information, see Passive Activity Limitations, earlier.
+32
+Partner's Inst. for Sch. K-1 (Form 1065) (2025)
+
+
+===== i1040se (2025) page 9 of 11, in reading order =====
+Passive activity loss rules. For more information about passive activity losses, see Passive Activity Loss Rules, earlier. If you have a passive activity loss, in most cases you need to complete Form 8582 to figure the amount of the loss to enter in Part II, column (g), for that activity. But if you are a general partner or an S corporation shareholder reporting your share of a partnership or an S corporation loss from a rental real estate activity and you meet all of the conditions listed earlier under Exception for Certain Rental Real Estate Activities, you do not have to complete Form 8582. Instead, enter your (loss) in Part II, column (g). If you have passive activity income, complete Part II, column (h), for that activity. If you have nonpassive income or losses, complete Part II, columns (i) through (k), as appropriate. If you had a loss from the partnership or S corporation that was not allowed last year because of the passive activity loss rules, but all or part is allowed this year, see Line 27, later, for how to report it.
+Excess business loss rules. If you report a loss on Schedule E from a partnership or S corporation engaged in a trade or business, use Form 461 to figure your excess business loss. Your excess business loss will not be reflected on your Schedule E; instead, it will be added to your income on Form 1040 and carried forward to a subsequent year as a net operating loss. For more information, see the Instructions for Form 461.
+Domestic Partnerships
+See the Schedule K-1 instructions before entering on your return other partnership items from a passive activity or income or loss from any publicly traded partnership.
+You can deduct unreimbursed ordinary and necessary expenses you paid on behalf of the partnership if you were required to pay these expenses under the partnership agreement. See Line 27, later, for how to report these expenses.
+If you used loan proceeds to buy an interest in, or make a contribution to the capital of, a partnership (debt-financed acquisition), report your share of deductible partnership interest expense on either Schedule A or Schedule E, depending on the type of asset (or expenditure if the allocation is based on the tracing of loan proceeds) to which the interest expense is allocated. See Line 28, later, for more information about reporting these interest expenses.
+If you claimed a credit for federal tax on gasoline or other fuels on your 2024 Form 1040, 1040-SR, or 1040-NR based on information received from the partnership, enter as income in column (h) or column (k), whichever applies, the amount of the credit claimed for 2024.
+Part or all of your share of partnership income or loss from the operation of the business may be considered net earnings from self-employment that must be reported on Schedule SE. Enter the amount from Schedule K-1 (Form 1065), box 14, code A, on Schedule SE after you reduce this amount by any allowable expenses attributable to that income.
+Foreign Partnerships
+Follow the instructions below in addition to the instructions earlier under Domestic Partnerships.
+If you are a U.S. person, you may have received Forms 1099-B, 1099-DIV, and 1099-INT reporting your share of certain partnership income because payors of income to the foreign
+partnership in most cases are required to allocate and report payments of that income directly to each of the partners of the foreign partnership. If you received both Schedule K-1 and Form 1099 for the same type and source of partnership income, report on Schedule E only the income shown on Schedule K-1 in accordance with its instructions.
+If you are not a U.S. person, you may have received Forms 1042-S reporting your share of certain partnership income because payors of income to the foreign partnership in most cases are required to allocate and report payments of that income directly to each of the partners of the foreign partnership. If you received both Schedule K-1 and Form 1042-S for the same type and source of partnership income, report the income on your return as follows. • For all income effectively connected with the conduct of a trade or business in the United States, report only the income shown on Schedule K-1 in accordance with its instructions. • For all income not effectively connected with the conduct of a trade or business in the United States, report on Schedule NEC (Form 1040-NR) only the income shown on Form 1042-S (if you are required to file Form 1040-NR).
+Requirement to file Form 8865. If you are a U.S. person, you may have to file Form 8865 if any of the following applies. 1. You controlled a foreign partnership (that is, you owned more than a 50% direct or indirect interest in the partnership). 2. You owned at least a 10% direct or indirect interest in a foreign partnership while U.S. persons controlled that partnership. 3. You had an acquisition, disposition, or change in proportional interest of a foreign partnership that: a. Increased your direct interest to at least 10% or reduced your direct interest of at least 10% to less than 10%, or b. Changed your direct interest by at least a 10% interest. 4. You contributed property to a foreign partnership in exchange for a partnership interest if: a. Immediately after the contribution, you owned, directly or indirectly, at least a 10% interest in the partnership; or b. The value of the property you contributed, when added to the value of any other property you or any related person contributed to the partnership during the 12-month period ending on the date of transfer, exceeds $100,000.
+Also, you may have to file Form 8865 if you contributed property with built-in gain to a foreign partnership (or certain domestic partnerships) or to report certain dispositions by a foreign partnership of property you previously contributed to that partnership if you were a partner at the time of the disposition. For more details, including penalties for failing to file Form 8865, see Form 8865 and its separate instructions.
+S Corporations
+Distributions of prior-year accumulated earnings and profits of S corporations are dividends and are reported on Form 1040 or 1040-SR, line 3b.
+If you used loan proceeds to buy an interest in, or make a contribution to the capital of, an S corporation (debt-financed acquisition), report your share of deductible S corporation interest expense on either Schedule A or Schedule E, depending on the type of asset (or expenditure if the allocation is based on the tracing of loan proceeds) to which the interest expense is allocated. See Line 28, later, for more information about reporting these interest expenses.
+9
+
+
+===== i1040se (2025) page 10 of 11, in reading order =====
+Your share of the net income of an S corporation is not subject to self-employment tax.
+Line 27
+If you answered “Yes” on line 27, follow the instructions below. If you do not follow these instructions, the IRS may send you a notice of additional tax due because the amounts reported by the partnership or S corporation on Schedule K-1 do not match the amounts you reported on your tax return.
+Losses Not Allowed in Prior Years Due to the Basis or At-Risk Rules
+• Enter your total prior-year unallowed losses that are now deductible on a separate line in column (i) of line 28. Do not combine these losses with, or net them against, any current-year amounts from the partnership or S corporation. • Enter “PYA” in column (a) of the same line.
+Prior-Year Unallowed Losses From a Passive Activity Not Reported on Form 8582
+• Enter on a separate line in column (g) of line 28 your total prior-year unallowed losses not reported on Form 8582. Such losses include prior-year unallowed losses now deductible because you did not have an overall loss from all passive activities or you disposed of your entire interest in a passive activity in a fully taxable transaction. Do not combine these losses with, or net them against, any current-year amounts from the partnership or S corporation. • Enter “PYA” in column (a) of the same line.
+Unreimbursed Partnership Expenses
+You can deduct unreimbursed ordinary and necessary partnership expenses you paid on behalf of the partnership on Schedule E if you were required to pay these expenses under the partnership agreement. You can only deduct unreimbursed expenses on Schedule E that are trade or business expenses under section 162. Don’t report unreimbursed partnership expenses separately if the expenses are from a passive activity and you are required to file Form 8582; otherwise, do the following. • Enter unreimbursed partnership expenses from nonpassive activities on a separate line in column (i) of line 28. Do not combine these expenses with, or net them against, any other amounts from the partnership. • If the expenses are from a passive activity and you are not required to file Form 8582, enter the expenses related to a passive activity on a separate line in column (g) of line 28. Do not combine these expenses with, or net them against, any other amounts from the partnership. • Enter “UPE” in column (a) of the same line.
+Gambling Income and Losses From Partnerships
+If the partnership was engaged in the trade or business of gambling, report gambling winnings on Schedule E (Form 1040), line 28, column (k); and deduct gambling losses on Schedule E (Form 1040), line 28, column (i). Gambling losses from the partnership can only be claimed on Schedule E to the extent that, when combined with gambling losses from other sources (including other gambling losses reported on Schedule E (Form 1040) and gambling losses reported on Schedule A (Form 1040) or Schedule C (Form 1040)), they do not exceed all gambling winnings reported on your tax return (including, without limitation, winnings reported on
+• Schedule 1 (Form 1040), line 8b; • Schedule C (Form 1040); • Schedule E (Form 1040)
+See the Instructions for Schedule K-1 (Form 1065) for more information.
+Note: If the partnership wasn’t engaged in the trade or business of gambling, report gambling winnings on Schedule 1 (Form 1040), and deduct gambling losses to the extent of winnings on Schedule A (Form 1040).
+Line 28
+For nonpassive income or loss and passive income or losses for which you are not filing Form 8582, enter in the applicable column of line 28 your current-year ordinary income or loss (after applying any special rules that limit losses) from the partnership or S corporation. Report each related item required to be reported on Schedule E (including items of income or loss stated separately on Schedule K-1) in the applicable column of a separate line following the line on which you reported the current-year ordinary income or loss. Also, enter a description of the related item (for example, depletion) in column (a) of the same line.
+If you are required to file Form 8582, see the Instructions for Form 8582 before completing Schedule E.
+Debt-financed acquisition. A debt-financed acquisition is the use of loan proceeds to buy an interest in, or to make a contribution to the capital of, a partnership or S corporation. You must allocate the loan proceeds and the related interest expense among all the assets of the entity. You can use any reasonable method. For interest allocated to trade or business assets (or expenditures), report the interest on a separate line of your Schedule E, Part II. Enter “business interest” and the name of the partnership or S corporation in column (a) and the amount in column (i). For interest allocated to passive activity use, enter the interest on Form 8582 as a deduction from the passive activity of the partnership or S corporation. Show any deductible amount on a separate line on your Schedule E, Part II. Enter “passive interest” and the name of the entity in column (a) and the amount in column (g). For interest allocated to investment use, enter the interest on Form 4952. Carry any deductible amount allocated to royalties to a separate line of your Schedule E, Part II. Enter “investment interest” and the name of the entity in column (a) and the amount in column (i). Carry the balance of the deductible amount to Schedule A, line 9. Any interest allocated to proceeds used for personal purposes is generally not deductible. For more information on allocating and reporting these interest expenses, see Notice 88-37 in Cumulative Bulletin 1988-1. Also, see Notice 89-35 in Cumulative Bulletin 1989-1.
+Owners of S corporation stock and debt. If you report a loss, receive a distribution, dispose of stock, or receive a loan repayment from an S corporation, you must check the box in column (e) on line 28 and attach the required basis computation. For more information, see Basis rules for S corporations, earlier.
+Part III
+Income or Loss From Estates and Trusts
+If you are a beneficiary of an estate or trust, use Part III to report your part of the income (even if not received) or loss. You should receive a Schedule K-1 (Form 1041) from the fiduciary. Your copy of Schedule K-1 and its instructions will tell you where on
+10
+
+
+===== i8582 (2025) page 8 of 16, in reading order =====
+• Income or gain from investments of working capital. • Income from an oil or gas property if you treated any
+loss from a working interest in the property for any tax year beginning after 1986 as a nonpassive loss under the rule excluding working interests in oil and gas wells from passive activities (see item 3 under Activities That Are Not Passive Activities, earlier). See Regulations section 1.469-2(c)(6). • Any income from intangible property if your personal efforts significantly contributed to the creation of the property. • Any income treated as not from a passive activity under Temporary Regulations section 1.469-2T(f) and Regulations section 1.469-2(f). See Recharacterization of Passive Income, later. • Overall gain from any interest in a PTP (see item 2 under Passive activity loss rules for partners in PTPs, later). • State, local, and foreign income tax refunds. • Income from a covenant not to compete. • Any reimbursement of a casualty or theft loss included in income as recovery of all or part of a prior-year loss deduction if the deduction for the loss wasn’t treated as a passive activity deduction. • Cancellation of debt income to the extent that at the time the debt was discharged, the debt wasn’t properly allocable under Temporary Regulations section 1.163-8T to passive activities.
+Recharacterization of Passive Income
+Certain income from passive activities must be recharacterized and excluded from passive activity income. The amount of income recharacterized equals the net income from the sources given below. If during the tax year you received net income from any of these sources (either directly or through a partnership or an S corporation), see Pub. 925 to find out how to report net income or loss from these sources. For more information, see Temporary Regulations section 1.469-2T(f) and Regulations section 1.469-2(f).
+Income from the following sources may be subject to the net income recharacterization rules. • Significant participation passive activities defined in item 4 under Tests for individuals, earlier. • Rental of property if less than 30% of the unadjusted basis of the property is subject to depreciation. • Passive equity-financed lending activities. • Rental of property incidental to a development activity. • Rental of property to a nonpassive activity. • Acquisition of an interest in a pass-through entity that licenses intangible property.
+Passive Activity Deductions
+To figure your overall gain or overall loss from all passive activities or any passive activity, take into account only passive activity deductions.
+Passive activity deductions include all deductions from activities that are passive activities for the current tax year and all deductions from passive activities that were disallowed under the PAL rules in prior tax years and carried forward to the current tax year. See Regulations section 1.469-1(f)(4).
+Passive activity deductions include any loss from a disposition of property used in a passive activity at the time of the disposition and any loss from a disposition of less than your entire interest in a passive activity. See Dispositions, later, for the treatment of losses upon disposition of your entire interest in an activity. Passive activity deductions don’t include the following. • Deductions for expenses (other than interest expense) that are clearly and directly allocable to portfolio income. • Qualified home mortgage interest, capitalized interest expenses, and other interest expenses (except self-charged interest treated as a passive activity deduction (discussed next) and interest expenses properly allocable to passive activities). • Losses from dispositions of property that produce portfolio income or property held for investment. • State, local, and foreign income taxes. • Charitable contribution deductions. • Net operating loss deductions, percentage depletion carryovers under section 613A(d), and capital loss carryovers. • Deductions and losses that would’ve been allowed for tax years beginning before 1987, but for basis or at-risk limitations. • Net negative section 481 adjustments allocated to activities other than passive activities. See Temporary Regulations section 1.469-2T(d)(7). • Deductions for losses attributable to a federally declared disaster. • The deduction allowed for the deductible part of self-employment taxes.
+Self-Charged Interest
+Certain self-charged interest income or deductions may be treated as passive activity gross income or passive activity deductions if the loan proceeds are used in a passive activity. Generally, self-charged interest income and deductions result from loans between you and a partnership or S corporation in which you had a direct or indirect ownership interest. This includes both loans you made to the partnership or S corporation and loans the partnership or S corporation made to you. It also includes loans from one partnership or S corporation to another partnership or S corporation if each owner in the borrowing entity has the same proportional ownership interest in the lending entity. The self-charged interest rules don’t apply to your interest in a partnership or S corporation if the entity made an election under Regulations section 1.469-7(g) to avoid the application of these rules. For more details on the self-charged interest rules, see Regulations section 1.469-7.
+Former Passive Activities
+A former passive activity is any activity that was a passive activity in a prior tax year but is not a passive activity in the current tax year. A prior-year unallowed loss from a former passive activity is allowed to the extent of current year income from the activity. If current year net income from the activity is less than or equal to the prior-year unallowed loss, enter the prior-year unallowed loss and any current year net income from the activity on Form 8582.
+8
+Instructions for Form 8582 (2025)
+
+
+===== i8582 (2025) page 9 of 16, in reading order =====
+If current year net income from the activity is more than the prior-year unallowed loss from the activity, enter the prior-year unallowed loss and the current year net income up to the amount of prior-year unallowed loss on Form 8582.
+If the activity has a net loss for the current year, enter the prior-year unallowed loss (but not the current year loss) on Form 8582.
+To report a disposition of a former passive activity, follow the rules under Dispositions next.
+Dispositions
+Disposition of an Entire Interest
+If you disposed of your entire interest in a passive activity or a former passive activity to an unrelated person in a fully taxable transaction during the tax year, your losses allocable to the activity for the year aren’t limited by the PAL rules.
+A fully taxable transaction is a disposition in which you recognize all realized gain or loss.
+If you’re using the installment method to report this kind of disposition, figure the loss for the current year that isn’t limited by the PAL rules by multiplying your overall loss (which doesn’t include losses allowed in prior years) by the following fraction:
+Gain recognized in the current year
+Unrecognized gain as of the beginning of the current year
+A partner in a PTP isn’t treated as having disposed of an entire interest in an activity of a PTP until there’s an entire disposition of the partner's interest in the PTP.
+Reporting an Entire Disposition on Form 4797 or Form 8949
+If you completely dispose of your entire interest in a passive activity or a former passive activity, you may have to report net income or loss and prior-year unallowed losses from the activity. All the net income and losses are reported on the forms and schedules normally used.
+Combine all income and losses (including any prior-year unallowed losses) from the activity for the tax year to see if you have an overall gain or loss.
+If you have an overall gain, report the income, losses, and prior-year unallowed losses in Part IV or V.
+If you have an overall gain and this is a former passive activity, report all income and losses (including any prior-year unallowed losses) on the forms and schedules normally used and don’t use Form 8582.
+If you have an overall loss when you combine the income and losses, don’t use Form 8582 for the activity. All losses (including prior-year unallowed losses) are allowed in full. Report the income and losses on the forms and schedules normally used.
+An overall loss from an entire disposition of a passive activity is a nonpassive loss if you have an aggregate loss
+from all other passive activities. When figuring your modified adjusted gross income for Part II, line 6, of Form 8582, be sure to take into account the overall loss from the disposition of the activity.
+Example 1. Activity with overall gain. You sell your entire interest in a rental real estate activity in which you actively participated for a gain of $15,525. $7,300 of the gain is section 1231 gain reported on Form 4797, Part I, and $8,225 is ordinary recapture income reported on Form 4797, Part II. On line 22 of Schedule E (Form 1040), you report a total loss of $15,450, which includes a current year $2,800 net loss and a $12,650 prior-year unallowed loss. You have an overall gain from the disposition ($15,525 – $15,450 = $75). Because you had an overall gain, you make the following entries in Part IV. You enter the $15,525 gain on the disposition in column (a), the current year loss of $2,800 in column (b), and the prior-year unallowed loss of $12,650 in column (c).
+Example 2. Activity with overall loss. You sell your entire interest in an oil and gas limited partnership that was your only passive activity for a gain of $2,000. You have a current year Schedule E loss of $3,330 and a Schedule E prior-year unallowed loss of $1,115. Because you have an overall loss of $2,445 after combining the gain and losses, none of the amounts are entered on Form 8582. You enter the net loss plus the prior-year unallowed loss ($3,330 + $1,115 = $4,445) on Schedule E, Part II, column (i), and the $2,000 gain on the sale on Form 8949, in either Part I or Part II, depending on how long you held the partnership interest.
+Disposition of Less Than an Entire Interest
+Gains and losses from the disposition of less than an entire interest in an activity are treated as part of the net income or net loss from the activity for the current year.
+Caution: A disposition of less than substantially all of an entire interest doesn’t trigger the allowance of prior-year unallowed losses.
+Disposition of Substantially All of an Activity
+You may treat the disposition of substantially all of an activity as a separate activity if you can prove with reasonable certainty: 1. The prior-year unallowed losses, if any, allocable to the part of the activity disposed of; and 2. The net income or loss for the year of disposition allocable to the part of the activity disposed of.
+Specific Instructions
+Part I—2025 Passive Activity Loss
+Use Part I to combine the net income and net loss from all passive activities to determine if you have a passive activity loss (PAL) for 2025. Use Parts IV and V first to determine the entries for lines 1 and 2 of Part I, as follows. • Use Part IV for rental real estate activities with active participation. • Use Part V for all other passive activities.
+9
+Instructions for Form 8582 (2025)
+
+
+===== i8582 (2025) page 10 of 16, in reading order =====
+Line 3. If you have prior-year unallowed commercial revitalization deductions (CRD) from rental real estate activities, treat that dollar amount as negative and combine with lines 1d and 2d. Enter the combined amount on line 3 and enter “CRD” and the dollar amount of the CRD (as a negative) on the dotted line.
+Note: If you included prior-year unallowed CRD from rental real estate activities in line 3, and line 3 is a loss and line 1d is zero or more, go to the instructions for Part II, line 9, later.
+Tip: If you need additional lines for any of the Parts IV through IX, you can either attach copies of the applicable pages of Form 8582, or your own schedule that’s in the same format as the applicable part(s).
+Part IV
+Individuals and qualifying estates who actively participated in rental real estate activities must include the income or loss from those activities in Part IV to figure the amounts to enter on Part I, lines 1a through 1c, of Form 8582.
+Don’t enter a prior-year unallowed loss in column (c) of Part IV unless you actively participated in the activity in both the year the loss arose and the current tax year. If you didn’t actively participate in both years, enter the prior-year unallowed loss in column (c) of Part V.
+Caution: Married individuals who file separate returns and lived with their spouses at any time during the tax year don’t qualify under the active participation rule and must use Part V instead of Part IV.
+Column (a). Enter the current year net income from each activity. Enter the total of column (a) on Part I, line 1a, of Form 8582.
+Example. A Schedule E rental activity has current year profit of $5,000 and a Form 4797 gain of $2,000. You enter $7,000 in column (a).
+Column (b). Enter the current year net loss for each activity. Don’t enter any prior-year unallowed losses in this column. Enter the total of column (b) on Part I, line 1b, of Form 8582. If an activity has net income on one form or schedule and a net loss on another form or schedule, report the net amounts separately in columns (a) and (b) of Part IV.
+Example. A Schedule E rental activity has current year income of $1,000 on line 21 of Schedule E and a current year Form 4797 loss of $4,500. You enter $1,000 in column (a) and $4,500 in column (b).
+Column (c). Enter the prior-year unallowed losses for each activity. You find these amounts in Part VII, column (c), of your 2024 Form 8582. Enter the total of column (c) from your 2025 Part IV on Part I, line 1c, of Form 8582.
+Columns (d) and (e). Combine income and losses in columns (a) through (c) for each activity, and either enter the overall gain for the activity in column (d) or enter the overall loss for the activity in column (e). Don’t enter amounts from columns (d) and (e) in Part I, II, or III of Form 8582. These amounts will be used when the rest of Form
+8582 is completed to figure the loss allowed for the current year.
+Part V
+Use Part V to figure the amounts to enter on Part I, lines 2a through 2c, for: • Passive trade or business activities, • Passive rental real estate activities that don’t qualify for the special allowance, and • Rental activities other than rental real estate activities.
+If you have prior-year unallowed CRD from passive activities other than rental real estate activities, include that amount in Part V. Add "CRD" after the name of the activity.
+Column (a). Enter the current year net income for each activity. Enter the total of column (a) on Part I, line 2a, of Form 8582. (See the example under Column (a) for Part IV, earlier.)
+Column (b). Enter the current year net loss for each activity. Enter the total of column (b) on Part I, line 2b, of Form 8582. (See the example under Column (b) for Part IV, earlier.)
+Column (c). Enter the unallowed losses for the prior years for each activity. You find these amounts in Part VII, column (c), of your 2024 Form 8582. Enter the total of column (c) from your 2025 Part V on Part I, line 2c, of Form 8582.
+Columns (d) and (e). Combine income and losses in columns (a) through (c) for each activity, and either enter the overall gain for the activity in column (d) or enter the overall loss for the activity in column (e). Don’t enter amounts from columns (d) and (e) in Part I, II, or III of Form 8582. These amounts will be used when the rest of Form 8582 is completed to figure the loss allowed for the current year.
+Part II—Special Allowance for Rental Real Estate Activities With Active Participation
+Caution: If your filing status is married filing separately and you lived with your spouse at any time during the year, you are not eligible for the special allowances in Part II. Do not complete Part II. Instead, go to Part III of Form 8582. See the instructions for Part III, later. Use Part II to figure the maximum amount of rental loss allowed if you have an overall loss on Part I, line 1d, from your rental real estate activities you actively participated in during 2025.
+Note: If you included prior-year unallowed CRD from rental real estate activities in line 3, first figure the special $25,000 allowance for losses from rental real estate activities with active participation from Part I, line 1d, if any, without regard to the CRD, by completing lines 4 through 8. To apply any remaining portion of the $25,000 allowance to prior-year unallowed CRD from rental real estate activities, see the instructions for line 9.
+Caution: If you’re claiming both the premium tax credit (PTC) and self-employed health insurance deduction (SEHID) and Part I, lines 1d and 3, of Form 8582 are both
+10
+Instructions for Form 8582 (2025)
+
+
+===== i8582 (2025) page 12 of 16, in reading order =====
+Parts IV and V
+Parts IV and V, columns (d) and (e), show whether an activity had an overall gain or loss. If you have activities that show overall gain in column (d) of Part(s) IV and/or V, report all the income and losses listed in columns (a), (b), and (c) for those activities on the proper forms and schedules, including Form 8582.
+If you have activities that show an overall loss in column (e) of Part(s) IV and/or V, you must allocate your allowed loss on Part III, line 11, of Form 8582 to those activities by completing Parts VI, VII, plus VIII and/or IX.
+Complete Part VI only if you entered an amount (other than zero) on Part II, line 9, of Form 8582. Otherwise, skip Part VI and complete Part VII for all activities in Part(s) IV and/or V that have overall losses in column (e) and any amount of prior-year unallowed CRD included in line 3.
+Part VI
+Use Part VI to allocate the special allowance on Part II, line 9, of Form 8582 among your rental real estate activities.
+If you used the Worksheet in the instructions for line 9 to apply any remaining special allowance to prior-year unallowed CRD from one or more rental real estate activities, complete a separate Part VI to allocate that portion of the special allowance to those CRD activities.
+In the first column of Part VI, enter the name of each activity. In the second column, enter the form or schedule and line number on which the loss will be reported.
+Example. You receive a Schedule K-1 from partnership P that reports losses from two rental real estate activities, Activity X and Activity Y. The losses from partnership P are reported on line 28A of Schedule E. In the first two columns of Part VI, enter:
+Form or schedule
+Name of activity
+Activity X
+Sch E, line 28A
+Activity Y
+Sch E, line 28A
+If the loss from an activity is reported in more than one place, identify both locations in the second column (for example, Sch E, line 28A/Form 4797, line 2). If you need additional space, show this information on an attached statement.
+If you entered an amount on Part II, line 9, and there is no amount included in line 9 from prior-year disallowed CRD, list in Part VI all activities with an overall loss in column (e) of Part IV.
+If you also included an amount for prior-year unallowed CRD from rental real estate activities in line 9, complete another Part IV for these CRD activities. You can use another Part IV or your own schedule in the same format as Part IV. Enter the prior-year unallowed CRD for each activity in column (a) of the second Part IV. Then follow the instructions for column (b) and column (c) below for each Part IV.
+Column (a). Enter the overall loss from column (e) of Part IV for each activity.
+Column (b). Divide each of the individual losses shown in column (a) by the total of all the losses in column (a), and enter this ratio for each activity in column (b). The total of all the ratios in column (b) must equal 1.00.
+Column (c). Multiply each ratio in column (b) by the amount on Part II, line 9, of Form 8582, if there is no prior-year unallowed CRD from rental real estate activities, and enter the results in column (c). The total of column (c) must be the same as Part II, line 9, of Form 8582. If there is prior-year unallowed CRD included in Part II, line 9: 1. For the Part VI for rental real estate activities with active participation, multiply each ratio in column (b) by the lesser of line 4 or line 8; and 2. For the Part VI for prior-year unallowed CRD, multiply each ratio in column (b) by the amount from line D of the Worksheet in the instructions for line 9 above.
+The total of column (c) for the Part VI for rental real estate activities with active participation should be the same as the lesser of line 4 or line 8, Part II, and the total of column (c) for the second Part VI for prior-year unallowed CRD should be the amount from line D of the Worksheet. Column (c) total is the same as column (a) total. If the total losses in column (c) are the same as those in column (a), the losses in Part IV (or, in the case of the second Part VI for prior unallowed CRD, the additional amount listed in Part I, line 3) are allowed in full and aren’t carried over to Part VII. Report all amounts in columns (a), (b), and (c) of Part IV on the proper forms and schedules. Column (c) total is less than column (a) total. If the total losses in column (c) are less than the total losses in column (a), complete column (d).
+Column (d). Subtract column (c) from column (a) and enter the results in column (d). Also enter the amounts from column (d) of Part VI in column (a) of Part VII.
+Part VII—Allocation of Unallowed Losses
+Complete Part VII if any activities have an overall loss in column (e) of Part V or losses in column (d) of Part VI (in column (e) of Part IV and any prior-year unallowed CRD included in Part I, line 3, if you didn’t have to complete Part VI).
+On Part VII, enter the name of each activity and the form or schedule and line number on which the loss will be reported. See the Example for Part VI. If you have prior-year unallowed CRD from a passive activity other than rental real estate in Part V, and/or unallowed losses for prior-year CRD from a rental real estate activity in Part VI, column (d), add “CRD” after the name of each of the activities.
+Column (a). Enter the amounts, if any, from column (d) of Part VI (from column (e) of Part IV and any prior-year unallowed CRD included in Part I, line 3, if you didn’t have to complete Part VI). Also enter the losses, if any, from column (e) of Part V.
+Column (b). Divide each of the individual losses shown in column (a) by the total of all the losses in column (a) and enter this ratio for each activity in column (b). The total of all the ratios must equal 1.00.
+12
+Instructions for Form 8582 (2025)
+

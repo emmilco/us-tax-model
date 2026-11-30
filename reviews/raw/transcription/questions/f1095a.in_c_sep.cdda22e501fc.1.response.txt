@@ -1,0 +1,7 @@
+verdict: "NARROW"
+findings:
+  - kind: "NARROW"
+    situation: "A filer must complete Part IV for this Form 1095-A because the policy was shared with another tax family, such as a 2025 divorce or legal separation, or a policy covering someone another taxpayer claims. Only the allocated share of September's column C belongs on line 20(f), but the question asks for the full column C amount."
+    source_text: "i8962 (2025) p. 17, Column (f): \"If you completed Part IV for any Form 1095-A, include only the amounts of the monthly APTC allocated to you, if any, using the allocation percentage you entered on Form 8962, lines 30 through 33, column (g), and combine that amount with the amounts of the monthly APTC for other policies that you did not allocate.\""
+    why: "Line 20(f) sums the answer directly, so a truthful answer of the full September column C amount overstates the APTC on line 20(f) for a filer who completed Part IV. The help refuses only married filing separately and unnamed 'unsupported items', so it does not clearly exclude shared-policy allocation for filers who are not married filing separately."
+    bound: ""

@@ -1,0 +1,13 @@
+lines:
+  - key: "22"
+    status: MATCH
+    reason: "The IRS says 'Figure the tax on the amount on line 5. If the amount on line 5 is less than $100,000, use the Tax Table... If... $100,000 or more, use the Tax Computation Worksheet.' The tax_on_amount helper makes the same $100,000 split by filing status, and the TCW rates, brackets and subtraction amounts match page 80."
+  - key: "23"
+    status: MATCH
+    reason: "The IRS text 'Add lines 18, 21, and 22' is restated exactly."
+  - key: "24"
+    status: MATCH
+    reason: "The IRS says 'Figure the tax on the amount on line 1,' using the Tax Table below $100,000 and the Tax Computation Worksheet at $100,000 or more. The helper applies that rule with line 1 as the amount and the Form 1040 filing status."
+  - key: "25"
+    status: MATCH
+    reason: "The IRS says 'Enter the smaller of line 23 or line 24.' The Form 2555 note only changes where the amount is entered, not its value."

@@ -1,0 +1,18 @@
+```yaml
+lines:
+  - key: "4a"
+    status: MATCH
+    reason: "The line 4a instructions count interest and ordinary dividends as gross income from property held for investment. Royalties are refused here, and annuities, K-1 investment income and other investment income fall under the f4952.unsupported refusal (attached to line 2), so the 2b + 3b sum is right within the supported cases."
+  - key: "2"
+    status: MATCH
+    reason: "The form reads \"Disallowed investment interest expense from 2024 Form 4952, line 7\"; the restatement enters that amount when a carryforward exists and zero otherwise. Its refusals for royalty, business, passive, at-risk and alternative-allocation cases are named."
+  - key: "3"
+    status: MATCH
+    reason: "The form reads \"Total investment interest expense. Add lines 1 and 2\", which is what the restatement does."
+  - key: "4c"
+    status: MATCH
+    reason: "The form reads \"Subtract line 4b from line 4a\". The refusal for line 4b exceeding line 4a only flags an input inconsistency."
+  - key: "8"
+    status: MATCH
+    reason: "The form reads \"Enter the smaller of line 3 or line 6\". When the form is not used, line 1 and line 2 are zero, so line 3 is zero and the smaller of lines 3 and 6 is zero anyway; the zero branch gives the same value."
+```

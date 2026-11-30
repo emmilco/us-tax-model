@@ -1,0 +1,103 @@
+lines:
+  - id: sales.e
+    printed: "(e)"
+    label: "Cost or other basis"
+    type: NonNegDollars
+    expr:
+      op: choose
+      alternatives:
+        - guard: {op: test, eq: [sales.box, {const: "A"}]}
+          then: sales.reported_basis
+        - guard: {op: test, eq: [sales.box, {const: "B"}]}
+          then: sales.correct_basis
+        - guard: {op: test, eq: [sales.box, {const: "C"}]}
+          then: sales.correct_basis
+        - guard: {op: test, eq: [sales.box, {const: "D"}]}
+          then: sales.reported_basis
+        - guard: {op: test, eq: [sales.box, {const: "E"}]}
+          then: sales.correct_basis
+        - guard: {op: test, eq: [sales.box, {const: "F"}]}
+          then: sales.correct_basis
+        - guard: {op: test, eq: [sales.box, {const: "G"}]}
+          then: sales.reported_basis
+        - guard: {op: test, eq: [sales.box, {const: "H"}]}
+          then: sales.correct_basis
+        - guard: {op: test, eq: [sales.box, {const: "I"}]}
+          then: sales.correct_basis
+        - guard: {op: test, eq: [sales.box, {const: "J"}]}
+          then: sales.reported_basis
+        - guard: {op: test, eq: [sales.box, {const: "K"}]}
+          then: sales.correct_basis
+        - guard: {op: test, eq: [sales.box, {const: "L"}]}
+          then: sales.correct_basis
+  - id: sales.g
+    printed: "(g)"
+    label: "Amount of adjustment"
+    type: Dollars
+    expr:
+      op: sum
+      of: [sales.h_g_basis_eff, sales.h_g_wash_eff]
+    refuses: [sales.h_g_other]
+    note: "The closed input interface supplies no amount for adjustment code other (for example code E). The line is refused when sales.code is other; the supported cases none, B, W and BW compute the basis correction and the wash-sale adjustment from the supplied basis and wash-loss inputs."
+  - id: sales.one
+    printed: "(helper)"
+    label: "(helper)"
+    type: Count
+    expr: {op: param, ref: sales.one}
+  - id: sales.h_g_zero
+    printed: "(helper)"
+    label: "(helper)"
+    type: NonNegDollars
+    expr: {op: param, ref: sales.zero}
+  - id: sales.h_g_basis
+    printed: "(helper)"
+    label: "(helper)"
+    type: Dollars
+    expr: {op: subtract, from: sales.reported_basis, take: sales.correct_basis}
+  - id: sales.h_g_basis_eff
+    printed: "(helper)"
+    label: "(helper)"
+    type: Dollars
+    expr:
+      op: choose
+      alternatives:
+        - guard:
+            op: test
+            any:
+              - {op: test, eq: [sales.code, {const: "B"}]}
+              - {op: test, eq: [sales.code, {const: "BW"}]}
+          then: sales.h_g_basis
+        - guard:
+            op: test
+            not:
+              op: test
+              any:
+                - {op: test, eq: [sales.code, {const: "B"}]}
+                - {op: test, eq: [sales.code, {const: "BW"}]}
+          then: sales.h_g_zero
+  - id: sales.h_g_wash_eff
+    printed: "(helper)"
+    label: "(helper)"
+    type: Dollars
+    expr:
+      op: choose
+      alternatives:
+        - guard:
+            op: test
+            any:
+              - {op: test, eq: [sales.code, {const: "W"}]}
+              - {op: test, eq: [sales.code, {const: "BW"}]}
+          then: sales.wash_loss
+        - guard:
+            op: test
+            not:
+              op: test
+              any:
+                - {op: test, eq: [sales.code, {const: "W"}]}
+                - {op: test, eq: [sales.code, {const: "BW"}]}
+          then: sales.h_g_zero
+  - id: sales.h_g_other
+    printed: "(helper)"
+    label: "(helper)"
+    type: Bool
+    expr: {op: test, eq: [sales.code, {const: "other"}]}

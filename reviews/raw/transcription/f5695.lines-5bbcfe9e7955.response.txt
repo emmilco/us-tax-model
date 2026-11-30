@@ -1,0 +1,51 @@
+lines:
+  - id: f5695.h_l14_ctc
+    printed: "(helper)"
+    label: "Residential Clean Energy Credit Limit Worksheet—Line 14, line 2 item: Child tax credit or credit for other dependents, Form 1040, 1040-SR, or 1040-NR, line 19 (include the amount in the instructions for Schedule 8812 (Form 1040), Credit Limit Worksheet B, line 14, instead of the amount from line 19, if the instructions for Schedule 8812 direct you to complete Credit Limit Worksheet B)"
+    type: Dollars
+    expr:
+      op: choose
+      alternatives:
+        - guard: {op: test, eq: [s8812.clwb_complete, {const: true}]}
+          then: s8812.clwb_14
+        - guard: {op: test, eq: [s8812.clwb_complete, {const: false}]}
+          then: s8812.line14
+    note: "The catalog has no Form 1040 line 19 id. I used Schedule 8812 line 14 as the amount carried to Form 1040 line 19; the supplied pages do not state that link. I read s8812.clwb_complete as 'the Schedule 8812 instructions direct you to complete Credit Limit Worksheet B'; the catalog gives only its id and type."
+  - id: f5695.h_l14_ws2
+    printed: "(helper)"
+    label: "Residential Clean Energy Credit Limit Worksheet—Line 14, line 2: Enter the total of the following credit(s)/adjustment(s) if you are taking the credit(s)/adjustment(s) on your 2025 income tax return: Foreign Tax Credit, Schedule 3 (Form 1040), line 1; Credit for Child and Dependent Care Expenses, Schedule 3, line 2; Nonrefundable Education Credits, Schedule 3, line 3; Retirement Savings Contributions Credit, Schedule 3, line 4; Energy efficient home improvement credit, Form 5695, line 32; Child tax credit or credit for other dependents, Form 1040, line 19"
+    type: Dollars
+    expr:
+      op: sum
+      of: [s3.line1, s3.line2, s3.line3, s3.line4, f5695.line32, f5695.h_l14_ctc]
+    note: "The worksheet also lists Schedule 3 lines 6l, 6d, 6m, 6f, 6g, 6c and 6h. The closed interface has no ids for those amounts, so they are left out of the sum and line 14 refuses on the inputs that stand for them."
+  - id: f5695.line14
+    printed: "14"
+    label: "Limitation based on tax liability. Enter the amount from the Residential Clean Energy Credit Limit Worksheet (worksheet line 3: Subtract line 2 from line 1, where line 1 is the amount from Form 1040, 1040-SR, or 1040-NR, line 18. If zero or less, enter -0- on Form 5695, lines 14 and 15)"
+    type: NonNegDollars
+    expr:
+      op: subtract_floor0
+      from: f1040.line18
+      take: f5695.h_l14_ws2
+    refuses: [s3.docs, s3.elderly_credit, s3.ev_credit, s3.mcc, s3.adoption, s3.prior_forms]
+    shown_when: f5695.part1_any
+    note: "Refusals stand for worksheet line 2 items with no supplied amount: Schedule 3 line 6l (s3.docs, Form 8986), 6d (s3.elderly_credit), 6f and 6m (s3.ev_credit), 6g (s3.mcc), 6c (s3.adoption), and carryforwards of the mortgage interest, adoption and DC homebuyer credits (s3.prior_forms). s3.elderly_credit and s3.ev_credit are catalog Bool inputs but are not in the screening list; I used them as refusals rather than treat the unsupplied amounts as zero. An adoption credit for 2024 expenses of an adoption not final in 2024 (s3.adoption_earlier) is not gated here, because the supplied text does not say when that credit is taken. The 'enter -0- on line 15' effect belongs to line 15, which is reviewed separately. shown_when is my reading that Part I is completed only when f5695.part1_any is true."
+  - id: f5695.h_l31_ws2
+    printed: "(helper)"
+    label: "Energy Efficient Home Improvement Credit Limit Worksheet—Line 31, line 2: Enter the total of the following credit(s)/adjustment(s) if you are taking the credit(s)/adjustment(s) on your 2025 income tax return: Foreign Tax Credit, Schedule 3 (Form 1040), line 1; Credit for Child or Dependent Care Expenses, Schedule 3, line 2; Nonrefundable Education Credits, Schedule 3, line 3; Retirement Savings Contributions Credit, Schedule 3, line 4"
+    type: Dollars
+    expr:
+      op: sum
+      of: [s3.line1, s3.line2, s3.line3, s3.line4]
+    note: "The worksheet also lists Schedule 3 lines 6l and 6d. The closed interface has no ids for those amounts, so they are left out of the sum and line 31 refuses on the inputs that stand for them."
+  - id: f5695.line31
+    printed: "31"
+    label: "Limitation based on tax liability. Enter the amount from the Energy Efficient Home Improvement Credit Limit Worksheet (worksheet line 3: Subtract line 2 from line 1, where line 1 is the amount from Form 1040, 1040-SR, or 1040-NR, line 18. If zero or less, enter -0- on Form 5695, lines 31 and 32)"
+    type: NonNegDollars
+    expr:
+      op: subtract_floor0
+      from: f1040.line18
+      take: f5695.h_l31_ws2
+    refuses: [s3.docs, s3.elderly_credit]
+    shown_when: f5695.part2_any
+    note: "Refusals stand for Schedule 3 line 6l (s3.docs, Form 8986) and line 6d (s3.elderly_credit), which have no supplied amount. s3.elderly_credit is a catalog Bool input but is not in the screening list. The 'enter -0- on line 32' effect belongs to line 32, which is reviewed separately. shown_when is my reading that Part II is completed only when f5695.part2_any is true."

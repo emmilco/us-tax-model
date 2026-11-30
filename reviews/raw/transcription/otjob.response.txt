@@ -1,0 +1,102 @@
+```yaml
+lines:
+  - id: otjob.h_zero
+    printed: "(helper)"
+    label: "Zero (no qualified overtime compensation from this employer)"
+    type: NonNegDollars
+    expr: {op: param, ref: ss.zero}
+    note: "No otjob-specific zero parameter is supplied. The zero-valued NonNegDollars parameter ss.zero is used only as the constant 0."
+  - id: otjob.h_flsa_eligible
+    printed: "(helper)"
+    label: "FLSA-eligible employee of this employer (covered by and not exempt from the FLSA)"
+    type: Bool
+    expr: {op: test, eq: [otjob.flsa, {const: true}]}
+  - id: otjob.h_third
+    printed: "(helper)"
+    label: "Statement shows the total of all wages for the overtime hours (FLSA Overtime Premium plus regular wages): divide the total amount by three (3)"
+    type: NonNegDollars
+    expr: {op: multiply_rate, amount: otjob.statement, rate: {param: s1a.ot_third}}
+  - id: otjob.h_half
+    printed: "(helper)"
+    label: "Overtime paid at double time; statement shows the portion of the overtime earnings that is more than your regular wage rate: multiply that portion by the appropriate fraction (one-half)"
+    type: NonNegDollars
+    expr: {op: multiply_rate, amount: otjob.statement, rate: {param: s1a.ot_half}}
+    note: "The instructions say 'the appropriate fraction'. Notice 2025-69 (C) gives one-half for overtime paid at two times the regular rate, and the overtime_method enumeration covers only double time. Other rates fall under the 'other' method, which is refused."
+  - id: otjob.h_quarter
+    printed: "(helper)"
+    label: "Overtime paid at double time; statement shows the total of all pay for the overtime hours: multiply the total amount by the appropriate fraction (one-fourth)"
+    type: NonNegDollars
+    expr: {op: multiply_rate, amount: otjob.statement, rate: {param: s1a.ot_quarter}}
+    note: "Notice 2025-69 (D) gives one-fourth for overtime paid at two times the regular rate. Example 3 in the instructions ($20,000 total, which gives $5,000) agrees."
+  - id: otjob.h_other_method
+    printed: "(helper)"
+    label: "FLSA-eligible, and the qualified overtime compensation is figured by another reasonable method (paragraph 5, or an adjusted method)"
+    type: Bool
+    expr:
+      op: test
+      all:
+        - {op: test, eq: [otjob.flsa, {const: true}]}
+        - {op: test, eq: [otjob.method, {const: "other"}]}
+    note: "Paragraph 5 (a reasonable method based on the regular rate and hours over 40) and the TIP's adjustment of paragraphs 2 and 4 can't be computed from the supplied interface. The tool refuses this case rather than guessing."
+  - id: otjob.h_special_estimate
+    printed: "(helper)"
+    label: "Employer covered by a different overtime rule in section 7 of the FLSA, and the amount is estimated by a method other than an employer-reported amount"
+    type: Bool
+    expr:
+      op: test
+      all:
+        - {op: test, eq: [otjob.flsa, {const: true}]}
+        - {op: test, eq: [otjob.special_rule, {const: true}]}
+        - {op: test, ne: [otjob.method, {const: "employer_reported"}]}
+    note: "The text says that under a different section 7 rule you 'must compute your overtime compensation using the rule that applies to you and may use any of the following methods so long as it produces a reasonable result'. The tool can't judge reasonableness under another rule. It accepts the amount the employer reported or provided on request, which the text says you can rely on, and refuses the estimating methods for such employers."
+  - id: otjob.col_b
+    printed: "1(b)"
+    label: "Qualified overtime reported on Form W-2, box 1"
+    type: NonNegDollars
+    expr:
+      op: choose
+      alternatives:
+        - guard: {op: test, eq: [otjob.flsa, {const: false}]}
+          then: otjob.h_zero
+        - guard:
+            op: test
+            all:
+              - {op: test, eq: [otjob.flsa, {const: true}]}
+              - op: test
+                any:
+                  - {op: test, eq: [otjob.method, {const: "employer_reported"}]}
+                  - {op: test, eq: [otjob.method, {const: "premium"}]}
+          then: otjob.statement
+        - guard:
+            op: test
+            all:
+              - {op: test, eq: [otjob.flsa, {const: true}]}
+              - {op: test, eq: [otjob.method, {const: "total_time_and_half"}]}
+          then: otjob.h_third
+        - guard:
+            op: test
+            all:
+              - {op: test, eq: [otjob.flsa, {const: true}]}
+              - {op: test, eq: [otjob.method, {const: "premium_double"}]}
+          then: otjob.h_half
+        - guard:
+            op: test
+            all:
+              - {op: test, eq: [otjob.flsa, {const: true}]}
+              - {op: test, eq: [otjob.method, {const: "total_double"}]}
+          then: otjob.h_quarter
+        - guard:
+            op: test
+            all:
+              - {op: test, eq: [otjob.flsa, {const: true}]}
+              - {op: test, eq: [otjob.method, {const: "other"}]}
+          then: otjob.h_zero
+    refuses: [otjob.h_other_method, otjob.h_special_estimate]
+    note: "Overtime paid to an FLSA-ineligible employee is not qualified overtime compensation, so the amount is zero. The line 14a instructions say to enter overtime not included in Form W-2 box 1 (for example, amounts deferred under a qualified retirement plan); the statement input includes it. The 'other' branch exists only to keep the guards exhaustive. It is always refused by otjob.h_other_method."
+  - id: otjob.one
+    printed: "(helper)"
+    label: "One employer (this row of the worksheet, lines 1A through 1E)"
+    type: Count
+    expr: {op: param, ref: ss.one}
+    note: "The IRS pages do not define this interface. The reading chosen is a count of 1 for each employer row, so other forms can count the employers. The worksheet prints five rows (A to E); the pages do not say what to do with more than five. No otjob-specific parameter is supplied, so the Count parameter ss.one (value 1) is used."
+```

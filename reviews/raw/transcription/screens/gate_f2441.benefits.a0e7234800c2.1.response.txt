@@ -1,0 +1,6 @@
+verdict: "COVERS"
+findings:
+  - kind: "WIDE"
+    situation: "A filer whose only dependent care benefits are 2025 employer amounts reported in W-2 box 10, with no sole proprietorship, partnership or grace-period amounts, answers yes to the gate but the gated line should still be false."
+    irs_text: "i2441 p. 5, Line 12: \"Amounts you received as an employee should be shown in box 10 of your Form(s) W-2\"; Line 13: \"Enter on line 13 the amount you carried forward and used in 2025 during the grace period.\""
+    why: "The gate covers every dependent care benefit, but the gated line only gets an amount for benefits outside box 10 or grace-period carryovers. This only adds a question the filer will answer no, which is the intended lean to yes."

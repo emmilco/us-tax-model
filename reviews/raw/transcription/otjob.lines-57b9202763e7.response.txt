@@ -1,0 +1,86 @@
+```yaml
+lines:
+  - id: otjob.h_flsa_yes
+    printed: "(helper)"
+    label: "This employer was required to pay you overtime under section 7 of the FLSA (you were an FLSA-eligible employee of this employer)"
+    type: Bool
+    expr:
+      op: test
+      eq: [otjob.flsa, {const: true}]
+
+  - id: otjob.h_unsupported
+    printed: "(helper)"
+    label: "Qualified overtime from this employer must be figured by a method this tool does not compute (a special FLSA overtime rule, or another method, rate or adjustment)"
+    type: Bool
+    expr:
+      op: test
+      all:
+        - {op: test, eq: [otjob.h_flsa_yes, {const: true}]}
+        - op: test
+          any:
+            - {op: test, eq: [otjob.method, {const: "other"}]}
+            - {op: test, eq: [otjob.special_rule, {const: true}]}
+    note: "Open: the instructions let an employee under a special section 7 rule (7(k), 7(o), 7(j)) use any of methods 1 to 5 'so long as it produces a reasonable result under the rule that applies to you'. Examples 4 and 5 apply one-third, but whether that is reasonable depends on the rule and the facts. Method 5 and the underestimate adjustment ('a reasonable method') also have no fixed formula. Chosen reading: these cases are refused, not computed."
+
+  - id: otjob.h_zero
+    printed: "(helper)"
+    label: "Zero"
+    type: NonNegDollars
+    expr: {op: param, ref: ss.zero}
+
+  - id: otjob.h_third
+    printed: "(helper)"
+    label: "Method 2: total of all wages for the overtime hours (time-and-a-half) divided by three"
+    type: NonNegDollars
+    expr: {op: multiply_rate, amount: otjob.statement, rate: {param: s1a.ot_third}}
+
+  - id: otjob.h_half
+    printed: "(helper)"
+    label: "Method 3: the portion of overtime earnings that is more than your regular wage rate (double time) multiplied by the appropriate fraction (one-half)"
+    type: NonNegDollars
+    expr: {op: multiply_rate, amount: otjob.statement, rate: {param: s1a.ot_half}}
+
+  - id: otjob.h_quarter
+    printed: "(helper)"
+    label: "Method 4: the total of all pay for the overtime hours (double time) multiplied by the appropriate fraction (one-fourth)"
+    type: NonNegDollars
+    expr: {op: multiply_rate, amount: otjob.statement, rate: {param: s1a.ot_quarter}}
+    note: "Instructions method 4 says 'the appropriate fraction'. Notice 2025-69 paragraph (D) gives one-fourth for double time. Example 3 ($20,000 to $5,000) agrees."
+
+  - id: otjob.h_by_method
+    printed: "(helper)"
+    label: "Qualified overtime compensation from this employer, by the method used"
+    type: NonNegDollars
+    expr:
+      op: choose
+      alternatives:
+        - guard:
+            op: test
+            any:
+              - {op: test, eq: [otjob.method, {const: "employer_reported"}]}
+              - {op: test, eq: [otjob.method, {const: "premium"}]}
+          then: otjob.statement
+        - guard: {op: test, eq: [otjob.method, {const: "total_time_and_half"}]}
+          then: otjob.h_third
+        - guard: {op: test, eq: [otjob.method, {const: "premium_double"}]}
+          then: otjob.h_half
+        - guard: {op: test, eq: [otjob.method, {const: "total_double"}]}
+          then: otjob.h_quarter
+        - guard: {op: test, eq: [otjob.method, {const: "other"}]}
+          then: otjob.h_zero
+    note: "The 'other' branch is never used as a result. otjob.col_b refuses that case through otjob.h_unsupported. The zero only completes the guards."
+
+  - id: otjob.col_b
+    printed: "1(b)"
+    label: "Qualified overtime reported on Form W-2, box 1"
+    type: NonNegDollars
+    expr:
+      op: choose
+      alternatives:
+        - guard: {op: test, eq: [otjob.h_flsa_yes, {const: true}]}
+          then: otjob.h_by_method
+        - guard: {op: test, eq: [otjob.h_flsa_yes, {const: false}]}
+          then: otjob.h_zero
+    refuses: [otjob.h_unsupported]
+    note: "Two points were open. (1) The column heading says 'reported on Form W-2, box 1', but the line 14a text says to enter here overtime that is not in box 1 (for example amounts deferred under a qualified retirement plan). Chosen reading: the column holds all qualified overtime from this employer, as the otjob.statement input defines. (2) An employee who was FLSA-eligible for only part of 2025 has no qualified overtime for the exempt part. Chosen reading: the statement amount entered covers only overtime that was required under the FLSA. An employee who was never FLSA-eligible with this employer gets zero ('Overtime pay that is paid to these FLSA-ineligible employees is not qualified overtime compensation')."
+```

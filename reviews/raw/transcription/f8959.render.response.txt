@@ -1,0 +1,75 @@
+```yaml
+lines:
+  - key: "1"
+    status: MATCH
+    reason: "Sums W-2 box 5 Medicare wages and tips over every person, which covers the spouse on a joint return. Territory wage statements, which report Medicare wages in box 22, are refused, and RRTA filers are refused through person.medicare5."
+  - key: "2"
+    status: MISMATCH
+    reason: "The IRS line is \"Unreported tips from Form 4137, line 6\", including the spouse's Form 4137 on a joint return. The program always enters zero. Its only refusal names territory wage statements, so a wage-only filer with Form 4137 tips is not refused and the tips are dropped."
+  - key: "3"
+    status: MISMATCH
+    reason: "The IRS line is \"Wages from Form 8919, line 6\", including the spouse's amount on a joint return. The program always enters zero. Its only refusal names territory wage statements, so a filer with Form 8919 wages and no Schedule C is not screened out and the wages are dropped."
+  - key: "14"
+    status: MATCH
+    reason: "Line 14 is RRTA compensation from W-2 box 14 or Form CT-2 line 2. The program enters zero, and anyone with RRTA compensation or a CT-2 is refused through the person.rrta refusal on line 1's inputs. Within supported cases the zero is correct."
+  - key: "23"
+    status: MATCH
+    reason: "Line 23 is Additional Medicare Tax withheld on RRTA compensation (W-2 box 14 or CT-2 line 3). The program enters zero, and RRTA and CT-2 filers are refused through person.rrta, so zero is correct within supported cases."
+  - key: "4"
+    status: MATCH
+    reason: "\"Add lines 1 through 3\"."
+  - key: "5"
+    status: MATCH
+    reason: "The amounts match the form: $250,000 married filing jointly, $125,000 married filing separately, and $200,000 for single, head of household and qualifying surviving spouse."
+  - key: "6"
+    status: MATCH
+    reason: "\"Subtract line 5 from line 4. If zero or less, enter -0-\"."
+  - key: "7"
+    status: MATCH
+    reason: "\"Multiply line 6 by 0.9% (0.009)\"."
+  - key: "8"
+    status: MATCH
+    reason: "Combines Schedule SE line 6 from each person's Schedule SE, as the instructions direct for multiple Schedules SE. The value cannot go below zero, consistent with \"If you had a loss, enter -0-\". Self-employment income from sources other than Schedule C is screened out."
+  - key: "9"
+    status: MATCH
+    reason: "The filing-status threshold amounts are the same as line 5."
+  - key: "10"
+    status: MATCH
+    reason: "\"Enter the amount from line 4\"."
+  - key: "11"
+    status: MATCH
+    reason: "\"Subtract line 10 from line 9. If zero or less, enter -0-\"."
+  - key: "12"
+    status: MATCH
+    reason: "\"Subtract line 11 from line 8. If zero or less, enter -0-\"."
+  - key: "13"
+    status: MATCH
+    reason: "\"Multiply line 12 by 0.9% (0.009)\"."
+  - key: "15"
+    status: MATCH
+    reason: "The filing-status threshold amounts are the same as line 5."
+  - key: "16"
+    status: MATCH
+    reason: "\"Subtract line 15 from line 14. If zero or less, enter -0-\"."
+  - key: "17"
+    status: MATCH
+    reason: "\"Multiply line 16 by 0.9% (0.009)\"."
+  - key: "18"
+    status: MATCH
+    reason: "\"Add lines 7, 13, and 17\"."
+  - key: "19"
+    status: MISMATCH
+    reason: "Only W-2 box 6 is summed. The instructions also say \"Also include any uncollected Medicare tax on tips from Form W-2, box 12, code B, and any uncollected Medicare tax on the taxable cost of group-term life insurance over $50,000 ... from Form W-2, box 12, code N\". No refusal excludes those cases."
+  - key: "20"
+    status: MATCH
+    reason: "\"Enter the amount from line 1\"."
+  - key: "21"
+    status: MATCH
+    reason: "\"Multiply line 20 by 1.45% (0.0145)\"."
+  - key: "22"
+    status: MATCH
+    reason: "\"Subtract line 21 from line 19. If zero or less, enter -0-\"."
+  - key: "24"
+    status: MATCH
+    reason: "\"Add lines 22 and 23\"."
+```

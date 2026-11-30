@@ -1,0 +1,16 @@
+```yaml
+verdict: "NARROW"
+findings:
+  - kind: "NARROW"
+    situation: "A beneficiary of an employee who died before August 21, 1996, who made no after-tax contributions, has cost on Simplified Method Worksheet line 2 made up only of the death benefit exclusion; a truthful answer to the after-tax contributions question is No, so the Simplified Method question is never reached."
+    irs_text: "If you are the beneficiary of a deceased employee or former employee who died before August 21, 1996, include any death benefit exclusion that you are entitled to (up to $5,000) in the amount entered on line 2 below. (i1040gi 2025 p. 29, Simplified Method Worksheet, Before you begin)"
+    why: "The death benefit exclusion counts as cost on line 2 even though no money paid into the plan was already taxed. The gate asks only about after-tax contributions (box 5/9b), so the tool treats the annuity as fully taxable and drops the tax-free part."
+  - kind: "UNCLEAR"
+    situation: "A survivor or beneficiary receiving payments may read 'money paid into this pension ... already taxed' as asking about their own contributions and answer No, even though the deceased employee or retiree made after-tax contributions."
+    irs_text: "If you are entitled to receive a survivor annuity on the death of an employee, you can exclude part of each annuity payment as a tax-free recovery of the employee's investment in the contract. (p575 2025 p. 34); If you are the survivor of a retiree, use the retiree's age on their annuity starting date. (i1040gi 2025 p. 30)"
+    why: "The question does not say that contributions made by the deceased employee or retiree count. The gated questions mention survivors, but the gate question does not, so a survivor could truthfully answer No and skip the recovery of cost."
+  - kind: "WIDE"
+    situation: "Box 5 shows an amount that is not cost recovered under the annuity rules, such as designated Roth contributions or insurance premiums, on a one-time distribution."
+    irs_text: "From this amount, subtract any contributions (usually shown in box 5) that were taxable to you when made. (i1040gi 2025 p. 30, Rollovers)"
+    why: "The gate holds and asks the annuity questions even when none of the gated lines applies. This only costs extra questions."
+```

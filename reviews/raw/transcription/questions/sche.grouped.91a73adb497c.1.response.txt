@@ -1,0 +1,14 @@
+```yaml
+verdict: "NARROW"
+findings:
+  - kind: "NARROW"
+    situation: "A partnership or S corporation groups a rental with another activity, and the filer, who made no grouping choice personally, answers No."
+    source_text: "i8582 p. 6: \"A partner or shareholder may not treat as separate activities those activities grouped together by the partnership or corporation.\""
+    why: "The question asks whether 'you' treat activities as one, so a filer whose grouping was imposed through a K-1 entity may truthfully say No. The refusal gate is then missed for rentals the filer must treat as grouped."
+    bound: ""
+  - kind: "WIDE"
+    situation: "A filer whose 2024 Form 8582 showed a rental combined with other rentals regroups in 2025 under the NIIT fresh start election so the rental is now separate, but the help still tells them to answer Yes."
+    source_text: "Question help: \"Yes also if your 2024 Form 8582 shows a rental's loss only in one figure with other rentals.\" i8582 p. 6: \"Under the NIIT fresh start election, you may regroup for the first tax year you're subject to the NIIT ... that regrouping will apply to the tax year for which you regroup and all future tax years.\""
+    why: "The help relies on the prior year's grouping, but the text allows a regrouping that changes the current-year grouping. A Yes then refuses a filer whose 2025 rentals are not grouped."
+    bound: ""
+```

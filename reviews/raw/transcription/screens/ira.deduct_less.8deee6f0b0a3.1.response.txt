@@ -1,0 +1,6 @@
+verdict: "NARROW"
+findings:
+  - kind: "NARROW"
+    situation: "A married-filing-jointly filer whose worksheet line 10 is below the applicable $14,000/$15,000/$16,000 threshold must use the Pub. 590-A worksheet even when taking the full IRA deduction."
+    irs_text: "i1040gi p. 98, IRA Deduction Worksheet: \"If married filing jointly and line 10 is less than $14,000 ($15,000 if one spouse is age 50 or older ...; $16,000 if both ...), stop here and use the worksheet in Pub. 590-A to figure your IRA deduction.\""
+    why: "That filer truthfully answers No because they are not choosing a smaller deduction, but the tool's line 20 then just sums lines 12a and 12b from the regular worksheet and does not perform the required Pub. 590-A computation. This is not the already-listed smaller-deduction/Form 8606 refusal."

@@ -1,0 +1,8 @@
+```yaml
+verdict: "COVERS"
+findings:
+  - kind: "WIDE"
+    situation: "A filer whose earlier loss from this partnership was held back only by the basis or at-risk limits, and not on Form 8582, would answer yes, though Part VII, column (c) of the 2024 Form 8582 shows no passive-activity loss for it."
+    irs_text: "i8582 p. 10, Part V, Column (c): \"Enter the unallowed losses for the prior years for each activity. You find these amounts in Part VII, column (c), of your 2024 Form 8582.\""
+    why: "The gate asks about a loss held back on any earlier return, not only a passive-activity loss on Form 8582. This costs only an extra question; the filer enters zero."
+```

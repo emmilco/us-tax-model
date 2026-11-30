@@ -1,0 +1,46 @@
+lines:
+  - key: "(a)"
+    status: MATCH
+    reason: "The restatement follows the Appendix B Table B-1/Table B-2 lookup order and the special Table B-2 categories, including the QIP definition."
+  - key: "(d)"
+    status: MATCH
+    reason: "The IRS recovery period is determined from the property's classification/asset class using the Appendix B tables and the Form 4562 recovery-period table."
+  - key: "(screen) (asset.screen)"
+    status: MATCH
+    reason: "This is a scope screen that names the types of property excluded from this tool; the exclusions are consistent with the Form 4562/Pub. 946 text provided, and narrowing the supported cases is permitted."
+  - key: "(b)"
+    status: MATCH
+    reason: "The placed-in-service definition matches Pub. 946, including readiness and availability and the conversion-date rule; capturing year and separately the quarter is sufficient for this computation."
+  - key: "(c)"
+    status: MATCH
+    reason: "This computes the business/investment-use portion of cost; within the supported cases line 19(c) then reduces that amount by section 179 and the special allowance as column (c) requires."
+  - key: "6(c)"
+    status: MATCH
+    reason: "The restatement describes the elected section 179 cost and the section 179 property/exclusion rules reflected in the provided Form 4562 and Pub. 946 text."
+  - key: "(screen) (asset.bonus_same)"
+    status: MATCH
+    reason: "The special allowance election must be consistent for the entire class of property placed in service in 2025."
+  - key: "14"
+    status: MATCH
+    reason: "The 100%/40%/none choices and the acquisition-date split match the line 14 special depreciation allowance rules for the supported property."
+  - key: "25"
+    status: MISMATCH
+    reason: "IRS line 25 says 'Enter on line 25 your total special depreciation allowance for all qualified listed property'; line 14 is not the listed-property special allowance total, so copying line 14 uses a different operand."
+  - key: "26(i)"
+    status: MISMATCH
+    reason: "IRS says 'Do not include any listed property on line 6. Enter the elected section 179 cost of listed property in column (i) of line 26.'; line 6(c) is not the listed-property elected section 179 cost."
+  - key: "19(c)"
+    status: MATCH
+    reason: "The restatement enters the basis after section 179 and the special allowance, which is what Form 4562 line 19 column (c) requires within the screened cases."
+  - key: "19(g)"
+    status: MATCH
+    reason: "The restatement selects MACRS half-year or mid-quarter depreciation based on whether the mid-quarter test is met, matching the line 19(g) and convention instructions."
+  - key: "(e)"
+    status: MATCH
+    reason: "The convention options are half-year and mid-quarter, and the quarter is needed to apply the mid-quarter convention correctly."
+  - key: "17"
+    status: MATCH
+    reason: "Line 17 is current-year MACRS depreciation for property placed in service before 2025, and zero once the recovery period has ended."
+  - key: "26(h)"
+    status: MATCH
+    reason: "For one listed property, adding current-year MACRS for 2025-placed property and current-year MACRS for prior-placed property reduces to the proper line 26(h) current-year depreciation."

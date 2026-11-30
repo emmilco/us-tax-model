@@ -1,0 +1,10 @@
+verdict: "NARROW"
+findings:
+  - kind: "NARROW"
+    situation: "A filer recovers a nonitemized deduction, such as a deducted bad debt paid back, and has no sales tax refund, so the filer answers NO, but the tool treats the line 8z recovery as zero when the filer did not itemize."
+    irs_text: "If you recover an amount that you deducted in an earlier year when you were figuring your AGI, you must generally include the full amount of the recovery in your income in the year received. (Pub. 525 (2025), p. 28, Nonitemized Deduction Recoveries)"
+    why: "The screen asks only about a sales tax refund, so a non-sales-tax nonitemized recovery gets a truthful NO. The tool's no-answer path zeroes line 8z unless the filer itemized, ignoring the Pub. 525 requirement."
+  - kind: "WIDE"
+    situation: "A filer receives a refund of sales tax that was deducted as a business expense rather than as state or local general sales tax on Schedule A, and answers YES although line 8z should be zero."
+    irs_text: "If you deducted state and local general sales taxes and received a refund of those taxes, include the amount on line 2... (Pub. 525 (2025), p. 27, Worksheet 2, footnote 2); line 8z examples list 'general sales taxes' (i1040gi (2025), p. 92)."
+    why: "The question says 'sales tax' without limiting it to state or local general sales tax deducted on Schedule A. The refusal applies only to the general-sales-tax limitation, so this overbroad YES stops a line 8z computation that should be zero."

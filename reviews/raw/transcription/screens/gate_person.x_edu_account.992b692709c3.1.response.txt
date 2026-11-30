@@ -1,0 +1,6 @@
+verdict: "COVERS"
+findings:
+  - kind: "WIDE"
+    situation: "A filer whose only account is a 529 plan with no distribution in 2025 answers yes to the gate, yet the IRS text gives no Part II or Part V/VIII amount."
+    irs_text: "f5329 p. 2, Part V: \"Complete this part if the contributions to your Coverdell ESAs for 2025 were more than is allowable or you had an amount on line 33 of your 2024 Form 5329\"; p. 1, Part II: \"Complete this part if you included an amount in income ... from a Coverdell education savings account (ESA) or a qualified tuition program (QTP) ... or ... from an ABLE account.\""
+    why: "Holding an account is broader than having excess contributions or a taxable distribution. A 529 plan never feeds the excess-contribution parts. This only costs extra questions."

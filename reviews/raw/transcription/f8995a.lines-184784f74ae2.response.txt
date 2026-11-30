@@ -1,0 +1,14 @@
+```yaml
+lines:
+  - id: f8995a.line33
+    printed: "33"
+    label: "Taxable income before qualified business income deduction"
+    type: Dollars
+    expr: {op: copy, from: qbi.taxable_before}
+    note: "The line 33 instruction only says 'See Taxable income before QBI deduction, earlier', and that earlier section is not in the supplied pages. I read it as the return-level taxable income before the QBI deduction, which is the catalog line qbi.taxable_before (Dollars), and copied that. The type is kept as Dollars because taxable income before the deduction may be zero or less."
+  - id: f8995a.line35
+    printed: "35"
+    label: "Subtract line 34 from line 33. If zero or less, enter -0-"
+    type: NonNegDollars
+    expr: {op: subtract_floor0, from: f8995a.line33, take: f8995a.line34}
+```

@@ -1,0 +1,21 @@
+```yaml
+claims:
+  - item: "dcprov.one"
+    sentences:
+      - quote: "Enter the care provider's name and address."
+        page: "i2441 p. 3"
+      - quote: "If you were covered by your employer's dependent care plan and your employer furnished the care (either at your workplace or by hiring a care provider), enter your employer's name in column (a)."
+        page: "i2441 p. 3"
+      - quote: "If you have more than three care providers, check the box above line 1 and attach a statement to your return with the required information."
+        page: "i2441 p. 2"
+      - quote: "Be sure to put your name and social security number (SSN) on the statement."
+        page: "i2441 p. 2"
+      - quote: "In this situation, all the lines on line 1 of Form 2441 must be completed with information for the three highest paid providers."
+        page: "i2441 p. 2"
+      - quote: "The attached statement must provide the same information for the additional providers not listed on the form."
+        page: "i2441 pp. 2–3"
+      - quote: "If you had neither a qualifying person nor any care providers for 2025, and you are filing Form 2441 only to report taxable income in Part III, enter “none” on line 1, column (a)."
+        page: "i2441 p. 3"
+    why_uncovered: "The per-provider entry encodes only columns (c), (d) and (e) and two helpers. No line or question collects the provider's name and address for columns (a) and (b). Nothing enters the employer's name in column (a) when the employer furnished the care. Nothing handles more than three providers: no box above line 1, no attached statement with the filer's name and SSN, and no rule that the three highest-paid providers go on the form. Nothing enters \"none\" in column (a) when Form 2441 is filed only to report taxable benefits in Part III."
+    effect: "presentation"
+```

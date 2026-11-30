@@ -1,0 +1,604 @@
+```yaml
+lines:
+  - id: dependent.one
+    printed: "(helper)"
+    label: "One (each person listed counts once)"
+    type: Count
+    expr: {op: param, ref: dependent.one}
+  - id: dependent.h_zero
+    printed: "(helper)"
+    label: "Zero"
+    type: NonNegDollars
+    expr: {op: param, ref: ss.zero}
+  - id: dependent.h_rel_qc
+    printed: "(helper)"
+    label: "Son, daughter, stepchild, foster child, brother, sister, stepbrother, stepsister, half brother, half sister, or a descendant of any of them"
+    type: Bool
+    expr:
+      op: test
+      any:
+        - {op: test, eq: [dependent.relationship, {const: "child"}]}
+        - {op: test, eq: [dependent.relationship, {const: "sibling"}]}
+        - {op: test, eq: [dependent.relationship, {const: "sibling_descendant"}]}
+  - id: dependent.h_age_qc
+    printed: "(helper)"
+    label: "Under age 19 at the end of 2025 and younger than you (or your spouse if filing jointly), or under age 24, a full-time student, and younger, or any age and permanently and totally disabled"
+    type: Bool
+    expr:
+      op: test
+      any:
+        - op: test
+          all:
+            - {op: test, lt: [dependent.age, {param: qc.age_limit}]}
+            - {op: test, eq: [dependent.younger, {const: true}]}
+        - op: test
+          all:
+            - {op: test, lt: [dependent.age, {param: qc.student_age_limit}]}
+            - {op: test, eq: [dependent.student, {const: true}]}
+            - {op: test, eq: [dependent.younger, {const: true}]}
+        - {op: test, eq: [dependent.disabled, {const: true}]}
+  - id: dependent.h_self_support_no
+    printed: "(helper)"
+    label: "Who didn't provide over half of their own support for 2025"
+    type: Bool
+    expr:
+      op: test
+      any:
+        - {op: test, eq: [dependent.self_support_view, {const: "under_half"}]}
+        - op: test
+          all:
+            - {op: test, eq: [dependent.self_support_view, {const: "unsure"}]}
+            - {op: test, eq: [dependent.self_support, {const: false}]}
+  - id: dependent.h_qc
+    printed: "(helper)"
+    label: "Step 1: a child who meets the conditions to be your qualifying child"
+    type: Bool
+    expr:
+      op: test
+      all:
+        - {op: test, eq: [dependent.h_rel_qc, {const: true}]}
+        - {op: test, eq: [dependent.h_age_qc, {const: true}]}
+        - {op: test, eq: [dependent.h_self_support_no, {const: true}]}
+        - {op: test, eq: [dependent.joint_return, {const: false}]}
+        - {op: test, ge: [dependent.months, {const: 7, type: Count}]}
+    note: "Lived with you more than half of 2025 is read from the months entry (7 or more; the entry already applies the birth, death, adoption and placement rules). The kidnapped-child treatment and the tiebreaker for a child who is the qualifying child of more than one person are not computed; the person is assumed to be claimed by you."
+  - id: dependent.h_rel_qr_direct
+    printed: "(helper)"
+    label: "A relative who doesn't have to live with you (child, sibling or sibling's child, parent or ancestor or sibling of a parent, step-parent or in-law)"
+    type: Bool
+    expr:
+      op: test
+      any:
+        - {op: test, eq: [dependent.relationship, {const: "child"}]}
+        - {op: test, eq: [dependent.relationship, {const: "sibling"}]}
+        - {op: test, eq: [dependent.relationship, {const: "parent"}]}
+        - {op: test, eq: [dependent.relationship, {const: "parent_relative"}]}
+        - {op: test, eq: [dependent.relationship, {const: "in_law"}]}
+  - id: dependent.h_rel_qr
+    printed: "(helper)"
+    label: "Step 4 relationship: a listed relative, or any other person (other than your spouse) who lived with you all year as a member of your household if your relationship didn't violate local law"
+    type: Bool
+    expr:
+      op: test
+      any:
+        - {op: test, eq: [dependent.h_rel_qr_direct, {const: true}]}
+        - {op: test, eq: [dependent.relationship, {const: "household_member"}]}
+        - op: test
+          all:
+            - op: test
+              any:
+                - {op: test, eq: [dependent.relationship, {const: "sibling_descendant"}]}
+                - {op: test, eq: [dependent.relationship, {const: "other"}]}
+            - {op: test, eq: [dependent.qr_all_year, {const: true}]}
+            - {op: test, eq: [dependent.lawful, {const: true}]}
+        - op: test
+          all:
+            - {op: test, eq: [f1040.status, {const: "mfj"}]}
+            - {op: test, eq: [dependent.spouse_relative, {const: true}]}
+  - id: dependent.h_not_qc_other
+    printed: "(helper)"
+    label: "Who wasn't a qualifying child of any taxpayer for 2025"
+    type: Bool
+    expr:
+      op: test
+      any:
+        - {op: test, eq: [dependent.other_claimant, {const: false}]}
+        - {op: test, eq: [dependent.other_nontaxpayer, {const: true}]}
+  - id: dependent.h_supported_yes
+    printed: "(helper)"
+    label: "For whom you provided over half of the person's support in 2025"
+    type: Bool
+    expr:
+      op: test
+      any:
+        - {op: test, eq: [dependent.supported_view, {const: "over_half"}]}
+        - op: test
+          all:
+            - {op: test, eq: [dependent.supported_view, {const: "unsure"}]}
+            - {op: test, eq: [dependent.supported, {const: true}]}
+  - id: dependent.h_qr
+    printed: "(helper)"
+    label: "Step 4: a person who meets the conditions to be your qualifying relative"
+    type: Bool
+    expr:
+      op: test
+      all:
+        - {op: test, eq: [dependent.h_rel_qr, {const: true}]}
+        - {op: test, eq: [dependent.h_not_qc_other, {const: true}]}
+        - {op: test, lt: [dependent.gross_income, {param: qr.gross_income_limit}]}
+        - {op: test, eq: [dependent.h_supported_yes, {const: true}]}
+    note: "The sheltered-workshop exception to the gross income test is not computed."
+  - id: dependent.h_citizen_ok
+    printed: "(helper)"
+    label: "Was a U.S. citizen, U.S. national, or U.S. resident alien"
+    type: Bool
+    expr:
+      op: test
+      any:
+        - {op: test, eq: [dependent.citizen_ssn, {const: true}]}
+        - {op: test, eq: [dependent.citizen, {const: true}]}
+  - id: dependent.h_citizen_test
+    printed: "(helper)"
+    label: "Was a U.S. citizen, U.S. national, U.S. resident alien, or a resident of Canada or Mexico"
+    type: Bool
+    expr:
+      op: test
+      any:
+        - {op: test, eq: [dependent.h_citizen_ok, {const: true}]}
+        - {op: test, eq: [dependent.canada_mexico, {const: true}]}
+  - id: dependent.h_dependent_filer
+    printed: "(helper)"
+    label: "Not filing a joint return and could be claimed as a dependent on someone else's 2025 return (STOP: you can't claim any dependents)"
+    type: Bool
+    expr:
+      op: test
+      all:
+        - {op: test, ne: [f1040.status, {const: "mfj"}]}
+        - {op: test, eq: [sa.dependent, {const: true}]}
+  - id: dependent.claimed
+    printed: "(helper)"
+    label: "You can claim this person as a dependent (Steps 1, 2 and 4)"
+    type: Bool
+    expr:
+      op: test
+      all:
+        - op: test
+          any:
+            - {op: test, eq: [dependent.h_qc, {const: true}]}
+            - {op: test, eq: [dependent.h_qr, {const: true}]}
+        - {op: test, eq: [dependent.h_citizen_test, {const: true}]}
+        - {op: test, eq: [dependent.h_dependent_filer, {const: false}]}
+    refuses: [dependent.divorced_rule, dependent.married, dependent.multiple_support]
+  - id: dependent.h_tin_ok
+    printed: "(helper)"
+    label: "Did the child have an SSN, ITIN, or ATIN issued on or before the due date of your return (or applied for by then)?"
+    type: Bool
+    expr:
+      op: test
+      any:
+        - {op: test, eq: [dependent.citizen_ssn, {const: true}]}
+        - {op: test, eq: [dependent.tin, {const: true}]}
+  - id: dependent.h_work_ssn_ok
+    printed: "(helper)"
+    label: "Child has an SSN valid for employment and issued before the due date of your 2025 return"
+    type: Bool
+    expr:
+      op: test
+      any:
+        - {op: test, eq: [dependent.citizen_ssn, {const: true}]}
+        - {op: test, eq: [dependent.work_ssn, {const: true}]}
+  - id: dependent.ctc_child
+    printed: "(helper)"
+    label: "Step 3: You can claim the child tax credit for this person"
+    type: Bool
+    expr:
+      op: test
+      all:
+        - {op: test, eq: [dependent.claimed, {const: true}]}
+        - {op: test, eq: [dependent.h_qc, {const: true}]}
+        - {op: test, lt: [dependent.age, {param: ctc.age_limit}]}
+        - {op: test, eq: [dependent.h_citizen_ok, {const: true}]}
+        - {op: test, eq: [dependent.h_tin_ok, {const: true}]}
+        - {op: test, eq: [dependent.h_work_ssn_ok, {const: true}]}
+        - {op: test, eq: [household.ctc_ssn, {const: true}]}
+  - id: dependent.odc_person
+    printed: "(helper)"
+    label: "Steps 3 and 5: You can claim the credit for other dependents for this person"
+    type: Bool
+    expr:
+      op: test
+      all:
+        - {op: test, eq: [dependent.claimed, {const: true}]}
+        - {op: test, eq: [dependent.ctc_child, {const: false}]}
+        - {op: test, eq: [dependent.h_tin_ok, {const: true}]}
+        - {op: test, eq: [dependent.h_citizen_ok, {const: true}]}
+        - {op: test, eq: [household.all_tin, {const: true}]}
+    note: "The filer requirement (you, and your spouse if filing jointly, have an SSN or ITIN issued or applied for by the due date) is read from household.all_tin; its exact treatment of a pending ITIN application is that line's."
+  - id: dependent.h_ctc_per
+    printed: "(helper)"
+    label: "$2,200 per qualifying child"
+    type: NonNegDollars
+    expr: {op: param, ref: ctc.per_child}
+  - id: dependent.h_odc_per
+    printed: "(helper)"
+    label: "$500 per other dependent"
+    type: NonNegDollars
+    expr: {op: param, ref: odc.per_dependent}
+  - id: dependent.h_actc_per
+    printed: "(helper)"
+    label: "$1,700 per qualifying child"
+    type: NonNegDollars
+    expr: {op: param, ref: actc.per_child}
+  - id: dependent.ctc_amount
+    printed: "(helper)"
+    label: "This person's share of Schedule 8812 line 5 ($2,200 if a qualifying child under 17 with the required SSN)"
+    type: NonNegDollars
+    expr:
+      op: choose
+      alternatives:
+        - {guard: {op: test, eq: [dependent.ctc_child, {const: true}]}, then: dependent.h_ctc_per}
+        - {guard: {op: test, eq: [dependent.ctc_child, {const: false}]}, then: dependent.h_zero}
+  - id: dependent.odc_amount
+    printed: "(helper)"
+    label: "This person's share of Schedule 8812 line 7 ($500 if another dependent)"
+    type: NonNegDollars
+    expr:
+      op: choose
+      alternatives:
+        - {guard: {op: test, eq: [dependent.odc_person, {const: true}]}, then: dependent.h_odc_per}
+        - {guard: {op: test, eq: [dependent.odc_person, {const: false}]}, then: dependent.h_zero}
+  - id: dependent.actc_amount
+    printed: "(helper)"
+    label: "This person's share of Schedule 8812 line 16b ($1,700 per qualifying child under 17 with the required SSN)"
+    type: NonNegDollars
+    expr:
+      op: choose
+      alternatives:
+        - {guard: {op: test, eq: [dependent.ctc_child, {const: true}]}, then: dependent.h_actc_per}
+        - {guard: {op: test, eq: [dependent.ctc_child, {const: false}]}, then: dependent.h_zero}
+  - id: dependent.hoh_test1
+    printed: "(helper)"
+    label: "Test 1: You paid over half the cost of keeping up a home that was the main home for all of 2025 of your parent whom you can claim as a dependent"
+    type: Bool
+    expr:
+      op: test
+      all:
+        - {op: test, eq: [dependent.relationship, {const: "parent"}]}
+        - {op: test, eq: [dependent.claimed, {const: true}]}
+        - {op: test, eq: [dependent.parent_home_paid, {const: true}]}
+  - id: dependent.hoh_test2_lived
+    printed: "(helper)"
+    label: "Lived with you for more than half of the year (or more than half the part of the year alive, or since adoption or placement)"
+    type: Bool
+    expr:
+      op: test
+      any:
+        - {op: test, ge: [dependent.months, {const: 7, type: Count}]}
+        - op: test
+          all:
+            - op: test
+              any:
+                - {op: test, eq: [dependent.born_died, {const: true}]}
+                - {op: test, eq: [dependent.placed, {const: true}]}
+            - {op: test, eq: [dependent.part_year_home, {const: true}]}
+  - id: dependent.hoh_test2
+    printed: "(helper)"
+    label: "Test 2: a person who lived in your home for more than half the year and is your dependent (not only because the person lived with you all year) or your unmarried qualifying child who isn't your dependent"
+    type: Bool
+    expr:
+      op: test
+      all:
+        - {op: test, eq: [dependent.hoh_test2_lived, {const: true}]}
+        - op: test
+          any:
+            - op: test
+              all:
+                - {op: test, eq: [dependent.claimed, {const: true}]}
+                - op: test
+                  any:
+                    - {op: test, eq: [dependent.h_qc, {const: true}]}
+                    - {op: test, eq: [dependent.h_rel_qr_direct, {const: true}]}
+            - op: test
+              all:
+                - {op: test, eq: [dependent.h_qc, {const: true}]}
+                - {op: test, eq: [dependent.claimed, {const: false}]}
+    note: "Dependents claimed under the divorced-parents rule or a multiple support agreement, and married qualifying children, are refused by dependent.claimed's screening inputs rather than computed."
+  - id: dependent.hoh_absence
+    printed: "(helper)"
+    label: "This person qualifies you for head of household only by counting an absence from which return was not reasonable to assume or during which you did not keep up the home"
+    type: Bool
+    expr:
+      op: test
+      all:
+        - {op: test, eq: [dependent.hoh_test2, {const: true}]}
+        - {op: test, eq: [dependent.absence_no_return, {const: true}]}
+    note: "Open: the interface meaning. Read as a Test 2 person whose time lived with you counted an absence that Pub. 501 does not treat as temporary; Test 1 (parent need not live with you) is not affected."
+  - id: dependent.eic_child
+    printed: "(helper)"
+    label: "EIC Step 3: a child who meets the conditions to be your qualifying child for the EIC"
+    type: Bool
+    expr:
+      op: test
+      all:
+        - {op: test, eq: [dependent.h_rel_qc, {const: true}]}
+        - {op: test, eq: [dependent.h_age_qc, {const: true}]}
+        - {op: test, eq: [dependent.joint_return, {const: false}]}
+        - {op: test, eq: [dependent.us_half, {const: true}]}
+    refuses: [dependent.divorced_rule, dependent.married]
+  - id: dependent.eic_ssn_child
+    printed: "(helper)"
+    label: "EIC qualifying child who has a valid SSN"
+    type: Bool
+    expr:
+      op: test
+      all:
+        - {op: test, eq: [dependent.eic_child, {const: true}]}
+        - op: test
+          any:
+            - {op: test, eq: [dependent.citizen_ssn, {const: true}]}
+            - {op: test, eq: [dependent.eic_ssn, {const: true}]}
+  - id: dependent.dc_lived_half
+    printed: "(helper)"
+    label: "Lived with you for more than half of 2025 (a person born or who died in 2025: more than half the time alive)"
+    type: Bool
+    expr:
+      op: test
+      any:
+        - {op: test, ge: [dependent.months, {const: 7, type: Count}]}
+        - op: test
+          all:
+            - {op: test, eq: [dependent.born_died, {const: true}]}
+            - {op: test, eq: [dependent.part_year_home, {const: true}]}
+  - id: dependent.h_dc_under13
+    printed: "(helper)"
+    label: "Under age 13 when (some of) the care was provided"
+    type: Bool
+    expr:
+      op: test
+      any:
+        - {op: test, lt: [dependent.age, {param: dc.child_age}]}
+        - op: test
+          all:
+            - {op: test, eq: [dependent.age, {param: dc.child_age}]}
+            - {op: test, eq: [dependent.dc_under13, {const: true}]}
+  - id: dependent.dc_qp
+    printed: "(helper)"
+    label: "Qualifying person: a qualifying child under age 13 whom you can claim as a dependent, or a person not able to care for themselves who lived with you more than half the year and whom you can claim as a dependent"
+    type: Bool
+    expr:
+      op: test
+      any:
+        - op: test
+          all:
+            - {op: test, eq: [dependent.claimed, {const: true}]}
+            - {op: test, eq: [dependent.h_qc, {const: true}]}
+            - {op: test, eq: [dependent.h_dc_under13, {const: true}]}
+        - op: test
+          all:
+            - {op: test, eq: [dependent.dc_incapable, {const: true}]}
+            - {op: test, eq: [dependent.dc_lived_half, {const: true}]}
+            - {op: test, eq: [dependent.claimed, {const: true}]}
+    note: "A disabled person who would be your dependent except for gross income of $5,200 or more, a joint return, or your being claimable by another, and a custodial parent's child under the divorced-parents rule, are not computed per person here (Form 2441 screens them)."
+  - id: dependent.h_cent
+    printed: "(helper)"
+    label: "One cent"
+    type: NonNegDollars
+    expr: {op: param, ref: sc.one_cent}
+  - id: dependent.h_dc_cent
+    printed: "(helper)"
+    label: "One cent if a qualifying person, otherwise zero"
+    type: NonNegDollars
+    expr:
+      op: choose
+      alternatives:
+        - {guard: {op: test, eq: [dependent.dc_qp, {const: true}]}, then: dependent.h_cent}
+        - {guard: {op: test, eq: [dependent.dc_qp, {const: false}]}, then: dependent.h_zero}
+  - id: dependent.dc_count
+    printed: "(helper)"
+    label: "Number of qualifying persons this entry contributes (1 or 0)"
+    type: Count
+    expr: {op: percent_floor, part: dependent.h_dc_cent, whole: {param: sc.hundred_cents}, cap: 1}
+    note: "No atom selects a Count by condition; 1 cent over 100 cents as a whole-number percentage gives 1, zero gives 0."
+  - id: dependent.h_ptc_counts
+    printed: "(helper)"
+    label: "Dependent required to file an income tax return because their income meets the filing threshold"
+    type: Bool
+    expr:
+      op: test
+      all:
+        - {op: test, eq: [dependent.claimed, {const: true}]}
+        - {op: test, eq: [dependent.ptc_files, {const: true}]}
+  - id: dependent.ptc_magi_counted
+    printed: "(helper)"
+    label: "This dependent's modified AGI counted on Form 8962 Worksheet 1-2 (only dependents required to file)"
+    type: Dollars
+    expr:
+      op: choose
+      alternatives:
+        - {guard: {op: test, eq: [dependent.h_ptc_counts, {const: true}]}, then: dependent.ptc_magi}
+        - {guard: {op: test, eq: [dependent.h_ptc_counts, {const: false}]}, then: dependent.h_zero}
+  - id: dependent.edu_student
+    printed: "(helper)"
+    label: "A dependent you claim on your tax return who was a student with qualified education expenses paid in 2025"
+    type: Bool
+    expr:
+      op: test
+      all:
+        - {op: test, eq: [dependent.claimed, {const: true}]}
+        - {op: test, eq: [dependent.edu, {const: true}]}
+  - id: dependent.edu_adj_sum
+    printed: "(helper)"
+    label: "Adjusted Qualified Education Expenses Worksheet line 3: total adjustments (lines 2a, 2b and 2c)"
+    type: NonNegDollars
+    expr: {op: sum, of: [dependent.edu_a_this_year, dependent.edu_a_next_year, dependent.edu_refunds]}
+  - id: dependent.h_edu_over
+    printed: "(helper)"
+    label: "Some academic period's adjustments exceeded its qualified expenses"
+    type: Bool
+    expr:
+      op: test
+      all:
+        - {op: test, gt: [dependent.edu_adj_sum, {const: 0}]}
+        - {op: test, eq: [dependent.edu_over, {const: true}]}
+  - id: dependent.edu_aoc_rules
+    printed: "(helper)"
+    label: "Lines 23 to 26: AOC not claimed 4 prior years, enrolled at least half-time, first 4 years not completed, no felony drug conviction"
+    type: Bool
+    expr:
+      op: test
+      all:
+        - {op: test, eq: [dependent.edu_student, {const: true}]}
+        - {op: test, eq: [dependent.edu_line23, {const: false}]}
+        - {op: test, eq: [dependent.edu_line24, {const: true}]}
+        - {op: test, eq: [dependent.edu_line25, {const: false}]}
+        - {op: test, eq: [dependent.edu_line26, {const: false}]}
+  - id: dependent.h_edu_aoc
+    printed: "(helper)"
+    label: "Student qualifies for the American opportunity credit (lines 23-26, Form 1098-T, institution EIN, TIN issued by the due date)"
+    type: Bool
+    expr:
+      op: test
+      all:
+        - {op: test, eq: [dependent.edu_aoc_rules, {const: true}]}
+        - {op: test, eq: [dependent.edu_1098t, {const: true}]}
+        - {op: test, eq: [dependent.edu_ein, {const: true}]}
+        - {op: test, eq: [dependent.edu_tin_issued, {const: true}]}
+  - id: dependent.h_edu_llc
+    printed: "(helper)"
+    label: "Student's expenses go to the lifetime learning credit (line 31)"
+    type: Bool
+    expr:
+      op: test
+      all:
+        - {op: test, eq: [dependent.edu_student, {const: true}]}
+        - {op: test, eq: [dependent.h_edu_aoc, {const: false}]}
+        - {op: test, eq: [dependent.edu_1098t, {const: true}]}
+        - {op: test, eq: [dependent.edu_tin_issued, {const: true}]}
+  - id: dependent.h_aoc_exp
+    printed: "(helper)"
+    label: "AQEE Worksheet line 1 (AOC): tuition, required fees and course materials needed for a course of study"
+    type: NonNegDollars
+    expr: {op: sum, of: [dependent.edu_inst, dependent.edu_mat]}
+  - id: dependent.h_aqee_aoc
+    printed: "(helper)"
+    label: "AQEE Worksheet line 4 (AOC): subtract line 3 from line 1; if zero or less, enter -0-"
+    type: NonNegDollars
+    expr: {op: subtract_floor0, from: dependent.h_aoc_exp, take: dependent.edu_adj_sum}
+    note: "Adjustments are applied to the student's total rather than period by period; a period whose adjustments exceed its expenses is refused (dependent.h_edu_over)."
+  - id: dependent.h_aoc_cap
+    printed: "(helper)"
+    label: "$4,000"
+    type: NonNegDollars
+    expr: {op: param, ref: aoc.expense_cap}
+  - id: dependent.h_27_fig
+    printed: "(helper)"
+    label: "Adjusted qualified education expenses, not more than $4,000"
+    type: NonNegDollars
+    expr: {op: smaller_of, of: [dependent.h_aqee_aoc, dependent.h_aoc_cap]}
+  - id: dependent.h_band
+    printed: "(helper)"
+    label: "$2,000"
+    type: NonNegDollars
+    expr: {op: param, ref: aoc.full_band}
+  - id: dependent.h_aqee_llc
+    printed: "(helper)"
+    label: "AQEE Worksheet line 4 (LLC): expenses required to be paid to the institution less adjustments; if zero or less, enter -0-"
+    type: NonNegDollars
+    expr: {op: subtract_floor0, from: dependent.edu_inst, take: dependent.edu_adj_sum}
+  - id: dependent.own_child_if_qss
+    printed: "(helper)"
+    label: "Qualifying surviving spouse: this person is your child or stepchild (not a foster child)"
+    type: Bool
+    expr:
+      op: test
+      all:
+        - {op: test, eq: [f1040.status, {const: "qss"}]}
+        - {op: test, eq: [dependent.own_child, {const: true}]}
+    note: "Open: read as the own-child answer asked only when the filing status is qualifying surviving spouse; the dependency part of test 2 is left to the household lines."
+  - id: dependent.child_all_year
+    printed: "(helper)"
+    label: "This child lived in your home for all of 2025"
+    type: Bool
+    expr:
+      op: test
+      all:
+        - {op: test, eq: [dependent.own_child_if_qss, {const: true}]}
+        - {op: test, eq: [dependent.lived_all_year, {const: true}]}
+  - id: dependent.dc_line2d
+    printed: "2(d)"
+    label: "Qualified expenses you incurred and paid in 2025 for the person listed in column (a)"
+    type: NonNegDollars
+    expr:
+      op: choose
+      alternatives:
+        - {guard: {op: test, eq: [dependent.dc_qp, {const: true}]}, then: dependent.dc_paid}
+        - {guard: {op: test, eq: [dependent.dc_qp, {const: false}]}, then: dependent.h_zero}
+    shown_when: dependent.dc_qp
+  - id: dependent.dc_line2c
+    printed: "2(c)"
+    label: "Check here if the qualifying person was over age 12 and was disabled"
+    type: Bool
+    expr:
+      op: test
+      all:
+        - {op: test, eq: [dependent.dc_qp, {const: true}]}
+        - {op: test, eq: [dependent.dc_incapable, {const: true}]}
+        - op: test
+          any:
+            - {op: test, gt: [dependent.age, {param: dc.child_age}]}
+            - op: test
+              all:
+                - {op: test, eq: [dependent.age, {param: dc.child_age}]}
+                - {op: test, eq: [dependent.dc_over12_care, {const: true}]}
+    shown_when: dependent.dc_qp
+  - id: dependent.edu_line27
+    printed: "27"
+    label: "Adjusted qualified education expenses. Don't enter more than $4,000"
+    type: NonNegDollars
+    expr:
+      op: choose
+      alternatives:
+        - {guard: {op: test, eq: [dependent.h_edu_aoc, {const: true}]}, then: dependent.h_27_fig}
+        - {guard: {op: test, eq: [dependent.h_edu_aoc, {const: false}]}, then: dependent.h_zero}
+    refuses: [dependent.h_edu_over]
+    shown_when: dependent.h_edu_aoc
+  - id: dependent.edu_line28
+    printed: "28"
+    label: "Subtract $2,000 from line 27. If zero or less, enter -0-"
+    type: NonNegDollars
+    expr: {op: subtract_floor0, from: dependent.edu_line27, take: {param: aoc.full_band}}
+    shown_when: dependent.h_edu_aoc
+  - id: dependent.edu_line29
+    printed: "29"
+    label: "Multiply line 28 by 25% (0.25)"
+    type: NonNegDollars
+    expr: {op: multiply_rate, amount: dependent.edu_line28, rate: {param: aoc.second_rate}}
+    shown_when: dependent.h_edu_aoc
+  - id: dependent.h_30_sum
+    printed: "(helper)"
+    label: "Add $2,000 to the amount on line 29"
+    type: NonNegDollars
+    expr: {op: sum, of: [dependent.edu_line29, dependent.h_band]}
+  - id: dependent.edu_line30
+    printed: "30"
+    label: "If line 28 is zero, enter the amount from line 27. Otherwise, add $2,000 to the amount on line 29 and enter the result"
+    type: NonNegDollars
+    expr:
+      op: choose
+      alternatives:
+        - {guard: {op: test, eq: [dependent.edu_line28, {const: 0}]}, then: dependent.edu_line27}
+        - {guard: {op: test, gt: [dependent.edu_line28, {const: 0}]}, then: dependent.h_30_sum}
+    shown_when: dependent.h_edu_aoc
+  - id: dependent.edu_line31
+    printed: "31"
+    label: "Adjusted qualified education expenses (lifetime learning credit)"
+    type: NonNegDollars
+    expr:
+      op: choose
+      alternatives:
+        - {guard: {op: test, eq: [dependent.h_edu_llc, {const: true}]}, then: dependent.h_aqee_llc}
+        - {guard: {op: test, eq: [dependent.h_edu_llc, {const: false}]}, then: dependent.h_zero}
+    refuses: [dependent.h_edu_over]
+    shown_when: dependent.h_edu_llc
+    note: "The same tax-free assistance and refunds reduce the institution-paid expenses for the lifetime learning credit; allocation of assistance between course materials and institution charges is not computed."
+```

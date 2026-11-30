@@ -1,0 +1,8 @@
+```yaml
+verdict: "COVERS"
+findings:
+  - kind: "WIDE"
+    situation: "A filer answers yes but has no sale that qualifies for the Schedule D totals: a collectible, a sale with no Form 1099-B/1099-DA showing basis reported, an adjustment or code, the Ordinary box or QOF box checked, or a QOF deferral or termination. The routing question is then asked even though every such sale must still go on Form 8949."
+    irs_text: "i1040sd p. 10, Lines 1a and 8a: \"the aggregate totals from any transactions (except sales of collectibles) for which: • You received a Form 1099-B or Form 1099-DA ... that shows basis was reported to the IRS and doesn't show any adjustments ... • The Ordinary box ... isn't checked; • The QOF box ... isn't checked; ... • You don't need to make any adjustments\""
+    why: "The gate is a free choice and does not test whether a qualifying sale exists, so a yes can lead to questions with no aggregate amount. This costs only extra questions. Reporting every sale on Form 8949 is always allowed (\"You can report\"), so a no never drops an amount."
+```

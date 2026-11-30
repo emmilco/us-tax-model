@@ -1,0 +1,24 @@
+```yaml
+lines:
+  - key: "1"
+    status: MISMATCH
+    reason: "The IRS line is \"Enter the total of all collectibles gain or (loss) from items you reported on Form 8949, Part II\", but the program always enters $0. Its refusals cover only distribution issues, so none excludes Form 8949 Part II collectibles transactions."
+  - key: "2"
+    status: MATCH
+    reason: "The line is the section 1202 exclusion reported with code \"Q\" on Form 8949, Part II. The program enters $0 and refuses with \"Form 8949 code Q ... remain outside scope\" when box 2c is present, which names the excluded case; it does not catch code Q exclusions from direct QSB stock sales."
+  - key: "3"
+    status: MISMATCH
+    reason: "The IRS line is \"the total of all collectibles gain or (loss) from Form 4684, line 4 ...; Form 6252; Form 6781, Part II; and Form 8824\", but the program enters $0. No refusal names any of these forms as outside scope."
+  - key: "5"
+    status: MISMATCH
+    reason: "The IRS line is \"Enter your long-term capital loss carryovers from Schedule D, line 14; and Schedule K-1 (Form 1041), box 11, code D\", but the program uses only Schedule D line 14. It drops the Form 1041 K-1 code D carryover and has no refusal for it."
+  - key: "4"
+    status: MISMATCH
+    reason: "The IRS line is the total collectibles gain reported on \"Form 1099-DIV, box 2d; Form 2439, box 1d; and Schedule K-1 from a partnership, S corporation, estate, or trust\", but the program uses only box 2d. Form 2439 box 1d and K-1 amounts are omitted with no refusal."
+  - key: "6"
+    status: MATCH
+    reason: "The IRS line says \"If Schedule D, line 7, is a (loss), enter that (loss) here. Otherwise, enter -0-\". The smaller of Schedule D line 7 or $0 gives the same value."
+  - key: "7"
+    status: MATCH
+    reason: "The IRS line says \"Combine lines 1 through 6. If zero or less, enter -0-.\" The program adds lines 1 to 6, subtracts $0 and floors the result at zero, which is equivalent."
+```

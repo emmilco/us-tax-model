@@ -1,0 +1,7 @@
+lines:
+  - key: "2"
+    status: MISMATCH
+    reason: "IRS line 2 says \"Enter your qualified dividends from Form 1040, 1040-SR, or 1040-NR, line 3a\"; the restatement instead returns zero unless box 1a ordinary dividends are above zero, so it would drop qualified dividends not reported in box 1a."
+  - key: "6"
+    status: MATCH
+    reason: "The restatement matches the IRS line: \"Subtract line 5 from line 2. If zero or less, enter -0-.\""

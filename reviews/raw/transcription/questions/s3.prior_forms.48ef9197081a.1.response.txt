@@ -1,0 +1,12 @@
+verdict: "NARROW"
+findings:
+  - kind: "NARROW"
+    situation: "A filer who first owed alternative minimum tax in 2024 on deferral items has Form 6251 in the 2024 return but no Form 8801, so truthfully answers no, yet has a minimum tax credit to bring into 2025."
+    source_text: "i8801 p. 1, Who Should File: \"Complete Form 8801 if you are an individual, estate, or trust that for 2024 had: • An AMT liability and adjustments or preferences other than exclusion items, • A credit carryforward to 2025 (on 2024 Form 8801, line 26), or • An unallowed qualified electric vehicle credit\""
+    why: "The question detects only the second of the three cases (a 2024 Form 8801). A 2024 AMT liability shown on Form 6251 is left out, although the help itself mentions \"alternative minimum tax paid earlier\"."
+    bound: ""
+  - kind: "NARROW"
+    situation: "A filer whose 2024 return has Form 8834 with a qualified electric vehicle credit disallowed by the tax limit, but none of the listed forms, answers no although that amount feeds the 2025 minimum tax credit."
+    source_text: "i8801 p. 4, Line 20: \"Enter any qualified electric vehicle credit not allowed for 2024 solely because of the limitation under section 30(b)(3)(B)\""
+    why: "Form 8834 is not in the list of forms, so this amount reaching 2025 through Form 8801 is missed when the filer has no Form 8582-CR or 8801 in the 2024 return."
+    bound: ""

@@ -1,0 +1,6 @@
+verdict: "COVERS"
+findings:
+  - kind: "WIDE"
+    situation: "A degree candidate receives a scholarship or fellowship grant not reported on Form W-2 and uses it entirely for tuition and required course costs."
+    irs_text: "i1040gi p. 92, Line 8r: “if you were a degree candidate, include on line 8r only the amounts you used for expenses other than tuition and course-related expenses.”"
+    why: "The gate is answered yes because a non-W-2 scholarship or fellowship was received, but the IRS text gives line 8r no amount for tuition-only use by a degree candidate. This is a wide yes that does not drop an amount."

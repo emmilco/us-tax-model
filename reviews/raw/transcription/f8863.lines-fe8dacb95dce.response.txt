@@ -1,0 +1,24 @@
+```yaml
+lines:
+  - id: f8863.line3
+    printed: "3"
+    label: "Enter the amount from Form 1040 or 1040-SR, line 11b. But if you're filing Form 2555 or 4563, or you're excluding income from Puerto Rico, see Pub. 970 for the amount to enter instead"
+    type: Dollars
+    expr: {op: copy, from: f8863.line11b_source}
+    refuses: [sa.excluded_income]
+    shown_when: f8863.eligible
+    note: "The Pub. 970 case (Form 2555 or 4563 filed, or Puerto Rico income excluded) needs the excluded income, which is not among the supplied inputs. That case is refused through the screening input sa.excluded_income. Otherwise the line is Form 1040, line 11b. The line is shown with lines 1, 2 and 4, so it uses their condition f8863.eligible."
+  - id: f8863.line11b_source
+    printed: "(helper)"
+    label: "Amount from Form 1040 or 1040-SR, line 11b"
+    type: Dollars
+    expr: {op: copy, from: f1040.line11b}
+  - id: f8863.line14
+    printed: "14"
+    label: "Enter the amount from Form 1040 or 1040-SR, line 11b. But if you're filing Form 2555 or 4563, or you're excluding income from Puerto Rico, see Pub. 970 for the amount to enter instead"
+    type: Dollars
+    expr: {op: copy, from: f1040.line11b}
+    refuses: [sa.excluded_income]
+    shown_when: f8863.show_llc
+    note: "Line 10 says that if it is zero, skip lines 11 through 17, so line 14 is shown under the same condition as lines 11 to 13, f8863.show_llc. The amount is computed either way. The Pub. 970 excluded-income case is refused through sa.excluded_income, as on line 3."
+```

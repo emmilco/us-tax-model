@@ -1,0 +1,9 @@
+```yaml
+lines:
+  - key: "1(c)"
+    status: MATCH
+    reason: "The worksheet asks for \"Qualified tips reported on Form 4137, column 1(c), for this employer.\" The program enters $0 only when the person has no Form 4137 tips (line 2 is zero), where that amount is zero. It refuses whenever Form 4137 tips exist and names that excluded case."
+  - key: "1(d)"
+    status: MATCH
+    reason: "The worksheet says \"Enter the greater of column (b) or column (c),\" and the restatement takes the larger of line 1(b) or line 1(c)."
+```

@@ -1,0 +1,39 @@
+```yaml
+lines:
+  - key: "1"
+    status: MATCH
+    reason: "Line 1 is the medical and dental expenses after reimbursements. Form 7206 instructions allow insurance payments not deducted on Schedule 1, line 17 to be included as medical expenses on Schedule A, so adding line 3 minus line 14 matches. The zero gate applies only when expenses do not exceed 7.5% of AGI, and line 4 would then be zero anyway."
+  - key: "5b"
+    status: MATCH
+    reason: "It enters state and local real estate taxes on owned, non-business real estate, adds the personal-use share of rental taxes, and removes nondeductible amounts. The instructions list those nondeductible amounts: foreign taxes, service charges, improvements, refunds and rebates, and taxes not assessed before 2026."
+  - key: "11"
+    status: MATCH
+    reason: "It enters the deductible value of gifts by cash or check, including out-of-pocket volunteer costs at 14 cents a mile. Benefits received and nondeductible items are subtracted as the instructions direct. Income-limited cases are refused elsewhere in the form, as the line 11 instructions require ('unless a limit on deducting gifts applies')."
+  - key: "5d"
+    status: MATCH
+    reason: "The form says 'Add lines 5a through 5c.'"
+  - key: "6"
+    status: MATCH
+    reason: "The instructions name foreign income taxes and generation-skipping tax as the line 6 items. The program enters zero and refuses every case that would put one of them on the line: the foreign tax deduction election, foreign tax not allowed as a credit, and GST on trust distributions."
+  - key: "8b"
+    status: MATCH
+    reason: "Mortgage interest not reported on Form 1098 is refused through sa.mortgage_unreported. That gate is asked of owners and of anyone who paid interest on a home loan, so zero is correct for the cases the program supports."
+  - key: "8c"
+    status: MATCH
+    reason: "Points not reported on Form 1098, including earlier-year points deducted over the life of the loan, are refused through sa.mortgage_unreported. Zero otherwise."
+  - key: "13"
+    status: MATCH
+    reason: "A charitable carryover from a prior year is refused through sa.gift_carryover_if_no_gifts, which is asked of every filer. Zero otherwise."
+  - key: "15"
+    status: MISMATCH
+    reason: "The line is always entered as zero, and no refusal or gate covers a personal casualty or theft loss. The IRS line reads 'Casualty and theft loss(es) from a federally declared disaster ... Attach Form 4684 and enter the amount from line 18 of that form.' None of the refusals (charity limits, the unsupported items, excluded income) catches such a loss, so a filer who has one would get zero."
+  - key: "16"
+    status: MISMATCH
+    reason: "Gambling losses are handled correctly: losses up to winnings on Schedule 1, line 8b. But sa.unsupported does not refuse three items on the instructions' list for this line: 'Casualty and theft losses of income-producing property ... from Form 4684, lines 32 and 38b, or Form 4797, line 18a', 'Deduction for repayment of amounts under a claim of right if over $3,000', and a net qualified disaster loss. These would be silently omitted."
+  - key: "12"
+    status: MATCH
+    reason: "It enters the total deductible value of property contributions before income limits. Income-limited cases are refused, as are cases needing Section B appraisals or special treatment. The rules on used items and contemporaneous acknowledgments follow the line 12 and gifts-of-$250 instructions."
+  - key: "17"
+    status: MATCH
+    reason: "The form says 'Add the amounts in the far right column for lines 4 through 16.' Those amounts are lines 4, 7, 10, 14, 15 and 16."
+```

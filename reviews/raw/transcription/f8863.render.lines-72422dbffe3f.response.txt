@@ -1,0 +1,21 @@
+```yaml
+lines:
+  - key: "1"
+    status: MATCH
+    reason: "Form line 1 says to enter \"the total of all amounts from all Parts III, line 30\", which is what the sum of person and dependent line 30 amounts gives. The zero when not eligible reflects the instructions' \"Who cannot claim a credit\" (married filing separately, or claimed as a dependent), and the remaining requirements are gated by later lines."
+  - key: "7"
+    status: MATCH
+    reason: "The restatement folds line 6 into this line: line 4 divided by line 5 (\"rounded to at least three places\"), capped at 1.000 when line 4 is at least line 5, and then line 1 is multiplied by it (\"Multiply line 1 by line 6\"). Rounding to exactly three places meets the \"at least three\" requirement. Leaving the line out when line 4 is not above zero follows \"If zero or less, stop.\""
+  - key: "7 (box)"
+    status: MATCH
+    reason: "The instructions say to check the box when conditions 1 (a, b, or c) and 2 apply and condition 3 also applies (\"You're not filing a joint return\"). The restatement tests the filer's own age, student, support and parent-alive conditions on a return that is not joint. It also requires line 7 to be above zero, but the box has no effect on any amount when line 7 is zero."
+  - key: "8"
+    status: MATCH
+    reason: "The form says \"Multiply line 7 by 40% (0.40)\", and the line 7 caution says to \"skip line 8\" when the box is checked. The restatement gives zero when the box is checked and line 7 times 40% otherwise."
+  - key: "9"
+    status: MATCH
+    reason: "The form says \"Subtract line 8 from line 7.\" Line 8 can never exceed line 7, so the floor at zero does not change the result."
+  - key: "10"
+    status: MATCH
+    reason: "The form says to \"enter the total of all amounts from all Parts III, line 31\", and the instructions say to add each student's line 31. The zero for an ineligible return follows \"Who cannot claim a credit\", and omitting the line when line 4 is zero follows line 4's \"stop; you can't take any education credit.\""
+```

@@ -1,0 +1,30 @@
+```yaml
+lines:
+  - key: "26"
+    status: MATCH
+    reason: "The tool enters $0 and refuses whenever line 9 or 10 shows pension or IRA income and the filer reports a NYS, local or federal government pension, which covers what the line 26 instruction allows to be subtracted. The question also names the listed authorities, the ORP and the domestic-relations-order spouses."
+  - key: "28"
+    status: MATCH
+    reason: "The tool enters $0 and refuses whenever lines 2, 3, 6 or 11 show income and the filer included interest on U.S. government obligations or dividends from a fund holding them. That covers the instruction's 'interest income from U.S. government bonds or other U.S. government obligations on lines 2, 6, or 11' and its qualifying mutual-fund dividends."
+  - key: "29"
+    status: MATCH
+    reason: "The tool enters $0 and refuses whenever line 9 or 10 shows pension income that is not a government pension and the recipient was 59½ or older during 2025 or received it as a beneficiary. This covers every case where the instruction allows an exclusion ('59½ before January 1, 2025' or 'became 59½ during 2025')."
+  - key: "54a"
+    status: MISMATCH
+    reason: "The screening question is asked only of people with more than one Schedule C or Schedule C profit over $50,000, so other self-employment earnings get $0 with no refusal. The instructions say MCTMT net earnings include amounts on 'federal Schedule SE (Form 1040), Part 1, line 6', including IRC § 1402 income such as 'services performed by a United States citizen employed by a foreign government, the United Nations, or other international organization', which need not come from a Schedule C."
+  - key: "54b"
+    status: MISMATCH
+    reason: "The same screen is used as for line 54a, so Zone 2 self-employment earnings from sources other than Schedule C get $0 without a refusal. The instructions treat IRC § 1402 income reported on 'federal Schedule SE (Form 1040), Part 1, line 6' as net earnings 'subject to the MCTMT'."
+  - key: "64"
+    status: MATCH
+    reason: "The tool enters $0 and refuses whenever the filer had care expenses or benefits and 'Would you qualify to claim the federal child and dependent care credit for 2025 (whether or not you actually claimed it)?' is answered yes. That is the instruction's own test for completing Form IT-216."
+  - key: "79"
+    status: MATCH
+    reason: "When line 77 shows an overpayment, the tool uses the filer's chosen 'amount of overpayment from line 77 that you want applied to your ... estimated tax for 2026'; otherwise it enters zero. This matches the line 79 instruction."
+  - key: "78"
+    status: MATCH
+    reason: "The tool computes 'subtract line 79 from line 77', floored at zero, and refuses when line 79 is more than line 77. This matches the line 78 text and instruction."
+  - key: "78a"
+    status: MATCH
+    reason: "The tool enters $0 and refuses whenever a refund exists and the filer wants a NYS 529 deposit via Form IT-195. That is the only case where line 78a takes an amount ('Enter on line 78a the amount from Form IT-195, line 4')."
+```

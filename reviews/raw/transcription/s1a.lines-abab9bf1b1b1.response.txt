@@ -1,0 +1,90 @@
+```yaml
+lines:
+  - id: s1a.h_status_mfj
+    printed: "(helper)"
+    label: "Filing status is married filing jointly"
+    type: Bool
+    expr: {op: test, eq: ["f1040.status", {const: "mfj"}]}
+  - id: s1a.h_base_other
+    printed: "(helper)"
+    label: "$150,000"
+    type: NonNegDollars
+    expr: {op: param, ref: s1a.base_other}
+  - id: s1a.h_base_joint
+    printed: "(helper)"
+    label: "$300,000 (married filing jointly)"
+    type: NonNegDollars
+    expr: {op: param, ref: s1a.base_joint}
+  - id: s1a.tips_threshold
+    printed: "9"
+    label: "Enter $150,000 ($300,000 if married filing jointly)"
+    type: NonNegDollars
+    expr:
+      op: choose
+      alternatives:
+        - guard: {op: test, eq: ["s1a.h_status_mfj", {const: true}]}
+          then: s1a.h_base_joint
+        - guard: {op: test, eq: ["s1a.h_status_mfj", {const: false}]}
+          then: s1a.h_base_other
+    note: "The form's Part II caution ('Fill out Part II only if you received qualified tips') is not tied to any single Bool line of this document. s1a.tips covers employee tips only, not line 5 business tips. No shown_when is given, and the line is computed either way."
+  - id: s1a.h_ot_max_other
+    printed: "(helper)"
+    label: "$12,500"
+    type: NonNegDollars
+    expr: {op: param, ref: s1a.ot_max_other}
+  - id: s1a.h_ot_max_joint
+    printed: "(helper)"
+    label: "$25,000 (married filing jointly)"
+    type: NonNegDollars
+    expr: {op: param, ref: s1a.ot_max_joint}
+  - id: s1a.h_ot_max
+    printed: "(helper)"
+    label: "$12,500 ($25,000 if married filing jointly)"
+    type: NonNegDollars
+    expr:
+      op: choose
+      alternatives:
+        - guard: {op: test, eq: ["s1a.h_status_mfj", {const: true}]}
+          then: s1a.h_ot_max_joint
+        - guard: {op: test, eq: ["s1a.h_status_mfj", {const: false}]}
+          then: s1a.h_ot_max_other
+  - id: s1a.ot_capped
+    printed: "15"
+    label: "Enter the smaller of the amount on line 14c or $12,500 ($25,000 if married filing jointly)"
+    type: NonNegDollars
+    expr: {op: smaller_of, of: ["s1a.ot_total", "s1a.h_ot_max"]}
+    note: "Part III's caution covers overtime on Form W-2 and on Forms 1099. s1a.overtime asks only about W-2 overtime, so it does not mark exactly when Part III is filled out. No shown_when is given."
+  - id: s1a.ot_threshold
+    printed: "17"
+    label: "Enter $150,000 ($300,000 if married filing jointly)"
+    type: NonNegDollars
+    expr:
+      op: choose
+      alternatives:
+        - guard: {op: test, eq: ["s1a.h_status_mfj", {const: true}]}
+          then: s1a.h_base_joint
+        - guard: {op: test, eq: ["s1a.h_status_mfj", {const: false}]}
+          then: s1a.h_base_other
+  - id: s1a.h_senior_base_other
+    printed: "(helper)"
+    label: "$75,000"
+    type: NonNegDollars
+    expr: {op: param, ref: s1a.senior_base_other}
+  - id: s1a.h_senior_base_joint
+    printed: "(helper)"
+    label: "$150,000 (married filing jointly)"
+    type: NonNegDollars
+    expr: {op: param, ref: s1a.senior_base_joint}
+  - id: s1a.senior_threshold
+    printed: "32"
+    label: "Enter $75,000 ($150,000 if married filing jointly)"
+    type: NonNegDollars
+    expr:
+      op: choose
+      alternatives:
+        - guard: {op: test, eq: ["s1a.h_status_mfj", {const: true}]}
+          then: s1a.h_senior_base_joint
+        - guard: {op: test, eq: ["s1a.h_status_mfj", {const: false}]}
+          then: s1a.h_senior_base_other
+    note: "No Bool line of this document marks when Part V is filled out, so no shown_when is given. The line is computed either way."
+```

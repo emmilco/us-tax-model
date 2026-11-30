@@ -1,0 +1,54 @@
+```yaml
+lines:
+  - id: scope.household_pay_if_pay
+    printed: "(helper)"
+    label: "Household employee wages not reported on Form(s) W-2 (Form 1040, line 1b): paid as a household employee by a household that gave no W-2, asked only when there was pay not on a W-2"
+    type: Bool
+    expr:
+      op: test
+      all:
+        - {op: test, eq: [scope.pay_no_w2, {const: true}]}
+        - {op: test, eq: [scope.household_pay, {const: true}]}
+    note: "The pages do not define this interface. It is read as the household-employee question, which applies only when the filer said there was pay not on a W-2 (Form 1040 line 1b, 'Household employee wages not reported on Form(s) W-2'). It is true only when both answers are yes."
+  - id: scope.h_reservist
+    printed: "(helper)"
+    label: "Business expenses of reservists who traveled more than 100 miles from home (Schedule 1, line 12)"
+    type: Bool
+    expr:
+      op: test
+      all:
+        - {op: test, eq: [scope.armed_forces, {const: true}]}
+        - {op: test, eq: [scope.reservist_expenses, {const: true}]}
+  - id: scope.h_military_move
+    printed: "(helper)"
+    label: "Moving expenses of a member of the Armed Forces on active duty moving under a permanent change of station (Schedule 1, line 14)"
+    type: Bool
+    expr:
+      op: test
+      all:
+        - {op: test, eq: [scope.armed_forces, {const: true}]}
+        - {op: test, eq: [scope.military_move, {const: true}]}
+  - id: scope.h_performer
+    printed: "(helper)"
+    label: "Performing-arts-related expenses of a qualified performing artist, or business expenses of fee-basis state or local government officials (Schedule 1, line 12)"
+    type: Bool
+    expr:
+      op: test
+      all:
+        - {op: test, eq: [scope.artist_official, {const: true}]}
+        - {op: test, eq: [scope.performer_expenses, {const: true}]}
+  - id: scope.schedule1
+    printed: "(helper)"
+    label: "Schedule 1 adjustments to income outside the tool's scope (lines 12, 14, 23, 24d, 24h and 24i)"
+    type: Bool
+    expr:
+      op: test
+      any:
+        - {op: test, eq: [scope.h_reservist, {const: true}]}
+        - {op: test, eq: [scope.h_military_move, {const: true}]}
+        - {op: test, eq: [scope.h_performer, {const: true}]}
+        - {op: test, eq: [scope.archer_msa, {const: true}]}
+        - {op: test, eq: [scope.reforestation, {const: true}]}
+        - {op: test, eq: [scope.attorney_fees, {const: true}]}
+    note: "The pages do not determine what this interface means. It is read as a screening gate: true when the filer has a Schedule 1 adjustment the tool does not compute. Those adjustments are reservist, performing-artist or fee-basis official expenses (line 12; Form 2106), Armed Forces moving expenses (line 14; Form 3903), the Archer MSA deduction (line 23; Form 8853), reforestation amortization (line 24d), and attorney fees for discrimination, government, Medicare secondary-payer or whistleblower claims (lines 24h and 24i). The follow-up questions are tested only under their screening questions (armed_forces, artist_official). Other items are left out because they appear supported elsewhere in the catalog or are reported on Form 1040 line 1h rather than on Schedule 1: NOL (s1.nol_amount), recovery (rec), and excess deferrals and strike pay (line 1h)."
+```

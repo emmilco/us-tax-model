@@ -1,0 +1,94 @@
+You are checking whether a program's plain-English restatement of each printed line of an IRS form
+or worksheet says what the IRS text says. Work ONLY from the IRS text provided below. Do not rely on
+memory of the tax law or of any software; if the text does not say it, it is not evidence.
+
+# The form
+
+Form id: dcprov
+Title: Form 2441, Part I — persons or organizations who provided the care, one entry per care provider
+Tax year: 2025
+
+# Restated lines
+
+Each line as the program restates it, with its value type and any refusal rule (a case the program
+declines to compute, naming the form the filer must use instead). Amounts are dollars; a "line N" is
+a line of this form unless another form's id precedes it. A value in quotes after the word helper is
+one of the program's intermediate values; helpers are not printed on the IRS form. Where a line to
+judge is itself a helper (keyed h1, h2, ...), its label states what the program means it to be and
+the restatement is how it is computed; judge both against the text. Other helpers are defined in
+the glossary. "Input" means the filer supplies the amount from the named record.
+
+This is a line-scoped review: only the lines listed here are judged in it; the form's other lines are judged separately.
+
+- printed "1(e)" (NonNegDollars): Input — The total amount you actually paid this provider in 2025, including amounts your employer paid to the provider on your behalf, whenever the care was provided and without reducing it by any reimbursement; zero if your employer furnished the care itself, at your workplace or by hiring this provider
+
+# Glossary of helper values and gates
+
+A gate named in a refusal ("when X is true") is listed by its id with its label and restatement.
+Within a glossary entry, an unqualified line name belongs to the form named on that entry.
+
+(none)
+
+# What to decide
+
+For each printed line, compare the restatement with what the IRS text says for that line: the line's
+own words on the form or worksheet, and any instruction text for it in the pages given. Decide:
+
+- MATCH: the restatement computes what the IRS line says, allowing for wording. A refusal or a
+  helper may narrow a line to the cases the program supports; that is still a MATCH when the
+  restatement is right within those cases and the refusal names what is excluded.
+- MISMATCH: the restatement computes something different from the IRS line: a different operand,
+  direction, rate, threshold, condition, rounding or omission that would change the value. Quote
+  the IRS words that differ.
+- UNCLEAR: the restatement cannot be judged from the IRS text given. Say what is missing.
+
+Judge every line listed above, in order, exactly once, keyed exactly as shown in quotes after
+"printed" (a printed number, or a marker qualified by a line id when rows share it) or by its helper name.
+
+# Output
+
+Return ONLY a YAML document of the form
+
+lines:
+  - key: "<printed number or helper name>"
+    status: MATCH | MISMATCH | UNCLEAR
+    reason: "<one or two sentences; for MISMATCH quote the IRS text that differs>"
+
+No prose before or after the YAML.
+
+# IRS text (archived snapshots; page markers show document, revision and page)
+
+===== i2441 (2025) page 3 of 7, in reading order =====
+not listed on the form. The attached statement may optionally include the full list of providers including the ones already listed on the form, but you should indicate which providers listed on the statement are also listed on the form.
+If you had neither a qualifying person nor any care providers for 2025, and you are filing Form 2441 only to report taxable income in Part III, enter “none” on line 1, column (a).
+Due Diligence
+You can show a serious and earnest effort (due diligence) by getting and keeping the provider’s completed Form W-10 or one of the other sources of information listed in the instructions for Form W-10. If the provider doesn't give you the information, complete the entries you can on line 1. For example, enter the provider's name and address. Enter “See Attached Statement” in the columns for which you don't have the information. Then, attach a statement to your return explaining that the provider didn't give you the information you requested.
+Don't list an ineligible related individual as a care provider on line 1. No credit is allowed for any amount paid to your spouse, the parent of your qualifying child, or a person whom you can claim as a dependent. If your child (including stepchild or foster child) provided the care, they must have been age 19 or older by the end of the year and they can't be your dependent.
+!
+CAUTION
+Columns (a) and (b)
+Enter the care provider's name and address. If you were covered by your employer's dependent care plan and your employer furnished the care (either at your workplace or by hiring a care provider), enter your employer's name in column (a). Then, enter “See W-2” in column (b), leave column (c) blank, check the “No” box in column (d), and enter -0- in column (e). But if your employer paid a third party (not hired by your employer) on your behalf to provide the care, you must provide information on the third party in columns (a) through (e).
+Column (c)
+If the care provider is an individual, enter their SSN or individual taxpayer identification number (ITIN). Otherwise, enter the provider's employer identification number (EIN). If the provider is a tax-exempt organization, enter “Tax-Exempt” in column (c).
+U.S. citizens and resident aliens living abroad. If you are living abroad, your care provider may not have, and may not be required to get, a U.S. taxpayer identification number (for example, an SSN or EIN). If so, enter “LAFCP” (Living Abroad Foreign Care Provider) in the space for the care provider's taxpayer identification number.
+Column (d)
+You must check either the "Yes" or "No" box in column (d) to indicate whether or not the care provider listed in column (a) was your household employee during the year. If you pay someone to come to your home and care for your dependent or spouse and you can control not only what work is done but how it is done, that person is probably a household employee and you may need to file Schedule H (Form 1040), Household Employment Taxes, with your tax return and pay household employment taxes. For example, nannies are generally household employees, while daycare centers are not. For more information on a household employer's tax responsibilities, see Schedule H (Form 1040) and its instructions, and Pub. 926, Household Employer’s Tax Guide.
+Column (e)
+Enter the total amount you actually paid in 2025 to the care provider. Also, include amounts your employer paid to a third party on your behalf. It doesn't matter when the expenses were incurred. Don't reduce this amount by any reimbursement you received.
+Part II. Credit for Child and Dependent Care Expenses
+Line 2
+Complete columns (a) through (d) for each qualifying person. If you have more than three qualifying persons, check the box on line 2 and attach a statement to your return with the required information. Be sure to put your name and SSN on the statement. In this situation, all the lines on line 2 of Form 2441 must be completed with information for the three people with the highest qualifying expenses. The attached statement must provide the same information for the additional qualifying people not listed on the form. The attached statement may optionally include the full list of qualifying people including the ones already listed on the form, but you should indicate which qualifying people listed on the statement are also listed on the form.
+Don't list a person on line 2 unless they are listed as an eligible person under Qualifying Person(s), earlier.
+!
+CAUTION
+Column (b)
+You must enter the qualifying person's SSN. Be sure the name and SSN entered agree with the person's social security card. Otherwise, at the time we process your return, we may reduce or disallow your credit. If the child was born and died in 2025 and didn't have an SSN, enter “Died” in column (b) and attach a copy of the child's birth certificate, death certificate, or hospital medical records.
+To find out how to get an SSN, see Social Security Number (SSN) in the Instructions for Form 1040. If the name or SSN on the person's social security card isn't correct, call the Social Security Administration at 800-772-1213.
+If the qualifying person has an ITIN or adoption taxpayer identification number (ATIN), see Taxpayer identification number in Pub. 503.
+Column (c)
+Check the box in column (c) if the qualifying person listed in column (a) was over age 12 at the time the care was provided and was disabled. A person was disabled if they were physically or mentally incapable of caring for themselves. A person over age 12 at the time the care was provided must be physically or mentally incapable of caring for themselves to be listed on line 2. Don’t enter your spouse on line 2 unless they were physically or mentally incapable of caring for themselves. See Qualifying Person(s), earlier.
+Column (d)
+Enter the qualified expenses you incurred and paid in 2025 for the person listed in column (a). If you completed Part III, don't include in column (d) any benefits shown on line 28. Don't include in column (d) the following qualified expenses. • Expenses you incurred in 2024 but didn't pay until 2025. Instead, see the instructions for line 9b, later.
+3
+Instructions for Form 2441 (2025)
+

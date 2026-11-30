@@ -1,0 +1,12 @@
+```yaml
+verdict: "NARROW"
+findings:
+  - kind: "NARROW"
+    situation: "In 2025 the filer receives a state or local income tax refund for 2023 or earlier (for example from an amended return or a late assessment) and received no other recovery, so they truthfully answer no to a question that excludes all state or local income tax refunds."
+    irs_text: "p525 p. 24: 'You can't use the State and Local Income Tax Refund Worksheet ... and must use this discussion if ... 1. You received a refund in 2025 that is for a tax year other than 2024.'; p. 27, Worksheet 2: 'If you recovered amounts from more than 1 year, such as a state income tax refund from 2024 and a casualty loss reimbursement from 2023, complete a separate worksheet for each year.'"
+    why: "An income tax refund for a year before 2024 is a recovery 'for something paid or deducted before 2024' and is exactly what rec.before_prior_year should catch, but the gate's blanket exclusion of state or local income tax refunds removes it. Only 2024 refunds go through the 1040 worksheet path."
+  - kind: "UNCLEAR"
+    situation: "A filer who claimed a credit gets a downward price adjustment on the item, or has a mortgage-interest or tax refund applied as a credit or offset rather than paid in cash, and may not see this as being 'paid back'."
+    irs_text: "p525 p. 28: 'You had a recovery if there was a downward price adjustment or similar adjustment on the item for which you claimed a credit.'; p. 24: 'If you received a refund or credit in 2025 of mortgage interest paid in an earlier year'"
+    why: "'Paid back' suggests receiving money. A price reduction, or a credit against a later bill, is a recovery under the text, but a filer could reasonably answer no. The gate's help gives no credit or price-adjustment example."
+```

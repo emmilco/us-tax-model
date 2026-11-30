@@ -1,0 +1,51 @@
+```yaml
+lines:
+  - key: "2"
+    status: UNCLEAR
+    reason: "The IRS line says 'Combine lines 1i through 1v, column (c)', which sums QBI per trade, business, or aggregation. The restatement sums person.qbi per person, and person.qbi is not defined in the glossary, so it cannot be confirmed to equal the per-business column (c) total."
+  - key: "3"
+    status: MATCH
+    reason: "Zero minus the qbi line 3 carryforward ('as a positive amount') gives the negative figure the form shows in parentheses on line 3. Carryforwards are also excluded by the qbi.unsupported refusal."
+  - key: "4"
+    status: MATCH
+    reason: "This combines lines 2 and 3 and enters -0- if the result is zero or less, as the form says."
+  - key: "5"
+    status: MATCH
+    reason: "1/5 equals the form's '20% (0.20)' applied to line 4."
+  - key: "7"
+    status: MATCH
+    reason: "Prior-year REIT/PTP loss carryforwards are excluded by the qbi.unsupported refusal, so entering zero is correct within the supported cases."
+  - key: "16"
+    status: MATCH
+    reason: "The program enters the combined lines 2 and 3 when the sum is negative and zero otherwise. This matches 'Combine lines 2 and 3. If greater than zero, enter -0-', since a sum of exactly zero gives zero either way."
+  - key: "17"
+    status: MATCH
+    reason: "Line 6 is nonnegative and line 7 is zero in the supported cases, so the sum is never negative and the form's 'If greater than zero, enter -0-' always yields zero."
+  - key: "6"
+    status: MATCH
+    reason: "Qualified REIT dividends are 'reported to you on Form 1099-DIV, line 5' with holding-period and related-payment conditions. PTP income is excluded by the qbi.unsupported refusal."
+  - key: "8"
+    status: MATCH
+    reason: "Line 7 is zero and line 6 is nonnegative, so 'Combine lines 6 and 7. If zero or less, enter -0-' equals line 6."
+  - key: "9"
+    status: MATCH
+    reason: "1/5 equals the form's '20% (0.20)' applied to line 8."
+  - key: "10"
+    status: MATCH
+    reason: "This adds lines 5 and 9, as the form says."
+  - key: "11"
+    status: MATCH
+    reason: "This is Form 1040 line 11a (via line 11b, the 'Amount from line 11a') minus lines 12e and 13b, per the instructions. The zero floor fits 'taxable income' and cannot change line 13. Standard-deduction cases outside the program are named in refusals."
+  - key: "12"
+    status: MISMATCH
+    reason: "The instructions say 'If you're not required to file Schedule D (Form 1040), your net capital gain is the amount reported on Form 1040, 1040-SR, or 1040-NR, line 7a.' The restatement always uses the smaller of Schedule D lines 15 and 16 and never uses line 7a."
+  - key: "13"
+    status: MATCH
+    reason: "This subtracts line 12 from line 11 and enters -0- if the result is zero or less, as the form says."
+  - key: "14"
+    status: MATCH
+    reason: "1/5 equals the form's '20% (0.20)' applied to line 13."
+  - key: "15"
+    status: MATCH
+    reason: "This enters the smaller of line 10 or line 14, as the form says."
+```

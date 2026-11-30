@@ -1,0 +1,14 @@
+```yaml
+verdict: "NARROW"
+findings:
+  - kind: "NARROW"
+    situation: "The filer works 300 hours in the business and their spouse, who is not an owner, works 400 hours, so the filer reads 'you worked in it more than 500 hours' as covering only their own hours and answers no."
+    source_text: "i1040sc p. 4, Line G: \"Participation by your spouse during the tax year in an activity in which you own an interest can be counted as your participation in the activity. This rule applies even if your spouse did not own an interest in the activity and whether or not you and your spouse file a joint return.\""
+    why: "The question's examples speak only of the filer's own work and never say a spouse's hours count, so the filer gives 'no' where Line G needs 'Yes'. The spouse co-ownership screen does not catch this, because the spouse here is not an owner."
+    bound: ""
+  - kind: "NARROW"
+    situation: "The filer materially participates in renting out equipment where the average customer use is 7 days or less, which falls under one of the Form 8582 exceptions, but answers no because the business is renting property."
+    source_text: "i1040sc p. 5, Rental of personal property: \"However, if you met any of the five exceptions listed under Rental Activities in the Instructions for Form 8582, the rental of the property is not treated as a rental activity and the material participation rules explained earlier apply.\""
+    why: "The wording 'something other than a rental activity' gives no hint that a rental meeting one of the five exceptions is not treated as a rental activity. A truthful filer says no where Line G needs 'Yes'."
+    bound: ""
+```

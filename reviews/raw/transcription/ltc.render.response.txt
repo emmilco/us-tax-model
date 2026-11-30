@@ -1,0 +1,9 @@
+```yaml
+lines:
+  - key: "2(a)"
+    status: MATCH
+    reason: "This matches line 2(a), 'Total payments made for that person during the year,' for a qualified long-term care insurance contract. It carries the line 2 note excluding months of eligibility for a subsidized long-term care plan, the persons who may be covered (you, spouse, dependents, child under 27), and the instructions' definition of a qualified contract."
+  - key: "2(b)"
+    status: MATCH
+    reason: "This matches line 2(b): the amount by the person's age at the end of the tax year is $480 (40 or younger), $900 (41–50), $1,800 (51–60), $4,810 (61–70) or $6,020 (71 or older). The age helper's five ranges match these brackets. The instructions also cap each person's total on line 2 across all Forms 7206 at that limit, but this applies to the line 2 entry, not to the 2(b) amount."
+```

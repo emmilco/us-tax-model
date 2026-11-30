@@ -1,0 +1,9 @@
+```yaml
+verdict: "NARROW"
+findings:
+  - kind: "NARROW"
+    situation: "A filer's child, presumed by law enforcement to have been kidnapped by a non-family member during 2025, lived with the filer in the United States for more than half of the pre-kidnapping part of 2025 but not for more than half of the whole year."
+    source_text: "i1040gi p. 21, Kidnapped child: \"you may be able to take the child into account in determining your eligibility for ... the earned income credit (EIC)\"; p. 41 TIP: \"If the child didn't live with you for more than half of 2025 because of a temporary absence, birth, death, placement with you for foster or adoption, or kidnapping, see Exception to time lived with you\""
+    why: "The help tells the filer that time a kidnapped child was missing does not count, so this filer answers no. Line dependent.eic_child_from_joint takes that answer directly as the EIC residency test, with no kidnapping alternative, so the child fails the EIC test even though the instructions list kidnapping as an exception that can satisfy residency."
+    bound: ""
+```

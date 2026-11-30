@@ -1,0 +1,20 @@
+```yaml
+verdict: "NARROW"
+findings:
+  - kind: "NARROW"
+    situation: "A filer who is only the designated beneficiary of a New York 529 account, not its owner, receives a 2025 withdrawal partly included in federal AGI."
+    irs_text: "ny_it201i p. 10, Line 30: \"Beneficiary During 2025, did you, as a beneficiary, receive a withdrawal from one or more tuition savings accounts established under New York's 529 college savings program? ... If Yes, and you included part of the withdrawal in your federal adjusted gross income ... then enter that amount on line 30.\""
+    why: "The computed condition asks whether the filer 'Owned an account in New York's 529 college savings program', so a non-owner beneficiary truthfully answers no and line 30 is zero. The gated question 'did you ... put money into that New York 529 account, or take any out?' also does not clearly reach a beneficiary who received a withdrawal from someone else's account."
+  - kind: "NARROW"
+    situation: "An account owner contributed to a New York 529 account in 2025 but took no distribution, so nothing about the account appears on the federal return."
+    irs_text: "ny_it201i p. 10, Line 30: \"as an account owner, made contributions, enter the amount up to $5,000 ($10,000 for married taxpayers filing a joint return) on line 1 of the Line 30 worksheet.\""
+    why: "The outer helper 'A 529 plan, Coverdell or ABLE account on the return' can truthfully be answered no when there is no Form 1099-Q and no federal entry, because 529 contributions are not reported federally. The computed condition then becomes 'No' and the contribution subtraction is dropped."
+  - kind: "NARROW"
+    situation: "On a joint return, only the spouse owns the New York 529 account, and it had contributions or a nonqualified withdrawal in 2025."
+    irs_text: "ny_it225i p. 8, A-103: \"If you are filing a joint return, include the applicable amounts from all existing accounts owned by you and your spouse\"; ny_it201i p. 10: \"$10,000 for married taxpayers filing a joint return\""
+    why: "The gating helper 'Owned an account in New York's 529 college savings program at any time in 2025' does not mention the spouse. A filer can answer no about their own ownership, which skips both gated questions even though those questions themselves cover the spouse."
+  - kind: "WIDE"
+    situation: "A filer owned a New York 529 account in 2025 but made no contributions or withdrawals."
+    irs_text: "ny_it201i p. 10, Line 30: \"During 2025, did you, as an account owner, make contributions to or a withdrawal from ... If No, go to line 31.\""
+    why: "Ownership at any time in 2025 is broader than the cited contribution-or-withdrawal condition. This only costs extra questions."
+```

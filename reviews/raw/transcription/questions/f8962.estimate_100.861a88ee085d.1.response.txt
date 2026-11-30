@@ -1,0 +1,9 @@
+```yaml
+verdict: "NARROW"
+findings:
+  - kind: "NARROW"
+    situation: "Only a member of the filer's tax family (a spouse or a dependent) enrolled in the Marketplace plan, and the Marketplace estimated household income of at least 100%; read literally, 'When you enrolled' leads the filer to answer no."
+    source_text: "i8962 p. 9: \"You or an individual in your tax family enrolled in a qualified health plan through a Marketplace. • The Marketplace estimated at the time of enrollment that your household income would be at least 100% of the federal poverty line\""
+    why: "The exception applies when anyone in the tax family enrolled, but the question ties the estimate to the filer's own enrollment. A filer who did not enroll personally may answer no, and line 24 then loses PTC the filer is entitled to."
+    bound: ""
+```

@@ -1,0 +1,16 @@
+```yaml
+verdict: "NARROW"
+findings:
+  - kind: "NARROW"
+    situation: "Nonresidential real property placed in service before May 13, 1993 is depreciated straight line over 31.5 years under Table A-7, but the tool only applies Table A-6 or A-7a (39 years)."
+    irs_text: "Table A-7. Nonresidential Real Property / Mid-Month Convention / Straight Line—31.5 Years (p946 2025, p. 74)"
+    why: "This owner uses standard MACRS straight line with the mid-month convention, so would truthfully answer NO to 'another way' and to 'a longer period (ADS)'. The tool would then apply the wrong 39-year rates."
+  - kind: "NARROW"
+    situation: "Real property acquired in a like-kind exchange or involuntary conversion must have its carryover basis depreciated over the remaining recovery period of the old property, and any excess basis depreciated separately."
+    irs_text: "you must depreciate the carryover basis of property you acquire in a like-kind exchange or involuntary conversion ... over the remaining recovery period of the property exchanged ... Figure depreciation separately for the carryover basis and the excess basis (i4562 2025, p. 9, Section B)"
+    why: "Nothing in the screen mentions acquiring the property in an exchange or conversion, and its basis did not change after depreciation began. The filer answers NO, and the tool applies a single table rate from the new acquisition month."
+  - kind: "NARROW"
+    situation: "A portion of the building, such as a replaced roof, was disposed of in 2025, but the owner still holds and rents the building."
+    irs_text: "If you dispose of a portion of a MACRS asset ... you must reduce the basis and depreciation reserve of the MACRS asset by the basis and depreciation reserve attributable to the disposed portion ... before you compute the depreciation deduction (i4562 2025, p. 9, Line 17 Note)"
+    why: "The screen asks whether 'you sold, gave away or stopped renting it', which reads as the whole property, so a partial disposition gets a NO. The tool then applies the table to the unreduced basis."
+```

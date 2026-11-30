@@ -1,0 +1,42 @@
+```yaml
+lines:
+  - key: "7"
+    status: MATCH
+    reason: "The instructions say to report the box 1 amount (or the actual amount if box 1 is wrong) and, for a 2025 overpayment, to 'subtract the amount you repaid from the total amount you received'. The restatement does this. Reductions for contributions and repayments of earlier-year amounts are excluded by a named refusal."
+  - key: "8b"
+    status: MATCH
+    reason: "The line says 'Enter gambling winnings not attributable to a trade or business', including lotteries, raffles and lump sums from selling future lottery payments. The helper enters exactly that, and professional gambling (Schedule C) is excluded by a named refusal."
+  - key: "8g"
+    status: MATCH
+    reason: "Pub. 525 says to report the Alaska Permanent Fund dividend on line 8g without reducing it by the energy relief payment. The helper does this."
+  - key: "8h"
+    status: MATCH
+    reason: "The instruction is 'Enter any jury duty pay'. The input is the total jury duty pay, including any given to the employer, as the instruction requires."
+  - key: "8i"
+    status: MATCH
+    reason: "The instruction is 'Enter prizes and awards but see the instructions for line 8m'. The helper excludes Olympic and Paralympic amounts (a line8_other refusal covers them), prizes the filer refused, and section 74(b) transfers, consistent with Pub. 525."
+  - key: "8j"
+    status: MATCH
+    reason: "Pub. 525 says income from an activity not engaged in for profit, such as a hobby, is entered on line 8j. The helper enters that income."
+  - key: "8r"
+    status: MATCH
+    reason: "The helper enters grants 'not reported on Form W-2' and, for degree candidates, 'only the amounts you used for expenses other than tuition and course-related expenses'. This matches the line 8r instruction."
+  - key: "2a"
+    status: MATCH
+    reason: "The helper enters alimony received under an agreement entered into on or before December 31, 2018, excluding agreements changed after 2018 to expressly apply the new rules. Multiple agreements, recapture and payments that are partly child support are excluded by a named refusal."
+  - key: "9"
+    status: MISMATCH
+    reason: "The form says 'Add lines 8a through 8z', but the restatement omits lines 8a, 8d, 8l, 8n, 8o, 8p, 8q and 8s. The line8_other gate only fires for 8k, 8m, 8t, 8u, 8v and LTC/Form 8853 items, so an amount such as a net operating loss (8a) or a taxable ABLE distribution (8q) would be silently dropped."
+  - key: "10"
+    status: MISMATCH
+    reason: "The form says 'Combine lines 1 through 7 and 9', but the restatement adds only lines 1, 2a, 3, 7 and 9. Lines 4, 5 and 6 are omitted, and no refusal shown here excludes them."
+  - key: "19a"
+    status: MATCH
+    reason: "The line 19a instructions allow the deduction for payments 'under a divorce or separation agreement entered into on or before December 31, 2018' unless the agreement was later changed to expressly exclude it. The helper follows this, and unsupported cases are excluded by a named refusal."
+  - key: "24a"
+    status: MATCH
+    reason: "The instruction is 'Enter your jury duty pay if you gave the pay to your employer because your employer paid your salary while you served on the jury'. The helper enters exactly that amount, and the refusal for amounts above line 8h is a consistency check."
+  - key: "26"
+    status: MISMATCH
+    reason: "The form says 'Add lines 11 through 23 and 25', but the restatement omits line 12 (business expenses of reservists and others, Form 2106), line 14 (Armed Forces moving expenses) and line 23 (Archer MSA deduction). No refusal shown here excludes them."
+```

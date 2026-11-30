@@ -1,0 +1,12 @@
+```yaml
+verdict: "NARROW"
+findings:
+  - kind: "NARROW"
+    situation: "Box 11 shows a code such as A* or ZZ* with \"STMT\" in the dollar space instead of a figure, so a filer reading \"show an amount?\" truthfully answers NO and the tool drops the box 11 income or loss detailed on the attached statement."
+    irs_text: "i1065sk1 (2025) p. 14: \"For those informational items that can't be reported as a single dollar amount, the partnership will enter an asterisk (*) in the left column and enter \"STMT\" in the dollar amount entry space\"; p. 16, Box 11 Code A: \"attach a statement to tell you what kind of portfolio income is reported\""
+    why: "The question asks only whether box 11 shows an amount. \"STMT\" is not an amount, yet the IRS text says those items, such as REMIC income on Schedule E line 38 or other information under code ZZ, must still be reported."
+  - kind: "UNCLEAR"
+    situation: "The screen heading says \"show an amount or STMT\" but the question under the box says only \"show an amount\", so a filer whose box 11 shows only \"STMT\" could read the question either way."
+    irs_text: "i1065sk1 (2025) p. 14: \"the partnership will identify each item by entering a code in the column to the left of the dollar amount entry space\""
+    why: "The heading and the question differ on whether a STMT-only entry counts. The question should name codes or \"STMT\" explicitly so every box 11 entry gets a YES."
+```

@@ -1,0 +1,40 @@
+```yaml
+lines:
+  - id: ny_it2.h_state_shown
+    printed: "(helper)"
+    label: "Box 17a is completed: this Form W-2 shows New York State income tax withheld"
+    type: Bool
+    expr:
+      op: test
+      gt: [ny_it2.state_withheld, {const: 0}]
+    note: "The instructions say to leave boxes 16a and 17a blank if there are no New York State wages or withholding. NYS wages (box 16a) are not in the closed input interface, so the condition is read from withholding only. Box 17a is treated as shown when withholding is more than zero. Where there are NYS wages but no withholding, the text would show 17a with zero; that case cannot be told apart here, and it changes only the display, not the amount."
+  - id: ny_it2.state_whole
+    printed: "17a (whole dollars)"
+    label: "Box 17a NYS income tax withheld (whole dollars: drop amounts below 50 cents and increase amounts from 50 to 99 cents to the next dollar)"
+    type: NonNegDollars
+    expr:
+      op: round
+      of: ny_it2.state_withheld
+      unit: 100
+      rule: half_up
+    shown_when: ny_it2.h_state_shown
+  - id: ny_it2.h_city_shown
+    printed: "(helper)"
+    label: "Box 19 (NYC) is completed: this Form W-2 reports New York City income tax withheld"
+    type: Bool
+    expr:
+      op: test
+      gt: [ny_it2.city_withheld, {const: 0}]
+    note: "The locality boxes 18 through 20 are completed only for NYC or Yonkers wages and withholding reported on the Form W-2. NYC local wages (box 18) are not in the closed interface, so the NYC entry is treated as shown when NYC withholding is more than zero."
+  - id: ny_it2.city_whole
+    printed: "19 (whole dollars)"
+    label: "Box 19 Local income tax withheld, locality NYC (whole dollars: drop amounts below 50 cents and increase amounts from 50 to 99 cents to the next dollar)"
+    type: NonNegDollars
+    expr:
+      op: round
+      of: ny_it2.city_withheld
+      unit: 100
+      rule: half_up
+    shown_when: ny_it2.h_city_shown
+    note: "Box 19 holds local tax withheld for either NYC or Yonkers (Locality a or b). This id is read as the New York City entry, which goes to IT-201 line 73. The Yonkers amount (ny_it2.yonkers_withheld) is rounded separately and is not part of this line."
+```

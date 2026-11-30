@@ -1,0 +1,16 @@
+```yaml
+verdict: "UNCLEAR"
+findings:
+  - kind: "UNCLEAR"
+    situation: "A custodial parent whose child under 13 is claimed by the other parent pays for that child's care and reads the helper as asking whether the care was for their own child under 13 who is listed as a dependent on any return, including the other parent's."
+    irs_text: "i2441 p. 1, Special rule for children of divorced or separated parents or parents who live apart: \"Even if you can't claim your child as a dependent, they are treated as your qualifying person if ... You were the child's custodial parent.\""
+    why: "The helper \"Was any of the care for a person other than your child under 13 listed as a dependent?\" does not say listed on whose return, so this filer could truthfully answer no. With no claimable-dependent answer either, the gate is false and the nondependent qualifying child the special rule covers is dropped."
+  - kind: "WIDE"
+    situation: "All care was for a disabled person (or a disabled child 13 or older) whom the filer does claim as a dependent, or the filer can be claimed as a dependent but paid only for their own dependent child under 13."
+    irs_text: "i2441 p. 1, Qualifying Person(s): \"Any disabled person ... whom you can claim as a dependent or could claim as a dependent except: ...\""
+    why: "The gate is true, but no qualifying person is a nondependent, so the gated line stays false. This costs only an extra question."
+  - kind: "WIDE"
+    situation: "Care was for the filer's disabled spouse."
+    irs_text: "i2441 p. 1, Qualifying Person(s): \"Your disabled spouse who wasn't physically or mentally able to care for themselves and lived with you for more than half the year.\""
+    why: "A spouse is \"a person other than your child under 13 listed as a dependent,\" so the gate holds, yet the spouse is not in either situation the gated question lists."
+```

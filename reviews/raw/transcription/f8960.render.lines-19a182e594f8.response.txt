@@ -1,0 +1,42 @@
+```yaml
+lines:
+  - key: "1"
+    status: MATCH
+    reason: "The line 1 instructions say to include \"Form 1040 or 1040-SR, line 2b.\" Interest adjustments for non-section 1411 businesses or self-charged interest belong on line 7 and fall under the refused business/pass-through cases."
+  - key: "3"
+    status: MATCH
+    reason: "Line 3 is \"Annuities.\" The program enters zero and refuses any return reporting annuity income, so the zero is correct within the supported cases."
+  - key: "4a"
+    status: MATCH
+    reason: "The instructions list \"Schedule 1 (Form 1040), line 3 ... line 5 ... line 6.\" Lines 3 and 6 (business and farm income) and the pass-through parts of line 5 are refused as business or pass-through income, so Schedule 1 line 5 alone is the correct amount in the supported cases."
+  - key: "4b"
+    status: MATCH
+    reason: "Line 4b removes amounts from non-section 1411 trade or business income, including nonpassive rental and royalty income tied to a section 162 trade or business. Those cases are refused as business or pass-through income or as another adjustment, so zero is right otherwise."
+  - key: "5b"
+    status: MATCH
+    reason: "The instructions say line 5b covers \"Gain or loss from the sale of property held in a non-section 1411 trade or business,\" NUA gain, and \"Adjustments to your capital loss carryforwards.\" Each is excluded by the unsupported gate or the carryforward_adj refusal (prior worksheet line 2(i)), and with none present the Net Gains and Losses Worksheet line 2(j) total is zero."
+  - key: "5c"
+    status: MATCH
+    reason: "Line 5c is \"Adjustment from disposition of partnership interest or S corporation stock.\" Such dispositions are refused under the unsupported gate, so zero is correct."
+  - key: "6"
+    status: MATCH
+    reason: "Line 6 is \"Adjustments to investment income for certain CFCs and PFICs.\" CFC and PFIC holdings are refused, so zero is correct."
+  - key: "7"
+    status: MATCH
+    reason: "The line 7 items in the instructions (section 1411 NOL, 404(k) dividends, self-charged interest, deduction recoveries, life insurance/annuity dispositions, Schedule 1 line 8z items, trust distributions) are all refused by the unsupported, refund, or digital_nii gates, including the \"another net investment income adjustment\" catch-all. Zero is correct otherwise."
+  - key: "9c"
+    status: MATCH
+    reason: "The instructions say \"Miscellaneous investment expenses are generally no longer deductible.\" Any other allowed expense is refused as \"a deductible investment expense other than investment interest or state and local tax,\" so zero is correct."
+  - key: "10"
+    status: MATCH
+    reason: "The instructions say \"Early withdrawal penalty (Schedule 1 (Form 1040), line 18) is reported on Form 8960, line 10.\" Other line 10 items, such as trader expenses or other allocable deductions, fall under the refused cases."
+  - key: "4c"
+    status: MATCH
+    reason: "The form says \"Combine lines 4a and 4b,\" which is the sum computed."
+  - key: "8"
+    status: MATCH
+    reason: "The form says \"Combine lines 1, 2, 3, 4c, 5d, 6, and 7,\" which is exactly the sum computed."
+  - key: "13"
+    status: MATCH
+    reason: "The instructions say that without a section 911 exclusion or CFC/PFIC interest, \"your MAGI is your AGI as reported on Form 1040.\" Those cases, and Schedule K-1 (Form 1041) box 14 code H MAGI adjustments from pass-throughs, are refused."
+```

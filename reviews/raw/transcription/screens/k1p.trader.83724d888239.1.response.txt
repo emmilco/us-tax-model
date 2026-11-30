@@ -1,0 +1,6 @@
+verdict: "WIDE"
+findings:
+  - kind: "WIDE"
+    situation: "A partnership whose business is trading real estate for its owners is an “other investment” under the question, so the filer would answer YES, even though the special passive-activity rule covers only trading personal property."
+    irs_text: "i1065sk1 p. 11, Special rules for certain other activities: “Trading personal property for the account of owners of interests in the activity.”"
+    why: "Real estate is not personal property, so this activity is outside the cited nonpassive-trading rule and the tool computes it correctly; the question’s broader “other investments” wording makes the filer trigger the refusal anyway."

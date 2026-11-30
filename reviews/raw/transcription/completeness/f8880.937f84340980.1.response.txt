@@ -1,0 +1,17 @@
+```yaml
+claims:
+  - item: "f8880.line2a"
+    sentences:
+      - quote: "Note: Contributions designated under section 414(h)(2) are treated as employer contributions and, as such, they aren’t voluntary contributions made by the employee. They don’t qualify for the credit and shouldn’t be included on line 2."
+        page: "f8880 p. 2"
+    why_uncovered: "Line 2(a) (and likewise 2(b)) only cites the line text. Nothing in the encoding excludes section 414(h)(2) employer-picked-up contributions, asks about them, or refuses them. These amounts can appear among the W-2 amounts the filer reports for line 2, so they could be counted as elective deferrals or voluntary employee contributions."
+    effect: "amount"
+  - item: "f8880.inelig_a"
+    sentences:
+      - quote: "You were a student if during any part of 5 calendar months of 2025 you: • Were enrolled as a full-time student at a school; or • Took a full-time, on-farm training course given by a school or a state, county, or local government agency."
+        page: "f8880 p. 2"
+      - quote: "A school includes technical, trade, and mechanical schools. It doesn’t include on-the-job training courses, correspondence schools, or schools offering courses only through the Internet."
+        page: "f8880 p. 2"
+    why_uncovered: "The question behind inelig_a (and inelig_b for the spouse) asks only whether the person 'was a student' and cites only the bare disqualification. It does not encode or cite the definition: the 5-calendar-month full-time test, the on-farm training course, and the school rules that exclude on-the-job training, correspondence and internet-only schools. Some filers who should qualify could be wrongly excluded, and some who should be excluded could wrongly qualify."
+    effect: "eligibility"
+```

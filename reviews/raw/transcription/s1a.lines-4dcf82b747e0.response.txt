@@ -1,0 +1,415 @@
+lines:
+  - id: s1a.h_zero
+    printed: "(helper)"
+    label: "Zero (the -0- entries of Schedule 1-A)"
+    type: NonNegDollars
+    expr: {op: param, ref: ss.zero}
+  - id: s1a.h_tips_part
+    printed: "(helper)"
+    label: "Part II is filled out: you received qualified tips you want to deduct and, if married, you file jointly"
+    type: Bool
+    expr:
+      op: test
+      all:
+        - {op: test, eq: [s1a.tips, {const: true}]}
+        - {op: test, ne: [f1040.status, {const: "mfs"}]}
+    note: "The caution says 'If married, you must file jointly to claim this deduction' and the instructions list thresholds only for married filing jointly, single, head of household and qualifying surviving spouse. Read as: no Part II on a married filing separately return. The valid-SSN condition is applied per person in the tip totals, not here."
+  - id: s1a.h_tip_employers
+    printed: "(helper)"
+    label: "Number of employers from which you and/or your spouse (each with a valid SSN) received qualified tips as an employee"
+    type: Count
+    expr:
+      op: sum_over
+      collection: person
+      field: person.tip_employers
+      where: {op: test, eq: [person.work_ssn, {const: true}]}
+    note: "person.tip_employers is taken to be the number of that person's Qualified Tips From More Than One Employer Worksheet rows; the catalog does not give its computation. Persons without an SSN valid for employment are left out because the person who received the tips must have a valid SSN."
+  - id: s1a.h_tip_reported
+    printed: "(helper)"
+    label: "Qualified tips reported on Form W-2, box 7 (or Forms 4070, or box 14 or a statement), of the persons with a valid SSN"
+    type: NonNegDollars
+    expr:
+      op: sum_over
+      collection: person
+      field: person.tip_reported
+      where: {op: test, eq: [person.work_ssn, {const: true}]}
+    note: "person.tip_reported is assumed to be the person's total of worksheet column 1(b) (tipjob.amount); the catalog does not state this. If it is instead the Form 4137 column, line 4a would be wrong."
+  - id: s1a.h_tip_worksheet
+    printed: "(helper)"
+    label: "Qualified Tips From More Than One Employer Worksheet, line 2: add lines 1A through 1E, column (d)"
+    type: NonNegDollars
+    expr:
+      op: sum_over
+      collection: person
+      field: person.tip_total
+      where: {op: test, eq: [person.work_ssn, {const: true}]}
+    note: "person.tip_total is assumed to be the person's total of worksheet column 1(d) (the greater of columns (b) and (c)); the catalog does not state this."
+  - id: s1a.line4a
+    printed: "4a"
+    label: "Enter qualified tips included on Form W-2, box 7, but see the instructions if Form W-2, box 5 is more than $176,100 or you received tips that are not subject to social security and Medicare taxes. If you received tips as an employee with respect to employment with more than one employer, enter -0- on lines 4a and 4b"
+    type: NonNegDollars
+    expr:
+      op: choose
+      alternatives:
+        - guard: {op: test, le: [s1a.h_tip_employers, {const: 1, type: Count}]}
+          then: s1a.h_tip_reported
+        - guard: {op: test, gt: [s1a.h_tip_employers, {const: 1, type: Count}]}
+          then: s1a.h_zero
+    shown_when: s1a.h_tips_part
+    note: "'More than one employer' is counted over the whole return (you and/or your spouse), as the line 4c instruction says."
+  - id: s1a.line4b
+    printed: "4b"
+    label: "Qualified tips included on Form 4137, line 1, row A, column (c). If Form 4137 is not filed, enter -0-"
+    type: NonNegDollars
+    expr: {op: param, ref: ss.zero}
+    refuses: [f8959.unsupported]
+    shown_when: s1a.h_tips_part
+    note: "The closed input interface has no Form 4137 amounts, so only the 'Form 4137 is not filed' case is encoded. f8959.unsupported is the screening question that names tips not reported to the employer (Form 4137); it is listed as the refusal, although it also covers other situations."
+  - id: s1a.h_line4c_one
+    printed: "(helper)"
+    label: "The larger of line 4a or line 4b"
+    type: NonNegDollars
+    expr: {op: larger_of, of: [s1a.line4a, s1a.line4b]}
+  - id: s1a.line4c
+    printed: "4c"
+    label: "If you only received qualified tips as an employee with respect to employment with one employer, enter the larger of line 4a or line 4b. Otherwise, see the instructions to determine the amount to enter on line 4c (Qualified Tips From More Than One Employer Worksheet, line 2)"
+    type: NonNegDollars
+    expr:
+      op: choose
+      alternatives:
+        - guard: {op: test, le: [s1a.h_tip_employers, {const: 1, type: Count}]}
+          then: s1a.h_line4c_one
+        - guard: {op: test, gt: [s1a.h_tip_employers, {const: 1, type: Count}]}
+          then: s1a.h_tip_worksheet
+    shown_when: s1a.h_tips_part
+  - id: s1a.line5
+    printed: "5"
+    label: "Qualified tips received in the course of a trade or business. Qualified tip amount included in Form 1099-NEC, box 1; Form 1099-MISC, box 3; or Form 1099-K, box 1a. Do not enter more than the net profit from the trade or business"
+    type: NonNegDollars
+    expr: {op: param, ref: ss.zero}
+    refuses: [s1.sc_1a]
+    shown_when: s1a.h_tips_part
+    note: "No input carries trade-or-business tips (they are screened with Schedule C), so only the case of none is encoded. s1.sc_1a is assumed to be the return-level gate for a Schedule C whose income includes qualified tips or overtime for Schedule 1-A (sc.tips_ot); the catalog does not state its computation."
+  - id: s1a.line6
+    printed: "6"
+    label: "Add lines 4c and 5"
+    type: NonNegDollars
+    expr: {op: sum, of: [s1a.line4c, s1a.line5]}
+    shown_when: s1a.h_tips_part
+  - id: s1a.h_tips_max
+    printed: "(helper)"
+    label: "$25,000"
+    type: NonNegDollars
+    expr: {op: param, ref: s1a.tips_max}
+  - id: s1a.line7
+    printed: "7"
+    label: "Enter the smaller of the amount on line 6 or $25,000"
+    type: NonNegDollars
+    expr: {op: smaller_of, of: [s1a.line6, s1a.h_tips_max]}
+    shown_when: s1a.h_tips_part
+  - id: s1a.line8
+    printed: "8"
+    label: "Enter the amount from line 3"
+    type: Dollars
+    expr: {op: copy, from: s1a.line3}
+    shown_when: s1a.h_tips_part
+  - id: s1a.h_base_other
+    printed: "(helper)"
+    label: "$150,000"
+    type: NonNegDollars
+    expr: {op: param, ref: s1a.base_other}
+  - id: s1a.h_base_joint
+    printed: "(helper)"
+    label: "$300,000 if married filing jointly"
+    type: NonNegDollars
+    expr: {op: param, ref: s1a.base_joint}
+  - id: s1a.line9
+    printed: "9"
+    label: "Enter $150,000 ($300,000 if married filing jointly)"
+    type: NonNegDollars
+    expr:
+      op: choose
+      alternatives:
+        - guard: {op: test, eq: [f1040.status, {const: "mfj"}]}
+          then: s1a.h_base_joint
+        - guard: {op: test, ne: [f1040.status, {const: "mfj"}]}
+          then: s1a.h_base_other
+    shown_when: s1a.h_tips_part
+  - id: s1a.line10
+    printed: "10"
+    label: "Subtract line 9 from line 8. If zero or less, enter the amount from line 7 on line 13"
+    type: Dollars
+    expr: {op: subtract, from: s1a.line8, take: s1a.line9}
+    shown_when: s1a.h_tips_part
+  - id: s1a.h_tips_excess
+    printed: "(helper)"
+    label: "Line 10, if more than zero (otherwise zero: lines 11 and 12 are skipped)"
+    type: NonNegDollars
+    expr: {op: subtract_floor0, from: s1a.line10, take: {const: 0}}
+  - id: s1a.h_tips_thousands
+    printed: "(helper)"
+    label: "Line 10 decreased to the next lower whole multiple of $1,000 (line 11 times $1,000)"
+    type: NonNegDollars
+    expr: {op: round, of: s1a.h_tips_excess, unit: 100000, rule: down}
+  - id: s1a.h_tips_reduced
+    printed: "(helper)"
+    label: "Part II is filled out and line 10 is more than zero (lines 11 and 12 are completed)"
+    type: Bool
+    expr:
+      op: test
+      all:
+        - {op: test, eq: [s1a.tips, {const: true}]}
+        - {op: test, ne: [f1040.status, {const: "mfs"}]}
+        - {op: test, gt: [s1a.line10, {const: 0}]}
+  - id: s1a.line12
+    printed: "12"
+    label: "Multiply line 11 by $100"
+    type: NonNegDollars
+    expr: {op: multiply_rate, amount: s1a.h_tips_thousands, rate: {param: s1a.hundred_per_thousand}}
+    shown_when: s1a.h_tips_reduced
+    note: "Line 11 (line 10 divided by $1,000, decreased to the next lower whole number) is folded in: line 10 is rounded down to a multiple of $1,000 and multiplied by 1/10, which equals line 11 times $100 exactly."
+  - id: s1a.h_line13_figured
+    printed: "(helper)"
+    label: "Subtract line 12 from line 7. If zero or less, enter -0- (line 7 when line 10 is zero or less)"
+    type: NonNegDollars
+    expr: {op: subtract_floor0, from: s1a.line7, take: s1a.line12}
+  - id: s1a.line13
+    printed: "13"
+    label: "Qualified tips deduction. Subtract line 12 from line 7. If zero or less, enter -0-"
+    type: NonNegDollars
+    expr:
+      op: choose
+      alternatives:
+        - guard: {op: test, eq: [s1a.h_tips_part, {const: true}]}
+          then: s1a.h_line13_figured
+        - guard: {op: test, eq: [s1a.h_tips_part, {const: false}]}
+          then: s1a.h_zero
+    shown_when: s1a.h_tips_part
+    note: "Zero when Part II is not filled out (no qualified tips to deduct, or married filing separately)."
+  - id: s1a.h_ot_part
+    printed: "(helper)"
+    label: "Part III is filled out: you received qualified overtime compensation you want to deduct and, if married, you file jointly"
+    type: Bool
+    expr:
+      op: test
+      all:
+        - {op: test, eq: [s1a.overtime, {const: true}]}
+        - {op: test, ne: [f1040.status, {const: "mfs"}]}
+    note: "'If married, you must file jointly to claim this deduction' is read as no Part III on a married filing separately return. The valid-SSN condition is applied per person on line 14a."
+  - id: s1a.line14a
+    printed: "14a"
+    label: "Qualified overtime compensation included in Form W-2, box 1. If you received qualified overtime compensation not reported on Form W-2, box 1, see instructions (more than one employer: Qualified Overtime Compensation From More Than One Employer Worksheet, line 2)"
+    type: NonNegDollars
+    expr:
+      op: sum_over
+      collection: person
+      field: person.ot_total
+      where: {op: test, eq: [person.work_ssn, {const: true}]}
+    shown_when: s1a.h_ot_part
+    note: "person.ot_total is assumed to be the person's total of worksheet column 1(b) (otjob.col_b); the catalog does not state this. With one employer the total is that employer's amount, so both cases are the same sum. Persons without an SSN valid for employment are left out because the person who received the overtime must have a valid SSN."
+  - id: s1a.line14b
+    printed: "14b"
+    label: "Qualified overtime compensation included in Form 1099-NEC, box 1, or Form 1099-MISC, box 3 (see instructions)"
+    type: NonNegDollars
+    expr: {op: param, ref: ss.zero}
+    refuses: [s1.sc_1a]
+    shown_when: s1a.h_ot_part
+    note: "No input carries overtime reported on Form 1099-NEC or 1099-MISC (it is screened with Schedule C), so only the case of none is encoded. s1.sc_1a is assumed to be the return-level gate for sc.tips_ot."
+  - id: s1a.line14c
+    printed: "14c"
+    label: "Add lines 14a and 14b"
+    type: NonNegDollars
+    expr: {op: sum, of: [s1a.line14a, s1a.line14b]}
+    shown_when: s1a.h_ot_part
+  - id: s1a.h_ot_max_other
+    printed: "(helper)"
+    label: "$12,500"
+    type: NonNegDollars
+    expr: {op: param, ref: s1a.ot_max_other}
+  - id: s1a.h_ot_max_joint
+    printed: "(helper)"
+    label: "$25,000 if married filing jointly"
+    type: NonNegDollars
+    expr: {op: param, ref: s1a.ot_max_joint}
+  - id: s1a.h_ot_max
+    printed: "(helper)"
+    label: "$12,500 ($25,000 if married filing jointly)"
+    type: NonNegDollars
+    expr:
+      op: choose
+      alternatives:
+        - guard: {op: test, eq: [f1040.status, {const: "mfj"}]}
+          then: s1a.h_ot_max_joint
+        - guard: {op: test, ne: [f1040.status, {const: "mfj"}]}
+          then: s1a.h_ot_max_other
+  - id: s1a.line15
+    printed: "15"
+    label: "Enter the smaller of the amount on line 14c or $12,500 ($25,000 if married filing jointly)"
+    type: NonNegDollars
+    expr: {op: smaller_of, of: [s1a.line14c, s1a.h_ot_max]}
+    shown_when: s1a.h_ot_part
+  - id: s1a.line16
+    printed: "16"
+    label: "Enter the amount from line 3"
+    type: Dollars
+    expr: {op: copy, from: s1a.line3}
+    shown_when: s1a.h_ot_part
+  - id: s1a.line17
+    printed: "17"
+    label: "Enter $150,000 ($300,000 if married filing jointly)"
+    type: NonNegDollars
+    expr:
+      op: choose
+      alternatives:
+        - guard: {op: test, eq: [f1040.status, {const: "mfj"}]}
+          then: s1a.h_base_joint
+        - guard: {op: test, ne: [f1040.status, {const: "mfj"}]}
+          then: s1a.h_base_other
+    shown_when: s1a.h_ot_part
+  - id: s1a.line18
+    printed: "18"
+    label: "Subtract line 17 from line 16. If zero or less, enter the amount from line 15 on line 21"
+    type: Dollars
+    expr: {op: subtract, from: s1a.line16, take: s1a.line17}
+    shown_when: s1a.h_ot_part
+  - id: s1a.h_ot_excess
+    printed: "(helper)"
+    label: "Line 18, if more than zero (otherwise zero: lines 19 and 20 are skipped)"
+    type: NonNegDollars
+    expr: {op: subtract_floor0, from: s1a.line18, take: {const: 0}}
+  - id: s1a.h_ot_thousands
+    printed: "(helper)"
+    label: "Line 18 decreased to the next lower whole multiple of $1,000 (line 19 times $1,000)"
+    type: NonNegDollars
+    expr: {op: round, of: s1a.h_ot_excess, unit: 100000, rule: down}
+  - id: s1a.h_ot_reduced
+    printed: "(helper)"
+    label: "Part III is filled out and line 18 is more than zero (lines 19 and 20 are completed)"
+    type: Bool
+    expr:
+      op: test
+      all:
+        - {op: test, eq: [s1a.overtime, {const: true}]}
+        - {op: test, ne: [f1040.status, {const: "mfs"}]}
+        - {op: test, gt: [s1a.line18, {const: 0}]}
+  - id: s1a.line20
+    printed: "20"
+    label: "Multiply line 19 by $100"
+    type: NonNegDollars
+    expr: {op: multiply_rate, amount: s1a.h_ot_thousands, rate: {param: s1a.hundred_per_thousand}}
+    shown_when: s1a.h_ot_reduced
+    note: "Line 19 (line 18 divided by $1,000, decreased to the next lower whole number) is folded in: line 18 is rounded down to a multiple of $1,000 and multiplied by 1/10."
+  - id: s1a.h_line21_figured
+    printed: "(helper)"
+    label: "Subtract line 20 from line 15. If zero or less, enter -0- (line 15 when line 18 is zero or less)"
+    type: NonNegDollars
+    expr: {op: subtract_floor0, from: s1a.line15, take: s1a.line20}
+  - id: s1a.line21
+    printed: "21"
+    label: "Qualified overtime compensation deduction. Subtract line 20 from line 15. If zero or less, enter -0-"
+    type: NonNegDollars
+    expr:
+      op: choose
+      alternatives:
+        - guard: {op: test, eq: [s1a.h_ot_part, {const: true}]}
+          then: s1a.h_line21_figured
+        - guard: {op: test, eq: [s1a.h_ot_part, {const: false}]}
+          then: s1a.h_zero
+    shown_when: s1a.h_ot_part
+    note: "Zero when Part III is not filled out (no qualified overtime to deduct, or married filing separately)."
+  - id: s1a.line23
+    printed: "23"
+    label: "Add lines 22a and 22b, column (iii)"
+    type: NonNegDollars
+    expr: {op: sum_over, collection: carloan, field: carloan.col_iii}
+    shown_when: s1a.carloan
+    note: "All loans are added, including any beyond two VINs reported on an attached statement. carloan.col_iii is assumed to be zero for a loan that does not qualify; the catalog does not give its computation."
+  - id: s1a.h_car_max
+    printed: "(helper)"
+    label: "$10,000"
+    type: NonNegDollars
+    expr: {op: param, ref: s1a.car_max}
+  - id: s1a.line24
+    printed: "24"
+    label: "Enter the smaller of the amount on line 23 or $10,000"
+    type: NonNegDollars
+    expr: {op: smaller_of, of: [s1a.line23, s1a.h_car_max]}
+    shown_when: s1a.carloan
+  - id: s1a.line25
+    printed: "25"
+    label: "Enter the amount from line 3"
+    type: Dollars
+    expr: {op: copy, from: s1a.line3}
+    shown_when: s1a.carloan
+  - id: s1a.h_car_base_other
+    printed: "(helper)"
+    label: "$100,000"
+    type: NonNegDollars
+    expr: {op: param, ref: s1a.car_base_other}
+  - id: s1a.h_car_base_joint
+    printed: "(helper)"
+    label: "$200,000 if married filing jointly"
+    type: NonNegDollars
+    expr: {op: param, ref: s1a.car_base_joint}
+  - id: s1a.line26
+    printed: "26"
+    label: "Enter $100,000 ($200,000 if married filing jointly)"
+    type: NonNegDollars
+    expr:
+      op: choose
+      alternatives:
+        - guard: {op: test, eq: [f1040.status, {const: "mfj"}]}
+          then: s1a.h_car_base_joint
+        - guard: {op: test, ne: [f1040.status, {const: "mfj"}]}
+          then: s1a.h_car_base_other
+    shown_when: s1a.carloan
+  - id: s1a.line27
+    printed: "27"
+    label: "Subtract line 26 from line 25. If zero or less, enter the amount from line 24 on line 30"
+    type: Dollars
+    expr: {op: subtract, from: s1a.line25, take: s1a.line26}
+    shown_when: s1a.carloan
+  - id: s1a.h_car_excess
+    printed: "(helper)"
+    label: "Line 27, if more than zero (otherwise zero: lines 28 and 29 are skipped)"
+    type: NonNegDollars
+    expr: {op: subtract_floor0, from: s1a.line27, take: {const: 0}}
+  - id: s1a.h_car_thousands
+    printed: "(helper)"
+    label: "Line 27 increased to the next higher whole multiple of $1,000 (line 28 times $1,000)"
+    type: NonNegDollars
+    expr: {op: round, of: s1a.h_car_excess, unit: 100000, rule: up}
+  - id: s1a.h_car_reduced
+    printed: "(helper)"
+    label: "Part IV is filled out and line 27 is more than zero (lines 28 and 29 are completed)"
+    type: Bool
+    expr:
+      op: test
+      all:
+        - {op: test, eq: [s1a.carloan, {const: true}]}
+        - {op: test, gt: [s1a.line27, {const: 0}]}
+  - id: s1a.line29
+    printed: "29"
+    label: "Multiply line 28 by $200"
+    type: NonNegDollars
+    expr: {op: multiply_rate, amount: s1a.h_car_thousands, rate: {param: s1a.two_hundred_per_thousand}}
+    shown_when: s1a.h_car_reduced
+    note: "Line 28 (line 27 divided by $1,000, increased to the next higher whole number) is folded in: line 27 is rounded up to a multiple of $1,000 and multiplied by 1/5."
+  - id: s1a.h_line30_figured
+    printed: "(helper)"
+    label: "Subtract line 29 from line 24. If zero or less, enter -0- (line 24 when line 27 is zero or less)"
+    type: NonNegDollars
+    expr: {op: subtract_floor0, from: s1a.line24, take: s1a.line29}
+  - id: s1a.line30
+    printed: "30"
+    label: "Qualified passenger vehicle loan interest deduction. Subtract line 29 from line 24. If zero or less, enter -0-"
+    type: NonNegDollars
+    expr:
+      op: choose
+      alternatives:
+        - guard: {op: test, eq: [s1a.carloan, {const: true}]}
+          then: s1a.h_line30_figured
+        - guard: {op: test, eq: [s1a.carloan, {const: false}]}
+          then: s1a.h_zero
+    shown_when: s1a.carloan
+    note: "Zero when Part IV is not filled out. Part IV states no joint-filing or SSN requirement and gives a threshold for 'all other filing statuses', so married filing separately is not excluded."

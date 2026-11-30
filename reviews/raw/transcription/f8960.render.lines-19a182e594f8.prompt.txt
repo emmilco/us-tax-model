@@ -1,0 +1,1017 @@
+You are checking whether a program's plain-English restatement of each printed line of an IRS form
+or worksheet says what the IRS text says. Work ONLY from the IRS text provided below. Do not rely on
+memory of the tax law or of any software; if the text does not say it, it is not evidence.
+
+# The form
+
+Form id: f8960
+Title: Form 8960 — wage, interest, dividend and securities slice
+Tax year: 2025
+
+# Restated lines
+
+Each line as the program restates it, with its value type and any refusal rule (a case the program
+declines to compute, naming the form the filer must use instead). Amounts are dollars; a "line N" is
+a line of this form unless another form's id precedes it. A value in quotes after the word helper is
+one of the program's intermediate values; helpers are not printed on the IRS form. Where a line to
+judge is itself a helper (keyed h1, h2, ...), its label states what the program means it to be and
+the restatement is how it is computed; judge both against the text. Other helpers are defined in
+the glossary. "Input" means the filer supplies the amount from the named record.
+
+This is a line-scoped review: only the lines listed here are judged in it; the form's other lines are judged separately.
+
+- printed "1" (Dollars): Enter the amount from f1040 line 2b.
+    refusal: when f8960.unsupported is true, cannot complete Form 8960 additional adjustments. The required investment-income or MAGI modifications are outside this supported slice.
+    refusal: when f8960.refund is true, cannot complete Form 8960 Deduction Recoveries Worksheet / Schedule 1. A prior deducted expense recovery needs the NIIT recovery worksheet and review of Schedule 1 reporting; this path is outside scope.
+- printed "3" (NonNegDollars): Enter the amount from helper "Year parameter sales.zero".
+    refusal: when f8960.unsupported is true, cannot complete Form 8960 additional adjustments. The required investment-income or MAGI modifications are outside this supported slice.
+    refusal: when f8960.refund is true, cannot complete Form 8960 Deduction Recoveries Worksheet / Schedule 1. A prior deducted expense recovery needs the NIIT recovery worksheet and review of Schedule 1 reporting; this path is outside scope.
+- printed "4a" (Dollars): Enter the amount from s1 line 5.
+    refusal: when f8960.unsupported is true, cannot complete Form 8960 additional adjustments. The required investment-income or MAGI modifications are outside this supported slice.
+    refusal: when f8960.refund is true, cannot complete Form 8960 Deduction Recoveries Worksheet / Schedule 1. A prior deducted expense recovery needs the NIIT recovery worksheet and review of Schedule 1 reporting; this path is outside scope.
+- printed "4b" (NonNegDollars): Enter the amount from helper "Year parameter sales.zero".
+    refusal: when f8960.unsupported is true, cannot complete Form 8960 additional adjustments. The required investment-income or MAGI modifications are outside this supported slice.
+    refusal: when f8960.refund is true, cannot complete Form 8960 Deduction Recoveries Worksheet / Schedule 1. A prior deducted expense recovery needs the NIIT recovery worksheet and review of Schedule 1 reporting; this path is outside scope.
+- printed "5b" (NonNegDollars): Enter the amount from helper "Year parameter sales.zero".
+    refusal: when f8960.carryforward_adj is true, cannot complete Form 8960 Net Gains and Losses Worksheet lines 2(h) and 2(i). The adjustment of a capital loss carryforward for losses excluded from net investment income (the prior year's worksheet line 2(i)) is outside this tool.
+    refusal: when f8960.unsupported is true, cannot complete Form 8960 additional adjustments. The required investment-income or MAGI modifications are outside this supported slice.
+    refusal: when f8960.refund is true, cannot complete Form 8960 Deduction Recoveries Worksheet / Schedule 1. A prior deducted expense recovery needs the NIIT recovery worksheet and review of Schedule 1 reporting; this path is outside scope.
+- printed "5c" (NonNegDollars): Enter the amount from helper "Year parameter sales.zero".
+    refusal: when f8960.unsupported is true, cannot complete Form 8960 additional adjustments. The required investment-income or MAGI modifications are outside this supported slice.
+    refusal: when f8960.refund is true, cannot complete Form 8960 Deduction Recoveries Worksheet / Schedule 1. A prior deducted expense recovery needs the NIIT recovery worksheet and review of Schedule 1 reporting; this path is outside scope.
+- printed "6" (NonNegDollars): Enter the amount from helper "Year parameter sales.zero".
+    refusal: when f8960.unsupported is true, cannot complete Form 8960 additional adjustments. The required investment-income or MAGI modifications are outside this supported slice.
+    refusal: when f8960.refund is true, cannot complete Form 8960 Deduction Recoveries Worksheet / Schedule 1. A prior deducted expense recovery needs the NIIT recovery worksheet and review of Schedule 1 reporting; this path is outside scope.
+- printed "7" (NonNegDollars): Enter the amount from helper "Year parameter sales.zero".
+    refusal: when f8960.unsupported is true, cannot complete Form 8960 additional adjustments. The required investment-income or MAGI modifications are outside this supported slice.
+    refusal: when f8960.refund is true, cannot complete Form 8960 Deduction Recoveries Worksheet / Schedule 1. A prior deducted expense recovery needs the NIIT recovery worksheet and review of Schedule 1 reporting; this path is outside scope.
+    refusal: when f8960.digital_nii is true, cannot complete Form 8960, digital asset income. Digital assets received as ordinary income (Schedule 1 line 8v) on a return whose modified adjusted gross income is over the net investment income tax threshold may be net investment income; whether this income is is outside this tool.
+- printed "9c" (NonNegDollars): Enter the amount from helper "Year parameter sales.zero".
+    refusal: when f8960.unsupported is true, cannot complete Form 8960 additional adjustments. The required investment-income or MAGI modifications are outside this supported slice.
+    refusal: when f8960.refund is true, cannot complete Form 8960 Deduction Recoveries Worksheet / Schedule 1. A prior deducted expense recovery needs the NIIT recovery worksheet and review of Schedule 1 reporting; this path is outside scope.
+- printed "10" (NonNegDollars): Enter the amount from s1 line 18.
+    refusal: when f8960.unsupported is true, cannot complete Form 8960 additional adjustments. The required investment-income or MAGI modifications are outside this supported slice.
+    refusal: when f8960.refund is true, cannot complete Form 8960 Deduction Recoveries Worksheet / Schedule 1. A prior deducted expense recovery needs the NIIT recovery worksheet and review of Schedule 1 reporting; this path is outside scope.
+- printed "4c" (Dollars): Add line 4a and line 4b.
+- printed "8" (Dollars): Add line 1, line 2, line 3, line 4c, line 5d, line 6, and line 7.
+- printed "13" (Dollars): Enter the amount from sa helper "Form 1040 line 11b adjusted gross income".
+    refusal: when f8960.unsupported is true, cannot complete Form 8960 additional adjustments. The required investment-income or MAGI modifications are outside this supported slice.
+    refusal: when f8960.refund is true, cannot complete Form 8960 Deduction Recoveries Worksheet / Schedule 1. A prior deducted expense recovery needs the NIIT recovery worksheet and review of Schedule 1 reporting; this path is outside scope.
+
+# Glossary of helper values and gates
+
+A gate named in a refusal ("when X is true") is listed by its id with its label and restatement.
+Within a glossary entry, an unqualified line name belongs to the form named on that entry.
+
+- f8960.unsupported "Do you (or, on a joint return, your spouse) have any of the following?
+
+    - annuity, business or pass-through income
+    - a CFC or PFIC holding
+    - a section 911 exclusion
+    - a disposition adjustment (Form 8960 line 5b or 5c), for example:
+      - gain on employer securities attributable to net unrealized appreciation (NUA) from a qualified plan
+      - the sale of property held in a trade or business or of an interest in a partnership or S corporation
+      - an adjustment to a capital loss carryforward for losses excluded on those lines in an earlier year
+    - a gain or loss from surrendering or otherwise disposing of a life insurance contract
+    - a section 1411 net operating loss
+    - section 404(k) dividends on employer securities held in an employee stock ownership plan (ESOP) and paid directly to you (Form 1099-DIV box 1a)
+    - excluded savings bond interest (Form 8815)
+    - a deductible investment expense other than investment interest or state and local tax
+    - another net investment income adjustment" (Bool): Input — Do you (or, on a joint return, your spouse) have any of the following?
+
+    - annuity, business or pass-through income
+    - a CFC or PFIC holding
+    - a section 911 exclusion
+    - a disposition adjustment (Form 8960 line 5b or 5c), for example:
+      - gain on employer securities attributable to net unrealized appreciation (NUA) from a qualified plan
+      - the sale of property held in a trade or business or of an interest in a partnership or S corporation
+      - an adjustment to a capital loss carryforward for losses excluded on those lines in an earlier year
+    - a gain or loss from surrendering or otherwise disposing of a life insurance contract
+    - a section 1411 net operating loss
+    - section 404(k) dividends on employer securities held in an employee stock ownership plan (ESOP) and paid directly to you (Form 1099-DIV box 1a)
+    - excluded savings bond interest (Form 8815)
+    - a deductible investment expense other than investment interest or state and local tax
+    - another net investment income adjustment
+- f8960.refund "Any recovery or refund in 2025 of an amount deducted on an earlier Form 8960 (for example a state or local income tax refund, or a refund of foreign income tax), even if none of it is taxable on Form 1040?" (Bool): Input — Any recovery or refund in 2025 of an amount deducted on an earlier Form 8960 (for example a state or local income tax refund, or a refund of foreign income tax), even if none of it is taxable on Form 1040?
+- f8960.zero "Year parameter sales.zero" (NonNegDollars): Enter $0 (sales.zero).
+- f8960.carryforward_adj "A capital loss carryover with a 2024 Net Gains and Losses Worksheet line 2(i) amount, on a return whose modified adjusted gross income is over the threshold" (Bool): sd helper "Did line 21 of your 2024 Schedule D show a loss, or would it have, on a correct 2024 return, if you filed none or left a loss off?" = true and line 15 > $0 and helper "Was there an amount on line 2(i) of the Net Gains and Losses Worksheet (Form 8960 instructions) when you figured your 2024 net investment income tax?" = true
+- f8960.digital_nii "Digital assets received as ordinary income (Schedule 1 line 8v) on a return whose modified adjusted gross income is over the threshold" (Bool): s1 line 8v > $0 (sales.zero) and helper "Form 8960 is filed (modified AGI, which is AGI on any return this tool completes, is more than the threshold on line 14)" = true
+- line 2 "Ordinary dividends (Form 1040 line 3b)" (a line of this form judged separately) (NonNegDollars): Enter the amount from f1040 line 3b.
+- line 5d "Add f8960.line5a, f8960.line5b, f8960.line5c" (a line of this form judged separately) (Dollars): Add line 5a, line 5b, and line 5c.
+- sa.agi "Form 1040 line 11b adjusted gross income" (on sa) (Dollars): Enter the amount from f1040 line 11b.
+- sd.carryover "Did line 21 of your 2024 Schedule D show a loss, or would it have, on a correct 2024 return, if you filed none or left a loss off?" (on sd) (Bool): Input — Did line 21 of your 2024 Schedule D show a loss, or would it have, on a correct 2024 return, if you filed no 2024 return or Schedule D or left a capital loss off it? On a 2025 joint return, answer for your 2024 joint return, or for either spouse's separate 2024 return.
+- f8960.prior_2i "Was there an amount on line 2(i) of the Net Gains and Losses Worksheet (Form 8960 instructions) when you figured your 2024 net investment income tax?" (Bool): Input — When you figured your 2024 net investment income tax (Form 8960), was there an amount on line 2(i) of the Net Gains and Losses Worksheet in the Form 8960 instructions (an adjustment to a capital loss carryforward for losses excluded from net investment income)?
+- line 15 "Subtract f8960.line14 from f8960.line13; if zero or less, enter zero" (a line of this form judged separately) (NonNegDollars): Subtract line 14 from line 13. If zero or less, enter -0-.
+- f8960.used "Form 8960 is filed (modified AGI, which is AGI on any return this tool completes, is more than the threshold on line 14)" (Bool): sa helper "Form 1040 line 11b adjusted gross income" > line 14
+- line 14 "Year parameter niit.threshold" (a line of this form judged separately) (NonNegDollars): Enter single $200,000; mfj $250,000; mfs $125,000; hoh $200,000; qss $250,000 (niit.threshold).
+
+Lines of other forms named above, with the IRS wording of each:
+- f1040 line 2b: "Taxable interest"
+- f1040 line 3b: "Ordinary dividends"
+- f1040 line 11b: "Amount from line 11a (adjusted gross income)"
+- s1 line 1: "Taxable refunds, credits, or offsets of state and local income taxes"
+- s1 line 8v: "Digital assets received as ordinary income not reported elsewhere"
+- s1 line 5: "Rental real estate, royalties, partnerships, S corporations, trusts, etc. Attach Schedule E"
+- s1 line 18: "Penalty on early withdrawal of savings"
+
+# What to decide
+
+For each printed line, compare the restatement with what the IRS text says for that line: the line's
+own words on the form or worksheet, and any instruction text for it in the pages given. Decide:
+
+- MATCH: the restatement computes what the IRS line says, allowing for wording. A refusal or a
+  helper may narrow a line to the cases the program supports; that is still a MATCH when the
+  restatement is right within those cases and the refusal names what is excluded.
+- MISMATCH: the restatement computes something different from the IRS line: a different operand,
+  direction, rate, threshold, condition, rounding or omission that would change the value. Quote
+  the IRS words that differ.
+- UNCLEAR: the restatement cannot be judged from the IRS text given. Say what is missing.
+
+Judge every line listed above, in order, exactly once, keyed exactly as shown in quotes after
+"printed" (a printed number, or a marker qualified by a line id when rows share it) or by its helper name.
+
+# Output
+
+Return ONLY a YAML document of the form
+
+lines:
+  - key: "<printed number or helper name>"
+    status: MATCH | MISMATCH | UNCLEAR
+    reason: "<one or two sentences; for MISMATCH quote the IRS text that differs>"
+
+No prose before or after the YAML.
+
+# IRS text (archived snapshots; page markers show document, revision and page)
+
+===== f8960 (2025; created 2025-08-19) page 1 of 1, as laid out =====
+       8960                                  Net Investment Income Tax—
+                                            Individuals, Estates, and Trusts
+                                                                                                                                          OMB No. 1545-2227
+
+
+                                                                                                                                           2025
+Form
+
+Department of the Treasury                              Attach to your tax return.
+                                                                                                                                          Attachment
+Internal Revenue Service           Go to www.irs.gov/Form8960 for instructions and the latest information.                                Sequence No. 72
+Name(s) shown on your tax return                                                                                          Your social security number or EIN
+
+
+ Part I       Investment Income        Section 6013(g) election (see instructions)
+                                       Section 6013(h) election (see instructions)
+                                       Regulations section 1.1411-10(g) election (see instructions)
+  1   Taxable interest (see instructions) . . . . . . . . . . . . . . . . . . . .                                     .   .     .     1
+  2   Ordinary dividends (see instructions) . . . . . . . . . . . . . . . . . . .                                     .   .     .     2
+  3   Annuities (see instructions) . . . . . . . . . . . . . . . . . . . . . .                                        .   .     .     3
+  4a Rental real estate, royalties, partnerships, S corporations, trusts, trades or
+      businesses, etc. (see instructions) . . . . . . . . . . . . . . .                  4a
+    b Adjustment for net income or loss derived in the ordinary course of a non-
+      section 1411 trade or business (see instructions) . . . . . . . . . .              4b
+    c Combine lines 4a and 4b . . . . . . . . . . . . . . . . . . . . . . .                                           .   .     .    4c
+  5a Net gain or loss from disposition of property (see instructions) . . . . .          5a
+    b Net gain or loss from disposition of property that is not subject to net
+      investment income tax (see instructions)    . . . . . . . . . . . .                5b
+    c Adjustment from disposition of partnership interest or S corporation stock (see
+      instructions) . . . . . . . . . . . . . . . . . . . . . .                          5c
+    d Combine lines 5a through 5c . . . . . . . . . . . . . . . . . . . . .                                           .   .     .    5d
+  6   Adjustments to investment income for certain CFCs and PFICs (see instructions) . . . .                          .   .     .     6
+  7   Other modifications to investment income (see instructions) . . . . . . . . . . .                               .   .     .     7
+  8   Total investment income. Combine lines 1, 2, 3, 4c, 5d, 6, and 7 . . . . . . . . . .                            .   .     .     8
+ Part II      Investment Expenses Allocable to Investment Income and Modifications
+  9a    Investment interest expenses (see instructions) . . .           .   .   .   .   .     .   .     9a
+    b   State, local, and foreign income tax (see instructions) .       .   .   .   .   .     .   .     9b
+    c   Miscellaneous investment expenses (see instructions) .          .   .   .   .   .     .   .     9c
+    d   Add lines 9a, 9b, and 9c . . . . . . . . . . .                  .   .   .   .   .     .   .   . . .   .   .   .   .     .    9d
+ 10     Additional modifications (see instructions) . . . . .           .   .   .   .   .     .   .   . . .   .   .   .   .     .    10
+ 11     Total deductions and modifications. Add lines 9d and 10         .   .   .   .   .     .   .   . . .   .   .   .   .     .    11
+Part III      Tax Computation
+ 12     Net investment income. Subtract Part II, line 11, from Part I, line 8. Individuals, complete lines 13–17.
+        Estates and trusts, complete lines 18a–21. If zero or less, enter -0- . . . . . . . . . . . .                                12
+        Individuals:
+ 13     Modified adjusted gross income (see instructions) . . . . . . . . .              13
+ 14     Threshold based on filing status (see instructions) . . . . . . . . .            14
+ 15     Subtract line 14 from line 13. If zero or less, enter -0- . . . . . . . .        15
+ 16     Enter the smaller of line 12 or line 15 . . . . . . . . . . . . . . . . . . . . . .                                          16
+ 17     Net investment income tax for individuals. Multiply line 16 by 3.8% (0.038). Enter here and include
+        on your tax return (see instructions) . . . . . . . . . . . . . . . . . . . . . .                                            17
+        Estates and Trusts:
+ 18a Net investment income (line 12 above) . . . . . . . . . . . . .                 18a
+    b Deductions for distributions of net investment income and charitable
+      deductions (see instructions) . . . . . . . . . . . . . . . .                  18b
+    c Undistributed net investment income. Subtract line 18b from line 18a (see
+      instructions). If zero or less, enter -0- . . . . . . . . . . . . .            18c
+ 19a Adjusted gross income (see instructions) . . . . . . . . . . . .                19a
+    b Highest tax bracket for estates and trusts for the year (see instructions) . . 19b
+    c Subtract line 19b from line 19a. If zero or less, enter -0- . . . . . . .      19c
+ 20   Enter the smaller of line 18c or line 19c . . . . . . . . . . . . . . . . . . . . .                                            20
+ 21   Net investment income tax for estates and trusts. Multiply line 20 by 3.8% (0.038). Enter here and
+      include on your tax return (see instructions) . . . . . . . . . . . . . . . . . . .                                            21
+For Paperwork Reduction Act Notice, see your tax return instructions.                       Cat. No. 59474M                   Form 8960 (2025) Created 8/19/25
+
+
+===== i8960 (2025; printed date 2026-02-04) page 1 of 25, in reading order =====
+2025
+Instructions for Form 8960
+Net Investment Income Tax—Individuals, Estates, and Trusts
+Section references are to the Internal Revenue Code unless otherwise noted.
+Future Developments
+For the latest information about developments related to Form 8960 and its instructions, such as legislation enacted after they were published, go to IRS.gov/ Form8960.
+General Instructions
+Reminders
+Digital assets. Income derived from transactions involving digital assets may be subject to the tax imposed on net investment income (NII) under section 1411(a), which applies in addition to other income taxes imposed under subtitle A of the Code.
+Charitable contribution deduction for electing small business trusts (ESBTs). Line 18b of Form 8960 was updated to reflect changes outlined in P. L. 115-97, section 13542, that amended the way the S portion of an ESBT accounts for charitable contribution deductions under section 170(b) instead of section 641(c), effective January 1, 2018. See Line 18b Deductions for Distributions of Net Investment Income and Charitable Deductions.
+Schedule SE (Form 1040) income. Income taken into account in determining self-employment income subject to tax under section 1401(b) is specifically excluded from NIIT under section 1411(c)(6). This doesn’t include income that is excepted from net earnings from self-employment (NESE) under section 1402(a)(1) through 1402(a)(17). This income is subject to NIIT. See Special Rule for Self-employed Individuals.
+Trade or business income subject to net investment income tax (NIIT). Line 4a of Form 8960 includes total income reported on Schedules C, E, and F (Form 1040) that is potentially subject to NIIT. These instructions are based mostly on Regulations sections 1.1411-1 through 1.1411-10.
+Who Must File
+Attach Form 8960 to your return if your modified adjusted gross income (MAGI) is greater than the applicable threshold amount.
+Purpose of Form
+Use Form 8960 to figure the amount of your Net Investment Income Tax (NIIT).
+Definitions
+Controlled foreign corporation (CFC). Generally, a CFC is any foreign corporation if more than 50% of its voting power or stock value is owned or considered owned by U.S. shareholders (as defined in section 951(b)) on any day during the tax year. Certain foreign insurance companies are considered CFCs if more than 25% of their voting power or stock value is owned or considered owned by U.S. shareholders (as defined in section 951(b)) on any day during the tax year. See sections 957(a) and (b). Additionally, certain foreign insurance companies with related person insurance income may be CFCs. See section 953(c). A specified foreign corporation described in section 965(e)(1)(B) and Regulations section 1.965-1(f) (45)(i)(B) that is not otherwise a CFC is treated as a CFC for purposes of Regulations section 1.1411-10. See Regulations section 1.965-1(d).
+Excluded income. “Excluded income” means: • Income excluded from gross income in chapter 1 of the Internal Revenue Code; • Income not included in NII; and • Gross income and net gain specifically excluded by section 1411, related regulations, or other guidance published in the Internal Revenue Bulletin. Examples of excluded items are: • Wages, • Unemployment compensation, • Alaska Permanent Fund Dividends, • Alimony, • Social security benefits, • Tax-exempt interest income, • Income from certain qualified retirement plan distributions, and • Income subject to self-employment taxes. See Special Rule for Self-employed Individuals, later.
+Net investment income. Generally, NII includes gross income from interest, dividends, annuities, royalties, and rents, unless they’re derived from the ordinary course of a trade or business that isn’t (a) a passive activity, or (b) a trade or business of trading in financial instruments or commodities. In addition, NII includes other gross income derived from a trade or business that’s (a) a passive activity, or (b) a trade or business of trading in financial instruments or commodities. Additionally, NII includes net gain (to the extent taken into account in computing taxable income) attributable to the disposition of property other than property held in a trade or business that’s not (a) a passive activity, or (b) a trade or business of trading in financial instruments or commodities. To arrive at NII, the above items are reduced by deductions allowed against the income tax that are properly allocable to those items of gross income or net gain. See section 1411(c) and Regulations sections 1.1411-4 and 1.1411-10(c).
+Instructions for Form 8960 (2025) Catalog Number 53783S
+Feb 4, 2026
+Department of the Treasury Internal Revenue Service www.irs.gov
+
+
+===== i8960 (2025; printed date 2026-02-04) page 7 of 25, in reading order =====
+used to reduce the trader’s self-employment income, may be deductible for NIIT.
+Special Rule for Self-employed Individuals
+NII doesn’t include any item taken into account in determining self-employment income subject to tax under section 1401(b) for the tax year. See section 1411(c)(6).
+This includes income from farming and nonfarming activities that is subject to self-employment tax under section 1401(b). See the Instructions for Schedule SE (Form 1040).
+Included in figuring income from self-employment are income and allowable deductions in figuring net income from self-employment. Amounts reported to a general or limited partner in a partnership should include the amount of net earnings from self-employment reported on your Schedule K-1 (Form 1065). However, income that is excepted from self-employment, described in sections 1402(a)(1) through (17), is included in NII if described in Regulations section 1.1411-4. Certain types of income excluded from self-employment tax, such as capital gains and other items specifically excluded from self-employment income under section 1402(a), are included in NII if the income otherwise meets the definition of NII. See, generally, Regulations section 1.1411-9.
+Example. If an individual taxpayer has $90,000 of trade or business income, but $1,000 of the income is attributable to the sale of a capital asset (which is excluded from net earnings from self employment under section 1402(a)(3)(A)), the taxpayer only pays the tax imposed by section 1401(b) on $89,000. The $1,000 from the sale of the capital asset is subject to NIIT. (However, if the sale of the capital asset was an asset used in a non-section 1411 trade or business, the capital gain would also be excluded from NII under section 1411(c)(1)(A)(iii).) See Regulations section 1.1411-9(b).
+Specific Instructions
+Part I—Investment Income
+Elections for Investment Income
+If you’re making the section 6013(g) or 6013(h) election (see Election To File Jointly With Nonresident Spouse—Section 6013(g) or 6013(h), earlier), check the corresponding checkbox.
+If you’re making or have made a section 1.1411-10(g) election (see Regulations Section 1.1411-10(g) Election, earlier), check the corresponding checkbox and attach a statement to your return, as described earlier under Content requirements of election.
+Line 1—Taxable Interest
+Enter the amount of taxable interest received. Include the following amount from your return. • Form 1040 or 1040-SR, line 2b. • Form 1041, line 1. • Form 1041-QFT, line 1a.
+• Form 1040-NR, taxable interest received for period of U.S. residency shown on attached statement.
+See Special computational rules for qualified funeral trusts (QFTs) and Dual-status individual, earlier.
+Adjustments to interest. Interest income earned in the ordinary course of your non-section 1411 trade or business is excluded from NII. If this type of interest income is included on line 1, use line 7 to adjust your NII. If line 1 includes self-charged interest income received from a partnership or S corporation that’s a nonpassive activity (other than a trade or business of trading in financial instruments or commodities), see Line 7—Other Modifications to Investment Income, later, for a possible adjustment to NII.
+Line 2—Ordinary Dividends
+Enter the amount of ordinary dividends received. Include the following amount from your return. • Form 1040 or 1040-SR, line 3b. • Form 1041, line 2a. • Form 1041-QFT, line 2a. • Form 1040-NR, ordinary dividends received for period of U.S. residency shown on attached statement.
+See Special computational rules for qualified funeral trusts (QFTs) and Dual-status individual, earlier.
+Adjustments to dividends. If line 2 includes dividends from employer securities held in an employee stock ownership plan (ESOP) that are deductible under section 404(k) or Alaska Permanent Fund Dividends, include those amounts as negative modifications on line 7. See Line 7—Other Modifications to Investment Income, later.
+Line 3—Annuities
+Enter the gross income from all annuities, except annuities paid from the following. • Section 401—qualified pension, profit-sharing, and stock bonus plans. • Section 403(a)—qualified annuity plans purchased by an employer for an employee. • Section 403(b)—annuities purchased by public schools or section 501(c)(3) tax-exempt organizations. • Section 408—individual retirement accounts (IRAs) or annuities. • Section 408A—Roth IRAs. • Section 457(b)—deferred compensation plans of a state and local government and tax-exempt organization. • Amounts paid in consideration for services (for example, distributions from a foreign retirement plan that are paid in the form of an annuity and include investment income that was earned by the retirement plan).
+How your annuities are reported to you. NII from annuities is reported to a recipient on Form 1099-R, Distributions From Pensions, Annuities, Retirement or Profit-Sharing Plans, IRAs, Insurance Contracts, etc. However, the amount reported on Form 1099-R may also include annuity payments from retirement plans that are exempt from NIIT. Amounts subject to NIIT should be identified with code “D” in box 7. If code “D” is shown in
+7
+Instructions for Form 8960 (2025)
+
+
+===== i8960 (2025; printed date 2026-02-04) page 8 of 25, in reading order =====
+box 7 of Form 1099-R, include on Form 8960, line 3, the taxable amount reported in box 2a of Form 1099-R. However, if the payor checks box 2b indicating the taxable amount can’t be determined, you may need to calculate the taxable portion of your distribution. See Pub. 939, General Rule for Pensions and Annuities; and Pub. 575, Pension and Annuity Income, for details.
+Line 4a—Income From Trades/Businesses/ Farming, Rental Real Estate, Royalties, Partnerships, S Corporations, and Trusts
+Enter the following amount from your properly completed return. • Schedule 1 (Form 1040), line 3. • Schedule 1 (Form 1040), line 5. • Schedule 1 (Form 1040), line 6. • Form 1041, line 3. • Form 1041, line 5. • Form 1041, line 6. • Form 1041-QFT, the portion of line 4 that’s income and loss that would properly be reported by a trust filing Form 1041 on Form 1041, line 5. • Form 1040-NR, the amount properly reported on the attachment to your Form 1040-NR representing the amount that you would properly include on Schedule 1 (Form 1040), line 5, if you were filing Form 1040 or 1040- SR and including income and loss only for your period of U.S. residency.
+See Special computational rules for qualified funeral trusts (QFTs) and Dual-status individual, earlier.
+For line 4b adjustments, enter net positive amounts as a negative adjustment and enter net negative amounts as a positive adjustment.
+!
+CAUTION
+In order to generally capture passive income from
+trades/businesses/farming that is subject to NIIT,
+TIP
+total income from Schedules C, E, and F (Form 1040) is entered on line 4a. Nonpassive income not subject to NIIT is entered as a negative amount on line 4b. Additionally, income entered on Schedules C, E, and F (Form 1040) that is not subject to self-employment tax under section 1401(b) is also entered as a negative on line 4b. Note also additional adjustments to total line 4a income that are detailed under line 4b.
+Conversely, a total loss comprised of both passive and nonpassive income is entered as a negative on line 4a. Nonpassive losses entered on Schedules C, E, and F (Form 1040) are added back as income on line 4b. See Section 1411 NOL for information about figuring the allowed loss, if any, for NII purposes.
+Line 4b—Adjustment for Net Income or Loss Derived in the Ordinary Course of a Non-Section 1411 Trade or Business or Otherwise Excepted
+Use line 4b to adjust the amounts included on line 4a, for gains and losses that are excluded from the calculation of NII. Enter the amount of gains (as a negative number) and losses (as a positive number). Enter the net positive or net
+negative amount for the following items included on line 4a that aren’t included in determining NII. • Net income or loss from a section 162 trade or business that’s not a passive activity and isn’t engaged in a trade or business of trading financial instruments or commodities. • Net income or loss from a section 1411 trade or business that’s taken into account in determining self-employment income. See Special Rule for Self-employed Individuals, earlier. • Royalties derived in the ordinary course of a section 162 trade or business that’s not a passive activity. • Passive losses of a former passive activity that are allowed as a deduction in the current year under section 469(f)(1)(A).
+In addition, use line 4b to adjust for certain types of nonpassive rental income or loss derived in the ordinary course of a section 162 trade or business. For example, line 4b includes the following items. • Nonpassive net rental income or loss of a real estate professional where the rental activity rises to a section 162 trade or business. • Net rental income or loss that’s a nonpassive activity because it was grouped with a trade or business under Regulations section 1.469-4(d)(1). See Special Rules for Certain Rental Income, earlier. • Other rental income or loss from a section 162 trade or business reported on Schedule K-1 (Form 1065), Partner’s Share of Income, Deductions, Credits, etc., line 3, from a partnership, or Schedule K-1 (Form 1120-S), Shareholder’s Share of Income, Deductions, Credits, etc., line 3, from an S corporation, where the activity isn’t a passive activity. • Net income that’s been recharacterized as not from a passive activity under the section 469 passive loss rules and is derived in the ordinary course of a section 162 trade or business, for example: 1. Net rental income or loss from a rental that meets an exception under Regulations section 1.469-1T(e)(3)(ii), the activity rises to a section 162 trade or business, and you materially participated in the activity; or 2. Net income from property rented to a nonpassive activity. See Special Rules for Certain Rental Income, earlier.
+Note: Any income from an estate or trust reported in Part III of Schedule E (Form 1040) that excluded NII is taken into account on line 7. Don’t report those adjustments on line 4b.
+Lines 5a–5d—Gains and Losses on the Dispositions of Property
+Generally, net gain from the disposition of property not used in a trade or business and net gain or loss from the disposition of property held in a section 1411 trade or business are included in NII if included in taxable income.
+Gains and losses that aren’t taken into account in computing taxable income aren’t taken into account in computing NII. For example, gain that isn’t taxable by reason of section 121 (sale of a principal residence) or section 1031 (like-kind exchanges) isn’t included in NII. However, gains from the sale of investment real estate,
+8
+Instructions for Form 8960 (2025)
+
+
+===== i8960 (2025; printed date 2026-02-04) page 9 of 25, in reading order =====
+including a second home that is not a qualified principal residence under section 121, is subject to NIIT.
+See the Lines 5a–5d—Net Gains and Losses Worksheet, in these instructions, for assistance in calculating net gain or loss includible in NII.
+Line 5a—Net Gain or Loss From Disposition of Property
+Calculate and enter the amount of net gain or loss from the disposition of property by combining the following amounts from your properly completed return. • Form 1040 or 1040-SR, line 7a, and Schedule 1 (Form 1040), line 4. • Form 1041, lines 4 and 7. • Form 1041-QFT, line 3, and the portion of line 4 attributed to ordinary gain/(loss). • Form 1040-NR, the amounts properly reported on the attachment to your Form 1040-NR representing the amounts that you would enter on Form 1040 or 1040-SR, line 7a, and Schedule 1 (Form 1040), line 4, if you were filing Form 1040 or 1040-SR and including net gain or loss only for your period of U.S. residency.
+See Special computational rules for qualified funeral trusts (QFTs) and Dual-status individual, earlier.
+Note: If you incur gain or loss from a disposition that isn’t reported as described in the previous paragraph, report it on line 7. See Line 7—Other Modifications to Investment Income, later.
+Line 5b—Net Gain or Loss From Disposition of Property That Isn’t Subject to Net Investment Income Tax
+Use line 5b to adjust the amounts included on line 5a for gains and losses that are excluded from the calculation of NII. Enter the amount of gains (as a negative number) and losses (as a positive number) included on line 5a that are excluded from NII. For example, line 5b will include amounts such as the following. • Gain or loss from the sale of property held in a non-section 1411 trade or business. 1. However, if the losses are attributable to formerly suspended passive losses of the non-section 1411 trade or business, such gains and losses are excluded from NII to the extent the nonpassive income from the non-section 1411 trade or business is excluded from NII. See Regulations section 1.1411-4(g)(8) for more information and examples. 2. Gain or loss from the sale of property held in a non-section 1411 trade or business doesn’t include substantially appreciated property that’s recharacterized as portfolio income. See Substantially appreciated property, later. • Gain attributable to net unrealized appreciation (NUA) in employer securities held by a qualified plan. See Net gain attributable to Net Unrealized Appreciation (NUA) in employer securities held by a qualified plan, later.
+• Adjustments to your capital loss carryforwards for items of excluded loss. See Adjustments to your capital loss carryforwards, later.
+Substantially appreciated property. If an interest in property is substantially appreciated at the time of disposition (fair market value exceeds 120% of the adjusted basis), any gain from the disposition is treated as nonpassive, unless the interest in property was used in a passive activity for either: 1. 20% of the total period during which you held the interest in property, or 2. The entire 2-year period ending on the date of the disposition.
+See Regulations section 1.469-2(c)(2)(iii). The recharacterized gain may be taken into account under section 1411(c)(1)(A)(iii) if the gain is attributable to the disposition of property and recharacterized as portfolio income.
+Net gain attributable to Net Unrealized Appreciation (NUA) in employer securities held by a qualified plan. Any gain attributable to NUA (within the meaning of section 402(e)(4)) that you realize on a disposition of employer securities held by a qualified plan is a distribution within the meaning of section 1411(c)(5) and isn’t included in NII. However, any gain realized on a disposition of employer securities attributable to appreciation in the value of your employer securities after the distribution from a qualified plan isn’t a distribution within the meaning of section 1411(c)(5) and is included in NII.
+Shareholders of CFCs and QEFs without a section 1.1411-10(g) election. In the case of a QEF (other than a QEF held in a section 1411 trade or business) for which a section 1.1411-10(g) election isn’t in effect, enter the amount treated as long-term capital gain for regular income tax purposes under section 1293(a)(1)(B). Also, in the case of a disposition of a CFC or QEF (other than a CFC or QEF held in a section 1411 trade or business) for which a section 1.1411-10(g) election isn’t in effect, enter the increase or decrease in the amount of gain or loss for NIIT purposes over the amount of gain or loss for regular income tax purposes. However, if the gain is higher (or the loss larger) for NIIT purposes compared to regular income tax purposes, in which case there’s no impact to the adjustment for capital loss carryforwards for NIIT purposes, enter the difference on line 6.
+Adjustments to your capital loss carryforwards. Starting in 2014, capital loss carryforwards must be adjusted if any sum of all capital gain or loss amounts excluded from NII on lines 5b and 5c was a net loss (the sum of all excluded capital losses was greater than the sum of all excluded capital gains). Generally, the annual adjustment to your capital losses carryforward is the lesser of: • The amount of your capital loss carryforward from the previous year (the sum of carryforward amounts reflected on Schedule D (Form 1040), Capital Gains and Losses, lines 6 and 14); or • The amount of excluded capital losses in excess of excluded capital gain in the previous year.
+9
+Instructions for Form 8960 (2025)
+
+
+===== i8960 (2025; printed date 2026-02-04) page 10 of 25, in reading order =====
+Lines 5a–5d—Net Gains and Losses Worksheet
+1.
+Beginning net gains and losses
+2.
+(A) Capital gains/(losses): Form 1040 or 1040-SR, line 7a; Form 1041, line 4; Form 1041-QFT, line 3; Form 1040-NR, statement reflecting U.S. residency portion of Form 1040 or 1040-SR, line 7a
+(B) Ordinary gains/ (losses): Schedule 1 (Form 1040), line 4; Form 1041, line 7; Form 1041-QFT, portion of line 4 attributed to ordinary gain/(loss); Form 1040-NR, statement reflecting U.S. residency portion of Schedule 1 (Form 1040), line 4
+Total of columns (A)+(B)
+Enter this amount on line 5a
+Gains and losses excluded from NII. Use current-year amounts for lines 2a–2g and 2i.
+(a) Enter net gains from the disposition of property used in a non-section 1411 trade or business (enter as negative amounts): Name of trade or business Amount ( ( (b) Enter net losses from the disposition of property used in a non-section 1411 trade or business (enter as positive amounts): Name of trade or business Amount
+(c) Enter net losses from a former passive activity allowed by reason of section 469(f)(1)(A) . . . . . . . . . . . . . . . . (d) Gains recognized in the current year for payments received on an installment sale obligation or private annuity for the disposition of property used in a non-section 1411 trade or business . . . . . . . . . . . . . . (e) Enter the net gain attributable to the net unrealized appreciation (NUA) in employer securities . . . . . . . . . . (f) In the case of a QEF (other than a QEF held in a section 1411 trade or business) for which a section 1.1411-10(g) election isn’t in effect, enter the amount treated as long-term capital gain for regular income tax purposes under section 1293(a)(1)(B) . . . . . . . . . . . . . . . . . . . . (g) Enter any other gains and losses included in NII that aren’t otherwise reported on Form 8960 and any other gains and losses excluded from NII reported on line 5a. (Enter excluded gains as a negative number and excluded losses as a positive number.) . . . . . . . . . . . . (h) Enter the amount reported on line 2(i) of this worksheet from your prior tax year return calculations. Enter as a positive number . . . . . . . . . . . . . . . . . . . . . . . . . . . . . (i) If you don’t have a capital loss carryover to next year, then skip this line and go to line 2(j). Otherwise, enter the lesser of (i)(1) or (i)(2) as a negative amount . . . . . . . . (i)(1) If the sum of the amounts entered on lines 2(a)–2(h) and line 3(d), column (A), is greater than zero, enter that amount here. Otherwise, enter -0- on line 2(i) and go to line 2(j) . . . . . . . . . . . . . . . . . OR (i)(2) The amount of capital loss carried over to next year (Schedule D (Form 1040), line 16, less the amount allowed as a current deduction on Schedule D (Form 1040), line 21) entered as a positive number . . . . . . . . . . . . . . . . . . . .
+(j) Sum of lines 2(a) through 2(i)
+( ) )
+)(
+)
+(
+)
+(
+)
+(
+)
+(
+)
+Enter this amount on line 5b
+10
+Instructions for Form 8960 (2025)
+
+
+===== i8960 (2025; printed date 2026-02-04) page 13 of 25, in reading order =====
+Line 7—Other Modifications to Investment Income
+Use line 7 to report additional NII modifications to NII that aren’t otherwise specified on lines 1–6. For example, use line 7 to report additions and modifications to NII, such as the following. • Section 1411 net operating loss (NOL) (enter as a negative amount). See Section 1411 NOL, later. • Any deductions described in section 62(a)(1) that are properly allocable to a passive activity or trading business, but aren’t taken into account on line 4a or 5a (enter as a negative amount). See Other section 62(a)(1) deductions, later. • Adjustments for distributions from estates and trusts. See Distributions from estates and trusts, later. • Section 404(k) dividends reported on line 2 (enter as a negative amount). See Line 2—Ordinary Dividends, earlier. • Interest income reported on line 1 received from certain nonpassive activities (entered as a negative amount). See Self-charged interest, later. • Recoveries of deductions taken on a prior year’s Form 8960. See Deduction recoveries, later. • Other items of NII (or properly allocable deductions) not otherwise included on Form 8960 reported on Schedule 1 (Form 1040), line 8z; Form 1041, line 8; Form 1041-QFT, lines 4 and 9; and Form 1040-NR, amount on statement reporting tax items for your period of U.S. residency corresponding to Schedule 1 (Form 1040), line 8z. For example, these items could include the following. 1. Amounts reported on Form 8814, Parents’ Election To Report Child’s Interest and Dividends, line 12. See Form 8814 election, later. 2. Substitute interest and dividend payments (generally reported on Form 1099-MISC, Miscellaneous Information). 3. Net positive periodic payments received from a notional principal contract (NPC) that’s referenced to property (including an index) that produces (or would produce, if the property were to produce income) interest, dividends, royalties, or rents. For example, an interest rate swap, cap, or floor and an equity swap would be treated as an NPC that produces NII. • Gains and losses from the disposition of property not included on line 5a that are taken into account in computing taxable income, for example: 1. Gain or loss from the disposition of an annuity or life insurance contract (see Line 3—Annuities, earlier); and 2. Casualty and theft losses reported on Schedule A (Form 1040), Itemized Deductions, line 15 (enter as a negative amount). However, gains and losses attributable to assets held in a non-section 1411 trade or business aren’t included in NII. For more information, see Line 5b—Net Gain or Loss From Disposition of Property That Isn’t Subject to Net Investment Income Tax, earlier.
+Other section 62(a)(1) deductions. Use line 7 to report additional deductions attributable to a section 1411 trade or business that aren’t included on lines 4–6. Generally, these deductions are above-the-line deductions reported on Schedule 1 (Form 1040), lines 11–25. Similar section 62(a) deductions more directly related to investment
+income are addressed in Part II, and Line 9c Miscellaneous Investment Expenses, later.
+Note: Expenses associated with the trade or business of trading in financial instruments or commodities that are not reflected on line 4a, from your Schedule C (Form 1040), are reported on Form 8960, line 10, as an adjustment or modification. See Special rule for traders in financial instruments or commodities, later.
+Note: Early withdrawal penalty (Schedule 1 (Form 1040), line 18) is reported on Form 8960, line 10.
+Form 8814 election. Parents electing to include their child’s dividends and capital gain distributions in their income by filing Form 8814 must include on Form 8960, line 7, the amount on Form 8814, line 12, excluding Alaska Permanent Fund Dividends.
+Distributions from estates and trusts. Enter the amount from box 14, code H, of Schedule K-1 (Form 1041), Beneficiary’s Share of Income, Deductions, Credits, etc.
+Note: If the amount reported in box 14, code H, of Schedule K-1 (Form 1041) is a positive number, enter it on Form 8960, line 7, and increase your MAGI on Form 8960, line 13 (or Form 8960, line 19a), by the same amount. If the amount reported in box 14, code H, of Schedule K-1 (Form 1041) is a negative number, and the trust has indicated some (or all) of the adjustment also requires a MAGI adjustment, enter it on Form 8960, line 7, and make the applicable increase or decrease to your MAGI on Form 8960, line 13 (or Form 8960, line 19a), as necessary.
+Section 1411 NOL. If you are allowed an NOL deduction under section 172 for purposes of determining your regular income tax, you may also be allowed some, or all, of the NOL deduction in computing NII. Because NOLs are computed and carried over year by year, you must determine for each NOL year what portion of the NOL is attributable to NII. To determine how much of the accumulated NOL you can use in the current tax year as a deduction against your NII, you must first calculate your applicable portion of the NOL for each loss year. For more information and examples on the calculation of a section 1411 NOL and its use, see Regulations section 1.1411-4(h).
+Note: No portion of an NOL incurred in a tax year beginning before 2013 is permitted to reduce NII. Calculating your section 1411 NOL. In any tax year in which a taxpayer incurs an NOL, the section 1411 NOL is the lesser of: • The amount of the NOL for the loss year the taxpayer would incur if only items of gross income that are used to determine NII and only properly allocable deductions (other than a section 1411 NOL) are taken into account in determining the NOL under section 172, or • The amount of the taxpayer’s NOL for the loss year.
+For purposes of calculating the section 1411 NOL,
+compute your NOL using Form 172, Net
+TIP
+Operating Losses (NOLs), with only items of income, gain, loss, and deduction on Form 8960 for that
+13
+Instructions for Form 8960 (2025)
+
+
+===== i8960 (2025; printed date 2026-02-04) page 14 of 25, as laid out =====
+Example: Calculation of Section 1411 NOL for NIIT
+Assume an unmarried individual incurs the following NOLs and has waived any potential carryback for each passing year
+under section 172(b)(3), and assume that carryforwards are not limited:
+
+                                                                                                           (C) Applicable portion of NOL
+        NOL origination year          (A) Regular income tax NOL             (B) Section 1411 NOL
+                                                                                                          [column B divided by column A]
+         2020 Calendar year                     $150,000                             None                               0.00%
+         2021 Calendar year                     $100,000                            $30,000                             30.0%
+         2022 Calendar year                      $40,000                            $40,000                             100%
+         2023 Calendar year                     $120,000                            $60,000                             50.0%
+
+
+
+     Beginning in 2024, the unmarried individual begins to use the NOLs to offset income.
+
+          Tax year               NOL origination year            Regular income           Applicable portion         Section 1411 NOL
+        2024 Tax Year                                                $300,000
+                                       2020 NOL                     ($150,000)                   0.00%                      None
+                                       2021 NOL                     ($100,000)                   30.0%                    ($30,000)
+                                       2022 NOL                      ($40,000)                  100.0%                    ($40,000)
+                                       2023 NOL                      ($10,000)                   50.0%                     ($5,000)
+ Total section 1411 NOL allowed as deduction against 2024 net investment income . . . . . . . . . . . . . .               ($75,000)
+ In 2024, the regular income tax NOLs from 2020–2023 have caused the taxpayer’s AGI ($0) to fall below the statutory threshold; therefore,
+ the individual isn’t subject to the NIIT.
+
+
+
+          Tax year               NOL origination year            Regular income           Applicable portion         Section 1411 NOL
+        2025 Tax Year                                                $600,000
+                                       2023 NOL                     ($110,000)                   50.0%                    ($55,000)
+ Total section 1411 NOL allowed as deduction against 2025 net investment income . . . . . . . . . . . . . .               ($55,000)
+ In 2025, the regular income tax NOL remaining from 2023 has reduced the taxpayer’s income for regular income tax to $490,000. The
+ individual is entitled to reduce NII by $55,000 (entered as a negative amount on Form 8960, line 7).
+
+
+
+year. If this amount is less than your NOL computed for                  imposition of the NIIT (for example, a carryback to
+regular income tax purposes, then this amount is the                     calendar year 2011 and/or 2012), the amount of section
+applicable portion of your NOL. If this amount is equal to,              1411 NOL that was included in the NOL carryback
+or greater than, your NOL computed for regular income                    would’ve been used (as an applicable portion) even
+tax purposes, then your applicable portion is 100% of the                though the NIIT wasn’t in effect.
+regular income tax NOL (which means the entire NOL will
+                                                                            See Example: Calculation of Section 1411 NOL for
+be deductible in computing NII when the NOL is used for
+                                                                         NIIT, in these instructions, for an illustration of the
+regular income tax purposes).
+                                                                         calculation and use of a section 1411 NOL for NIIT
+  Using your section 1411 NOL. When you deduct an                        purposes.
+NOL that originated in a previous year against the                       Deduction recoveries. A recovery or refund of a
+current-year income, a portion of the NOL may be                         previously deducted item increases NII in the year of the
+deductible in computing NII for the current year,                        recovery. There are two exceptions to this general rule.
+regardless of whether you’re subject to the NIIT in the
+current year without the NOL deduction. The amount of                       Generally, for purposes of determining the gross
+the regular income tax NOL used in calculating NII is                    amount of the recovery, include the recovery of any
+called the applicable portion. The applicable portion is the             amount that was deducted in a prior year, regardless of
+percentage of the regular income tax NOL that’s a section                the application of the tax benefit rule (see section 111).
+1411 NOL. Because NOLs are calculated on a                               For example, if a taxpayer receives a refund of state
+year-by-year basis, the applicable portion of each NOL                   income taxes from a prior year, such a refund would be
+that’s used in the current year may be different.                        included in the taxpayer’s gross income. However, if the
+                                                                         taxpayer was subject to the alternative minimum tax in the
+Note: If you incurred an NOL after 2012 and carried back                 year of the payment, the taxpayer may not have received
+that NOL to offset income in years preceding the                         any tax benefit under chapter 1 of the Code, and therefore
+                                                                         section 111 may exclude some or all of the refund from
+
+14                                                                                                    Instructions for Form 8960 (2025)
+
+
+===== i8960 (2025; printed date 2026-02-04) page 15 of 25, as laid out =====
+gross income. However, the deductibility of state income                                       recovery if the amount deducted in the prior year is
+taxes for NIIT is independent of the taxes for alternative                                     included in NII.
+minimum tax purposes. Therefore, the applicability of the
+recovery rule is determined without regard to whether the                                      Note: The total amount of recovery reported on Form
+recovered amount was excluded from gross income by                                             8960, line 7, can’t exceed the total amount of properly
+reason of section 111.                                                                         allocable deductions for the year.
+   There are two exceptions to including recovered                                                          If the recovered amount relates to a deduction
+amounts in NII. The two exceptions apply the tax benefit                                         TIP taken in a tax year beginning before 2013, none of
+rule of section 111 within the NIIT system, and therefore                                             the recovery is included in NII in the year of
+operate independently of the application of section 111 for                                    recovery.
+Code chapter 1 purposes. First, properly allocable
+deductions aren’t reduced in the year of the recovery if the                                                If the recovered amount relates to a deduction
+amount deducted in the prior year didn’t reduce the                                              TIP taken in a tax year beginning after 2012 and you
+amount of section 1411 liability. Second, properly                                                      weren’t subject to the NIIT because your MAGI
+allocable deductions aren’t reduced in the year of the                                         (see Line 13—Modified Adjusted Gross Income (MAGI),
+                                                                                               later, was below the applicable threshold on line 14, then
+Line 7—Deduction Recoveries Worksheet
+       1. Enter total amount of recovery included in gross income . . . . . . . . . . . . . . .                                    1.
+          • Don’t include recoveries of items that are included in NII in the year of
+          recovery (included on lines 1–6).
+          • Don’t include recoveries of items if the amount relates to a deduction
+          taken in a tax year beginning before 2013.
+          • Don’t include recoveries of items if the amount relates to a deduction
+          taken in a tax year beginning after 2012, and you weren’t subject to the
+          NIIT solely because your MAGI was below the applicable threshold.
+                        This rule doesn’t apply if you incurred an NOL in such year, and a
+               !        portion of such NOL constitutes a section 1411 NOL.
+            CAUTION
+
+       2. Amount of the recovery that would’ve been included in gross income,
+          except for the application of the tax benefit rule under section 111 . . . . . . 2.
+       3. Total amount of recovery (add lines 1 and 2) . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .                    3.
+       4. Enter the percentage of the deduction allocated to NII in the prior year. (If
+          the deduction wasn’t allocated between investment income and
+          noninvestment income, enter 100%.) . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 4.
+       5. Enter the lesser of (a) line 3 multiplied by line 4, or (b) the total amount deducted
+          on the prior-year Form 8960 attributable to items recovered (after any deduction
+          limitations imposed by section 67 or section 68 in a tax year prior to 2018) . . . . . . . . . . . . . . . .                                            5.
+ Calculation of recoveries when the deduction isn’t taken into account in computing your section 1411 NOL
+      6. Multiply line 5 by 3.8% (0.038) . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 6.
+      7. Enter the amount of NII in the year of the deduction (previous year’s Form
+         8960, line 12, unless line 12 is zero, then previous year’s Form 8960,
+         line 8 minus line 11) . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 7.
+      8. Add the amount on line 5 to line 7 . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 8.
+      9. Using the previous year’s Form 8960, recalculate the NIIT for the year of
+         the deduction by replacing the amount reported on line 12 with the
+         amount reported on line 8 of this worksheet (don’t use the NII reported on
+         that year’s Form 8960, line 12). Enter your recalculated NIIT here . . . . . . . 9.
+     10. Enter the NIIT reported for the year of the deduction . . . . . . . . . . . . . . . . . . . 10.
+     11. Subtract line 10 from line 9 . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 11.
+     12. Enter the smaller of line 6 or line 11 . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 12.
+     13. Divide line 12 by 3.8% (0.038). Enter the result here and include on
+         Form 8960, line 7 . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 13.
+ Calculation of recoveries when the deduction is taken into account in computing your section 1411 NOL
+     14. Enter the amount of the section 1411 NOL in the year of the deduction
+         (entered as a positive number) . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 14.
+     15. Enter the amount of the section 1411 NOL in the year of the deduction
+         recomputed without the amount on line 5 (entered as a positive number,
+         but not less than zero) . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 15.
+     16. Subtract line 15 from line 14. Enter the result here and include on
+         Form 8960, line 7 . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 16.
+
+
+Instructions for Form 8960 (2025)                                                                                                                                        15
+
+
+===== i8960 (2025; printed date 2026-02-04) page 18 of 25, in reading order =====
+Schedule A (Form 1040) for information and potential limits to state and local income taxes. (Total taxes may be limited under section 164(b)(6) if the expense is not associated with a trade or business or with a section 212 activity for the production of income.)
+Form 1040-NR filers include only taxes paid for the U.S. residency period of the tax year. Sales taxes aren’t deductible in computing NII. You may not take a deduction for any foreign income taxes paid for the tax year if you took a credit for any portion of them. See section 275(a) (4).
+You can determine the portion of your state, local, and foreign income taxes; state, local, and foreign real property taxes; as well as state and local personal property taxes allocable to NII using any reasonable method. See Reasonable method allocations, earlier.
+Enter the amount of state, local, or foreign income taxes; state, local, and foreign real property taxes; as well as state and local personal property taxes on Form 8960, line 9b.
+Miscellaneous itemized deductions have been terminated for tax years beginning after 2017. See section 67(h).
+!
+CAUTION
+The overall limitation on itemized deductions is suspended for tax year 2025 under section 68.
+While we continue to discuss miscellaneous itemized deductions under section 67 (and the 2%-of-AGI limitation) and the overall limitation on itemized deductions under section 68, they are suspended for tax year 2025.
+Line 9c—Miscellaneous Investment Expenses
+Miscellaneous investment expenses are generally no longer deductible. Changes made by P.L. 119-21, commonly known as the One Big Beautiful Bill Act, section 70110, make permanent the disallowance of miscellaneous itemized deductions for tax years beginning after 2017. Because miscellaneous itemized deductions are not allowed in calculating taxable income, they can’t be deductible in calculating NII because section 1411(c)(1)(B) requires an NII deduction to be allowable in computing taxable income.
+Most, but not all, investment expenses are miscellaneous itemized deductions. Section 67(b) outlines the types of non-miscellaneous itemized deductions, like investment interest, that still qualify as itemized deductions. Examples of disallowed miscellaneous investment expenses include, but aren’t limited to, investment fees, custodial fees, and other expenses paid for managing investments that produce taxable income.
+Under section 163(d)(4)(C), investment expenses are described as the deductions allowed for regular income tax purposes (other than for interest) which are directly connected with the production of investment income. For property held for rents or royalties, this includes deductions under Regulations section 1.1411-4(f)(2) which generally allow section 62 deductions to figure NII related to activity for the production of income. See
+Section 212 expenses deductible in computing adjusted gross income, earlier, for details.
+Enter the amount of allowed miscellaneous investment expenses on Form 8960, line 9c.
+Dual-status individuals include only tax items related to their period of U.S. residency. See Dual-status individual, earlier.
+If you operate a trade or business, don’t include
+expenses that have been deducted on other lines
+TIP
+of the Form 8960, such as depletion or depreciation reported on Schedules C, E, and F (Form 1040) and included on Form 8960, line 4a.
+DO NOT use the Lines 9 and 10—Itemized Deduction Limitations on Deductions Properly Allocable to Investment Income Worksheet to calculate limitations for tax year 2025. Limitations under sections 67 and 68 are suspended in tax year 2025.
+!
+CAUTION
+Line 10—Additional Modifications
+On line 10, report additional deductions or modifications to NII that aren’t otherwise reflected on lines 1–9.
+You may use line 10 to report properly allocable deductions that aren’t otherwise reflected on lines 1–9. See Regulations sections 1.1411-4(f) and 1.1411-4(g) for details.
+If you operate a trade or business, don’t include
+expenses that have been deducted on other lines
+TIP
+of the Form 8960, such as depletion or depreciation reported on Schedules C, E, and F (Form 1040) and included on Form 8960, line 4a.
+Special rule for traders in financial instruments or commodities. If your only business is trading in financial instruments or commodities, you may use any net loss amount on your Schedule C (Form 1040) as a deduction on line 10, and you don’t need to complete Schedule SE (Form 1040), Self-Employment Tax. If you have more than one trade or business, you must complete Schedule SE (Form 1040) to determine whether you can include some or all of the trading business Schedule C (Form 1040) expenses as a deduction on line 10. Complete the Line 10 Worksheet for Traders in Financial Instruments That Maintain More Than One Trade or Business.
+Note: See the Instructions for Schedule SE (Form 1040) for who must file a Schedule SE (Form 1040). Retain a copy of the Schedule SE (Form 1040) and the worksheet used to determine the expenses included as a modification on line 10 with your records. Don’t file the worksheet with Form 1040 or 1040-SR.
+18
+Instructions for Form 8960 (2025)
+
+
+===== i8960 (2025; printed date 2026-02-04) page 22 of 25, as laid out =====
+                                                                                                • CFCs and QEFs without a section 1.1411-10(g)
+Part III—Tax Computation                                                                        election in effect.
+Individuals                                                                                        1. Decrease AGI by the amount of any section 951(a),
+                                                                                                951A, or 1293(a) inclusions.
+Individuals complete lines 13–17.
+                                                                                                   2. Increase AGI by the amount of any distributions
+                                                                                                described in section 959(d) or 1293(c) included in your NII
+Line 13—Modified Adjusted Gross Income (MAGI)                                                   as a dividend.
+If you didn’t exclude any amounts from your gross income                                           3. Increase or decrease AGI (as appropriate) by the
+under section 911 and you don’t own an interest in a CFC                                        amount of any adjustment to gain or loss on the
+or PFIC, your MAGI is your AGI as reported on Form 1040                                         disposition of the CFC or QEF that results in an
+or 1040-SR. If you exclude amounts under section 911 or                                         adjustment to your MAGI.
+own certain CFCs or PFICs, your MAGI is your AGI as                                                4. Increase or decrease AGI (as appropriate) by the
+modified by certain rules described in Regulations section                                      amount of any adjustment to gain or loss on the
+1.1411-10(e)(1).                                                                                disposition of an interest in a domestic partnership or S
+                                                                                                corporation that holds a CFC or QEF that results in an
+Section 911. If you exclude amounts from income under
+                                                                                                adjustment to your MAGI.
+section 911, to calculate your MAGI, you must increase
+your AGI by the excess of the amount excluded from                                                 5. Increase or decrease AGI (as appropriate) by the
+income under section 911(a)(1) over the amount of any                                           amount of any adjustment to investment interest expense
+deductions (taken into account in computing AGI) or                                             under Regulations section 1.1411-10(c)(5) that’s taken
+exclusions disallowed under section 911(d)(6) for the                                           into account in computing MAGI.
+amount excluded from income under section 911(a)(1).                                               6. Increase or decrease AGI (as appropriate) by the
+Use the Line 13—MAGI Worksheet in these instructions to                                         amount reported to you in box 14, code H, of
+compute your MAGI.                                                                              Schedule K-1 (Form 1041) that requires a MAGI
+CFCs and PFICs. If you own, directly or indirectly, stock                                       adjustment.
+in a CFC or PFIC other than certain CFCs and PFICs held                                         • CFCs and QEFs held in a section 1411 trade or
+in a section 1411 trade or business or PFICs marked to                                          business or with a section 1.1411-10(g) election in effect.
+market under section 1296 or any other provision, to                                               Increase AGI by the amount of any distributions
+calculate your MAGI, you may need to make certain                                               described in section 959(d) or 1293(c) included in your NII
+adjustments to your AGI, as provided in Regulations                                             as a dividend (not applicable to tax years beginning before
+section 1.1411-10(e)(1). Generally, these adjustments                                           2014).
+include the following.                                                                                      If you don’t own (directly or indirectly) any
+• 1291 funds.                                                                                     TIP interests in CFCs or PFICs, and don’t exclude any
+   1. Increase AGI by the amount of any excess                                                         foreign earned income on Form 2555, Foreign
+distributions derived from a PFIC that are dividends                                            Earned Income, enter your AGI from Form 1040 or
+included in MAGI but not included in gross income for                                           1040-SR on line 13 of Form 8960.
+regular income tax purposes.
+   2. Increase AGI by the amount of any gain treated as                                         Line 14—Threshold Based on Filing Status
+an excess distribution under section 1291 included in
+MAGI but not included in gross income for regular income                                        The threshold amount is based on your filing status.
+tax purposes.
+Line 10—Worksheet for Traders in Financial Instruments That Maintain More Than One Trade or
+Business
+Use this worksheet to determine the amount on line 10.
+
+1. Enter the total amount from Schedule SE (Form 1040), line 3 . . . . . . . . . . . . . . . . . . . . . . . . . . . . 1.
+2. (a) If the amount on Schedule SE (Form 1040), line 3, is zero or greater, you can’t use the
+       expenses from your trade or business to reduce your investment income. Stop here.
+   (b) If the amount on Schedule SE (Form 1040), line 3, is a negative amount, enter your
+       expenses from your trade or business of trading in financial instruments or commodities
+       (entered as a positive amount) . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 2(b).
+3. Add line 1 to line 2(b) . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 3.
+     (a) If the amount on line 3 of this worksheet is zero or less, include the trade or business
+         expenses (line 2(b) of the worksheet) on Form 8960, line 10.
+     (b) If the amount on line 3 of this worksheet is a positive number, convert the amount from
+         Schedule SE (Form 1040), line 3 (line 1 of this worksheet), into a positive number and
+         include it on Form 8960, line 10.
+
+
+
+22                                                                                                                                      Instructions for Form 8960 (2025)
+
+
+===== f1040sa (2025; created 2025-11-20) page 1 of 1, as laid out =====
+SCHEDULE A                                                       Itemized Deductions                                                                      OMB No. 1545-0074
+(Form 1040)
+Department of the Treasury
+                                                             Attach to Form 1040 or 1040-SR.
+                                          Go to www.irs.gov/ScheduleA for instructions and the latest information.                                         2025
+                                                                                                                                                          Attachment
+Internal Revenue Service       Caution: If you are claiming a net qualified disaster loss on Form 4684, see the instructions for line 16.                 Sequence No. 07
+Name(s) shown on Form 1040 or 1040-SR                                                                                                              Your social security number
+
+
+Medical                     Caution: Do not include expenses reimbursed or paid by others.
+and                      1  Medical and dental expenses (see instructions) . . . . .                                   1
+Dental                   2  Enter amount from Form 1040 or 1040-SR,
+Expenses                    line 11b . . . . . . . . . . .                   2
+                         3  Multiply line 2 by 7.5% (0.075) . . . . . . . . . . .                                      3
+                         4  Subtract line 3 from line 1. If line 3 is more than line 1, enter -0- .                    . .   .     .   .   .   .      4
+Taxes You                5  State and local taxes (SALT).
+Paid                      a State and local income taxes or general sales taxes. You may
+                            include either income taxes or general sales taxes on line 5a,
+                            but not both. If you elect to include general sales taxes instead
+                            of income taxes, check this box         . . . . . . . . .                                  5a
+                          b State and local real estate taxes (see instructions)      . . . .                          5b
+                          c State and local personal property taxes . . . . . . . .                                    5c
+                          d Add lines 5a through 5c . . . . . . . . . . . . .                                          5d
+                          e   Enter the smaller of line 5d or $40,000 ($20,000 if married filing
+                              separately). If Form 1040 or 1040-SR, line 11b is more than $500,000
+                              ($250,000 if married filing separately), or if you completed Form 2555,
+                              Form 4563, or excluded income from Puerto Rico, see instructions .                       5e
+                         6    Other taxes. List type and amount:
+
+                                                                                                                       6
+                         7     Add lines 5e and 6        .   .   .   .   .   .   .   .   .   .   .    .   .   .   .    . .   .     .   .   .   .      7
+Interest                 8  Home mortgage interest and points. If you didn’t use all of your
+You Paid                    home mortgage loan(s) to buy, build, or improve your home, see
+Caution: Your               instructions and check this box . . . . . . . . . .
+mortgage interest
+deduction may be          a Home mortgage interest and points reported to you on Form
+limited. See                1098. See instructions if limited . . . . . . . . . . .                                    8a
+instructions.
+                          b Home mortgage interest not reported to you on Form 1098. See
+                            instructions if limited. If paid to the person from whom you
+                            bought the home, see instructions and show that person’s
+                            name, identifying no., and address . . . . . . . . . .                                     8b
+
+
+
+                          c Points not reported to you on Form 1098. See instructions for
+                            special rules . . . . . . . . . . . . . . . . .                     8c
+                          d Reserved for future use . . . . . . . . . . . . .                   8d
+                          e Add lines 8a through 8c . . . . . . . . . . . . .                   8e
+                         9  Investment interest. Attach Form 4952 if required. See instructions  9
+                        10  Add lines 8e and 9 . . . . . . . . . . . . . . . . . .                                           .     .   .   .   .     10
+Gifts to                11    Gifts by cash or check. If you made any gift of $250 or more,
+Charity                       see instructions . . . . . . . . . . . . . . . .               11
+Caution: If you         12    Other than by cash or check. If you made any gift of $250 or
+made a gift and
+got a benefit for it,         more, see instructions. You must attach Form 8283 if over $500 12
+see instructions.       13    Carryover from prior year . . . . . . . . . . . . .            13
+                        14    Add lines 11 through 13 . . . . . . . . . . . . . . . .                                        .     .   .   .   .     14
+Casualty                15    Casualty and theft loss(es) from a federally declared disaster (other than net qualified
+and Theft                     disaster losses). Attach Form 4684 and enter the amount from line 18 of that form. See
+Losses                        instructions . . . . . . . . . . . . . . . . . . . . . . . . .                                                         15
+Other                   16    Other—from list in instructions. List type and amount:
+Itemized
+Deductions                                                                                                                                           16
+Total                   17    Add the amounts in the far right column for lines 4 through 16. Also, enter this amount
+Itemized                      on Form 1040 or 1040-SR, line 12e . . . . . . . . . . . . . . . . .                                                    17
+Deductions              18    If you elect to itemize deductions even though they are less than your standard
+                              deduction, check this box    . . . . . . . . . . . . . . . . . . .
+For Paperwork Reduction Act Notice, see the Instructions for Form 1040.                              Cat. No. 17145C             Schedule A (Form 1040) 2025 Created 11/20/25
+
+
+===== i1040sd (2025; printed date 2025-12-11) page 10 of 16, as laid out =====
+Capital Loss Carryover Worksheet—Lines 6 and 14                                                                                                               Keep for Your Records
+ Use this worksheet to figure your capital loss carryovers from 2024 to 2025 if your 2024 Schedule D, line 21, is a loss and (a) that loss is a
+ smaller loss than the loss on your 2024 Schedule D, line 16; or (b) if the amount on your 2024 Form 1040, 1040-SR or 1040-NR, line 15
+ would be less than zero if you could enter a negative amount on that line. Otherwise, you don’t have any carryovers.
+ If you and your spouse once filed a joint return and are filing separate returns for 2025, any capital loss carryover from the joint return can be
+ deducted only on the return of the spouse who actually had the loss.
+ If you excluded canceled debt from income in 2025, see Pub. 4681.
+
+     1. Enter the amount from your 2024 Form 1040, 1040-SR, or 1040-NR, line 15. If the amount would
+        have been a loss if you could enter a negative number on that line, enclose the amount in
+        parentheses . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .     1.
+     2. Enter the loss from your 2024 Schedule D, line 21, as a positive amount . . . . . . . . . . . . . . . . . . . . .                                       2.
+     3. Combine lines 1 and 2. If zero or less, enter -0- . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .                     3.
+     4. Enter the smaller of line 2 or line 3 . . . . . . . . . . . . . . . . . . . .
+                                                                                 4.
+        If line 7 of your 2024 Schedule D is a loss, go to line 5; otherwise, enter -0- on line 5 and go
+        to line 9.
+     5. Enter the loss from your 2024 Schedule D, line 7, as a positive amount . . . . . . . . . . . . . . . . . . . . . .                                      5.
+     6. Enter any gain from your 2024 Schedule D, line 15. If a loss,
+        enter -0- . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .             6.
+     7. Add lines 4 and 6 . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .       7.
+     8. Short-term capital loss carryover for 2025. Subtract line 7 from line 5. If zero or less, enter -0-. If
+        more than zero, also enter this amount on Schedule D, line 6 . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .                                8.
+        If line 15 of your 2024 Schedule D is a loss, go to line 9; otherwise, skip lines 9 through 13.
+     9. Enter the loss from your 2024 Schedule D, line 15, as a positive amount . . . . . . . . . . . . . . . . . . . . .                                       9.
+  10. Enter any gain from your 2024 Schedule D, line 7. If a loss,
+      enter -0- . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .                  10.
+  11. Subtract line 5 from line 4. If zero or less, enter -0- . . . . . . . .                             11.
+  12. Add lines 10 and 11 . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .          12.
+  13. Long-term capital loss carryover for 2025. Subtract line 12 from line 9. If zero or less, enter -0-. If
+      more than zero, also enter this amount on Schedule D, line 14 . . . . . . . . . . . . . . . . . . . . . . . . . . . . .                                  13.
+
+
+
+
+Disposal of QOF                                                        • The Ordinary box in box 2 on Form                                     Figure gain or loss on each line.
+                                                                      1099-B isn’t checked;                                                 Subtract the cost or other basis in column
+Investment                                                             • The Ordinary box in box 6 on Form                                  (e) from the proceeds (sales price) in
+If you disposed of any investment in a                                1099-DA isn’t checked;                                                column (d). Enter the gain or loss in
+QOF during the tax year, check the box on                              • The QOF box in box 3 on Form 1099-B                                column (h). Enter negative amounts in
+page 1 of Schedule D and see the                                      isn’t checked;                                                        parentheses.
+Instructions for Form 8949 for additional                              • The QOF box in box 3b on Form
+reporting requirements. You must also                                 1099-DA isn’t checked;                                                Example 1—Basis Reported to
+complete Part III of Form 8997. See the                                • You aren’t electing to defer income due                            the IRS
+Instructions for Form 8997 for details.                               to an investment in a QOF and aren’t                                  You received a Form 1099-B or Form
+                                                                      terminating deferral from an investment in                            1099-DA reporting the sale of stock you
+Lines 1a and 8a—                                                      a QOF; and                                                            held for 3 years. It shows proceeds (in
+Transactions Not Reported                                              • You don’t need to make any                                         box 1d on Form 1099-B or box 1f on Form
+                                                                      adjustments to the basis or type of gain or                           1099-DA) of $6,000 and cost or other
+on Form 8949                                                          loss reported on Form 1099-B or Form                                  basis (in box 1e on Form 1099-B or box 1g
+You can report on line 1a (for short-term                             1099-DA (or substitute statement), or to                              on Form 1099-DA) of $2,000. Box 12 on
+transactions) or line 8a (for long-term                               your gain or loss.                                                    Form 1099-B or box 2 on Form 1099-DA is
+transactions) the aggregate totals from                               See How To Complete Form 8949,                                        checked, meaning that basis was reported
+any transactions (except sales of                                     Columns (f) and (g) in the Form 8949                                  to the IRS. You don’t need to make any
+collectibles) for which:                                              instructions for details about possible                               adjustments to the amounts reported on
+• You received a Form 1099-B or Form                                  adjustments to your gain or loss.                                     either Form 1099-B or Form 1099-DA or
+1099-DA (or substitute statement) that                                                                                                      enter any codes. This was your only 2025
+shows basis was reported to the IRS and                                  If you choose to report these
+                                                                      transactions on lines 1a and 8a, don’t                                transaction. Instead of reporting this
+doesn’t show any adjustments in box 1f or                                                                                                   transaction on Form 8949, you can enter
+1g (Form 1099-B) or box 1h or 1i (Form                                report them on Form 8949. You don’t need
+                                                                      to attach a statement to explain the entries                          $6,000 on Schedule D, line 8a, column (d);
+1099-DA);                                                                                                                                   $2,000 in column (e); and $4,000 ($6,000
+                                                                      on lines 1a and 8a and, if you e-file your
+                                                                      return, you don’t need to file Form 8453.                             − $2,000) in column (h).
+
+10
+
+
+===== i1099div (January 2024 (continuous-use instructions)) page 1 of 5, in reading order =====
+Instructions for Form 1099-DIV
+(Rev. January 2024)
+Dividends and Distributions
+Section references are to the Internal Revenue Code unless otherwise noted.
+Future Developments
+For the latest information about developments related to Form 1099-DIV and its instructions, such as legislation enacted after they were published, go to IRS.gov/ Form1099DIV.
+What’s New
+E-filing returns. The Taxpayer First Act of 2019 authorized the Department of the Treasury and the IRS to issue regulations that reduce the 250-return e-file threshold. T.D. 9972, published February 23, 2023, lowered the e-file threshold to 10 (calculated by aggregating all information returns), effective for information returns required to be filed on or after January 1, 2024. Go to IRS.gov/InfoReturn for e-file options.
+Reminders
+In addition to these specific instructions, you should also use the current General Instructions for Certain Information Returns. Those general instructions include information about the following topics. • Who must file. • When and where to file. • Electronic reporting. • Corrected and void returns. • Statements to recipients. • Taxpayer identification numbers (TINs). • Backup withholding. • Penalties. • The definitions of terms applicable for the purposes of chapter 4 of the Internal Revenue Code that are referenced in these instructions. • Other general topics.
+You can get the general instructions from General Instructions for Certain Information Returns at IRS.gov/ 1099GeneralInstructions or go to IRS.gov/Form1099DIV.
+Continuous-use form and instructions. Form 1099-DIV and these instructions have been converted from an annual revision to continuous use. Both the form and instructions will be updated as needed. For the most recent version, go to IRS.gov/Form1099DIV.
+Section 897 gain. RICs and REITs should report any section 897 gains on the sale of U.S. real property interests (USRPI) in box 2e and box 2f. For further information, see Section 897 gain, later.
+Online fillable Copies 1, B, and 2. To ease statement furnishing requirements, Copies 1, B, and 2 are fillable online in a PDF format, available at IRS.gov/ Form1099DIV. You can complete these copies online for
+Department of the Treasury Internal Revenue Service
+furnishing statements to recipients and for retaining in your own files.
+Specific Instructions
+File Form 1099-DIV for each person: • To whom you have paid dividends (including capital gain dividends and exempt-interest dividends) and other distributions valued at $10 or more in money or other property, • For whom you have withheld and paid any foreign tax on dividends and other distributions on stock, • For whom you have withheld any federal income tax on dividends under the backup withholding rules, or • To whom you have paid $600 or more in money or other property as part of a liquidation.
+Dividends
+If you make a payment that may be a dividend but you are unable to determine whether any part of the payment is a dividend by the time you must file Form 1099-DIV, the entire payment must be reported as a dividend. See the regulations under section 6042 for a definition of dividends.
+Exceptions
+You are not required to report on Form 1099-DIV the following. 1. Taxable dividend distributions from life insurance contracts and employee stock ownership plans. These are reported on Form 1099-R. 2. Substitute payments in lieu of dividends. For payments received by a broker on behalf of a customer in lieu of dividends as a result of a loan of a customer's securities, see the instructions for box 8 under Specific Instructions for Form 1099-MISC in the current Instructions for Forms 1099-MISC and 1099-NEC.
+Substitute payments in lieu of dividends may be
+reported on a composite statement to the
+TIP
+recipient with Form 1099-DIV. See Pub. 1179.
+3. Payments made to certain payees. These include a corporation, tax-exempt organization, IRA, Archer MSA, health savings account (HSA), U.S. agency, state, District of Columbia, U.S. possession, or registered securities or commodities dealer.
+Certain distributions commonly referred to as “dividends” are actually interest and are to be reported on Form 1099-INT. These include so-called dividends on deposit or on share accounts in cooperative banks, credit unions, domestic building and loan associations, domestic and federal savings and loan associations, and mutual savings banks.
+!
+CAUTION
+Oct 24, 2023
+Cat. No. 27978B
+
+
+===== i1099div (January 2024 (continuous-use instructions)) page 2 of 5, in reading order =====
+Qualified Dividends
+Except as provided below, qualified dividends are dividends paid during the tax year from domestic corporations and qualified foreign corporations.
+Exceptions. The following dividends are not qualified dividends. • Dividends the recipient received on any share of stock held for less than 61 days during the 121-day period that began 60 days before the ex-dividend date. See the instructions for box 1b, later. When determining the number of days the recipient held the stock, you cannot count certain days during which the recipient's risk of loss was diminished. The ex-dividend date is the first date following the declaration of a dividend on which the purchaser of a stock is not entitled to receive the next dividend payment. When counting the number of days the recipient held the stock, include the day the recipient disposed of the stock but not the day the recipient acquired it. • Dividends attributable to periods totaling more than 366 days that the recipient received on any share of preferred stock held for less than 91 days during the 181-day period that began 90 days before the ex-dividend date. See the instructions for box 1b, later. When determining the number of days the recipient held the stock, you cannot count certain days during which the recipient's risk of loss was diminished. Preferred dividends attributable to periods totaling less than 367 days are subject to the 61-day holding period rule above. • Dividends that relate to payments that the recipient is obligated to make with respect to short sales or positions in substantially similar or related property. • Dividends paid by a regulated investment company (RIC) that are not treated as qualified dividend income under section 854. • Dividends paid by a real estate investment trust (REIT) that are not treated as qualified dividend income under section 857(c). • Deductible dividends paid on employer securities. See Section 404(k) Dividends, later. Qualified foreign corporation. A foreign corporation is a qualified foreign corporation if it is: 1. Incorporated in a possession of the United States, or 2. Eligible for benefits of a comprehensive income tax treaty with the United States that the Treasury Department determines is satisfactory for this purpose and that includes an exchange of information program.
+For a list of income tax treaties of the United States that (a) are comprehensive, (b) include an information exchange program, and (c) have been determined by the Treasury Department to be satisfactory for this purpose, see Notice 2011-64, 2011-37 I.R.B. 231, available at IRS.gov/irb/2011-37_IRB#NOT-2011-64.
+TIP
+If the foreign corporation does not meet either (1) or (2) above, then it may be treated as a qualified foreign corporation for any dividend paid by the corporation if the stock associated with the dividend paid is readily tradable on an established securities market in the United States. See Notice 2003-71, 2003-43 I.R.B. 922, available at IRS.gov/irb/2003-43_IRB#NOT-2003-71, for more
+information on when stock may be considered to be readily tradable. For additional requirements that must be met, see Notice 2006-3, 2006-3 I.R.B. 306, available at IRS.gov/irb/2006-03_IRB#NOT-2006-3. A foreign corporation will not be considered a qualified foreign corporation if: 1. The foreign corporation is a passive foreign investment company (as defined in section 1297) for the tax year in which the dividend was paid or the prior year; or 2. The foreign corporation first became a surrogate foreign corporation (as defined in section 7874(a)(2)(B)) after December 22, 2017, but is not treated as a domestic corporation under section 7874(b).
+For guidance on the extent to which distributions,
+inclusions, and other amounts received by, or
+TIP
+included in the income of, individual shareholders as ordinary income from foreign corporations subject to certain anti-deferral regimes may be treated as qualified dividends, see Notice 2004-70, 2004-44 I.R.B. 724, available at IRS.gov/irb/2004-44_IRB#NOT-2004-70.
+Section 404(k) Dividends
+Report as ordinary dividends in box 1a of Form 1099-DIV payments of 404(k) dividends directly from the corporation to the plan participants or their beneficiaries.
+Section 404(k) dividends are not subject to backup withholding. Also, these dividends are not eligible for the reduced capital gains rates (see Exceptions under Qualified Dividends, earlier).
+RICs and REITs
+Qualified dividends. If any part of the total ordinary dividends reported in box 1a is qualified dividends, report the qualified dividends in box 1b.
+For guidance pertaining to dividends of RICs and
+REITs, see Notice 2004-39, 2004-22 I.R.B. 982
+TIP
+(capital gain dividends of RICs and REITs), available at IRS.gov/irb/2004-22_IRB#NOT-2004-39, modified by Notice 2015-41, 2015-24 I.R.B. 1058 (capital gain distributions of RICs), available at IRS.gov/irb/ 2015-24_IRB#NOT-2015-41; and Rev. Rul. 2005-31, 2005-21 I.R.B. 1084 (limitations applicable to dividends received from RICs), available at IRS.gov/irb/ 2005-21_IRB#RR-2005-31.
+Qualified REIT dividends. Certain taxpayers are entitled to a deduction under section 199A computed by reference to several types of income, including qualified REIT dividends. A qualified REIT dividend is generally a dividend from a REIT received during the tax year that is not a capital gain dividend or a qualified dividend. However, a qualified REIT dividend does not include any REIT dividend received with respect to any share of REIT stock that is held for 45 days or less during the 91-day period beginning on the date that is 45 days before the date on which such share became ex-dividend with respect to the dividend. When counting the number of days the recipient held the stock, include the day the recipient disposed of the stock, but do not include the day the recipient acquired the stock or certain days during
+-2-
+Instructions for Form 1099-DIV (Rev. 01-2024)
+
+
+===== i1099div (January 2024 (continuous-use instructions)) page 3 of 5, in reading order =====
+which the recipient's risk of loss was diminished. In addition, a qualified REIT dividend does not include any dividend on shares of REIT stock to the extent the recipient is under an obligation (whether pursuant to a short sale or otherwise) to make related payments with respect to positions in substantially similar or related property.
+Section 199A dividends. A RIC that receives qualified REIT dividends in a tax year may generally pay section 199A dividends for that year, which certain shareholders of the RIC that meet holding period requirements may treat as qualified REIT dividends for purposes of section 199A. The amount of section 199A dividends that a RIC may pay for a tax year is limited to the amount of qualified REIT dividends includible in the RIC's taxable income for the year, reduced by properly allocable deductions. See Regulations section 1.199A-3(d) for other limits and rules, including holding period requirements.
+Dividend payment delayed until January. If a RIC or a REIT declares a dividend in October, November, or December payable to shareholders of record on a specified date in such a month, the dividends are treated as paid by the RIC or REIT and received by the recipients on December 31 of such year as long as the dividends are actually paid by the RIC or REIT during January of the following year. Report the dividends on Form 1099-DIV for the year preceding the January they are actually paid. See sections 852(b)(7) and 857(b)(9) for RICs and REITs, respectively. If a dividend paid in January is subject to backup withholding, withhold when the dividend is actually paid. Therefore, backup withhold in January, deposit the withholding when appropriate, and reflect it on Form 945, Annual Return of Withheld Federal Income Tax, for the year withheld. However, because the dividend is reportable on Form 1099-DIV for the prior year, the related backup withholding is also reportable on the prior year Form 1099-DIV.
+Qualified small business stock—RICs. Under section 1202, a 50% exclusion may be allowed on the gain from the sale or exchange of qualified small business stock issued after August 10, 1993, and held for more than 5 years. A 60% exclusion may be allowed if the stock is empowerment zone business stock acquired after December 21, 2000, and before December 31, 2018. For qualified small business stock acquired after February 17, 2009, and before September 28, 2010, the exclusion is 75%. For qualified small business stock acquired on or after September 28, 2010, and before January 1, 2014, the exclusion is 100%. For purposes of the 75% and 100% exclusions, the acquisition date shall be the first day on which the stock was held by the taxpayer determined after the application of section 1223. If any part of the capital gain distribution reported in box 2a may qualify for this exclusion (taking into consideration the recipient's holding period), report the gain in box 2c, and furnish the recipient a statement that reports separately for each designated section 1202 gain the: • Name of the corporation that issued the stock that was sold,
+• Date(s) on which the RIC acquired the stock, • Date sold, • Recipient's part of the sales price, • Recipient's part of the RIC's basis in the stock, and • Amount of the recipient's section 1202 gain and the
+exclusion percentage.
+Tax credit bonds. If a RIC or REIT holds any tax credit bonds, any bond tax credit allowed to the RIC or REIT under section 54A or 54AA on the bond is included in the RIC's or REIT's gross income as interest. See sections 54A(f) and 54AA(f)(2); and Notice 2009-15, 2009-6 I.R.B. 449, available at IRS.gov/irb/2009-06_IRB#NOT-2009-15. RICs can make an election to distribute any bond tax credits allowed under sections 54A and 54AA to its shareholders or beneficiaries. See section 853A. Report bond tax credits distributed by a RIC or REIT on Form 1097-BTC. If a RIC or REIT distributes any credits with respect to its stock, the RIC or REIT must report the distributed credits that are treated as dividends on Form 1099-DIV. See Notice 2010-28, available at IRS.gov/irb/ 2010-15_IRB#NOT-2010-28.
+Section 897 gain. If a RIC described in section 897(h)(4) (A)(ii) or a REIT disposes of a USRPI at a gain, any distributions made to the extent attributable to such gain shall be treated as gain recognized by the recipient from the disposition of a USRPI (that is, the look-through rule). If any part of the ordinary dividend reported in box 1a or capital gain distributions reported in box 2a is attributable to section 897 gains, report that gain in box 2e and box 2f, respectively. See section 897 for the definition of USRPI and the exceptions to the look-through rule.
+Note. Only RICs and REITs should complete boxes 2e and 2f. Boxes 2e and 2f do not need to be completed for recipients that are U.S. individuals.
+Restricted Stock
+For information about reporting dividends on restricted stock, see Rev. Proc. 80-11, 1980-1 C.B. 616, distinguished by Rev. Proc. 83-38, 1983-1 C.B. 773; and Rev. Rul. 83-22, 1983-1 C.B. 17.
+Widely Held Fixed Investment Trusts (WHFITs)
+Trustees and middlemen must report the gross amount of dividend income attributable to a trust income holder (TIH) in the appropriate box on Form 1099-DIV if that amount exceeds $10. If the trustee or middleman provides WHFIT information using the safe harbor rules in Regulations section 1.671-5(f)(1) or (g)(1), the trustee or middleman must determine the amounts reported on all Forms 1099 under section 1.671-5(f)(2) or (g)(2), as appropriate.
+Due date exception and other requirements for furnishing the tax information statement to TIHs. A tax information statement that includes the information provided to the IRS on all Forms 1099 filed for the calendar year with respect to the TIH's interest in the WHFIT, as well as additional information identified in Regulations section 1.671-5(e), must be provided to the TIHs. The written tax information furnished to the TIH for
+-3-
+Instructions for Form 1099-DIV (Rev. 01-2024)
+
+
+===== i1099div (January 2024 (continuous-use instructions)) page 4 of 5, in reading order =====
+the reporting tax year is due on or before March 15 of the subsequent year. The amount of an item of trust expense that is attributable to a TIH must be included on the tax information statement provided to the TIH and is not required to be included in box 6 on the Form 1099-DIV. For more filing requirements, see the current General Instructions for Certain Information Returns.
+Statements to Recipients
+If you are required to file Form 1099-DIV, you must provide a statement to the recipient. For information about the requirement to furnish statements to recipients, see part M in the current General Instructions for Certain Information Returns.
+Truncating recipient’s TIN on payee statements. Pursuant to Regulations section 301.6109-4, all filers of this form may truncate a recipient’s TIN (social security number (SSN), individual taxpayer identification number (ITIN), adoption taxpayer identification number (ATIN), or employer identification number (EIN)) on payee statements. Truncation is not allowed on any documents the filer files with the IRS. A payer's TIN may not be truncated on any form. See part J in the current General Instructions for Certain Information Returns.
+2nd TIN Not.
+You may enter an “X” in this box if you were notified by the IRS twice within 3 calendar years that the payee provided an incorrect TIN. If you mark this box, the IRS will not send you any further notices about this account.
+However, if you received both IRS notices in the same year, or if you received them in different years but they both related to information returns filed for the same year, do not check the box at this time. For purposes of the two-notices-in-3-years rule, you are considered to have received one notice and you are not required to send a second “B” notice to the taxpayer on receipt of the second notice. See part N in the current General Instructions for Certain Information Returns for more information.
+For information on the TIN Matching System
+offered by the IRS, see Items You Should Note in
+TIP
+the current General Instructions for Certain Information Returns.
+Account Number
+The account number is required if you have multiple accounts for a recipient for whom you are filing more than one Form 1099-DIV. The account number is also required if you check box 11, FATCA filing requirement. See Box 11, later. Additionally, the IRS encourages you to designate an account number for all Forms 1099-DIV that you file. See part L in the current General Instructions for Certain Information Returns.
+Box 1a. Total Ordinary Dividends
+Enter dividends, including dividends from money market funds, net short-term capital gains from mutual funds, and other distributions on stock. Include reinvested dividends and section 404(k) dividends paid directly from the corporation. Box 1a includes amounts entered in boxes 1b
+and 2e and it also includes the amount of the recipient's share of investment expenses that you report in box 6.
+An S corporation reports as dividends on Form 1099-DIV only distributions made during the tax year out of accumulated earnings and profits. See section 1368 for more information.
+!
+CAUTION
+Box 1b. Qualified Dividends
+Enter the portion of the dividends in box 1a that qualifies for the reduced capital gains rates. Include dividends for which it is impractical to determine if the section 1(h)(11) (B)(iii) holding period requirement has been met. See Qualified Dividends and the Caution, earlier.
+You must report a dividend paid by a foreign corporation according to the guidance provided in Notice 2003-79, 2003-50 I.R.B. 1206, available at IRS.gov/irb/2003-50_IRB#NOT-2003-79, and Notice 2004-71, 2004-45 I.R.B. 793, available at IRS.gov/irb/ 2004-45_IRB#NOT-2004-71, which contain the rules for reporting the dividend for tax years 2003 and 2004. These rules are extended for 2005 and subsequent tax years by Notice 2006-3, 2006-3 I.R.B. 306, available at IRS.gov/irb/ 2006-03_IRB#NOT-2006-3.
+Qualified dividends cannot be less than zero. Do not include an amount less than zero in box 1b.
+!
+CAUTION
+Box 2a. Total Capital Gain Distr.
+Enter total capital gain distributions (long-term). Include all amounts shown in boxes 2b, 2c, 2d, and 2f.
+For more information about reporting amounts in
+boxes 2b, 2c, 2d, and 2f, see section 1(h).
+TIP
+Box 2b. Unrecap. Sec. 1250 Gain
+Enter any amount included in box 2a that is an unrecaptured section 1250 gain from certain depreciable real property.
+Box 2c. Section 1202 Gain
+Enter any amount included in box 2a that is a section 1202 gain from certain qualified small business stock. See Qualified small business stock—RICs, earlier.
+Box 2d. Collectibles (28%) Gain
+Enter any amount included in box 2a that is a 28% rate gain from sales or exchanges of collectibles.
+Box 2e. Section 897 Ordinary Dividends
+Enter any amount included in box 1a that is section 897 gain from dispositions of USRPI. See Section 897 gain, earlier.
+Box 2f. Section 897 Capital Gain
+Enter any amount included in box 2a that is section 897 gain from dispositions of USRPI. See Section 897 gain, earlier.
+Note. Only RICs and REITs should complete boxes 2e and 2f. Boxes 2e and 2f do not need to be completed for recipients that are U.S. individuals.
+-4-
+Instructions for Form 1099-DIV (Rev. 01-2024)
+
+
+===== i1099div (January 2024 (continuous-use instructions)) page 5 of 5, in reading order =====
+Box 3. Nondividend Distributions
+Enter nondividend distributions, if determinable.
+File Form 5452 if you are a corporation and paid
+nondividend distributions to shareholders.
+TIP
+Box 4. Federal Income Tax Withheld
+Enter backup withholding. Recipients who have not furnished their TINs to you in the manner required are subject to backup withholding on certain dividend payments reported on this form. Use Form W-9 to request the TIN of the recipient. For foreign recipients, use the applicable Form W-8. See the Instructions for the Requester of Forms W-8BEN, W-8ECI, W-8EXP, and W-8IMY.
+For more information on backup withholding, including the applicable rate, see part N in the current General Instructions for Certain Information Returns.
+Box 5. Section 199A Dividends
+Enter the qualified REIT dividends paid by a REIT or section 199A dividends paid by a RIC to the recipient. This amount is included in the amount reported in box 1a. Include REIT dividends (other than capital gain dividends and qualified dividends) for which it is impractical for the REIT to determine whether the recipient has met the holding period requirement described in Regulations section 1.199A-3(c)(2)(ii). See Qualified REIT dividends, earlier.
+Box 6. Investment Expenses
+Enter the recipient's pro rata share of certain amounts deductible by a nonpublicly offered RIC in computing its taxable income. This amount is includible in the recipient's gross income under section 67(c) and must also be included in box 1a. Do not include any investment expenses in box 1b.
+Box 7. Foreign Tax Paid
+Enter foreign tax paid on dividends and other distributions on stock. A RIC must report only the amount it elects to pass through to the recipient. Report this amount in U.S. dollars.
+Box 8. Foreign Country or U.S. Possession
+Enter the name of the foreign country or U.S. possession for which the foreign tax was paid and reported in box 7.
+RICs—Special reporting instructions. Do not complete box 8. Under Regulations section 1.853-4, country-by-country reporting to shareholders for the amount reported in box 7 is not required. The requirement to file a separate statement to the IRS has been modified to require filing a statement that elects the application of section 853 for the tax year with the return for the tax year. See Regulations section 1.853-4 for more information. Do not send the statement with the Forms 1096 and 1099.
+Boxes 9 and 10 apply only to corporations in partial or complete liquidation. Do not include these amounts in box 1a or 1b.
+!
+CAUTION
+Box 9. Cash Liquidation Distributions
+Enter cash distributed as part of a liquidation.
+Box 10. Noncash Liquidation Distributions
+Enter noncash distributions made as part of a liquidation. Show the fair market value as of the date of distribution.
+Box 11. FATCA Filing Requirement
+Check the box if you are a U.S. payer that is reporting on Form(s) 1099 (including reporting distributions in boxes 1 through 3 and 9, 10, 12, and 13 on this Form 1099-DIV) as part of satisfying your requirement to report with respect to a U.S. account for the purposes of chapter 4 of the Internal Revenue Code, as described in Regulations section 1.1471-4(d)(2)(iii)(A). In addition, check the box if you are a foreign financial institution (FFI) reporting payments to a U.S. account pursuant to an election described in Regulations section 1.1471-4(d)(5)(i)(A).
+Box 12. Exempt-Interest Dividends
+Enter exempt-interest dividends from a mutual fund or other RIC. Include specified private activity bond interest dividends in box 13 and in the total for box 12. See the instructions for box 13 next.
+Box 13. Specified Private Activity Bond Interest Dividends
+Enter exempt-interest dividends paid by a RIC on specified private activity bonds to the extent that the dividends are attributable to interest on the bonds received by the RIC minus an allocable share of the expenses. Generally, “specified private activity bond” means any private activity bond defined in section 141 and issued after August 7, 1986. See section 57(a)(5) for more details.
+Boxes 14–16. State Information
+These boxes, and Copies 1 and 2, are provided for your convenience only and need not be completed for the IRS. If you withheld state income taxes on this payment, use the state information boxes to report payments for up to two states. Keep the information for each state separated by the dashed line in each box. In box 14, enter the abbreviated name of the state. In box 15, enter the payer's state identification number. The state number is the payer's identification number assigned by the individual state. Enter in box 16 the state income tax withheld on this payment.
+If a state tax department requires that you send them a paper copy of this form, use Copy 1 to provide information to the state tax department. Give Copy 2 to the recipient for use in filing the recipient's state income tax return.
+-5-
+Instructions for Form 1099-DIV (Rev. 01-2024)
+
+
+===== i1040gi (2025; printed date 2026-02-25) page 90 of 126, as laid out =====
+State and Local Income Tax Refund Worksheet—Schedule 1, Line 1
+ Before you begin:                Be sure you have read the Exception in the instructions for this line to see if you can use this worksheet instead of
+                                  Pub. 525 to figure if any of your refund is taxable.
+ 1.    Enter the income tax refund from Form(s) 1099-G (or similar statement). But don’t enter more than the amount
+       of your state and local income taxes shown on your 2024 Schedule A, line 5d . . . . . . . . . . . . . . . . . . . . . . . . . .                           1.
+ 2.    Is the amount of state and local income taxes (or general sales taxes), real estate taxes, and personal property
+       taxes paid in 2024 (generally, this is the amount reported on your 2024 Schedule A, line 5d) more than the
+       amount on your 2024 Schedule A, line 5e?
+            No. Enter the amount from line 1 on line 3 and go to line 4.
+            Yes. Subtract the amount on your 2024 Schedule A, line 5e,
+                 from the amount of state and local income taxes (or
+                 general sales taxes), real estate taxes, and personal
+                 property taxes paid in 2024 (generally, this is the amount
+                 reported on your 2024 Schedule A, line 5d).                                                          2.
+ 3.     Is the amount on line 1 more than the amount on line 2?
+
+            No.       STOP
+                               None of your refund is taxable.
+            Yes. Subtract line 2 from line 1.                                                                         3.
+ 4.    Enter your total itemized deductions from your 2024 Schedule A, line 17.                                       4.
+       Note. If the filing status on your 2024 Form 1040 or 1040-SR was married filing separately and
+       your spouse itemized deductions in 2024, skip lines 5 through 7, enter the amount from line 4
+       on line 8, and go to line 9.
+ 5.    Enter the amount shown below for the filing status claimed on your
+       2024 Form 1040 or 1040-SR.
+           • Single or married filing separately—$14,600
+           • Married filing jointly or qualifying surviving spouse—$29,200
+           • Head of household—$21,900                                                                                5.
+ 6.    Check any boxes that apply.*
+             You were born before January 2, 1960.                                                                  You are blind.
+             Spouse was born before January 2, 1960.                                                                Spouse is blind.
+                     No boxes checked. Enter -0-.
+                     Multiply the number of boxes checked by $1,550 ($1,950
+                     if your 2024 filing status was single or head of household).                                     6.
+       *If your filing status is married filing separately, you can check the boxes for your spouse only
+       if your spouse had no income, isn’t filing a return, and can’t be claimed as a dependent on
+       another person’s return.
+ 7.    Add lines 5 and 6 . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 7.
+ 8.    Is the amount on line 7 less than the amount on line 4?
+            No.       STOP
+                               None of your refund is taxable.
+            Yes. Subtract line 7 from line 4 . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .   8.
+ 9.    Taxable part of your refund. Enter the smaller of line 3 or line 8 here and on Schedule 1, line 1 . . . . . . . . . . .                                   9.
+
+
+
+
+90
+
+
+===== p550 (2025 returns; printed date 2026-03-05) page 102 of 117, as laid out =====
+Worksheet 4-1. Capital Loss Carryover Worksheet                                                                                                    Keep for Your Records
+
+ Use this worksheet to figure your capital loss carryovers from 2024 to 2025 if your 2024 Schedule D (Form 1040), line 21, is a loss
+ and (a) that loss is a smaller loss than the loss on your 2024 Schedule D (Form 1040), line 16, or (b) if the amount on your 2024
+ Form 1040, 1040-SR, or 1040-NR, line 15, would be less than zero if you could enter a negative amount on that line. Otherwise, you
+ do not have any carryovers.
+ If you and your spouse once filed a joint return and are filing separate returns for 2025, any capital loss carryover from the joint
+ return can be deducted only on the return of the spouse who actually had the loss.
+                                                                                                   If you excluded canceled debt from income in 2025, see Pub. 4681.
+
+    1. Enter the amount from your 2024 Form 1040, 1040-SR, or 1040-NR, line 15. If the amount would have
+       been a loss and if you could enter a negative number on that line, enclose the amount in
+       parentheses . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .    1.
+    2. Enter the loss from your 2024 Schedule D (Form 1040), line 21, as a positive amount . . . . . . . . . . . . . .                                                    2.
+    3. Combine lines 1 and 2. If zero or less, enter -0- . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .                      3.
+    4. Enter the smaller of line 2 or line 3 . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .              4.
+       If line 7 of your 2024 Schedule D is a loss, go to line 5; otherwise, enter -0- on line 5 and go to
+       line 9.
+    5. Enter the loss from your 2024 Schedule D (Form 1040), line 7, as a positive amount . . . . . . . . . . . . . . .                                                   5.
+    6. Enter any gain from your 2024 Schedule D (Form 1040), line 15. If a loss,
+       enter -0- . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 6.
+    7. Add lines 4 and 6 . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .      7.
+    8. Short-term capital loss carryover to 2025. Subtract line 7 from line 5. If zero or less, enter -0-. If
+       more than zero, also enter this amount on Schedule D, line 6 . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .                                   8.
+       If line 15 of your 2024 Schedule D is a loss, go to line 9; otherwise, skip lines 9 through 13.
+    9. Enter the loss from your 2024 Schedule D (Form 1040), line 15, as a positive amount . . . . . . . . . . . . . .                                                    9.
+  10. Enter any gain from your 2024 Schedule D (Form 1040), line 7. If a loss,
+      enter -0- . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .   10.
+  11. Subtract line 5 from line 4. If zero or less, enter -0- . . . . . . . . . . . . . . . . . . . . . . . . . . . . .                   11.
+  12. Add lines 10 and 11 . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .        12.
+  13. Long-term capital loss carryover for 2025. Subtract line 12 from line 9. If zero or less, enter -0-. If
+      more than zero, also enter this amount on Schedule D, line 14 . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .                                    13.
+
+yearly limit on capital loss deductions, you can carry over                                                  If your deductions are more than your gross income for
+the unused part to the next year and treat it as if you had                                               the tax year, use your negative taxable income in figuring
+incurred it in that next year. If part of the loss is still un-                                           the amount in (2) above.
+used, you can carry it over to later years until it is com-                                                  Complete Worksheet 4-1 to determine the part of your
+pletely used up.                                                                                          capital loss that you can carry over.
+   When you figure the amount of any capital loss carry-
+over to the next year, you must take the current year's al-                                                  Example. Bob and Shelly sold securities in 2025. The
+lowable deduction into account, whether or not you                                                        sales resulted in a capital loss of $7,000. They had no
+claimed it and whether or not you filed a return for the cur-                                             other capital transactions. Their taxable income was
+rent year.                                                                                                $26,000. On their joint 2025 return, they can deduct
+   When you carry over a loss, it remains long-term or                                                    $3,000. The unused part of the loss, $4,000 ($7,000 −
+short-term. A long-term capital loss you carry over to the                                                $3,000), can be carried over to 2026.
+next tax year will reduce that year's long-term capital gains                                                If their capital loss had been $2,000, their capital loss
+before it reduces that year's short-term capital gains.                                                   deduction would have been $2,000. They would have no
+                                                                                                          carryover.
+   Figuring your carryover. The amount of your capital
+loss carryover is the amount of your total net loss that is                                                   Use short-term losses first. When you figure your
+more than the lesser of:                                                                                  capital loss carryover, use your short-term capital losses
+                                                                                                          first, even if you incurred them after a long-term capital
+ 1. Your allowable capital loss deduction for the year, or                                                loss. If you have not reached the limit on the capital loss
+ 2. Your taxable income increased by your allowable cap-                                                  deduction after using the short-term capital losses, use
+    ital loss deduction for the year.                                                                     the long-term capital losses until you reach the limit.
+
+
+
+102                                                     Chapter 4             Sales and Trades of Investment Property                                            Publication 550 (2025)
+

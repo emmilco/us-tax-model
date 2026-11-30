@@ -1,0 +1,12 @@
+```yaml
+verdict: "UNCLEAR"
+findings:
+  - kind: "UNCLEAR"
+    situation: "In 2025 a parent, as a gift, or an employer, as taxable wages, made all the interest payments on the filer's qualified student loan, and the filer made none."
+    irs_text: "p970 p. 33, Interest paid by others: 'If you are the person legally obligated to make interest payments and someone else makes a payment of interest on your behalf, you are treated as receiving the payments from the other person and, in turn, paying the interest.'"
+    why: "The gate asks whether 'You (or, on a joint return, your spouse) paid interest on a student loan in 2025.' A filer who made no payments personally could truthfully answer no and skip the interest line, even though the IRS treats the filer as having paid. The 'Include interest someone else paid' help appears only with the gated amount question, not with the gate."
+  - kind: "WIDE"
+    situation: "The filer is not married filing separately and paid student loan interest, but is claimed as someone else's dependent or has modified AGI at or above the phase-out ceiling."
+    irs_text: "i1040gi p. 98, Line 21: 'You can take this deduction only if all of the following apply... You, or your spouse if filing jointly, aren't claimed as a dependent on someone else's (such as your parent's) 2025 tax return.'"
+    why: "The gate holds even though the deduction is zero in these cases. The extra questions are harmless."
+```

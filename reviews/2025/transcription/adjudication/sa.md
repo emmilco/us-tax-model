@@ -52,7 +52,7 @@ Findings: none. Project lines unchanged.
 ## Landing round (2026-11-14)
 
 The interview redraft's line-scoped Claude review (pass a4485d8179f7) of sa.itemizes, sa.deduction and lines 5a, 5b,
-8a, 11, 12 and 16, ruled by the land3-adj5 lane against `.transcription/triage/2025/sa.json` (executable-triage-v2;
+8a, 11, 12 and 16, ruled by the land3-adj5 lane against `reviews/raw/transcription/triage/2025/sa.json` (executable-triage-v2;
 3,708 comparisons; not rebuilt). No line shows a value difference; the differences are unknowns from parent questions
 the reply reads around (the separate-return questions, the home and gift parents) and refusal placement. Rulings in
 `/tmp/land3-adj5/sa.json`, applied with rule.py.
@@ -99,7 +99,7 @@ sa.unsupported refusal on lines 6, 15 and 16 and name sd.casualty in line 15's c
 
 Subject after lane land3-sa (BUG-0632 and BUG-0639: `sa.line5a` limited to W-2 boxes 17 and
 19, `sa.state_tax_any` relabelled, the `sa.unsupported` refusal renamed, line 15 re-cited). Last review of this round
-for sa. Claude transcription pass 51a9b88c8eed (line 16), triage `.transcription/triage/2025/sa.json`
+for sa. Claude transcription pass 51a9b88c8eed (line 16), triage `reviews/raw/transcription/triage/2025/sa.json`
 (executable-triage-v2, 3,717 comparisons; carry ruled nothing). Claude render pass e804cc14a78b (lines 6, 8b, 8c, 13,
 15, 16). Rulings in `/tmp/land3-adj14/sa.transcription.json` and `/tmp/land3-adj14/sa.render.json` (lane land3-adj14).
 
@@ -114,7 +114,7 @@ for sa. Claude transcription pass 51a9b88c8eed (line 16), triage `.transcription
 
 ## Goal-1 round (2026-11-15)
 
-Lane b1-adj-a (claude-opus-5-5, judgment, tax year 2025, jurisdiction us), in the B1 integration worktree. Open lines of the Claude transcription log (line-scoped pass a9e1a8c8fc0e; triage `.transcription/triage/2025/sa.json`) and render log (pass 572805c12157). Full ruling text is in the logs and sidecars; rulings files `/tmp/b1-adj-a/<form>.json` (transcription) and `/tmp/b1-adj-a/render/<form>.json` (render), applied with rule.py. The deepseek family is dormant and not ruled.
+Lane b1-adj-a (claude-opus-5-5, judgment, tax year 2025, jurisdiction us), in the B1 integration worktree. Open lines of the Claude transcription log (line-scoped pass a9e1a8c8fc0e; triage `reviews/raw/transcription/triage/2025/sa.json`) and render log (pass 572805c12157). Full ruling text is in the logs and sidecars; rulings files `/tmp/b1-adj-a/<form>.json` (transcription) and `/tmp/b1-adj-a/render/<form>.json` (render), applied with rule.py. The deepseek family is dormant and not ruled.
 
 | family | kind | line | class | evidence | deciding source | reason |
 | --- | --- | --- | --- | --- | --- | --- |

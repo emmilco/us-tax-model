@@ -1,0 +1,10 @@
+verdict: "SOURCE"
+findings:
+  - kind: "SOURCE"
+    situation: "The gate condition is 'Adjusted qualified education expenses (worksheet line 3) above zero,' computed as line 3 (add lines 2a, 2b, 2c) > $0, but the IRS text puts adjusted qualified education expenses on line 4."
+    irs_text: "i8863 p. 9: '3. Total adjustments (add lines 2a, 2b, and 2c)' and '4. Adjusted qualified education expenses. Subtract line 3 from line 1. If zero or less, enter -0-.'"
+    why: "The cited worksheet defines line 3 as total adjustments, not adjusted qualified education expenses; line-3 > $0 can differ from line-4 > $0, for example when line 3 equals or exceeds line 1 and line 4 is zero."
+  - kind: "WIDE"
+    situation: "A student has a small tax-free assistance or refund adjustment (line 3 > 0) that does not exceed any academic period's expenses, so no overage exists, but the gate still holds and asks the overage question."
+    irs_text: "i8863 p. 9: '4. Adjusted qualified education expenses. Subtract line 3 from line 1. If zero or less, enter -0-.'"
+    why: "The gate uses any positive total adjustment as the condition; the IRS text makes an adjustment exceed expenses matter only when line 3 exceeds line 1 for an academic period, reducing line 4 to zero."

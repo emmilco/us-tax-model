@@ -1,0 +1,7 @@
+lines:
+  - key: "1(c)"
+    status: MATCH
+    reason: "The four codes A, C, G and H match the form's reason codes. Code G correctly includes the fallback case (\"If none of the reason codes apply to you... enter reason code G and file Form SS-8 on or before the date you file your tax return\"). The instructions also send section 530 employees to code C, but the restatement does not exclude that case and the enum value is the same."
+  - key: "1(f)"
+    status: MATCH
+    reason: "This matches column (f), \"Total wages received with no social security or Medicare tax withholding and not reported on Form W-2,\" entered per firm on lines 1 through 5 for 2025."

@@ -1,0 +1,9 @@
+```yaml
+verdict: "NARROW"
+findings:
+  - kind: "NARROW"
+    situation: "An itemizer deducts foreign income taxes on Schedule A (line 6, other taxes) instead of taking a credit, and part of those taxes is attributable to net investment income."
+    source_text: "i8960 (2025) p. 17, Line 9b: \"Include state, local, and foreign income taxes you paid for the tax year that are attributable to NII.\" p. 18: \"Enter the amount of state, local, or foreign income taxes; state, local, and foreign real property taxes; as well as state and local personal property taxes on Form 8960, line 9b.\""
+    why: "Line 9b needs the allocable share of deducted foreign income taxes too. The question and help ask only for 'state/local income and property taxes ... you deduct on Schedule A'. A truthful filer therefore leaves out deducted foreign income taxes, and the line 9b amount is understated. The note to exclude credited foreign taxes suggests foreign taxes belong in the figure, but the wording never asks for the deducted ones."
+    bound: ""
+```

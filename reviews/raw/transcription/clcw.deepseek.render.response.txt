@@ -1,0 +1,40 @@
+lines:
+  - key: "1"
+    status: MATCH
+    reason: "Computes 2024 Form 1040 line 15 as AGI minus deductions, matching the worksheet instruction to enter line 15 and treat a would-be loss as negative."
+  - key: "2"
+    status: MATCH
+    reason: "Enters the 2024 Schedule D line 21 loss as a positive amount, as the worksheet directs."
+  - key: "3"
+    status: MATCH
+    reason: "Combines lines 1 and 2 and enters -0- if zero or less, matching the IRS line."
+  - key: "4"
+    status: MATCH
+    reason: "Enters the smaller of line 2 or line 3, as the IRS line says."
+  - key: "5"
+    status: MATCH
+    reason: "Computes the line 7 loss as a positive amount, with -0- if line 7 is not a loss, matching the worksheet."
+  - key: "6"
+    status: MATCH
+    reason: "Enters any gain from 2024 Schedule D line 15 and enters -0- if line 15 is a loss, as directed."
+  - key: "7"
+    status: MATCH
+    reason: "Adds lines 4 and 6, matching the IRS line."
+  - key: "8"
+    status: MATCH
+    reason: "Subtracts line 7 from line 5 and enters -0- if zero or less, as the worksheet says."
+  - key: "9"
+    status: MATCH
+    reason: "Computes the line 15 loss as a positive amount and is used only when line 15 is a loss, matching the worksheet."
+  - key: "10"
+    status: MATCH
+    reason: "Enters any gain from 2024 Schedule D line 7 and enters -0- if line 7 is a loss, as directed."
+  - key: "11"
+    status: MATCH
+    reason: "Subtracts line 5 from line 4 and enters -0- if zero or less, matching the IRS line."
+  - key: "12"
+    status: MATCH
+    reason: "Adds lines 10 and 11, matching the IRS line."
+  - key: "13"
+    status: MATCH
+    reason: "Subtracts line 12 from line 9 and enters -0- if zero or less, matching the IRS line."

@@ -1,0 +1,16 @@
+```yaml
+verdict: "NARROW"
+findings:
+  - kind: "NARROW"
+    situation: "A filer or spouse is a partner in a partnership, LLC or LLP and has more than $50,000 of net earnings from self-employment allocated to Zone 1, but has no Schedule C, so the computed count is 0."
+    irs_text: "ny_it201i p. 15: \"For purposes of the MCTMT, self-employed individuals include: • Sole proprietors • Partners in partnerships • Members of limited liability companies (LLCs) that are treated as partnerships • Partners of limited liability partnerships (LLPs)\""
+    why: "The condition counts only Schedule C filers. Partnership self-employment earnings reported on a K-1 make the filer subject to MCTMT, yet the condition stays false and the question is never asked."
+  - kind: "NARROW"
+    situation: "A filer has a single Schedule C with net profit of $50,000 or less, plus partnership or farm (Schedule F) self-employment earnings, and the combined total allocated to one zone exceeds $50,000."
+    irs_text: "ny_it201i p. 15: \"You must calculate your MCTMT net earnings base separately for each source of self-employment income ... If you have more than one source, combine all the individual amounts on line 54a ... or line 54b\""
+    why: "The $50,000 test applies to net earnings from self-employment from all sources combined. A count limited to Schedule C, with either more than one Schedule C or a single profit over $50,000, misses a person whose earnings exceed the threshold only through non-Schedule C sources."
+  - kind: "WIDE"
+    situation: "A filer's Schedule C profit exceeds $50,000, but the business operates entirely outside the MCTD, or the net earnings allocated to each zone (after the 92.35% self-employment adjustment) are $50,000 or less."
+    irs_text: "ny_it201i p. 15: \"If an individual's net earnings from self-employment allocated to either zone exceed $50,000 for the tax year, then you are subject to the MCTMT.\""
+    why: "The condition ignores zone allocation and uses net profit rather than net earnings from self-employment, so it holds in some cases where no MCTMT applies. This costs the filer only an extra question."
+```

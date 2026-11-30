@@ -12,8 +12,12 @@
 #    docs/COVERAGE.md and the README's coverage table (tools/coverage/tree.py), reports/<year>/gate_frequencies.md
 #    (tools/coverage/gate_frequencies.py), reports/<year>/person_wording.md (spouse-wording --report), and, when the run
 #    will compare it (the full tier, or a light run whose change is unscoped: tools/change_scope.py prints all),
-#    reports/<year>/interview_coverage.md (interview-coverage --write). Last, the figure blocks of the handoff,
-#    README.md and docs/TRUST.md (tools/doc_figures.py), from the reports as they now are.
+#    reports/<year>/interview_coverage.md (interview-coverage --write); the filer coverage estimate
+#    (reports/<year>/filer_coverage.md and .json, tools/coverage/estimate.py) when its --check fails (not in the
+#    docs tier, whose changes cannot reach it), under the
+#    engines interpreter where one exists (without it the estimate skips and the step filer_coverage fails). Last,
+#    the figure blocks of the handoff, README.md and docs/TRUST.md (tools/doc_figures.py), from the reports as they
+#    now are.
 # 3. The checks: check_bug_inventory, check_agent_runs, check_docs_conventions, bug_status --check and
 #    doc_figures --check. A failure stops the preflight at once (exit 1) and names the step.
 #
@@ -70,6 +74,11 @@ elif [ "$tier" = light ] && [ "$(python3 tools/change_scope.py "$@")" = all ]; t
 fi
 if [ "$compare_coverage" = 1 ]; then
   item "regenerate the interview coverage report" "${node[@]}" interview-coverage --write "$@"
+fi
+if [ "$tier" != docs ] && ! python3 tools/coverage/estimate.py --check "$@" > /dev/null 2>&1; then
+  estimate_python=python3
+  [ -x .engines/venv/bin/python ] && estimate_python=.engines/venv/bin/python
+  item "regenerate the filer coverage estimate" "$estimate_python" -I tools/coverage/estimate.py "$@"
 fi
 item "regenerate the figure blocks" python3 tools/doc_figures.py
 item check_bug_inventory python3 tools/check_bug_inventory.py

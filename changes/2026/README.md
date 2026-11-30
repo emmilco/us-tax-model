@@ -3,7 +3,7 @@
 The operations that take the 2025 definitions to 2026, one file per form they act on, applied by
 `tools/year_changes.py` (format and checks: `tools/README.md`, "Year changes as operations"; design:
 `docs/2026-11-14_year_change_operations.md`). check-all applies them to `forms/2025`, `interview/2025`,
-`ambiguities/2025.yaml` and the archived pages of `sources/2026` on every run (166 entries, 1,405 operations); `tools/year_diff.py --from 2025 --to 2026 --adopt` applies them to the
+`ambiguities/2025.yaml` and the archived pages of `sources/2026` on every run (168 entries, 1,421 operations); `tools/year_diff.py --from 2025 --to 2026 --adopt` applies them to the
 adopted copy. Nothing here is read by the build.
 
 | File | Entries | Operations | Change-map entries |
@@ -25,6 +25,7 @@ adopted copy. Nothing here is read by the build.
 | `f1116.yaml` | 1 | 2 | C-X1-F1116-01 |
 | `f2441.wording.yaml` | 2 | 5 | C-CRED-13, C-CRED-14 |
 | `f2441.yaml` | 4 | 43 | C-CRED-10, C-CRED-11, C-MFS-F2441-01, C-CRED-12 |
+| `f4952.yaml` | 1 | 12 | C-SCHED-36 |
 | `f4562.yaml` | 1 | 5 | C-BUS-11 |
 | `f5329.yaml` | 3 | 15 | C-SCHED-11, C-PEOP-03, C-PEOP-04, C-PEOP-05 |
 | `f5695.interview.yaml` | 1 | 29 | C-CRED-01 |
@@ -73,6 +74,7 @@ adopted copy. Nothing here is read by the build.
 | `sc.wording.yaml` | 3 | 10 | C-BUS-03, C-BUS-05, C-BUS-08 |
 | `sc.yaml` | 4 | 26 | C-BUS-02, C-BUS-04, C-BUS-06, C-BUS-11 |
 | `scope.credits.yaml` | 1 | 1 | C-SCHED-39 |
+| `scope.moving.yaml` | 1 | 5 | C-PRI-11 |
 | `scope.wording.yaml` | 1 | 2 | C-PEOP-20 |
 | `scveh.wording.yaml` | 1 | 8 | C-BUS-03 |
 | `scveh.yaml` | 3 | 29 | C-BUS-01, C-BUS-02, C-BUS-12 |
@@ -138,7 +140,7 @@ the form's own file (`tools/README.md`, "Year changes as operations").
 ## The 136 change-map entries by operation kind
 
 Each entry of `research/ty2026/changes.md` by the operations it needs and what it needs outside them, read from the
-entry's kind, touched ids and notes, before any operation was written. "Written" marks the 92 entries whose
+entry's kind, touched ids and notes, before any operation was written. "Written" marks the 94 entries whose
 operations are in this directory; the files, not this classification, say what the operations are (written against
 the current forms, several entries classified "—" took citation or wording operations).
 
@@ -154,7 +156,7 @@ the current forms, several entries classified "—" took citation or wording ope
 | C-PRI-08 | Form 1040: labels reworded | set label | parameters/enums/tables | yes |
 | C-PRI-09 | Form 1040: dates that move with the year | — | year literals |  |
 | C-PRI-10 | Standard deduction, tax rate schedules and other Rev. Proc. amounts | — | parameters/enums/tables |  |
-| C-PRI-11 | Schedule 1: sub-line numbers printed in full; line 14 reworded | set label | — |  |
+| C-PRI-11 | Schedule 1: sub-line numbers printed in full; line 14 reworded | set label | — | yes |
 | C-PRI-12 | Schedule 1: excess business loss threshold | — | parameters/enums/tables |  |
 | C-PRI-13 | Schedule A line 5e: SALT limit and phase-down threshold | — | parameters/enums/tables |  |
 | C-PRI-14 | Schedule A line 8d: mortgage insurance premiums return | add_line, set label, set expr, set cite | — | yes |
@@ -208,7 +210,7 @@ the current forms, several entries classified "—" took citation or wording ope
 | C-SCHED-33 | QBI: taxable income before the deduction uses Form 1040 lines 12e, ... | set expr | — | yes |
 | C-SCHED-34 | Form 8995-A Part III: threshold and phase-in range (not encoded) | — | not encoded |  |
 | C-SCHED-35 | QBI: qualified tips excluded from QBI (clarified) | — | not encoded |  |
-| C-SCHED-36 | Form 4952 (final 2026): line 4g election text and other wording | set cite | year literals |  |
+| C-SCHED-36 | Form 4952 (final 2026): line 4g election text and other wording | set cite | year literals | yes |
 | C-SCHED-37 | Student loan repayment assistance text moved (p4681) | — | page moves |  |
 | C-SCHED-38 | Form 1116 instructions: 2026 What's New and Reminders (election pat... | — | not encoded |  |
 | C-SCHED-39 | Schedule 3: new line 13e (Form 1062 line 14) among other payments; ... | add_line, set expr | — | yes |

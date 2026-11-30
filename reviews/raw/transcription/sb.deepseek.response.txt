@@ -1,0 +1,36 @@
+lines:
+  - id: sb.line2
+    printed: "2"
+    label: "Enter the total interest you received from all the payers listed on line 1. (If you are filing a joint return, report all interest from all payers.)"
+    type: NonNegDollars
+    expr:
+      op: sum_over
+      collection: interest
+      field: interest.amount
+    refuses: [sb.unsupported]
+  - id: sb.line3
+    printed: "3"
+    label: "Enter the amount of interest you excluded from series EE or I U.S. savings bonds issued after 1989. See instructions."
+    type: NonNegDollars
+    expr:
+      op: param
+      ref: ss.zero
+    refuses: [sb.unsupported]
+  - id: sb.line4
+    printed: "4"
+    label: "Taxable interest. Subtract line 3 from line 2. Enter here and on Form 1040, line 2b."
+    type: Dollars
+    expr:
+      op: subtract
+      from: sb.line2
+      take: sb.line3
+    refuses: [sb.unsupported]
+    note: "The archived text describes the line 2 to line 4 flow but does not print line 4's wording; I used the standard Schedule B line 4 wording and read line 4 as line 2 minus line 3."
+  - id: sb.line6
+    printed: "6"
+    label: "Enter the total ordinary dividends you received from all the payers listed on line 5. (If you are filing a joint return, report all ordinary dividends from all payers.)"
+    type: NonNegDollars
+    expr:
+      op: copy
+      from: sb.ordinary_dividends
+    refuses: [sb.unsupported]

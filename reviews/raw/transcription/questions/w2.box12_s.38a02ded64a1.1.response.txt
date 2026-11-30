@@ -1,0 +1,7 @@
+verdict: "WIDE"
+findings:
+  - kind: "WIDE"
+    situation: "A filer's W-2 shows code S USERRA make-up contributions for a prior year with a year designation (for example 'S 24 1250.00') next to the current-year 'S' amount. The filer reports the prior-year amount, or the total of all code S entries, as 'the code S amount in box 12.'"
+    source_text: "iw2w3 (2025) p. 20: 'If any elective deferrals, salary reduction amounts... are make-up amounts under ... (USERRA) for a prior year, you must enter the prior-year contributions separately. Beginning with the earliest year, enter the code, the year, and the amount'; p. 21 Code S: 'If you are reporting prior-year contributions under USERRA, see the above Code D'; f8880 line 2: '...plan contributions for 2025'"
+    why: "The question and its help ask for 'the code S amount' and do not tell the filer to leave out entries carrying a prior-year designation. Prior-year make-up contributions could then reach Form 8880 line 2, which counts contributions for 2025 only."
+    bound: ""

@@ -1,0 +1,10 @@
+verdict: "WIDE"
+findings:
+  - kind: "WIDE"
+    situation: "The spouse was a full-time student or disabled, but the spouse's actual earned income for each such month was at least the $250/$500 deemed amount."
+    irs_text: "i2441 p. 4: \"If your spouse also worked during that month, use the higher of $250 (or $500) or their actual earned income for that month.\""
+    why: "The question asks only whether the spouse was a student or disabled, so it forces YES even when actual income is higher and line 19 should use actual income; the tool's NO computation would correctly use the actual spouse income."
+  - kind: "WIDE"
+    situation: "The spouse was enrolled full time in a school offering courses only through the Internet, a correspondence school, or an on-the-job training course."
+    irs_text: "i2441 p. 4: \"A school doesn't include an on-the-job training course, a correspondence school, or a school offering courses only through the Internet.\""
+    why: "The help calls such enrollment 'at a school,' so a filer could answer YES, but the IRS does not treat it as full-time student status and no deemed income applies; the tool would compute actual income correctly."

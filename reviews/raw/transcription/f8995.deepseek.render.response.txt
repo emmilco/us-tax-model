@@ -1,0 +1,49 @@
+lines:
+  - key: "2"
+    status: MATCH
+    reason: "Form line 2 combines the QBI or loss from the listed businesses; the program's person.qbi aggregation does that for the supported entries."
+  - key: "3"
+    status: MATCH
+    reason: "The qualified business net loss carryforward is a positive carryforward input that is entered on line 3 as a negative (parenthesized) amount, so subtracting it from zero matches the form."
+  - key: "4"
+    status: MATCH
+    reason: "Line 4 combines lines 2 and 3 and floors at zero; subtracting zero does not change that."
+  - key: "5"
+    status: MATCH
+    reason: "20% equals 1/5."
+  - key: "7"
+    status: MATCH
+    reason: "Within the supported no-carryover cases, line 7 is zero; the qbi.eligible refusal excludes prior-year REIT/PTP loss carryforwards."
+  - key: "16"
+    status: MATCH
+    reason: "IRS line 16 enters the combined lines 2 and 3 only when not greater than zero; the restatement gives the same value, including zero at exactly zero."
+  - key: "17"
+    status: MATCH
+    reason: "With no supported REIT/PTP loss carryforward, line 17 is zero; a positive combined line 6 plus line 7 amount is also entered as -0- under the IRS line."
+  - key: "6"
+    status: MATCH
+    reason: "Within supported cases only section 199A dividend income is allowed; the qbi.eligible refusal excludes PTP income/loss and loss carryovers."
+  - key: "8"
+    status: MATCH
+    reason: "With line 7 zero in supported cases and line 6 nonnegative, line 8 equals line 6; losses are excluded by the refusal."
+  - key: "9"
+    status: MATCH
+    reason: "20% equals 1/5."
+  - key: "10"
+    status: MATCH
+    reason: "Line 10 adds lines 5 and 9."
+  - key: "11"
+    status: MISMATCH
+    reason: "IRS line 11 instructions compute 'Form 1040 or 1040-SR, line 11a, minus lines 12e and 13b' and do not provide a zero floor; the restatement adds an 'If zero or less, enter -0-' condition."
+  - key: "12"
+    status: MISMATCH
+    reason: "IRS line 12 instructions say if you're not required to file Schedule D, your net capital gain is the amount on Form 1040 line 7a; the restatement uses only the smaller of Schedule D lines 15 and 16."
+  - key: "13"
+    status: MATCH
+    reason: "Line 13 subtracts line 12 from line 11 and floors at zero."
+  - key: "14"
+    status: MATCH
+    reason: "20% equals 1/5."
+  - key: "15"
+    status: MATCH
+    reason: "Line 15 enters the smaller of line 10 or line 14."

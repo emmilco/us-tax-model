@@ -1,0 +1,6 @@
+verdict: "COVERS"
+findings:
+  - kind: "WIDE"
+    situation: "An IRA distribution that the filer put into a workplace plan (not an IRA), or converted to a Roth IRA, meets the gate condition, yet the one-rollover-per-year limit gives no refusal there."
+    irs_text: "p590a p. 25: \"You can make only one rollover from an IRA to another (or the same) IRA in any 1-year period\"; \"rollovers from traditional IRAs to Roth IRAs (conversions) aren't limited\""
+    why: "The gate asks about money put into any retirement account. The limit covers only IRA-to-IRA rollovers that are not conversions, so the gate asks the question in some cases it doesn't need to."

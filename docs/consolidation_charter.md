@@ -103,7 +103,7 @@ Every process rule is either enforced by a tool or marked advisory. No new prose
 | Review data moves only through the tool | `worktree_data.py` clone, fill, carry-back; hand copies into it refused by `tools/claude_hooks/bash_guard.py` | enforced |
 | Background waits on a pid or a status, never `pgrep -f` | `tools/claude_hooks/bash_guard.py` (Claude Code hook) | enforced for `pgrep -f`; timeouts and one wait per task advisory |
 | Mechanical agent work runs on Sonnet | `tools/claude_hooks/agents.py` (Claude Code hooks) | enforced: a launch needs a model and `Class:`, `Year:`, `Jurisdiction:` in its brief; the run's row is written to the untracked pending file at launch, completed with usage at the end, and folded into `agent_runs.jsonl` by `tools/agent_runs_fold.py` before a check-all run on `main` |
-| Two lanes never edit the same form at once | `tools/claims.py`, checked by `pre-commit` (owner, 2026-11-10) | enforced at commit; a merge releases the merged branch's claims; `inputs` is one claim |
+| Two lanes never edit the same form at once | `tools/claims.py`, checked by `pre-commit` (owner, 2026-11-10) | enforced at commit; a merge releases the merged branch's claims; lanes add input ids freely unless an id collides with another branch's; `inputs` is one claim, held on the integration path |
 | Fixture defaults are visible test data | `defaults_guard.mjs`, commit-msg hook | enforced |
 | No case takes a default its other answers contradict | consistency rules in `fixtures/<year>/defaults.json`, checked by the build (`consistencyProblems`) | enforced for the declared rules; known violations are listed as `open` with their reasons |
 | A branch records defects as pending entries (`bug_pending/`, cited as `BUG-NEW-<name>`) and never writes the inventory; ids are given in the merge onto main by `new_bug.py --assign`; no entry is rewritten, dropped or renumbered and no id reused (tools/README.md, "Bug inventory and pending entries") | `check_bug_inventory.py` (check-all) and `--merge` (pre-commit) | enforced |
@@ -115,6 +115,7 @@ Every process rule is either enforced by a tool or marked advisory. No new prose
 | A review runs after all of its form's fixes in the round; a round with only lows starts no further round | none | advisory (once per subject is enforced) |
 | A defect the change being prepared introduces is fixed before that change is committed | none | advisory |
 | `--prefer-worktree` only after checking which copy the logs were written from | none | advisory (the flag is required) |
+| The interview norms with a countable form (`docs/2026-11-13_interview_construction_protocol.md`): N10's lengths (under 25 words in a parent, under 40 in a child, help about 40), N1 (one subject), N4 (no guard question after the typical No), N6 (no "other than the following", no thing named by a form or line number alone); and the persona walk's steps and words not regressing | none; measured on demand by `interview-words --write` (`reports/<year>/interview_words.md`) and `draft-walk --summary` (steps and words per persona), neither a check-all step | advisory (N10 states an aim, not a limit, and no baseline or threshold for a regression is set); the tick-box limits (a label of at most 12 words, a heading of at most 25) are enforced by `tick-groups` |
 
 ## 6. Conventions (from the phase 0 inventory)
 

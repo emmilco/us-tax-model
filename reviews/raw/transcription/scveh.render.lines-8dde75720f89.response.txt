@@ -1,0 +1,30 @@
+```yaml
+lines:
+  - key: "44b"
+    status: MATCH
+    reason: "The Schedule C line 44b instructions define commuting as \"travel between your home and a work location.\" For a vehicle converted during the year they say to \"enter your commuting miles only for the period you drove your vehicle for business,\" which the restatement reproduces."
+  - key: "9 (scveh.line9)"
+    status: MATCH
+    reason: "For the standard mileage rate, the instructions say \"Multiply the number of business miles driven by 0.70 ... Add to this amount your parking fees and tolls\". For actual expenses, line 9 takes \"the business portion of expenses for gasoline, oil, repairs, insurance, license plates, etc.\" The five-vehicle and earlier-use limits are handled by the helper refusals."
+  - key: "(screen) (scveh.lease_smr_before)"
+    status: MATCH
+    reason: "The screen reflects \"You can't use actual expenses for a leased vehicle if you previously used the standard mileage rate for that vehicle.\" The added question about a 2025 conversion only narrows the tool, and the lease_business refusal names that exclusion."
+  - key: "20a"
+    status: MISMATCH
+    reason: "The restatement enters the full business portion of the lease payments and never applies the inclusion amount, and no refusal covers it. The IRS text says \"if you leased a vehicle for a term of 30 days or more, you may have to reduce your deduction by the inclusion amount.\""
+  - key: "(b)"
+    status: MISMATCH
+    reason: "The restatement records only a year from 2019 to 2025, but Form 4562 Part V asks for the full date: \"Column (b)—Date placed in service. Enter the date the property was placed in service. If property held for personal use is converted to business/investment use, treat the property as placed in service on the date of conversion.\""
+  - key: "13"
+    status: MISMATCH
+    reason: "Worksheet line 13 multiplies line 12 by line 8, the business/investment-use percentage. For a vehicle converted from personal use during the year, Form 4562 column (c) and Pub. 463 say to \"figure the percentage of business/investment use only for the number of months you use the property in your business ... Multiply that percentage by the number of months ... and divide the result by 12.\" The restatement instead uses whole-year business miles over total miles, and conversions of owned vehicles are not refused. (This assumes \"13\" is worksheet line 13, the business/investment cost; it is not Schedule C line 13.)"
+  - key: "9 (scveh.line9w)"
+    status: MISMATCH
+    reason: "Worksheet line 9 is \"Multiply line 7 by line 8,\" and line 8 is the business/investment-use percentage. For an owned vehicle converted in 2025, that percentage must use the months fraction (\"Multiply that percentage by the number of months you use the property in your business ... and divide the result by 12\"). The restatement uses whole-year business miles over total miles, which gives a different value."
+  - key: "10"
+    status: MATCH
+    reason: "This follows worksheet line 10: \"Section 179 deduction claimed this year (not more than line 9). Enter -0- if this is not the year you placed the car in service.\" The cap at line 9 applies to passenger automobiles, which is when the worksheet limits apply."
+  - key: "(i)"
+    status: MATCH
+    reason: "Column (i) says \"Enter the amount you elect to expense for section 179 property used more than 50% in a qualified business use (subject to the limits for passenger automobiles).\" The restatement takes line 10, which is the election capped by the passenger-automobile limit. Low business use is refused, and the $31,300 SUV cap and the business-cost cap are enforced through refusals."
+```

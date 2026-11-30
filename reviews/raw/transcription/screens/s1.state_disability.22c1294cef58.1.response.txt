@@ -1,0 +1,12 @@
+```yaml
+verdict: "UNCLEAR"
+findings:
+  - kind: "UNCLEAR"
+    situation: "A filer or spouse gets a disability retirement pension from a state or state-employee retirement system, reported on Form 1099-R, and may tick the box because it is disability benefits 'from a state program' not on a W-2."
+    irs_text: "p525 (2025) p. 4: 'you must include in your income sick pay benefits received from any of the following payers. ... A state sickness or disability fund.'"
+    why: "The IRS text and the refusal are about a state sickness or disability fund or a state PFML program, which the help's examples describe. A state disability pension is neither, and it is not reported on Schedule 1 line 8. But the label 'disability ... benefits from a state program' does not exclude it, so a filer could answer YES and end the interview for income the tool computes elsewhere."
+  - kind: "UNCLEAR"
+    situation: "In 2025 a state or employer reports part of a medical leave benefit on a Form W-2 (the part from employer contributions) and pays the rest without a W-2, so the filer cannot tell whether the benefits 'are not on a Form W-2'."
+    irs_text: "rr-2025-4 p. 27: 'medical leave benefits that are attributable to the employee's contribution ... are excluded ... medical leave benefits that are attributable to the employer's contribution ... are included in Employee B's gross income under § 105'; p. 32: '2025 will be regarded as a transition period ... a State or an employer is not required to follow the income tax withholding and reporting requirements applicable to third-party sick pay'"
+    why: "The wording treats a benefit as either all on a W-2 or all off it. When the benefit is split between a W-2 and no form at all, a filer holding a W-2 could answer NO even though part of the benefit was never reported. The taxable part of that unreported amount then depends on who paid the coverage, which is the case the refusal exists for."
+```

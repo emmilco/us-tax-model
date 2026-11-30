@@ -19,8 +19,9 @@ selected form the samples its current subject still needs this milestone (sample
 whose subject changed starts over), merged into reviews/<year>/completeness/completeness.json. Samples beyond the
 milestone need --force-rerun REASON. The run is priced from the cost ledger and refused above the owner's gate
 without --approve-cost (spend.py). Between releases a form whose subject changed is due, not failed
-(tools/transcription/check_completeness.py); its --release mode refuses a release while any form is due. Raw
-prompts and responses go to .transcription/completeness/. Limitation: a collection form (dependent, person) is reviewed with its own lines
+(tools/transcription/check_completeness.py); its --release mode refuses a release while any form is due. The
+responses the records name go to reviews/raw/transcription/completeness/ (tracked: raw_evidence.py); the prompts to
+the scratch .transcription/completeness/. Limitation: a collection form (dependent, person) is reviewed with its own lines
 only; the parent forms that hold its questions (household, person) are not added. A form whose prompt exceeds
 MAX_CHARS is skipped.
 """
@@ -31,7 +32,7 @@ import yaml
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 sys.path.insert(0, os.path.dirname(HERE))
-from transcribe import ROOT, SOURCES, manifest, call_model, source_dir  # noqa: E402
+from transcribe import ROOT, SOURCES, manifest, call_model, source_dir, scratch_prompt  # noqa: E402
 from taxyear import Y  # noqa: E402
 import jurisdiction  # noqa: E402  (--jurisdiction ny: the New York forms; reviews/ny/<year>/completeness/)
 import archive_text  # noqa: E402
@@ -42,7 +43,7 @@ import samples  # noqa: E402
 import spend  # noqa: E402
 
 OUT = str(jurisdiction.ypath("reviews", Y, "completeness"))
-RAW = os.path.join(ROOT, ".transcription", "completeness")
+RAW = os.path.join(ROOT, "reviews", "raw", "transcription", "completeness")
 MAX_CHARS = 700_000
 GAP = 2
 EFFECTS = ("amount", "eligibility", "presentation")
@@ -394,7 +395,7 @@ def main():
     os.makedirs(RAW, exist_ok=True)
     by_form = {e["form"]: e for e in planned if e["jobs"]}
     for e in by_form.values():
-        open(os.path.join(RAW, e["form"] + ".prompt.txt"), "w", encoding="utf-8").write(e["prompt"])
+        open(scratch_prompt(os.path.join(RAW, e["form"])), "w", encoding="utf-8").write(e["prompt"])
     with ThreadPoolExecutor(max_workers=a.jobs) as ex:
         results = list(ex.map(lambda j: (j, sample(j["form"], by_form[j["form"]]["prompt"], by_form[j["form"]]["subject"],
                                                     j["k"], a.model)), jobs))

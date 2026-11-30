@@ -1,0 +1,12 @@
+```yaml
+verdict: "NARROW"
+findings:
+  - kind: "NARROW"
+    situation: "An activity rents more than one class of property, so the simple days-per-stay average across all rentals is over 30, but the income-weighted average the IRS prescribes is 7 days or less (for example, one 365-day rental of a low-income class plus ten 2-day rentals of a class earning 99% of gross rental income: simple average 35 days, weighted average about 5.6 days)."
+    irs_text: "i8582 p. 3: \"If the activity involves renting more than one class of property, multiply the average period of customer use of each class by the ratio of the gross rental income from that class to the activity's total gross rental income. The activity's average period of customer use equals the sum of these class-by-class average periods weighted by gross income.\""
+    why: "The gate tells the filer to divide total rented days by the number of stays, with no income weighting by class. A filer following that instruction answers no, so the 7-days-or-less exception (Exception 1a) is never asked and the line is forced to false."
+  - kind: "UNCLEAR"
+    situation: "A rental period crosses the tax year boundary (for example, a lease that started in a prior year), and the filer cannot tell whether to count all days of the stay or only days in the tax year, or whether to count the stay at all."
+    irs_text: "i8582 p. 3: \"dividing the total number of days in all rental periods by the number of rentals during the tax year\""
+    why: "The gate question and its help (\"Divide the days it was rented by the number of separate stays\") do not say which rentals count or how to count days for a period that spans two years. A filer could reasonably read it either way and land on the other side of 30 days."
+```

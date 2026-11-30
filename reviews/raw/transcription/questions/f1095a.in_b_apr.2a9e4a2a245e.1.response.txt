@@ -1,0 +1,14 @@
+```yaml
+verdict: "NARROW"
+findings:
+  - kind: "NARROW"
+    situation: "April was the first month of a grace period: APTC was paid, but the filer did not pay April's premium by the return due date, and the Marketplace reported an SLCSP premium for April."
+    source_text: "i1095a p. 3, Column B: \"In a month where premiums are not fully paid and advance credit payments are made, you must report the SLCSP premium that would apply as if the enrollment premiums had been paid in full for the following situations. • It is the first month of a grace period for the enrollees.\""
+    why: "The question tells the filer to enter zero whenever 'that month's premiums were not paid by the due date of your return', with no exception. The text keeps the SLCSP premium for the first grace-period month, so the lines need the column B amount where the filer would enter zero."
+    bound: ""
+  - kind: "WIDE"
+    situation: "Everyone on the policy enrolled after April 1 (not by birth, adoption, foster placement or court order), so the Marketplace correctly entered -0- in column B, and the filer paid April's premium."
+    source_text: "i1095a p. 2, Column B: \"If all covered individuals enroll after the first of the month, and no individual's coverage is effective on the date of the individual's birth, adoption, placement in foster care, or on the effective date of a court order, enter -0- in column B for that month.\""
+    why: "The question tells the filer to replace a column B zero 'for a month whose premiums were paid by the due date' with an amount from the Marketplace tool. The filer would bring in an SLCSP premium for a month whose correct value is zero."
+    bound: ""
+```

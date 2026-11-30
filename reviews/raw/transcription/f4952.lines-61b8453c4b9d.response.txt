@@ -1,0 +1,10 @@
+```yaml
+lines:
+  - id: f4952.line4b
+    printed: "4b"
+    label: "Qualified dividends included on line 4a"
+    type: NonNegDollars
+    expr: {op: copy, from: f1040.line3a}
+    refuses: [f4952.unsupported]
+    note: "The line 4b instructions say to enter the part of the ordinary dividends on line 4a that are qualified dividends, as defined in the Form 1040 line 3a instructions. The input interface is closed, so no separate 4b input was added. With f4952.unsupported refused, line 4a holds only interest and ordinary dividends. That excludes royalties, annuities, K-1 and other investment income. Form 8814 child's dividends are screened out by scope.other_line16. In that scope, every qualified dividend reported on Form 1040 line 3a is an ordinary dividend included on line 4a, so line 4b is read as equal to Form 1040 line 3a. Alaska Permanent Fund dividends are excluded from line 4a, but they are not qualified dividends, so the copy is unaffected. The text does not say whether to cap line 4b at line 4a. No cap is applied, because line 4a includes these dividends by construction."
+```

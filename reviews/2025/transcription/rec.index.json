@@ -11,21 +11,21 @@
    "key": "rec.path",
    "record": "8a937239d2bb95f9dd8347174d3894842d0a133f0982b595ef105907eeea3fd5",
    "status": "DISAGREE",
-   "ruling": "Ruling: model error; p525 p. 27, Recoveries of Itemized Deductions: Worksheet 2 is used when the recovered amount was deducted as an itemized deduction in 2024. The reply adds its own test (rec.h_less) and gives false on the official example fixture rec.ex30 (p525 p. 26, Example 30), where the project gives true; executable triage (.transcription/triage/2025/rec.json, this pass): 2,643/3,347 agree; differences {\"candidate-refuses\": 39, \"candidate-unknown\": 639, \"project-unknown\": 9, \"value\": 17}; on completed returns {\"candidate-unknown\": 145, \"value\": 13}. Rerun only because scope.recovery was reworded (BUG-0982).",
+   "ruling": "Ruling: model error; p525 p. 27, Recoveries of Itemized Deductions: Worksheet 2 is used when the recovered amount was deducted as an itemized deduction in 2024. The reply adds its own test (rec.h_less) and gives false on the official example fixture rec.ex30 (p525 p. 26, Example 30), where the project gives true; executable triage (reviews/raw/transcription/triage/2025/rec.json, this pass): 2,643/3,347 agree; differences {\"candidate-refuses\": 39, \"candidate-unknown\": 639, \"project-unknown\": 9, \"value\": 17}; on completed returns {\"candidate-unknown\": 145, \"value\": 13}. Rerun only because scope.recovery was reworded (BUG-0982).",
    "subject_key": "2c2dad0e066e9e4f6614b9dae5aae56448dcf6873810e33e5e740b9d39743b1b"
   },
   {
    "key": "rec.to_line1",
    "record": "8a937239d2bb95f9dd8347174d3894842d0a133f0982b595ef105907eeea3fd5",
    "status": "DISAGREE",
-   "ruling": "Ruling: model error; as rec.path: the reply computes the line 1 share where the project's path is false (stage16.refund.f3, project $0, reply $3,000) and refuses through its own gate elsewhere; executable triage (.transcription/triage/2025/rec.json, this pass): 2,394/3,347 agree; differences {\"candidate-refuses\": 52, \"candidate-unknown\": 884, \"project-unknown\": 9, \"value\": 8}; on completed returns {\"candidate-unknown\": 209, \"value\": 8}.",
+   "ruling": "Ruling: model error; as rec.path: the reply computes the line 1 share where the project's path is false (stage16.refund.f3, project $0, reply $3,000) and refuses through its own gate elsewhere; executable triage (reviews/raw/transcription/triage/2025/rec.json, this pass): 2,394/3,347 agree; differences {\"candidate-refuses\": 52, \"candidate-unknown\": 884, \"project-unknown\": 9, \"value\": 8}; on completed returns {\"candidate-unknown\": 209, \"value\": 8}.",
    "subject_key": "189ce982954e8d38758829cac1c491746915c517eac65eb473ba0fc3a153edaa"
   },
   {
    "key": "rec.to_line8z",
    "record": "8a937239d2bb95f9dd8347174d3894842d0a133f0982b595ef105907eeea3fd5",
    "status": "DISAGREE",
-   "ruling": "Ruling: model error; as the ruling of 2026-11-15: the reply refuses through its own gate where the project computes; executable triage (.transcription/triage/2025/rec.json, this pass): 2,410/3,347 agree; differences {\"candidate-refuses\": 44, \"candidate-unknown\": 884, \"project-unknown\": 9}; on completed returns {\"candidate-unknown\": 209}; no value differs where both compute.",
+   "ruling": "Ruling: model error; as the ruling of 2026-11-15: the reply refuses through its own gate where the project computes; executable triage (reviews/raw/transcription/triage/2025/rec.json, this pass): 2,410/3,347 agree; differences {\"candidate-refuses\": 44, \"candidate-unknown\": 884, \"project-unknown\": 9}; on completed returns {\"candidate-unknown\": 209}; no value differs where both compute.",
    "subject_key": "8c1d55348209b3bd02729e0a1659f079612898e74509c7627fc622fae33b9092"
   },
   {
@@ -39,7 +39,7 @@
    "key": "2a:2",
    "record": "8a937239d2bb95f9dd8347174d3894842d0a133f0982b595ef105907eeea3fd5",
    "status": "DISAGREE",
-   "ruling": "Ruling: representation; as the ruling of 2026-11-15: the reply drops the parent gate (scope.recovery and refund.itemized); its completed value difference is rec.not_itemized, a non-itemizer for whom Worksheet 2 is not used (p525 p. 27); executable triage (.transcription/triage/2025/rec.json, this pass): 2,555/3,347 agree; differences {\"candidate-unknown\": 781, \"project-unknown\": 9, \"value\": 2}; on completed returns {\"candidate-unknown\": 152, \"value\": 1}.",
+   "ruling": "Ruling: representation; as the ruling of 2026-11-15: the reply drops the parent gate (scope.recovery and refund.itemized); its completed value difference is rec.not_itemized, a non-itemizer for whom Worksheet 2 is not used (p525 p. 27); executable triage (reviews/raw/transcription/triage/2025/rec.json, this pass): 2,555/3,347 agree; differences {\"candidate-unknown\": 781, \"project-unknown\": 9, \"value\": 2}; on completed returns {\"candidate-unknown\": 152, \"value\": 1}.",
    "subject_key": "4bcdde24384e3c7f4277bace51d11aa3d0c1b66704fc3861c5c0cc04edf832d7"
   },
   {
@@ -99,7 +99,7 @@
    "key": "2",
    "record": "8a937239d2bb95f9dd8347174d3894842d0a133f0982b595ef105907eeea3fd5",
    "status": "DISAGREE",
-   "ruling": "Ruling: representation; the reply reads the worksheet's inputs without their parent questions, so it is unknown where the interview never asks them; executable triage (.transcription/triage/2025/rec.json, this pass): 2,476/3,347 agree; differences {\"candidate-refuses\": 32, \"candidate-unknown\": 829, \"project-unknown\": 9, \"value\": 1}; on completed returns {\"candidate-unknown\": 180}; no value differs on a completed return.",
+   "ruling": "Ruling: representation; the reply reads the worksheet's inputs without their parent questions, so it is unknown where the interview never asks them; executable triage (reviews/raw/transcription/triage/2025/rec.json, this pass): 2,476/3,347 agree; differences {\"candidate-refuses\": 32, \"candidate-unknown\": 829, \"project-unknown\": 9, \"value\": 1}; on completed returns {\"candidate-unknown\": 180}; no value differs on a completed return.",
    "subject_key": "96659e6060cfc5eb91db3eef257aef7ccc6192aa91133db919142046cf267dac"
   },
   {
@@ -157,7 +157,7 @@
    "key": "11",
    "record": "1a85b7a855932e446d1747fe6c079e8a9c664a0ff0fde0333014e41516adccc1",
    "status": "DISAGREE",
-   "ruling": "Ruling: representation; p525 p. 27, Worksheet 2, line 11, \"If line 10 is zero or more, enter the amount from line 9. If line 10 is a negative amount, add lines 9 and 10 and enter the result (but not less than zero)\". As the earlier ruling: the reply computes line 10 from the prior-year AGI and deductions directly (rec.agi_prior, rec.ded_prior) where the project tests its rec.ti_positive answer first; triage (.transcription/triage/2025/rec.json) 3,690 of 3,809 in-scope comparisons agree, completed {candidate-unknown 53, project-unknown 26}, no value differs. Re-reviewed only because the scope.recovery tick label changed. Project stands.",
+   "ruling": "Ruling: representation; p525 p. 27, Worksheet 2, line 11, \"If line 10 is zero or more, enter the amount from line 9. If line 10 is a negative amount, add lines 9 and 10 and enter the result (but not less than zero)\". As the earlier ruling: the reply computes line 10 from the prior-year AGI and deductions directly (rec.agi_prior, rec.ded_prior) where the project tests its rec.ti_positive answer first; triage (reviews/raw/transcription/triage/2025/rec.json) 3,690 of 3,809 in-scope comparisons agree, completed {candidate-unknown 53, project-unknown 26}, no value differs. Re-reviewed only because the scope.recovery tick label changed. Project stands.",
    "subject_key": "9e2483dc7ce7ca302cceaf3bc60de121a88ec17a041f2deecefa3a8cef5ddc36"
   },
   {

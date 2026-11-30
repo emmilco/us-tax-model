@@ -1,0 +1,11 @@
+```yaml
+lines:
+  - id: household.qss_fails
+    printed: "(helper)"
+    label: "Qualifying surviving spouse: not all of the following apply (spouse died in 2023 or 2024 and you didn't remarry before the end of 2025; a child or stepchild you can or could claim as a dependent; the child lived in your home for all of 2025; you paid over half the cost of keeping up your home; you could have filed a joint return with your spouse the year your spouse died)"
+    type: Bool
+    expr:
+      op: test
+      eq: [household.qss_eligible, {const: false}]
+    note: "The IRS text allows the qualifying surviving spouse status only if all five tests apply (i1040gi p. 15; Pub. 501 p. 11). It also says that if your spouse died in 2025 you can't file as qualifying surviving spouse. The supplied input household.qss_eligible asks all five tests together, and its first test already tells the filer to answer No when the spouse died in 2025. So this result is true exactly when that input is false. I chose not to also test household.spouse_died_this_year. That input is asked only for some filing statuses, so it could be unknown on a qualifying surviving spouse return, and the 2025-death rule is already covered by household.qss_eligible. The pages do not say whether this result should also depend on the filing status chosen on Form 1040. It is encoded as the eligibility test alone; a calling line can combine it with f1040.status. The kidnapped-child exception (Pub. 501 p. 11) is outside this tool, as the household.qss_eligible question states."
+```

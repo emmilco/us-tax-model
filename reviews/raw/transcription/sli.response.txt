@@ -1,0 +1,151 @@
+```yaml
+lines:
+  - id: sli.h_max
+    printed: "(helper)"
+    label: "Don't enter more than $2,500"
+    type: NonNegDollars
+    expr: {op: param, ref: sli.max}
+
+  - id: sli.line1
+    printed: "1"
+    label: "Enter the total interest you paid in 2025 on qualified student loans (see the instructions for line 21). Don't enter more than $2,500"
+    type: NonNegDollars
+    expr: {op: smaller_of, of: [sli.interest, sli.h_max]}
+
+  - id: sli.line2
+    printed: "2"
+    label: "Enter the amount from Form 1040 or 1040-SR, line 9"
+    type: Dollars
+    expr: {op: copy, from: f1040.line9}
+
+  - id: sli.line3
+    printed: "3"
+    label: "Enter the total of the amounts from Schedule 1, lines 11 through 20, and 23 and 25"
+    type: NonNegDollars
+    expr: {op: sum, of: [s1.line11, s1.line13, s1.line15, s1.line16, s1.line17, s1.line18, s1.line19a, s1.line20, s1.line25]}
+    refuses: [scope.schedule1]
+    note: "The catalog has no Schedule 1 line 12, 14 or 23 (Archer MSA); the tool refuses those adjustments through scope.schedule1, so lines 11, 13, 15-18, 19a, 20 and 25 are summed and scope.schedule1 is listed under refuses. Line 19a is the line 19 amount (alimony paid)."
+
+  - id: sli.line4
+    printed: "4"
+    label: "Subtract line 3 from line 2"
+    type: Dollars
+    expr: {op: subtract, from: sli.line2, take: sli.line3}
+
+  - id: sli.h_base_other
+    printed: "(helper)"
+    label: "Single, head of household, or qualifying surviving spouse—$85,000"
+    type: NonNegDollars
+    expr: {op: param, ref: sli.base_other}
+
+  - id: sli.h_base_joint
+    printed: "(helper)"
+    label: "Married filing jointly—$170,000"
+    type: NonNegDollars
+    expr: {op: param, ref: sli.base_joint}
+
+  - id: sli.line5
+    printed: "5"
+    label: "Enter the amount shown below for your filing status. Single, head of household, or qualifying surviving spouse—$85,000; Married filing jointly—$170,000"
+    type: NonNegDollars
+    expr:
+      op: choose
+      alternatives:
+        - guard: {op: test, eq: [f1040.status, {const: "mfj"}]}
+          then: sli.h_base_joint
+        - guard: {op: test, ne: [f1040.status, {const: "mfj"}]}
+          then: sli.h_base_other
+    note: "The table has no married filing separately row. That status cannot take the deduction (sli.deduction is zero for it), so the $85,000 amount is used for it here only to keep the line defined."
+
+  - id: sli.h_over
+    printed: "(helper)"
+    label: "Is the amount on line 4 more than the amount on line 5?"
+    type: Bool
+    expr: {op: test, gt: [sli.line4, sli.line5]}
+
+  - id: sli.line6
+    printed: "6"
+    label: "Yes. Subtract line 5 from line 4"
+    type: Dollars
+    expr: {op: subtract, from: sli.line4, take: sli.line5}
+    shown_when: sli.h_over
+
+  - id: sli.h_divisor_other
+    printed: "(helper)"
+    label: "$15,000"
+    type: NonNegDollars
+    expr: {op: param, ref: sli.divisor_other}
+
+  - id: sli.h_divisor_joint
+    printed: "(helper)"
+    label: "$30,000 if married filing jointly"
+    type: NonNegDollars
+    expr: {op: param, ref: sli.divisor_joint}
+
+  - id: sli.h_divisor
+    printed: "(helper)"
+    label: "Divide line 6 by $15,000 ($30,000 if married filing jointly)"
+    type: NonNegDollars
+    expr:
+      op: choose
+      alternatives:
+        - guard: {op: test, eq: [f1040.status, {const: "mfj"}]}
+          then: sli.h_divisor_joint
+        - guard: {op: test, ne: [f1040.status, {const: "mfj"}]}
+          then: sli.h_divisor_other
+
+  - id: sli.h_line8_prorated
+    printed: "(helper)"
+    label: "Line 7 (line 6 divided by $15,000 or $30,000, rounded, at most 1.000) times line 1"
+    type: NonNegDollars
+    expr: {op: prorate, amount: sli.line1, part: sli.line6, whole: sli.h_divisor, places: 3}
+    note: "Lines 7 and 8 are combined in one prorate atom, so line 7 has no line of its own. The text says 'rounded to at least three places', which leaves the number of places open. Three places, half-up, is used (amb.2025.sli_ratio_places)."
+
+  - id: sli.h_zero
+    printed: "(helper)"
+    label: "enter -0- on line 8"
+    type: NonNegDollars
+    expr: {op: param, ref: ss.zero}
+
+  - id: sli.line8
+    printed: "8"
+    label: "Multiply line 1 by line 7"
+    type: NonNegDollars
+    expr:
+      op: choose
+      alternatives:
+        - guard: {op: test, eq: [sli.h_over, {const: true}]}
+          then: sli.h_line8_prorated
+        - guard: {op: test, eq: [sli.h_over, {const: false}]}
+          then: sli.h_zero
+
+  - id: sli.line9
+    printed: "9"
+    label: "Student loan interest deduction. Subtract line 8 from line 1. Enter the result here and on Schedule 1, line 21."
+    type: NonNegDollars
+    expr: {op: subtract_floor0, from: sli.line1, take: sli.line8}
+
+  - id: sli.h_eligible
+    printed: "(helper)"
+    label: "Your filing status is any status except married filing separately, and you, or your spouse if filing jointly, aren't claimed as a dependent on someone else's 2025 tax return"
+    type: Bool
+    expr:
+      op: test
+      all:
+        - {op: test, ne: [f1040.status, {const: "mfs"}]}
+        - {op: test, eq: [sli.claimed, {const: false}]}
+
+  - id: sli.deduction
+    printed: "(helper)"
+    label: "Student loan interest deduction (Schedule 1, line 21)"
+    type: NonNegDollars
+    expr:
+      op: choose
+      alternatives:
+        - guard: {op: test, eq: [sli.h_eligible, {const: true}]}
+          then: sli.line9
+        - guard: {op: test, eq: [sli.h_eligible, {const: false}]}
+          then: sli.h_zero
+    refuses: [sa.excluded_income]
+    note: "The deduction is zero for a married filing separately return or when the filer (or spouse) is claimed as a dependent. The modified AGI limit ($100,000 or $200,000) needs no separate test, because line 7 reaches 1.000 at that point and line 9 becomes zero. The Exception (Form 2555 or 4563, or Puerto Rico income excluded, which requires Pub. 970) is refused through sa.excluded_income. Whether a loan is a qualified student loan is left to the sli.interest input."
+```

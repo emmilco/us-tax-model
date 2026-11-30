@@ -1,0 +1,45 @@
+```yaml
+lines:
+  - key: "1"
+    status: MATCH
+    reason: "The program routes the filer to the Form 1116 line 35 credit when any condition of the no-Form-1116 election fails, including the $300/$600 limit, passive income, payee statements, creditability and Form 4563/Puerto Rico. When all conditions are met, it enters the smaller of total foreign taxes or Form 1040 line 16 plus Schedule 2 line 1z, which equals line 1a here because lines 1b–1y are refused. Both paths match \"Enter on line 1 the smaller of (a) your total foreign taxes, or (b) the total of the amounts on Form 1040 or 1040-SR, line 16, and Schedule 2, line 1a\"."
+  - key: "2"
+    status: MATCH
+    reason: "The form reads \"Credit for child and dependent care expenses from Form 2441, line 11.\" The program enters Form 2441 line 11 when care was paid so the filer could work or look for work, and zero otherwise."
+  - key: "3"
+    status: MATCH
+    reason: "The form reads \"Education credits from Form 8863, line 19.\" The program enters Form 8863 line 19 when the filer is not married filing separately, expenses were paid, and neither spouse is claimed as a dependent; those match the instruction's disqualifiers. Form 8863 handles the remaining MAGI and nonresident limits."
+  - key: "4"
+    status: MATCH
+    reason: "The program enters Form 8880 line 12, which the form says goes \"here and on Schedule 3 (Form 1040), line 4.\""
+  - key: "5a"
+    status: MATCH
+    reason: "The form reads \"Residential clean energy credit from Form 5695, line 15.\" The program enters line 15 when Part I applies (property installed or a 2024 carryforward), and zero otherwise."
+  - key: "5b"
+    status: MATCH
+    reason: "The form reads \"Energy efficient home improvement credit from Form 5695, line 32.\" The program enters line 32 when Part II applies, and zero otherwise."
+  - key: "7"
+    status: UNCLEAR
+    reason: "Line 7 is \"Total other nonrefundable credits. Add lines 6a through 6z,\" and the program enters $0 with refusals for most of 6a–6m. Two gaps are not covered by any refusal: the 6a refusal counts only Schedules C, while the instructions say the general business credit usually applies to \"partners, shareholders in an S corporation, self-employed, or who have rental property\"; and nothing covers line 6l, \"Amount on Form 8978, line 14.\" The text given does not show whether partnerships, S corporations and rental property are excluded elsewhere in the program."
+  - key: "8"
+    status: MATCH
+    reason: "The program adds lines 1, 2, 3, 4, 5a, 5b and 7, matching \"Add lines 1 through 4, 5a, 5b, and 7.\""
+  - key: "9"
+    status: MATCH
+    reason: "The program enters Form 8962 line 26 when any Form 1095-A exists, and zero otherwise. This matches \"your net premium tax credit will be shown on Form 8962, line 26. Enter that amount, if any, on line 9.\""
+  - key: "10"
+    status: MATCH
+    reason: "The program enters the extension payment, or the amount paid with Form 4868, plus any amount paid with Form 2350, excluding the fee. This matches the line 10 instructions."
+  - key: "11"
+    status: MATCH
+    reason: "Per person, the program allows a credit only with more than one employer and wages over $176,100, figured as withholding above $10,918.20. It refuses when one employer withheld more than $10,918.20 (the Form 843 case) and when RRTA is involved. This matches \"Figure this amount separately for you and your spouse\" and \"if any one employer withheld more than $10,918.20, you can't claim the excess on your return.\""
+  - key: "12"
+    status: MATCH
+    reason: "The program enters $0 and refuses both cases the text names: kerosene used at home (\"undyed kerosene ... used in your home\") and a business credit for \"federal excise taxes paid on fuels that are ultimately used for a nontaxable purpose\" (Form 4136)."
+  - key: "14"
+    status: MATCH
+    reason: "The program enters $0 and refuses every item the instructions place on lines 13a–13z: Form 2439 box 2, the section 1341 credit, the Form 3800 elective payment amount, the deferred net 965 liability, the section 960(c) credit, Form 8689, and Form 1062."
+  - key: "15"
+    status: MATCH
+    reason: "The program adds lines 9, 10, 11, 12 and 14, matching \"Add lines 9 through 12 and 14.\""
+```

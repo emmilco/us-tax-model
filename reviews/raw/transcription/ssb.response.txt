@@ -1,0 +1,297 @@
+```yaml
+lines:
+  - id: ssb.line1
+    printed: "1"
+    label: "Enter the total amount from box 5 of all your Forms SSA-1099 and RRB-1099. Also enter this amount on Form 1040 or 1040-SR, line 6a"
+    type: NonNegDollars
+    expr: {op: copy, from: ssb.benefits}
+    refuses: [ssb.pub915, ssb.terror_disability]
+    cite: "i1040gi 2025 p. 32, Social Security Benefits Worksheet line 1; p. 31 Exception and Disability payments"
+    note: "The Exception says not to use this worksheet when the Pub. 915 / Pub. 590-A situations apply. Terrorist-attack disability payments must be left out of income, which this worksheet does not figure. Both screening inputs refuse here."
+
+  - id: ssb.line2
+    printed: "2"
+    label: "Multiply line 1 by 50% (0.50)"
+    type: NonNegDollars
+    expr: {op: multiply_rate, amount: ssb.line1, rate: {param: ssb.half}}
+    cite: "i1040gi 2025 p. 32, line 2"
+
+  - id: ssb.line3
+    printed: "3"
+    label: "Combine the amounts from Form 1040 or 1040-SR, lines 1z, 2b, 3b, 4b, 5b, 7a, and 8"
+    type: Dollars
+    expr: {op: sum, of: [f1040.line1z, f1040.line2b, f1040.line3b, f1040.line4b, f1040.line5b, f1040.line7a, f1040.line8]}
+    cite: "i1040gi 2025 p. 32, line 3"
+
+  - id: ssb.line4
+    printed: "4"
+    label: "Enter the amount, if any, from Form 1040 or 1040-SR, line 2a"
+    type: NonNegDollars
+    expr: {op: copy, from: f1040.line2a}
+    cite: "i1040gi 2025 p. 32, line 4"
+
+  - id: ssb.line5
+    printed: "5"
+    label: "Combine lines 2, 3, and 4"
+    type: Dollars
+    expr: {op: sum, of: [ssb.line2, ssb.line3, ssb.line4]}
+    cite: "i1040gi 2025 p. 32, line 5"
+
+  - id: ssb.line6
+    printed: "6"
+    label: "Enter the total of the amounts from Schedule 1, lines 11 through 20, and 23 and 25"
+    type: NonNegDollars
+    expr: {op: sum, of: [s1.line11, s1.line13, s1.line15, s1.line16, s1.line17, s1.line18, s1.line19a, s1.line20, s1.line25]}
+    refuses: [scope.schedule1]
+    cite: "i1040gi 2025 p. 32, line 6"
+    note: "The catalog does not supply Schedule 1 lines 12, 14 and 23. Adjustments on those lines are refused by scope.schedule1, so the line adds only the supplied lines 11, 13, 15 to 20 (19a) and 25."
+
+  - id: ssb.h_reach7
+    printed: "(helper)"
+    label: "Is the amount on line 6 less than the amount on line 5?"
+    type: Bool
+    expr: {op: test, lt: [ssb.line6, ssb.line5]}
+    cite: "i1040gi 2025 p. 32, line 7"
+
+  - id: ssb.line7
+    printed: "7"
+    label: "Is the amount on line 6 less than the amount on line 5? No. STOP None of your social security benefits are taxable. Yes. Subtract line 6 from line 5"
+    type: NonNegDollars
+    expr: {op: subtract_floor0, from: ssb.line5, take: ssb.line6}
+    shown_when: ssb.h_reach7
+    cite: "i1040gi 2025 p. 32, line 7"
+    note: "On the No answer (STOP) this line is zero. All later lines then figure zero, and line 18 is set to zero explicitly."
+
+  - id: ssb.h_mfs_together
+    printed: "(helper)"
+    label: "Married filing separately and you lived with your spouse at any time in 2025"
+    type: Bool
+    expr:
+      op: test
+      all:
+        - {op: test, eq: [f1040.status, {const: "mfs"}]}
+        - {op: test, eq: [ssb.lived_apart, {const: false}]}
+    cite: "i1040gi 2025 p. 32, line 8, third bullet"
+
+  - id: ssb.h_show8
+    printed: "(helper)"
+    label: "Line 8 is reached and not skipped"
+    type: Bool
+    expr:
+      op: test
+      all:
+        - {op: test, eq: [ssb.h_reach7, {const: true}]}
+        - {op: test, not: {op: test, eq: [ssb.h_mfs_together, {const: true}]}}
+    cite: "i1040gi 2025 p. 32, lines 7 and 8"
+
+  - id: ssb.h_is_mfj
+    printed: "(helper)"
+    label: "Married filing jointly"
+    type: Bool
+    expr: {op: test, eq: [f1040.status, {const: "mfj"}]}
+    cite: "i1040gi 2025 p. 32, lines 8 and 10"
+
+  - id: ssb.h_base_joint
+    printed: "(helper)"
+    label: "$32,000 (married filing jointly)"
+    type: NonNegDollars
+    expr: {op: param, ref: ssb.base_joint}
+    cite: "i1040gi 2025 p. 32, line 8"
+
+  - id: ssb.h_base_single
+    printed: "(helper)"
+    label: "$25,000 (single, head of household, qualifying surviving spouse, or married filing separately and lived apart all year)"
+    type: NonNegDollars
+    expr: {op: param, ref: ssb.base_single}
+    cite: "i1040gi 2025 p. 32, line 8"
+
+  - id: ssb.line8
+    printed: "8"
+    label: "If you are: Married filing jointly, enter $32,000; Single, head of household, qualifying surviving spouse, or married filing separately and you lived apart from your spouse for all of 2025, enter $25,000; Married filing separately and you lived with your spouse at any time in 2025, skip lines 8 through 15; multiply line 7 by 85% (0.85) and enter the result on line 16. Then, go to line 17"
+    type: NonNegDollars
+    expr:
+      op: choose
+      alternatives:
+        - guard: {op: test, eq: [ssb.h_is_mfj, {const: true}]}
+          then: ssb.h_base_joint
+        - guard: {op: test, eq: [ssb.h_is_mfj, {const: false}]}
+          then: ssb.h_base_single
+    shown_when: ssb.h_show8
+    cite: "i1040gi 2025 p. 32, line 8"
+    note: "When married filing separately and living together, the line is skipped. Its value is computed but not used, because line 16 takes the 85% branch."
+
+  - id: ssb.h_reach9
+    printed: "(helper)"
+    label: "Is the amount on line 8 less than the amount on line 7? (Yes)"
+    type: Bool
+    expr:
+      op: test
+      all:
+        - {op: test, eq: [ssb.h_show8, {const: true}]}
+        - {op: test, lt: [ssb.line8, ssb.line7]}
+    cite: "i1040gi 2025 p. 32, line 9"
+
+  - id: ssb.line9
+    printed: "9"
+    label: "Is the amount on line 8 less than the amount on line 7? No. STOP None of your social security benefits are taxable. Yes. Subtract line 8 from line 7"
+    type: NonNegDollars
+    expr: {op: subtract_floor0, from: ssb.line7, take: ssb.line8}
+    shown_when: ssb.h_reach9
+    cite: "i1040gi 2025 p. 32, line 9"
+
+  - id: ssb.h_adjust_joint
+    printed: "(helper)"
+    label: "$12,000 (married filing jointly)"
+    type: NonNegDollars
+    expr: {op: param, ref: ssb.adjust_joint}
+    cite: "i1040gi 2025 p. 32, line 10"
+
+  - id: ssb.h_adjust_single
+    printed: "(helper)"
+    label: "$9,000 (other statuses)"
+    type: NonNegDollars
+    expr: {op: param, ref: ssb.adjust_single}
+    cite: "i1040gi 2025 p. 32, line 10"
+
+  - id: ssb.line10
+    printed: "10"
+    label: "Enter $12,000 if married filing jointly; $9,000 if single, head of household, qualifying surviving spouse, or married filing separately and you lived apart from your spouse for all of 2025"
+    type: NonNegDollars
+    expr:
+      op: choose
+      alternatives:
+        - guard: {op: test, eq: [ssb.h_is_mfj, {const: true}]}
+          then: ssb.h_adjust_joint
+        - guard: {op: test, eq: [ssb.h_is_mfj, {const: false}]}
+          then: ssb.h_adjust_single
+    shown_when: ssb.h_reach9
+    cite: "i1040gi 2025 p. 32, line 10"
+
+  - id: ssb.line11
+    printed: "11"
+    label: "Subtract line 10 from line 9. If zero or less, enter -0-"
+    type: NonNegDollars
+    expr: {op: subtract_floor0, from: ssb.line9, take: ssb.line10}
+    shown_when: ssb.h_reach9
+    cite: "i1040gi 2025 p. 32, line 11"
+
+  - id: ssb.line12
+    printed: "12"
+    label: "Enter the smaller of line 9 or line 10"
+    type: NonNegDollars
+    expr: {op: smaller_of, of: [ssb.line9, ssb.line10]}
+    shown_when: ssb.h_reach9
+    cite: "i1040gi 2025 p. 32, line 12"
+
+  - id: ssb.line13
+    printed: "13"
+    label: "Enter one-half of line 12"
+    type: NonNegDollars
+    expr: {op: multiply_rate, amount: ssb.line12, rate: {param: ssb.half}}
+    shown_when: ssb.h_reach9
+    cite: "i1040gi 2025 p. 32, line 13"
+
+  - id: ssb.line14
+    printed: "14"
+    label: "Enter the smaller of line 2 or line 13"
+    type: NonNegDollars
+    expr: {op: smaller_of, of: [ssb.line2, ssb.line13]}
+    shown_when: ssb.h_reach9
+    cite: "i1040gi 2025 p. 32, line 14"
+
+  - id: ssb.line15
+    printed: "15"
+    label: "Multiply line 11 by 85% (0.85). If line 11 is zero, enter -0-"
+    type: NonNegDollars
+    expr: {op: multiply_rate, amount: ssb.line11, rate: {param: ssb.rate85}}
+    shown_when: ssb.h_reach9
+    cite: "i1040gi 2025 p. 32, line 15"
+
+  - id: ssb.h_line16_sum
+    printed: "(helper)"
+    label: "Add lines 14 and 15"
+    type: NonNegDollars
+    expr: {op: sum, of: [ssb.line14, ssb.line15]}
+    cite: "i1040gi 2025 p. 32, line 16"
+
+  - id: ssb.h_line16_mfs
+    printed: "(helper)"
+    label: "Multiply line 7 by 85% (0.85) (married filing separately, lived with spouse)"
+    type: NonNegDollars
+    expr: {op: multiply_rate, amount: ssb.line7, rate: {param: ssb.rate85}}
+    cite: "i1040gi 2025 p. 32, line 8, third bullet"
+
+  - id: ssb.h_show16
+    printed: "(helper)"
+    label: "Line 16 is reached (no STOP at line 7 or line 9)"
+    type: Bool
+    expr:
+      op: test
+      any:
+        - {op: test, eq: [ssb.h_reach9, {const: true}]}
+        - op: test
+          all:
+            - {op: test, eq: [ssb.h_reach7, {const: true}]}
+            - {op: test, eq: [ssb.h_mfs_together, {const: true}]}
+    cite: "i1040gi 2025 p. 32, lines 7 to 9"
+
+  - id: ssb.line16
+    printed: "16"
+    label: "Add lines 14 and 15"
+    type: NonNegDollars
+    expr:
+      op: choose
+      alternatives:
+        - guard: {op: test, eq: [ssb.h_mfs_together, {const: true}]}
+          then: ssb.h_line16_mfs
+        - guard: {op: test, eq: [ssb.h_mfs_together, {const: false}]}
+          then: ssb.h_line16_sum
+    shown_when: ssb.h_show16
+    cite: "i1040gi 2025 p. 32, lines 8 and 16"
+
+  - id: ssb.line17
+    printed: "17"
+    label: "Multiply line 1 by 85% (0.85)"
+    type: NonNegDollars
+    expr: {op: multiply_rate, amount: ssb.line1, rate: {param: ssb.rate85}}
+    shown_when: ssb.h_show16
+    cite: "i1040gi 2025 p. 32, line 17"
+
+  - id: ssb.h_line18_figured
+    printed: "(helper)"
+    label: "The smaller of line 16 or line 17"
+    type: NonNegDollars
+    expr: {op: smaller_of, of: [ssb.line16, ssb.line17]}
+    cite: "i1040gi 2025 p. 32, line 18"
+
+  - id: ssb.h_zero
+    printed: "(helper)"
+    label: "Zero (STOP: none of your social security benefits are taxable)"
+    type: NonNegDollars
+    expr: {op: param, ref: ss.zero}
+    cite: "i1040gi 2025 p. 32, lines 7 and 9 (STOP)"
+
+  - id: ssb.line18
+    printed: "18"
+    label: "Taxable social security benefits. Enter the smaller of line 16 or line 17. Also enter this amount on Form 1040 or 1040-SR, line 6b"
+    type: NonNegDollars
+    expr:
+      op: choose
+      alternatives:
+        - guard: {op: test, eq: [ssb.h_show16, {const: true}]}
+          then: ssb.h_line18_figured
+        - guard: {op: test, eq: [ssb.h_show16, {const: false}]}
+          then: ssb.h_zero
+    refuses: [ssb.lump_sum]
+    shown_when: ssb.h_show16
+    cite: "i1040gi 2025 p. 32, line 18 and TIP; p. 31 line 6c"
+    note: "A STOP at line 7 or 9 carries zero to this result, which is entered on line 6b. The lump-sum election (Pub. 915) can reduce the taxable amount and is not figured here, so it refuses."
+
+  - id: ssb.has_benefits
+    printed: "(helper)"
+    label: "Are there social security or railroad retirement benefits to report (line 1 more than zero)?"
+    type: Bool
+    expr: {op: test, gt: [ssb.line1, {const: 0}]}
+    cite: "i1040gi 2025 p. 31, lines 6a and 6b; p. 32, line 1"
+    note: "The IRS pages do not define this interface. Read as: the worksheet's line 1 (Form 1040 line 6a) is more than zero."
+```

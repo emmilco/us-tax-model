@@ -1,0 +1,6 @@
+verdict: "COVERS"
+findings:
+  - kind: "WIDE"
+    situation: "A filer has box 2a capital gain distributions and an amount only in box 3, 9, 10 or 13 (nothing in boxes 2b–2d), so the gate is true but every gated line is zero."
+    irs_text: "f1099div p. 5: \"Box 3. Shows a return of capital.\" ... \"Boxes 9 and 10. Show cash and noncash liquidation distributions.\" ... \"Box 13. Shows exempt-interest dividends subject to the alternative minimum tax.\""
+    why: "Boxes 3, 9, 10 and 13 do not feed boxes 2b–2d. The gate asks the three questions needlessly here, which costs only questions."

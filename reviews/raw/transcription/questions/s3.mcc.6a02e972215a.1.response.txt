@@ -1,0 +1,12 @@
+verdict: "WIDE"
+findings:
+  - kind: "WIDE"
+    situation: "A filer holds an MCC for a home that is not (or is no longer) their main home, for example a former residence now kept as a second home or rental, and still pays mortgage interest that appears on Schedule A line 8a."
+    source_text: "f8396 p. 2, Who Can Claim the Credit: \"The home to which the certificate relates must be your main home and must also be located in the jurisdiction of the governmental unit that issued the certificate.\""
+    why: "The question asks only about a certificate \"for your home loan\" and its help never mentions the main home, although the label does. This filer truthfully answers yes where the line needs no."
+    bound: ""
+  - kind: "WIDE"
+    situation: "A filer refinanced the original MCC loan and either got no reissued certificate (but still holds the original paper) or got a reissued one that fails the stated conditions."
+    source_text: "f8396 p. 2, Refinanced Mortgage: \"You can refinance your mortgage without losing this credit if your existing MCC is reissued and the reissued certificate meets all of the following conditions.\""
+    why: "The question asks \"Do you ... have a 'mortgage credit certificate'\" and the help says \"A certificate issued again after a refinancing counts\" without conditions. A filer who still holds the original certificate, or a non-conforming reissued one, answers yes although no certificate qualifies for the current loan."
+    bound: ""

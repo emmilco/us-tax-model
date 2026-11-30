@@ -1,0 +1,12 @@
+```yaml
+lines:
+  - key: "18"
+    status: MATCH
+    reason: "The form says to 'Enter the sum of (i) Form 1040... line 11b, minus Form 1040... line 14, and (ii) Schedule 1-A (Form 1040), line 37'. The instructions add 'If the result is zero or less, enter -0- on line 18'. The restatement adds the same two amounts and floors the result at zero. Line 18 is skipped when line 17 is zero or less, which follows 'skip line 18 and enter -0- on line 19'. The Worksheet for Line 18 case is excluded by the f1116.adjust refusal."
+  - key: "21"
+    status: MATCH
+    reason: "Line 21 is 'Multiply line 20 by line 19'. Line 19 is 'Divide line 17 by line 18... If line 17 is more than line 18, enter 1', and the instructions add 'If line 18 is zero, enter 0'. The restatement caps the ratio at 1 and uses zero when line 18 is not more than zero, including when line 17 is zero or less. It rounds the ratio to four decimal places. The line 19 text states no precision, so this is consistent with the form's 'at least four decimal places' practice on line 3f."
+  - key: "35"
+    status: MATCH
+    reason: "The form says 'Subtract line 34 from line 33. This is your foreign tax credit'. The restatement subtracts line 34 from line 33. The refusals exclude cases the program does not support, such as other categories, foreign-currency taxes, line 12 reductions, line 16 adjustments, high-taxed income and the Worksheet for Line 18, and each names the form or line involved."
+```

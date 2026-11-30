@@ -1,0 +1,10 @@
+verdict: "FALSE_NO"
+findings:
+  - kind: "FALSE_NO"
+    pattern: "other"
+    who: "An executor or surviving spouse preparing the 2025 final return of a decedent who was born in 1960 (or on January 1, 1961) and died in 2025 before reaching age 65; the person answering the gate is not the decedent."
+    why_no: "The gate asks 'The year you were born' and 'Born on January 1' without saying 'this person' or 'you or your spouse.' The preparer truthfully answers for themselves, so the computed gate is false and the death question is never asked."
+    line: "person.died_before_65"
+    irs_text: "i1040gi p. 110, Schedule 1-A, Part V: 'If a taxpayer was born before January 2, 1961, but died in 2025 before reaching age 65, then the taxpayer doesn’t qualify for the enhanced deduction for seniors.'"
+    severity: "high"
+    fix: "Ask 'What year was this person born?' and 'Was this person born on January 1?' for the decedent/spouse, not 'you'; on joint returns ask separately for each spouse."

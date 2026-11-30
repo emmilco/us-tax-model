@@ -1,0 +1,12 @@
+verdict: "WIDE"
+findings:
+  - kind: "WIDE"
+    situation: "A filer whose item belongs on another line, such as staking income (line 8v), scholarship not on a W-2 (line 8r), or a taxable 1099-G amount already entered elsewhere, truthfully gives its full amount here, so it is counted on line 8z as well as on its own line."
+    source_text: "i1040gi p. 92, Line 8z: \"Use line 8z to report any taxable income not reported elsewhere on your return or other schedules.\""
+    why: "The question asks for 'The amount of this item to include in income for 2025' and never says to leave out income reported on another line or schedule. Taxable income reported elsewhere gets counted twice."
+    bound: ""
+  - kind: "TYPE"
+    situation: "A filer with a loss on a corrective distribution of excess deferrals must report a negative amount on line 8z, but the accepted answer only allows zero or more."
+    source_text: "i1040gi p. 92, Line 8z: \"Examples of income to report on line 8z include the following. ... Loss on certain corrective distributions of excess deferrals.\""
+    why: "Line 8z takes this loss as a negative figure. NonNegDollars cannot hold it, and no listed refusal covers the case."
+    bound: "any dollar amount, negative allowed for losses such as on corrective distributions of excess deferrals"

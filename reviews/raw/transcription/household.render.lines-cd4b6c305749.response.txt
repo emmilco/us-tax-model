@@ -1,0 +1,9 @@
+```yaml
+lines:
+  - key: "qss_fails"
+    status: MATCH
+    reason: "The i1040gi says you can check the QSS box only 'if all of the following apply.' Checking QSS while answering No to the five-test question is therefore checking it without meeting its tests. The refusal for the child-not-all-year case is a separate, named exclusion."
+  - key: "qss_child_not_all_year"
+    status: MATCH
+    reason: "Test 3 requires that 'This child lived in your home for all of 2025' for a 'child or stepchild (not a foster child).' The listing helper is asked only when QSS is checked and its tests are answered Yes, so it carries that condition. If at least one such child is listed and none lived with you all year, the Yes answer is inconsistent with test 3. The lived-all-year answer is assumed to include the stated exceptions (temporary absences, birth or death, adoption), which the program's QSS question spells out."
+```

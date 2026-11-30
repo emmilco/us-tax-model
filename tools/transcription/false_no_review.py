@@ -21,7 +21,8 @@ still needs this milestone; samples beyond it need --force-rerun REASON, and a r
 needs --approve-cost (spend.py). Between releases a gate whose subject changed is due, not failed (check_false_no.py);
 its --release mode refuses a release while any gate is due. Each call is one
 fixed-prompt call to the selected model with no tools, logged in the cost ledger as kind `false_no`
-(transcribe.call_model; costs.py reports it). Raw prompts and replies go to .transcription/false_no/.
+(transcribe.call_model; costs.py reports it). The replies the records name go to
+reviews/raw/transcription/false_no/ (tracked: raw_evidence.py); the prompts to the scratch .transcription/false_no/.
 """
 import argparse
 import datetime
@@ -36,7 +37,7 @@ from concurrent.futures import ThreadPoolExecutor
 import yaml
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from transcribe import ROOT, manifest, excerpt_for, call_model  # noqa: E402
+from transcribe import ROOT, manifest, excerpt_for, call_model, scratch_prompt  # noqa: E402
 from taxyear import Y  # noqa: E402
 import jurisdiction  # noqa: E402
 import gates  # noqa: E402
@@ -45,7 +46,7 @@ import samples  # noqa: E402
 import spend  # noqa: E402
 
 OUT = str(jurisdiction.ypath("reviews", Y, "false_no"))
-RAW = os.path.join(ROOT, ".transcription", *(["ny"] if jurisdiction.NY else []), "false_no")
+RAW = os.path.join(ROOT, "reviews", "raw", "transcription", *(["ny"] if jurisdiction.NY else []), "false_no")
 KIND = "false_no"
 SYSTEM = jurisdiction.system("You are an adversarial reviewer of the questions a tax tool asks a filer. You have no tools "
                              "and no other sources. Output only the YAML requested.")
@@ -173,7 +174,7 @@ def run_one(key, unit, lines, mani, model, dry, from_response, k=None, subject=N
     prompt, used = prompt_for(unit, lines, mani)
     os.makedirs(RAW, exist_ok=True)
     base = os.path.join(RAW, gates.safe_name(key))
-    write_text(base + ".prompt.txt", prompt)
+    write_text(scratch_prompt(base), prompt)
     if dry:
         return {"gate": key, "chars": len(prompt), "lines": len(unit["gates"])}
     response = f"{base}.{subject[:12]}.{k}.response.txt" if k and subject else base + ".response.txt"

@@ -1,0 +1,13 @@
+lines:
+  - key: "27"
+    status: MATCH
+    reason: "The IRS line enters the student’s adjusted qualified education expenses from the worksheet and says not to enter more than $4,000; the restatement uses worksheet line 4 capped at $4,000."
+  - key: "28"
+    status: MATCH
+    reason: "The IRS line says to subtract $2,000 from line 27 and enter -0- if zero or less; the restatement does the same."
+  - key: "29"
+    status: MATCH
+    reason: "The IRS line says to multiply line 28 by 25% (0.25); the restatement uses the same 25% rate."
+  - key: "30"
+    status: MATCH
+    reason: "The IRS line says that if line 28 is zero, enter line 27; otherwise add $2,000 to line 29. The restatement uses exactly that condition and calculation."

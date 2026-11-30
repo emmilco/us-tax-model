@@ -1,0 +1,14 @@
+```yaml
+verdict: "NARROW"
+findings:
+  - kind: "NARROW"
+    situation: "A disabled dependent who is not a qualifying child (for example, a qualifying-relative parent) lived with the filer from January until dying in October 2025 but spent one month elsewhere. The person actually lived with the filer more than half of 2025, but the question tells the filer to enter 0 because the home was not the person's home for the entire time they were alive."
+    source_text: "i1040gi p. 21, Exception to time lived with you: \"Any other person is considered to have lived with you for all of 2025 if the person was born or died in 2025 and your home was this person's home for the entire time the person was alive in 2025\""
+    why: "The text gives a born-or-died person who is not a qualifying child an extra way to count as living with you all year; it does not take away months the person actually lived with you. The question's \"0 otherwise\" makes `dependent.lived_half` false for a person who did live with the filer more than half of 2025, and that can drop them as a Form 2441 qualifying person. The same applies to a person adopted or placed in 2025 who lived with the filer more than half the year but not for the entire time since placement."
+    bound: ""
+  - kind: "TYPE"
+    situation: "The accepted answer is a count with no upper bound, but the question and the residency rule deal in months of a single year."
+    source_text: "i1040gi p. 17, Step 1: \"Who lived with you for more than half of 2025\"; question: \"Months this person lived with you in 2025 (0–12)\""
+    why: "Months lived with you during 2025 cannot exceed 12. The answer should be bounded to match the question's stated range."
+    bound: "whole number 0 to 12"
+```

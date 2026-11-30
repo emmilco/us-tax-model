@@ -1,0 +1,25 @@
+lines:
+  - key: "7"
+    status: MATCH
+    reason: "The instructions say to report Form 1099-G box 1 (or the actual amount paid if box 1 is wrong) and to 'subtract the amount you repaid from the total amount you received'. The restatement does this, and refuses the program-contribution and earlier-year repayment cases by name."
+  - key: "7 (box)"
+    status: MATCH
+    reason: "The form says 'If you repaid a 2025 overpayment ... check here'. The restatement checks the box when the 2025 overpayment repaid is more than zero."
+  - key: "7 (amount repaid)"
+    status: MATCH
+    reason: "The instructions say to 'enter the amount you repaid in the entry space'. The restatement enters the amount of the 2025 overpayment repaid in 2025."
+  - key: "8b"
+    status: MATCH
+    reason: "The instructions say 'Enter gambling winnings not attributable to a trade or business', and Pub. 525 covers W-2G box 1, lotteries, raffles, fantasy sports, lump-sum sales and the fair market value of noncash prizes. The refusal sends professional gambling to Schedule C, as the text directs."
+  - key: "2a"
+    status: MATCH
+    reason: "The instructions call for alimony or separate maintenance received under an agreement entered into on or before December 31, 2018, unless it was changed to apply the post-2018 rules. The restatement enters that amount, zero otherwise, and the refusal names the excluded cases (more than one agreement, recapture, part child support)."
+  - key: "8c"
+    status: MATCH
+    reason: "The instructions say 'Enter any canceled debt', which may be shown in Form 1099-C box 2, and Pub. 525 and Pub. 4681 put nonbusiness debt on line 8c. The restatement enters canceled nonbusiness debt, and the refusal names the exceptions, exclusions, business debt and foreclosure cases."
+  - key: "9"
+    status: MATCH
+    reason: "The form says 'Add lines 8a through 8z'. The restatement adds the supported lines 8b, 8c, 8f, 8g, 8h, 8i, 8j, 8r and 8z, and the refusal covers every remaining line 8 item (8a, 8d, 8e, 8k through 8q, 8s through 8v)."
+  - key: "19a"
+    status: MATCH
+    reason: "The instructions allow a deduction for payments to or for a spouse or former spouse under an agreement entered into on or before December 31, 2018, not changed to apply the post-2018 rules. The restatement enters that amount, zero otherwise, and the refusal names the excluded cases (more than one agreement or recipient, recapture, part child support)."

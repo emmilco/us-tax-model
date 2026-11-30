@@ -1,0 +1,9 @@
+```yaml
+verdict: "UNCLEAR"
+findings:
+  - kind: "UNCLEAR"
+    situation: "A filer who was a part-year New York resident in 2024 and filed a part-year return for the 2024 calendar year could read 'covering a full 12 months' as asking about the residence period and answer no, even though the return was for a 12-month tax year."
+    source_text: "ny_it201i p. 23, Line 81: \"you are not subject to a penalty if your 2025 prepayments equal at least 100% of your 2024 New York income tax based on a 12-month return.\""
+    why: "The text needs the 2024 return to be for a 12-month tax period, not 12 months of residence. The wording 'covering a full 12 months' does not say which period it means, so truthful filers in the same situation could give different answers and change est_below_safe_harbor."
+    bound: ""
+```

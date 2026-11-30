@@ -122,6 +122,8 @@ READERS = {
         "tools/citations.py", "tools/fixtures_year.py", "tools/jurisdiction.py",
         "tools/transcription/question_review.py", "tools/transcription/screen_review.py"]},
     ("tools/transcription/check_logs.py", "docs/*"): ("none", "a docstring naming its `docs` argument (a manifest mapping), not a path"),
+    ("tools/transcription/raw_move.py", "docs/*"):
+        ("none", "raw_move.py is run by hand, by no check-all step; its self-test (self_tests raw_move_self_test) writes docs/ in a temporary tree"),
     # The open-bug gate reads the inventory (bug_status.read_tree) only under --release (tools/release_reviews.sh).
     ("tools/transcription/samples.py", "reports/bug_status.md"):
         ("none", "imports bug_status for the release gate (open_defects), which only the checks' --release runs; no check-all step does"),
@@ -147,7 +149,7 @@ WALKERS = {
     ("tools/check_all.sh", "--name-only"): "the run's guard: paths changed during the run, not an input of a step",
     ("tools/change_scope.py", "--name-only"): "git diff-tree of HEAD against the working tree's tree: the paths a change touches, not an input of a step",
     ("tools/commit_tested.sh", "--name-only"): "commits a tested tree; not a check-all step",
-    ("tools/claims.py", "--name-only"): "pre-commit: the forms a commit changes; its self-test uses a temporary repository",
+    ("tools/claims.py", "--name-only"): "pre-commit: the forms a commit changes, and those other branches changed (input id collisions); its self-test uses a temporary repository",
     ("tools/claims.py", "ls-tree"): "pre-commit, root commit only: the forms of the first tree; not a check-all step",
     ("tools/build_fresh.py", ".rglob("): "the model sources and canonical/ by modification time; reads no docs-tier path",
     ("tools/check_bug_inventory.py", "git grep"): "named in a comment; the search for placeholders over every file is worktree_files.grep (below), a docs-tier step",
@@ -167,7 +169,8 @@ WALKERS = {
     ("tools/transcription/audit_skipped.py", '"archive"'): "the path .classm/archive/...",
     ("tools/transcription/audit_transcription.py", "'archive'"): "the path .transcription/archive/...",
     ("tools/transcription/test_review_tools.py", "'archive'"): "a temporary directory",
-    ("tools/worktree_data.py", "os.walk("): "walks reviews/ and the git-ignored data folders (.transcription/ and the rest)",
+    ("tools/worktree_data.py", "os.walk("): "walks the git-ignored scratch folders (.transcription/ and the rest)",
+    ("tools/transcription/raw_evidence.py", "os.walk("): "lists reviews/ and reviews/raw/ through worktree_files.files; walks only a self-test's temporary folder, outside a git checkout",
     ("tools/worktree_data.py", "ls-files"): "lists the tracked files under the git-ignored data folders",
     ("tools/worktree_gc.py", "ls-files"): "lists a linked worktree's untracked files to archive them; reads no docs-tier path",
     ("tools/worktree_gc.py", '"archive"'): "the archive command's name; writes only under .claude/worktree-archive/",

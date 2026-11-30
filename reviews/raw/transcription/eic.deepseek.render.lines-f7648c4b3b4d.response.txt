@@ -1,0 +1,7 @@
+lines:
+  - key: "4"
+    status: MATCH
+    reason: "Worksheet A line 4 asks whether the amounts on lines 3 and 1 are the same; the restatement expresses that comparison as line 3 = line 1 and only reports it when the worksheet reaches line 4."
+  - key: "6 (eic.line6)"
+    status: MATCH
+    reason: "Worksheet A line 4 says Yes means enter line 2 on line 6, and line 5 says Yes/blank means enter line 2 on line 6 while No means enter the smaller of lines 5 and 2; the restatement follows that structure."

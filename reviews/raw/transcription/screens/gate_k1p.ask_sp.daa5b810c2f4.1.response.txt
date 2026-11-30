@@ -1,0 +1,16 @@
+```yaml
+verdict: "NARROW"
+findings:
+  - kind: "NARROW"
+    situation: "A limited partner works in the business for more than 100 hours and meets the hour pattern of test 2 or 3 but not test 1 or 5. The computed condition then treats the partner as materially participating and skips the 100-hour question, though the IRS text says the partner did not materially participate and the activity is a significant participation activity."
+    irs_text: "i1065sk1 p. 9: \"If you're a limited partner, you must meet item 1, 5, or 6 above to qualify as having materially participated.\" Also p. 9: \"A significant participation activity is any trade or business activity in which you participated for more than 100 hours during the year and in which you didn't materially participate\""
+    why: "The gate excludes anyone meeting tests 2 or 3, but those tests do not establish material participation for limited partners. Such a partner's box 1 net income can be subject to recharacterization and never reach the question, unless the helper limits tests 2 and 3 to general partners, which the stated condition does not show."
+  - kind: "WIDE"
+    situation: "A general partner meets test 4, 6 or 7. The gate still asks the 100-hour question, though the activity is nonpassive or is not a significant participation activity."
+    irs_text: "i1065sk1 p. 9: \"Income (loss), deductions, and credits from an activity are nonpassive if you determine that: • You materially participated in a trade or business activity of the partnership\""
+    why: "Recharacterization of significant participation income only matters when the partner did not materially participate. Meeting test 4, 6 or 7 means the partner did, so the question is asked without being needed."
+  - kind: "WIDE"
+    situation: "Box 1 is positive, but prior-year unallowed losses leave the activity with no overall net income."
+    irs_text: "i1065sk1 p. 9: \"If you have an overall gain (the excess of income over deductions and losses, including any prior-year unallowed loss) from a passive activity\""
+    why: "The gate looks only at box 1 being positive, so it can ask the question when there is no net income to recharacterize. This only costs extra questions."
+```

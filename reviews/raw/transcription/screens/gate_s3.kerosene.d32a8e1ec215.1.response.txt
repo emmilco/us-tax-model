@@ -1,0 +1,6 @@
+verdict: "COVERS"
+findings:
+  - kind: "WIDE"
+    situation: "Kerosene was used in the home for heating, lighting or cooking, but it was dyed (untaxed) kerosene or was bought from a blocked pump, so no credit is available."
+    irs_text: "i4136 (2025) p. 2: \"If you are claiming a credit for the tax on undyed kerosene you purchased (other than from a blocked pump) and used in your home during the tax period for heating, lighting, or cooking.\""
+    why: "The gate asks only about home use of kerosene, so it is yes for kerosene that cannot earn the credit; this costs one extra question and drops no amount."

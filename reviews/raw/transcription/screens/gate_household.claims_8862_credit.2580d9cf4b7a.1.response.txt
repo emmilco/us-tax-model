@@ -1,0 +1,10 @@
+verdict: "NARROW"
+findings:
+  - kind: "NARROW"
+    situation: "A filer claims only the credit for other dependents (no CTC, ACTC, or EIC) and had an ODC denied after 2015 for a non-math/clerical reason, so Schedule 8812 line 8 is not greater than line 11 and the computed gate is false."
+    irs_text: "i1040s8812 p. 2: 'If your CTC, ACTC, or ODC for a year after 2015 was denied or reduced for any reason other than a math or clerical error, you must attach Form 8862 to your tax return to claim the CTC, ACTC, or ODC unless an exception applies.'"
+    why: "The gate's line-8-over-line-11 test does not hold for an ODC-only return, so the tool never asks about the prior ODC disallowance and treats it as false, even though the IRS text makes that prior disallowance matter when claiming ODC."
+  - kind: "WIDE"
+    situation: "A filer currently claims EIC and had an EIC disallowance before 1996, or claims CTC/ODC and had a CTC/ODC disallowance before 2016, which the question's 'ever' wording captures."
+    irs_text: "i1040gi p. 43: 'if your EIC for a year after 1996 was reduced or disallowed'; i1040gi p. 39: 'for a year after 2015 was denied or reduced'"
+    why: "The gate is true because a current credit is claimed, and the broad 'ever' question would produce a yes even though the cited Form 8862 rules start only after 1996 or 2015; this is a yes-leaning wide gate, not a dropped amount."

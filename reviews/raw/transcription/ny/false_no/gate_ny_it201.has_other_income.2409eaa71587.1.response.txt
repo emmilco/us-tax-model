@@ -1,0 +1,62 @@
+verdict: "FALSE_NO"
+findings:
+  - kind: "FALSE_NO"
+    pattern: "3"
+    who: >-
+      A married filer filing a joint IT-201 whose spouse received a New York inflation refund check in fall 2025 and included it in the joint federal AGI as a state tax refund or other income; the filer personally did not receive or include it.
+    why_no: >-
+      The gate says "A state tax refund or other income on federal Schedule 1" and does not say "you or your spouse." The filer reads "you" as self alone and answers no, so the tool never asks the inflation-check question.
+    line: "ny_it201.inflation_if_other_income"
+    irs_text: >-
+      ny_it201i p. 8, Line 25: "If you received an inflation refund check from the Tax Department and included the check amount in the calculation of federal adjusted gross income reported on line 19, then enter that amount on line 25."
+    severity: "high"
+    fix: >-
+      Word the gate "you or your spouse" and compute it from the joint Schedule 1 lines; if either spouse received and included the check, the gate must be true.
+  - kind: "FALSE_NO"
+    pattern: "2"
+    who: >-
+      A self-employed filer who deposited the New York inflation refund check into a business account and reported it as gross business income on Schedule C, so it flows to federal Schedule 1 line 3 and into federal AGI, with no state tax refund on line 1 and no amount on line 9.
+    why_no: >-
+      The gate asks only for a state tax refund or other income on Schedule 1 line 1 or line 9. The filer truthfully says no because the check was business income, not a state refund or Schedule 1 "other income."
+    line: "ny_it201.inflation_if_other_income"
+    irs_text: >-
+      ny_it201i p. 8, Line 25: "If you received an inflation refund check from the Tax Department and included the check amount in the calculation of federal adjusted gross income reported on line 19, then enter that amount on line 25."
+    severity: "high"
+    fix: >-
+      Broaden the gate to ask whether the filer or spouse received a New York inflation refund check and included it in federal AGI, regardless of the federal line or schedule used; do not restrict it to Schedule 1 line 1 or line 9.
+  - kind: "FALSE_NO"
+    pattern: "other"
+    who: >-
+      A filer who included the New York inflation refund check as other income on federal Schedule 1 but also has an equal negative other-income or loss amount, so Schedule 1 line 9 nets to exactly zero.
+    why_no: >-
+      The computed gate requires line 9 to be not zero. The check amount is included in federal AGI, but the net line 9 is zero, so the tool computes the gate false and never asks about the check.
+    line: "ny_it201.inflation_if_other_income"
+    irs_text: >-
+      ny_it201i p. 8, Line 25: "If you received an inflation refund check from the Tax Department and included the check amount in the calculation of federal adjusted gross income reported on line 19, then enter that amount on line 25."
+    severity: "medium"
+    fix: >-
+      Gate on the presence or gross amount of the inflation check itself, or on any Schedule 1 line containing it, not on whether the net line 9 is nonzero.
+  - kind: "UNCLEAR"
+    pattern: "2"
+    who: >-
+      A filer whose gate is true because of an unrelated state tax refund on Schedule 1 line 1, and who also received the New York inflation refund check but included it in federal AGI as business income on Schedule C/Schedule 1 line 3.
+    why_no: >-
+      The gated question asks whether the check was included "as a state tax refund or as other income." The filer reads that list as exhaustive and answers no because it was included as business income, not in either named category.
+    line: "ny_it201.inflation_if_other_income"
+    irs_text: >-
+      ny_it201i p. 8, Line 25: "If you received an inflation refund check from the Tax Department and included the check amount in the calculation of federal adjusted gross income reported on line 19, then enter that amount on line 25."
+    severity: "medium"
+    fix: >-
+      Remove the "as a state tax refund or as other income" limitation and ask whether the filer included the New York inflation refund check in federal income or federal AGI in any manner.
+  - kind: "UNCLEAR"
+    pattern: "4"
+    who: >-
+      A filer whose preparer reported the New York inflation refund check as additional wages on Form 1040 line 1a or as interest on line 2b, so the check is in federal AGI but there is no Schedule 1 line 1 or line 9 amount.
+    why_no: >-
+      The gate asks only about federal Schedule 1. The filer truthfully says no to having a Schedule 1 state refund or other income, even though the check is included in federal AGI.
+    line: "ny_it201.inflation_if_other_income"
+    irs_text: >-
+      ny_it201i p. 8, Line 25: "If you received an inflation refund check from the Tax Department and included the check amount in the calculation of federal adjusted gross income reported on line 19, then enter that amount on line 25."
+    severity: "medium"
+    fix: >-
+      Ask directly about receipt and inclusion in federal AGI rather than using Schedule 1 line 1 or line 9 as a proxy for inclusion.

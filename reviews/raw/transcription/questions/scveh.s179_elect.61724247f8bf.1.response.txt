@@ -1,0 +1,14 @@
+```yaml
+verdict: "WIDE"
+findings:
+  - kind: "WIDE"
+    situation: "A filer's vehicle was placed in service in an earlier year, and the filer elected section 179 for it in that year; answering truthfully, the filer enters that earlier election amount."
+    source_text: "p946 pp. 61-62, Depreciation Worksheet line 10: \"Enter -0- if this is not the year you placed the car in service\"; i4562 p. 16, Column (i): \"Enter the amount you elect to expense\""
+    why: "The question \"The amount of this vehicle's cost you elect to expense under section 179\" gives no tax year. Helper s179_2025_ok passes the answer straight to line 10 with no placed-in-service check, so a prior-year election would be claimed again."
+    bound: ""
+  - kind: "WIDE"
+    situation: "A filer uses the vehicle 50% or less in qualified business use and still enters an amount they wish to expense under section 179."
+    source_text: "i4562 p. 16, Column (i): \"Enter the amount you elect to expense for section 179 property used more than 50% in a qualified business use\""
+    why: "The question leaves out the more-than-50% qualified business use condition. The gate s179_bad checks only line 13 and the SUV limit, so an election that is not allowed reaches line 10."
+    bound: ""
+```

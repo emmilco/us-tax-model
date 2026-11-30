@@ -1,0 +1,12 @@
+verdict: "WIDE"
+findings:
+  - kind: "WIDE"
+    situation: "A filer who took a business trip on a cruise ship or other luxury water vessel enters the full cost of that travel, because the question lists no limit on it."
+    source_text: "i1040sc p. 9, Line 24a: \"These rules apply to both employers and employees. Other rules apply to luxury water travel.\""
+    why: "The instructions say luxury water travel is subject to its own limits. The question's \"Other limits\" list leaves this out, so a truthful answer can include an amount above what line 24a allows."
+    bound: ""
+  - kind: "UNCLEAR"
+    situation: "A filer paid hotel occupancy taxes on a business-trip lodging bill and reads \"not ... lodging taxes\" as telling them to strip those taxes out of the lodging amount."
+    source_text: "i1040sc p. 9, Line 24a: \"Incidental expenses include fees and tips ... They do not include expenses for laundry, cleaning and pressing of clothing, lodging taxes, or the costs of telegrams or telephone calls\"; \"Enter your expenses for lodging ... connected with overnight travel\""
+    why: "In the tax text, the exclusion only defines what counts as an incidental expense for the $5 method, and lodging taxes remain part of the deductible lodging cost. Placed as a bare \"not\" bullet in the question, it can be read as removing lodging taxes from the line 24a amount altogether, which gives a lower figure."
+    bound: ""

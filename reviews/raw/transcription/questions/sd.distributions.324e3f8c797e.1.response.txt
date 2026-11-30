@@ -1,0 +1,14 @@
+```yaml
+verdict: "WIDE"
+findings:
+  - kind: "WIDE"
+    situation: "A filer receives a Form 1099-DIV in their own name whose box 2a includes capital gain distributions that belong to another person, such as a co-owner of the account, and truthfully totals box 2a as the help instructs."
+    source_text: "Question help: \"The total of box 2a of every Form 1099-DIV and substitute statement in your or your spouse's name\"; f1099div p. 5, Nominees: \"If this form includes amounts belonging to another person, you are considered a nominee recipient. You must file Form 1099-DIV ... for each of the other owners to show their share of the income\""
+    why: "The help asks for the full box 2a total of every form in the filer's name and never says to leave out the nominee share. Schedule D line 13 should carry only the filer's own distributions, so the other owners' share is wrongly counted."
+    bound: ""
+  - kind: "WIDE"
+    situation: "A married filer filing a separate return totals box 2a of every Form 1099-DIV in their own name and their spouse's name, as the help instructs."
+    source_text: "Question help: \"every Form 1099-DIV and substitute statement in your or your spouse's name\"; i1040sd p. 11, Line 13: \"See Capital Gain Distributions, earlier\" (the line is the filer's own return line)"
+    why: "Unlike the gate's help (\"On a joint return, answer for you and your spouse together\"), this help does not limit the spouse's amounts to a joint return. A filer on a separate return would therefore bring the spouse's distributions onto their own Schedule D line 13."
+    bound: ""
+```

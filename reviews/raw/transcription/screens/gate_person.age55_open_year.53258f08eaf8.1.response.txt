@@ -1,0 +1,6 @@
+verdict: "COVERS"
+findings:
+  - kind: "WIDE"
+    situation: "A filer born in 1971 on any day other than January 1 turns 54 during 2025, so the gate holds but the filer can only answer no and the age-55 amount never applies."
+    irs_text: "i8889 p. 4, Line 3, rule 6: \"If, at the end of 2025, you were age 55 or older ... you can increase the amount ... by $1,000\"; p. 6 chart: \"If you were age 55 or older at the end of 2025, enter $5,300 for the month.\""
+    why: "Only someone born on January 1, 1971 is close to 55 on December 31, 2025. Everyone else born in 1971 is 54, so for them the question costs a few extra prompts. Filers born in 1970 or earlier are clearly 55 or older; this line, which covers only the uncertain 1971 birth year, assumes that age status is determined elsewhere."

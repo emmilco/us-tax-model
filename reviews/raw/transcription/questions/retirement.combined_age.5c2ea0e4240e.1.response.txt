@@ -1,0 +1,9 @@
+```yaml
+verdict: "UNCLEAR"
+findings:
+  - kind: "UNCLEAR"
+    situation: "A retiree whose post-1997 joint-life annuity names more than one survivor beneficiary could add every beneficiary's age, or only one of them, when answering 'your beneficiary's' age."
+    source_text: "i1040gi p. 30, Age (or Combined Ages) at Annuity Starting Date: \"use your combined ages on the annuity starting date ... If there is more than one beneficiary, see Pub. 575 or Pub. 721 to figure each beneficiary's taxable amount.\""
+    why: "The question assumes a single beneficiary and gives no rule for several. Adding all the beneficiaries' ages instead of the one age Pub. 575 calls for produces a different combined age, which can move the answer into a different Table 2 row and change the line 3 divisor."
+    bound: ""
+```

@@ -1,0 +1,14 @@
+```yaml
+verdict: "WIDE"
+findings:
+  - kind: "WIDE"
+    situation: "Column A shows -0- for March because premiums were not fully paid, and by the return due date the filer has paid only part of March's premium, an amount too small to avoid termination."
+    source_text: "i8962 (2025) p. 16: \"If so, and the premiums for the month are not paid by the due date of your return (not including extensions), enter -0- for the month ... If the enrollment premiums for the month are paid by the due date of your return ... enter the enrollment premiums for the month\""
+    why: "The question tells the filer to enter 'the premiums you paid' and allows zero 'only if no premiums were paid'. A partial payment would therefore go on Form 8962 line 14(a) and into line 11(a). The text allows an amount only when that month's enrollment premiums are paid, and otherwise requires -0-."
+    bound: ""
+  - kind: "WRONG_FIGURE"
+    situation: "Column A is -0- for March, the filer pays the month's premium by the return due date, and part of the enrollment premium is APTC or another amount the filer did not pay personally."
+    source_text: "i8962 (2025) p. 16: \"enter the enrollment premiums for the month ... This amount is the total of your enrollment premiums for the month, including the portion paid by APTC.\" Question: \"the premiums you paid\""
+    why: "The lines need the month's total enrollment premium, including any portion paid by APTC. The question asks only for the amount the filer paid, which is the net out-of-pocket figure, not the gross premium."
+    bound: ""
+```

@@ -1,0 +1,10 @@
+verdict: "NARROW"
+findings:
+  - kind: "NARROW"
+    situation: "A filer has foreign-source qualified dividends but no foreign-source capital gain or loss, so the filer can answer NO even though the Form 1116 instructions require possible adjustments to those qualified dividends before line 1a or line 5 and thus line 35."
+    irs_text: "i1116 p. 9, Foreign Qualified Dividends and Capital Gains (Losses): \"If you have foreign source qualified dividends or foreign source capital gains (including any foreign source capital gain distributions) or losses, you may be required to make certain adjustments...\""
+    why: "The screening question and box label ask only about a capital gain or loss; they never mention foreign-source qualified dividends, so the NO path treats any required qualified-dividend adjustment as zero or ignores it."
+  - kind: "WIDE"
+    situation: "A filer has a foreign-source capital gain or loss but no adjustment is required, or the filer qualifies for the adjustment exception and elects not to adjust, so line 35 can be computed correctly without Worksheets A or B, yet the question forces YES."
+    irs_text: "i1116 p. 9: \"You can elect not to make the adjustments to your qualified dividends and capital gains if you qualify for the adjustment exception\"; and \"No adjustments required ... include the amount ... without adjustment on line 1a.\""
+    why: "The question asks about any capital gain or loss from sources outside the United States, but the IRS adjustment obligation is conditional; when no adjustment is required or elected, the unadjusted amount flows correctly into line 35."

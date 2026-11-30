@@ -1,0 +1,10 @@
+verdict: "SOURCE"
+findings:
+  - kind: "SOURCE"
+    situation: "A filer received reimbursements under an LTC contract first issued before August 1, 1996, that was not modified to increase per diem, so the instructions generally exclude those reimbursements from line 24 and line 24 can be zero."
+    irs_text: "i8853 (2025) p. 9, Line 24: 'Generally, don’t include on line 24 reimbursements for qualified LTC services you received under a contract issued before August 1, 1996'; f8853 (2025) p. 2, line 24 Caution: 'If you received any reimbursements from LTC contracts issued before August 1, 1996, see instructions'."
+    why: "The cited Caution is triggered by receiving any reimbursements from a pre-August 1, 1996 LTC contract, but the gate only holds when line 24 is more than zero; because those reimbursements are generally excluded from line 24, the gate can be false even though the cited condition is true."
+  - kind: "WIDE"
+    situation: "A filer has line 24 reimbursements only under contracts first issued on or after August 1, 1996, with no pre-1996 contract."
+    irs_text: "i8853 (2025) p. 9, Line 24: 'Generally, don’t include on line 24 reimbursements for qualified LTC services you received under a contract issued before August 1, 1996'."
+    why: "Line 24 is more than zero, so the gate asks the pre-1996 contract question, but the IRS text gives the gated line no amount because no pre-1996 contract is involved."

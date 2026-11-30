@@ -1,0 +1,16 @@
+```yaml
+verdict: "NARROW"
+findings:
+  - kind: "NARROW"
+    situation: "A filer withdrew money from the New York 529 account and spent it on college costs that are not qualified higher education expenses, such as travel, or spent it at a school that is not an eligible educational institution, such as some foreign schools. The filer would truthfully answer No because the money was used 'for college', so the tool enters $0 on line 22."
+    irs_text: "ny_it201i p. 8, Line 22: \"A withdrawal from a New York 529 college savings program is considered nonqualified unless it is used: • to pay the qualified higher education expenses of the designated beneficiary at an eligible educational institution as defined in Education Law § 695-b(5)\""
+    why: "The New York text excuses only qualified higher education expenses paid to an eligible educational institution. The question excuses anything spent 'for college', which is broader. Withdrawals for non-qualified college costs or ineligible schools need the Line 22 worksheet but would get a No answer."
+  - kind: "WIDE"
+    situation: "Before July 4, 2025, a filer paid tuition from the New York 529 account to a vocational or trade school that is an eligible educational institution. Following the help text, the filer would answer Yes, even though the withdrawal is qualified and the tool's $0 is correct."
+    irs_text: "ny_it201i p. 8, Line 22: \"to pay the qualified higher education expenses of the designated beneficiary at an eligible educational institution as defined in Education Law § 695-b(5)\"; \"to pay the qualified postsecondary credentialing expenses ... on or after July 4, 2025\""
+    why: "The help says 'Career training is No only if paid from July 4, 2025', so a filer who thinks of trade-school tuition as career training rather than 'college' would answer Yes. In fact, tuition at an eligible postsecondary institution is a qualified higher education expense on any date."
+  - kind: "UNCLEAR"
+    situation: "A filer, or a filer and spouse on a joint return, owns more than one New York 529 account, and the nonqualified withdrawal came from an account other than the one the filer has in mind."
+    irs_text: "ny_it201i p. 8, Line 22: \"Did you make a nonqualified withdrawal during 2025 from an account established under New York’s 529 college savings program?\"; worksheet line 1 \"from your accounts\""
+    why: "The question asks about 'that New York 529 account' in the singular. A filer with several accounts could read it as asking about only one of them, while the New York text covers a withdrawal from any of the filer's accounts."
+```

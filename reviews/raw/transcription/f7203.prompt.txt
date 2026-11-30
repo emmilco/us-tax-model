@@ -1,0 +1,1424 @@
+You are producing an independent transcription of the IRS worksheet or form below into a
+formal data model, working ONLY from the IRS text provided here. Do not rely on memory of the tax law
+or of any software; if the text does not say it, do not encode it.
+
+# Data model (from the project specification)
+
+### 4.1 Values and types
+
+| Type | Representation |
+|---|---|
+| `Dollars` | Integer cents, signed |
+| `NonNegDollars` | `Dollars` known to be zero or more |
+| `Rate` | Pair of integers, numerator and denominator |
+| `Count` | Non-negative integer |
+| `Bool` | True or false |
+| `Enum` | A named finite set, such as filing status or Form 8949 box |
+| `Date` | Calendar date, for holding period only. Reserved: not in `schema/data.schema.json` and used by no line; a sale's holding period is answered as its short- or long-term box (`sales.box`) |
+
+Every value also has a completeness state: unknown, placeholder, or known. A return can be produced only when every reachable line is known.
+
+### 4.2 Atoms
+
+| Atom | Meaning |
+|---|---|
+| `input` | A value the taxpayer supplies, tied to a source document box or an interview question |
+| `copy` | The value of another line, on this or another form |
+| `param` | A year-pinned constant, optionally keyed by filing status |
+| `sum` | Add a list of lines: all money, or all `Count` lines (a `Count`) |
+| `subtract` | Signed subtraction |
+| `subtract_floor0` | Subtract; if zero or less, zero |
+| `smaller_of`, `larger_of` | Minimum or maximum of two lines |
+| `multiply_rate` | Amount times a rate, half-up to the cent, or rounded once to a stated unit |
+| `multiply_count` | Amount times a whole number (a `Count` line) |
+| `prorate` | Amount times (part ÷ whole), the ratio rounded half-up to stated decimal places and kept between 0 and 1 |
+| `percent_floor` | A whole-number percentage of part over whole, decimals dropped, with a cap (cap + 1 above it) |
+| `round` | Round to a stated unit by a stated rule |
+| `table_lookup` | Banded lookup in a pinned table |
+| `keyed_lookup` | The entry of a pinned table (a rate, an amount, a count or an enum value) for a tuple of enum or count keys |
+| `rate_lookup` | The rate of a pinned table of "over / but not over" bands of a money key, optionally by filing status |
+| `bracket_schedule` | Tax from a rate schedule |
+| `sum_over` | Total of one column over a collection, with an optional filter |
+| `test` | A comparison yielding `Bool`, with `all`, `any`, `not` |
+| `choose` | Guarded alternatives; the guards must be exhaustive and disjoint; the alternatives are money, `Bool` or enum values, all of one type (one enum) |
+| `opaque` | A named host-language function with its own citation and tests |
+
+There are no user-defined functions, loops, local variables, strings or recursion. Adding an atom requires a written justification, a rendering template, a Lean definition and its lemmas. The vocabulary is cross-checked against the IRS Fact Graph operator list before it is frozen.
+
+**Additions after the freeze.** `multiply_count` (Stage 10). Justification: the Simplified Method Worksheet (Form 1040 instructions, lines 5a and 5b, line 5) says "Multiply line 4 by the number of months for which this year's payments were made"; the multiplier is a whole number the filer supplies, which `multiply_rate` cannot express because its rate is a year parameter. The atom multiplies cents by a non-negative integer, exactly, with no rounding. Rendering template: "Multiply ⟨amount⟩ by the number on ⟨count⟩." Lean definition `multiplyCount` (`lean/TaxFormalization/Atoms.lean`) with lemmas for non-negativity, monotonicity in each argument, a zero count and repeated addition (`multiplyCount_succ`), in `Lemmas.lean`. The owner approved the addition over restricting the worksheet to twelve-month years. `prorate` (Stage 11). Justification: the Student Loan Interest Deduction Worksheet (Form 1040 instructions, Schedule 1, line 21) says at line 7 "Divide line 6 by $15,000 ($30,000 if married filing jointly). Enter the result as a decimal (rounded to at least three places). If the result is 1.000 or more, enter 1.000" and at line 8 "Multiply line 1 by line 7"; dividing one amount by another is not expressible with `multiply_rate`, whose rate is a year parameter. The atom takes an amount, a part (a money line), a whole (a money operand) and a number of places; the ratio is rounded half-up to that many places (three, the reading recorded as `amb.2025.sli_ratio_places`) and kept between 0 and 1, and the product is rounded half-up to the cent as `multiply_rate` is. Rendering template: "Divide ⟨part⟩ by ⟨whole⟩, rounded to ⟨places⟩ decimal places; if the result is 1 or more, use 1 (and 0 if it is less than 0). Multiply ⟨amount⟩ by the result." Lean definition `prorate` (`lean/TaxFormalization/Atoms.lean`) with lemmas for non-negativity, never exceeding the amount, monotonicity in the amount and the part, and antitonicity in the whole, in `Lemmas.lean`. The owner approved the addition over refusing the phase-out range. `keyed_lookup` (Stage 14). Justification: Form 4562 and Pub. 946 compute depreciation from printed tables keyed by facts that are not income: the MACRS percentage tables (i4562 column (g), "Multiply column (c) by the applicable rate from the appropriate table"; Pub. 946 Appendix A) by recovery period, convention or quarter and year of recovery; the limits for passenger automobiles (i4562 Tables 1 to 4) by date placed in service and number of tax years in service; and the class lives and recovery periods (Pub. 946 Appendix B) by asset class. `table_lookup` bands a money key and returns money, and `multiply_rate` takes its rate from a year parameter, so none of these can be expressed without spelling each table out as hundreds of guarded parameters. The atom returns the entry of the row whose keys equal the key lines' values, or unknown when no row has them; the checker requires distinct key tuples, keys and entries of the declared types, and rates between 0 and 1. Rendering template: "Find the entry in ⟨table⟩ for ⟨key⟩ ⟨line⟩ and ...". Lean definition `keyedLookup` (`lean/TaxFormalization/Atoms.lean`) with lemmas that a found entry is a row of the table with those keys, that there is none exactly when no row has them, that with distinct keys every row's entry is found, and that a table of rates between 0 and 1 yields one (`Lemmas.lean`). `multiply_rate` accepts a Rate line as its rate. The owner approved the addition over spelling the tables out and over narrowing the depreciation scope. `rate_lookup` (Stage 15). Justification: Form 8880 line 9 says "Enter the applicable decimal amount from the table below", a table of "Over... But not over..." bands of line 8 by filing status, and Form 2441 line 8 says "Enter on line 8 the decimal amount shown below that applies to the amount on line 7", a table of "Over / But not over" bands with one column; both results are rates. `table_lookup` returns money from bands of the form [at least, less than), `keyed_lookup` keys only on enum or count values, and a `choose` returns money, so the rates could only be reached by spelling each table out as guarded parameters and one product per band. The atom's table stores the bands as printed: each band has "over" and "but not over" bounds and one rate per column (filing-status columns as for `table_lookup`, or one column). The checker requires the bands to be contiguous with increasing bounds, the first open below and the last open above, every filing status in exactly one column, every rate between 0 and 1, and the line declared `Rate`. The atom returns the rate of the first band whose upper bound is at least the key, which with those bands is the one with over < key ≤ but not over. Rendering template: "Find the rate in ⟨table⟩ for the band (over, but not over) that holds ⟨key⟩, in the column for the filing status (⟨status⟩)." Lean definition `rateBand` (`lean/TaxFormalization/Atoms.lean`) with lemmas that a found rate is that of a band holding the key, that every earlier band ends below the key, that a table with a band open above gives every key a rate, that a table of rates between 0 and 1 yields one, and that the band reached is monotone in the key (`Lemmas.lean`). Mutation testing shifts each band's upper bound by $1 and each band's rates by one point. The owner chose the atom over letting a `choose` return a rate and over spelling the tables out.
+
+**Additions for Stage 18 (owner's decision D2, 2026-10-28).** Three, each needed by Form 8962 and nothing else
+expressing it. (a) `percent_floor` (part, whole, cap): Form 8962 Worksheet 2 (i8962 p. 9) says "Enter 401 here and on
+line 5 of Form 8962" when household income is more than four times the poverty line, and otherwise "Divide the amount
+on line 1 above by the amount on line 2 above. Do not round; instead, multiply this number by 100 (to express it as a
+percentage) and then drop any numbers after the decimal point"; no atom divides money by money to a whole number. The
+result, a `Count`, is cap + 1 when 100 × part > cap × whole, otherwise floor(100 × part ÷ whole), not below zero; the
+whole must be positive (the line is unknown otherwise). Rendering template: "If ⟨part⟩ is more than ⟨cap⟩% of ⟨whole⟩,
+enter ⟨cap + 1⟩. Otherwise divide ⟨part⟩ by ⟨whole⟩, multiply by 100 and drop any numbers after the decimal point."
+Lean definition `percentFloor` with lemmas that it is not negative, at most cap + 1, the largest whole number p with
+p × whole ≤ 100 × part below the cap, and monotone in the part. (b) `sum` over `Count` lines: Form 8962 line 1, tax
+family size, adds the people on the return and the dependents claimed, two counts; mixing money and counts is a checker
+error. (c) `multiply_rate` with an optional `unit` (positive whole cents): Form 8962 line 8a, "Multiply line 3 by line
+7. Round to nearest whole dollar amount", is one rounding of the exact product; rounding to the cent and then to the
+dollar differs on about 0.5% of household incomes (the premise map's verification, E2). With `unit` the exact product
+is rounded half-up once to a multiple of the unit. Rendering template: "Multiply ⟨amount⟩ by ⟨rate⟩, rounded to the
+nearest multiple of ⟨unit⟩ (half up)." Lean definition `multiplyRateToUnit` with lemmas that the result is a multiple
+of the unit and is monotone in the amount.
+
+### 4.3 Lines
+
+Each line of a form or worksheet is one record:
+
+| Field | Content |
+|---|---|
+| `id` | Stable identifier that survives renumbering between years |
+| `printed` | The line number or letter as printed in this revision |
+| `label` | The IRS wording for the line |
+| `type` | One of the types in 4.1 |
+| `expr` | One atom application |
+| `cite` | Citation (section 5) |
+| `ambiguity` | Optional reference into the ambiguity register |
+| `display` | Optional: why a line no other line reads is kept (it is shown on the values sheet) |
+| `shown_when` | Optional, on a printed line: a `Bool` line of the same document; the values sheet shows the line only when it is true, for a per-entry line the form reports for some entries only (a Form 4562 asset's line 14 only for 2025 property that is not listed). The value is computed either way. |
+
+A form definition is a list of lines in printed order, plus the form's identity, tax year and revision.
+
+An id carries no year. This holds for the ids of documents, lines, parameters, enums and tables alike: an id that names a year would have to be renamed, with everything keyed to it, each time a tax year is adopted. The ids that carry a year today are listed in `tools/year_ids.json`, each with what its year means; they are renamed when the next tax year is adopted, and the list only shrinks. `tools/check_year_ids.py` (in check-all) refuses any other id that carries a year and states what counts as one. The rule does not cover an ambiguity id (`amb.<year>.<slug>`), whose year is the edition of the register that recorded the entry, or an enum value: a calendar year that is a fact, such as the year a property was placed in service, is a value, not part of an id.
+
+
+
+Expression grammar (YAML). Exactly one atom per line. Operands written as a line reference
+(a string id of a line in this worksheet or another form), a constant ({const: 0} for money cents,
+{const: n, type: Count} for a nonnegative whole-number count, {const: true}, {const: "single"}),
+or a parameter ({param: name}). An untyped numeric constant is money cents, never a Count.
+When comparing a Count line with a numeric threshold, mark the constant with type: Count.
+Constants belong only in operand positions. A copy source or choose branch must be a line id
+or a definition instance, not a constant/parameter object. Use op: param to define a constant helper
+from the supplied parameter catalog. choose returns money; it does not select Count, Bool or Enum values.
+Every test position (all/any entries, not, a choose guard or sum_over.where) requires a nested
+test object. A bare Bool line id is an operand, not a test: wrap it as
+{op: test, eq: [<Bool line id>, {const: true}]} (or compare with false).
+sum adds money lines only; use sum_over for Count entry fields. A sum_over at return level may
+read a root collection. Within a collection entry it may read only that entry's child collection;
+it cannot sum another root collection. Use a published return-level aggregate where the IRS calls
+for that aggregate. NonNegDollars declarations must be proved nonnegative by the expression types;
+copying a Dollars input does not prove that property. Do not silently change a required result type.
+subtract accepts money and always produces Dollars; it cannot subtract Counts. To work with
+month counts, multiply the money amount by each count separately and subtract those money lines.
+larger_of proves NonNegDollars only when every operand is already nonnegative in this checker;
+use subtract_floor0 against zero when an IRS zero floor must establish a nonnegative result.
+
+  {op: input, source: "<the box or question this value comes from>"}
+  {op: copy, from: <ref>}                      # <ref> is a line id string, or for a parameterised
+                                               # worksheet {def: tax_on_amount, bind: {amount: <ref>, status: <ref>}, line: tax}
+  {op: param, ref: <parameter name>}
+  {op: sum, of: [<ref>, ...]}
+  {op: subtract, from: <ref>, take: <operand>}
+  {op: subtract_floor0, from: <ref>, take: <operand>}     # if zero or less, enter -0-
+  {op: smaller_of, of: [<ref>, <ref>]}
+  {op: larger_of, of: [<ref>, <ref>]}
+  {op: multiply_rate, amount: <ref>, rate: {param: name}, unit: <integer cents>}  # rate is a parameter; unit optional: the exact product rounded once, half-up, to that unit (100 = to the dollar); without it, half-up to the cent
+  {op: multiply_count, amount: <ref>, count: <ref>}         # an amount times a whole number (a Count line), e.g. a monthly amount times months
+  {op: prorate, amount: <ref>, part: <ref>, whole: <operand>, places: <int>}  # amount times (part / whole), the ratio rounded half-up to <places> decimal places and kept between 0 and 1
+  {op: percent_floor, part: <ref>, whole: <operand>, cap: <int>}  # a whole-number percentage: cap + 1 when part is more than cap% of whole, else 100 x part / whole with the decimals dropped (not below 0)
+  {op: keyed_lookup, table: <table id>, keys: [<ref>, ...]}  # the entry of a printed table (a rate, an amount, a number or a category) found by the values of the key lines, in the table's key order
+  {op: rate_lookup, table: <table id>, key: <ref>, status: <ref>}  # the rate of a printed "Over / But not over" table for the amount on the key line; status (the filing status line) only when the table has filing-status columns
+  {op: round, of: <ref>, unit: <integer cents>, rule: half_up | up | down}  # e.g. up to the next $1,000: unit 100000, rule up
+  {op: table_lookup, table: tax_table, key: <ref>, status: <ref>}
+  {op: sum_over, collection: <collection id>, field: <line id within the entry>, where: <test>}  # where optional
+  {op: test, eq: [<operand>, <operand>]}        # also ne, lt, le, gt, ge; or {op: test, all: [<test>, ...]},
+                                               # {op: test, any: [...]}, {op: test, not: <test>}
+  {op: choose, alternatives: [{guard: <test>, then: <ref>}, ...]}   # guards exhaustive and disjoint
+
+A line may also carry `refuses: [<id>, ...]`, a list of Bool inputs or lines: when any of them is true
+the tool stops at this line and names the form the filer needs instead of computing it. The tool
+supports only part of what some lines cover; the screening inputs listed below stand for the
+situations it does not compute. Where the IRS text of a line covers such a situation, encode only the
+case the tool computes and list the screening input under `refuses`, instead of adding inputs for the
+unsupported amounts or writing the unsupported case as a zero.
+
+For a consistency check on supplied figures, a refusal entry may instead be
+{when: <Bool line id>, when_known: true}. A known true check still refuses, a refused gate
+still propagates its refusal, and a known false check permits the expression. An unknown
+consistency check is recorded as unperformed and does not block an independently determined
+amount or request its missing figures. The expression must still determine its value;
+this never fills an absent input with zero or false. Use ordinary refusal ids for eligibility
+and scope questions that must be answered. Infer any consistency check from the source;
+the project supplies no placement or formula.
+
+Money is integer cents. Rates are parameters. There are no loops, strings, functions or arithmetic
+beyond these atoms; a line that needs more than one atom is written as several lines, the extra ones
+being helper lines (printed: "(helper)") with ids of your own choosing.
+
+Exact JSON Schema for one expression (YAML must parse to this structure):
+{"$schema":"https://json-schema.org/draft/2020-12/schema","$defs":{"expr":{"oneOf":[{"type":"object","required":["op","source"],"additionalProperties":false,"properties":{"op":{"const":"input"},"source":{"type":"string","minLength":1}}},{"type":"object","required":["op","from"],"additionalProperties":false,"properties":{"op":{"const":"copy"},"from":{"$ref":"#/$defs/lineRef"}}},{"type":"object","required":["op","ref"],"additionalProperties":false,"properties":{"op":{"const":"param"},"ref":{"type":"string","minLength":1}}},{"type":"object","required":["op","of"],"additionalProperties":false,"properties":{"op":{"const":"sum"},"of":{"type":"array","minItems":2,"items":{"type":"string"}}}},{"type":"object","required":["op","from","take"],"additionalProperties":false,"properties":{"op":{"const":"subtract"},"from":{"type":"string"},"take":{"$ref":"#/$defs/operand"}}},{"type":"object","required":["op","from","take"],"additionalProperties":false,"properties":{"op":{"const":"subtract_floor0"},"from":{"type":"string"},"take":{"$ref":"#/$defs/operand"}}},{"type":"object","required":["op","of"],"additionalProperties":false,"properties":{"op":{"const":"smaller_of"},"of":{"type":"array","minItems":2,"maxItems":2,"items":{"type":"string"}}}},{"type":"object","required":["op","of"],"additionalProperties":false,"properties":{"op":{"const":"larger_of"},"of":{"type":"array","minItems":2,"maxItems":2,"items":{"type":"string"}}}},{"type":"object","required":["op","amount","rate"],"additionalProperties":false,"properties":{"op":{"const":"multiply_rate"},"amount":{"type":"string"},"rate":{"$ref":"#/$defs/operand"},"unit":{"type":"integer","minimum":1}}},{"type":"object","required":["op","table","key","status"],"additionalProperties":false,"properties":{"op":{"const":"table_lookup"},"table":{"type":"string"},"key":{"type":"string"},"status":{"type":"string"}}},{"type":"object","required":["op","of","unit","rule"],"additionalProperties":false,"properties":{"op":{"const":"round"},"of":{"type":"string"},"unit":{"type":"integer","minimum":1},"rule":{"type":"string","enum":["half_up","up","down"]}}},{"type":"object","required":["op","collection","field"],"additionalProperties":false,"properties":{"op":{"const":"sum_over"},"collection":{"type":"string"},"field":{"type":"string"},"where":{"$ref":"#/$defs/test"}}},{"type":"object","required":["op","alternatives"],"additionalProperties":false,"properties":{"op":{"const":"choose"},"alternatives":{"type":"array","minItems":1,"items":{"type":"object","required":["guard","then"],"additionalProperties":false,"properties":{"guard":{"$ref":"#/$defs/test"},"then":{"$ref":"#/$defs/lineRef"}}}}}},{"$ref":"#/$defs/test"},{"type":"object","required":["op","amount","count"],"additionalProperties":false,"properties":{"op":{"const":"multiply_count"},"amount":{"type":"string"},"count":{"type":"string"}}},{"type":"object","required":["op","amount","part","whole","places"],"additionalProperties":false,"properties":{"op":{"const":"prorate"},"amount":{"type":"string"},"part":{"type":"string"},"whole":{"$ref":"#/$defs/operand"},"places":{"type":"integer","minimum":0,"maximum":9}}},{"type":"object","required":["op","part","whole","cap"],"additionalProperties":false,"properties":{"op":{"const":"percent_floor"},"part":{"type":"string"},"whole":{"$ref":"#/$defs/operand"},"cap":{"type":"integer","minimum":1}}},{"type":"object","required":["op","table","keys"],"additionalProperties":false,"properties":{"op":{"const":"keyed_lookup"},"table":{"type":"string"},"keys":{"type":"array","minItems":1,"items":{"type":"string"}}}},{"type":"object","required":["op","table","key"],"additionalProperties":false,"properties":{"op":{"const":"rate_lookup"},"table":{"type":"string"},"key":{"type":"string"},"status":{"type":"string"}}}]},"operand":{"oneOf":[{"type":"string","minLength":1},{"type":"object","required":["const"],"additionalProperties":false,"properties":{"const":{"type":["integer","string","boolean"]},"type":{"const":"Count"}}},{"type":"object","required":["param"],"additionalProperties":false,"properties":{"param":{"type":"string","minLength":1}}}]},"test":{"oneOf":[{"type":"object","required":["op","eq"],"additionalProperties":false,"properties":{"op":{"const":"test"},"eq":{"$ref":"#/$defs/testPair"}}},{"type":"object","required":["op","ne"],"additionalProperties":false,"properties":{"op":{"const":"test"},"ne":{"$ref":"#/$defs/testPair"}}},{"type":"object","required":["op","lt"],"additionalProperties":false,"properties":{"op":{"const":"test"},"lt":{"$ref":"#/$defs/testPair"}}},{"type":"object","required":["op","le"],"additionalProperties":false,"properties":{"op":{"const":"test"},"le":{"$ref":"#/$defs/testPair"}}},{"type":"object","required":["op","gt"],"additionalProperties":false,"properties":{"op":{"const":"test"},"gt":{"$ref":"#/$defs/testPair"}}},{"type":"object","required":["op","ge"],"additionalProperties":false,"properties":{"op":{"const":"test"},"ge":{"$ref":"#/$defs/testPair"}}},{"type":"object","required":["op","all"],"additionalProperties":false,"properties":{"op":{"const":"test"},"all":{"type":"array","minItems":1,"items":{"$ref":"#/$defs/test"}}}},{"type":"object","required":["op","any"],"additionalProperties":false,"properties":{"op":{"const":"test"},"any":{"type":"array","minItems":1,"items":{"$ref":"#/$defs/test"}}}},{"type":"object","required":["op","not"],"additionalProperties":false,"properties":{"op":{"const":"test"},"not":{"$ref":"#/$defs/test"}}}]},"testPair":{"type":"array","items":{"$ref":"#/$defs/operand"},"minItems":2,"maxItems":2},"lineRef":{"oneOf":[{"type":"string","minLength":1},{"type":"object","required":["def","bind","line"],"additionalProperties":false,"properties":{"def":{"type":"string","minLength":1},"bind":{"type":"object","additionalProperties":{"$ref":"#/$defs/operand"}},"line":{"type":"string","minLength":1}}}]}},"$ref":"#/$defs/expr"}
+
+# The worksheet to transcribe
+
+Form id: f7203
+Title: Form 7203, S Corporation Shareholder Stock and Debt Basis Limitations (Parts I and III), one per S corporation
+Tax year: 2025
+
+Transcribe these printed lines in this order, using each exact id shown (shared definitions
+may use bare ids such as line13; do not add a form prefix to those ids):
+  - printed '3a' (id f7203.l3a; type NonNegDollars)
+  - printed '3b' (id f7203.l3b; type NonNegDollars)
+  - printed '3c' (id f7203.l3c; type NonNegDollars)
+  - printed '3d' (id f7203.l3d; type NonNegDollars)
+  - printed '3e' (id f7203.l3e; type NonNegDollars)
+  - printed '3f' (id f7203.l3f; type NonNegDollars)
+  - printed '3g' (id f7203.l3g; type NonNegDollars)
+  - printed '3h' (id f7203.l3h; type NonNegDollars)
+  - printed '3i' (id f7203.l3i; type NonNegDollars)
+  - printed '3j' (id f7203.l3j; type NonNegDollars)
+  - printed '3k' (id f7203.l3k; type NonNegDollars)
+  - printed '3l' (id f7203.l3l; type NonNegDollars)
+  - printed '3m' (id f7203.l3m; type NonNegDollars)
+  - printed '4' (id f7203.line4; type NonNegDollars)
+  - printed '5' (id f7203.line5; type NonNegDollars)
+  - printed '6' (id f7203.line6; type NonNegDollars)
+  - printed '7' (id f7203.line7; type NonNegDollars)
+  - printed '8a' (id f7203.l8a; type NonNegDollars)
+  - printed '8b' (id f7203.l8b; type NonNegDollars)
+  - printed '8c' (id f7203.l8c; type NonNegDollars)
+  - printed '9' (id f7203.line9; type NonNegDollars)
+  - printed '10' (id f7203.line10; type NonNegDollars)
+  - printed '35 (a)' (id f7203.a35; type NonNegDollars)
+  - printed '36 (a)' (id f7203.a36; type NonNegDollars)
+  - printed '37 (a)' (id f7203.a37; type NonNegDollars)
+  - printed '38 (a)' (id f7203.a38; type NonNegDollars)
+  - printed '47 (a)' (id f7203.a47; type NonNegDollars)
+  - printed '35 (c)' (id f7203.c35; type NonNegDollars)
+  - printed '36 (c)' (id f7203.c36; type NonNegDollars)
+  - printed '37 (c)' (id f7203.c37; type NonNegDollars)
+  - printed '38 (c)' (id f7203.c38; type NonNegDollars)
+  - printed '47 (c)' (id f7203.c47; type NonNegDollars)
+  - printed '11' (id f7203.line11; type NonNegDollars)
+  - printed '12' (id f7203.line12; type NonNegDollars)
+  - printed '13' (id f7203.line13; type NonNegDollars)
+  - printed '14' (id f7203.line14; type NonNegDollars)
+  - printed '15' (id f7203.line15; type NonNegDollars)
+  - printed '35 (e)' (id f7203.e35; type NonNegDollars)
+  - printed '36 (e)' (id f7203.e36; type NonNegDollars)
+  - printed '37 (e)' (id f7203.e37; type NonNegDollars)
+  - printed '38 (e)' (id f7203.e38; type NonNegDollars)
+  - printed '47 (e)' (id f7203.e47; type NonNegDollars)
+
+The following result interfaces are required by other forms. If one is already a printed line
+listed above, supply it once with that exact id and its printed marker. Otherwise supply a helper
+with this exact id (printed "(helper)"). These names are not instructions for how to compute them.
+Infer their meaning from the IRS pages; if the pages do not determine it, say so in a note rather
+than guessing. Project-written labels and expressions are deliberately omitted:
+  - id f7203.one (Count)
+
+These input lines already exist and must be referenced by these exact ids (do not redefine them):
+  - f7203.election (printed 'E', type Bool): Have you elected to reduce your basis in this corporation by losses before nondeductible expenses (the election of Regulations section 1.1367-1(g))?
+  - f7203.loans (printed 'Part II', type Bool): Have you lent money to this corporation that it had not fully repaid at the start of 2025, or did you lend it money in 2025? Item I of the K-1 shows such loans.
+  - f7203.line1 (printed '1', type NonNegDollars): What was your basis in this corporation's stock at the start of 2025? It is line 15 of your 2024 Form 7203.
+  - f7203.line2 (printed '2', type NonNegDollars): In 2025, how much did you put into this corporation as money or property, or pay for more of its shares? Do not count loans. Enter 0 if none.
+
+This is a CLOSED input interface: do not introduce any new `op: input` line, even if the full IRS
+form has additional boxes. Sources excluded by the screening questions are outside this slice;
+their form lines must be represented within that declared scope, not by inventing extra inputs.
+If the supplied text/interface does not determine a requested result, record that limitation in
+a note rather than adding an unprovided input. Derive computed questions from the named interfaces.
+
+Year parameters you may reference with {param: name} (values shown for recognition; cents or integer pairs):
+  - age.birth_year_latest (Count): 2025
+  - age.birth_year_earliest (Count): 1900
+  - age.cut_65 (Count): 1961
+  - age.turning_65 (Count): 1960
+  - age.cut_25 (Count): 2001
+  - age.cut_24 (Count): 2002
+  - age.cut_19 (Count): 2007
+  - age.cut_18 (Count): 2008
+  - age.cut_16 (Count): 2010
+  - age.cut_50 (Count): 1976
+  - age.cut_55 (Count): 1971
+  - age.cut_60 (Count): 1966
+  - age.cut_64 (Count): 1962
+  - age.cut_73 (Count): 1953
+  - ordinary.table_boundary (Dollars): 10000000
+  - qdcg.zero_rate_ceiling (Dollars): {'single': 4835000, 'mfs': 4835000, 'mfj': 9670000, 'qss': 9670000, 'hoh': 6475000}
+  - qdcg.fifteen_rate_ceiling (Dollars): {'single': 53340000, 'mfs': 30000000, 'mfj': 60005000, 'qss': 60005000, 'hoh': 56670000}
+  - qdcg.rate_15 (Rate): {'num': 15, 'den': 100}
+  - qdcg.rate_20 (Rate): {'num': 20, 'den': 100}
+  - amt.exemption (Dollars): {'single': 8810000, 'hoh': 8810000, 'mfj': 13700000, 'qss': 13700000, 'mfs': 6850000}
+  - amt.phaseout_start (Dollars): {'single': 62635000, 'hoh': 62635000, 'mfj': 125270000, 'qss': 125270000, 'mfs': 62635000}
+  - amt.rate_25 (Rate): {'num': 25, 'den': 100}
+  - amt.mfs_addback_start (Dollars): 90035000
+  - amt.mfs_addback_max (Dollars): 6850000
+  - amt.bracket (Dollars): {'single': 23910000, 'hoh': 23910000, 'mfj': 23910000, 'qss': 23910000, 'mfs': 11955000}
+  - amt.bracket_subtract (Dollars): {'single': 478200, 'hoh': 478200, 'mfj': 478200, 'qss': 478200, 'mfs': 239100}
+  - amt.rate_26 (Rate): {'num': 26, 'den': 100}
+  - amt.rate_28 (Rate): {'num': 28, 'den': 100}
+  - tcw.single.b1.upper (Dollars): 10335000
+  - tcw.single.b1.rate (Rate): {'num': 22, 'den': 100}
+  - tcw.single.b1.subtract (Dollars): 508600
+  - tcw.single.b2.upper (Dollars): 19730000
+  - tcw.single.b2.rate (Rate): {'num': 24, 'den': 100}
+  - tcw.single.b2.subtract (Dollars): 715300
+  - tcw.single.b3.upper (Dollars): 25052500
+  - tcw.single.b3.rate (Rate): {'num': 32, 'den': 100}
+  - tcw.single.b3.subtract (Dollars): 2293700
+  - tcw.single.b4.upper (Dollars): 62635000
+  - tcw.single.b4.rate (Rate): {'num': 35, 'den': 100}
+  - tcw.single.b4.subtract (Dollars): 3045275
+  - tcw.single.b5.rate (Rate): {'num': 37, 'den': 100}
+  - tcw.single.b5.subtract (Dollars): 4297975
+  - tcw.mfj.b1.upper (Dollars): 20670000
+  - tcw.mfj.b1.rate (Rate): {'num': 22, 'den': 100}
+  - tcw.mfj.b1.subtract (Dollars): 1017200
+  - tcw.mfj.b2.upper (Dollars): 39460000
+  - tcw.mfj.b2.rate (Rate): {'num': 24, 'den': 100}
+  - tcw.mfj.b2.subtract (Dollars): 1430600
+  - tcw.mfj.b3.upper (Dollars): 50105000
+  - tcw.mfj.b3.rate (Rate): {'num': 32, 'den': 100}
+  - tcw.mfj.b3.subtract (Dollars): 4587400
+  - tcw.mfj.b4.upper (Dollars): 75160000
+  - tcw.mfj.b4.rate (Rate): {'num': 35, 'den': 100}
+  - tcw.mfj.b4.subtract (Dollars): 6090550
+  - tcw.mfj.b5.rate (Rate): {'num': 37, 'den': 100}
+  - tcw.mfj.b5.subtract (Dollars): 7593750
+  - tcw.mfs.b1.upper (Dollars): 10335000
+  - tcw.mfs.b1.rate (Rate): {'num': 22, 'den': 100}
+  - tcw.mfs.b1.subtract (Dollars): 508600
+  - tcw.mfs.b2.upper (Dollars): 19730000
+  - tcw.mfs.b2.rate (Rate): {'num': 24, 'den': 100}
+  - tcw.mfs.b2.subtract (Dollars): 715300
+  - tcw.mfs.b3.upper (Dollars): 25052500
+  - tcw.mfs.b3.rate (Rate): {'num': 32, 'den': 100}
+  - tcw.mfs.b3.subtract (Dollars): 2293700
+  - tcw.mfs.b4.upper (Dollars): 37580000
+  - tcw.mfs.b4.rate (Rate): {'num': 35, 'den': 100}
+  - tcw.mfs.b4.subtract (Dollars): 3045275
+  - tcw.mfs.b5.rate (Rate): {'num': 37, 'den': 100}
+  - tcw.mfs.b5.subtract (Dollars): 3796875
+  - tcw.hoh.b1.upper (Dollars): 10335000
+  - tcw.hoh.b1.rate (Rate): {'num': 22, 'den': 100}
+  - tcw.hoh.b1.subtract (Dollars): 682500
+  - tcw.hoh.b2.upper (Dollars): 19730000
+  - tcw.hoh.b2.rate (Rate): {'num': 24, 'den': 100}
+  - tcw.hoh.b2.subtract (Dollars): 889200
+  - tcw.hoh.b3.upper (Dollars): 25050000
+  - tcw.hoh.b3.rate (Rate): {'num': 32, 'den': 100}
+  - tcw.hoh.b3.subtract (Dollars): 2467600
+  - tcw.hoh.b4.upper (Dollars): 62635000
+  - tcw.hoh.b4.rate (Rate): {'num': 35, 'den': 100}
+  - tcw.hoh.b4.subtract (Dollars): 3219100
+  - tcw.hoh.b5.rate (Rate): {'num': 37, 'den': 100}
+  - tcw.hoh.b5.subtract (Dollars): 4471800
+  - ss.base (NonNegDollars): 17610000
+  - ss.limit (NonNegDollars): 1091820
+  - ctc.per_child (NonNegDollars): 220000
+  - odc.per_dependent (NonNegDollars): 50000
+  - ctc.threshold (NonNegDollars): {'single': 20000000, 'mfs': 20000000, 'hoh': 20000000, 'qss': 20000000, 'mfj': 40000000}
+  - ctc.phaseout_rate (Rate): {'num': 5, 'den': 100}
+  - household.no (Bool): False
+  - s3.no (Bool): False
+  - s8812.no (Bool): False
+  - actc.per_child (NonNegDollars): 170000
+  - actc.earned_floor (NonNegDollars): 250000
+  - eic.limit0.other (NonNegDollars): 1910400
+  - eic.limit0.joint (NonNegDollars): 2621400
+  - eic.limit1.other (NonNegDollars): 5043400
+  - eic.limit1.joint (NonNegDollars): 5755400
+  - eic.limit2.other (NonNegDollars): 5731000
+  - eic.limit2.joint (NonNegDollars): 6443000
+  - eic.limit3.other (NonNegDollars): 6155500
+  - eic.limit3.joint (NonNegDollars): 6867500
+  - eic.investment_limit (NonNegDollars): 1195000
+  - eic.ws_threshold0.other (NonNegDollars): 1062000
+  - eic.ws_threshold0.joint (NonNegDollars): 1773000
+  - eic.ws_threshold1.other (NonNegDollars): 2335000
+  - eic.ws_threshold1.joint (NonNegDollars): 3047000
+  - eic.table_start (NonNegDollars): 100
+  - eic.earned_amount0 (NonNegDollars): 849000
+  - eic.maximum0 (NonNegDollars): 64900
+  - eic.earned_amount1 (NonNegDollars): 1273000
+  - eic.maximum1 (NonNegDollars): 432800
+  - eic.earned_amount2 (NonNegDollars): 1788000
+  - eic.maximum2 (NonNegDollars): 715200
+  - eic.earned_amount3 (NonNegDollars): 1788000
+  - eic.maximum3 (NonNegDollars): 804600
+  - smw.table1_360 (Rate): {'num': 1, 'den': 360}
+  - smw.table1_310 (Rate): {'num': 1, 'den': 310}
+  - smw.table1_260 (Rate): {'num': 1, 'den': 260}
+  - smw.table1_210 (Rate): {'num': 1, 'den': 210}
+  - smw.table1_160 (Rate): {'num': 1, 'den': 160}
+  - smw.table2_410 (Rate): {'num': 1, 'den': 410}
+  - smw.table2_360 (Rate): {'num': 1, 'den': 360}
+  - smw.table2_310 (Rate): {'num': 1, 'den': 310}
+  - smw.table2_260 (Rate): {'num': 1, 'den': 260}
+  - smw.table2_210 (Rate): {'num': 1, 'den': 210}
+  - ssb.base_single (NonNegDollars): 2500000
+  - ssb.base_joint (NonNegDollars): 3200000
+  - ssb.adjust_single (NonNegDollars): 900000
+  - ssb.adjust_joint (NonNegDollars): 1200000
+  - ssb.half (Rate): {'num': 1, 'den': 2}
+  - ssb.rate85 (Rate): {'num': 85, 'den': 100}
+  - actc.rate (Rate): {'num': 15, 'den': 100}
+  - actc.three_children (NonNegDollars): 510000
+  - qc.age_limit (Count): 19
+  - qc.student_age_limit (Count): 24
+  - ctc.age_limit (Count): 17
+  - qr.gross_income_limit (NonNegDollars): 520000
+  - dc.limit_one (NonNegDollars): 300000
+  - dc.limit_two (NonNegDollars): 600000
+  - dc.persons_two (Count): 2
+  - dc.exclusion_max (NonNegDollars): 500000
+  - dc.child_age (Count): 13
+  - dc.providers_listed (Count): 3
+  - dc.one (Count): 1
+  - dependent.one (Count): 1
+  - person.one (Count): 1
+  - ss.one (Count): 1
+  - ss.zero (NonNegDollars): 0
+  - sales.zero (NonNegDollars): 0
+  - div.no (Bool): False
+  - sb.no (Bool): False
+  - sb.foreign_no (Bool): False
+  - sales.detail (Enum(sales_route)): detail
+  - sales.one (Count): 1
+  - sd.loss_limit (Dollars): {'single': -300000, 'mfj': -300000, 'mfs': -150000, 'hoh': -300000, 'qss': -300000}
+  - ptc.repay_200 (NonNegDollars): {'single': 37500, 'mfj': 75000, 'mfs': 75000, 'hoh': 75000, 'qss': 75000}
+  - ptc.repay_300 (NonNegDollars): {'single': 97500, 'mfj': 195000, 'mfs': 195000, 'hoh': 195000, 'qss': 195000}
+  - ptc.repay_400 (NonNegDollars): {'single': 162500, 'mfj': 325000, 'mfs': 325000, 'hoh': 325000, 'qss': 325000}
+  - ptc.months (Count): 12
+  - f5329.early_rate (Rate): {'num': 10, 'den': 100}
+  - f5329.simple_rate (Rate): {'num': 25, 'den': 100}
+  - f5329.excess_rate (Rate): {'num': 6, 'den': 100}
+  - f5329.cap_first_home (NonNegDollars): 1000000
+  - f5329.cap_birth (NonNegDollars): 500000
+  - f5329.cap_abuse (NonNegDollars): 1030000
+  - f5329.cap_emergency (NonNegDollars): 100000
+  - edu.no (Bool): False
+  - edu.magi_limit (NonNegDollars): {'single': 9000000, 'mfj': 18000000, 'mfs': 9000000, 'hoh': 9000000, 'qss': 9000000}
+  - edu.phaseout_range (NonNegDollars): {'single': 1000000, 'mfj': 2000000, 'mfs': 1000000, 'hoh': 1000000, 'qss': 1000000}
+  - aoc.expense_cap (NonNegDollars): 400000
+  - aoc.full_band (NonNegDollars): 200000
+  - aoc.second_rate (Rate): {'num': 25, 'den': 100}
+  - aoc.refundable_rate (Rate): {'num': 40, 'den': 100}
+  - llc.expense_cap (NonNegDollars): 1000000
+  - llc.rate (Rate): {'num': 20, 'den': 100}
+  - ptc.twelfth (Rate): {'num': 1, 'den': 12}
+  - clcw.prior_limit_mfs (NonNegDollars): 150000
+  - clcw.prior_limit (NonNegDollars): 300000
+  - sdtw.ordinary_ceiling (NonNegDollars): {'single': 19730000, 'mfs': 19730000, 'hoh': 19730000, 'mfj': 39460000, 'qss': 39460000}
+  - sdtw.rate15 (Rate): {'num': 15, 'den': 100}
+  - sdtw.rate20 (Rate): {'num': 20, 'den': 100}
+  - sdtw.rate25 (Rate): {'num': 25, 'den': 100}
+  - sdtw.rate28 (Rate): {'num': 28, 'den': 100}
+  - medicare.threshold (NonNegDollars): {'single': 20000000, 'hoh': 20000000, 'qss': 20000000, 'mfj': 25000000, 'mfs': 12500000}
+  - hsa.additional_rate (Rate): {'num': 20, 'den': 100}
+  - medicare.additional_rate (Rate): {'num': 9, 'den': 1000}
+  - medicare.regular_rate (Rate): {'num': 145, 'den': 10000}
+  - sa.medical_rate (Rate): {'num': 75, 'den': 1000}
+  - sa.salt_base (NonNegDollars): 4000000
+  - sa.salt_floor (NonNegDollars): 1000000
+  - sa.salt_threshold (NonNegDollars): {'single': 50000000, 'hoh': 50000000, 'qss': 50000000, 'mfj': 50000000, 'mfs': 25000000}
+  - sa.salt_rate (Rate): {'num': 3, 'den': 10}
+  - sa.half (Rate): {'num': 1, 'den': 2}
+  - sa.standard_base (NonNegDollars): {'single': 1575000, 'mfs': 1575000, 'mfj': 3150000, 'qss': 3150000, 'hoh': 2362500}
+  - sa.standard_extra (NonNegDollars): {'single': 200000, 'hoh': 200000, 'mfs': 160000, 'mfj': 160000, 'qss': 160000}
+  - sa.no (Bool): False
+  - f4952.no (Bool): False
+  - niit.threshold (NonNegDollars): {'single': 20000000, 'hoh': 20000000, 'mfs': 12500000, 'mfj': 25000000, 'qss': 25000000}
+  - niit.rate (Rate): {'num': 38, 'den': 1000}
+  - qbi.threshold (NonNegDollars): {'single': 19730000, 'hoh': 19730000, 'mfs': 19730000, 'qss': 19730000, 'mfj': 39460000}
+  - qbi.rate (Rate): {'num': 1, 'den': 5}
+  - ftc.limit (NonNegDollars): {'single': 30000, 'hoh': 30000, 'qss': 30000, 'mfs': 30000, 'mfj': 60000}
+  - ftc.no (Bool): False
+  - s1.educator_max (NonNegDollars): 30000
+  - refund.std_single (NonNegDollars): 1460000
+  - refund.std_joint (NonNegDollars): 2920000
+  - refund.std_hoh (NonNegDollars): 2190000
+  - refund.box_married (NonNegDollars): 155000
+  - refund.box_unmarried (NonNegDollars): 195000
+  - sli.max (NonNegDollars): 250000
+  - sli.base_other (NonNegDollars): 8500000
+  - sli.base_joint (NonNegDollars): 17000000
+  - sli.divisor_other (NonNegDollars): 1500000
+  - sli.divisor_joint (NonNegDollars): 3000000
+  - hsa.no_last_month (Bool): False
+  - hsa.no (Bool): False
+  - hsa.yes (Bool): True
+  - hsa.cov_self_only (Enum(hsa_year_coverage)): self_only
+  - hsa.cov_family (Enum(hsa_year_coverage)): family
+  - hsa.cov_changed (Enum(hsa_year_coverage)): changed
+  - hsa.year_self_only (Enum(hsa_coverage)): self_only
+  - hsa.year_family (Enum(hsa_coverage)): family
+  - hsa.inh_spouse_earlier (Enum(hsa_inherited)): spouse_earlier
+  - hsa.year_same (Bool): True
+  - hsa.year_counts_hold (Bool): False
+  - hsa.self_only (NonNegDollars): 430000
+  - hsa.self_only_55 (NonNegDollars): 530000
+  - hsa.family (NonNegDollars): 855000
+  - hsa.family_55 (NonNegDollars): 955000
+  - hsa.year_months (Count): 12
+  - hsa.no_months (Count): 0
+  - hsa.two (Count): 2
+  - hsa.half (Rate): {'num': 1, 'den': 2}
+  - hsa.additional (NonNegDollars): 100000
+  - hsa.twelfth (Rate): {'num': 1, 'den': 12}
+  - s1a.tips_max (NonNegDollars): 2500000
+  - s1a.base_other (NonNegDollars): 15000000
+  - s1a.base_joint (NonNegDollars): 30000000
+  - s1a.hundred_per_thousand (Rate): {'num': 1, 'den': 10}
+  - s1a.ot_max_other (NonNegDollars): 1250000
+  - s1a.ot_max_joint (NonNegDollars): 2500000
+  - s1a.ot_third (Rate): {'num': 1, 'den': 3}
+  - s1a.ot_half (Rate): {'num': 1, 'den': 2}
+  - s1a.ot_quarter (Rate): {'num': 1, 'den': 4}
+  - s1a.car_max (NonNegDollars): 1000000
+  - s1a.car_base_other (NonNegDollars): 10000000
+  - s1a.car_base_joint (NonNegDollars): 20000000
+  - s1a.two_hundred_per_thousand (Rate): {'num': 1, 'den': 5}
+  - s1a.senior_amount (NonNegDollars): 600000
+  - s1a.senior_base_other (NonNegDollars): 7500000
+  - s1a.senior_base_joint (NonNegDollars): 15000000
+  - s1a.senior_rate (Rate): {'num': 6, 'den': 100}
+  - sc.one (Count): 1
+  - sc.meals_rate (Rate): {'num': 50, 'den': 100}
+  - sc.meals_rate_dot (Rate): {'num': 80, 'den': 100}
+  - sc.ho_rate (NonNegDollars): 500
+  - sc.ho_max_sqft (Count): 300
+  - sc.one_cent (NonNegDollars): 1
+  - sc.hundred_cents (NonNegDollars): 100
+  - sc.fifty_cents (NonNegDollars): 50
+  - sc.bonus_rate_40 (Rate): {'num': 40, 'den': 100}
+  - sc.conv_hy (Enum(macrs_convention)): hy
+  - sc.period_y5 (Enum(macrs_period)): y5
+  - sc.mileage_rate (NonNegDollars): 70
+  - sc.count5 (Count): 5
+  - sc.count2 (Count): 2
+  - sc.year1 (Count): 1
+  - sc.year2 (Count): 2
+  - sc.year3 (Count): 3
+  - sc.year4 (Count): 4
+  - sc.year5 (Count): 5
+  - sc.year6 (Count): 6
+  - s179.max (NonNegDollars): 250000000
+  - s179.mfs_share (Rate): {'num': 50, 'den': 100}
+  - s179.threshold (NonNegDollars): 400000000
+  - s179.suv_limit (NonNegDollars): 3130000
+  - se.rate_9235 (Rate): {'num': 9235, 'den': 10000}
+  - se.floor (NonNegDollars): 40000
+  - se.wage_base (NonNegDollars): 17610000
+  - se.rate_124 (Rate): {'num': 124, 'den': 1000}
+  - se.rate_029 (Rate): {'num': 29, 'den': 1000}
+  - se.rate_50 (Rate): {'num': 50, 'den': 100}
+  - ret.comp_limit (NonNegDollars): 35000000
+  - ret.sep_dollar_limit (NonNegDollars): 7000000
+  - ret.catchup_under50 (Enum(catchup_age)): under50
+  - ret.catchup_age50 (Enum(catchup_age)): age50
+  - ret.catchup_age60_63 (Enum(catchup_age)): age60_63
+  - ret.simple_limit (NonNegDollars): 1650000
+  - ret.match_rate (Rate): {'num': 3, 'den': 100}
+  - ret.nonelective_rate (Rate): {'num': 2, 'den': 100}
+  - s1.ebl_threshold (NonNegDollars): {'single': 31300000, 'mfj': 62600000, 'mfs': 31300000, 'hoh': 31300000, 'qss': 31300000}
+  - f5695.rce_rate (Rate): {'num': 30, 'den': 100}
+  - f5695.eehi_rate (Rate): {'num': 30, 'den': 100}
+  - f5695.insulation_max (NonNegDollars): 120000
+  - f5695.door_max (NonNegDollars): 25000
+  - f5695.doors_max (NonNegDollars): 50000
+  - f5695.windows_max (NonNegDollars): 60000
+  - f5695.item_max (NonNegDollars): 60000
+  - f5695.audit_max (NonNegDollars): 15000
+  - f5695.annual_max (NonNegDollars): 120000
+  - f5695.heat_pump_max (NonNegDollars): 200000
+  - savers.cap (NonNegDollars): 200000
+  - savers.no_credit (Bool): False
+  - savers.agi_limit (Dollars): {'single': 3950000, 'mfs': 3950000, 'qss': 3950000, 'hoh': 5925000, 'mfj': 7900000}
+  - ira.limit (NonNegDollars): 700000
+  - ira.limit_50 (NonNegDollars): 800000
+  - ira.line2 (NonNegDollars): {'single': 8900000, 'hoh': 8900000, 'mfs': 1000000, 'mfj': 14600000, 'qss': 14600000}
+  - ira.line2_not_covered (NonNegDollars): 24600000
+  - ira.full_narrow (NonNegDollars): 1000000
+  - ira.full_joint (NonNegDollars): 2000000
+  - ira.rate_70 (Rate): {'num': 70, 'den': 100}
+  - ira.rate_80 (Rate): {'num': 80, 'den': 100}
+  - ira.rate_35 (Rate): {'num': 35, 'den': 100}
+  - ira.rate_40 (Rate): {'num': 40, 'den': 100}
+  - ira.min (NonNegDollars): 20000
+  - ira.kbh_none (NonNegDollars): 1400000
+  - ira.kbh_one (NonNegDollars): 1500000
+  - ira.kbh_both (NonNegDollars): 1600000
+
+Only names in that year-parameter list may be used with `op: param` or a parameter operand.
+An id listed below as a line or result interface is not a parameter; copy that line by its string id.
+
+A parameter whose value is a dictionary keyed by filing status automatically selects the current
+return's filing status and returns the amount of the declared type. Read it with `op: param` (or
+as a parameter operand); do not invent a table named after the parameter. For a constant-valued
+line use a declared parameter of the matching type (for example a zero-valued money parameter).
+`expr: {const: 0}` is an operand, not a line expression; every line expression needs an `op`.
+
+Available table interfaces (ids, ordered argument types and result types only; no table cells):
+  - auto_limit: keyed_lookup; keys in order [placed: Enum(placed_year), year: Count]; result NonNegDollars; title 'Maximum depreciation deduction for passenger automobiles placed in service 2019 to 2025 (Pub. 946)'
+  - auto_limit_first_nobonus: keyed_lookup; keys in order [placed: Enum(placed_year)]; result NonNegDollars; title 'First-year limit for passenger automobiles without the special depreciation allowance (Pub. 946, footnotes 1 to 6)'
+  - class_lives: keyed_lookup; keys in order [asset_class: Enum(asset_class)]; result Enum(macrs_period); title 'GDS recovery period by asset class (Pub. 946, Appendix B, Tables B-1 and B-2)'
+  - dc_rate: rate_lookup; key: money; omit status; result Rate; title 'Child and dependent care credit decimal amount (Form 2441, line 8)'
+  - eic_0: table_lookup; key: money; status: Enum(filing_status); result NonNegDollars; title '2025 Earned Income Credit (EIC) Table — no qualifying children'
+  - eic_1: table_lookup; key: money; status: Enum(filing_status); result NonNegDollars; title '2025 Earned Income Credit (EIC) Table — one qualifying child'
+  - eic_2: table_lookup; key: money; status: Enum(filing_status); result NonNegDollars; title '2025 Earned Income Credit (EIC) Table — two qualifying children'
+  - eic_3: table_lookup; key: money; status: Enum(filing_status); result NonNegDollars; title '2025 Earned Income Credit (EIC) Table — three or more qualifying children'
+  - ltc_limit: keyed_lookup; keys in order [age: Enum(ltc_age)]; result NonNegDollars; title 'Qualified long-term care premium limit by age (Form 7206, line 2(b))'
+  - macrs_gds: keyed_lookup; keys in order [period: Enum(macrs_period), convention: Enum(macrs_convention), year: Count]; result Rate; title 'MACRS percentage tables, General Depreciation System (Pub. 946, Tables A-1 to A-5 and A-8 to A-12)'
+  - macrs_last_year: keyed_lookup; keys in order [period: Enum(macrs_period)]; result Count; title 'Last year of recovery of each GDS recovery period (Pub. 946, Tables A-1 to A-5 and A-8 to A-12)'
+  - ptc_applicable_figure: keyed_lookup; keys in order [percent: Count]; result Rate; title 'Applicable figure (Form 8962 instructions, Table 2)'
+  - ptc_poverty_line: keyed_lookup; keys in order [table: Enum(ptc_fpl_table), size: Count]; result NonNegDollars; title 'Federal poverty line (Form 8962 instructions, Tables 1-1 to 1-3)'
+  - quarter_convention: keyed_lookup; keys in order [quarter: Enum(quarter)]; result Enum(macrs_convention); title 'Mid-quarter convention by quarter placed in service'
+  - recovery_year: keyed_lookup; keys in order [placed: Enum(placed_year)]; result Count; title 'Year of recovery in 2025, by year placed in service'
+  - savers_rate: rate_lookup; key: money; status: Enum(filing_status); result Rate; title "Saver's credit decimal amount (Form 8880, line 9)"
+  - simple_catchup: keyed_lookup; keys in order [age: Enum(catchup_age)]; result NonNegDollars; title 'SIMPLE IRA catch-up contribution limit, 2025 (Pub. 560, chapter 3)'
+  - tax_table: table_lookup; key: money; status: Enum(filing_status); result NonNegDollars; title '2025 Tax Table'
+Use only these table ids. Infer which table applies from the IRS pages; the catalog does not
+tell you which result should use a lookup. If no supplied table supports an instruction, note
+that limitation instead of inventing a table or a new operation.
+
+If the IRS says to STOP because no tax or credit applies, carry that condition to the requested
+tax/credit/deduction result as zero; do not continue the arithmetic past that STOP or leave its
+effect only in a note. If the instruction instead says to STOP and use an earlier amount, return
+that amount. Derive the stopping condition from the archived text; none is supplied by the project.
+
+Enumerations and their only permitted values (compare with {const: "value"}):
+  - Enum(ptc_fpl_table): "contiguous", "alaska", "hawaii"
+  - Enum(sales_box): "A", "B", "C", "D", "E", "F", "G", "H", "I", "J", "K", "L"
+  - Enum(sales_route): "detail", "aggregate"
+  - Enum(sales_code): "none", "B", "W", "BW", "other"
+  - Enum(person_role): "taxpayer", "spouse"
+  - Enum(filing_status): "single", "mfj", "mfs", "hoh", "qss"
+  - Enum(hsa_allocation): "equal", "agreed"
+  - Enum(hsa_coverage): "none", "self_only", "family"
+  - Enum(hsa_year_coverage): "self_only", "family", "changed"
+  - Enum(hsa_inherited): "spouse_earlier", "other_earlier", "other"
+  - Enum(retirement_account): "traditional_ira", "roth_ira", "plan"
+  - Enum(early_exception): "none", "e01", "e02", "e03", "e04", "e05", "e06", "e07", "e08", "e09", "e10", "e11", "e12", "e13", "e14", "e15", "e16", "e17", "e18", "e19", "e20", "e21", "e22", "e23"
+  - Enum(retirement_code): "normal_7", "death_4", "early_exception_2", "direct_rollover_G", "qualified_roth_Q", "early_1", "simple_S", "disability_3", "other"
+  - Enum(dependent_relationship): "child", "sibling", "sibling_descendant", "parent", "parent_relative", "in_law", "household_member", "other"
+  - Enum(dependent_support_view): "under_half", "over_half", "unsure"
+  - Enum(dc_tin_kind): "tin", "tax_exempt", "lafcp", "see_statement", "employer"
+  - Enum(other_income_kind): "rtaa", "kickbacks", "insurance_dividends", "recovery", "corrective_distribution", "charitable_recapture", "disaster_relief", "education_distribution", "other"
+  - Enum(overtime_method): "employer_reported", "premium", "total_time_and_half", "premium_double", "total_double", "other"
+  - Enum(carloan_kind): "original", "refinanced", "death"
+  - Enum(macrs_period): "y3", "y5", "y7", "y10", "y15", "y20", "y15sl", "outside"
+  - Enum(macrs_convention): "hy", "mq1", "mq2", "mq3", "mq4"
+  - Enum(placed_year): "y2005", "y2006", "y2007", "y2008", "y2009", "y2010", "y2011", "y2012", "y2013", "y2014", "y2015", "y2016", "y2017", "y2018", "y2019", "y2020", "y2021", "y2022", "y2023", "y2024", "y2025"
+  - Enum(asset_class): "c00_11", "c00_12", "c00_13", "c00_21", "c00_22", "c00_23", "c00_241", "c00_242", "c00_25", "c00_26", "c00_27", "c00_28", "c00_3", "c00_4", "c01_1", "c01_11", "c01_21", "c01_221", "c01_222", "c01_223", "c01_224", "c01_225", "c01_23", "c01_24", "c01_3", "c01_4", "c10_0", "c13_0", "c13_1", "c13_2", "c13_3", "c15_0", "c20_1", "c20_2", "c20_3", "c20_4", "c20_5", "c21_0", "c22_1", "c22_2", "c22_3", "c22_4", "c22_5", "c23_0", "c24_1", "c24_2", "c24_3", "c24_4", "c26_1", "c26_2", "c27_0", "c28_0", "c30_1", "c30_11", "c30_2", "c30_21", "c31_0", "c32_1", "c32_11", "c32_2", "c32_3", "c33_2", "c33_21", "c33_3", "c33_4", "c34_0", "c34_01", "c35_0", "c36_0", "c36_1", "c37_11", "c37_12", "c37_2", "c37_31", "c37_32", "c37_33", "c37_41", "c37_42", "c39_0", "c40_1", "c40_2", "c40_3", "c40_4", "c40_51", "c40_52", "c40_53", "c40_54", "c41_0", "c42_0", "c44_0", "c45_0", "c45_1", "c46_0", "c48_11", "c48_12", "c48_121", "c48_13", "c48_14", "c48_2", "c48_31", "c48_32", "c48_33", "c48_34", "c48_35", "c48_36", "c48_37", "c48_38", "c48_39", "c48_41", "c48_42", "c48_43", "c48_44", "c48_45", "c49_11", "c49_12", "c49_121", "c49_13", "c49_14", "c49_15", "c49_21", "c49_221", "c49_222", "c49_223", "c49_23", "c49_24", "c49_25", "c49_3", "c49_4", "c49_5", "c50_0", "c51_0", "c57_0", "c57_1", "c79_0", "c80_0", "cA_personal", "cA_1245real", "cB_qte", "cC_research", "cDEF_energy", "cqip"
+  - Enum(quarter): "q1", "q2", "q3", "q4"
+  - Enum(bonus_choice): "full", "forty", "none"
+  - Enum(vehicle_method): "standard", "actual"
+  - Enum(retire_plan): "none", "sep", "simple"
+  - Enum(catchup_age): "under50", "age50", "age60_63"
+  - Enum(simple_formula): "match", "nonelective"
+  - Enum(ltc_age): "to40", "to50", "to60", "to70", "over70"
+
+Keyed collections (Form W-2s, payers, sales, gifts): a total over entries is written
+{op: sum_over, collection: <id>, field: <entry field id>, where: <test over entry fields>}; a nested
+collection is summed within each parent entry, and the parent's per-entry totals summed again:
+  - collection `f7203` nested in each `k1s` entry — one entry per Form 7203, S Corporation Shareholder Stock and Debt Basis Limitations ; entry fields: f7203.election (form f7203; printed 'E'; type Bool): input Have you elected to reduce your basis in this corporation by losses before nondeductible expenses (the election of Regulations section 1.1367-1(g))?; f7203.loans (form f7203; printed 'Part II'; type Bool): input Have you lent money to this corporation that it had not fully repaid at the start of 2025, or did you lend it money in 2025? Item I of the K-1 shows such loans.; f7203.line1 (form f7203; printed '1'; type NonNegDollars): input What was your basis in this corporation's stock at the start of 2025? It is line 15 of your 2024 Form 7203.; f7203.line2 (form f7203; printed '2'; type NonNegDollars): input In 2025, how much did you put into this corporation as money or property, or pay for more of its shares? Do not count loans. Enter 0 if none.
+  - collection `k1s` nested in each `person` entry — one entry per Schedule K-1 (Form 1120-S), Shareholder's Share of Income, Deductions,; entry fields: k1s.zero (form k1s; printed '(helper)'; type NonNegDollars); k1s.no (form k1s; printed '(helper)'; type Bool); k1s.multi (form k1s; printed '18, 19'; type Bool): input Is box 18 or box 19 of this Schedule K-1 checked (the corporation has more than one activity)?; k1s.disposed (form k1s; printed '(screen)'; type Bool): input In 2025, did you sell, give away or otherwise dispose of any of your shares in this corporation, or did it buy any back from you?; k1s.box1_any (form k1s; printed '1'; type Bool): input Does box 1 of this Schedule K-1 (ordinary business income or loss) show an amount?; k1s.box2_any (form k1s; printed '2'; type Bool): input Does box 2 of this Schedule K-1 (net rental real estate income or loss) show an amount?; k1s.box3_any (form k1s; printed '3'; type Bool): input Does box 3 of this Schedule K-1 (other net rental income or loss) show an amount?; k1s.box4_any (form k1s; printed '4'; type Bool): input Does box 4 of this Schedule K-1 (interest income) show an amount?; k1s.box5_any (form k1s; printed '5a'; type Bool): input Does box 5a of this Schedule K-1 (ordinary dividends) show an amount?; k1s.box1 (form k1s; printed '1'; type Dollars): input What amount is in box 1 (ordinary business income or loss)? Enter a loss as a negative number.; k1s.box1_if_any (form k1s; printed '(gate)'; type Dollars); k1s.box2 (form k1s; printed '2'; type Dollars): input What amount is in box 2 (net rental real estate income or loss)? Enter a loss as a negative number.; k1s.box2_if_any (form k1s; printed '(gate)'; type Dollars); k1s.box3 (form k1s; printed '3'; type Dollars): input What amount is in box 3 (other net rental income or loss)? Enter a loss as a negative number.; k1s.box3_if_any (form k1s; printed '(gate)'; type Dollars); k1s.box4 (form k1s; printed '4'; type NonNegDollars): input What amount is in box 4 (interest income)?; k1s.box4_if_any (form k1s; printed '(gate)'; type NonNegDollars); k1s.box5a (form k1s; printed '5a'; type NonNegDollars): input What amount is in box 5a (ordinary dividends)?; k1s.box5a_if_any (form k1s; printed '(gate)'; type NonNegDollars); k1s.box5b (form k1s; printed '5b'; type NonNegDollars): input What amount is in box 5b (qualified dividends)? Enter 0 if it is empty.; k1s.box5b_if_any (form k1s; printed '(gate)'; type NonNegDollars); k1s.box6 (form k1s; printed '6'; type Bool): input Does box 6 of this Schedule K-1 (royalties) show an amount?; k1s.box7_any (form k1s; printed '7'; type Bool): input Does box 7 of this Schedule K-1 (net short-term capital gain or loss) show an amount?; k1s.box8_any (form k1s; printed '8a'; type Bool): input Does box 8a, 8b or 8c of this Schedule K-1 (long-term capital gain or loss) show an amount?; k1s.box9 (form k1s; printed '9'; type Bool): input Does box 9 of this Schedule K-1 (net section 1231 gain or loss) show an amount?; k1s.box10 (form k1s; printed '10'; type Bool): input Does box 10 of this Schedule K-1 (other income or loss) show an amount?; k1s.box11_12 (form k1s; printed '11, 12'; type Bool): input Does box 11 (section 179 deduction) or box 12 (other deductions) of this Schedule K-1 show an amount?; k1s.box7 (form k1s; printed '7'; type Dollars): input What amount is in box 7 (net short-term capital gain or loss)? Enter a loss as a negative number.; k1s.box7_if_any (form k1s; printed '(gate)'; type Dollars); k1s.box8a (form k1s; printed '8a'; type Dollars): input What amount is in box 8a (net long-term capital gain or loss)? Enter a loss as a negative number, and 0 if it is empty.; k1s.box8a_if_any (form k1s; printed '(gate)'; type Dollars); k1s.box8b (form k1s; printed '8b'; type Dollars): input What amount is in box 8b (collectibles (28%) gain or loss)? Enter a loss as a negative number, and 0 if it is empty.; k1s.box8b_if_any (form k1s; printed '(gate)'; type Dollars); k1s.box8c (form k1s; printed '8c'; type NonNegDollars): input What amount is in box 8c (unrecaptured section 1250 gain)? Enter 0 if it is empty.; k1s.box8c_if_any (form k1s; printed '(gate)'; type NonNegDollars); k1s.box8_stmt (form k1s; printed '(screen)'; type Bool): input Does box 8c say STMT, or point to an attached statement, instead of showing only an amount?; k1s.box8_stmt_if_any (form k1s; printed '(gate)'; type Bool); k1s.box13o_any (form k1s; printed '13 O'; type Bool): input Does box 13 of this Schedule K-1 show code O (backup withholding)?; k1s.box13_other (form k1s; printed '13'; type Bool): input Does box 13 of this Schedule K-1 (credits) show any code other than O?; k1s.box14 (form k1s; printed '14'; type Bool): input Is box 14 of this Schedule K-1 checked (a Schedule K-3 is attached)?; k1s.box15 (form k1s; printed '15'; type Bool): input Does box 15 of this Schedule K-1 (alternative minimum tax items) show an amount?; k1s.box16_any (form k1s; printed '16'; type Bool): input Does box 16 of this Schedule K-1 (items affecting shareholder basis) show an amount?; k1s.box17_any (form k1s; printed '17'; type Bool): input Does box 17 of this Schedule K-1 (other information) show an amount?; k1s.box13o (form k1s; printed '13 O'; type NonNegDollars): input What amount is shown in box 13 with code O (backup withholding)?; k1s.box13o_if_any (form k1s; printed '(gate)'; type NonNegDollars); k1s.box16a_any (form k1s; printed '16 A'; type Bool): input Does box 16 of this Schedule K-1 show code A (tax-exempt interest income)?; k1s.box16a_any_if_16 (form k1s; printed '(gate)'; type Bool); k1s.box16b_any (form k1s; printed '16 B'; type Bool): input Does box 16 of this Schedule K-1 show code B (other tax-exempt income)?; k1s.box16b_any_if_16 (form k1s; printed '(gate)'; type Bool); k1s.box16c_any (form k1s; printed '16 C'; type Bool): input Does box 16 of this Schedule K-1 show code C (nondeductible expenses)?; k1s.box16c_any_if_16 (form k1s; printed '(gate)'; type Bool); k1s.box16d_any (form k1s; printed '16 D'; type Bool): input Does box 16 of this Schedule K-1 show code D (distributions)?; k1s.box16d_any_if_16 (form k1s; printed '(gate)'; type Bool); k1s.box16ef (form k1s; printed '16 E, F'; type Bool): input Does box 16 of this Schedule K-1 show code E (repayment of loans from you) or code F (foreign taxes paid or accrued)?; k1s.box16ef_if_16 (form k1s; printed '(gate)'; type Bool); k1s.box16a (form k1s; printed '16 A'; type NonNegDollars): input What amount is shown in box 16 with code A (tax-exempt interest income)?; k1s.box16a_if_any (form k1s; printed '(gate)'; type NonNegDollars); k1s.box16b (form k1s; printed '16 B'; type NonNegDollars): input What amount is shown in box 16 with code B (other tax-exempt income)?; k1s.box16b_if_any (form k1s; printed '(gate)'; type NonNegDollars); k1s.box16c (form k1s; printed '16 C'; type NonNegDollars): input What amount is shown in box 16 with code C (nondeductible expenses)?; k1s.box16c_if_any (form k1s; printed '(gate)'; type NonNegDollars); k1s.box16d (form k1s; printed '16 D'; type NonNegDollars): input What amount is shown in box 16 with code D (distributions)?; k1s.box16d_if_any (form k1s; printed '(gate)'; type NonNegDollars); k1s.box17v_any (form k1s; printed '17 V'; type Bool): input Does box 17 of this Schedule K-1 show code V (section 199A information)?; k1s.box17v_any_if_17 (form k1s; printed '(gate)'; type Bool); k1s.box17_other (form k1s; printed '17'; type Bool): input Does box 17 of this Schedule K-1 show any code other than A, B, V or AC?; k1s.box17_other_if_17 (form k1s; printed '(gate)'; type Bool); k1s.qbi_stmt (form k1s; printed '17 V'; type Dollars): input What qualified business income (QBI) or loss does the statement for box 17, code V show? Enter a loss as a negative number.; k1s.qbi_stmt_if_any (form k1s; printed '(gate)'; type Dollars); k1s.v_other (form k1s; printed '17 V'; type Bool): input Does the code V statement also show section 199A (REIT) dividends or qualified PTP income?; k1s.v_other_if_any (form k1s; printed '(gate)'; type Bool); k1s.work (form k1s; printed '(screen)'; type Bool): input In 2025, did you (or, on a joint return, your spouse) work in this corporation's business?; k1s.work_if_b1 (form k1s; printed '(gate)'; type Bool); k1s.hours500 (form k1s; printed '(screen)'; type Bool): input Did you (or, on a joint return, your spouse) work more than 500 hours in it in 2025, counting both of you together?; k1s.hours500_if_work (form k1s; printed '(gate)'; type Bool); k1s.under500 (form k1s; printed '(helper)'; type Bool); k1s.most_hours (form k1s; printed '(screen)'; type Bool): input Did you (or, on a joint return, your spouse) work more than 100 hours in it in 2025, with no one else, employees included, working more?; k1s.most_hours_if_under (form k1s; printed '(gate)'; type Bool); k1s.mp_now (form k1s; printed '(helper)'; type Bool); k1s.past_ask (form k1s; printed '(helper)'; type Bool); k1s.past_years (form k1s; printed '(screen)'; type Bool): input Did you (or, on a joint return, your spouse) take part in running it, for more than 500 hours a year, in at least 5 of the 10 years before 2025 (or any 3 earlier years, if it provides professional services)?; k1s.past_years_if_ask (form k1s; printed '(gate)'; type Bool); k1s.other_ask (form k1s; printed '(helper)'; type Bool); k1s.mp_other (form k1s; printed '(screen)'; type Bool): input Did you do nearly all the work done in it, or work over 100 hours in it and over 500 hours in all such businesses together, or meet another test of material participation?; k1s.mp_other_if_ask (form k1s; printed '(gate)'; type Bool); k1s.material (form k1s; printed '(gate)'; type Bool); k1s.active (form k1s; printed '(screen)'; type Bool): input In 2025, did you (or, on a joint return, your spouse) help make management decisions for its rental real estate, such as approving tenants, rents or repairs?; k1s.active_if_b2 (form k1s; printed '(gate)'; type Bool); k1s.tenth (form k1s; printed '(screen)'; type Bool): input Did you (or, on a joint return, your spouse) own at least a tenth of this corporation's stock, by value, all through 2025?; k1s.tenth_if_active (form k1s; printed '(gate)'; type Bool); k1s.part4 (form k1s; printed '(gate)'; type Bool); k1s.prior_any (form k1s; printed '(screen)'; type Bool): input Was a loss from this corporation held back on your 2024 return by the passive activity rules (Form 8582)?; k1s.basis_carry (form k1s; printed '(screen)'; type Bool): input Was a loss or deduction from this corporation held back on an earlier return because your basis in it was too low?; k1s.risk_carry (form k1s; printed '(screen)'; type Bool): input Was a loss from this corporation held back on an earlier return by the at-risk rules (Form 6198)?; k1s.b1_prior (form k1s; printed '(c)'; type NonNegDollars): input How much of the loss from its box 1 activity was held back on your 2024 Form 8582 (Part VII, column (c))? Enter 0 if none.; k1s.b1_prior_if_any (form k1s; printed '(gate)'; type NonNegDollars); k1s.b2_prior (form k1s; printed '(c)'; type NonNegDollars): input How much of the loss from its box 2 activity was held back on your 2024 Form 8582 (Part VII, column (c))? Enter 0 if none.; k1s.b2_prior_if_any (form k1s; printed '(gate)'; type NonNegDollars); k1s.b3_prior (form k1s; printed '(c)'; type NonNegDollars): input How much of the loss from its box 3 activity was held back on your 2024 Form 8582 (Part VII, column (c))? Enter 0 if none.; k1s.b3_prior_if_any (form k1s; printed '(gate)'; type NonNegDollars); k1s.former_passive (form k1s; printed '(gate)'; type Bool); k1s.gain1 (form k1s; printed '(helper)'; type NonNegDollars); k1s.loss1 (form k1s; printed '(helper)'; type NonNegDollars); k1s.gain2 (form k1s; printed '(helper)'; type NonNegDollars); k1s.loss2 (form k1s; printed '(helper)'; type NonNegDollars); k1s.gain3 (form k1s; printed '(helper)'; type NonNegDollars); k1s.loss3 (form k1s; printed '(helper)'; type NonNegDollars); k1s.gain7 (form k1s; printed '(helper)'; type NonNegDollars); k1s.loss7 (form k1s; printed '(helper)'; type NonNegDollars); k1s.gain8 (form k1s; printed '(helper)'; type NonNegDollars); k1s.loss8 (form k1s; printed '(helper)'; type NonNegDollars); k1s.loss_items (form k1s; printed '(helper)'; type NonNegDollars); k1s.f7203_required (form k1s; printed '(gate)'; type Bool); k1s.allowed1 (form k1s; printed '(helper)'; type NonNegDollars); k1s.allowed2 (form k1s; printed '(helper)'; type NonNegDollars); k1s.allowed3 (form k1s; printed '(helper)'; type NonNegDollars); k1s.basis_carry_out (form k1s; printed '(helper)'; type NonNegDollars); k1s.f7203_n (form k1s; printed '(helper)'; type Count); k1s.not_at_risk (form k1s; printed '(screen)'; type Bool): input Did you pay for your shares, or for loans to the corporation, with money borrowed on terms that protect you from loss, such as a loan you are not personally liable for or one someone guarantees for you?; k1s.has_loss (form k1s; printed '(helper)'; type Bool); k1s.not_at_risk_if_loss (form k1s; printed '(gate)'; type Bool); k1s.ok (form k1s; printed '(gate)'; type Bool); k1s.b1_net (form k1s; printed '(helper)'; type Dollars); k1s.b2_net (form k1s; printed '(helper)'; type Dollars); k1s.b3_net (form k1s; printed '(helper)'; type Dollars); k1s.basis_cut (form k1s; printed '(gate)'; type Bool); k1s.b1_np (form k1s; printed '(helper)'; type Dollars); k1s.b1_passive (form k1s; printed '(helper)'; type Dollars); k1s.col_k (form k1s; printed '28 (k)'; type NonNegDollars); k1s.np_income (form k1s; printed '(helper)'; type NonNegDollars); k1s.np_loss (form k1s; printed '(helper)'; type NonNegDollars); k1s.col_i (form k1s; printed '28 (i)'; type NonNegDollars); k1s.p1_income (form k1s; printed '(helper)'; type NonNegDollars); k1s.p1_loss (form k1s; printed '(helper)'; type NonNegDollars); k1s.p2_income (form k1s; printed '(helper)'; type NonNegDollars); k1s.p2_loss (form k1s; printed '(helper)'; type NonNegDollars); k1s.p3_income (form k1s; printed '(helper)'; type NonNegDollars); k1s.p3_loss (form k1s; printed '(helper)'; type NonNegDollars); k1s.passive_income (form k1s; printed '(helper)'; type NonNegDollars); k1s.col_h (form k1s; printed '28 (h)'; type NonNegDollars); k1s.p4_income_raw (form k1s; printed '(helper)'; type NonNegDollars); k1s.p4_loss_raw (form k1s; printed '(helper)'; type NonNegDollars); k1s.p4_prior_raw (form k1s; printed '(helper)'; type NonNegDollars); k1s.p5_b2_income (form k1s; printed '(helper)'; type NonNegDollars); k1s.p5_b2_loss (form k1s; printed '(helper)'; type NonNegDollars); k1s.p5_b2_prior (form k1s; printed '(helper)'; type NonNegDollars); k1s.p4_income (form k1s; printed '(helper)'; type NonNegDollars); k1s.p4_loss (form k1s; printed '(helper)'; type NonNegDollars); k1s.p4_prior (form k1s; printed '(helper)'; type NonNegDollars); k1s.p5_income_raw (form k1s; printed '(helper)'; type NonNegDollars); k1s.p5_loss_raw (form k1s; printed '(helper)'; type NonNegDollars); k1s.p1_prior_passive (form k1s; printed '(helper)'; type NonNegDollars); k1s.p5_prior_raw (form k1s; printed '(helper)'; type NonNegDollars); k1s.p5_income (form k1s; printed '(helper)'; type NonNegDollars); k1s.p5_loss (form k1s; printed '(helper)'; type NonNegDollars); k1s.p5_prior (form k1s; printed '(helper)'; type NonNegDollars); k1s.int (form k1s; printed '(helper)'; type NonNegDollars); k1s.ord_div (form k1s; printed '(helper)'; type NonNegDollars); k1s.qual_div (form k1s; printed '(helper)'; type NonNegDollars); k1s.st (form k1s; printed '(helper)'; type Dollars); k1s.lt (form k1s; printed '(helper)'; type Dollars); k1s.g28 (form k1s; printed '(helper)'; type Dollars); k1s.u1250 (form k1s; printed '(helper)'; type NonNegDollars); k1s.backup (form k1s; printed '(helper)'; type NonNegDollars); k1s.taxexempt (form k1s; printed '(helper)'; type NonNegDollars); k1s.nonpassive (form k1s; printed '(helper)'; type Dollars); k1s.qbi_cut (form k1s; printed '(gate)'; type Bool); k1s.qbi (form k1s; printed '(helper)'; type Dollars); k1s.one (form k1s; printed '(helper)'; type Count); k1s.sche_any (form k1s; printed '(helper)'; type Bool)
+  - collection `sales` — one entry per Form 8949 and Schedule D — manually classified securities transactions; entry fields: sales.box (form sales; printed '(helper)'; type Enum(sales_box)): input Classification from records: A/B/C short-term (held 1 year or less), D/E/F long-term (held more than 1 year); G–L digital assets. — Inheritances and gifts: (1) Property you inherited is long-term however long you held it, unless the decedent died in 2010 and the executor elected to file Form 8939 (Revenue Procedure 2011-41 then sets the holding period).; (2) If your basis in property you received as a gift is the donor's adjusted basis, your holding period began on the day the donor's did.; (3) If your basis in a gift is its fair market value, the holding period starts the day after the gift. — Counting the holding period: (1) To count the holding period, begin on the day after you acquired the property and include the day you sold it.; (2) A block acquired on different dates is entered as separate transactions for its short-term and long-term parts.; (3) For securities traded on an established market, the holding period begins the day after the trade date you bought them and ends on the trade date you sold them, not the settlement date.; (4) U.S. Treasury notes and bonds bought at auction start the day after the Treasury gives notice of acceptance to successful bidders, and those bought by subscription at a specified yield the day after the subscription is submitted.; (5) For shares bought for you by an automatic investment service, the holding period starts the day after the bank's purchase date; full shares are bought first and fractional shares last, and a share bought over more than one purchase date has a split holding period.; (6) Real property bought under an unconditional contract is held from the day after you received title or took possession and assumed the burdens and privileges of ownership, whichever came first; for real property you repossessed after selling it, include the time you held it before the original sale and after the repossession, but not the time between. — Holding periods carried over or starting on a set date: (1) Stock or securities bought in a wash sale include the holding period of those sold.; (2) New stock from a nontaxable stock dividend or a spin-off, and nontaxable stock rights, include the holding period of the old stock; stock from a taxable stock dividend begins on the date of distribution, stock acquired by exercising stock rights on the date the right was exercised, and property acquired by exercising an option the day after the option was exercised.; (3) Investment property acquired in a nontaxable trade, with a basis figured in whole or in part from the property traded, is held from the day after you acquired the old property.; (4) Property you elected to treat as sold and reacquired on January 1, 2001 (January 2, 2001, for readily tradable stock) is treated as acquired on that date.; (5) Stock received in a demutualization that qualifies as a tax-free reorganization includes the period you held the equity interest in the mutual company. — Bad debts, money market funds, short sales, options and contracts: (1) A nonbusiness bad debt is short-term, and so is a gain or loss under the net asset value (NAV) method for a money market fund.; (2) A short sale is reported in the year it closes.; (3) A gain on closing a short sale is short-term if, on the date of the short sale, you held substantially identical property for 1 year or less, or if you acquired substantially identical property after the short sale but on or before the date you closed it; a loss on a short sale is long-term if, on the date of the short sale, you held substantially identical property for more than 1 year.; (4) The premium you receive for writing an option that is not exercised (or repurchased) is a short-term capital gain unless you are in the business of writing options; an option you bought and did not exercise is treated as sold on the date it expired.; (5) Any capital gain or loss on the sale, exchange or termination of a contract to sell property is short-term however long you held the contract, and a loss on a securities futures contract to sell is treated as a loss on closing a short sale.; sales.route (form sales; printed '(helper)'; type Enum(sales_route)): input Report this transaction in detail on Form 8949 or directly in Schedule D aggregate totals; sales.detail (form sales; printed '(helper)'; type Enum(sales_route)); sales.route_if_chosen (form sales; printed '(gate)'; type Enum(sales_route)); sales.code (form sales; printed '(helper)'; type Enum(sales_code)): input Adjustment codes: none, B, W, BW; choose other for any additional code, such as code E for selling expenses or option premiums that the Form 1099-B (or substitute statement) does not reflect in its proceeds or basis; code D for the sale or retirement of a bond or other debt instrument with accrued market discount (such as an amount in box 1f of Form 1099-B), whose gain is interest income up to that discount even if the bond's interest is tax-exempt; code O for a taxable contingent payment debt instrument (such as one reported with the Ordinary box in box 2 of Form 1099-B checked); code N for a sale on a Form 1099-B, 1099-DA or 1099-S you received as a nominee for the property's actual owner; or code L for a loss on the sale of property you held for personal use, which is not deductible; sales.special (form sales; printed '(helper)'; type Bool): input Does any of the following apply to this sale? — Does this sale involve: (1) collectibles (works of art, rugs, antiques, metals such as gold, silver or platinum bullion, including shares of an exchange-traded fund or trust that holds gold, silver, platinum or other metals, gems, stamps, coins, alcoholic beverages or other tangible property of that kind); (2) qualified small business stock with a section 1202 exclusion; (3) depreciable real property (section 1250 property: generally, real property for which depreciation was allowed or allowable (claimed, or that you could have claimed), such as a home you once rented out or used in part as a home office); (4) an interest in a partnership, S corporation or trust (including S corporation stock) that holds collectibles or section 1250 property directly or through another entity, such as stock of an S corporation that owns art or gold worth more than its cost; (5) a loss on stock held 1 year or less on which you received an extraordinary dividend (one that equals or exceeds 10% of your basis in the stock, 5% for preferred stock) reported as a qualified dividend; (6) a gain from a constructive ownership transaction on a financial asset (an interest in a partnership, S corporation, trust, mutual fund or REIT), such as a forward contract to acquire it — Or does it dispose of an investment in a qualified opportunity fund (QOF), or is any of its gain deferred by an investment in a QOF?; sales.aggregate_eligible (form sales; printed '(helper)'; type Bool): input Confirm all aggregate conditions: basis reported, no broker adjustments, no Ordinary box, no QOF disposition/deferral, no corrections, no collectibles; sales.proceeds (form sales; printed '(helper)'; type NonNegDollars): input Column (d): proceeds per broker report (or the correct proceeds if you received more than the report shows), or, if no report, the net proceeds: gross proceeds minus selling expenses such as broker's fees, commissions and state and local transfer taxes. If you sold (wrote) a call option that was exercised, the premium you received is part of the proceeds of the property sold under the option: a Form 1099-B includes it in the proceeds for a call sold after 2013, and without a report you add it to the net proceeds. Do not add here a premium or selling expense that the broker report does not reflect; that needs code E (choose other among the adjustment codes).; sales.reported_basis (form sales; printed '(helper)'; type NonNegDollars): input Basis shown on broker report; sales.correct_basis (form sales; printed '(helper)'; type NonNegDollars): input Correct adjusted basis from records. — The basis of property you buy is usually its cost, including costs of purchase such as commissions. — Gifts: (1) The basis of property you received as a gift is generally the donor's adjusted basis just before the gift, increased (for a gift after 1976) by the part of any gift tax paid that was for the net increase in value of the gift.; (2) But if the gift's fair market value at the time of the gift was less than the donor's adjusted basis, use, each with the adjustments below: [nested: the donor's adjusted basis if that gives a gain; the fair market value at the time of the gift if that gives a loss; the proceeds if neither does (no gain or loss)]; (3) For property you got in a transfer that is partly a sale and partly a gift, your basis is the larger of the amount you paid and the transferor's adjusted basis at the time of the transfer, plus any gift tax figured as above, but for figuring a loss not more than the property's fair market value at the time of the transfer. — Inherited property: (1) The basis of inherited property is generally its fair market value at the date of death; or its fair market value on the alternate valuation date, or the special-use value of real property used in farming or another closely held business, if the personal representative elected that valuation; or the decedent's adjusted basis in land to the extent of the value excluded from the taxable estate as a qualified conservation easement.; (2) If no Form 706 was filed, or the executor was not required to give you a Schedule A (Form 8971), use the appraised value on the date of death for state inheritance or transmission taxes.; (3) For appreciated property (fair market value more than its adjusted basis on the day it was given) that you or your spouse gave the decedent as a gift during the 1-year period ending on the date of death, your basis is the decedent's adjusted basis immediately before death.; (4) For property you inherited, if a Schedule A (Form 8971) you received shows in Part II, column (f), that the property increased the estate tax liability, start from an initial basis equal to or less than the final estate tax value in Part II, column (h), then adjust it. — Trades, transfers from a spouse, services and the 2001 election: (1) Property you received in a taxable trade has a basis equal to its fair market value at the time of the trade; property from a nontaxable or partly nontaxable trade takes the adjusted basis of the property you gave up, increased by any cash you paid, additional costs and gain recognized, and reduced by any cash or unlike property you received, loss recognized and liability of yours assumed.; (2) Property from your spouse (or former spouse, if the transfer is incident to your divorce) takes your spouse's or former spouse's adjusted basis just before the transfer.; (3) Property received for services has a basis equal to the fair market value you included in income; restricted property received for services, generally its fair market value when it becomes substantially vested; and investment property bought at less than fair market value as payment for services, the price you paid plus the amount you included in income.; (4) If you elected to recognize gain on property held on January 1, 2001, your basis is its closing market price or fair market value, whichever applies, on the date of that deemed sale and reacquisition. — Among the adjustments: (1) add a loss disallowed by the wash sale rules when you bought this stock or security as the replacement (unless the replacement was bought for an IRA or Roth IRA); (2) add payments in lieu of dividends you could not deduct because you closed a short sale by the 45th day (1 year or less for an extraordinary dividend; do not count any period in which you held, had an option to buy, or were obliged to buy substantially identical stock) to the stock used to close it, less any amount you received from the lender as ordinary income for the use of collateral (this offset does not apply to an extraordinary dividend); (3) add to the cost of stock you sold short a payment in lieu of a liquidating or nontaxable stock distribution, or for shares you bought equal to a stock distribution on the borrowed stock (a capital expense); (4) for stock from a compensatory option, add any amount you included in income upon grant or exercise that the reported basis does not reflect; (5) subtract nondividend distributions that were a return of your basis; (6) adjust the basis of each share for any stock splits; (7) add the OID you included in income on a taxable OID debt instrument, or the tax-exempt OID that accrued while you held a tax-exempt one; (8) add market discount you elected to include in income currently; (9) subtract bond premium amortization on a taxable bond whose premium you elected to amortize, and on a tax-exempt bond — If a charitable contribution deduction is allowable for a bargain sale of this property to a charitable organization, allocate your basis between the part sold and the part contributed by their fair market values and enter the part sold. — For identical shares of a mutual fund, or of a dividend reinvestment plan, left with a custodian or agent, you may use the average basis method.; sales.wash_loss (form sales; printed '(helper)'; type NonNegDollars): input Correct nondeductible wash-sale loss; positive cents, including losses not reported by broker, and 0 if no part of the loss is from a wash sale. — Wash sales: (1) A wash sale occurs when you sell or trade stock or securities (including a contract or option to acquire or sell stock or securities) at a loss and, within 30 days before or after the sale, you: [nested: buy substantially identical stock or securities; acquire them in a fully taxable trade; acquire a contract or option to buy them; acquire substantially identical stock or securities for your IRA or Roth IRA; receive substantially identical stock as pay for your work, such as a bonus award of your employer's stock]; (2) It is also a wash sale if your spouse or a corporation you control buys substantially identical stock.; (3) A loss on a short sale is a wash sale if you sell, or enter into another short sale of, substantially identical stock or securities within 30 days before or after the date the short sale is complete.; (4) A short sale is complete when you deliver the property to close it; but if, on the date you entered into it, you owned stock or securities identical to those sold short (or had a contract or option to acquire them) and you later deliver them to close it, it is complete on the date you entered into it.; (5) If you bought more or fewer shares than you sold, the rules apply only to the sold shares matched with shares bought, in the order you bought them.; (6) For a residual interest in a real estate mortgage investment conduit (REMIC), the period is 6 months before or after the sale, and acquiring any residual interest in any REMIC or a comparable interest in a taxable mortgage pool counts. — The rules do not apply: (1) to a loss incurred in the ordinary course of your business as a dealer in stock or securities; (2) to commodity futures contracts or foreign currencies; (3) to a redemption of shares in a floating-NAV money market fund — The loss entered cannot be more than the loss on this sale (column (e) less column (d), after any code B basis correction). Enter blocks of identical stock or securities sold on the same day as separate sales: a wash-sale loss on one block cannot reduce a gain on another.; sales.covered (form sales; printed '(helper)'; type Bool); sales.digital (form sales; printed '(helper)'; type Bool); sales.has_b (form sales; printed '(helper)'; type Bool); sales.has_w (form sales; printed '(helper)'; type Bool); sales.bad_code (form sales; printed '(helper)'; type Bool); sales.bad_aggregate (form sales; printed '(helper)'; type Bool); sales.aggregate_fails (form sales; printed '(helper)'; type Bool); sales.no (form sales; printed '(helper)'; type Bool); sales.one (form sales; printed '(helper)'; type Count); sales.zero (form sales; printed '(helper)'; type NonNegDollars); sales.e (form sales; printed '(e)'; type NonNegDollars); sales.b_difference (form sales; printed '(helper)'; type Dollars); sales.adjust_b (form sales; printed '(helper)'; type Bool); sales.b (form sales; printed '(helper)'; type Dollars); sales.wash_over (form sales; printed '(helper)'; type Dollars); sales.wash_bad (form sales; printed '(gate)'; type Bool); sales.w (form sales; printed '(helper)'; type NonNegDollars); sales.g (form sales; printed '(g)'; type Dollars); sales.before_adjustment (form sales; printed '(helper)'; type Dollars); sales.h (form sales; printed '(h)'; type Dollars)
+
+The computed fields of the document under review are not supplied facts. Define every computed
+helper of this document that you reference in your own reply, even if a familiar name occurs
+elsewhere in the catalog. Fields of another form or collection that the catalog lists are
+referenced by their ids (a collection's fields through sum_over); do not redefine them. Only the
+listed input lines are already provided locally. A foreign collection field cannot be
+used as a return-level refusal gate without an explicitly defined, correctly bound aggregate.
+
+Screening inputs (answered yes, the tool refuses the lines that list them under `refuses`):
+  - clcw.spouse_screen (form clcw; printed '(gate)'; type Bool): input Is either of these true: the 2024 return these figures come from was a joint return, and for 2025 you are not filing a joint return with the same spouse (for example after a divorce, a separation or the death of your spouse in 2024); or, on this 2025 joint return, you and your spouse each filed a separate 2024 return whose Schedule D line 21 showed a loss?
+  - dependent.divorced_rule (form dependent; printed '(helper)'; type Bool): input Does the special rule for children of divorced or separated parents, or parents who lived apart (including parents who never married), apply to this person, for example because a Form 8332 release or a decree lets the noncustodial parent claim the child? Answer yes whether you are the custodial parent who signed the release (or whose decree or agreement lets the other parent claim the child) or the noncustodial parent using it. A release the custodial parent has revoked still applies for 2025 unless written notice of the revocation was given (or reasonable efforts were made to give it) to the noncustodial parent in 2024 or earlier.
+  - dependent.married (form dependent; printed '(helper)'; type Bool): input Was this person married at the end of 2025 (a person legally separated under a decree of divorce or separate maintenance is not married), or is a joint return being filed for 2025 that includes this person (including one filed by this person with a spouse who died during 2025, or by this person's surviving spouse after this person died during 2025)?
+  - dependent.multiple_support (form dependent; printed '(helper)'; type Bool): input Did you and others together provide over half of this person's support for 2025, with no one person providing over half (a multiple support situation), whether you or another contributor claims the person?
+  - eic.died_this_year (form eic; printed '(helper)'; type Bool): input Did your spouse die in 2025, or are you preparing this return for someone who died in 2025?
+  - f2441.plans_differ (form f2441; printed '(gate)'; type Bool): input Were you (or your spouse, if filing jointly) covered in 2025 by two or more dependent care plans that allow different maximum amounts to be excluded?
+  - f2441.prior_year (form f2441; printed '(gate)'; type Bool): input Did you (or, on a joint return, your spouse) pay in 2025 any qualified expenses for care provided in 2024?
+  - f4952.alternative_allocation (form f4952; printed '(helper)'; type Bool): input Elect an alternative allocation of Form 4952 line 4g to qualified dividends instead of capital gains first?
+  - f4952.unsupported (form f4952; printed '(helper)'; type Bool): input Is any of the interest you count as investment interest paid or accrued in 2025 (line 1), or any of your 2024 carryforward, attributable to royalties, a trade or business, a passive activity, tax-exempt income, or an activity for which you aren't at risk (Form 6198); do you (or, on a joint return, your spouse) have any deductible investment expense other than interest (for example depreciation or depletion on assets that produce investment income, or investment expenses on a Schedule K-1); or any other investment income or expense beyond interest, dividends and securities sales?
+  - f5695.business_use (form f5695; printed '(helper)'; type Bool): input Is any item whose cost you are entering on Form 5695 used less than 80% for nonbusiness purposes (that is, is more than 20% of its use for a business, for renting out or for another income-producing purpose)?
+  - f5695.construction_later (form f5695; printed '(helper)'; type Bool): input Are any of the Part I costs (solar, wind, geothermal or battery property) connected with the construction or reconstruction of a home whose original use by you did not begin in 2025 (for example, a home built in 2025 that you first lived in in 2026)?
+  - f5695.joint_occupancy (form f5695; printed '(helper)'; type Bool): input Did you occupy any home for which you enter Part II costs jointly with someone other than your spouse on a joint return (whether or not the other occupant files Form 5695, and whether you paid for the same items or for different ones)? This means your main home and also any other home where you installed qualified energy property, such as a heat pump, water heater, furnace or central air conditioner at a second home or a home you rent; answer Yes if you shared any one of them. (Answer No if you and a neighbor only shared the cost of property benefiting each of your own main homes, and enter only the part of the cost you paid.)
+  - f5695.line7a (form f5695; printed '7a'; type Bool): input Was qualified fuel cell property installed on, or in connection with, your (or, on a joint return, your spouse's) main home located in the United States in 2025? (Answer No if there was none.)
+  - f8889.archer (form f8889; printed '(helper)'; type Bool): input Were any contributions made for 2025 (by you, your employer or anyone else, including those made in 2026 for 2025) to an Archer MSA of yours or of your husband or wife, did you receive a distribution from an Archer MSA in 2025 (including one rolled over into an HSA), or did you acquire an interest in an Archer MSA in 2025 because its account holder died? Form 8889 line 4 takes from Form 8853 the contributions made to your Archer MSAs for 2025, and those made to your husband's or wife's if either of you had family coverage under a high-deductible health plan at any time during 2025; Form 8853 also reports every distribution from an Archer MSA. An Archer MSA into which nothing was put for 2025 and from which nothing was paid in 2025 needs neither.
+  - f8889.excess_withdrawn (form f8889; printed '(helper)'; type Bool): input Did you withdraw from your HSA any excess contributions (yours or your employer's) or the earnings on them, in 2025, or in 2026 by the due date of your 2025 return including extensions, or will you by that date?
+  - f8889.ira_transfer (form f8889; printed '(helper)'; type Bool): input Was a qualified HSA funding distribution made to your HSA in 2025 (a distribution from your traditional IRA or Roth IRA to your HSA in a direct trustee-to-trustee transfer)?
+  - f8889.loan (form f8889; printed '(helper)'; type Bool): input At any time in 2025, did you use any part of any of your HSAs as security for a loan, or engage in a transaction prohibited by section 4975 with any of your HSAs (for example the sale, exchange or leasing of property, the lending of money, or the furnishing of goods, services or facilities between you and the HSA)?
+  - f8889.mistake_repaid (form f8889; printed '(helper)'; type Bool): input Was a distribution from your HSA made by mistake and repaid to the HSA (a mistaken distribution made in 2025, whether already repaid or to be repaid by the date allowed, or one made earlier and repaid in 2025)?
+  - f8889.owner_died (form f8889; printed '(helper)'; type Bool): input Did the account beneficiary of this HSA (the person this Form 8889 is for) die in 2025? This is the case on the final return of a person who died in 2025 and, for that person's Form 8889, on a joint return with the surviving husband or wife. It includes an HSA whose beneficiary is the estate, the value of which at the date of death is included on the final return.
+  - f8960.refund (form f8960; printed '(helper)'; type Bool): input Any recovery or refund in 2025 of an amount deducted on an earlier Form 8960 (for example a state or local income tax refund, or a refund of foreign income tax), even if none of it is taxable on Form 1040?
+  - f8960.unsupported (form f8960; printed '(helper)'; type Bool): input Do you (or, on a joint return, your spouse) have any of the following? — (1) annuity, rental, royalty, business or pass-through income; (2) a CFC or PFIC holding; (3) a section 911 exclusion; (4) a disposition adjustment (Form 8960 line 5b or 5c), for example: [nested: gain on employer securities attributable to net unrealized appreciation (NUA) from a qualified plan; the sale of property held in a trade or business or of an interest in a partnership or S corporation; an adjustment to a capital loss carryforward for losses excluded on those lines in an earlier year]; (5) a gain or loss from surrendering or otherwise disposing of a life insurance contract; (6) a section 1411 net operating loss; (7) section 404(k) dividends on employer securities held in an employee stock ownership plan (ESOP) and paid directly to you (Form 1099-DIV box 1a); (8) excluded savings bond interest (Form 8815); (9) a deductible investment expense other than investment interest or state and local tax; (10) another net investment income adjustment
+  - gift.special (form gift; printed '(helper)'; type Bool): input Does this group need an appraisal or other special treatment: any of the following? — (1) a noncash contribution reaching you through a Schedule K-1; (2) vehicles; (3) pass-through entity interests; (4) intellectual property; (5) inventory; (6) conservation or partial interests; (7) property with restrictions on its use; (8) a clothing or household item over $500 not in good used condition
+  - k1s.basis_carry (form k1s; printed '(screen)'; type Bool): input Was a loss or deduction from this corporation held back on an earlier return because your basis in it was too low?
+  - k1s.box10 (form k1s; printed '10'; type Bool): input Does box 10 of this Schedule K-1 (other income or loss) show an amount?
+  - k1s.box11_12 (form k1s; printed '11, 12'; type Bool): input Does box 11 (section 179 deduction) or box 12 (other deductions) of this Schedule K-1 show an amount?
+  - k1s.box13_other (form k1s; printed '13'; type Bool): input Does box 13 of this Schedule K-1 (credits) show any code other than O?
+  - k1s.box14 (form k1s; printed '14'; type Bool): input Is box 14 of this Schedule K-1 checked (a Schedule K-3 is attached)?
+  - k1s.box15 (form k1s; printed '15'; type Bool): input Does box 15 of this Schedule K-1 (alternative minimum tax items) show an amount?
+  - k1s.box6 (form k1s; printed '6'; type Bool): input Does box 6 of this Schedule K-1 (royalties) show an amount?
+  - k1s.box9 (form k1s; printed '9'; type Bool): input Does box 9 of this Schedule K-1 (net section 1231 gain or loss) show an amount?
+  - k1s.disposed (form k1s; printed '(screen)'; type Bool): input In 2025, did you sell, give away or otherwise dispose of any of your shares in this corporation, or did it buy any back from you?
+  - k1s.multi (form k1s; printed '18, 19'; type Bool): input Is box 18 or box 19 of this Schedule K-1 checked (the corporation has more than one activity)?
+  - k1s.risk_carry (form k1s; printed '(screen)'; type Bool): input Was a loss from this corporation held back on an earlier return by the at-risk rules (Form 6198)?
+  - person.rrta (form person; printed 'rrta'; type Bool): input Do any wage statements report railroad retirement compensation or taxes (W-2 box 14), or did you file Form CT-2 as an employee representative?
+  - person.sav_able (form person; printed '(screen)'; type Bool): input As the designated beneficiary of an ABLE account, did you contribute to it for 2025, or did you receive any distribution from an ABLE account after 2022 and before the due date of your 2025 return (including extensions)?
+  - refund.box8 (form refund; printed '(gate)'; type Bool): input Is any of these refunds a refund of a state or local income tax that applies only to income from a trade or business (for example, box 8 is checked on the Form 1099-G that reports it), including such a refund for which you received no Form 1099-G?
+  - refund.exc_tax (form refund; printed '(gate)'; type Bool): input For 2024: did you owe alternative minimum tax; were you unable to use the full amount of credits you were entitled to because the total credits were more than the amount on your 2024 Form 1040 or 1040-SR, line 18; did you have taxable income on your 2024 Form 1040 or 1040-SR, line 15, but no tax on line 16 because of the 0% tax rate on net capital gain and qualified dividends; or is your 2024 state and local income tax refund more than your 2024 state and local income tax deduction minus the amount you could have deducted as your 2024 state and local general sales taxes?
+  - refund.exc_who (form refund; printed '(gate)'; type Bool): input Could you be claimed as a dependent by someone else in 2024; were you a nonresident alien filing Form 1040-NR for 2024; or did you receive any of these refunds because of a jointly filed state or local income tax return when you are not filing a joint 2025 Form 1040 or 1040-SR with the same person?
+  - s1.alimony_unsupported (form s1; printed '(gate)'; type Bool): input Does any of these apply to alimony you (or, on a joint return, your spouse) received or paid? — (1) payments under more than one divorce or separation agreement, or paid to more than one person; (2) a recapture of alimony (payments that decreased or ended during the first 3 calendar years, Pub. 504 Worksheet 1); (3) payments of which part is not alimony: [nested: child support (including payments that fell short of the total of child support and alimony required, and an amount the instrument reduces on a contingency relating to a child, such as reaching a certain age, or at a time associated with one); payments for a home either of you owns (mortgage, real estate taxes, insurance, repairs; Pub. 504 Table 4); payments of which any part must continue, in cash or property, for any period after the recipient spouse's death (even if the instrument does not say so, for example under state law), or payments for which a payment due after the death is a substitute]
+  - s1.cod_unsupported (form s1; printed '(gate)'; type Bool): input Does any of these apply to a canceled debt? — (1) it was canceled in a bankruptcy case or while you (or, on a joint return, your spouse) were insolvent, or is otherwise excluded from income (Form 982, for example qualified principal residence indebtedness); (2) it was a student loan, was canceled as a gift or inheritance, was a reduction of the price of property you bought from the seller, or was owed to a corporation in which you hold stock; (3) it was a business, rental or farm debt; (4) it was canceled in connection with a foreclosure, repossession or abandonment of property (Form 1099-C box 7, or a Form 1099-A); (5) it includes interest (Form 1099-C box 3) or any other amount (for example an unpaid medical bill) that would have been deductible if you had paid it; (6) you (or, on a joint return, your spouse) were not personally liable for it (box 5); (7) you (or, on a joint return, your spouse) were liable for it together with someone who is not on this return
+  - s1.uc_unsupported (form s1; printed '(helper)'; type Bool): input Did you (or, on a joint return, your spouse), in 2025 or any earlier year, make contributions to a governmental unemployment compensation program (including amounts withheld from your wages for it, and payments you made yourself, such as for coverage you elected as a self-employed person; not counting tax an employer paid on your wages, paid family leave or disability insurance contributions), or repay in 2025 any unemployment compensation you included in income in an earlier year?
+  - s3.credit_bond (form s3; printed '(helper)'; type Bool): input For 2025, were you (or, on a joint return, your spouse) allowed a credit as the holder of a tax credit bond (a clean renewable energy bond, new clean renewable energy bond, qualified energy conservation bond, qualified zone academy bond, qualified school construction bond or build America bond), held by you or a nominee or through a fund or other pass-through entity, whether or not reported on Form 1097-BTC?
+  - s3.repaid_income (form s3; printed '(helper)'; type Bool): input In 2025, did you (or, on a joint return, your spouse) repay more than $3,000 in total that you had included in income in an earlier year because it appeared you had an unrestricted right to it?
+  - s8812.combat_pay (form s8812; printed '(helper)'; type Bool): input Did you (or, on a joint return, your spouse) receive any nontaxable combat pay in 2025 (it is generally shown in Form W-2, box 12, code Q)?
+  - sa.dependent (form sa; printed '(helper)'; type Bool): input Can someone claim you or your spouse as a dependent for 2025, or are you a dual-status alien? (Answer no if the person who could claim you is not required to file and does not file, or files only to claim a refund of withheld or estimated tax.)
+  - sa.excluded_income (form sa; printed '(helper)'; type Bool): input Do you (or, on a joint return, your spouse) file Form 2555 or Form 4563, or have income excluded as a bona fide resident of Puerto Rico?
+  - sales.special (form sales; printed '(helper)'; type Bool): input Does any of the following apply to this sale? — Does this sale involve: (1) collectibles (works of art, rugs, antiques, metals such as gold, silver or platinum bullion, including shares of an exchange-traded fund or trust that holds gold, silver, platinum or other metals, gems, stamps, coins, alcoholic beverages or other tangible property of that kind); (2) qualified small business stock with a section 1202 exclusion; (3) depreciable real property (section 1250 property: generally, real property for which depreciation was allowed or allowable (claimed, or that you could have claimed), such as a home you once rented out or used in part as a home office); (4) an interest in a partnership, S corporation or trust (including S corporation stock) that holds collectibles or section 1250 property directly or through another entity, such as stock of an S corporation that owns art or gold worth more than its cost; (5) a loss on stock held 1 year or less on which you received an extraordinary dividend (one that equals or exceeds 10% of your basis in the stock, 5% for preferred stock) reported as a qualified dividend; (6) a gain from a constructive ownership transaction on a financial asset (an interest in a partnership, S corporation, trust, mutual fund or REIT), such as a forward contract to acquire it — Or does it dispose of an investment in a qualified opportunity fund (QOF), or is any of its gain deferred by an investment in a QOF?
+  - sc.business_credit (form sc; printed '(helper)'; type Bool): input Does this business claim a general business credit for 2025 (Form 3800), other than the employment credits asked about with the special items of this Schedule C?
+  - sc.fuel_credit (form sc; printed '(helper)'; type Bool): input Does this business claim a credit for federal excise tax paid on fuel used for a nontaxable purpose, such as an off-highway business use (Form 4136)?
+  - sc.inventory_other (form sc; printed '33'; type Bool): input Do you value closing inventory by a method other than cost or lower of cost or market, or was there any change in determining quantities, costs or valuations between opening and closing inventory (line 34)? Answer No if you have no inventory
+  - ssb.terror_disability (form ssb; printed '(helper)'; type Bool): input Are any of the social security or railroad retirement benefits on your (or, on a joint return, your spouse's) Forms SSA-1099 or RRB-1099 disability payments for injuries incurred as a direct result of a terrorist attack directed against the United States or its allies (for the September 11 attacks, any injury eligible for coverage by the September 11 Victim Compensation Fund, whether or not you made a claim)?
+  - w2.box12_userra (form w2; printed '(helper)'; type Bool): input Does box 12 of this Form W-2 show any amount with a year after its code (for example "D 24"), which are make-up contributions for an earlier year under the Uniformed Services Employment and Reemployment Rights Act (USERRA)?
+
+Lines on other forms you may reference by id (only where the IRS text says the value comes from
+there). The catalog gives ids, printed markers and types, not their project-written computations.
+It lists the other forms and collections whose own IRS pages share a page with the text below or
+that this text or the IRS documents it comes from name (as a form or schedule, a worksheet, or a
+line that form feeds), and every shared definition. The selection is made from the IRS documents
+alone, not from this project's encoding, so a listed line is not a hint that it is needed:
+  - inst: inst (form aqee; printed '(helper)'; type NonNegDollars): input Bound by the calling line (this student's expenses required to be paid to the institution).
+  - mat: mat (form aqee; printed '(helper)'; type NonNegDollars): input Bound by the calling line (this student's other course materials).
+  - adj: adj (form aqee; printed '(helper)'; type NonNegDollars): input Bound by the calling line (this student's tax-free educational assistance and refunds).
+  - ws1_aoc: ws1_aoc (form aqee; printed '(helper)'; type NonNegDollars)
+  - ws4_aoc: ws4_aoc (form aqee; printed '(helper)'; type NonNegDollars)
+  - ws4_llc: ws4_llc (form aqee; printed '(helper)'; type NonNegDollars)
+  - cap: cap (form aqee; printed '(helper)'; type NonNegDollars)
+  - band: band (form aqee; printed '(helper)'; type NonNegDollars)
+  - rate25: rate25 (form aqee; printed '(helper)'; type Rate)
+  - zero: zero (form se; printed '(helper)'; type NonNegDollars)
+  - line27: line27 (form aqee; printed '27'; type NonNegDollars)
+  - line28: line28 (form aqee; printed '28'; type NonNegDollars)
+  - line29: line29 (form aqee; printed '29'; type NonNegDollars)
+  - line29_plus: line29_plus (form aqee; printed '(helper)'; type NonNegDollars)
+  - line28_zero: line28_zero (form aqee; printed '(helper)'; type Bool)
+  - line30: line30 (form aqee; printed '30'; type NonNegDollars)
+  - clcw.zero: clcw.zero (form clcw; printed '(helper)'; type NonNegDollars)
+  - clcw.spouse_screen: clcw.spouse_screen (form clcw; printed '(gate)'; type Bool): input Is either of these true: the 2024 return these figures come from was a joint return, and for 2025 you are not filing a joint return with the same spouse (for example after a divorce, a separation or the death of your spouse in 2024); or, on this 2025 joint return, you and your spouse each filed a separate 2024 return whose Schedule D line 21 showed a loss?
+  - clcw.prior_11: clcw.prior_11 (form clcw; printed '(helper)'; type Dollars): input The amount on line 11 of your 2024 Form 1040 or 1040-SR (your adjusted gross income for 2024), negative if it was a loss
+  - clcw.prior_14: clcw.prior_14 (form clcw; printed '(helper)'; type NonNegDollars): input The amount on line 14 of your 2024 Form 1040 or 1040-SR (your standard or itemized deduction plus the qualified business income deduction)
+  - clcw.prior_sd7: clcw.prior_sd7 (form clcw; printed '(helper)'; type Dollars): input The amount on line 7 of your 2024 Schedule D (net short-term capital gain or loss), negative if it was a loss
+  - clcw.prior_sd15: clcw.prior_sd15 (form clcw; printed '(helper)'; type Dollars): input The amount on line 15 of your 2024 Schedule D (net long-term capital gain or loss), negative if it was a loss
+  - clcw.prior_sd21: clcw.prior_sd21 (form clcw; printed '(helper)'; type NonNegDollars): input The loss on line 21 of your 2024 Schedule D, entered as a positive amount (line 21 is printed in parentheses)
+  - clcw.prior_16: clcw.prior_16 (form clcw; printed '(helper)'; type Dollars)
+  - clcw.prior_loss: clcw.prior_loss (form clcw; printed '(helper)'; type NonNegDollars)
+  - clcw.prior_limit: clcw.prior_limit (form clcw; printed '(helper)'; type NonNegDollars)
+  - clcw.prior_limit_mfs: clcw.prior_limit_mfs (form clcw; printed '(helper)'; type NonNegDollars)
+  - clcw.prior_floor: clcw.prior_floor (form clcw; printed '(helper)'; type NonNegDollars)
+  - clcw.bad: clcw.bad (form clcw; printed '(gate)'; type Bool)
+  - clcw.applies: clcw.applies (form clcw; printed '(helper)'; type Bool)
+  - clcw.show_st: clcw.show_st (form clcw; printed '(helper)'; type Bool)
+  - clcw.show_lt: clcw.show_lt (form clcw; printed '(helper)'; type Bool)
+  - clcw.line1: clcw.line1 (form clcw; printed '1'; type Dollars)
+  - clcw.line2: clcw.line2 (form clcw; printed '2'; type NonNegDollars)
+  - clcw.combined: clcw.combined (form clcw; printed '(helper)'; type Dollars)
+  - clcw.line3: clcw.line3 (form clcw; printed '3'; type NonNegDollars)
+  - clcw.line4: clcw.line4 (form clcw; printed '4'; type NonNegDollars)
+  - clcw.st_loss: clcw.st_loss (form clcw; printed '(helper)'; type Bool)
+  - clcw.lt_loss: clcw.lt_loss (form clcw; printed '(helper)'; type Bool)
+  - clcw.line5: clcw.line5 (form clcw; printed '5'; type NonNegDollars)
+  - clcw.line6: clcw.line6 (form clcw; printed '6'; type NonNegDollars)
+  - clcw.line7: clcw.line7 (form clcw; printed '7'; type NonNegDollars)
+  - clcw.line8: clcw.line8 (form clcw; printed '8'; type NonNegDollars)
+  - clcw.line9: clcw.line9 (form clcw; printed '9'; type NonNegDollars)
+  - clcw.line10: clcw.line10 (form clcw; printed '10'; type NonNegDollars)
+  - clcw.line11: clcw.line11 (form clcw; printed '11'; type NonNegDollars)
+  - clcw.line12: clcw.line12 (form clcw; printed '12'; type NonNegDollars)
+  - clcw.line13: clcw.line13 (form clcw; printed '13'; type NonNegDollars)
+  - clcw.figures_notice: clcw.figures_notice (form clcw; printed '(helper)'; type Bool)
+  - clcw_next_year.zero: clcw_next_year.zero (form clcw_next_year; printed '(helper)'; type NonNegDollars)
+  - clcw_next_year.show: clcw_next_year.show (form clcw_next_year; printed '(helper)'; type Bool)
+  - clcw_next_year.show_st: clcw_next_year.show_st (form clcw_next_year; printed '(helper)'; type Bool)
+  - clcw_next_year.show_lt: clcw_next_year.show_lt (form clcw_next_year; printed '(helper)'; type Bool)
+  - clcw_next_year.line1: clcw_next_year.line1 (form clcw_next_year; printed '1'; type Dollars)
+  - clcw_next_year.line2: clcw_next_year.line2 (form clcw_next_year; printed '2'; type NonNegDollars)
+  - clcw_next_year.combined: clcw_next_year.combined (form clcw_next_year; printed '(helper)'; type Dollars)
+  - clcw_next_year.line3: clcw_next_year.line3 (form clcw_next_year; printed '3'; type NonNegDollars)
+  - clcw_next_year.line4: clcw_next_year.line4 (form clcw_next_year; printed '4'; type NonNegDollars)
+  - clcw_next_year.line5: clcw_next_year.line5 (form clcw_next_year; printed '5'; type NonNegDollars)
+  - clcw_next_year.line6: clcw_next_year.line6 (form clcw_next_year; printed '6'; type NonNegDollars)
+  - clcw_next_year.line7: clcw_next_year.line7 (form clcw_next_year; printed '7'; type NonNegDollars)
+  - clcw_next_year.line8: clcw_next_year.line8 (form clcw_next_year; printed '8'; type NonNegDollars)
+  - clcw_next_year.line9: clcw_next_year.line9 (form clcw_next_year; printed '9'; type NonNegDollars)
+  - clcw_next_year.line10: clcw_next_year.line10 (form clcw_next_year; printed '10'; type NonNegDollars)
+  - clcw_next_year.line11: clcw_next_year.line11 (form clcw_next_year; printed '11'; type NonNegDollars)
+  - clcw_next_year.line12: clcw_next_year.line12 (form clcw_next_year; printed '12'; type NonNegDollars)
+  - clcw_next_year.line13: clcw_next_year.line13 (form clcw_next_year; printed '13'; type NonNegDollars)
+  - clcw_next_year.decedent_notice: clcw_next_year.decedent_notice (form clcw_next_year; printed '(helper)'; type Bool)
+  - clcw_next_year.no: clcw_next_year.no (form clcw_next_year; printed '(helper)'; type Bool)
+  - clcw_next_year.not_joint: clcw_next_year.not_joint (form clcw_next_year; printed '(helper)'; type Bool)
+  - clcw_next_year.final_ask: clcw_next_year.final_ask (form clcw_next_year; printed '(gate)'; type Bool)
+  - clcw_next_year.final_return: clcw_next_year.final_return (form clcw_next_year; printed '(helper)'; type Bool): input Is this the final income tax return of a filer who died in 2025 (a return filed for the decedent)?
+  - clcw_next_year.final_return_if_carryover: clcw_next_year.final_return_if_carryover (form clcw_next_year; printed '(helper)'; type Bool)
+  - clcw_next_year.carries: clcw_next_year.carries (form clcw_next_year; printed '(helper)'; type Bool)
+  - clcw_next_year.show_st_carry: clcw_next_year.show_st_carry (form clcw_next_year; printed '(helper)'; type Bool)
+  - clcw_next_year.show_lt_carry: clcw_next_year.show_lt_carry (form clcw_next_year; printed '(helper)'; type Bool)
+  - clcw_next_year.final_notice: clcw_next_year.final_notice (form clcw_next_year; printed '(helper)'; type Bool)
+  - div.box2b: div.box2b (form div; printed '(helper)'; type NonNegDollars): input Unrecaptured section 1250 gain, box 2b
+  - div.box2c: div.box2c (form div; printed '(helper)'; type NonNegDollars): input Section 1202 gain, box 2c
+  - div.box2d: div.box2d (form div; printed '(helper)'; type NonNegDollars): input Collectibles (28%) gain, box 2d
+  - div.box2e: div.box2e (form div; printed '(helper)'; type NonNegDollars): input Section 897 ordinary dividends, box 2e
+  - div.box2f: div.box2f (form div; printed '(helper)'; type NonNegDollars): input Section 897 capital gain, box 2f
+  - div.box3: div.box3 (form div; printed '(helper)'; type NonNegDollars): input Nondividend distributions/return of capital, box 3 (total of all your Forms 1099-DIV, with your share of amounts paid in someone else's name and any received without a form)
+  - div.box9: div.box9 (form div; printed '(helper)'; type NonNegDollars): input Cash liquidation distributions, box 9
+  - div.box10: div.box10 (form div; printed '(helper)'; type NonNegDollars): input Noncash liquidation distributions, box 10
+  - div.box12: div.box12 (form div; printed '(helper)'; type NonNegDollars): input Exempt-interest dividends, box 12 (total of all your Forms 1099-DIV, with your share of amounts paid in someone else's name and any received without a form; box 13 amounts are already included)
+  - div.box13: div.box13 (form div; printed '(helper)'; type NonNegDollars): input Specified private activity bond interest dividends, box 13
+  - div.basis_reconciled: div.basis_reconciled (form div; printed '(helper)'; type Bool): input Was every nondividend distribution (Form 1099-DIV box 3, a return of capital) that you (or, on a joint return, your spouse) received in 2025 no more than the remaining basis in the shares it was paid on (their cost or other basis, already reduced by any earlier returns of capital)? Answer No if any distribution was more than that remaining basis, for example because earlier returns of capital had already reduced the basis to zero; the part above the basis is a taxable capital gain, which this tool does not report.
+  - div.box1a: div.box1a (form div; printed '(helper)'; type NonNegDollars)
+  - div.box1b: div.box1b (form div; printed '(helper)'; type NonNegDollars)
+  - div.box2a: div.box2a (form div; printed '(helper)'; type NonNegDollars)
+  - div.box5: div.box5 (form div; printed '(helper)'; type NonNegDollars)
+  - div.section1202: div.section1202 (form div; printed '(helper)'; type Bool)
+  - div.amt: div.amt (form div; printed '(helper)'; type Bool)
+  - div.unsupported: div.unsupported (form div; printed '(helper)'; type Bool)
+  - div.bad_special: div.bad_special (form div; printed '(helper)'; type Bool)
+  - div.screen: div.screen (form div; printed '(helper)'; type NonNegDollars)
+  - div.bad_components: div.bad_components (form div; printed '(gate)'; type Bool)
+  - div.special_total: div.special_total (form div; printed '(helper)'; type NonNegDollars)
+  - div.any: div.any (form div; printed '(gate)'; type Bool): input In 2025, did you (or, on a joint return, your spouse) own shares of a company or a fund outside a retirement account, or get a Form 1099-DIV?
+  - div.has_ordinary: div.has_ordinary (form div; printed '(gate)'; type Bool)
+  - div.has_capital_gain: div.has_capital_gain (form div; printed '(gate)'; type Bool)
+  - div.has_return_of_capital: div.has_return_of_capital (form div; printed '(gate)'; type Bool)
+  - div.zero: div.zero (form div; printed '(helper)'; type NonNegDollars)
+  - div.no: div.no (form div; printed '(helper)'; type Bool)
+  - div.other_boxes: div.other_boxes (form div; printed '(gate)'; type Bool): input Look at your (or, on a joint return, your spouse's) Forms 1099-DIV for 2025. Does any of them show an amount in box 2b, 2c, 2d, 2e, 2f, 3, 9, 10 or 13?
+  - div.other_boxes_if_dividends: div.other_boxes_if_dividends (form div; printed '(helper)'; type Bool)
+  - div.capital_gain_boxes: div.capital_gain_boxes (form div; printed '(helper)'; type Bool)
+  - div.ordinary_boxes: div.ordinary_boxes (form div; printed '(helper)'; type Bool)
+  - div.box2b_if_capital_gain: div.box2b_if_capital_gain (form div; printed '(helper)'; type NonNegDollars)
+  - div.box2c_if_capital_gain: div.box2c_if_capital_gain (form div; printed '(helper)'; type NonNegDollars)
+  - div.box2d_if_capital_gain: div.box2d_if_capital_gain (form div; printed '(helper)'; type NonNegDollars)
+  - div.box2f_if_capital_gain: div.box2f_if_capital_gain (form div; printed '(helper)'; type NonNegDollars)
+  - div.box2e_if_ordinary: div.box2e_if_ordinary (form div; printed '(helper)'; type NonNegDollars)
+  - div.box3_if_dividends: div.box3_if_dividends (form div; printed '(helper)'; type NonNegDollars)
+  - div.box9_if_dividends: div.box9_if_dividends (form div; printed '(helper)'; type NonNegDollars)
+  - div.box10_if_dividends: div.box10_if_dividends (form div; printed '(helper)'; type NonNegDollars)
+  - div.box12_if_dividends: div.box12_if_dividends (form div; printed '(helper)'; type NonNegDollars)
+  - div.box13_if_dividends: div.box13_if_dividends (form div; printed '(helper)'; type NonNegDollars)
+  - div.basis_reconciled_if_return_of_capital: div.basis_reconciled_if_return_of_capital (form div; printed '(helper)'; type Bool)
+  - g28.reached: g28.reached (form g28; printed '(helper)'; type Bool)
+  - g28.line1: g28.line1 (form g28; printed '1'; type NonNegDollars)
+  - g28.line2: g28.line2 (form g28; printed '2'; type NonNegDollars)
+  - g28.line3: g28.line3 (form g28; printed '3'; type NonNegDollars)
+  - g28.line5: g28.line5 (form g28; printed '5'; type Dollars; a loss carryover printed in parentheses, held as a negative amount)
+  - g28.line4: g28.line4 (form g28; printed '4'; type NonNegDollars)
+  - g28.line6: g28.line6 (form g28; printed '6'; type Dollars)
+  - g28.combined: g28.combined (form g28; printed '(helper)'; type Dollars)
+  - g28.line7: g28.line7 (form g28; printed '7'; type NonNegDollars)
+  - qbi.dividends: qbi.dividends (form qbi; printed '(helper)'; type NonNegDollars): input Qualified section 199A dividends from Form 1099-DIV box 5. Leave out the part paid on shares you held for 45 days or less, and the part you are obliged to pay to someone else; enter only the part that qualifies.
+  - qbi.no: qbi.no (form qbi; printed '(helper)'; type Bool)
+  - qbi.prior_form: qbi.prior_form (form qbi; printed '(helper)'; type Bool): input Does your (or, on a joint return, your spouse's) 2024 return include Form 8995 or Form 8995-A (Qualified Business Income Deduction)?
+  - qbi.reit_loss: qbi.reit_loss (form qbi; printed '(helper)'; type Bool): input Does your (or, on a joint return, your spouse's) 2024 Form 8995 or Form 8995-A show a qualified REIT dividends and PTP (loss) carryforward (2024 Form 8995, line 17, or the corresponding line of Form 8995-A)?
+  - qbi.reit_loss_if_prior_form: qbi.reit_loss_if_prior_form (form qbi; printed '(gate)'; type Bool)
+  - qbi.suspended: qbi.suspended (form qbi; printed '(helper)'; type Bool): input Do you (or, on a joint return, your spouse) have losses or deductions of a trade or business that were suspended in an earlier year by another provision (such as the at-risk or passive activity limits) and are allowed in calculating taxable income this year?
+  - qbi.suspended_if_business: qbi.suspended_if_business (form qbi; printed '(gate)'; type Bool)
+  - qbi.coop_patron: qbi.coop_patron (form qbi; printed '(helper)'; type Bool): input Are you (or, on a joint return, your spouse) a patron of any agricultural or horticultural cooperative, specified or not (including any qualified payments from one on Form 1099-PATR)?
+  - qbi.unsupported: qbi.unsupported (form qbi; printed '(helper)'; type Bool)
+  - qbi.zero: qbi.zero (form qbi; printed '(helper)'; type NonNegDollars)
+  - qbi.eligible: qbi.eligible (form qbi; printed '(helper)'; type NonNegDollars)
+  - qbi.carryforward: qbi.carryforward (form qbi; printed '3'; type NonNegDollars): input The qualified business loss carryforward from line 16 of your 2024 Form 8995 (or the corresponding line of your 2024 Form 8995-A), entered as a positive amount (zero if none)
+  - qbi.carryforward_if_prior_form: qbi.carryforward_if_prior_form (form qbi; printed '(gate)'; type NonNegDollars)
+  - qbi.business_any: qbi.business_any (form qbi; printed '(gate)'; type Bool)
+  - qbi.via_8995a: qbi.via_8995a (form qbi; printed '(helper)'; type NonNegDollars)
+  - qbi.deductions_before: qbi.deductions_before (form qbi; printed '(helper)'; type NonNegDollars)
+  - qbi.taxable_before: qbi.taxable_before (form qbi; printed '(helper)'; type NonNegDollars)
+  - qbi.net_capital_gain: qbi.net_capital_gain (form qbi; printed '(helper)'; type NonNegDollars)
+  - qbi.threshold: qbi.threshold (form qbi; printed '(helper)'; type NonNegDollars)
+  - qbi.use_8995a: qbi.use_8995a (form qbi; printed '(helper)'; type Bool)
+  - qbi.deduction: qbi.deduction (form qbi; printed '(helper)'; type NonNegDollars)
+  - qbi.dividends_if_ordinary: qbi.dividends_if_ordinary (form qbi; printed '(helper)'; type NonNegDollars)
+  - sd.no: sd.no (form sd; printed '(helper)'; type Bool)
+  - sd.sold_other: sd.sold_other (form sd; printed '(gate)'; type Bool): input In 2025, did you (or, on a joint return, your spouse) sell or trade real estate or business property? Answer Yes too if any payment for anything you sold, in 2025 or before, comes in a year after the year of the sale.
+  - sd.business_property: sd.business_property (form sd; printed '(gate)'; type Bool): input Was any of that property used in a business or rented out, or was it oil, gas or mineral property? Count any sale of something that was not held as an investment or for personal use.
+  - sd.business_property_if_sold: sd.business_property_if_sold (form sd; printed '(gate)'; type Bool)
+  - sd.installment: sd.installment (form sd; printed '(gate)'; type Bool): input Does any payment for any of it come in a year after the year of the sale, with the gain reported as the payments arrive (an installment sale)?
+  - sd.installment_if_sold: sd.installment_if_sold (form sd; printed '(gate)'; type Bool)
+  - sd.like_kind: sd.like_kind (form sd; printed '(gate)'; type Bool): input Did you trade any of it for other real estate, putting off the tax on the gain (a like-kind exchange)?
+  - sd.like_kind_if_sold: sd.like_kind_if_sold (form sd; printed '(gate)'; type Bool)
+  - sd.sec1256: sd.sec1256 (form sd; printed '(gate)'; type Bool): input In 2025, did you (or, on a joint return, your spouse) trade futures, foreign currency contracts or options on a stock index (section 1256 contracts, shown in boxes 8 to 11 of a Form 1099-B), or hold offsetting positions taxed as a straddle?
+  - sd.condemned: sd.condemned (form sd; printed '(gate)'; type Bool): input In 2025, was your (or, on a joint return, your spouse's) business or investment property taken by a government, or sold under threat of that (a condemnation)?
+  - sd.small_business_stock: sd.small_business_stock (form sd; printed '(gate)'; type Bool): input In 2025, did you (or, on a joint return, your spouse) lose money on stock that a small company issued to you, a loss you claim as an ordinary loss and not a capital loss (section 1244 or section 1242 stock)?
+  - sd.trader_election: sd.trader_election (form sd; printed '(gate)'; type Bool): input Do you (or, on a joint return, your spouse) trade securities or commodities as a business, under a mark-to-market election made in an earlier year?
+  - sd.f2439: sd.f2439 (form sd; printed '(gate)'; type Bool): input Did a mutual fund or a real estate investment trust (REIT) send you (or, on a joint return, your spouse) a Form 2439 for 2025, a notice of gains it kept and paid tax on?
+  - sd.f2439_if_dividends: sd.f2439_if_dividends (form sd; printed '(gate)'; type Bool)
+  - sd.casualty: sd.casualty (form sd; printed '(gate)'; type Bool): input In 2025, was your (or, on a joint return, your spouse's) property damaged, destroyed or stolen, leaving a loss that insurance did not cover or an insurance payment above what the property cost?
+  - sd.qof: sd.qof (form sd; printed '(gate)'; type Bool): input Did you (or, on a joint return, your spouse) own an investment in an opportunity zone fund (QOF) at any time in 2025, or put off tax on a 2025 gain by investing in one?
+  - sd.other_forms: sd.other_forms (form sd; printed '(helper)'; type Bool)
+  - sd.route_each: sd.route_each (form sd; printed '(gate)'; type Bool): input Do you want to choose, sale by sale, between listing a sale on Form 8949 and adding it to a total on Schedule D? The tax is the same either way; with a No, every sale is listed.
+  - sd.carryover: sd.carryover (form sd; printed '(helper)'; type Bool): input Did line 21 of your 2024 Schedule D show a loss, or would it have, on a correct 2024 return, if you filed no 2024 return or Schedule D or left a capital loss off it? On a 2025 joint return, answer for your 2024 joint return, or for either spouse's separate 2024 return.
+  - sd.distributions: sd.distributions (form sd; printed '(helper)'; type NonNegDollars): input Capital gain distributions, generally Form 1099-DIV box 2a
+  - sd.line18: sd.line18 (form sd; printed '(helper)'; type NonNegDollars)
+  - sd.line19: sd.line19 (form sd; printed '(helper)'; type NonNegDollars)
+  - sd.filing4952: sd.filing4952 (form sd; printed '(helper)'; type Bool)
+  - sd.investment_election: sd.investment_election (form sd; printed '(helper)'; type NonNegDollars)
+  - sd.count: sd.count (form sd; printed '(helper)'; type Count)
+  - sd.screen: sd.screen (form sd; printed '(helper)'; type Bool)
+  - sd.filed: sd.filed (form sd; printed '(helper)'; type Bool)
+  - sd.zero: sd.zero (form sd; printed '(helper)'; type NonNegDollars)
+  - sd.line1a.d: sd.line1a.d (form sd; printed '1a(d)'; type NonNegDollars)
+  - sd.line1a.e: sd.line1a.e (form sd; printed '1a(e)'; type NonNegDollars)
+  - sd.line1a.g: sd.line1a.g (form sd; printed '1a(g)'; type Dollars)
+  - sd.line1a.h: sd.line1a.h (form sd; printed '1a(h)'; type Dollars)
+  - sd.line1b.d: sd.line1b.d (form sd; printed '1b(d)'; type NonNegDollars)
+  - sd.line1b.e: sd.line1b.e (form sd; printed '1b(e)'; type NonNegDollars)
+  - sd.line1b.g: sd.line1b.g (form sd; printed '1b(g)'; type Dollars)
+  - sd.line1b.h: sd.line1b.h (form sd; printed '1b(h)'; type Dollars)
+  - sd.line2.d: sd.line2.d (form sd; printed '2(d)'; type NonNegDollars)
+  - sd.line2.e: sd.line2.e (form sd; printed '2(e)'; type NonNegDollars)
+  - sd.line2.g: sd.line2.g (form sd; printed '2(g)'; type Dollars)
+  - sd.line2.h: sd.line2.h (form sd; printed '2(h)'; type Dollars)
+  - sd.line3.d: sd.line3.d (form sd; printed '3(d)'; type NonNegDollars)
+  - sd.line3.e: sd.line3.e (form sd; printed '3(e)'; type NonNegDollars)
+  - sd.line3.g: sd.line3.g (form sd; printed '3(g)'; type Dollars)
+  - sd.line3.h: sd.line3.h (form sd; printed '3(h)'; type Dollars)
+  - sd.line8a.d: sd.line8a.d (form sd; printed '8a(d)'; type NonNegDollars)
+  - sd.line8a.e: sd.line8a.e (form sd; printed '8a(e)'; type NonNegDollars)
+  - sd.line8a.g: sd.line8a.g (form sd; printed '8a(g)'; type Dollars)
+  - sd.line8a.h: sd.line8a.h (form sd; printed '8a(h)'; type Dollars)
+  - sd.line8b.d: sd.line8b.d (form sd; printed '8b(d)'; type NonNegDollars)
+  - sd.line8b.e: sd.line8b.e (form sd; printed '8b(e)'; type NonNegDollars)
+  - sd.line8b.g: sd.line8b.g (form sd; printed '8b(g)'; type Dollars)
+  - sd.line8b.h: sd.line8b.h (form sd; printed '8b(h)'; type Dollars)
+  - sd.line9.d: sd.line9.d (form sd; printed '9(d)'; type NonNegDollars)
+  - sd.line9.e: sd.line9.e (form sd; printed '9(e)'; type NonNegDollars)
+  - sd.line9.g: sd.line9.g (form sd; printed '9(g)'; type Dollars)
+  - sd.line9.h: sd.line9.h (form sd; printed '9(h)'; type Dollars)
+  - sd.line10.d: sd.line10.d (form sd; printed '10(d)'; type NonNegDollars)
+  - sd.line10.e: sd.line10.e (form sd; printed '10(e)'; type NonNegDollars)
+  - sd.line10.g: sd.line10.g (form sd; printed '10(g)'; type Dollars)
+  - sd.line10.h: sd.line10.h (form sd; printed '10(h)'; type Dollars)
+  - sd.line4: sd.line4 (form sd; printed '4'; type Dollars)
+  - sd.line5: sd.line5 (form sd; printed '5'; type Dollars)
+  - sd.line6_ws: sd.line6_ws (form sd; printed '(helper)'; type Dollars)
+  - sd.line6: sd.line6 (form sd; printed '6'; type Dollars; a loss carryover printed in parentheses, held as a negative amount)
+  - sd.line11: sd.line11 (form sd; printed '11'; type Dollars)
+  - sd.line12: sd.line12 (form sd; printed '12'; type Dollars)
+  - sd.line14_ws: sd.line14_ws (form sd; printed '(helper)'; type Dollars)
+  - sd.line14: sd.line14 (form sd; printed '14'; type Dollars; a loss carryover printed in parentheses, held as a negative amount)
+  - sd.line13: sd.line13 (form sd; printed '13'; type NonNegDollars)
+  - sd.line7: sd.line7 (form sd; printed '7'; type Dollars)
+  - sd.line15: sd.line15 (form sd; printed '15'; type Dollars)
+  - sd.line16: sd.line16 (form sd; printed '16'; type Dollars)
+  - sd.line17: sd.line17 (form sd; printed '17'; type Bool)
+  - sd.line20: sd.line20 (form sd; printed '20'; type Bool)
+  - sd.loss_limit: sd.loss_limit (form sd; printed '(helper)'; type Dollars)
+  - sd.limited_loss: sd.limited_loss (form sd; printed '(helper)'; type Dollars)
+  - sd.has_loss: sd.has_loss (form sd; printed '(helper)'; type Bool)
+  - sd.line21: sd.line21 (form sd; printed '21'; type Dollars)
+  - sd.line22: sd.line22 (form sd; printed '22'; type Bool)
+  - sd.to1040: sd.to1040 (form sd; printed '(helper)'; type Dollars)
+  - sd.net_gain_raw: sd.net_gain_raw (form sd; printed '(helper)'; type Dollars)
+  - sd.net_gain: sd.net_gain (form sd; printed '(helper)'; type NonNegDollars)
+  - sd.distributions_if_dividends: sd.distributions_if_dividends (form sd; printed '(helper)'; type NonNegDollars)
+  - sdtw.zero: sdtw.zero (form sdtw; printed '(helper)'; type NonNegDollars)
+  - sdtw.ordinary_ceiling: sdtw.ordinary_ceiling (form sdtw; printed '(helper)'; type NonNegDollars)
+  - sdtw.after22: sdtw.after22 (form sdtw; printed '(helper)'; type Bool)
+  - sdtw.after32: sdtw.after32 (form sdtw; printed '(helper)'; type Bool)
+  - sdtw.use1250: sdtw.use1250 (form sdtw; printed '(helper)'; type Bool)
+  - sdtw.use28: sdtw.use28 (form sdtw; printed '(helper)'; type Bool)
+  - sdtw.line1: sdtw.line1 (form sdtw; printed '1'; type NonNegDollars)
+  - sdtw.line2: sdtw.line2 (form sdtw; printed '2'; type NonNegDollars)
+  - sdtw.line3: sdtw.line3 (form sdtw; printed '3'; type NonNegDollars)
+  - sdtw.line4: sdtw.line4 (form sdtw; printed '4'; type NonNegDollars)
+  - sdtw.line5: sdtw.line5 (form sdtw; printed '5'; type NonNegDollars)
+  - sdtw.line6: sdtw.line6 (form sdtw; printed '6'; type NonNegDollars)
+  - sdtw.line7: sdtw.line7 (form sdtw; printed '7'; type Dollars)
+  - sdtw.line8: sdtw.line8 (form sdtw; printed '8'; type NonNegDollars)
+  - sdtw.line9: sdtw.line9 (form sdtw; printed '9'; type NonNegDollars)
+  - sdtw.line10: sdtw.line10 (form sdtw; printed '10'; type NonNegDollars)
+  - sdtw.line11: sdtw.line11 (form sdtw; printed '11'; type NonNegDollars)
+  - sdtw.line12: sdtw.line12 (form sdtw; printed '12'; type NonNegDollars)
+  - sdtw.line13: sdtw.line13 (form sdtw; printed '13'; type Dollars)
+  - sdtw.line14: sdtw.line14 (form sdtw; printed '14'; type NonNegDollars)
+  - sdtw.line15: sdtw.line15 (form sdtw; printed '15'; type NonNegDollars)
+  - sdtw.line16: sdtw.line16 (form sdtw; printed '16'; type NonNegDollars)
+  - sdtw.line17: sdtw.line17 (form sdtw; printed '17'; type NonNegDollars)
+  - sdtw.line18: sdtw.line18 (form sdtw; printed '18'; type NonNegDollars)
+  - sdtw.line19: sdtw.line19 (form sdtw; printed '19'; type NonNegDollars)
+  - sdtw.line20: sdtw.line20 (form sdtw; printed '20'; type NonNegDollars)
+  - sdtw.line21: sdtw.line21 (form sdtw; printed '21'; type NonNegDollars)
+  - sdtw.line22: sdtw.line22 (form sdtw; printed '22'; type Dollars)
+  - sdtw.raw23: sdtw.raw23 (form sdtw; printed '(helper)'; type Dollars)
+  - sdtw.line23: sdtw.line23 (form sdtw; printed '23'; type Dollars)
+  - sdtw.raw24: sdtw.raw24 (form sdtw; printed '(helper)'; type Dollars)
+  - sdtw.line24: sdtw.line24 (form sdtw; printed '24'; type Dollars)
+  - sdtw.raw25: sdtw.raw25 (form sdtw; printed '(helper)'; type NonNegDollars)
+  - sdtw.line25: sdtw.line25 (form sdtw; printed '25'; type NonNegDollars)
+  - sdtw.raw26: sdtw.raw26 (form sdtw; printed '(helper)'; type NonNegDollars)
+  - sdtw.line26: sdtw.line26 (form sdtw; printed '26'; type NonNegDollars)
+  - sdtw.raw27: sdtw.raw27 (form sdtw; printed '(helper)'; type NonNegDollars)
+  - sdtw.line27: sdtw.line27 (form sdtw; printed '27'; type NonNegDollars)
+  - sdtw.raw28: sdtw.raw28 (form sdtw; printed '(helper)'; type Dollars)
+  - sdtw.line28: sdtw.line28 (form sdtw; printed '28'; type Dollars)
+  - sdtw.raw29: sdtw.raw29 (form sdtw; printed '(helper)'; type NonNegDollars)
+  - sdtw.line29: sdtw.line29 (form sdtw; printed '29'; type NonNegDollars)
+  - sdtw.raw30: sdtw.raw30 (form sdtw; printed '(helper)'; type NonNegDollars)
+  - sdtw.line30: sdtw.line30 (form sdtw; printed '30'; type NonNegDollars)
+  - sdtw.raw31: sdtw.raw31 (form sdtw; printed '(helper)'; type NonNegDollars)
+  - sdtw.line31: sdtw.line31 (form sdtw; printed '31'; type NonNegDollars)
+  - sdtw.raw32: sdtw.raw32 (form sdtw; printed '(helper)'; type Dollars)
+  - sdtw.line32: sdtw.line32 (form sdtw; printed '32'; type Dollars)
+  - sdtw.raw33: sdtw.raw33 (form sdtw; printed '(helper)'; type Dollars)
+  - sdtw.line33: sdtw.line33 (form sdtw; printed '33'; type Dollars)
+  - sdtw.raw34: sdtw.raw34 (form sdtw; printed '(helper)'; type Dollars)
+  - sdtw.line34: sdtw.line34 (form sdtw; printed '34'; type Dollars)
+  - sdtw.raw35: sdtw.raw35 (form sdtw; printed '(helper)'; type NonNegDollars)
+  - sdtw.line35: sdtw.line35 (form sdtw; printed '35'; type NonNegDollars)
+  - sdtw.raw36: sdtw.raw36 (form sdtw; printed '(helper)'; type NonNegDollars)
+  - sdtw.line36: sdtw.line36 (form sdtw; printed '36'; type NonNegDollars)
+  - sdtw.raw37: sdtw.raw37 (form sdtw; printed '(helper)'; type NonNegDollars)
+  - sdtw.line37: sdtw.line37 (form sdtw; printed '37'; type NonNegDollars)
+  - sdtw.raw38: sdtw.raw38 (form sdtw; printed '(helper)'; type NonNegDollars)
+  - sdtw.line38: sdtw.line38 (form sdtw; printed '38'; type NonNegDollars)
+  - sdtw.raw39: sdtw.raw39 (form sdtw; printed '(helper)'; type NonNegDollars)
+  - sdtw.line39: sdtw.line39 (form sdtw; printed '39'; type NonNegDollars)
+  - sdtw.raw40: sdtw.raw40 (form sdtw; printed '(helper)'; type NonNegDollars)
+  - sdtw.line40: sdtw.line40 (form sdtw; printed '40'; type NonNegDollars)
+  - sdtw.raw41: sdtw.raw41 (form sdtw; printed '(helper)'; type Dollars)
+  - sdtw.show41_43: sdtw.show41_43 (form sdtw; printed '(helper)'; type Bool)
+  - sdtw.line41: sdtw.line41 (form sdtw; printed '41'; type Dollars)
+  - sdtw.raw42: sdtw.raw42 (form sdtw; printed '(helper)'; type Dollars)
+  - sdtw.line42: sdtw.line42 (form sdtw; printed '42'; type Dollars)
+  - sdtw.raw43: sdtw.raw43 (form sdtw; printed '(helper)'; type Dollars)
+  - sdtw.line43: sdtw.line43 (form sdtw; printed '43'; type Dollars)
+  - sdtw.line44: sdtw.line44 (form sdtw; printed '44'; type Dollars)
+  - sdtw.line45: sdtw.line45 (form sdtw; printed '45'; type Dollars)
+  - sdtw.line46: sdtw.line46 (form sdtw; printed '46'; type Dollars)
+  - sdtw.line47: sdtw.line47 (form sdtw; printed '47'; type Dollars)
+  - line2: line2 (form se; printed '2'; type Dollars): input Bound by the calling line (this person's Schedule C results).
+  - line8a: line8a (form se; printed '8a'; type NonNegDollars): input Bound by the calling line (this person's Forms W-2, boxes 3 and 7; railroad retirement compensation is refused, person.se_rrta).
+  - line3: line3 (form se; printed '3'; type Dollars)
+  - positive: positive (form se; printed '(helper)'; type Bool)
+  - rate9235: rate9235 (form se; printed '(helper)'; type Rate)
+  - line3pos: line3pos (form se; printed '(helper)'; type NonNegDollars)
+  - line4a_pos: line4a_pos (form se; printed '(helper)'; type NonNegDollars)
+  - line4a: line4a (form se; printed '4a'; type Dollars)
+  - line4b: line4b (form se; printed '4b'; type NonNegDollars)
+  - line4c_sum: line4c_sum (form se; printed '(helper)'; type Dollars)
+  - floor: floor (form se; printed '(helper)'; type NonNegDollars)
+  - owes: owes (form se; printed '(helper)'; type Bool)
+  - line4c_owes: line4c_owes (form se; printed '(helper)'; type NonNegDollars)
+  - line4c: line4c (form se; printed '4c'; type NonNegDollars)
+  - line5b: line5b (form se; printed '5b'; type NonNegDollars)
+  - line6: line6 (form se; printed '6'; type NonNegDollars)
+  - line7: line7 (form se; printed '7'; type NonNegDollars)
+  - line8d: line8d (form se; printed '8d'; type NonNegDollars)
+  - line9: line9 (form se; printed '9'; type NonNegDollars)
+  - ss_base: ss_base (form se; printed '(helper)'; type NonNegDollars)
+  - rate124: rate124 (form se; printed '(helper)'; type Rate)
+  - line10: line10 (form se; printed '10'; type NonNegDollars)
+  - rate029: rate029 (form se; printed '(helper)'; type Rate)
+  - line11: line11 (form se; printed '11'; type NonNegDollars)
+  - line12: line12 (form se; printed '12'; type NonNegDollars)
+  - rate50: rate50 (form se; printed '(helper)'; type Rate)
+  - line13: line13 (form se; printed '13'; type NonNegDollars)
+  - amount: amount (form tcw; printed '(a)'; type NonNegDollars): input Bound by the calling line (the amount whose tax is computed).
+  - status: status (form tcw; printed '(status)'; type Enum(filing_status)): input Bound by the calling line (Form 1040 filing status).
+  - below_boundary: below_boundary (form tax_on_amount; printed '(gate)'; type Bool)
+  - table_tax: table_tax (form tax_on_amount; printed '(a)'; type NonNegDollars)
+  - worksheet_tax: worksheet_tax (form tax_on_amount; printed '(a)'; type Dollars)
+  - tax: tax (form tcw; printed 'Tax'; type Dollars)
+  - single.row1.product: single.row1.product (form tcw; printed '(c)'; type NonNegDollars)
+  - single.row1.tax: single.row1.tax (form tcw; printed 'Tax'; type Dollars)
+  - single.row2.product: single.row2.product (form tcw; printed '(c)'; type NonNegDollars)
+  - single.row2.tax: single.row2.tax (form tcw; printed 'Tax'; type Dollars)
+  - single.row3.product: single.row3.product (form tcw; printed '(c)'; type NonNegDollars)
+  - single.row3.tax: single.row3.tax (form tcw; printed 'Tax'; type Dollars)
+  - single.row4.product: single.row4.product (form tcw; printed '(c)'; type NonNegDollars)
+  - single.row4.tax: single.row4.tax (form tcw; printed 'Tax'; type Dollars)
+  - single.row5.product: single.row5.product (form tcw; printed '(c)'; type NonNegDollars)
+  - single.row5.tax: single.row5.tax (form tcw; printed 'Tax'; type Dollars)
+  - single.result: single.result (form tcw; printed 'Tax'; type Dollars)
+  - mfj.row1.product: mfj.row1.product (form tcw; printed '(c)'; type NonNegDollars)
+  - mfj.row1.tax: mfj.row1.tax (form tcw; printed 'Tax'; type Dollars)
+  - mfj.row2.product: mfj.row2.product (form tcw; printed '(c)'; type NonNegDollars)
+  - mfj.row2.tax: mfj.row2.tax (form tcw; printed 'Tax'; type Dollars)
+  - mfj.row3.product: mfj.row3.product (form tcw; printed '(c)'; type NonNegDollars)
+  - mfj.row3.tax: mfj.row3.tax (form tcw; printed 'Tax'; type Dollars)
+  - mfj.row4.product: mfj.row4.product (form tcw; printed '(c)'; type NonNegDollars)
+  - mfj.row4.tax: mfj.row4.tax (form tcw; printed 'Tax'; type Dollars)
+  - mfj.row5.product: mfj.row5.product (form tcw; printed '(c)'; type NonNegDollars)
+  - mfj.row5.tax: mfj.row5.tax (form tcw; printed 'Tax'; type Dollars)
+  - mfj.result: mfj.result (form tcw; printed 'Tax'; type Dollars)
+  - mfs.row1.product: mfs.row1.product (form tcw; printed '(c)'; type NonNegDollars)
+  - mfs.row1.tax: mfs.row1.tax (form tcw; printed 'Tax'; type Dollars)
+  - mfs.row2.product: mfs.row2.product (form tcw; printed '(c)'; type NonNegDollars)
+  - mfs.row2.tax: mfs.row2.tax (form tcw; printed 'Tax'; type Dollars)
+  - mfs.row3.product: mfs.row3.product (form tcw; printed '(c)'; type NonNegDollars)
+  - mfs.row3.tax: mfs.row3.tax (form tcw; printed 'Tax'; type Dollars)
+  - mfs.row4.product: mfs.row4.product (form tcw; printed '(c)'; type NonNegDollars)
+  - mfs.row4.tax: mfs.row4.tax (form tcw; printed 'Tax'; type Dollars)
+  - mfs.row5.product: mfs.row5.product (form tcw; printed '(c)'; type NonNegDollars)
+  - mfs.row5.tax: mfs.row5.tax (form tcw; printed 'Tax'; type Dollars)
+  - mfs.result: mfs.result (form tcw; printed 'Tax'; type Dollars)
+  - hoh.row1.product: hoh.row1.product (form tcw; printed '(c)'; type NonNegDollars)
+  - hoh.row1.tax: hoh.row1.tax (form tcw; printed 'Tax'; type Dollars)
+  - hoh.row2.product: hoh.row2.product (form tcw; printed '(c)'; type NonNegDollars)
+  - hoh.row2.tax: hoh.row2.tax (form tcw; printed 'Tax'; type Dollars)
+  - hoh.row3.product: hoh.row3.product (form tcw; printed '(c)'; type NonNegDollars)
+  - hoh.row3.tax: hoh.row3.tax (form tcw; printed 'Tax'; type Dollars)
+  - hoh.row4.product: hoh.row4.product (form tcw; printed '(c)'; type NonNegDollars)
+  - hoh.row4.tax: hoh.row4.tax (form tcw; printed 'Tax'; type Dollars)
+  - hoh.row5.product: hoh.row5.product (form tcw; printed '(c)'; type NonNegDollars)
+  - hoh.row5.tax: hoh.row5.tax (form tcw; printed 'Tax'; type Dollars)
+  - hoh.result: hoh.result (form tcw; printed 'Tax'; type Dollars)
+  - u1250.reached: u1250.reached (form u1250; printed '(helper)'; type Bool)
+  - u1250.line1: u1250.line1 (form u1250; printed '1'; type NonNegDollars)
+  - u1250.line2: u1250.line2 (form u1250; printed '2'; type NonNegDollars)
+  - u1250.line3: u1250.line3 (form u1250; printed '3'; type NonNegDollars)
+  - u1250.line4: u1250.line4 (form u1250; printed '4'; type NonNegDollars)
+  - u1250.line5: u1250.line5 (form u1250; printed '5'; type NonNegDollars)
+  - u1250.line6: u1250.line6 (form u1250; printed '6'; type NonNegDollars)
+  - u1250.line7: u1250.line7 (form u1250; printed '7'; type NonNegDollars)
+  - u1250.line8: u1250.line8 (form u1250; printed '8'; type NonNegDollars)
+  - u1250.line9: u1250.line9 (form u1250; printed '9'; type NonNegDollars)
+  - u1250.line10: u1250.line10 (form u1250; printed '10'; type NonNegDollars)
+  - u1250.line12: u1250.line12 (form u1250; printed '12'; type NonNegDollars)
+  - u1250.line16: u1250.line16 (form u1250; printed '16'; type Dollars; a loss carryover printed in parentheses, held as a negative amount)
+  - u1250.line11: u1250.line11 (form u1250; printed '11'; type NonNegDollars)
+  - u1250.line13: u1250.line13 (form u1250; printed '13'; type NonNegDollars)
+  - u1250.line14: u1250.line14 (form u1250; printed '14'; type NonNegDollars)
+  - u1250.line15: u1250.line15 (form u1250; printed '15'; type Dollars)
+  - u1250.combined: u1250.combined (form u1250; printed '(helper)'; type Dollars)
+  - u1250.line17: u1250.line17 (form u1250; printed '17'; type NonNegDollars)
+  - u1250.line18: u1250.line18 (form u1250; printed '18'; type NonNegDollars)
+
+# Output
+
+Keep the exact declared type on every requested result id. A mathematically nonnegative result
+may still have a published Dollars interface; do not replace it with NonNegDollars. Before
+returning, check that each local computed reference is defined in this reply and each foreign
+reference is in the supplied catalog. These are syntax/interface requirements, not tax formulas.
+
+Return ONLY a YAML document of the form
+
+lines:
+  - id: <exact id from the required-line lists above>
+    printed: "<printed>"
+    label: "<the IRS wording>"
+    type: <Dollars | NonNegDollars | Rate | Count | Bool | Enum(name)>
+    expr: <one atom>
+    refuses: [<screening input id>, ...]   # optional
+    shown_when: <Bool line id of this document>   # required where the IRS text makes the line's display conditional
+  - ...
+
+plus any helper lines you need (printed: "(helper)", ids "f7203.h_<name>"). No prose before
+or after the YAML. Where the IRS text leaves a point genuinely open, choose a reading and add a
+`note:` field on that line saying what was open and what you chose.
+
+`shown_when` is required on every printed line whose display the IRS text makes conditional
+(the form or worksheet shows the line, or an amount on it, for some returns or entries only): give the
+Bool line of this document that is true exactly when the line is shown. Leave it out only on a line
+the IRS text always shows. The data-model table above calls the field optional because most lines are
+always shown, not because it may be omitted where the text conditions a line.
+
+# IRS text (archived snapshots; page markers show document, revision and page)
+
+===== f7203 (Rev. December 2022 (Form 7203; the current irs-pdf edition; no 2025 revision exists)) page 1 of 2, as laid out =====
+Form   7203
+(Rev. December 2022)
+                                         S Corporation Shareholder Stock and
+                                               Debt Basis Limitations
+                                                                                                                                OMB No. 1545-2302
+
+
+Department of the Treasury                               Attach to your tax return.                                             Attachment
+Internal Revenue Service            Go to www.irs.gov/Form7203 for instructions and the latest information.                     Sequence No. 203
+Name of shareholder                                                                                           Identifying number
+
+
+A     Name of S corporation                                                                                   B   Employer identification number
+
+
+C Stock block (see instructions):
+D Check applicable box(es) to indicate how stock was acquired:
+  (1)    Original shareholder (2)       Purchased     (3)    Inherited     (4)     Gift   (5)     Other:
+E Check if you have a Regulations section 1.1367-1(g) election in effect during the tax year for this S corporation             .   .    .   .   .
+    Part I      Shareholder Stock Basis
+  1   Stock basis at the beginning of the corporation’s tax year . . . . . . . . . . . . . . .                              1
+  2   Basis from any capital contributions made or additional stock acquired during the tax year . . . .                    2
+  3a Ordinary business income (enter losses in Part III) . . . . . . . . .                    3a
+    b Net rental real estate income (enter losses in Part III)     . . . . . . . .            3b
+    c Other net rental income (enter losses in Part III) . . . . . . . . . .                  3c
+    d Interest income . . . . . . . . . . . . . . . . . . . . .                               3d
+    e Ordinary dividends . . . . . . . . . . . . . . . . . . . .                              3e
+    f Royalties . . . . . . . . . . . . . . . . . . . . . . .                                  3f
+    g Net capital gains (enter losses in Part III)    . . . . . . . . . . . .                 3g
+    h Net section 1231 gain (enter losses in Part III) . . . . . . . . . . .                  3h
+    i Other income (enter losses in Part III) . . . . . . . . . . . . . .                      3i
+    j Excess depletion adjustment . . . . . . . . . . . . . . . .                              3j
+    k Tax-exempt income . . . . . . . . . . . . . . . . . . .                                 3k
+    l Recapture of business credits . . . . . . . . . . . . . . . .                            3l
+    m Other items that increase stock basis        . . . . . . . . . . . . .                  3m
+  4   Add lines 3a through 3m . . . . . . . . . . . . . . . . . . . . . . . . . .                                           4
+  5   Stock basis before distributions. Add lines 1, 2, and 4 . . . . . . . . . . . . . . . .                               5
+  6   Distributions (excluding dividend distributions)       . . . . . . . . . . . . . . . . . .                            6
+      Note: If line 6 is larger than line 5, subtract line 5 from line 6 and report the result as a capital gain on
+      Form 8949 and Schedule D. See instructions.
+  7   Stock basis after distributions. Subtract line 6 from line 5. If the result is zero or less, enter -0-, skip
+      lines 8 through 14, and enter -0- on line 15 . . . . . . . . . . . . . . . . . . . .                                  7
+  8a Nondeductible expenses . . . . . . . . . . . . . . . . . .                               8a
+    b Depletion for oil and gas . . . . . . . . . . . . . . . . . .                           8b
+    c Business credits (sections 50(c)(1) and (5)) . . . . . . . . . . . .                    8c
+  9   Add lines 8a through 8c . . . . . . . . . . . . . . . . . . . . . . . . . .                                           9
+ 10   Stock basis before loss and deduction items. Subtract line 9 from line 7. If the result is zero or less,
+      enter -0-, skip lines 11 through 14, and enter -0- on line 15 . . . . . . . . . . . . . .                            10
+ 11   Allowable loss and deduction items. Enter the amount from line 47, column (c) . . . . . . . .                        11
+ 12   Debt basis restoration (see net increase in instructions for line 23) . . . . . . . . . . . .                        12
+ 13   Other items that decrease stock basis . . . . . . . . . . . . . . . . . . . . .                                      13
+ 14   Add lines 11, 12, and 13 . . . . . . . . . . . . . . . . . . . . . . . . . .                                         14
+ 15   Stock basis at the end of the corporation’s tax year. Subtract line 14 from line 10. If the result is
+      zero or less, enter -0-      . . . . . . . . . . . . . . . . . . . . . . . . . .                                     15
+ Part II        Shareholder Debt Basis
+                           Section A—Amount of Debt (If more than three debts, see instructions.)
+                                                                      (a) Debt 1         (b) Debt 2            (c) Debt 3
+                               Description                            Formal note        Formal note           Formal note              (d) Total
+                                                                      Open account       Open account          Open account
+ 16       Loan balance at the beginning of the corporation’s
+          tax year . . . . . . . . . . . . . . .
+ 17       Additional loans (see instructions) . . . . . . .
+ 18       Loan balance before repayment. Add lines 16 and 17
+ 19       Principal portion of debt repayment (this line doesn’t
+          include interest) . . . . . . . . . . . . .
+ 20       Loan balance at the end of the corporation’s tax year.
+          Subtract line 19 from line 18    . . . . . . . .
+For Paperwork Reduction Act Notice, see separate instructions.                      Cat. No. 56396V                        Form 7203 (Rev. 12-2022)
+
+
+===== f7203 (Rev. December 2022 (Form 7203; the current irs-pdf edition; no 2025 revision exists)) page 2 of 2, as laid out =====
+Form 7203 (Rev. 12-2022)                                                                                                             Page 2
+ Part II      Shareholder Debt Basis (continued)
+                                        Section B—Adjustments to Debt Basis
+                               Description                             (a) Debt 1      (b) Debt 2          (c) Debt 3        (d) Total
+ 21     Debt basis at the beginning of the corporation’s tax
+        year     . . . . . . . . . . . . . . . .
+ 22     Enter the amount, if any, from line 17 . . . . . .
+ 23     Debt basis restoration (see instructions) . . . . .
+ 24     Debt basis before repayment. Add lines 21, 22, and 23
+ 25     Divide line 24 by line 18 . . . . . . . . . .
+ 26     Nontaxable debt repayment. Multiply line 25 by line 19
+ 27     Debt basis before nondeductible expenses and
+        losses. Subtract line 26 from line 24 . . . . . .
+ 28     Nondeductible expenses and oil and gas depletion
+        deductions in excess of stock basis . . . . . .
+ 29     Debt basis before losses and deductions. Subtract line
+        28 from line 27. If the result is zero or less, enter -0- .
+ 30     Allowable losses in excess of stock basis. Enter the
+        amount from line 47, column (d) . . . . . . .
+ 31     Debt basis at the end of the corporation’s tax
+        year. Subtract line 30 from line 29. If the result is zero
+        or less, enter -0- . . . . . . . . . . . .
+                                                 Section C—Gain on Loan Repayment
+ 32     Repayment. Enter the amount from line 19 . . . .
+ 33     Nontaxable repayments. Enter the amount from line 26
+ 34     Reportable gain. Subtract line 33 from line 32 . .
+Part III      Shareholder Allowable Loss and Deduction Items
+                                                             (a) Current   (b) Carryover   (c) Allowable    (d) Allowable   (e) Carryover
+                                                             year losses      amounts        loss from        loss from       amounts
+                           Description                           and        (column (e))    stock basis      debt basis
+                                                             deductions       from the
+                                                                           previous year
+ 35     Ordinary business loss . . . . . . .
+ 36     Net rental real estate loss . . . . . .
+ 37     Other net rental loss . . . . . . . .
+ 38     Net capital loss . . . . . . . . . .
+ 39     Net section 1231 loss . . . . . . . .
+ 40     Other loss    . . . . . . . . . . .
+ 41     Section 179 deductions . . . . . . .
+ 42     Charitable contributions . . . . . . .
+ 43     Investment interest expense      . . . . .
+ 44     Section 59(e)(2) expenditures . . . . .
+ 45     Other deductions . . . . . . . . .
+ 46     Foreign taxes paid or accrued . . . . .
+ 47     Total loss. Add lines 35 through 46 for each
+        column. Enter the total loss in column (c) on
+        line 11 and enter the total loss in column (d)
+        on line 30 . . . . . . . . . . . .
+                                                                                                                    Form 7203 (Rev. 12-2022)
+
+
+===== i7203 (Rev. December 2022 (Instructions for Form 7203; the current irs-pdf edition; no 2025 revision exists)) page 1 of 5, in reading order =====
+Instructions for Form 7203
+(Rev. December 2022)
+Department of the Treasury Internal Revenue Service
+S Corporation Shareholder Stock and Debt Basis Limitations
+Section references are to the Internal Revenue Code unless otherwise noted.
+Future Developments
+For the latest information about developments related to Form 7203 and its instructions, such as legislation enacted after they were published, go to IRS.gov/ Form7203.
+What’s New
+New items on Form 7203. New item D checkbox(es) are added for stock acquisition method(s). New item E checkbox is added to indicate when a Regulations section 1.1367-1(g) election is in effect during the tax year for this S corporation. See Item D and Item E for details.
+Reminder
+Form 7203 and its separate instructions are developed to replace the 3-part Worksheet for Figuring a Shareholder’s Stock and Debt Basis and its related instructions formerly found in the Shareholder's Instructions for Schedule K-1 (Form 1120-S).
+General Instructions
+Purpose of Form
+Use Form 7203 to figure potential limitations of your share of the S corporation's deductions, credits, and other items that can be deducted on your return.
+Who Must File
+Form 7203 is filed by S corporation shareholders who: • Are claiming a deduction for their share of an aggregate loss from an S corporation (including an aggregate loss not allowed last year because of basis limitations), • Received a non-dividend distribution from an S corporation, • Disposed of stock in an S corporation (whether or not gain is recognized), or • Received a loan repayment from an S corporation.
+It may be beneficial for shareholders to complete
+and retain Form 7203 even for years it is not
+TIP
+required to be filed, as this will ensure their bases are consistently maintained year after year.
+Limitations on Losses, Deductions, and Credits
+There are potential limitations on corporate losses that you can deduct on your return. These limitations and the order in which you must apply them are as follows: the basis limitations (Form 7203), the at-risk limitations (Form 6198), the passive activity loss limitations (Form 8582),
+and the excess business loss limitations (Form 461). See the Shareholder's Instructions for Schedule K-1 (Form 1120-S) for details.
+Basis Limitations
+Generally, the deduction for your share of aggregate losses and deductions reported on Schedule K-1 (Form 1120-S) is limited to the basis of your stock and loans from you to the corporation. For details and exceptions, see section 1366(d). The basis of your stock is generally figured at the end of the corporation's tax year. Any losses and deductions not allowed this year because of the basis limit can be carried forward indefinitely and deducted in a later year subject to the basis limit for that year.
+You are responsible for keeping the information needed to figure the basis of your stock in the corporation. Schedule K-1 (Form 1120-S) provides information to help you figure your stock basis at the end of each corporate tax year. The basis of your stock (generally, its cost) is adjusted annually as follows and, except as noted, in the order listed. In addition, basis may be adjusted under other provisions of the Internal Revenue Code. You should generally use this form to figure your aggregate stock and debt basis. 1. Basis is increased by (a) all income (including tax-exempt income) reported on Schedule K-1 (Form 1120-S), and (b) the excess of the deduction for depletion (other than oil and gas depletion) over the basis of the property subject to depletion.
+You must report on your return (if you are required to file one) any amount required to be included in gross income for it to increase your basis.
+!
+CAUTION
+2. Basis is decreased (but not below zero) by (a) property distributions (including cash) made by the corporation reported on Schedule K-1 (Form 1120-S), box 16, code D, minus (b) the amount of such distributions in excess of the basis in your stock. 3. Basis is decreased (but not below zero) by (a) nondeductible expenses, and (b) the depletion deduction for any oil and gas property held by the corporation, but only to the extent your share of the property's adjusted basis exceeds that deduction. 4. Basis is decreased (but not below zero) by all losses and deductions reported on Schedule K-1 (Form 1120-S).
+You may elect to decrease your basis under (4) prior to decreasing your basis under (3). If you make this election, any amount described under (3) that exceeds the basis of your stock and debt owed to you by the corporation is treated as an amount described under (3) for the following tax year.
+Oct 19, 2022
+Cat. No. 74861H
+
+
+===== i7203 (Rev. December 2022 (Instructions for Form 7203; the current irs-pdf edition; no 2025 revision exists)) page 2 of 5, in reading order =====
+To make the election, attach a statement to your timely filed original or amended return that states you agree to the carryover rule of Regulations section 1.1367-1(g) and the name of the S corporation to which the rule applies. Once made, the election applies to the year for which it is made and all future tax years for that S corporation, unless the IRS agrees to revoke your election.
+The basis of each share of stock is increased or decreased (but not below zero) based on its pro rata share of the above adjustments. If the total decreases in basis attributable to a share exceed that share's basis, the excess reduces (but not below zero) the remaining bases of all other shares of stock in proportion to the remaining basis of each of those shares.
+Basis of loans. The basis of your loans to the corporation is generally the balance the corporation owes you, adjusted for any reductions and restorations of loan basis. See the instructions for box 16, code E, in the Shareholder's Instructions for Schedule K-1 (Form 1120-S). Any amounts described in (3) and (4), earlier, not used to offset amounts in (1), earlier, or to reduce your stock basis, are used to reduce your loan basis (to the extent of such basis prior to such reduction).
+When determining your basis in loans to the corporation, remember that:
+!
+CAUTION
+• Distributions don't reduce loan basis, and • Loans that a shareholder guarantees or co-signs aren't
+part of a shareholder's loan basis. Shareholders only obtain basis from acting as a guarantor or in a similar capacity to the extent the shareholder makes a payment pursuant to the guarantee.
+See Regulations section 1.1366-2(a) and section 1367 and its regulations for more details.
+Specific Instructions
+Name of Shareholder
+Enter the name shown on your Schedule K-1 (Form 1120-S). If you are married filing jointly and you received a Schedule K-1 (Form 1120-S) for you and your spouse, complete a separate Form 7203 for each spouse.
+Item C
+When a shareholder has a different basis in different blocks of stock, pass-through items are generally allocated pro rata to all shares, regardless of their different bases. If there is a partial stock sale or partial redemption, you may file more than one Form 7203 and provide a description of what period the form covers. See Regulations section 1.1367-1(b)(2) and (c)(3) for details.
+Item D
+Check applicable box(es) to indicate how stock was acquired. If you didn't acquire the stock through purchase, inheritance, gift, or as an original shareholder, check “Other” and enter the method by which you acquired your stock.
+Item E
+Check the box to indicate if you have a Regulations section 1.1367-1(g) election in effect during the tax year for this S corporation. See Regulations section 1.1367-1(g) for details.
+Part I. Shareholder Stock Basis
+Part I of Form 7203 addresses adjustments to stock basis as provided under section 1367. Other code sections might also cause a reduction in S corporation stock basis.
+!
+CAUTION
+Line 1. Enter your basis in the stock of the S corporation at the beginning of the corporation’s tax year. Unless this is your initial year owning stock in the S corporation, this amount should be the same as your ending stock basis from the prior tax year. Stock basis can’t be less than zero. Don’t include any basis from indebtedness on this line. Stock basis and debt basis must be figured separately. Debt basis is addressed in Part II of this form.
+Line 2. Enter any additional contributions to the capital of the S corporation or any additional acquisitions of stock. Don’t include any loans to the S corporation. The basis of stock you purchased is usually its cost. If you contributed property to the S corporation in exchange for stock in a section 351 transaction, your stock basis is generally figured by taking the carryover basis of assets transferred to the corporation, less the liabilities assumed by the corporation. If the assumed liabilities exceed the adjusted tax basis of the contributed assets, see section 357(c). See section 358 for more information on the basis of stock received in a section 351 transaction. The basis of inherited property is generally the fair market value (FMV) at the date of death or the alternate valuation date. See section 1014 and Regulations section 1.1014-4. The basis of stock acquired by gift is generally the basis of the stock in the hands of the donor. There are special rules if the FMV of the stock is less than the donor’s adjusted basis. See Regulations sections 1.1015-1, 1.1366-2(a)(6), and 1.1366-2(a)(7). The basis for stock received as compensation is the FMV on the date the compensation is included in income. See Pub. 551 for details.
+Line 3. Enter on lines 3a through 3m all separately figured and non-separately figured items of income from Schedule K-1 (Form 1120-S). See below for specific instructions. Reminder. Enter only positive amounts from Schedule K-1 (Form 1120-S) on line 3. Negative amounts (decreases to stock basis) are entered in Part III.
+Line 3i. Enter the amount of other income that increases basis. Under Notice 2020-69, increase stock basis under section 961(a) when the U.S. shareholder has a subpart F
+-2-
+Instructions for Form 7203 (Rev. 12-2022)
+
+
+===== i7203 (Rev. December 2022 (Instructions for Form 7203; the current irs-pdf edition; no 2025 revision exists)) page 3 of 5, in reading order =====
+inclusion (as defined in section 959(a)(2)) or global intangible low-taxed income (GILTI) inclusion amount (as defined in section 951A) attributable to an S corporation-owned controlled foreign corporation (CFC).
+Line 3j. Enter the amount by which your cumulative depletion deduction exceeds your proportionate share of basis in the property subject to depletion. See information reported in Schedule K-1 (Form 1120-S), box 15, using code C. For oil and gas depletion, don’t enter an amount. See the instructions for line 8b for the decrease to basis.
+Line 3k. Enter the sum of the amounts from Schedule K-1 (Form 1120-S), box 16, codes A and B.
+Basis isn’t increased by excluded discharge of indebtedness income of the S corporation under sections 108(a) and 108(d)(7)(A).
+!
+CAUTION
+The income reported on line 3 should be reported on the appropriate areas of your return. See the Shareholder's Instructions for Schedule K-1 (Form 1120-S) for details.
+Line 6. Enter the distributions reported on Schedule K-1 (Form 1120-S), box 16, code D. Don’t include any Form 1099-DIV distributions (dividend distributions from the accumulated earnings and profits while a C corporation) on this line.
+Note. If the amount of the distribution is more than the stock basis before distributions, report the excess amount as a capital gain on Form 8949, Sales and Other Dispositions of Capital Assets, and Schedule D. Don’t increase your stock basis for the amount of capital gain reported for the excess. See Nondividend distributions in the Instructions for Form 8949.
+Leave lines 8a, 8b, and 8c blank if you made an election under Regulations section 1.1367-1(g). If an election was made, enter this information on line 13.
+!
+CAUTION
+Line 8a. Enter the amount from Schedule K-1 (Form 1120-S), box 16, code C.
+Line 8b. Enter the amount of oil and gas depletion claimed on your personal return up to your proportionate share of basis in the property subject to depletion. Any cumulative depletion in excess of your proportionate share of basis in the property subject to depletion won’t reduce your basis. Don’t enter an amount for depletion not related to oil and gas property.
+Line 8c. Certain credits require the reduction of both an S corporation's assets as well as the shareholder's stock basis. See sections 50(c)(1) and (5) for details.
+Line 11. Use Part III to figure the total allowable loss and deduction items from stock basis. Enter the total from line 47, column (c). This amount can’t exceed the amount on line 10.
+Line 12. Use Part II to figure the debt basis restoration, if any. Enter the total from line 23.
+Line 13. Enter any other decreases to stock basis not accounted for on the lines above. This includes the reduction to basis for the sale or redemption of part of your stock. If an election is made under Regulations section 1.1367-1(g), enter the amounts on this line as instructed on line 8, including any prior year carryover amounts.
+If a portion of your stock is redeemed, sold, or
+otherwise disposed of during the year, attach two
+TIP
+separate forms. Use the first to figure your stock basis at the date of sale and the second to figure your stock and debt basis at year end.
+Part II. Shareholder Debt Basis
+If you have more than three loans, use additional
+copies of Part II. List the total sum of all loans on
+TIP
+the first page only.
+You must complete this section if you have personally loaned money to the corporation.
+You must account for each formal note (notes with a written instrument) made to your S corporation by entering it separately in its own column. You can’t aggregate multiple loans into a single column. If you have more than three loans, use additional copies of Part II.
+Loans made to the S corporation that aren’t evidenced by a written instrument are referred to as an open account debt and aren’t separately tracked. If an open account debt has a year-end balance of more than $25,000, it will be classified as a formal note at the beginning of the next tax year and must be separately tracked.
+Loans that a shareholder guarantees or co-signs aren’t part of a shareholder’s loan basis except to the extent the shareholder makes a payment on the loan guaranteed or co-signed.
+!
+CAUTION
+Line 16. Enter the balance of each loan to the S corporation at the beginning of the corporation’s tax year in a separate column.
+Line 17. Enter any new loans made during the tax year and evidenced by a formal note in a separate column. If a formal note is refinanced, any increase should be entered on line 17 under the same column as the original loan. Advances and repayments made during the S corporation’s tax year on an open account are netted at the close of the S corporation’s tax year to determine the amount of any net advance or net repayment. See Regulations section 1.1367-2(d)(2). Enter any net advances on line 17 under the same column as the open account debt. If this is the first year of the open account debt, enter the net advance in its own column on line 17.
+Any debt that exceeded $25,000 at the end of the prior year is treated as a formal note for purposes of calculating the gain on loan repayment. See Regulations section 1.1367-2(a)(2)(ii).
+!
+CAUTION
+Line 19. For a formal note, enter the amount of principal repayment specific to each loan.
+-3-
+Instructions for Form 7203 (Rev. 12-2022)
+
+
+===== i7203 (Rev. December 2022 (Instructions for Form 7203; the current irs-pdf edition; no 2025 revision exists)) page 4 of 5, in reading order =====
+For open account debt, if the repayments exceed the advances for the tax year, the net repayment should be entered on line 19.
+Line 21. Enter the debt basis of your loan(s) to the S corporation at the beginning of the corporation’s tax year.
+Line 22. Enter the amount from line 17 on line 22.
+Line 23. You have reduced debt basis if line 21 is less than line 16. Per section 1367(b)(2)(B), if debt basis has been reduced, it can only be restored with a net increase. The net increase is the amount by which the items that increase stock basis per section 1367(a)(1) (for example, income, tax-exempt income, and excess depletion) exceed the items that decrease stock basis per section 1367(a)(2) (for example, losses, deductions, nondeductibles, nondividend distributions, etc.). See Regulations section 1.1367-2(c)(1). The net increase is figured as follows: Line 4 Minus line 6 Minus line 9 Minus line 13 (as applicable) Minus line 47(a) Minus line 47(b) If the net increase figured exceeds the total reduction in debt basis (line 16 minus line 21), then the restoration is limited to the amount needed to restore debt basis to the face of the loan.
+If you have multiple debts, the net increase is applied first to restore the reduction of basis in any debt repaid in the tax year to the extent necessary to offset any gain that would otherwise be realized. Any remaining net increase is applied to each debt in proportion to its reduced basis. See Regulations section 1.1367-2(c)(2).
+!
+CAUTION
+Line 28. Enter the smaller of the nondeductible expenses and oil and gas depletion deductions in excess of stock basis (line 9 minus line 7) or line 27. If an election is made under Regulations section 1.1367-1(g), enter the smaller of the portion of line 13 that is attributable to the Regulations section 1.1367-1(g) election or line 27. Nondeductible expenses in excess of stock and debt basis don’t carry forward (unless an election is made under Regulations section 1.1367-1(g)).
+Line 30. Enter the amount from line 47(d) in the total column on line 30.
+If you have more than one loan to the corporation, any allocated reduction is prorated to the loans based on the ratio that each individual loan basis bears to the aggregate bases of the loans. See Regulations section 1.1367-2(b)(3).
+!
+CAUTION
+Line 34. The character of the gain on repayment is dependent on whether the debt is evidenced by a formal note or is an open account. Debt evidenced by a formal note will result in capital gain, and should be reported on Form 8949 and Schedule D. Any open account debt (including debt referenced in Regulations section 1.1367-2(a)(2)(ii)) will result in ordinary gain and should be reported on Form 4797, Sales of Business Property.
+Gain recognized on loan repayment doesn’t increase basis.
+!
+CAUTION
+Part III. Shareholder Allowable Loss and Deduction Items
+The corporate losses and other deduction items are limited to the sum of your stock and debt basis. When stock and debt basis is insufficient, and there is more than one type of loss or deduction item that reduces basis, the amounts allowed as a loss or deduction are allocated on a pro rata basis. See Regulations sections 1.1366-2(a)(4) and (5).
+Loss and deductions in excess of basis are suspended and carried forward indefinitely and the character of the loss and deduction items is retained.
+Part III shows the pro rata allocation and tracks any loss or deduction carryforward.
+Column (a). Enter the loss and deduction amounts for each item as reported on your Schedule K-1 (Form 1120-S).
+Column (b). Enter any loss or deduction items disallowed due to basis limitations in prior years that were carried forward.
+Column (c). If line 10 is zero, skip column (c). If stock basis, as reported on line 10, is greater than the sum of column (a) and column (b), line 47, enter the sum of each line for column (a) plus column (b) in column (c). If stock basis, as reported on line 10, is less than the sum of column (a) and column (b), line 47, enter the pro rata amount on the corresponding line in column (c). The total allocation amount reported in column (c), line 47, can’t exceed the amount reported on line 10.
+Column (d). If line 29 is zero, skip column (d). If column (c), line 47, is less than line 10, skip column (d). If debt basis, as reported on line 29, is greater than column (a) plus column (b) minus column (c), line 47, enter column (a) plus column (b) minus column (c), in column (d) for each line item. If debt basis, as reported on line 29, is less than column (a) plus column (b) minus column (c), line 47, enter the pro rata amount on the corresponding line in column (d). The total allocation amount reported in column (d), line 47, can’t exceed the amount reported on line 29.
+-4-
+Instructions for Form 7203 (Rev. 12-2022)
+
+
+===== i7203 (Rev. December 2022 (Instructions for Form 7203; the current irs-pdf edition; no 2025 revision exists)) page 5 of 5, as laid out =====
+  The allowable losses and deductions from columns (c)                                      excess in column (e) for each line item. If you disposed of
+and (d) should be reported on the appropriate areas of                                      all your stock, see Regulations section 1.1366-2(a)(6).
+your return (subject to any additional limitations).
+Column (e). If the sum of column (a) plus column (b)
+exceeds the sum of column (c) plus column (d), enter the
+
+Paperwork Reduction Act Notice. We ask for the information on this form to carry out the Internal Revenue laws of the
+United States. You are required to give us the information. We need it to ensure that you are complying with these laws
+and to allow us to figure and collect the right amount of tax.
+   You are not required to provide the information requested on a form that is subject to the Paperwork Reduction Act
+unless the form displays a valid OMB control number. Books or records relating to a form or its instructions must be
+retained as long as their contents may become material in the administration of any Internal Revenue law. Generally, tax
+returns and return information are confidential, as required by section 6103.
+   The time needed to complete and file this form will vary depending on individual circumstances. The estimated burden
+for individual and exempt organization taxpayers filing this form is approved under OMB control number 1545-0074 and
+1545-0047 and is included in the estimates shown in the instructions for their individual and exempt organization tax
+return. The estimated burden for all other taxpayers who file this form is shown below.
+
+Recordkeeping . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .   2 hr., 10 min.
+Learning about the law or the form . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .                    15 min.
+Preparing and sending the form to the IRS. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .                  1 hr., 21 min.
+
+
+
+  If you have comments concerning the accuracy of these time estimates or suggestions for making this form simpler,
+we would be happy to hear from you. See the instructions for the tax return with which this form is filed.
+
+
+
+
+Instructions for Form 7203 (Rev. 12-2022)                                             -5-
+

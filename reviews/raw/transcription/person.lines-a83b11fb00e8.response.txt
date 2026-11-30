@@ -1,0 +1,475 @@
+```yaml
+lines:
+  - id: person.h_is_sep
+    printed: "(helper)"
+    label: "This person contributed for themself, as a self-employed person, to a SEP IRA (Deduction Worksheet for Self-Employed applies)"
+    type: Bool
+    expr: {op: test, eq: [person.plan, {const: "sep"}]}
+
+  - id: person.h_is_simple
+    printed: "(helper)"
+    label: "This person contributed for themself, as a self-employed person, to a SIMPLE IRA"
+    type: Bool
+    expr: {op: test, eq: [person.plan, {const: "simple"}]}
+
+  - id: person.h_sc_net
+    printed: "(helper)"
+    label: "Net profit or (loss) from Schedule C, line 31, of all this person's businesses (Schedule SE, line 2)"
+    type: Dollars
+    expr: {op: sum_over, collection: sc, field: sc.line31}
+    refuses: [person.se_screen]
+
+  - id: person.h_w2_box3
+    printed: "(helper)"
+    label: "Total of box 3 of this person's Forms W-2"
+    type: NonNegDollars
+    expr: {op: sum_over, collection: w2, field: w2.box3}
+
+  - id: person.h_w2_box7
+    printed: "(helper)"
+    label: "Total of box 7 of this person's Forms W-2"
+    type: NonNegDollars
+    expr: {op: sum_over, collection: w2, field: w2.box7}
+
+  - id: person.h_ss_wages
+    printed: "(helper)"
+    label: "Total social security wages and tips (total of boxes 3 and 7 on Form(s) W-2) (Schedule SE, line 8a)"
+    type: NonNegDollars
+    expr: {op: sum, of: [person.h_w2_box3, person.h_w2_box7]}
+    refuses: [person.rrta]
+
+  - id: person.sep_s1
+    printed: "Step 1"
+    label: "Enter your net profit from Schedule C (Form 1040), line 31"
+    type: Dollars
+    expr: {op: copy, from: person.h_sc_net}
+    refuses: [person.plan_screen]
+    shown_when: person.h_is_sep
+
+  - id: person.se_line6
+    printed: "(helper)"
+    label: "Schedule SE, line 6, for this person"
+    type: NonNegDollars
+    expr: {op: copy, from: {def: se, bind: {line2: person.h_sc_net, line8a: person.h_ss_wages}, line: line6}}
+    refuses: [person.se_screen, person.rrta]
+
+  - id: person.se_line12
+    printed: "(helper)"
+    label: "Self-employment tax (Schedule SE, line 12) for this person"
+    type: NonNegDollars
+    expr: {op: copy, from: {def: se, bind: {line2: person.h_sc_net, line8a: person.h_ss_wages}, line: line12}}
+    refuses: [person.se_screen, person.rrta]
+
+  - id: person.se_line13
+    printed: "(helper)"
+    label: "Deduction for one-half of self-employment tax (Schedule SE, line 13) for this person"
+    type: NonNegDollars
+    expr: {op: copy, from: {def: se, bind: {line2: person.h_sc_net, line8a: person.h_ss_wages}, line: line13}}
+    refuses: [person.se_screen, person.rrta]
+
+  - id: person.h_se3
+    printed: "(helper)"
+    label: "Schedule SE, line 3, for this person"
+    type: Dollars
+    expr: {op: copy, from: {def: se, bind: {line2: person.h_sc_net, line8a: person.h_ss_wages}, line: line3}}
+    refuses: [person.se_screen]
+
+  - id: person.h_se4a
+    printed: "(helper)"
+    label: "Schedule SE, line 4a, for this person"
+    type: Dollars
+    expr: {op: copy, from: {def: se, bind: {line2: person.h_sc_net, line8a: person.h_ss_wages}, line: line4a}}
+    refuses: [person.se_screen]
+
+  - id: person.sep_s2
+    printed: "Step 2"
+    label: "Enter your deduction for self-employment tax from Schedule 1 (Form 1040), line 15"
+    type: NonNegDollars
+    expr: {op: copy, from: person.se_line13}
+    shown_when: person.h_is_sep
+    note: "On a joint return Schedule 1 line 15 combines both spouses; this per-person worksheet uses this person's own Schedule SE line 13, the part of line 15 attributable to the self-employed person whose plan this is."
+
+  - id: person.h_sep_ded
+    printed: "(helper)"
+    label: "SEP contribution for yourself, not to exceed your maximum deductible contribution (Step 21)"
+    type: NonNegDollars
+    expr: {op: smaller_of, of: [person.sep_contrib, person.sep_s21]}
+
+  - id: person.h_simple_comp
+    printed: "(helper)"
+    label: "SIMPLE compensation: net earnings from self-employment (Schedule SE line 4) before SIMPLE contributions; zero if less"
+    type: NonNegDollars
+    expr: {op: subtract_floor0, from: person.h_se4a, take: {const: 0}}
+
+  - id: person.h_simple_base
+    printed: "(helper)"
+    label: "SIMPLE salary reduction contribution limit for 2025 ($16,500)"
+    type: NonNegDollars
+    expr: {op: param, ref: ret.simple_limit}
+
+  - id: person.h_simple_catchup
+    printed: "(helper)"
+    label: "SIMPLE catch-up contribution limit for this person's age"
+    type: NonNegDollars
+    expr: {op: keyed_lookup, table: simple_catchup, keys: [person.simple_age]}
+
+  - id: person.h_simple_limit
+    printed: "(helper)"
+    label: "Salary reduction limit plus catch-up limit"
+    type: NonNegDollars
+    expr: {op: sum, of: [person.h_simple_base, person.h_simple_catchup]}
+
+  - id: person.h_simple_def_cap
+    printed: "(helper)"
+    label: "Smaller of the salary reduction plus catch-up limit or compensation"
+    type: NonNegDollars
+    expr: {op: smaller_of, of: [person.h_simple_limit, person.h_simple_comp]}
+    note: "Pub. 560 limits catch-up contributions to the excess of compensation over non-catch-up salary reduction contributions; read as total salary reduction contributions not more than compensation."
+
+  - id: person.h_simple_def
+    printed: "(helper)"
+    label: "Allowed SIMPLE salary reduction contributions (including catch-up)"
+    type: NonNegDollars
+    expr: {op: smaller_of, of: [person.simple_deferral, person.h_simple_def_cap]}
+
+  - id: person.h_match3
+    printed: "(helper)"
+    label: "3% of compensation"
+    type: NonNegDollars
+    expr: {op: multiply_rate, amount: person.h_simple_comp, rate: {param: ret.match_rate}}
+
+  - id: person.h_match_cap
+    printed: "(helper)"
+    label: "Matching contribution limit: dollar for dollar up to 3% of compensation"
+    type: NonNegDollars
+    expr: {op: smaller_of, of: [person.h_match3, person.h_simple_def]}
+
+  - id: person.h_comp_limit
+    printed: "(helper)"
+    label: "Annual compensation limit ($350,000)"
+    type: NonNegDollars
+    expr: {op: param, ref: ret.comp_limit}
+
+  - id: person.h_comp_capped
+    printed: "(helper)"
+    label: "Compensation taken into account, not more than $350,000"
+    type: NonNegDollars
+    expr: {op: smaller_of, of: [person.h_simple_comp, person.h_comp_limit]}
+
+  - id: person.h_nonel
+    printed: "(helper)"
+    label: "2% nonelective contribution limit"
+    type: NonNegDollars
+    expr: {op: multiply_rate, amount: person.h_comp_capped, rate: {param: ret.nonelective_rate}}
+
+  - id: person.h_emp_cap
+    printed: "(helper)"
+    label: "Employer contribution limit for the plan's formula"
+    type: NonNegDollars
+    expr:
+      op: choose
+      alternatives:
+        - guard: {op: test, eq: [person.simple_kind, {const: "match"}]}
+          then: person.h_match_cap
+        - guard: {op: test, eq: [person.simple_kind, {const: "nonelective"}]}
+          then: person.h_nonel
+
+  - id: person.h_emp
+    printed: "(helper)"
+    label: "Allowed employer contributions for yourself"
+    type: NonNegDollars
+    expr: {op: smaller_of, of: [person.simple_employer, person.h_emp_cap]}
+
+  - id: person.h_simple_total
+    printed: "(helper)"
+    label: "Total SIMPLE IRA contributions for yourself"
+    type: NonNegDollars
+    expr: {op: sum, of: [person.h_simple_def, person.h_emp]}
+
+  - id: person.s16
+    printed: "(helper)"
+    label: "Self-employed SEP and SIMPLE contributions for this person (Schedule 1, line 16)"
+    type: NonNegDollars
+    expr:
+      op: choose
+      alternatives:
+        - guard: {op: test, eq: [person.plan, {const: "sep"}]}
+          then: person.h_sep_ded
+        - guard: {op: test, eq: [person.plan, {const: "simple"}]}
+          then: person.h_simple_total
+        - guard: {op: test, eq: [person.plan, {const: "none"}]}
+          then: person.zero
+    refuses: [person.plan_screen]
+
+  - id: person.eic_se
+    printed: "(helper)"
+    label: "EIC Worksheet B line 1e (or 2c) for this person: Schedule SE line 3 minus Schedule SE line 13"
+    type: Dollars
+    expr: {op: subtract, from: person.h_se3, take: person.se_line13}
+    note: "When no self-employment tax is owed, line 13 is zero and the result equals the Schedule C line 31 amount of Part 2; optional methods (line 4b) are screened out."
+
+  - id: person.h_w2_box1
+    printed: "(helper)"
+    label: "Total of box 1 of this person's Forms W-2"
+    type: NonNegDollars
+    expr: {op: sum_over, collection: w2, field: w2.box1}
+
+  - id: person.dc_earned
+    printed: "(helper)"
+    label: "Earned income for the Form 2441 credit (line 4 or 5): wages plus Schedule SE line 3 minus Schedule 1 line 15"
+    type: Dollars
+    expr: {op: sum, of: [person.h_w2_box1, person.eic_se]}
+    note: "Form 1040 line 1z is taken per person as Form W-2 box 1; taxable dependent care benefits on line 1e cannot be split by person from the text and are not added."
+
+  - id: person.h_box10_wages
+    printed: "(helper)"
+    label: "Dependent care benefits included in box 1 of this person's Forms W-2"
+    type: NonNegDollars
+    expr: {op: sum_over, collection: w2, field: w2.box10_wages}
+
+  - id: person.dc_earned_b
+    printed: "(helper)"
+    label: "Earned income for Form 2441 lines 18 and 19 (excluding dependent care benefits)"
+    type: Dollars
+    expr: {op: subtract, from: person.dc_earned, take: person.h_box10_wages}
+
+  - id: person.sav_line1
+    printed: "(helper)"
+    label: "Form 8880 line 1: traditional and Roth IRA contributions for 2025 (no rollovers)"
+    type: NonNegDollars
+    expr: {op: sum, of: [person.ira_trad, person.sav_roth]}
+    refuses: [person.sav_able]
+
+  - id: person.ira_deduction
+    printed: "(helper)"
+    label: "IRA Deduction Worksheet line 12 for this person's IRA (12a yours, 12b spouse's)"
+    type: NonNegDollars
+    expr:
+      op: choose
+      alternatives:
+        - guard: {op: test, eq: [person.role, {const: "taxpayer"}]}
+          then: ira.line12a
+        - guard: {op: test, eq: [person.role, {const: "spouse"}]}
+          then: ira.line12b
+
+  - id: person.h_ira_l11
+    printed: "(helper)"
+    label: "IRA Deduction Worksheet line 11 for this person's IRA"
+    type: NonNegDollars
+    expr:
+      op: choose
+      alternatives:
+        - guard: {op: test, eq: [person.role, {const: "taxpayer"}]}
+          then: ira.line11a
+        - guard: {op: test, eq: [person.role, {const: "spouse"}]}
+          then: ira.line11b
+
+  - id: person.h_ira_l10_11
+    printed: "(helper)"
+    label: "Smaller of line 10 or line 11 of the IRA Deduction Worksheet"
+    type: NonNegDollars
+    expr: {op: smaller_of, of: [ira.line10, person.h_ira_l11]}
+
+  - id: person.ira_nondeductible
+    printed: "(helper)"
+    label: "Form 8606 line 1: smaller of worksheet line 10 or 11, minus line 12"
+    type: NonNegDollars
+    expr: {op: subtract_floor0, from: person.h_ira_l10_11, take: person.ira_deduction}
+
+  - id: person.ira_files_8606
+    printed: "(helper)"
+    label: "Form 8606 Part I is required: nondeductible contributions for 2025, or traditional IRA distributions with basis more than zero"
+    type: Bool
+    expr:
+      op: test
+      any:
+        - {op: test, gt: [person.ira_nondeductible, {const: 0}]}
+        - op: test
+          all:
+            - {op: test, eq: [person.ira_dist, {const: true}]}
+            - {op: test, gt: [person.ira_basis, {const: 0}]}
+
+  - id: person.ira_8606_line2
+    printed: "(helper)"
+    label: "Form 8606 line 2: total basis in traditional IRAs"
+    type: NonNegDollars
+    expr: {op: copy, from: person.ira_basis}
+    refuses: [person.ira_basis_adjusted]
+
+  - id: person.ira_dist_gate
+    printed: "(helper)"
+    label: "Form 8606 Part I is completed and the answer to 'In 2025, did you take a distribution from a traditional IRA, or make a Roth IRA conversion?' is Yes (go to line 4)"
+    type: Bool
+    expr:
+      op: test
+      all:
+        - {op: test, eq: [person.ira_files_8606, {const: true}]}
+        - {op: test, eq: [person.ira_dist, {const: true}]}
+    note: "Read as the condition that sends Form 8606 past line 3 to lines 4 to 13, which need values not collected."
+
+  - id: person.h_ira_limit
+    printed: "(helper)"
+    label: "$7,000"
+    type: NonNegDollars
+    expr: {op: param, ref: ira.limit}
+
+  - id: person.h_ira_limit50
+    printed: "(helper)"
+    label: "$8,000"
+    type: NonNegDollars
+    expr: {op: param, ref: ira.limit_50}
+
+  - id: person.h_ira_age_limit
+    printed: "(helper)"
+    label: "$7,000 if under age 50 at the end of 2025; $8,000 if age 50 or older"
+    type: NonNegDollars
+    expr:
+      op: choose
+      alternatives:
+        - guard: {op: test, eq: [person.ira_age50, {const: true}]}
+          then: person.h_ira_limit50
+        - guard: {op: test, eq: [person.ira_age50, {const: false}]}
+          then: person.h_ira_limit
+
+  - id: person.h_ira_ssb_a
+    printed: "(helper)"
+    label: "Smaller of line 7 (no plan coverage) or line 10"
+    type: NonNegDollars
+    expr: {op: smaller_of, of: [person.h_ira_age_limit, ira.line10]}
+
+  - id: person.ira_ssb
+    printed: "(helper)"
+    label: "IRA deduction for this person when no one is covered by a retirement plan (smallest of line 7, 10 or 11), for Social Security Benefits Worksheet line 6"
+    type: NonNegDollars
+    expr: {op: smaller_of, of: [person.h_ira_ssb_a, person.h_ira_l11]}
+    note: "When anyone is covered by a plan and IRA contributions were made, the line 6a/6b instructions send the filer to Pub. 590-A (ssb.pub915); this amount is the IRA deduction under the line 1a/1b 'No' path, which does not depend on income."
+
+  - id: person.h_ira_se_a
+    printed: "(helper)"
+    label: "Net earnings from self-employment minus Schedule 1 line 15"
+    type: Dollars
+    expr: {op: subtract, from: person.h_se3, take: person.se_line13}
+
+  - id: person.ira_se
+    printed: "(helper)"
+    label: "IRA Deduction Worksheet line 9 for this person: net earnings from self-employment minus Schedule 1 lines 15 and 16; if zero or less, -0-"
+    type: NonNegDollars
+    expr: {op: subtract_floor0, from: person.h_ira_se_a, take: person.s16}
+
+  - id: person.h_edu_adj_sum
+    printed: "(helper)"
+    label: "Tax-free educational assistance received in 2025 and in 2026"
+    type: NonNegDollars
+    expr: {op: sum, of: [person.edu_a2025, person.edu_a2026]}
+
+  - id: person.h_edu_adj
+    printed: "(helper)"
+    label: "Total adjustments (Adjusted Qualified Education Expenses Worksheet line 3)"
+    type: NonNegDollars
+    expr: {op: sum, of: [person.h_edu_adj_sum, person.edu_refunds]}
+
+  - id: person.h_edu_ok
+    printed: "(helper)"
+    label: "Qualified expenses paid, Form 1098-T requirement met, and student has a TIN issued by the due date"
+    type: Bool
+    expr:
+      op: test
+      all:
+        - {op: test, eq: [person.edu, {const: true}]}
+        - {op: test, eq: [person.edu_1098t, {const: true}]}
+        - {op: test, eq: [person.tin, {const: true}]}
+
+  - id: person.h_aoc
+    printed: "(helper)"
+    label: "Lines 23 to 26 lead to lines 27 through 30 (American opportunity credit) and the other AOC requirements are met"
+    type: Bool
+    expr:
+      op: test
+      all:
+        - {op: test, eq: [person.h_edu_ok, {const: true}]}
+        - {op: test, eq: [person.edu_line23, {const: false}]}
+        - {op: test, eq: [person.edu_line24, {const: true}]}
+        - {op: test, eq: [person.edu_line25, {const: false}]}
+        - {op: test, eq: [person.edu_line26, {const: false}]}
+        - {op: test, eq: [person.edu_ein, {const: true}]}
+        - {op: test, eq: [household.all_tin, {const: true}]}
+    note: "Filers must also have a TIN by the due date; household.all_tin is read as that return-level fact."
+
+  - id: person.h_llc
+    printed: "(helper)"
+    label: "Go to line 31 for this student (lifetime learning credit)"
+    type: Bool
+    expr:
+      op: test
+      all:
+        - {op: test, eq: [person.h_edu_ok, {const: true}]}
+        - {op: test, eq: [person.h_aoc, {const: false}]}
+
+  - id: person.edu_line27
+    printed: "27"
+    label: "Adjusted qualified education expenses (see instructions). Don't enter more than $4,000"
+    type: NonNegDollars
+    expr:
+      op: choose
+      alternatives:
+        - guard: {op: test, eq: [person.h_aoc, {const: true}]}
+          then: {def: aqee, bind: {inst: person.edu_inst, mat: person.edu_mat, adj: person.h_edu_adj}, line: line27}
+        - guard: {op: test, eq: [person.h_aoc, {const: false}]}
+          then: person.zero
+    refuses: [person.edu_over]
+    shown_when: person.h_aoc
+
+  - id: person.edu_line28
+    printed: "28"
+    label: "Subtract $2,000 from line 27. If zero or less, enter -0-"
+    type: NonNegDollars
+    expr: {op: subtract_floor0, from: person.edu_line27, take: {param: aoc.full_band}}
+    shown_when: person.h_aoc
+
+  - id: person.edu_line29
+    printed: "29"
+    label: "Multiply line 28 by 25% (0.25)"
+    type: NonNegDollars
+    expr: {op: multiply_rate, amount: person.edu_line28, rate: {param: aoc.second_rate}}
+    shown_when: person.h_aoc
+
+  - id: person.h_band
+    printed: "(helper)"
+    label: "$2,000"
+    type: NonNegDollars
+    expr: {op: param, ref: aoc.full_band}
+
+  - id: person.h_line29_plus
+    printed: "(helper)"
+    label: "Add $2,000 to the amount on line 29"
+    type: NonNegDollars
+    expr: {op: sum, of: [person.edu_line29, person.h_band]}
+
+  - id: person.edu_line30
+    printed: "30"
+    label: "If line 28 is zero, enter the amount from line 27. Otherwise, add $2,000 to the amount on line 29 and enter the result"
+    type: NonNegDollars
+    expr:
+      op: choose
+      alternatives:
+        - guard: {op: test, eq: [person.edu_line28, {const: 0}]}
+          then: person.edu_line27
+        - guard: {op: test, not: {op: test, eq: [person.edu_line28, {const: 0}]}}
+          then: person.h_line29_plus
+    shown_when: person.h_aoc
+
+  - id: person.edu_line31
+    printed: "31"
+    label: "Adjusted qualified education expenses (see instructions) (lifetime learning credit)"
+    type: NonNegDollars
+    expr:
+      op: choose
+      alternatives:
+        - guard: {op: test, eq: [person.h_llc, {const: true}]}
+          then: {def: aqee, bind: {inst: person.edu_inst, mat: person.edu_mat, adj: person.h_edu_adj}, line: ws4_llc}
+        - guard: {op: test, eq: [person.h_llc, {const: false}]}
+          then: person.zero
+    refuses: [person.edu_over]
+    shown_when: person.h_llc
+    note: "aqee.ws4_llc is read as worksheet line 4 for the lifetime learning credit (expenses paid to the institution only, other course materials excluded)."
+```

@@ -1,0 +1,6959 @@
+{
+ "bank": null,
+ "errors": [],
+ "failures": [],
+ "family": "claude",
+ "form": "sales",
+ "invalid_lines": [],
+ "lines": [
+  {
+   "absent": 0,
+   "agree": 1610,
+   "branches": {
+    "differing_choose_lines": 1,
+    "untaken": 0,
+    "untaken_examples": []
+   },
+   "candidate": "sales.route_if_chosen",
+   "candidate_shown_when": null,
+   "compared": 1845,
+   "completed_witnesses": [
+    {
+     "candidate": {
+      "input": "sales[s1].route",
+      "kind": "unknown",
+      "reason": "no input supplied for sales[s1].route"
+     },
+     "candidate_operands": [
+      {
+       "ref": "sales[s1].route",
+       "value": {
+        "input": "sales[s1].route",
+        "kind": "unknown",
+        "reason": "no input supplied for sales[s1].route"
+       }
+      }
+     ],
+     "instance": "sales[s1]",
+     "kind": "candidate-unknown",
+     "project": {
+      "kind": "enum",
+      "value": "detail"
+     },
+     "project_operands": [
+      {
+       "ref": "sd.route_each",
+       "value": {
+        "kind": "bool",
+        "value": false
+       }
+      },
+      {
+       "ref": "true",
+       "value": {
+        "kind": "bool",
+        "value": true
+       }
+      },
+      {
+       "ref": "sd.route_each",
+       "value": {
+        "kind": "bool",
+        "value": false
+       }
+      },
+      {
+       "ref": "false",
+       "value": {
+        "kind": "bool",
+        "value": false
+       }
+      },
+      {
+       "ref": "sales[s1].detail",
+       "value": {
+        "kind": "enum",
+        "value": "detail"
+       }
+      }
+     ],
+     "project_return": "completed",
+     "source": {
+      "id": "classm.s2.1.deepseek",
+      "kind": "fixture"
+     }
+    },
+    {
+     "candidate": {
+      "input": "sales[s2].route",
+      "kind": "unknown",
+      "reason": "no input supplied for sales[s2].route"
+     },
+     "candidate_operands": [
+      {
+       "ref": "sales[s2].route",
+       "value": {
+        "input": "sales[s2].route",
+        "kind": "unknown",
+        "reason": "no input supplied for sales[s2].route"
+       }
+      }
+     ],
+     "instance": "sales[s2]",
+     "kind": "candidate-unknown",
+     "project": {
+      "kind": "enum",
+      "value": "detail"
+     },
+     "project_operands": [
+      {
+       "ref": "sd.route_each",
+       "value": {
+        "kind": "bool",
+        "value": false
+       }
+      },
+      {
+       "ref": "true",
+       "value": {
+        "kind": "bool",
+        "value": true
+       }
+      },
+      {
+       "ref": "sd.route_each",
+       "value": {
+        "kind": "bool",
+        "value": false
+       }
+      },
+      {
+       "ref": "false",
+       "value": {
+        "kind": "bool",
+        "value": false
+       }
+      },
+      {
+       "ref": "sales[s2].detail",
+       "value": {
+        "kind": "enum",
+        "value": "detail"
+       }
+      }
+     ],
+     "project_return": "completed",
+     "source": {
+      "id": "classm.s2.1.deepseek",
+      "kind": "fixture"
+     }
+    },
+    {
+     "candidate": {
+      "input": "sales[s1].route",
+      "kind": "unknown",
+      "reason": "no input supplied for sales[s1].route"
+     },
+     "candidate_operands": [
+      {
+       "ref": "sales[s1].route",
+       "value": {
+        "input": "sales[s1].route",
+        "kind": "unknown",
+        "reason": "no input supplied for sales[s1].route"
+       }
+      }
+     ],
+     "instance": "sales[s1]",
+     "kind": "candidate-unknown",
+     "project": {
+      "kind": "enum",
+      "value": "detail"
+     },
+     "project_operands": [
+      {
+       "ref": "sd.route_each",
+       "value": {
+        "kind": "bool",
+        "value": false
+       }
+      },
+      {
+       "ref": "true",
+       "value": {
+        "kind": "bool",
+        "value": true
+       }
+      },
+      {
+       "ref": "sd.route_each",
+       "value": {
+        "kind": "bool",
+        "value": false
+       }
+      },
+      {
+       "ref": "false",
+       "value": {
+        "kind": "bool",
+        "value": false
+       }
+      },
+      {
+       "ref": "sales[s1].detail",
+       "value": {
+        "kind": "enum",
+        "value": "detail"
+       }
+      }
+     ],
+     "project_return": "completed",
+     "source": {
+      "id": "classm.s2.3.deepseek",
+      "kind": "fixture"
+     }
+    },
+    {
+     "candidate": {
+      "input": "sales[s2].route",
+      "kind": "unknown",
+      "reason": "no input supplied for sales[s2].route"
+     },
+     "candidate_operands": [
+      {
+       "ref": "sales[s2].route",
+       "value": {
+        "input": "sales[s2].route",
+        "kind": "unknown",
+        "reason": "no input supplied for sales[s2].route"
+       }
+      }
+     ],
+     "instance": "sales[s2]",
+     "kind": "candidate-unknown",
+     "project": {
+      "kind": "enum",
+      "value": "detail"
+     },
+     "project_operands": [
+      {
+       "ref": "sd.route_each",
+       "value": {
+        "kind": "bool",
+        "value": false
+       }
+      },
+      {
+       "ref": "true",
+       "value": {
+        "kind": "bool",
+        "value": true
+       }
+      },
+      {
+       "ref": "sd.route_each",
+       "value": {
+        "kind": "bool",
+        "value": false
+       }
+      },
+      {
+       "ref": "false",
+       "value": {
+        "kind": "bool",
+        "value": false
+       }
+      },
+      {
+       "ref": "sales[s2].detail",
+       "value": {
+        "kind": "enum",
+        "value": "detail"
+       }
+      }
+     ],
+     "project_return": "completed",
+     "source": {
+      "id": "classm.s2.3.deepseek",
+      "kind": "fixture"
+     }
+    },
+    {
+     "candidate": {
+      "input": "sales[s3].route",
+      "kind": "unknown",
+      "reason": "no input supplied for sales[s3].route"
+     },
+     "candidate_operands": [
+      {
+       "ref": "sales[s3].route",
+       "value": {
+        "input": "sales[s3].route",
+        "kind": "unknown",
+        "reason": "no input supplied for sales[s3].route"
+       }
+      }
+     ],
+     "instance": "sales[s3]",
+     "kind": "candidate-unknown",
+     "project": {
+      "kind": "enum",
+      "value": "detail"
+     },
+     "project_operands": [
+      {
+       "ref": "sd.route_each",
+       "value": {
+        "kind": "bool",
+        "value": false
+       }
+      },
+      {
+       "ref": "true",
+       "value": {
+        "kind": "bool",
+        "value": true
+       }
+      },
+      {
+       "ref": "sd.route_each",
+       "value": {
+        "kind": "bool",
+        "value": false
+       }
+      },
+      {
+       "ref": "false",
+       "value": {
+        "kind": "bool",
+        "value": false
+       }
+      },
+      {
+       "ref": "sales[s3].detail",
+       "value": {
+        "kind": "enum",
+        "value": "detail"
+       }
+      }
+     ],
+     "project_return": "completed",
+     "source": {
+      "id": "classm.s2.3.deepseek",
+      "kind": "fixture"
+     }
+    },
+    {
+     "candidate": {
+      "input": "sales[s1].route",
+      "kind": "unknown",
+      "reason": "no input supplied for sales[s1].route"
+     },
+     "candidate_operands": [
+      {
+       "ref": "sales[s1].route",
+       "value": {
+        "input": "sales[s1].route",
+        "kind": "unknown",
+        "reason": "no input supplied for sales[s1].route"
+       }
+      }
+     ],
+     "instance": "sales[s1]",
+     "kind": "candidate-unknown",
+     "project": {
+      "kind": "enum",
+      "value": "detail"
+     },
+     "project_operands": [
+      {
+       "ref": "sd.route_each",
+       "value": {
+        "kind": "bool",
+        "value": false
+       }
+      },
+      {
+       "ref": "true",
+       "value": {
+        "kind": "bool",
+        "value": true
+       }
+      },
+      {
+       "ref": "sd.route_each",
+       "value": {
+        "kind": "bool",
+        "value": false
+       }
+      },
+      {
+       "ref": "false",
+       "value": {
+        "kind": "bool",
+        "value": false
+       }
+      },
+      {
+       "ref": "sales[s1].detail",
+       "value": {
+        "kind": "enum",
+        "value": "detail"
+       }
+      }
+     ],
+     "project_return": "completed",
+     "source": {
+      "id": "classm.s2.7.deepseek",
+      "kind": "fixture"
+     }
+    },
+    {
+     "candidate": {
+      "cite": null,
+      "form": "model-declared refusal",
+      "gate": "sales[s2].h_aggregate_bad",
+      "kind": "refusal",
+      "remedy": "Outside candidate scope"
+     },
+     "candidate_operands": [
+      {
+       "ref": "sales[s2].h_aggregate_bad",
+       "value": {
+        "kind": "bool",
+        "value": true
+       }
+      }
+     ],
+     "instance": "sales[s2]",
+     "kind": "candidate-refuses",
+     "project": {
+      "kind": "enum",
+      "value": "detail"
+     },
+     "project_operands": [
+      {
+       "ref": "sd.route_each",
+       "value": {
+        "kind": "bool",
+        "value": false
+       }
+      },
+      {
+       "ref": "true",
+       "value": {
+        "kind": "bool",
+        "value": true
+       }
+      },
+      {
+       "ref": "sd.route_each",
+       "value": {
+        "kind": "bool",
+        "value": false
+       }
+      },
+      {
+       "ref": "false",
+       "value": {
+        "kind": "bool",
+        "value": false
+       }
+      },
+      {
+       "ref": "sales[s2].detail",
+       "value": {
+        "kind": "enum",
+        "value": "detail"
+       }
+      }
+     ],
+     "project_return": "completed",
+     "source": {
+      "index": 141,
+      "kind": "generated",
+      "seed": 20261026
+     }
+    },
+    {
+     "candidate": {
+      "cite": null,
+      "form": "model-declared refusal",
+      "gate": "sales[s3].h_aggregate_bad",
+      "kind": "refusal",
+      "remedy": "Outside candidate scope"
+     },
+     "candidate_operands": [
+      {
+       "ref": "sales[s3].h_aggregate_bad",
+       "value": {
+        "kind": "bool",
+        "value": true
+       }
+      }
+     ],
+     "instance": "sales[s3]",
+     "kind": "candidate-refuses",
+     "project": {
+      "kind": "enum",
+      "value": "detail"
+     },
+     "project_operands": [
+      {
+       "ref": "sd.route_each",
+       "value": {
+        "kind": "bool",
+        "value": false
+       }
+      },
+      {
+       "ref": "true",
+       "value": {
+        "kind": "bool",
+        "value": true
+       }
+      },
+      {
+       "ref": "sd.route_each",
+       "value": {
+        "kind": "bool",
+        "value": false
+       }
+      },
+      {
+       "ref": "false",
+       "value": {
+        "kind": "bool",
+        "value": false
+       }
+      },
+      {
+       "ref": "sales[s3].detail",
+       "value": {
+        "kind": "enum",
+        "value": "detail"
+       }
+      }
+     ],
+     "project_return": "completed",
+     "source": {
+      "index": 331,
+      "kind": "generated",
+      "seed": 20261026
+     }
+    },
+    {
+     "candidate": {
+      "cite": null,
+      "form": "model-declared refusal",
+      "gate": "sales[s2].h_aggregate_bad",
+      "kind": "refusal",
+      "remedy": "Outside candidate scope"
+     },
+     "candidate_operands": [
+      {
+       "ref": "sales[s2].h_aggregate_bad",
+       "value": {
+        "kind": "bool",
+        "value": true
+       }
+      }
+     ],
+     "instance": "sales[s2]",
+     "kind": "candidate-refuses",
+     "project": {
+      "kind": "enum",
+      "value": "detail"
+     },
+     "project_operands": [
+      {
+       "ref": "sd.route_each",
+       "value": {
+        "kind": "bool",
+        "value": false
+       }
+      },
+      {
+       "ref": "true",
+       "value": {
+        "kind": "bool",
+        "value": true
+       }
+      },
+      {
+       "ref": "sd.route_each",
+       "value": {
+        "kind": "bool",
+        "value": false
+       }
+      },
+      {
+       "ref": "false",
+       "value": {
+        "kind": "bool",
+        "value": false
+       }
+      },
+      {
+       "ref": "sales[s2].detail",
+       "value": {
+        "kind": "enum",
+        "value": "detail"
+       }
+      }
+     ],
+     "project_return": "completed",
+     "source": {
+      "index": 411,
+      "kind": "generated",
+      "seed": 20261026
+     }
+    },
+    {
+     "candidate": {
+      "cite": null,
+      "form": "model-declared refusal",
+      "gate": "sales[s2].h_aggregate_bad",
+      "kind": "refusal",
+      "remedy": "Outside candidate scope"
+     },
+     "candidate_operands": [
+      {
+       "ref": "sales[s2].h_aggregate_bad",
+       "value": {
+        "kind": "bool",
+        "value": true
+       }
+      }
+     ],
+     "instance": "sales[s2]",
+     "kind": "candidate-refuses",
+     "project": {
+      "kind": "enum",
+      "value": "detail"
+     },
+     "project_operands": [
+      {
+       "ref": "sd.route_each",
+       "value": {
+        "kind": "bool",
+        "value": false
+       }
+      },
+      {
+       "ref": "true",
+       "value": {
+        "kind": "bool",
+        "value": true
+       }
+      },
+      {
+       "ref": "sd.route_each",
+       "value": {
+        "kind": "bool",
+        "value": false
+       }
+      },
+      {
+       "ref": "false",
+       "value": {
+        "kind": "bool",
+        "value": false
+       }
+      },
+      {
+       "ref": "sales[s2].detail",
+       "value": {
+        "kind": "enum",
+        "value": "detail"
+       }
+      }
+     ],
+     "project_return": "completed",
+     "source": {
+      "index": 429,
+      "kind": "generated",
+      "seed": 20261026
+     }
+    }
+   ],
+   "differ": 235,
+   "handle": "sales.route_if_chosen",
+   "in_scope": 1811,
+   "in_scope_agree": 1610,
+   "invalid": 0,
+   "kinds": {
+    "candidate-refuses": 34,
+    "candidate-unknown": 201
+   },
+   "kinds_by_return": {
+    "completed": {
+     "candidate-refuses": 4,
+     "candidate-unknown": 54
+    },
+    "incomplete": {
+     "candidate-refuses": 5,
+     "candidate-unknown": 140
+    },
+    "refused": {
+     "candidate-refuses": 25,
+     "candidate-unknown": 7
+    }
+   },
+   "open_at_triage": false,
+   "pass": "446b4cbc7cad",
+   "project": "sales.route_if_chosen",
+   "shown_when": null,
+   "sources": {
+    "fixture": 415,
+    "generated": 554,
+    "partial": 876
+   },
+   "status": "DISAGREE",
+   "triage": "differs",
+   "witnesses": [
+    {
+     "candidate": {
+      "input": "sales[s1].route",
+      "kind": "unknown",
+      "reason": "no input supplied for sales[s1].route"
+     },
+     "candidate_operands": [
+      {
+       "ref": "sales[s1].route",
+       "value": {
+        "input": "sales[s1].route",
+        "kind": "unknown",
+        "reason": "no input supplied for sales[s1].route"
+       }
+      }
+     ],
+     "instance": "sales[s1]",
+     "kind": "candidate-unknown",
+     "project": {
+      "kind": "enum",
+      "value": "detail"
+     },
+     "project_operands": [
+      {
+       "ref": "sd.route_each",
+       "value": {
+        "kind": "bool",
+        "value": false
+       }
+      },
+      {
+       "ref": "true",
+       "value": {
+        "kind": "bool",
+        "value": true
+       }
+      },
+      {
+       "ref": "sd.route_each",
+       "value": {
+        "kind": "bool",
+        "value": false
+       }
+      },
+      {
+       "ref": "false",
+       "value": {
+        "kind": "bool",
+        "value": false
+       }
+      },
+      {
+       "ref": "sales[s1].detail",
+       "value": {
+        "kind": "enum",
+        "value": "detail"
+       }
+      }
+     ],
+     "project_return": "completed",
+     "source": {
+      "id": "classm.s2.1.deepseek",
+      "kind": "fixture"
+     }
+    },
+    {
+     "candidate": {
+      "input": "sales[s2].route",
+      "kind": "unknown",
+      "reason": "no input supplied for sales[s2].route"
+     },
+     "candidate_operands": [
+      {
+       "ref": "sales[s2].route",
+       "value": {
+        "input": "sales[s2].route",
+        "kind": "unknown",
+        "reason": "no input supplied for sales[s2].route"
+       }
+      }
+     ],
+     "instance": "sales[s2]",
+     "kind": "candidate-unknown",
+     "project": {
+      "kind": "enum",
+      "value": "detail"
+     },
+     "project_operands": [
+      {
+       "ref": "sd.route_each",
+       "value": {
+        "kind": "bool",
+        "value": false
+       }
+      },
+      {
+       "ref": "true",
+       "value": {
+        "kind": "bool",
+        "value": true
+       }
+      },
+      {
+       "ref": "sd.route_each",
+       "value": {
+        "kind": "bool",
+        "value": false
+       }
+      },
+      {
+       "ref": "false",
+       "value": {
+        "kind": "bool",
+        "value": false
+       }
+      },
+      {
+       "ref": "sales[s2].detail",
+       "value": {
+        "kind": "enum",
+        "value": "detail"
+       }
+      }
+     ],
+     "project_return": "completed",
+     "source": {
+      "id": "classm.s2.1.deepseek",
+      "kind": "fixture"
+     }
+    },
+    {
+     "candidate": {
+      "input": "sales[s1].route",
+      "kind": "unknown",
+      "reason": "no input supplied for sales[s1].route"
+     },
+     "candidate_operands": [
+      {
+       "ref": "sales[s1].route",
+       "value": {
+        "input": "sales[s1].route",
+        "kind": "unknown",
+        "reason": "no input supplied for sales[s1].route"
+       }
+      }
+     ],
+     "instance": "sales[s1]",
+     "kind": "candidate-unknown",
+     "project": {
+      "kind": "enum",
+      "value": "detail"
+     },
+     "project_operands": [
+      {
+       "ref": "sd.route_each",
+       "value": {
+        "kind": "bool",
+        "value": false
+       }
+      },
+      {
+       "ref": "true",
+       "value": {
+        "kind": "bool",
+        "value": true
+       }
+      },
+      {
+       "ref": "sd.route_each",
+       "value": {
+        "kind": "bool",
+        "value": false
+       }
+      },
+      {
+       "ref": "false",
+       "value": {
+        "kind": "bool",
+        "value": false
+       }
+      },
+      {
+       "ref": "sales[s1].detail",
+       "value": {
+        "kind": "enum",
+        "value": "detail"
+       }
+      }
+     ],
+     "project_return": "completed",
+     "source": {
+      "id": "classm.s2.3.deepseek",
+      "kind": "fixture"
+     }
+    },
+    {
+     "candidate": {
+      "input": "sales[s2].route",
+      "kind": "unknown",
+      "reason": "no input supplied for sales[s2].route"
+     },
+     "candidate_operands": [
+      {
+       "ref": "sales[s2].route",
+       "value": {
+        "input": "sales[s2].route",
+        "kind": "unknown",
+        "reason": "no input supplied for sales[s2].route"
+       }
+      }
+     ],
+     "instance": "sales[s2]",
+     "kind": "candidate-unknown",
+     "project": {
+      "kind": "enum",
+      "value": "detail"
+     },
+     "project_operands": [
+      {
+       "ref": "sd.route_each",
+       "value": {
+        "kind": "bool",
+        "value": false
+       }
+      },
+      {
+       "ref": "true",
+       "value": {
+        "kind": "bool",
+        "value": true
+       }
+      },
+      {
+       "ref": "sd.route_each",
+       "value": {
+        "kind": "bool",
+        "value": false
+       }
+      },
+      {
+       "ref": "false",
+       "value": {
+        "kind": "bool",
+        "value": false
+       }
+      },
+      {
+       "ref": "sales[s2].detail",
+       "value": {
+        "kind": "enum",
+        "value": "detail"
+       }
+      }
+     ],
+     "project_return": "completed",
+     "source": {
+      "id": "classm.s2.3.deepseek",
+      "kind": "fixture"
+     }
+    },
+    {
+     "candidate": {
+      "input": "sales[s3].route",
+      "kind": "unknown",
+      "reason": "no input supplied for sales[s3].route"
+     },
+     "candidate_operands": [
+      {
+       "ref": "sales[s3].route",
+       "value": {
+        "input": "sales[s3].route",
+        "kind": "unknown",
+        "reason": "no input supplied for sales[s3].route"
+       }
+      }
+     ],
+     "instance": "sales[s3]",
+     "kind": "candidate-unknown",
+     "project": {
+      "kind": "enum",
+      "value": "detail"
+     },
+     "project_operands": [
+      {
+       "ref": "sd.route_each",
+       "value": {
+        "kind": "bool",
+        "value": false
+       }
+      },
+      {
+       "ref": "true",
+       "value": {
+        "kind": "bool",
+        "value": true
+       }
+      },
+      {
+       "ref": "sd.route_each",
+       "value": {
+        "kind": "bool",
+        "value": false
+       }
+      },
+      {
+       "ref": "false",
+       "value": {
+        "kind": "bool",
+        "value": false
+       }
+      },
+      {
+       "ref": "sales[s3].detail",
+       "value": {
+        "kind": "enum",
+        "value": "detail"
+       }
+      }
+     ],
+     "project_return": "completed",
+     "source": {
+      "id": "classm.s2.3.deepseek",
+      "kind": "fixture"
+     }
+    },
+    {
+     "candidate": {
+      "input": "sales[s1].route",
+      "kind": "unknown",
+      "reason": "no input supplied for sales[s1].route"
+     },
+     "candidate_operands": [
+      {
+       "ref": "sales[s1].route",
+       "value": {
+        "input": "sales[s1].route",
+        "kind": "unknown",
+        "reason": "no input supplied for sales[s1].route"
+       }
+      }
+     ],
+     "instance": "sales[s1]",
+     "kind": "candidate-unknown",
+     "project": {
+      "kind": "enum",
+      "value": "detail"
+     },
+     "project_operands": [
+      {
+       "ref": "sd.route_each",
+       "value": {
+        "kind": "bool",
+        "value": false
+       }
+      },
+      {
+       "ref": "true",
+       "value": {
+        "kind": "bool",
+        "value": true
+       }
+      },
+      {
+       "ref": "sd.route_each",
+       "value": {
+        "kind": "bool",
+        "value": false
+       }
+      },
+      {
+       "ref": "false",
+       "value": {
+        "kind": "bool",
+        "value": false
+       }
+      },
+      {
+       "ref": "sales[s1].detail",
+       "value": {
+        "kind": "enum",
+        "value": "detail"
+       }
+      }
+     ],
+     "project_return": "completed",
+     "source": {
+      "id": "classm.s2.7.deepseek",
+      "kind": "fixture"
+     }
+    },
+    {
+     "candidate": {
+      "cite": null,
+      "form": "model-declared refusal",
+      "gate": "sales[s1].h_aggregate_bad",
+      "kind": "refusal",
+      "remedy": "Outside candidate scope"
+     },
+     "candidate_operands": [
+      {
+       "ref": "sales[s1].h_aggregate_bad",
+       "value": {
+        "kind": "bool",
+        "value": true
+       }
+      }
+     ],
+     "instance": "sales[s1]",
+     "kind": "candidate-refuses",
+     "project": {
+      "kind": "enum",
+      "value": "aggregate"
+     },
+     "project_operands": [
+      {
+       "ref": "sd.route_each",
+       "value": {
+        "kind": "bool",
+        "value": true
+       }
+      },
+      {
+       "ref": "true",
+       "value": {
+        "kind": "bool",
+        "value": true
+       }
+      },
+      {
+       "ref": "sales[s1].route",
+       "value": {
+        "kind": "enum",
+        "value": "aggregate"
+       }
+      }
+     ],
+     "project_return": "refused",
+     "source": {
+      "id": "mutation.t2.person.simple_nonelective_excess",
+      "kind": "fixture"
+     }
+    },
+    {
+     "candidate": {
+      "cite": null,
+      "form": "model-declared refusal",
+      "gate": "sales[s1].h_aggregate_bad",
+      "kind": "refusal",
+      "remedy": "Outside candidate scope"
+     },
+     "candidate_operands": [
+      {
+       "ref": "sales[s1].h_aggregate_bad",
+       "value": {
+        "kind": "bool",
+        "value": true
+       }
+      }
+     ],
+     "instance": "sales[s1]",
+     "kind": "candidate-refuses",
+     "project": {
+      "kind": "enum",
+      "value": "aggregate"
+     },
+     "project_operands": [
+      {
+       "ref": "sd.route_each",
+       "value": {
+        "kind": "bool",
+        "value": true
+       }
+      },
+      {
+       "ref": "true",
+       "value": {
+        "kind": "bool",
+        "value": true
+       }
+      },
+      {
+       "ref": "sales[s1].route",
+       "value": {
+        "kind": "enum",
+        "value": "aggregate"
+       }
+      }
+     ],
+     "project_return": "refused",
+     "source": {
+      "id": "mutation.m1.person.no_e05_schedule_a_refused",
+      "kind": "fixture"
+     }
+    },
+    {
+     "candidate": {
+      "cite": null,
+      "form": "model-declared refusal",
+      "gate": "sales[a].h_aggregate_bad",
+      "kind": "refusal",
+      "remedy": "Outside candidate scope"
+     },
+     "candidate_operands": [
+      {
+       "ref": "sales[a].h_aggregate_bad",
+       "value": {
+        "kind": "bool",
+        "value": true
+       }
+      }
+     ],
+     "instance": "sales[a]",
+     "kind": "candidate-refuses",
+     "project": {
+      "kind": "enum",
+      "value": "aggregate"
+     },
+     "project_operands": [
+      {
+       "ref": "sd.route_each",
+       "value": {
+        "kind": "bool",
+        "value": true
+       }
+      },
+      {
+       "ref": "true",
+       "value": {
+        "kind": "bool",
+        "value": true
+       }
+      },
+      {
+       "ref": "sales[a].route",
+       "value": {
+        "kind": "enum",
+        "value": "aggregate"
+       }
+      }
+     ],
+     "project_return": "refused",
+     "source": {
+      "id": "sales.refuse.aggregate.eligibility",
+      "kind": "fixture"
+     }
+    },
+    {
+     "candidate": {
+      "cite": null,
+      "form": "model-declared refusal",
+      "gate": "sales[a].h_aggregate_bad",
+      "kind": "refusal",
+      "remedy": "Outside candidate scope"
+     },
+     "candidate_operands": [
+      {
+       "ref": "sales[a].h_aggregate_bad",
+       "value": {
+        "kind": "bool",
+        "value": true
+       }
+      }
+     ],
+     "instance": "sales[a]",
+     "kind": "candidate-refuses",
+     "project": {
+      "kind": "enum",
+      "value": "aggregate"
+     },
+     "project_operands": [
+      {
+       "ref": "sd.route_each",
+       "value": {
+        "kind": "bool",
+        "value": true
+       }
+      },
+      {
+       "ref": "true",
+       "value": {
+        "kind": "bool",
+        "value": true
+       }
+      },
+      {
+       "ref": "sales[a].route",
+       "value": {
+        "kind": "enum",
+        "value": "aggregate"
+       }
+      }
+     ],
+     "project_return": "refused",
+     "source": {
+      "id": "sales.refuse.aggregate.basis",
+      "kind": "fixture"
+     }
+    },
+    {
+     "candidate": {
+      "cite": null,
+      "form": "model-declared refusal",
+      "gate": "sales[a].h_aggregate_bad",
+      "kind": "refusal",
+      "remedy": "Outside candidate scope"
+     },
+     "candidate_operands": [
+      {
+       "ref": "sales[a].h_aggregate_bad",
+       "value": {
+        "kind": "bool",
+        "value": true
+       }
+      }
+     ],
+     "instance": "sales[a]",
+     "kind": "candidate-refuses",
+     "project": {
+      "kind": "enum",
+      "value": "aggregate"
+     },
+     "project_operands": [
+      {
+       "ref": "sd.route_each",
+       "value": {
+        "kind": "bool",
+        "value": true
+       }
+      },
+      {
+       "ref": "true",
+       "value": {
+        "kind": "bool",
+        "value": true
+       }
+      },
+      {
+       "ref": "sales[a].route",
+       "value": {
+        "kind": "enum",
+        "value": "aggregate"
+       }
+      }
+     ],
+     "project_return": "refused",
+     "source": {
+      "id": "sales.refuse.aggregate.adjustment",
+      "kind": "fixture"
+     }
+    },
+    {
+     "candidate": {
+      "cite": null,
+      "form": "model-declared refusal",
+      "gate": "sales[a].h_aggregate_bad",
+      "kind": "refusal",
+      "remedy": "Outside candidate scope"
+     },
+     "candidate_operands": [
+      {
+       "ref": "sales[a].h_aggregate_bad",
+       "value": {
+        "kind": "bool",
+        "value": true
+       }
+      }
+     ],
+     "instance": "sales[a]",
+     "kind": "candidate-refuses",
+     "project": {
+      "kind": "enum",
+      "value": "aggregate"
+     },
+     "project_operands": [
+      {
+       "ref": "sd.route_each",
+       "value": {
+        "kind": "bool",
+        "value": true
+       }
+      },
+      {
+       "ref": "true",
+       "value": {
+        "kind": "bool",
+        "value": true
+       }
+      },
+      {
+       "ref": "sales[a].route",
+       "value": {
+        "kind": "enum",
+        "value": "aggregate"
+       }
+      }
+     ],
+     "project_return": "refused",
+     "source": {
+      "id": "sales.refuse.aggregate.H",
+      "kind": "fixture"
+     }
+    }
+   ]
+  },
+  {
+   "absent": 0,
+   "agree": 1573,
+   "branches": {
+    "differing_choose_lines": 2,
+    "untaken": 0,
+    "untaken_examples": []
+   },
+   "candidate": "sales.e",
+   "candidate_shown_when": "sales.h_detail",
+   "compared": 1845,
+   "completed_witnesses": [
+    {
+     "candidate": {
+      "kind": "unknown"
+     },
+     "candidate_operands": [
+      {
+       "ref": "sales[s1].h_basis_reported_box",
+       "value": {
+        "kind": "bool",
+        "value": false
+       }
+      },
+      {
+       "ref": "true",
+       "value": {
+        "kind": "bool",
+        "value": true
+       }
+      },
+      {
+       "ref": "sales[s1].h_basis_reported_box",
+       "value": {
+        "kind": "bool",
+        "value": false
+       }
+      },
+      {
+       "ref": "false",
+       "value": {
+        "kind": "bool",
+        "value": false
+       }
+      },
+      {
+       "ref": "sales[s1].correct_basis",
+       "value": {
+        "cents": 0,
+        "kind": "money"
+       }
+      }
+     ],
+     "instance": "sales[s1]",
+     "kind": "candidate-unknown",
+     "project": {
+      "cents": 0,
+      "kind": "money"
+     },
+     "project_operands": [
+      {
+       "ref": "sales[s1].covered",
+       "value": {
+        "kind": "bool",
+        "value": false
+       }
+      },
+      {
+       "ref": "true",
+       "value": {
+        "kind": "bool",
+        "value": true
+       }
+      },
+      {
+       "ref": "sales[s1].covered",
+       "value": {
+        "kind": "bool",
+        "value": false
+       }
+      },
+      {
+       "ref": "false",
+       "value": {
+        "kind": "bool",
+        "value": false
+       }
+      },
+      {
+       "ref": "sales[s1].correct_basis",
+       "value": {
+        "cents": 0,
+        "kind": "money"
+       }
+      }
+     ],
+     "project_return": "completed",
+     "source": {
+      "id": "classm.s2.1.deepseek",
+      "kind": "fixture"
+     }
+    },
+    {
+     "candidate": {
+      "kind": "unknown"
+     },
+     "candidate_operands": [
+      {
+       "ref": "sales[s2].h_basis_reported_box",
+       "value": {
+        "kind": "bool",
+        "value": false
+       }
+      },
+      {
+       "ref": "true",
+       "value": {
+        "kind": "bool",
+        "value": true
+       }
+      },
+      {
+       "ref": "sales[s2].h_basis_reported_box",
+       "value": {
+        "kind": "bool",
+        "value": false
+       }
+      },
+      {
+       "ref": "false",
+       "value": {
+        "kind": "bool",
+        "value": false
+       }
+      },
+      {
+       "ref": "sales[s2].correct_basis",
+       "value": {
+        "cents": 3875500,
+        "kind": "money"
+       }
+      }
+     ],
+     "instance": "sales[s2]",
+     "kind": "candidate-unknown",
+     "project": {
+      "cents": 3875500,
+      "kind": "money"
+     },
+     "project_operands": [
+      {
+       "ref": "sales[s2].covered",
+       "value": {
+        "kind": "bool",
+        "value": false
+       }
+      },
+      {
+       "ref": "true",
+       "value": {
+        "kind": "bool",
+        "value": true
+       }
+      },
+      {
+       "ref": "sales[s2].covered",
+       "value": {
+        "kind": "bool",
+        "value": false
+       }
+      },
+      {
+       "ref": "false",
+       "value": {
+        "kind": "bool",
+        "value": false
+       }
+      },
+      {
+       "ref": "sales[s2].correct_basis",
+       "value": {
+        "cents": 3875500,
+        "kind": "money"
+       }
+      }
+     ],
+     "project_return": "completed",
+     "source": {
+      "id": "classm.s2.1.deepseek",
+      "kind": "fixture"
+     }
+    },
+    {
+     "candidate": {
+      "kind": "unknown"
+     },
+     "candidate_operands": [
+      {
+       "ref": "sales[s1].h_basis_reported_box",
+       "value": {
+        "kind": "bool",
+        "value": false
+       }
+      },
+      {
+       "ref": "true",
+       "value": {
+        "kind": "bool",
+        "value": true
+       }
+      },
+      {
+       "ref": "sales[s1].h_basis_reported_box",
+       "value": {
+        "kind": "bool",
+        "value": false
+       }
+      },
+      {
+       "ref": "false",
+       "value": {
+        "kind": "bool",
+        "value": false
+       }
+      },
+      {
+       "ref": "sales[s1].correct_basis",
+       "value": {
+        "cents": 1300500,
+        "kind": "money"
+       }
+      }
+     ],
+     "instance": "sales[s1]",
+     "kind": "candidate-unknown",
+     "project": {
+      "cents": 1300500,
+      "kind": "money"
+     },
+     "project_operands": [
+      {
+       "ref": "sales[s1].covered",
+       "value": {
+        "kind": "bool",
+        "value": false
+       }
+      },
+      {
+       "ref": "true",
+       "value": {
+        "kind": "bool",
+        "value": true
+       }
+      },
+      {
+       "ref": "sales[s1].covered",
+       "value": {
+        "kind": "bool",
+        "value": false
+       }
+      },
+      {
+       "ref": "false",
+       "value": {
+        "kind": "bool",
+        "value": false
+       }
+      },
+      {
+       "ref": "sales[s1].correct_basis",
+       "value": {
+        "cents": 1300500,
+        "kind": "money"
+       }
+      }
+     ],
+     "project_return": "completed",
+     "source": {
+      "id": "classm.s2.3.deepseek",
+      "kind": "fixture"
+     }
+    },
+    {
+     "candidate": {
+      "kind": "unknown"
+     },
+     "candidate_operands": [
+      {
+       "ref": "sales[s2].h_basis_reported_box",
+       "value": {
+        "kind": "bool",
+        "value": false
+       }
+      },
+      {
+       "ref": "true",
+       "value": {
+        "kind": "bool",
+        "value": true
+       }
+      },
+      {
+       "ref": "sales[s2].h_basis_reported_box",
+       "value": {
+        "kind": "bool",
+        "value": false
+       }
+      },
+      {
+       "ref": "false",
+       "value": {
+        "kind": "bool",
+        "value": false
+       }
+      },
+      {
+       "ref": "sales[s2].correct_basis",
+       "value": {
+        "cents": 2228600,
+        "kind": "money"
+       }
+      }
+     ],
+     "instance": "sales[s2]",
+     "kind": "candidate-unknown",
+     "project": {
+      "cents": 2228600,
+      "kind": "money"
+     },
+     "project_operands": [
+      {
+       "ref": "sales[s2].covered",
+       "value": {
+        "kind": "bool",
+        "value": false
+       }
+      },
+      {
+       "ref": "true",
+       "value": {
+        "kind": "bool",
+        "value": true
+       }
+      },
+      {
+       "ref": "sales[s2].covered",
+       "value": {
+        "kind": "bool",
+        "value": false
+       }
+      },
+      {
+       "ref": "false",
+       "value": {
+        "kind": "bool",
+        "value": false
+       }
+      },
+      {
+       "ref": "sales[s2].correct_basis",
+       "value": {
+        "cents": 2228600,
+        "kind": "money"
+       }
+      }
+     ],
+     "project_return": "completed",
+     "source": {
+      "id": "classm.s2.3.deepseek",
+      "kind": "fixture"
+     }
+    },
+    {
+     "candidate": {
+      "kind": "unknown"
+     },
+     "candidate_operands": [
+      {
+       "ref": "sales[s3].h_basis_reported_box",
+       "value": {
+        "kind": "bool",
+        "value": true
+       }
+      },
+      {
+       "ref": "true",
+       "value": {
+        "kind": "bool",
+        "value": true
+       }
+      },
+      {
+       "ref": "sales[s3].reported_basis",
+       "value": {
+        "cents": 1734000,
+        "kind": "money"
+       }
+      }
+     ],
+     "instance": "sales[s3]",
+     "kind": "candidate-unknown",
+     "project": {
+      "cents": 1734000,
+      "kind": "money"
+     },
+     "project_operands": [
+      {
+       "ref": "sales[s3].covered",
+       "value": {
+        "kind": "bool",
+        "value": true
+       }
+      },
+      {
+       "ref": "true",
+       "value": {
+        "kind": "bool",
+        "value": true
+       }
+      },
+      {
+       "ref": "sales[s3].reported_basis",
+       "value": {
+        "cents": 1734000,
+        "kind": "money"
+       }
+      }
+     ],
+     "project_return": "completed",
+     "source": {
+      "id": "classm.s2.3.deepseek",
+      "kind": "fixture"
+     }
+    },
+    {
+     "candidate": {
+      "kind": "unknown"
+     },
+     "candidate_operands": [
+      {
+       "ref": "sales[s1].h_basis_reported_box",
+       "value": {
+        "kind": "bool",
+        "value": false
+       }
+      },
+      {
+       "ref": "true",
+       "value": {
+        "kind": "bool",
+        "value": true
+       }
+      },
+      {
+       "ref": "sales[s1].h_basis_reported_box",
+       "value": {
+        "kind": "bool",
+        "value": false
+       }
+      },
+      {
+       "ref": "false",
+       "value": {
+        "kind": "bool",
+        "value": false
+       }
+      },
+      {
+       "ref": "sales[s1].correct_basis",
+       "value": {
+        "cents": 7094600,
+        "kind": "money"
+       }
+      }
+     ],
+     "instance": "sales[s1]",
+     "kind": "candidate-unknown",
+     "project": {
+      "cents": 7094600,
+      "kind": "money"
+     },
+     "project_operands": [
+      {
+       "ref": "sales[s1].covered",
+       "value": {
+        "kind": "bool",
+        "value": false
+       }
+      },
+      {
+       "ref": "true",
+       "value": {
+        "kind": "bool",
+        "value": true
+       }
+      },
+      {
+       "ref": "sales[s1].covered",
+       "value": {
+        "kind": "bool",
+        "value": false
+       }
+      },
+      {
+       "ref": "false",
+       "value": {
+        "kind": "bool",
+        "value": false
+       }
+      },
+      {
+       "ref": "sales[s1].correct_basis",
+       "value": {
+        "cents": 7094600,
+        "kind": "money"
+       }
+      }
+     ],
+     "project_return": "completed",
+     "source": {
+      "id": "classm.s2.7.deepseek",
+      "kind": "fixture"
+     }
+    },
+    {
+     "candidate": {
+      "kind": "hidden"
+     },
+     "candidate_operands": [
+      {
+       "ref": "sales[a].h_basis_reported_box",
+       "value": {
+        "kind": "bool",
+        "value": true
+       }
+      },
+      {
+       "ref": "true",
+       "value": {
+        "kind": "bool",
+        "value": true
+       }
+      },
+      {
+       "ref": "sales[a].reported_basis",
+       "value": {
+        "cents": 200000,
+        "kind": "money"
+       }
+      }
+     ],
+     "instance": "sales[a]",
+     "kind": "candidate-hides-shown",
+     "project": {
+      "cents": 200000,
+      "kind": "money"
+     },
+     "project_operands": [
+      {
+       "ref": "sales[a].covered",
+       "value": {
+        "kind": "bool",
+        "value": true
+       }
+      },
+      {
+       "ref": "true",
+       "value": {
+        "kind": "bool",
+        "value": true
+       }
+      },
+      {
+       "ref": "sales[a].reported_basis",
+       "value": {
+        "cents": 200000,
+        "kind": "money"
+       }
+      }
+     ],
+     "project_return": "completed",
+     "source": {
+      "id": "sales.official.aggregate",
+      "kind": "fixture"
+     }
+    },
+    {
+     "candidate": {
+      "kind": "hidden"
+     },
+     "candidate_operands": [
+      {
+       "ref": "sales[a].h_basis_reported_box",
+       "value": {
+        "kind": "bool",
+        "value": true
+       }
+      },
+      {
+       "ref": "true",
+       "value": {
+        "kind": "bool",
+        "value": true
+       }
+      },
+      {
+       "ref": "sales[a].reported_basis",
+       "value": {
+        "cents": 200000,
+        "kind": "money"
+       }
+      }
+     ],
+     "instance": "sales[a]",
+     "kind": "candidate-hides-shown",
+     "project": {
+      "cents": 200000,
+      "kind": "money"
+     },
+     "project_operands": [
+      {
+       "ref": "sales[a].covered",
+       "value": {
+        "kind": "bool",
+        "value": true
+       }
+      },
+      {
+       "ref": "true",
+       "value": {
+        "kind": "bool",
+        "value": true
+       }
+      },
+      {
+       "ref": "sales[a].reported_basis",
+       "value": {
+        "cents": 200000,
+        "kind": "money"
+       }
+      }
+     ],
+     "project_return": "completed",
+     "source": {
+      "id": "sales.official.two_aggregate",
+      "kind": "fixture"
+     }
+    },
+    {
+     "candidate": {
+      "kind": "hidden"
+     },
+     "candidate_operands": [
+      {
+       "ref": "sales[b].h_basis_reported_box",
+       "value": {
+        "kind": "bool",
+        "value": true
+       }
+      },
+      {
+       "ref": "true",
+       "value": {
+        "kind": "bool",
+        "value": true
+       }
+      },
+      {
+       "ref": "sales[b].reported_basis",
+       "value": {
+        "cents": 300000,
+        "kind": "money"
+       }
+      }
+     ],
+     "instance": "sales[b]",
+     "kind": "candidate-hides-shown",
+     "project": {
+      "cents": 300000,
+      "kind": "money"
+     },
+     "project_operands": [
+      {
+       "ref": "sales[b].covered",
+       "value": {
+        "kind": "bool",
+        "value": true
+       }
+      },
+      {
+       "ref": "true",
+       "value": {
+        "kind": "bool",
+        "value": true
+       }
+      },
+      {
+       "ref": "sales[b].reported_basis",
+       "value": {
+        "cents": 300000,
+        "kind": "money"
+       }
+      }
+     ],
+     "project_return": "completed",
+     "source": {
+      "id": "sales.official.two_aggregate",
+      "kind": "fixture"
+     }
+    },
+    {
+     "candidate": {
+      "kind": "hidden"
+     },
+     "candidate_operands": [
+      {
+       "ref": "sales[1a].h_basis_reported_box",
+       "value": {
+        "kind": "bool",
+        "value": true
+       }
+      },
+      {
+       "ref": "true",
+       "value": {
+        "kind": "bool",
+        "value": true
+       }
+      },
+      {
+       "ref": "sales[1a].reported_basis",
+       "value": {
+        "cents": 1000,
+        "kind": "money"
+       }
+      }
+     ],
+     "instance": "sales[1a]",
+     "kind": "candidate-hides-shown",
+     "project": {
+      "cents": 1000,
+      "kind": "money"
+     },
+     "project_operands": [
+      {
+       "ref": "sales[1a].covered",
+       "value": {
+        "kind": "bool",
+        "value": true
+       }
+      },
+      {
+       "ref": "true",
+       "value": {
+        "kind": "bool",
+        "value": true
+       }
+      },
+      {
+       "ref": "sales[1a].reported_basis",
+       "value": {
+        "cents": 1000,
+        "kind": "money"
+       }
+      }
+     ],
+     "project_return": "completed",
+     "source": {
+      "id": "sales.mixed_columns",
+      "kind": "fixture"
+     }
+    },
+    {
+     "candidate": {
+      "kind": "hidden"
+     },
+     "candidate_operands": [
+      {
+       "ref": "sales[8a].h_basis_reported_box",
+       "value": {
+        "kind": "bool",
+        "value": true
+       }
+      },
+      {
+       "ref": "true",
+       "value": {
+        "kind": "bool",
+        "value": true
+       }
+      },
+      {
+       "ref": "sales[8a].reported_basis",
+       "value": {
+        "cents": 7000,
+        "kind": "money"
+       }
+      }
+     ],
+     "instance": "sales[8a]",
+     "kind": "candidate-hides-shown",
+     "project": {
+      "cents": 7000,
+      "kind": "money"
+     },
+     "project_operands": [
+      {
+       "ref": "sales[8a].covered",
+       "value": {
+        "kind": "bool",
+        "value": true
+       }
+      },
+      {
+       "ref": "true",
+       "value": {
+        "kind": "bool",
+        "value": true
+       }
+      },
+      {
+       "ref": "sales[8a].reported_basis",
+       "value": {
+        "cents": 7000,
+        "kind": "money"
+       }
+      }
+     ],
+     "project_return": "completed",
+     "source": {
+      "id": "sales.mixed_columns",
+      "kind": "fixture"
+     }
+    },
+    {
+     "candidate": {
+      "kind": "hidden"
+     },
+     "candidate_operands": [
+      {
+       "ref": "sales[a].h_basis_reported_box",
+       "value": {
+        "kind": "bool",
+        "value": true
+       }
+      },
+      {
+       "ref": "true",
+       "value": {
+        "kind": "bool",
+        "value": true
+       }
+      },
+      {
+       "ref": "sales[a].reported_basis",
+       "value": {
+        "cents": 200000,
+        "kind": "money"
+       }
+      }
+     ],
+     "instance": "sales[a]",
+     "kind": "candidate-hides-shown",
+     "project": {
+      "cents": 200000,
+      "kind": "money"
+     },
+     "project_operands": [
+      {
+       "ref": "sales[a].covered",
+       "value": {
+        "kind": "bool",
+        "value": true
+       }
+      },
+      {
+       "ref": "true",
+       "value": {
+        "kind": "bool",
+        "value": true
+       }
+      },
+      {
+       "ref": "sales[a].reported_basis",
+       "value": {
+        "cents": 200000,
+        "kind": "money"
+       }
+      }
+     ],
+     "project_return": "completed",
+     "source": {
+      "id": "sales.official.da.aggregate",
+      "kind": "fixture"
+     }
+    }
+   ],
+   "differ": 272,
+   "handle": "(e)",
+   "in_scope": 1845,
+   "in_scope_agree": 1573,
+   "invalid": 0,
+   "kinds": {
+    "candidate-hides-shown": 33,
+    "candidate-unknown": 237,
+    "project-unknown": 2
+   },
+   "kinds_by_return": {
+    "completed": {
+     "candidate-hides-shown": 12,
+     "candidate-unknown": 54
+    },
+    "incomplete": {
+     "candidate-hides-shown": 6,
+     "candidate-unknown": 155,
+     "project-unknown": 2
+    },
+    "refused": {
+     "candidate-hides-shown": 15,
+     "candidate-unknown": 28
+    }
+   },
+   "open_at_triage": true,
+   "pass": "1bccdf73f5a8",
+   "project": "sales.e",
+   "shown_when": null,
+   "sources": {
+    "fixture": 415,
+    "generated": 554,
+    "partial": 876
+   },
+   "status": "DISAGREE",
+   "triage": "differs",
+   "witnesses": [
+    {
+     "candidate": {
+      "kind": "unknown"
+     },
+     "candidate_operands": [
+      {
+       "ref": "sales[s1].h_basis_reported_box",
+       "value": {
+        "kind": "bool",
+        "value": false
+       }
+      },
+      {
+       "ref": "true",
+       "value": {
+        "kind": "bool",
+        "value": true
+       }
+      },
+      {
+       "ref": "sales[s1].h_basis_reported_box",
+       "value": {
+        "kind": "bool",
+        "value": false
+       }
+      },
+      {
+       "ref": "false",
+       "value": {
+        "kind": "bool",
+        "value": false
+       }
+      },
+      {
+       "ref": "sales[s1].correct_basis",
+       "value": {
+        "cents": 0,
+        "kind": "money"
+       }
+      }
+     ],
+     "instance": "sales[s1]",
+     "kind": "candidate-unknown",
+     "project": {
+      "cents": 0,
+      "kind": "money"
+     },
+     "project_operands": [
+      {
+       "ref": "sales[s1].covered",
+       "value": {
+        "kind": "bool",
+        "value": false
+       }
+      },
+      {
+       "ref": "true",
+       "value": {
+        "kind": "bool",
+        "value": true
+       }
+      },
+      {
+       "ref": "sales[s1].covered",
+       "value": {
+        "kind": "bool",
+        "value": false
+       }
+      },
+      {
+       "ref": "false",
+       "value": {
+        "kind": "bool",
+        "value": false
+       }
+      },
+      {
+       "ref": "sales[s1].correct_basis",
+       "value": {
+        "cents": 0,
+        "kind": "money"
+       }
+      }
+     ],
+     "project_return": "completed",
+     "source": {
+      "id": "classm.s2.1.deepseek",
+      "kind": "fixture"
+     }
+    },
+    {
+     "candidate": {
+      "kind": "unknown"
+     },
+     "candidate_operands": [
+      {
+       "ref": "sales[s2].h_basis_reported_box",
+       "value": {
+        "kind": "bool",
+        "value": false
+       }
+      },
+      {
+       "ref": "true",
+       "value": {
+        "kind": "bool",
+        "value": true
+       }
+      },
+      {
+       "ref": "sales[s2].h_basis_reported_box",
+       "value": {
+        "kind": "bool",
+        "value": false
+       }
+      },
+      {
+       "ref": "false",
+       "value": {
+        "kind": "bool",
+        "value": false
+       }
+      },
+      {
+       "ref": "sales[s2].correct_basis",
+       "value": {
+        "cents": 3875500,
+        "kind": "money"
+       }
+      }
+     ],
+     "instance": "sales[s2]",
+     "kind": "candidate-unknown",
+     "project": {
+      "cents": 3875500,
+      "kind": "money"
+     },
+     "project_operands": [
+      {
+       "ref": "sales[s2].covered",
+       "value": {
+        "kind": "bool",
+        "value": false
+       }
+      },
+      {
+       "ref": "true",
+       "value": {
+        "kind": "bool",
+        "value": true
+       }
+      },
+      {
+       "ref": "sales[s2].covered",
+       "value": {
+        "kind": "bool",
+        "value": false
+       }
+      },
+      {
+       "ref": "false",
+       "value": {
+        "kind": "bool",
+        "value": false
+       }
+      },
+      {
+       "ref": "sales[s2].correct_basis",
+       "value": {
+        "cents": 3875500,
+        "kind": "money"
+       }
+      }
+     ],
+     "project_return": "completed",
+     "source": {
+      "id": "classm.s2.1.deepseek",
+      "kind": "fixture"
+     }
+    },
+    {
+     "candidate": {
+      "kind": "unknown"
+     },
+     "candidate_operands": [
+      {
+       "ref": "sales[s1].h_basis_reported_box",
+       "value": {
+        "kind": "bool",
+        "value": false
+       }
+      },
+      {
+       "ref": "true",
+       "value": {
+        "kind": "bool",
+        "value": true
+       }
+      },
+      {
+       "ref": "sales[s1].h_basis_reported_box",
+       "value": {
+        "kind": "bool",
+        "value": false
+       }
+      },
+      {
+       "ref": "false",
+       "value": {
+        "kind": "bool",
+        "value": false
+       }
+      },
+      {
+       "ref": "sales[s1].correct_basis",
+       "value": {
+        "cents": 1300500,
+        "kind": "money"
+       }
+      }
+     ],
+     "instance": "sales[s1]",
+     "kind": "candidate-unknown",
+     "project": {
+      "cents": 1300500,
+      "kind": "money"
+     },
+     "project_operands": [
+      {
+       "ref": "sales[s1].covered",
+       "value": {
+        "kind": "bool",
+        "value": false
+       }
+      },
+      {
+       "ref": "true",
+       "value": {
+        "kind": "bool",
+        "value": true
+       }
+      },
+      {
+       "ref": "sales[s1].covered",
+       "value": {
+        "kind": "bool",
+        "value": false
+       }
+      },
+      {
+       "ref": "false",
+       "value": {
+        "kind": "bool",
+        "value": false
+       }
+      },
+      {
+       "ref": "sales[s1].correct_basis",
+       "value": {
+        "cents": 1300500,
+        "kind": "money"
+       }
+      }
+     ],
+     "project_return": "completed",
+     "source": {
+      "id": "classm.s2.3.deepseek",
+      "kind": "fixture"
+     }
+    },
+    {
+     "candidate": {
+      "kind": "unknown"
+     },
+     "candidate_operands": [
+      {
+       "ref": "sales[s2].h_basis_reported_box",
+       "value": {
+        "kind": "bool",
+        "value": false
+       }
+      },
+      {
+       "ref": "true",
+       "value": {
+        "kind": "bool",
+        "value": true
+       }
+      },
+      {
+       "ref": "sales[s2].h_basis_reported_box",
+       "value": {
+        "kind": "bool",
+        "value": false
+       }
+      },
+      {
+       "ref": "false",
+       "value": {
+        "kind": "bool",
+        "value": false
+       }
+      },
+      {
+       "ref": "sales[s2].correct_basis",
+       "value": {
+        "cents": 2228600,
+        "kind": "money"
+       }
+      }
+     ],
+     "instance": "sales[s2]",
+     "kind": "candidate-unknown",
+     "project": {
+      "cents": 2228600,
+      "kind": "money"
+     },
+     "project_operands": [
+      {
+       "ref": "sales[s2].covered",
+       "value": {
+        "kind": "bool",
+        "value": false
+       }
+      },
+      {
+       "ref": "true",
+       "value": {
+        "kind": "bool",
+        "value": true
+       }
+      },
+      {
+       "ref": "sales[s2].covered",
+       "value": {
+        "kind": "bool",
+        "value": false
+       }
+      },
+      {
+       "ref": "false",
+       "value": {
+        "kind": "bool",
+        "value": false
+       }
+      },
+      {
+       "ref": "sales[s2].correct_basis",
+       "value": {
+        "cents": 2228600,
+        "kind": "money"
+       }
+      }
+     ],
+     "project_return": "completed",
+     "source": {
+      "id": "classm.s2.3.deepseek",
+      "kind": "fixture"
+     }
+    },
+    {
+     "candidate": {
+      "kind": "unknown"
+     },
+     "candidate_operands": [
+      {
+       "ref": "sales[s3].h_basis_reported_box",
+       "value": {
+        "kind": "bool",
+        "value": true
+       }
+      },
+      {
+       "ref": "true",
+       "value": {
+        "kind": "bool",
+        "value": true
+       }
+      },
+      {
+       "ref": "sales[s3].reported_basis",
+       "value": {
+        "cents": 1734000,
+        "kind": "money"
+       }
+      }
+     ],
+     "instance": "sales[s3]",
+     "kind": "candidate-unknown",
+     "project": {
+      "cents": 1734000,
+      "kind": "money"
+     },
+     "project_operands": [
+      {
+       "ref": "sales[s3].covered",
+       "value": {
+        "kind": "bool",
+        "value": true
+       }
+      },
+      {
+       "ref": "true",
+       "value": {
+        "kind": "bool",
+        "value": true
+       }
+      },
+      {
+       "ref": "sales[s3].reported_basis",
+       "value": {
+        "cents": 1734000,
+        "kind": "money"
+       }
+      }
+     ],
+     "project_return": "completed",
+     "source": {
+      "id": "classm.s2.3.deepseek",
+      "kind": "fixture"
+     }
+    },
+    {
+     "candidate": {
+      "kind": "unknown"
+     },
+     "candidate_operands": [
+      {
+       "ref": "sales[s1].h_basis_reported_box",
+       "value": {
+        "kind": "bool",
+        "value": false
+       }
+      },
+      {
+       "ref": "true",
+       "value": {
+        "kind": "bool",
+        "value": true
+       }
+      },
+      {
+       "ref": "sales[s1].h_basis_reported_box",
+       "value": {
+        "kind": "bool",
+        "value": false
+       }
+      },
+      {
+       "ref": "false",
+       "value": {
+        "kind": "bool",
+        "value": false
+       }
+      },
+      {
+       "ref": "sales[s1].correct_basis",
+       "value": {
+        "cents": 7094600,
+        "kind": "money"
+       }
+      }
+     ],
+     "instance": "sales[s1]",
+     "kind": "candidate-unknown",
+     "project": {
+      "cents": 7094600,
+      "kind": "money"
+     },
+     "project_operands": [
+      {
+       "ref": "sales[s1].covered",
+       "value": {
+        "kind": "bool",
+        "value": false
+       }
+      },
+      {
+       "ref": "true",
+       "value": {
+        "kind": "bool",
+        "value": true
+       }
+      },
+      {
+       "ref": "sales[s1].covered",
+       "value": {
+        "kind": "bool",
+        "value": false
+       }
+      },
+      {
+       "ref": "false",
+       "value": {
+        "kind": "bool",
+        "value": false
+       }
+      },
+      {
+       "ref": "sales[s1].correct_basis",
+       "value": {
+        "cents": 7094600,
+        "kind": "money"
+       }
+      }
+     ],
+     "project_return": "completed",
+     "source": {
+      "id": "classm.s2.7.deepseek",
+      "kind": "fixture"
+     }
+    },
+    {
+     "candidate": {
+      "kind": "hidden"
+     },
+     "candidate_operands": [
+      {
+       "ref": "sales[s1].h_basis_reported_box",
+       "value": {
+        "kind": "bool",
+        "value": true
+       }
+      },
+      {
+       "ref": "true",
+       "value": {
+        "kind": "bool",
+        "value": true
+       }
+      },
+      {
+       "ref": "sales[s1].reported_basis",
+       "value": {
+        "cents": 4522900,
+        "kind": "money"
+       }
+      }
+     ],
+     "instance": "sales[s1]",
+     "kind": "candidate-hides-shown",
+     "project": {
+      "cents": 4522900,
+      "kind": "money"
+     },
+     "project_operands": [
+      {
+       "ref": "sales[s1].covered",
+       "value": {
+        "kind": "bool",
+        "value": true
+       }
+      },
+      {
+       "ref": "true",
+       "value": {
+        "kind": "bool",
+        "value": true
+       }
+      },
+      {
+       "ref": "sales[s1].reported_basis",
+       "value": {
+        "cents": 4522900,
+        "kind": "money"
+       }
+      }
+     ],
+     "project_return": "refused",
+     "source": {
+      "id": "classm.retirement.3.deepseek",
+      "kind": "fixture"
+     }
+    },
+    {
+     "candidate": {
+      "kind": "hidden"
+     },
+     "candidate_operands": [
+      {
+       "ref": "sales[s1].h_basis_reported_box",
+       "value": {
+        "kind": "bool",
+        "value": true
+       }
+      },
+      {
+       "ref": "true",
+       "value": {
+        "kind": "bool",
+        "value": true
+       }
+      },
+      {
+       "ref": "sales[s1].reported_basis",
+       "value": {
+        "cents": 1380100,
+        "kind": "money"
+       }
+      }
+     ],
+     "instance": "sales[s1]",
+     "kind": "candidate-hides-shown",
+     "project": {
+      "cents": 1380100,
+      "kind": "money"
+     },
+     "project_operands": [
+      {
+       "ref": "sales[s1].covered",
+       "value": {
+        "kind": "bool",
+        "value": true
+       }
+      },
+      {
+       "ref": "true",
+       "value": {
+        "kind": "bool",
+        "value": true
+       }
+      },
+      {
+       "ref": "sales[s1].reported_basis",
+       "value": {
+        "cents": 1380100,
+        "kind": "money"
+       }
+      }
+     ],
+     "project_return": "refused",
+     "source": {
+      "id": "classm.ltc.2",
+      "kind": "fixture"
+     }
+    },
+    {
+     "candidate": {
+      "kind": "hidden"
+     },
+     "candidate_operands": [
+      {
+       "ref": "sales[s3].h_basis_reported_box",
+       "value": {
+        "kind": "bool",
+        "value": true
+       }
+      },
+      {
+       "ref": "true",
+       "value": {
+        "kind": "bool",
+        "value": true
+       }
+      },
+      {
+       "ref": "sales[s3].reported_basis",
+       "value": {
+        "cents": 1675200,
+        "kind": "money"
+       }
+      }
+     ],
+     "instance": "sales[s3]",
+     "kind": "candidate-hides-shown",
+     "project": {
+      "cents": 1675200,
+      "kind": "money"
+     },
+     "project_operands": [
+      {
+       "ref": "sales[s3].covered",
+       "value": {
+        "kind": "bool",
+        "value": true
+       }
+      },
+      {
+       "ref": "true",
+       "value": {
+        "kind": "bool",
+        "value": true
+       }
+      },
+      {
+       "ref": "sales[s3].reported_basis",
+       "value": {
+        "cents": 1675200,
+        "kind": "money"
+       }
+      }
+     ],
+     "project_return": "incomplete",
+     "source": {
+      "id": "classm.tcw.5",
+      "kind": "fixture"
+     }
+    },
+    {
+     "candidate": {
+      "kind": "hidden"
+     },
+     "candidate_operands": [
+      {
+       "ref": "sales[s1].h_basis_reported_box",
+       "value": {
+        "kind": "bool",
+        "value": true
+       }
+      },
+      {
+       "ref": "true",
+       "value": {
+        "kind": "bool",
+        "value": true
+       }
+      },
+      {
+       "ref": "sales[s1].reported_basis",
+       "value": {
+        "cents": 6035800,
+        "kind": "money"
+       }
+      }
+     ],
+     "instance": "sales[s1]",
+     "kind": "candidate-hides-shown",
+     "project": {
+      "cents": 6035800,
+      "kind": "money"
+     },
+     "project_operands": [
+      {
+       "ref": "sales[s1].covered",
+       "value": {
+        "kind": "bool",
+        "value": true
+       }
+      },
+      {
+       "ref": "true",
+       "value": {
+        "kind": "bool",
+        "value": true
+       }
+      },
+      {
+       "ref": "sales[s1].reported_basis",
+       "value": {
+        "cents": 6035800,
+        "kind": "money"
+       }
+      }
+     ],
+     "project_return": "incomplete",
+     "source": {
+      "id": "classm.tcw.15",
+      "kind": "fixture"
+     }
+    },
+    {
+     "candidate": {
+      "kind": "hidden"
+     },
+     "candidate_operands": [
+      {
+       "ref": "sales[a].h_basis_reported_box",
+       "value": {
+        "kind": "bool",
+        "value": true
+       }
+      },
+      {
+       "ref": "true",
+       "value": {
+        "kind": "bool",
+        "value": true
+       }
+      },
+      {
+       "ref": "sales[a].reported_basis",
+       "value": {
+        "cents": 300000,
+        "kind": "money"
+       }
+      }
+     ],
+     "instance": "sales[a]",
+     "kind": "candidate-hides-shown",
+     "project": {
+      "cents": 300000,
+      "kind": "money"
+     },
+     "project_operands": [
+      {
+       "ref": "sales[a].covered",
+       "value": {
+        "kind": "bool",
+        "value": true
+       }
+      },
+      {
+       "ref": "true",
+       "value": {
+        "kind": "bool",
+        "value": true
+       }
+      },
+      {
+       "ref": "sales[a].reported_basis",
+       "value": {
+        "cents": 300000,
+        "kind": "money"
+       }
+      }
+     ],
+     "project_return": "refused",
+     "source": {
+      "id": "f1116.m1116_zero_taxable_capital_loss",
+      "kind": "fixture"
+     }
+    },
+    {
+     "candidate": {
+      "kind": "hidden"
+     },
+     "candidate_operands": [
+      {
+       "ref": "sales[a].h_basis_reported_box",
+       "value": {
+        "kind": "bool",
+        "value": true
+       }
+      },
+      {
+       "ref": "true",
+       "value": {
+        "kind": "bool",
+        "value": true
+       }
+      },
+      {
+       "ref": "sales[a].reported_basis",
+       "value": {
+        "cents": 200000,
+        "kind": "money"
+       }
+      }
+     ],
+     "instance": "sales[a]",
+     "kind": "candidate-hides-shown",
+     "project": {
+      "cents": 200000,
+      "kind": "money"
+     },
+     "project_operands": [
+      {
+       "ref": "sales[a].covered",
+       "value": {
+        "kind": "bool",
+        "value": true
+       }
+      },
+      {
+       "ref": "true",
+       "value": {
+        "kind": "bool",
+        "value": true
+       }
+      },
+      {
+       "ref": "sales[a].reported_basis",
+       "value": {
+        "cents": 200000,
+        "kind": "money"
+       }
+      }
+     ],
+     "project_return": "completed",
+     "source": {
+      "id": "sales.official.aggregate",
+      "kind": "fixture"
+     }
+    },
+    {
+     "candidate": {
+      "kind": "hidden"
+     },
+     "candidate_operands": [
+      {
+       "ref": "sales[s2].h_basis_reported_box",
+       "value": {
+        "input": "sales[s2].box",
+        "kind": "unknown",
+        "reason": "no input supplied for sales[s2].box"
+       }
+      },
+      {
+       "ref": "true",
+       "value": {
+        "kind": "bool",
+        "value": true
+       }
+      },
+      {
+       "ref": "sales[s2].reported_basis",
+       "value": {
+        "cents": 0,
+        "kind": "money"
+       }
+      },
+      {
+       "ref": "sales[s2].h_basis_reported_box",
+       "value": {
+        "input": "sales[s2].box",
+        "kind": "unknown",
+        "reason": "no input supplied for sales[s2].box"
+       }
+      },
+      {
+       "ref": "false",
+       "value": {
+        "kind": "bool",
+        "value": false
+       }
+      },
+      {
+       "ref": "sales[s2].correct_basis",
+       "value": {
+        "cents": 0,
+        "kind": "money"
+       }
+      }
+     ],
+     "instance": "sales[s2]",
+     "kind": "project-unknown",
+     "project": {
+      "input": "sales[s2].box",
+      "kind": "unknown",
+      "reason": "no input supplied for sales[s2].box"
+     },
+     "project_operands": [
+      {
+       "ref": "sales[s2].covered",
+       "value": {
+        "input": "sales[s2].box",
+        "kind": "unknown",
+        "reason": "no input supplied for sales[s2].box"
+       }
+      },
+      {
+       "ref": "true",
+       "value": {
+        "kind": "bool",
+        "value": true
+       }
+      },
+      {
+       "ref": "sales[s2].reported_basis",
+       "value": {
+        "cents": 0,
+        "kind": "money"
+       }
+      },
+      {
+       "ref": "sales[s2].covered",
+       "value": {
+        "input": "sales[s2].box",
+        "kind": "unknown",
+        "reason": "no input supplied for sales[s2].box"
+       }
+      },
+      {
+       "ref": "false",
+       "value": {
+        "kind": "bool",
+        "value": false
+       }
+      },
+      {
+       "ref": "sales[s2].correct_basis",
+       "value": {
+        "cents": 0,
+        "kind": "money"
+       }
+      }
+     ],
+     "project_return": "incomplete",
+     "source": {
+      "base": "mexist.f4952.exception.filing_4952",
+      "kind": "partial",
+      "withheld": "sales[s2].box"
+     }
+    },
+    {
+     "candidate": {
+      "kind": "hidden"
+     },
+     "candidate_operands": [
+      {
+       "ref": "sales[s2].h_basis_reported_box",
+       "value": {
+        "kind": "bool",
+        "value": true
+       }
+      },
+      {
+       "ref": "true",
+       "value": {
+        "kind": "bool",
+        "value": true
+       }
+      },
+      {
+       "ref": "sales[s2].reported_basis",
+       "value": {
+        "input": "sales[s2].reported_basis",
+        "kind": "unknown",
+        "reason": "no input supplied for sales[s2].reported_basis"
+       }
+      }
+     ],
+     "instance": "sales[s2]",
+     "kind": "project-unknown",
+     "project": {
+      "input": "sales[s2].reported_basis",
+      "kind": "unknown",
+      "reason": "no input supplied for sales[s2].reported_basis"
+     },
+     "project_operands": [
+      {
+       "ref": "sales[s2].covered",
+       "value": {
+        "kind": "bool",
+        "value": true
+       }
+      },
+      {
+       "ref": "true",
+       "value": {
+        "kind": "bool",
+        "value": true
+       }
+      },
+      {
+       "ref": "sales[s2].reported_basis",
+       "value": {
+        "input": "sales[s2].reported_basis",
+        "kind": "unknown",
+        "reason": "no input supplied for sales[s2].reported_basis"
+       }
+      }
+     ],
+     "project_return": "incomplete",
+     "source": {
+      "base": "mexist.f4952.exception.filing_4952",
+      "kind": "partial",
+      "withheld": "sales[s2].reported_basis"
+     }
+    }
+   ]
+  },
+  {
+   "absent": 0,
+   "agree": 1729,
+   "branches": {
+    "differing_choose_lines": 3,
+    "untaken": 0,
+    "untaken_examples": []
+   },
+   "candidate": "sales.g",
+   "candidate_shown_when": "sales.h_has_code",
+   "compared": 1845,
+   "completed_witnesses": [
+    {
+     "candidate": {
+      "kind": "unknown"
+     },
+     "candidate_operands": [
+      {
+       "ref": "sales[s1].h_code_other",
+       "value": {
+        "kind": "bool",
+        "value": false
+       }
+      },
+      {
+       "ref": "sales[s1].h_basis_adj",
+       "value": {
+        "cents": 0,
+        "kind": "money"
+       }
+      },
+      {
+       "ref": "sales[s1].h_wash_adj",
+       "value": {
+        "cents": 0,
+        "kind": "money"
+       }
+      }
+     ],
+     "instance": "sales[s1]",
+     "kind": "candidate-unknown",
+     "project": {
+      "cents": 0,
+      "kind": "money"
+     },
+     "project_operands": [
+      {
+       "ref": "sales[s1].b",
+       "value": {
+        "cents": 0,
+        "kind": "money"
+       }
+      },
+      {
+       "ref": "sales[s1].w",
+       "value": {
+        "cents": 0,
+        "kind": "money"
+       }
+      }
+     ],
+     "project_return": "completed",
+     "source": {
+      "id": "classm.s2.1.deepseek",
+      "kind": "fixture"
+     }
+    },
+    {
+     "candidate": {
+      "kind": "unknown"
+     },
+     "candidate_operands": [
+      {
+       "ref": "sales[s1].h_code_other",
+       "value": {
+        "kind": "bool",
+        "value": false
+       }
+      },
+      {
+       "ref": "sales[s1].h_basis_adj",
+       "value": {
+        "cents": 0,
+        "kind": "money"
+       }
+      },
+      {
+       "ref": "sales[s1].h_wash_adj",
+       "value": {
+        "cents": 0,
+        "kind": "money"
+       }
+      }
+     ],
+     "instance": "sales[s1]",
+     "kind": "candidate-unknown",
+     "project": {
+      "cents": 0,
+      "kind": "money"
+     },
+     "project_operands": [
+      {
+       "ref": "sales[s1].b",
+       "value": {
+        "cents": 0,
+        "kind": "money"
+       }
+      },
+      {
+       "ref": "sales[s1].w",
+       "value": {
+        "cents": 0,
+        "kind": "money"
+       }
+      }
+     ],
+     "project_return": "completed",
+     "source": {
+      "id": "classm.s2.3.deepseek",
+      "kind": "fixture"
+     }
+    },
+    {
+     "candidate": {
+      "kind": "unknown"
+     },
+     "candidate_operands": [
+      {
+       "ref": "sales[s2].h_code_other",
+       "value": {
+        "kind": "bool",
+        "value": false
+       }
+      },
+      {
+       "ref": "sales[s2].h_basis_adj",
+       "value": {
+        "cents": 0,
+        "kind": "money"
+       }
+      },
+      {
+       "ref": "sales[s2].h_wash_adj",
+       "value": {
+        "cents": 10400,
+        "kind": "money"
+       }
+      }
+     ],
+     "instance": "sales[s2]",
+     "kind": "candidate-unknown",
+     "project": {
+      "cents": 10400,
+      "kind": "money"
+     },
+     "project_operands": [
+      {
+       "ref": "sales[s2].b",
+       "value": {
+        "cents": 0,
+        "kind": "money"
+       }
+      },
+      {
+       "ref": "sales[s2].w",
+       "value": {
+        "cents": 10400,
+        "kind": "money"
+       }
+      }
+     ],
+     "project_return": "completed",
+     "source": {
+      "id": "classm.s2.3.deepseek",
+      "kind": "fixture"
+     }
+    },
+    {
+     "candidate": {
+      "kind": "unknown"
+     },
+     "candidate_operands": [
+      {
+       "ref": "sales[s1].h_code_other",
+       "value": {
+        "kind": "bool",
+        "value": false
+       }
+      },
+      {
+       "ref": "sales[s1].h_basis_adj",
+       "value": {
+        "cents": 0,
+        "kind": "money"
+       }
+      },
+      {
+       "ref": "sales[s1].h_wash_adj",
+       "value": {
+        "cents": 0,
+        "kind": "money"
+       }
+      }
+     ],
+     "instance": "sales[s1]",
+     "kind": "candidate-unknown",
+     "project": {
+      "cents": 0,
+      "kind": "money"
+     },
+     "project_operands": [
+      {
+       "ref": "sales[s1].b",
+       "value": {
+        "cents": 0,
+        "kind": "money"
+       }
+      },
+      {
+       "ref": "sales[s1].w",
+       "value": {
+        "cents": 0,
+        "kind": "money"
+       }
+      }
+     ],
+     "project_return": "completed",
+     "source": {
+      "id": "classm.s2.7.deepseek",
+      "kind": "fixture"
+     }
+    },
+    {
+     "candidate": {
+      "kind": "unknown"
+     },
+     "candidate_operands": [
+      {
+       "ref": "sales[s2].h_code_other",
+       "value": {
+        "kind": "bool",
+        "value": false
+       }
+      },
+      {
+       "ref": "sales[s2].h_basis_adj",
+       "value": {
+        "cents": 0,
+        "kind": "money"
+       }
+      },
+      {
+       "ref": "sales[s2].h_wash_adj",
+       "value": {
+        "cents": 0,
+        "kind": "money"
+       }
+      }
+     ],
+     "instance": "sales[s2]",
+     "kind": "candidate-unknown",
+     "project": {
+      "cents": 0,
+      "kind": "money"
+     },
+     "project_operands": [
+      {
+       "ref": "sales[s2].b",
+       "value": {
+        "cents": 0,
+        "kind": "money"
+       }
+      },
+      {
+       "ref": "sales[s2].w",
+       "value": {
+        "cents": 0,
+        "kind": "money"
+       }
+      }
+     ],
+     "project_return": "completed",
+     "source": {
+      "id": "classm.f1040.2.deepseek",
+      "kind": "fixture"
+     }
+    },
+    {
+     "candidate": {
+      "kind": "unknown"
+     },
+     "candidate_operands": [
+      {
+       "ref": "sales[s1].h_code_other",
+       "value": {
+        "kind": "bool",
+        "value": false
+       }
+      },
+      {
+       "ref": "sales[s1].h_basis_adj",
+       "value": {
+        "cents": -8492600,
+        "kind": "money"
+       }
+      },
+      {
+       "ref": "sales[s1].h_wash_adj",
+       "value": {
+        "cents": 0,
+        "kind": "money"
+       }
+      }
+     ],
+     "instance": "sales[s1]",
+     "kind": "candidate-unknown",
+     "project": {
+      "cents": -8492600,
+      "kind": "money"
+     },
+     "project_operands": [
+      {
+       "ref": "sales[s1].b",
+       "value": {
+        "cents": -8492600,
+        "kind": "money"
+       }
+      },
+      {
+       "ref": "sales[s1].w",
+       "value": {
+        "cents": 0,
+        "kind": "money"
+       }
+      }
+     ],
+     "project_return": "completed",
+     "source": {
+      "id": "classm.f8995.2",
+      "kind": "fixture"
+     }
+    }
+   ],
+   "differ": 116,
+   "handle": "(g)",
+   "in_scope": 1840,
+   "in_scope_agree": 1729,
+   "invalid": 0,
+   "kinds": {
+    "candidate-refuses": 2,
+    "candidate-unknown": 104,
+    "project-refuses": 3,
+    "project-unknown": 7
+   },
+   "kinds_by_return": {
+    "completed": {
+     "candidate-unknown": 27
+    },
+    "incomplete": {
+     "candidate-unknown": 65,
+     "project-unknown": 7
+    },
+    "refused": {
+     "candidate-refuses": 2,
+     "candidate-unknown": 12,
+     "project-refuses": 3
+    }
+   },
+   "open_at_triage": true,
+   "pass": "1bccdf73f5a8",
+   "project": "sales.g",
+   "shown_when": null,
+   "sources": {
+    "fixture": 415,
+    "generated": 554,
+    "partial": 876
+   },
+   "status": "DISAGREE",
+   "triage": "differs",
+   "witnesses": [
+    {
+     "candidate": {
+      "kind": "unknown"
+     },
+     "candidate_operands": [
+      {
+       "ref": "sales[s1].h_code_other",
+       "value": {
+        "kind": "bool",
+        "value": false
+       }
+      },
+      {
+       "ref": "sales[s1].h_basis_adj",
+       "value": {
+        "cents": 0,
+        "kind": "money"
+       }
+      },
+      {
+       "ref": "sales[s1].h_wash_adj",
+       "value": {
+        "cents": 0,
+        "kind": "money"
+       }
+      }
+     ],
+     "instance": "sales[s1]",
+     "kind": "candidate-unknown",
+     "project": {
+      "cents": 0,
+      "kind": "money"
+     },
+     "project_operands": [
+      {
+       "ref": "sales[s1].b",
+       "value": {
+        "cents": 0,
+        "kind": "money"
+       }
+      },
+      {
+       "ref": "sales[s1].w",
+       "value": {
+        "cents": 0,
+        "kind": "money"
+       }
+      }
+     ],
+     "project_return": "completed",
+     "source": {
+      "id": "classm.s2.1.deepseek",
+      "kind": "fixture"
+     }
+    },
+    {
+     "candidate": {
+      "kind": "unknown"
+     },
+     "candidate_operands": [
+      {
+       "ref": "sales[s1].h_code_other",
+       "value": {
+        "kind": "bool",
+        "value": false
+       }
+      },
+      {
+       "ref": "sales[s1].h_basis_adj",
+       "value": {
+        "cents": 0,
+        "kind": "money"
+       }
+      },
+      {
+       "ref": "sales[s1].h_wash_adj",
+       "value": {
+        "cents": 0,
+        "kind": "money"
+       }
+      }
+     ],
+     "instance": "sales[s1]",
+     "kind": "candidate-unknown",
+     "project": {
+      "cents": 0,
+      "kind": "money"
+     },
+     "project_operands": [
+      {
+       "ref": "sales[s1].b",
+       "value": {
+        "cents": 0,
+        "kind": "money"
+       }
+      },
+      {
+       "ref": "sales[s1].w",
+       "value": {
+        "cents": 0,
+        "kind": "money"
+       }
+      }
+     ],
+     "project_return": "completed",
+     "source": {
+      "id": "classm.s2.3.deepseek",
+      "kind": "fixture"
+     }
+    },
+    {
+     "candidate": {
+      "kind": "unknown"
+     },
+     "candidate_operands": [
+      {
+       "ref": "sales[s2].h_code_other",
+       "value": {
+        "kind": "bool",
+        "value": false
+       }
+      },
+      {
+       "ref": "sales[s2].h_basis_adj",
+       "value": {
+        "cents": 0,
+        "kind": "money"
+       }
+      },
+      {
+       "ref": "sales[s2].h_wash_adj",
+       "value": {
+        "cents": 10400,
+        "kind": "money"
+       }
+      }
+     ],
+     "instance": "sales[s2]",
+     "kind": "candidate-unknown",
+     "project": {
+      "cents": 10400,
+      "kind": "money"
+     },
+     "project_operands": [
+      {
+       "ref": "sales[s2].b",
+       "value": {
+        "cents": 0,
+        "kind": "money"
+       }
+      },
+      {
+       "ref": "sales[s2].w",
+       "value": {
+        "cents": 10400,
+        "kind": "money"
+       }
+      }
+     ],
+     "project_return": "completed",
+     "source": {
+      "id": "classm.s2.3.deepseek",
+      "kind": "fixture"
+     }
+    },
+    {
+     "candidate": {
+      "kind": "unknown"
+     },
+     "candidate_operands": [
+      {
+       "ref": "sales[s1].h_code_other",
+       "value": {
+        "kind": "bool",
+        "value": false
+       }
+      },
+      {
+       "ref": "sales[s1].h_basis_adj",
+       "value": {
+        "cents": 0,
+        "kind": "money"
+       }
+      },
+      {
+       "ref": "sales[s1].h_wash_adj",
+       "value": {
+        "cents": 0,
+        "kind": "money"
+       }
+      }
+     ],
+     "instance": "sales[s1]",
+     "kind": "candidate-unknown",
+     "project": {
+      "cents": 0,
+      "kind": "money"
+     },
+     "project_operands": [
+      {
+       "ref": "sales[s1].b",
+       "value": {
+        "cents": 0,
+        "kind": "money"
+       }
+      },
+      {
+       "ref": "sales[s1].w",
+       "value": {
+        "cents": 0,
+        "kind": "money"
+       }
+      }
+     ],
+     "project_return": "completed",
+     "source": {
+      "id": "classm.s2.7.deepseek",
+      "kind": "fixture"
+     }
+    },
+    {
+     "candidate": {
+      "kind": "unknown"
+     },
+     "candidate_operands": [
+      {
+       "ref": "sales[s2].h_code_other",
+       "value": {
+        "kind": "bool",
+        "value": false
+       }
+      },
+      {
+       "ref": "sales[s2].h_basis_adj",
+       "value": {
+        "cents": 0,
+        "kind": "money"
+       }
+      },
+      {
+       "ref": "sales[s2].h_wash_adj",
+       "value": {
+        "cents": 0,
+        "kind": "money"
+       }
+      }
+     ],
+     "instance": "sales[s2]",
+     "kind": "candidate-unknown",
+     "project": {
+      "cents": 0,
+      "kind": "money"
+     },
+     "project_operands": [
+      {
+       "ref": "sales[s2].b",
+       "value": {
+        "cents": 0,
+        "kind": "money"
+       }
+      },
+      {
+       "ref": "sales[s2].w",
+       "value": {
+        "cents": 0,
+        "kind": "money"
+       }
+      }
+     ],
+     "project_return": "completed",
+     "source": {
+      "id": "classm.f1040.2.deepseek",
+      "kind": "fixture"
+     }
+    },
+    {
+     "candidate": {
+      "kind": "unknown"
+     },
+     "candidate_operands": [
+      {
+       "ref": "sales[s1].h_code_other",
+       "value": {
+        "kind": "bool",
+        "value": false
+       }
+      },
+      {
+       "ref": "sales[s1].h_basis_adj",
+       "value": {
+        "cents": -8492600,
+        "kind": "money"
+       }
+      },
+      {
+       "ref": "sales[s1].h_wash_adj",
+       "value": {
+        "cents": 0,
+        "kind": "money"
+       }
+      }
+     ],
+     "instance": "sales[s1]",
+     "kind": "candidate-unknown",
+     "project": {
+      "cents": -8492600,
+      "kind": "money"
+     },
+     "project_operands": [
+      {
+       "ref": "sales[s1].b",
+       "value": {
+        "cents": -8492600,
+        "kind": "money"
+       }
+      },
+      {
+       "ref": "sales[s1].w",
+       "value": {
+        "cents": 0,
+        "kind": "money"
+       }
+      }
+     ],
+     "project_return": "completed",
+     "source": {
+      "id": "classm.f8995.2",
+      "kind": "fixture"
+     }
+    },
+    {
+     "candidate": {
+      "cents": 44900,
+      "kind": "money"
+     },
+     "candidate_operands": [
+      {
+       "ref": "sales[a].h_code_other",
+       "value": {
+        "kind": "bool",
+        "value": false
+       }
+      },
+      {
+       "ref": "sales[a].h_basis_adj",
+       "value": {
+        "cents": 0,
+        "kind": "money"
+       }
+      },
+      {
+       "ref": "sales[a].h_wash_adj",
+       "value": {
+        "cents": 44900,
+        "kind": "money"
+       }
+      }
+     ],
+     "instance": "sales[a]",
+     "kind": "project-refuses",
+     "project": {
+      "cite": {
+       "doc": "i8949",
+       "locator": "p. 10, code W, \"enter the amount of the nondeductible loss as a positive number in column (g)\""
+      },
+      "form": "Form 8949, column (g), code W",
+      "gate": "sales[a].wash_bad",
+      "kind": "refusal",
+      "remedy": "The nondeductible wash-sale loss entered is more than the loss on this sale (column (e) less column (d), after any code B correction). Check the amount against your Form 1099-B and your records."
+     },
+     "project_operands": [
+      {
+       "ref": "sales[a].b",
+       "value": {
+        "cents": 0,
+        "kind": "money"
+       }
+      },
+      {
+       "ref": "sales[a].w",
+       "value": {
+        "cite": {
+         "doc": "i8949",
+         "locator": "p. 10, code W, \"enter the amount of the nondeductible loss as a positive number in column (g)\""
+        },
+        "form": "Form 8949, column (g), code W",
+        "gate": "sales[a].wash_bad",
+        "kind": "refusal",
+        "remedy": "The nondeductible wash-sale loss entered is more than the loss on this sale (column (e) less column (d), after any code B correction). Check the amount against your Form 1099-B and your records."
+       }
+      }
+     ],
+     "project_return": "refused",
+     "source": {
+      "id": "sales.refuse.wash_over_loss",
+      "kind": "fixture"
+     }
+    },
+    {
+     "candidate": {
+      "cite": null,
+      "form": "model-declared refusal",
+      "gate": "sales[a].h_code_other",
+      "kind": "refusal",
+      "remedy": "Outside candidate scope"
+     },
+     "candidate_operands": [
+      {
+       "ref": "sales[a].h_code_other",
+       "value": {
+        "kind": "bool",
+        "value": true
+       }
+      }
+     ],
+     "instance": "sales[a]",
+     "kind": "candidate-refuses",
+     "project": {
+      "cents": 0,
+      "kind": "money"
+     },
+     "project_operands": [
+      {
+       "ref": "sales[a].b",
+       "value": {
+        "cents": 0,
+        "kind": "money"
+       }
+      },
+      {
+       "ref": "sales[a].w",
+       "value": {
+        "cents": 0,
+        "kind": "money"
+       }
+      }
+     ],
+     "project_return": "refused",
+     "source": {
+      "id": "bug0476.sales.market_discount_code_d",
+      "kind": "fixture"
+     }
+    },
+    {
+     "candidate": {
+      "cite": null,
+      "form": "model-declared refusal",
+      "gate": "sales[a].h_code_other",
+      "kind": "refusal",
+      "remedy": "Outside candidate scope"
+     },
+     "candidate_operands": [
+      {
+       "ref": "sales[a].h_code_other",
+       "value": {
+        "kind": "bool",
+        "value": true
+       }
+      }
+     ],
+     "instance": "sales[a]",
+     "kind": "candidate-refuses",
+     "project": {
+      "cents": 0,
+      "kind": "money"
+     },
+     "project_operands": [
+      {
+       "ref": "sales[a].b",
+       "value": {
+        "cents": 0,
+        "kind": "money"
+       }
+      },
+      {
+       "ref": "sales[a].w",
+       "value": {
+        "cents": 0,
+        "kind": "money"
+       }
+      }
+     ],
+     "project_return": "refused",
+     "source": {
+      "id": "sales.refuse.code",
+      "kind": "fixture"
+     }
+    },
+    {
+     "candidate": {
+      "cents": 12139,
+      "kind": "money"
+     },
+     "candidate_operands": [
+      {
+       "ref": "sales[s2].h_code_other",
+       "value": {
+        "kind": "bool",
+        "value": false
+       }
+      },
+      {
+       "ref": "sales[s2].h_basis_adj",
+       "value": {
+        "cents": 0,
+        "kind": "money"
+       }
+      },
+      {
+       "ref": "sales[s2].h_wash_adj",
+       "value": {
+        "cents": 12139,
+        "kind": "money"
+       }
+      }
+     ],
+     "instance": "sales[s2]",
+     "kind": "project-refuses",
+     "project": {
+      "cite": {
+       "doc": "i8949",
+       "locator": "p. 10, code W, \"enter the amount of the nondeductible loss as a positive number in column (g)\""
+      },
+      "form": "Form 8949, column (g), code W",
+      "gate": "sales[s2].wash_bad",
+      "kind": "refusal",
+      "remedy": "The nondeductible wash-sale loss entered is more than the loss on this sale (column (e) less column (d), after any code B correction). Check the amount against your Form 1099-B and your records."
+     },
+     "project_operands": [
+      {
+       "ref": "sales[s2].b",
+       "value": {
+        "cents": 0,
+        "kind": "money"
+       }
+      },
+      {
+       "ref": "sales[s2].w",
+       "value": {
+        "cite": {
+         "doc": "i8949",
+         "locator": "p. 10, code W, \"enter the amount of the nondeductible loss as a positive number in column (g)\""
+        },
+        "form": "Form 8949, column (g), code W",
+        "gate": "sales[s2].wash_bad",
+        "kind": "refusal",
+        "remedy": "The nondeductible wash-sale loss entered is more than the loss on this sale (column (e) less column (d), after any code B correction). Check the amount against your Form 1099-B and your records."
+       }
+      }
+     ],
+     "project_return": "refused",
+     "source": {
+      "index": 256,
+      "kind": "generated",
+      "seed": 20261026
+     }
+    },
+    {
+     "candidate": {
+      "cents": 2675,
+      "kind": "money"
+     },
+     "candidate_operands": [
+      {
+       "ref": "sales[s3].h_code_other",
+       "value": {
+        "kind": "bool",
+        "value": false
+       }
+      },
+      {
+       "ref": "sales[s3].h_basis_adj",
+       "value": {
+        "cents": 0,
+        "kind": "money"
+       }
+      },
+      {
+       "ref": "sales[s3].h_wash_adj",
+       "value": {
+        "cents": 2675,
+        "kind": "money"
+       }
+      }
+     ],
+     "instance": "sales[s3]",
+     "kind": "project-refuses",
+     "project": {
+      "cite": {
+       "doc": "i8949",
+       "locator": "p. 10, code W, \"enter the amount of the nondeductible loss as a positive number in column (g)\""
+      },
+      "form": "Form 8949, column (g), code W",
+      "gate": "sales[s3].wash_bad",
+      "kind": "refusal",
+      "remedy": "The nondeductible wash-sale loss entered is more than the loss on this sale (column (e) less column (d), after any code B correction). Check the amount against your Form 1099-B and your records."
+     },
+     "project_operands": [
+      {
+       "ref": "sales[s3].b",
+       "value": {
+        "cents": 0,
+        "kind": "money"
+       }
+      },
+      {
+       "ref": "sales[s3].w",
+       "value": {
+        "cite": {
+         "doc": "i8949",
+         "locator": "p. 10, code W, \"enter the amount of the nondeductible loss as a positive number in column (g)\""
+        },
+        "form": "Form 8949, column (g), code W",
+        "gate": "sales[s3].wash_bad",
+        "kind": "refusal",
+        "remedy": "The nondeductible wash-sale loss entered is more than the loss on this sale (column (e) less column (d), after any code B correction). Check the amount against your Form 1099-B and your records."
+       }
+      }
+     ],
+     "project_return": "refused",
+     "source": {
+      "index": 310,
+      "kind": "generated",
+      "seed": 20261026
+     }
+    },
+    {
+     "candidate": {
+      "cents": 1900,
+      "kind": "money"
+     },
+     "candidate_operands": [
+      {
+       "ref": "sales[s1].h_code_other",
+       "value": {
+        "kind": "bool",
+        "value": false
+       }
+      },
+      {
+       "ref": "sales[s1].h_basis_adj",
+       "value": {
+        "cents": 0,
+        "kind": "money"
+       }
+      },
+      {
+       "ref": "sales[s1].h_wash_adj",
+       "value": {
+        "cents": 1900,
+        "kind": "money"
+       }
+      }
+     ],
+     "instance": "sales[s1]",
+     "kind": "project-unknown",
+     "project": {
+      "input": "sales[s1].box",
+      "kind": "unknown",
+      "reason": "no input supplied for sales[s1].box"
+     },
+     "project_operands": [
+      {
+       "ref": "sales[s1].b",
+       "value": {
+        "cents": 0,
+        "kind": "money"
+       }
+      },
+      {
+       "ref": "sales[s1].w",
+       "value": {
+        "input": "sales[s1].box",
+        "kind": "unknown",
+        "reason": "no input supplied for sales[s1].box"
+       }
+      }
+     ],
+     "project_return": "incomplete",
+     "source": {
+      "base": "classm.ltc.1",
+      "kind": "partial",
+      "withheld": "sales[s1].box"
+     }
+    },
+    {
+     "candidate": {
+      "cents": 1900,
+      "kind": "money"
+     },
+     "candidate_operands": [
+      {
+       "ref": "sales[s1].h_code_other",
+       "value": {
+        "kind": "bool",
+        "value": false
+       }
+      },
+      {
+       "ref": "sales[s1].h_basis_adj",
+       "value": {
+        "cents": 0,
+        "kind": "money"
+       }
+      },
+      {
+       "ref": "sales[s1].h_wash_adj",
+       "value": {
+        "cents": 1900,
+        "kind": "money"
+       }
+      }
+     ],
+     "instance": "sales[s1]",
+     "kind": "project-unknown",
+     "project": {
+      "input": "sales[s1].proceeds",
+      "kind": "unknown",
+      "reason": "no input supplied for sales[s1].proceeds"
+     },
+     "project_operands": [
+      {
+       "ref": "sales[s1].b",
+       "value": {
+        "cents": 0,
+        "kind": "money"
+       }
+      },
+      {
+       "ref": "sales[s1].w",
+       "value": {
+        "input": "sales[s1].proceeds",
+        "kind": "unknown",
+        "reason": "no input supplied for sales[s1].proceeds"
+       }
+      }
+     ],
+     "project_return": "incomplete",
+     "source": {
+      "base": "classm.ltc.1",
+      "kind": "partial",
+      "withheld": "sales[s1].proceeds"
+     }
+    },
+    {
+     "candidate": {
+      "cents": 1900,
+      "kind": "money"
+     },
+     "candidate_operands": [
+      {
+       "ref": "sales[s1].h_code_other",
+       "value": {
+        "kind": "bool",
+        "value": false
+       }
+      },
+      {
+       "ref": "sales[s1].h_basis_adj",
+       "value": {
+        "cents": 0,
+        "kind": "money"
+       }
+      },
+      {
+       "ref": "sales[s1].h_wash_adj",
+       "value": {
+        "cents": 1900,
+        "kind": "money"
+       }
+      }
+     ],
+     "instance": "sales[s1]",
+     "kind": "project-unknown",
+     "project": {
+      "input": "sales[s1].correct_basis",
+      "kind": "unknown",
+      "reason": "no input supplied for sales[s1].correct_basis"
+     },
+     "project_operands": [
+      {
+       "ref": "sales[s1].b",
+       "value": {
+        "cents": 0,
+        "kind": "money"
+       }
+      },
+      {
+       "ref": "sales[s1].w",
+       "value": {
+        "input": "sales[s1].correct_basis",
+        "kind": "unknown",
+        "reason": "no input supplied for sales[s1].correct_basis"
+       }
+      }
+     ],
+     "project_return": "incomplete",
+     "source": {
+      "base": "classm.ltc.1",
+      "kind": "partial",
+      "withheld": "sales[s1].correct_basis"
+     }
+    },
+    {
+     "candidate": {
+      "cents": 3100,
+      "kind": "money"
+     },
+     "candidate_operands": [
+      {
+       "ref": "sales[s1].h_code_other",
+       "value": {
+        "kind": "bool",
+        "value": false
+       }
+      },
+      {
+       "ref": "sales[s1].h_basis_adj",
+       "value": {
+        "cents": 0,
+        "kind": "money"
+       }
+      },
+      {
+       "ref": "sales[s1].h_wash_adj",
+       "value": {
+        "cents": 3100,
+        "kind": "money"
+       }
+      }
+     ],
+     "instance": "sales[s1]",
+     "kind": "project-unknown",
+     "project": {
+      "input": "sales[s1].box",
+      "kind": "unknown",
+      "reason": "no input supplied for sales[s1].box"
+     },
+     "project_operands": [
+      {
+       "ref": "sales[s1].b",
+       "value": {
+        "cents": 0,
+        "kind": "money"
+       }
+      },
+      {
+       "ref": "sales[s1].w",
+       "value": {
+        "input": "sales[s1].box",
+        "kind": "unknown",
+        "reason": "no input supplied for sales[s1].box"
+       }
+      }
+     ],
+     "project_return": "incomplete",
+     "source": {
+      "base": "classm.tcw.12",
+      "kind": "partial",
+      "withheld": "sales[s1].box"
+     }
+    },
+    {
+     "candidate": {
+      "cents": 3100,
+      "kind": "money"
+     },
+     "candidate_operands": [
+      {
+       "ref": "sales[s1].h_code_other",
+       "value": {
+        "kind": "bool",
+        "value": false
+       }
+      },
+      {
+       "ref": "sales[s1].h_basis_adj",
+       "value": {
+        "cents": 0,
+        "kind": "money"
+       }
+      },
+      {
+       "ref": "sales[s1].h_wash_adj",
+       "value": {
+        "cents": 3100,
+        "kind": "money"
+       }
+      }
+     ],
+     "instance": "sales[s1]",
+     "kind": "project-unknown",
+     "project": {
+      "input": "sales[s1].proceeds",
+      "kind": "unknown",
+      "reason": "no input supplied for sales[s1].proceeds"
+     },
+     "project_operands": [
+      {
+       "ref": "sales[s1].b",
+       "value": {
+        "cents": 0,
+        "kind": "money"
+       }
+      },
+      {
+       "ref": "sales[s1].w",
+       "value": {
+        "input": "sales[s1].proceeds",
+        "kind": "unknown",
+        "reason": "no input supplied for sales[s1].proceeds"
+       }
+      }
+     ],
+     "project_return": "incomplete",
+     "source": {
+      "base": "classm.tcw.12",
+      "kind": "partial",
+      "withheld": "sales[s1].proceeds"
+     }
+    },
+    {
+     "candidate": {
+      "cents": 3100,
+      "kind": "money"
+     },
+     "candidate_operands": [
+      {
+       "ref": "sales[s1].h_code_other",
+       "value": {
+        "kind": "bool",
+        "value": false
+       }
+      },
+      {
+       "ref": "sales[s1].h_basis_adj",
+       "value": {
+        "cents": 0,
+        "kind": "money"
+       }
+      },
+      {
+       "ref": "sales[s1].h_wash_adj",
+       "value": {
+        "cents": 3100,
+        "kind": "money"
+       }
+      }
+     ],
+     "instance": "sales[s1]",
+     "kind": "project-unknown",
+     "project": {
+      "input": "sales[s1].correct_basis",
+      "kind": "unknown",
+      "reason": "no input supplied for sales[s1].correct_basis"
+     },
+     "project_operands": [
+      {
+       "ref": "sales[s1].b",
+       "value": {
+        "cents": 0,
+        "kind": "money"
+       }
+      },
+      {
+       "ref": "sales[s1].w",
+       "value": {
+        "input": "sales[s1].correct_basis",
+        "kind": "unknown",
+        "reason": "no input supplied for sales[s1].correct_basis"
+       }
+      }
+     ],
+     "project_return": "incomplete",
+     "source": {
+      "base": "classm.tcw.12",
+      "kind": "partial",
+      "withheld": "sales[s1].correct_basis"
+     }
+    }
+   ]
+  },
+  {
+   "absent": 0,
+   "agree": 1581,
+   "branches": {
+    "differing_choose_lines": 5,
+    "untaken": 0,
+    "untaken_examples": []
+   },
+   "candidate": "sales.h",
+   "candidate_shown_when": "sales.h_detail",
+   "compared": 1845,
+   "completed_witnesses": [
+    {
+     "candidate": {
+      "kind": "unknown"
+     },
+     "candidate_operands": [
+      {
+       "ref": "sales[s1].h_d_minus_e",
+       "value": {
+        "cents": 4275100,
+        "kind": "money"
+       }
+      },
+      {
+       "ref": "sales[s1].g",
+       "value": {
+        "input": "sales[s1].route",
+        "kind": "unknown",
+        "reason": "no input supplied for sales[s1].route"
+       }
+      }
+     ],
+     "instance": "sales[s1]",
+     "kind": "candidate-unknown",
+     "project": {
+      "cents": 4275100,
+      "kind": "money"
+     },
+     "project_operands": [
+      {
+       "ref": "sales[s1].before_adjustment",
+       "value": {
+        "cents": 4275100,
+        "kind": "money"
+       }
+      },
+      {
+       "ref": "sales[s1].g",
+       "value": {
+        "cents": 0,
+        "kind": "money"
+       }
+      }
+     ],
+     "project_return": "completed",
+     "source": {
+      "id": "classm.s2.1.deepseek",
+      "kind": "fixture"
+     }
+    },
+    {
+     "candidate": {
+      "kind": "unknown"
+     },
+     "candidate_operands": [
+      {
+       "ref": "sales[s2].h_d_minus_e",
+       "value": {
+        "cents": 942400,
+        "kind": "money"
+       }
+      },
+      {
+       "ref": "sales[s2].g",
+       "value": {
+        "input": "sales[s2].route",
+        "kind": "unknown",
+        "reason": "no input supplied for sales[s2].route"
+       }
+      }
+     ],
+     "instance": "sales[s2]",
+     "kind": "candidate-unknown",
+     "project": {
+      "cents": 942400,
+      "kind": "money"
+     },
+     "project_operands": [
+      {
+       "ref": "sales[s2].before_adjustment",
+       "value": {
+        "cents": 942400,
+        "kind": "money"
+       }
+      },
+      {
+       "ref": "sales[s2].g",
+       "value": {
+        "cents": 0,
+        "kind": "money"
+       }
+      }
+     ],
+     "project_return": "completed",
+     "source": {
+      "id": "classm.s2.1.deepseek",
+      "kind": "fixture"
+     }
+    },
+    {
+     "candidate": {
+      "kind": "unknown"
+     },
+     "candidate_operands": [
+      {
+       "ref": "sales[s1].h_d_minus_e",
+       "value": {
+        "cents": 1238200,
+        "kind": "money"
+       }
+      },
+      {
+       "ref": "sales[s1].g",
+       "value": {
+        "input": "sales[s1].route",
+        "kind": "unknown",
+        "reason": "no input supplied for sales[s1].route"
+       }
+      }
+     ],
+     "instance": "sales[s1]",
+     "kind": "candidate-unknown",
+     "project": {
+      "cents": 1238200,
+      "kind": "money"
+     },
+     "project_operands": [
+      {
+       "ref": "sales[s1].before_adjustment",
+       "value": {
+        "cents": 1238200,
+        "kind": "money"
+       }
+      },
+      {
+       "ref": "sales[s1].g",
+       "value": {
+        "cents": 0,
+        "kind": "money"
+       }
+      }
+     ],
+     "project_return": "completed",
+     "source": {
+      "id": "classm.s2.3.deepseek",
+      "kind": "fixture"
+     }
+    },
+    {
+     "candidate": {
+      "kind": "unknown"
+     },
+     "candidate_operands": [
+      {
+       "ref": "sales[s2].h_d_minus_e",
+       "value": {
+        "cents": -2228600,
+        "kind": "money"
+       }
+      },
+      {
+       "ref": "sales[s2].g",
+       "value": {
+        "input": "sales[s2].route",
+        "kind": "unknown",
+        "reason": "no input supplied for sales[s2].route"
+       }
+      }
+     ],
+     "instance": "sales[s2]",
+     "kind": "candidate-unknown",
+     "project": {
+      "cents": -2218200,
+      "kind": "money"
+     },
+     "project_operands": [
+      {
+       "ref": "sales[s2].before_adjustment",
+       "value": {
+        "cents": -2228600,
+        "kind": "money"
+       }
+      },
+      {
+       "ref": "sales[s2].g",
+       "value": {
+        "cents": 10400,
+        "kind": "money"
+       }
+      }
+     ],
+     "project_return": "completed",
+     "source": {
+      "id": "classm.s2.3.deepseek",
+      "kind": "fixture"
+     }
+    },
+    {
+     "candidate": {
+      "kind": "unknown"
+     },
+     "candidate_operands": [
+      {
+       "ref": "sales[s3].h_d_minus_e",
+       "value": {
+        "cents": -1734000,
+        "kind": "money"
+       }
+      },
+      {
+       "ref": "sales[s3].g",
+       "value": {
+        "input": "sales[s3].route",
+        "kind": "unknown",
+        "reason": "no input supplied for sales[s3].route"
+       }
+      }
+     ],
+     "instance": "sales[s3]",
+     "kind": "candidate-unknown",
+     "project": {
+      "cents": -1734000,
+      "kind": "money"
+     },
+     "project_operands": [
+      {
+       "ref": "sales[s3].before_adjustment",
+       "value": {
+        "cents": -1734000,
+        "kind": "money"
+       }
+      },
+      {
+       "ref": "sales[s3].g",
+       "value": {
+        "cents": 0,
+        "kind": "money"
+       }
+      }
+     ],
+     "project_return": "completed",
+     "source": {
+      "id": "classm.s2.3.deepseek",
+      "kind": "fixture"
+     }
+    },
+    {
+     "candidate": {
+      "kind": "unknown"
+     },
+     "candidate_operands": [
+      {
+       "ref": "sales[s1].h_d_minus_e",
+       "value": {
+        "cents": 2084000,
+        "kind": "money"
+       }
+      },
+      {
+       "ref": "sales[s1].g",
+       "value": {
+        "input": "sales[s1].route",
+        "kind": "unknown",
+        "reason": "no input supplied for sales[s1].route"
+       }
+      }
+     ],
+     "instance": "sales[s1]",
+     "kind": "candidate-unknown",
+     "project": {
+      "cents": 2084000,
+      "kind": "money"
+     },
+     "project_operands": [
+      {
+       "ref": "sales[s1].before_adjustment",
+       "value": {
+        "cents": 2084000,
+        "kind": "money"
+       }
+      },
+      {
+       "ref": "sales[s1].g",
+       "value": {
+        "cents": 0,
+        "kind": "money"
+       }
+      }
+     ],
+     "project_return": "completed",
+     "source": {
+      "id": "classm.s2.7.deepseek",
+      "kind": "fixture"
+     }
+    },
+    {
+     "candidate": {
+      "cite": null,
+      "form": "model-declared refusal",
+      "gate": "sales[a].h_wash_excess",
+      "kind": "refusal",
+      "remedy": "Outside candidate scope"
+     },
+     "candidate_operands": [
+      {
+       "ref": "sales[a].h_d_minus_e",
+       "value": {
+        "cents": -100000,
+        "kind": "money"
+       }
+      },
+      {
+       "ref": "sales[a].g",
+       "value": {
+        "cite": null,
+        "form": "model-declared refusal",
+        "gate": "sales[a].h_wash_excess",
+        "kind": "refusal",
+        "remedy": "Outside candidate scope"
+       }
+      }
+     ],
+     "instance": "sales[a]",
+     "kind": "candidate-refuses",
+     "project": {
+      "cents": -50000,
+      "kind": "money"
+     },
+     "project_operands": [
+      {
+       "ref": "sales[a].before_adjustment",
+       "value": {
+        "cents": -100000,
+        "kind": "money"
+       }
+      },
+      {
+       "ref": "sales[a].g",
+       "value": {
+        "cents": 50000,
+        "kind": "money"
+       }
+      }
+     ],
+     "project_return": "completed",
+     "source": {
+      "id": "sales.adjust.A.W",
+      "kind": "fixture"
+     }
+    },
+    {
+     "candidate": {
+      "cite": null,
+      "form": "model-declared refusal",
+      "gate": "sales[a].h_wash_excess",
+      "kind": "refusal",
+      "remedy": "Outside candidate scope"
+     },
+     "candidate_operands": [
+      {
+       "ref": "sales[a].h_d_minus_e",
+       "value": {
+        "cents": -100000,
+        "kind": "money"
+       }
+      },
+      {
+       "ref": "sales[a].g",
+       "value": {
+        "cite": null,
+        "form": "model-declared refusal",
+        "gate": "sales[a].h_wash_excess",
+        "kind": "refusal",
+        "remedy": "Outside candidate scope"
+       }
+      }
+     ],
+     "instance": "sales[a]",
+     "kind": "candidate-refuses",
+     "project": {
+      "cents": -50000,
+      "kind": "money"
+     },
+     "project_operands": [
+      {
+       "ref": "sales[a].before_adjustment",
+       "value": {
+        "cents": -100000,
+        "kind": "money"
+       }
+      },
+      {
+       "ref": "sales[a].g",
+       "value": {
+        "cents": 50000,
+        "kind": "money"
+       }
+      }
+     ],
+     "project_return": "completed",
+     "source": {
+      "id": "sales.adjust.D.W",
+      "kind": "fixture"
+     }
+    },
+    {
+     "candidate": {
+      "cite": null,
+      "form": "model-declared refusal",
+      "gate": "sales[a].h_wash_excess",
+      "kind": "refusal",
+      "remedy": "Outside candidate scope"
+     },
+     "candidate_operands": [
+      {
+       "ref": "sales[a].h_d_minus_e",
+       "value": {
+        "cents": -20000,
+        "kind": "money"
+       }
+      },
+      {
+       "ref": "sales[a].g",
+       "value": {
+        "cite": null,
+        "form": "model-declared refusal",
+        "gate": "sales[a].h_wash_excess",
+        "kind": "refusal",
+        "remedy": "Outside candidate scope"
+       }
+      }
+     ],
+     "instance": "sales[a]",
+     "kind": "candidate-refuses",
+     "project": {
+      "cents": 0,
+      "kind": "money"
+     },
+     "project_operands": [
+      {
+       "ref": "sales[a].before_adjustment",
+       "value": {
+        "cents": -20000,
+        "kind": "money"
+       }
+      },
+      {
+       "ref": "sales[a].g",
+       "value": {
+        "cents": 20000,
+        "kind": "money"
+       }
+      }
+     ],
+     "project_return": "completed",
+     "source": {
+      "id": "sales.adjust.A.W.equal_loss",
+      "kind": "fixture"
+     }
+    },
+    {
+     "candidate": {
+      "cite": null,
+      "form": "model-declared refusal",
+      "gate": "sales[a].h_wash_excess",
+      "kind": "refusal",
+      "remedy": "Outside candidate scope"
+     },
+     "candidate_operands": [
+      {
+       "ref": "sales[a].h_d_minus_e",
+       "value": {
+        "cents": -100000,
+        "kind": "money"
+       }
+      },
+      {
+       "ref": "sales[a].g",
+       "value": {
+        "cite": null,
+        "form": "model-declared refusal",
+        "gate": "sales[a].h_wash_excess",
+        "kind": "refusal",
+        "remedy": "Outside candidate scope"
+       }
+      }
+     ],
+     "instance": "sales[a]",
+     "kind": "candidate-refuses",
+     "project": {
+      "cents": -50000,
+      "kind": "money"
+     },
+     "project_operands": [
+      {
+       "ref": "sales[a].before_adjustment",
+       "value": {
+        "cents": -100000,
+        "kind": "money"
+       }
+      },
+      {
+       "ref": "sales[a].g",
+       "value": {
+        "cents": 50000,
+        "kind": "money"
+       }
+      }
+     ],
+     "project_return": "completed",
+     "source": {
+      "id": "sales.adjust.G.W",
+      "kind": "fixture"
+     }
+    },
+    {
+     "candidate": {
+      "cite": null,
+      "form": "model-declared refusal",
+      "gate": "sales[a].h_wash_excess",
+      "kind": "refusal",
+      "remedy": "Outside candidate scope"
+     },
+     "candidate_operands": [
+      {
+       "ref": "sales[a].h_d_minus_e",
+       "value": {
+        "cents": -100000,
+        "kind": "money"
+       }
+      },
+      {
+       "ref": "sales[a].g",
+       "value": {
+        "cite": null,
+        "form": "model-declared refusal",
+        "gate": "sales[a].h_wash_excess",
+        "kind": "refusal",
+        "remedy": "Outside candidate scope"
+       }
+      }
+     ],
+     "instance": "sales[a]",
+     "kind": "candidate-refuses",
+     "project": {
+      "cents": -50000,
+      "kind": "money"
+     },
+     "project_operands": [
+      {
+       "ref": "sales[a].before_adjustment",
+       "value": {
+        "cents": -100000,
+        "kind": "money"
+       }
+      },
+      {
+       "ref": "sales[a].g",
+       "value": {
+        "cents": 50000,
+        "kind": "money"
+       }
+      }
+     ],
+     "project_return": "completed",
+     "source": {
+      "id": "sales.adjust.J.W",
+      "kind": "fixture"
+     }
+    },
+    {
+     "candidate": {
+      "cite": null,
+      "form": "model-declared refusal",
+      "gate": "sales[a].h_wash_excess",
+      "kind": "refusal",
+      "remedy": "Outside candidate scope"
+     },
+     "candidate_operands": [
+      {
+       "ref": "sales[a].h_d_minus_e",
+       "value": {
+        "cents": -100000,
+        "kind": "money"
+       }
+      },
+      {
+       "ref": "sales[a].g",
+       "value": {
+        "cite": null,
+        "form": "model-declared refusal",
+        "gate": "sales[a].h_wash_excess",
+        "kind": "refusal",
+        "remedy": "Outside candidate scope"
+       }
+      }
+     ],
+     "instance": "sales[a]",
+     "kind": "candidate-refuses",
+     "project": {
+      "cents": -40000,
+      "kind": "money"
+     },
+     "project_operands": [
+      {
+       "ref": "sales[a].before_adjustment",
+       "value": {
+        "cents": -100000,
+        "kind": "money"
+       }
+      },
+      {
+       "ref": "sales[a].g",
+       "value": {
+        "cents": 60000,
+        "kind": "money"
+       }
+      }
+     ],
+     "project_return": "completed",
+     "source": {
+      "id": "sales.adjust.G.W.tokenized",
+      "kind": "fixture"
+     }
+    },
+    {
+     "candidate": {
+      "kind": "hidden"
+     },
+     "candidate_operands": [
+      {
+       "ref": "sales[a].h_d_minus_e",
+       "value": {
+        "cents": 400000,
+        "kind": "money"
+       }
+      },
+      {
+       "ref": "sales[a].g",
+       "value": {
+        "cents": 0,
+        "kind": "money"
+       }
+      }
+     ],
+     "instance": "sales[a]",
+     "kind": "candidate-hides-shown",
+     "project": {
+      "cents": 400000,
+      "kind": "money"
+     },
+     "project_operands": [
+      {
+       "ref": "sales[a].before_adjustment",
+       "value": {
+        "cents": 400000,
+        "kind": "money"
+       }
+      },
+      {
+       "ref": "sales[a].g",
+       "value": {
+        "cents": 0,
+        "kind": "money"
+       }
+      }
+     ],
+     "project_return": "completed",
+     "source": {
+      "id": "sales.official.aggregate",
+      "kind": "fixture"
+     }
+    },
+    {
+     "candidate": {
+      "kind": "hidden"
+     },
+     "candidate_operands": [
+      {
+       "ref": "sales[a].h_d_minus_e",
+       "value": {
+        "cents": 400000,
+        "kind": "money"
+       }
+      },
+      {
+       "ref": "sales[a].g",
+       "value": {
+        "cents": 0,
+        "kind": "money"
+       }
+      }
+     ],
+     "instance": "sales[a]",
+     "kind": "candidate-hides-shown",
+     "project": {
+      "cents": 400000,
+      "kind": "money"
+     },
+     "project_operands": [
+      {
+       "ref": "sales[a].before_adjustment",
+       "value": {
+        "cents": 400000,
+        "kind": "money"
+       }
+      },
+      {
+       "ref": "sales[a].g",
+       "value": {
+        "cents": 0,
+        "kind": "money"
+       }
+      }
+     ],
+     "project_return": "completed",
+     "source": {
+      "id": "sales.official.two_aggregate",
+      "kind": "fixture"
+     }
+    },
+    {
+     "candidate": {
+      "kind": "hidden"
+     },
+     "candidate_operands": [
+      {
+       "ref": "sales[b].h_d_minus_e",
+       "value": {
+        "cents": 200000,
+        "kind": "money"
+       }
+      },
+      {
+       "ref": "sales[b].g",
+       "value": {
+        "cents": 0,
+        "kind": "money"
+       }
+      }
+     ],
+     "instance": "sales[b]",
+     "kind": "candidate-hides-shown",
+     "project": {
+      "cents": 200000,
+      "kind": "money"
+     },
+     "project_operands": [
+      {
+       "ref": "sales[b].before_adjustment",
+       "value": {
+        "cents": 200000,
+        "kind": "money"
+       }
+      },
+      {
+       "ref": "sales[b].g",
+       "value": {
+        "cents": 0,
+        "kind": "money"
+       }
+      }
+     ],
+     "project_return": "completed",
+     "source": {
+      "id": "sales.official.two_aggregate",
+      "kind": "fixture"
+     }
+    },
+    {
+     "candidate": {
+      "kind": "hidden"
+     },
+     "candidate_operands": [
+      {
+       "ref": "sales[1a].h_d_minus_e",
+       "value": {
+        "cents": 9000,
+        "kind": "money"
+       }
+      },
+      {
+       "ref": "sales[1a].g",
+       "value": {
+        "cents": 0,
+        "kind": "money"
+       }
+      }
+     ],
+     "instance": "sales[1a]",
+     "kind": "candidate-hides-shown",
+     "project": {
+      "cents": 9000,
+      "kind": "money"
+     },
+     "project_operands": [
+      {
+       "ref": "sales[1a].before_adjustment",
+       "value": {
+        "cents": 9000,
+        "kind": "money"
+       }
+      },
+      {
+       "ref": "sales[1a].g",
+       "value": {
+        "cents": 0,
+        "kind": "money"
+       }
+      }
+     ],
+     "project_return": "completed",
+     "source": {
+      "id": "sales.mixed_columns",
+      "kind": "fixture"
+     }
+    },
+    {
+     "candidate": {
+      "kind": "hidden"
+     },
+     "candidate_operands": [
+      {
+       "ref": "sales[8a].h_d_minus_e",
+       "value": {
+        "cents": 43000,
+        "kind": "money"
+       }
+      },
+      {
+       "ref": "sales[8a].g",
+       "value": {
+        "cents": 0,
+        "kind": "money"
+       }
+      }
+     ],
+     "instance": "sales[8a]",
+     "kind": "candidate-hides-shown",
+     "project": {
+      "cents": 43000,
+      "kind": "money"
+     },
+     "project_operands": [
+      {
+       "ref": "sales[8a].before_adjustment",
+       "value": {
+        "cents": 43000,
+        "kind": "money"
+       }
+      },
+      {
+       "ref": "sales[8a].g",
+       "value": {
+        "cents": 0,
+        "kind": "money"
+       }
+      }
+     ],
+     "project_return": "completed",
+     "source": {
+      "id": "sales.mixed_columns",
+      "kind": "fixture"
+     }
+    },
+    {
+     "candidate": {
+      "kind": "hidden"
+     },
+     "candidate_operands": [
+      {
+       "ref": "sales[a].h_d_minus_e",
+       "value": {
+        "cents": 400000,
+        "kind": "money"
+       }
+      },
+      {
+       "ref": "sales[a].g",
+       "value": {
+        "cents": 0,
+        "kind": "money"
+       }
+      }
+     ],
+     "instance": "sales[a]",
+     "kind": "candidate-hides-shown",
+     "project": {
+      "cents": 400000,
+      "kind": "money"
+     },
+     "project_operands": [
+      {
+       "ref": "sales[a].before_adjustment",
+       "value": {
+        "cents": 400000,
+        "kind": "money"
+       }
+      },
+      {
+       "ref": "sales[a].g",
+       "value": {
+        "cents": 0,
+        "kind": "money"
+       }
+      }
+     ],
+     "project_return": "completed",
+     "source": {
+      "id": "sales.official.da.aggregate",
+      "kind": "fixture"
+     }
+    }
+   ],
+   "differ": 264,
+   "handle": "(h)",
+   "in_scope": 1830,
+   "in_scope_agree": 1578,
+   "invalid": 0,
+   "kinds": {
+    "candidate-hides-shown": 42,
+    "candidate-refuses": 12,
+    "candidate-unknown": 206,
+    "project-unknown": 4
+   },
+   "kinds_by_return": {
+    "completed": {
+     "candidate-hides-shown": 12,
+     "candidate-refuses": 6,
+     "candidate-unknown": 54
+    },
+    "incomplete": {
+     "candidate-hides-shown": 7,
+     "candidate-unknown": 124,
+     "project-unknown": 4
+    },
+    "refused": {
+     "candidate-hides-shown": 23,
+     "candidate-refuses": 6,
+     "candidate-unknown": 28
+    }
+   },
+   "open_at_triage": false,
+   "pass": "60bd5eac256b",
+   "project": "sales.h",
+   "shown_when": null,
+   "sources": {
+    "fixture": 415,
+    "generated": 554,
+    "partial": 876
+   },
+   "status": "DISAGREE",
+   "triage": "differs",
+   "witnesses": [
+    {
+     "candidate": {
+      "kind": "unknown"
+     },
+     "candidate_operands": [
+      {
+       "ref": "sales[s1].h_d_minus_e",
+       "value": {
+        "cents": 4275100,
+        "kind": "money"
+       }
+      },
+      {
+       "ref": "sales[s1].g",
+       "value": {
+        "input": "sales[s1].route",
+        "kind": "unknown",
+        "reason": "no input supplied for sales[s1].route"
+       }
+      }
+     ],
+     "instance": "sales[s1]",
+     "kind": "candidate-unknown",
+     "project": {
+      "cents": 4275100,
+      "kind": "money"
+     },
+     "project_operands": [
+      {
+       "ref": "sales[s1].before_adjustment",
+       "value": {
+        "cents": 4275100,
+        "kind": "money"
+       }
+      },
+      {
+       "ref": "sales[s1].g",
+       "value": {
+        "cents": 0,
+        "kind": "money"
+       }
+      }
+     ],
+     "project_return": "completed",
+     "source": {
+      "id": "classm.s2.1.deepseek",
+      "kind": "fixture"
+     }
+    },
+    {
+     "candidate": {
+      "kind": "unknown"
+     },
+     "candidate_operands": [
+      {
+       "ref": "sales[s2].h_d_minus_e",
+       "value": {
+        "cents": 942400,
+        "kind": "money"
+       }
+      },
+      {
+       "ref": "sales[s2].g",
+       "value": {
+        "input": "sales[s2].route",
+        "kind": "unknown",
+        "reason": "no input supplied for sales[s2].route"
+       }
+      }
+     ],
+     "instance": "sales[s2]",
+     "kind": "candidate-unknown",
+     "project": {
+      "cents": 942400,
+      "kind": "money"
+     },
+     "project_operands": [
+      {
+       "ref": "sales[s2].before_adjustment",
+       "value": {
+        "cents": 942400,
+        "kind": "money"
+       }
+      },
+      {
+       "ref": "sales[s2].g",
+       "value": {
+        "cents": 0,
+        "kind": "money"
+       }
+      }
+     ],
+     "project_return": "completed",
+     "source": {
+      "id": "classm.s2.1.deepseek",
+      "kind": "fixture"
+     }
+    },
+    {
+     "candidate": {
+      "kind": "unknown"
+     },
+     "candidate_operands": [
+      {
+       "ref": "sales[s1].h_d_minus_e",
+       "value": {
+        "cents": 1238200,
+        "kind": "money"
+       }
+      },
+      {
+       "ref": "sales[s1].g",
+       "value": {
+        "input": "sales[s1].route",
+        "kind": "unknown",
+        "reason": "no input supplied for sales[s1].route"
+       }
+      }
+     ],
+     "instance": "sales[s1]",
+     "kind": "candidate-unknown",
+     "project": {
+      "cents": 1238200,
+      "kind": "money"
+     },
+     "project_operands": [
+      {
+       "ref": "sales[s1].before_adjustment",
+       "value": {
+        "cents": 1238200,
+        "kind": "money"
+       }
+      },
+      {
+       "ref": "sales[s1].g",
+       "value": {
+        "cents": 0,
+        "kind": "money"
+       }
+      }
+     ],
+     "project_return": "completed",
+     "source": {
+      "id": "classm.s2.3.deepseek",
+      "kind": "fixture"
+     }
+    },
+    {
+     "candidate": {
+      "kind": "unknown"
+     },
+     "candidate_operands": [
+      {
+       "ref": "sales[s2].h_d_minus_e",
+       "value": {
+        "cents": -2228600,
+        "kind": "money"
+       }
+      },
+      {
+       "ref": "sales[s2].g",
+       "value": {
+        "input": "sales[s2].route",
+        "kind": "unknown",
+        "reason": "no input supplied for sales[s2].route"
+       }
+      }
+     ],
+     "instance": "sales[s2]",
+     "kind": "candidate-unknown",
+     "project": {
+      "cents": -2218200,
+      "kind": "money"
+     },
+     "project_operands": [
+      {
+       "ref": "sales[s2].before_adjustment",
+       "value": {
+        "cents": -2228600,
+        "kind": "money"
+       }
+      },
+      {
+       "ref": "sales[s2].g",
+       "value": {
+        "cents": 10400,
+        "kind": "money"
+       }
+      }
+     ],
+     "project_return": "completed",
+     "source": {
+      "id": "classm.s2.3.deepseek",
+      "kind": "fixture"
+     }
+    },
+    {
+     "candidate": {
+      "kind": "unknown"
+     },
+     "candidate_operands": [
+      {
+       "ref": "sales[s3].h_d_minus_e",
+       "value": {
+        "cents": -1734000,
+        "kind": "money"
+       }
+      },
+      {
+       "ref": "sales[s3].g",
+       "value": {
+        "input": "sales[s3].route",
+        "kind": "unknown",
+        "reason": "no input supplied for sales[s3].route"
+       }
+      }
+     ],
+     "instance": "sales[s3]",
+     "kind": "candidate-unknown",
+     "project": {
+      "cents": -1734000,
+      "kind": "money"
+     },
+     "project_operands": [
+      {
+       "ref": "sales[s3].before_adjustment",
+       "value": {
+        "cents": -1734000,
+        "kind": "money"
+       }
+      },
+      {
+       "ref": "sales[s3].g",
+       "value": {
+        "cents": 0,
+        "kind": "money"
+       }
+      }
+     ],
+     "project_return": "completed",
+     "source": {
+      "id": "classm.s2.3.deepseek",
+      "kind": "fixture"
+     }
+    },
+    {
+     "candidate": {
+      "kind": "unknown"
+     },
+     "candidate_operands": [
+      {
+       "ref": "sales[s1].h_d_minus_e",
+       "value": {
+        "cents": 2084000,
+        "kind": "money"
+       }
+      },
+      {
+       "ref": "sales[s1].g",
+       "value": {
+        "input": "sales[s1].route",
+        "kind": "unknown",
+        "reason": "no input supplied for sales[s1].route"
+       }
+      }
+     ],
+     "instance": "sales[s1]",
+     "kind": "candidate-unknown",
+     "project": {
+      "cents": 2084000,
+      "kind": "money"
+     },
+     "project_operands": [
+      {
+       "ref": "sales[s1].before_adjustment",
+       "value": {
+        "cents": 2084000,
+        "kind": "money"
+       }
+      },
+      {
+       "ref": "sales[s1].g",
+       "value": {
+        "cents": 0,
+        "kind": "money"
+       }
+      }
+     ],
+     "project_return": "completed",
+     "source": {
+      "id": "classm.s2.7.deepseek",
+      "kind": "fixture"
+     }
+    },
+    {
+     "candidate": {
+      "kind": "hidden"
+     },
+     "candidate_operands": [
+      {
+       "ref": "sales[s1].h_d_minus_e",
+       "value": {
+        "cents": 5054400,
+        "kind": "money"
+       }
+      },
+      {
+       "ref": "sales[s1].g",
+       "value": {
+        "cents": 0,
+        "kind": "money"
+       }
+      }
+     ],
+     "instance": "sales[s1]",
+     "kind": "candidate-hides-shown",
+     "project": {
+      "cents": 5054400,
+      "kind": "money"
+     },
+     "project_operands": [
+      {
+       "ref": "sales[s1].before_adjustment",
+       "value": {
+        "cents": 5054400,
+        "kind": "money"
+       }
+      },
+      {
+       "ref": "sales[s1].g",
+       "value": {
+        "cents": 0,
+        "kind": "money"
+       }
+      }
+     ],
+     "project_return": "refused",
+     "source": {
+      "id": "classm.retirement.3.deepseek",
+      "kind": "fixture"
+     }
+    },
+    {
+     "candidate": {
+      "kind": "hidden"
+     },
+     "candidate_operands": [
+      {
+       "ref": "sales[s1].h_d_minus_e",
+       "value": {
+        "cents": 1680500,
+        "kind": "money"
+       }
+      },
+      {
+       "ref": "sales[s1].g",
+       "value": {
+        "cents": 0,
+        "kind": "money"
+       }
+      }
+     ],
+     "instance": "sales[s1]",
+     "kind": "candidate-hides-shown",
+     "project": {
+      "cents": 1680500,
+      "kind": "money"
+     },
+     "project_operands": [
+      {
+       "ref": "sales[s1].before_adjustment",
+       "value": {
+        "cents": 1680500,
+        "kind": "money"
+       }
+      },
+      {
+       "ref": "sales[s1].g",
+       "value": {
+        "cents": 0,
+        "kind": "money"
+       }
+      }
+     ],
+     "project_return": "refused",
+     "source": {
+      "id": "classm.ltc.2",
+      "kind": "fixture"
+     }
+    },
+    {
+     "candidate": {
+      "kind": "hidden"
+     },
+     "candidate_operands": [
+      {
+       "ref": "sales[s3].h_d_minus_e",
+       "value": {
+        "cents": -1675200,
+        "kind": "money"
+       }
+      },
+      {
+       "ref": "sales[s3].g",
+       "value": {
+        "cents": 0,
+        "kind": "money"
+       }
+      }
+     ],
+     "instance": "sales[s3]",
+     "kind": "candidate-hides-shown",
+     "project": {
+      "cents": -1675200,
+      "kind": "money"
+     },
+     "project_operands": [
+      {
+       "ref": "sales[s3].before_adjustment",
+       "value": {
+        "cents": -1675200,
+        "kind": "money"
+       }
+      },
+      {
+       "ref": "sales[s3].g",
+       "value": {
+        "cents": 0,
+        "kind": "money"
+       }
+      }
+     ],
+     "project_return": "incomplete",
+     "source": {
+      "id": "classm.tcw.5",
+      "kind": "fixture"
+     }
+    },
+    {
+     "candidate": {
+      "kind": "hidden"
+     },
+     "candidate_operands": [
+      {
+       "ref": "sales[s1].h_d_minus_e",
+       "value": {
+        "cents": -4683800,
+        "kind": "money"
+       }
+      },
+      {
+       "ref": "sales[s1].g",
+       "value": {
+        "cents": 0,
+        "kind": "money"
+       }
+      }
+     ],
+     "instance": "sales[s1]",
+     "kind": "candidate-hides-shown",
+     "project": {
+      "cents": -4683800,
+      "kind": "money"
+     },
+     "project_operands": [
+      {
+       "ref": "sales[s1].before_adjustment",
+       "value": {
+        "cents": -4683800,
+        "kind": "money"
+       }
+      },
+      {
+       "ref": "sales[s1].g",
+       "value": {
+        "cents": 0,
+        "kind": "money"
+       }
+      }
+     ],
+     "project_return": "incomplete",
+     "source": {
+      "id": "classm.tcw.15",
+      "kind": "fixture"
+     }
+    },
+    {
+     "candidate": {
+      "kind": "hidden"
+     },
+     "candidate_operands": [
+      {
+       "ref": "sales[a].h_d_minus_e",
+       "value": {
+        "cents": -100000,
+        "kind": "money"
+       }
+      },
+      {
+       "ref": "sales[a].g",
+       "value": {
+        "cents": 0,
+        "kind": "money"
+       }
+      }
+     ],
+     "instance": "sales[a]",
+     "kind": "candidate-hides-shown",
+     "project": {
+      "cents": -100000,
+      "kind": "money"
+     },
+     "project_operands": [
+      {
+       "ref": "sales[a].before_adjustment",
+       "value": {
+        "cents": -100000,
+        "kind": "money"
+       }
+      },
+      {
+       "ref": "sales[a].g",
+       "value": {
+        "cents": 0,
+        "kind": "money"
+       }
+      }
+     ],
+     "project_return": "refused",
+     "source": {
+      "id": "f1116.m1116_zero_taxable_capital_loss",
+      "kind": "fixture"
+     }
+    },
+    {
+     "candidate": {
+      "kind": "hidden"
+     },
+     "candidate_operands": [
+      {
+       "ref": "sales[s1].h_d_minus_e",
+       "value": {
+        "cents": 1687300,
+        "kind": "money"
+       }
+      },
+      {
+       "ref": "sales[s1].g",
+       "value": {
+        "cite": null,
+        "form": "model-declared refusal",
+        "gate": "sales[s1].h_aggregate_bad",
+        "kind": "refusal",
+        "remedy": "Outside candidate scope"
+       }
+      }
+     ],
+     "instance": "sales[s1]",
+     "kind": "candidate-hides-shown",
+     "project": {
+      "cents": 1687300,
+      "kind": "money"
+     },
+     "project_operands": [
+      {
+       "ref": "sales[s1].before_adjustment",
+       "value": {
+        "cents": 1687300,
+        "kind": "money"
+       }
+      },
+      {
+       "ref": "sales[s1].g",
+       "value": {
+        "cents": 0,
+        "kind": "money"
+       }
+      }
+     ],
+     "project_return": "refused",
+     "source": {
+      "id": "mutation.t2.person.simple_nonelective_excess",
+      "kind": "fixture"
+     }
+    },
+    {
+     "candidate": {
+      "cite": null,
+      "form": "model-declared refusal",
+      "gate": "sales[a].h_wash_excess",
+      "kind": "refusal",
+      "remedy": "Outside candidate scope"
+     },
+     "candidate_operands": [
+      {
+       "ref": "sales[a].h_d_minus_e",
+       "value": {
+        "cents": -100000,
+        "kind": "money"
+       }
+      },
+      {
+       "ref": "sales[a].g",
+       "value": {
+        "cite": null,
+        "form": "model-declared refusal",
+        "gate": "sales[a].h_wash_excess",
+        "kind": "refusal",
+        "remedy": "Outside candidate scope"
+       }
+      }
+     ],
+     "instance": "sales[a]",
+     "kind": "candidate-refuses",
+     "project": {
+      "cents": -50000,
+      "kind": "money"
+     },
+     "project_operands": [
+      {
+       "ref": "sales[a].before_adjustment",
+       "value": {
+        "cents": -100000,
+        "kind": "money"
+       }
+      },
+      {
+       "ref": "sales[a].g",
+       "value": {
+        "cents": 50000,
+        "kind": "money"
+       }
+      }
+     ],
+     "project_return": "completed",
+     "source": {
+      "id": "sales.adjust.A.W",
+      "kind": "fixture"
+     }
+    },
+    {
+     "candidate": {
+      "cite": null,
+      "form": "model-declared refusal",
+      "gate": "sales[a].h_wash_excess",
+      "kind": "refusal",
+      "remedy": "Outside candidate scope"
+     },
+     "candidate_operands": [
+      {
+       "ref": "sales[a].h_d_minus_e",
+       "value": {
+        "cents": -100000,
+        "kind": "money"
+       }
+      },
+      {
+       "ref": "sales[a].g",
+       "value": {
+        "cite": null,
+        "form": "model-declared refusal",
+        "gate": "sales[a].h_wash_excess",
+        "kind": "refusal",
+        "remedy": "Outside candidate scope"
+       }
+      }
+     ],
+     "instance": "sales[a]",
+     "kind": "candidate-refuses",
+     "project": {
+      "cents": -50000,
+      "kind": "money"
+     },
+     "project_operands": [
+      {
+       "ref": "sales[a].before_adjustment",
+       "value": {
+        "cents": -100000,
+        "kind": "money"
+       }
+      },
+      {
+       "ref": "sales[a].g",
+       "value": {
+        "cents": 50000,
+        "kind": "money"
+       }
+      }
+     ],
+     "project_return": "completed",
+     "source": {
+      "id": "sales.adjust.D.W",
+      "kind": "fixture"
+     }
+    },
+    {
+     "candidate": {
+      "cite": null,
+      "form": "model-declared refusal",
+      "gate": "sales[a].h_wash_excess",
+      "kind": "refusal",
+      "remedy": "Outside candidate scope"
+     },
+     "candidate_operands": [
+      {
+       "ref": "sales[a].h_d_minus_e",
+       "value": {
+        "cents": -20000,
+        "kind": "money"
+       }
+      },
+      {
+       "ref": "sales[a].g",
+       "value": {
+        "cite": null,
+        "form": "model-declared refusal",
+        "gate": "sales[a].h_wash_excess",
+        "kind": "refusal",
+        "remedy": "Outside candidate scope"
+       }
+      }
+     ],
+     "instance": "sales[a]",
+     "kind": "candidate-refuses",
+     "project": {
+      "cents": 0,
+      "kind": "money"
+     },
+     "project_operands": [
+      {
+       "ref": "sales[a].before_adjustment",
+       "value": {
+        "cents": -20000,
+        "kind": "money"
+       }
+      },
+      {
+       "ref": "sales[a].g",
+       "value": {
+        "cents": 20000,
+        "kind": "money"
+       }
+      }
+     ],
+     "project_return": "completed",
+     "source": {
+      "id": "sales.adjust.A.W.equal_loss",
+      "kind": "fixture"
+     }
+    },
+    {
+     "candidate": {
+      "cite": null,
+      "form": "model-declared refusal",
+      "gate": "sales[a].h_code_other",
+      "kind": "refusal",
+      "remedy": "Outside candidate scope"
+     },
+     "candidate_operands": [
+      {
+       "ref": "sales[a].h_d_minus_e",
+       "value": {
+        "cents": 400000,
+        "kind": "money"
+       }
+      },
+      {
+       "ref": "sales[a].g",
+       "value": {
+        "cite": null,
+        "form": "model-declared refusal",
+        "gate": "sales[a].h_code_other",
+        "kind": "refusal",
+        "remedy": "Outside candidate scope"
+       }
+      }
+     ],
+     "instance": "sales[a]",
+     "kind": "candidate-refuses",
+     "project": {
+      "cents": 400000,
+      "kind": "money"
+     },
+     "project_operands": [
+      {
+       "ref": "sales[a].before_adjustment",
+       "value": {
+        "cents": 400000,
+        "kind": "money"
+       }
+      },
+      {
+       "ref": "sales[a].g",
+       "value": {
+        "cents": 0,
+        "kind": "money"
+       }
+      }
+     ],
+     "project_return": "refused",
+     "source": {
+      "id": "bug0476.sales.market_discount_code_d",
+      "kind": "fixture"
+     }
+    },
+    {
+     "candidate": {
+      "cite": null,
+      "form": "model-declared refusal",
+      "gate": "sales[a].h_wash_excess",
+      "kind": "refusal",
+      "remedy": "Outside candidate scope"
+     },
+     "candidate_operands": [
+      {
+       "ref": "sales[a].h_d_minus_e",
+       "value": {
+        "cents": -100000,
+        "kind": "money"
+       }
+      },
+      {
+       "ref": "sales[a].g",
+       "value": {
+        "cite": null,
+        "form": "model-declared refusal",
+        "gate": "sales[a].h_wash_excess",
+        "kind": "refusal",
+        "remedy": "Outside candidate scope"
+       }
+      }
+     ],
+     "instance": "sales[a]",
+     "kind": "candidate-refuses",
+     "project": {
+      "cents": -50000,
+      "kind": "money"
+     },
+     "project_operands": [
+      {
+       "ref": "sales[a].before_adjustment",
+       "value": {
+        "cents": -100000,
+        "kind": "money"
+       }
+      },
+      {
+       "ref": "sales[a].g",
+       "value": {
+        "cents": 50000,
+        "kind": "money"
+       }
+      }
+     ],
+     "project_return": "completed",
+     "source": {
+      "id": "sales.adjust.G.W",
+      "kind": "fixture"
+     }
+    },
+    {
+     "candidate": {
+      "cite": null,
+      "form": "model-declared refusal",
+      "gate": "sales[a].h_wash_excess",
+      "kind": "refusal",
+      "remedy": "Outside candidate scope"
+     },
+     "candidate_operands": [
+      {
+       "ref": "sales[a].h_d_minus_e",
+       "value": {
+        "cents": -100000,
+        "kind": "money"
+       }
+      },
+      {
+       "ref": "sales[a].g",
+       "value": {
+        "cite": null,
+        "form": "model-declared refusal",
+        "gate": "sales[a].h_wash_excess",
+        "kind": "refusal",
+        "remedy": "Outside candidate scope"
+       }
+      }
+     ],
+     "instance": "sales[a]",
+     "kind": "candidate-refuses",
+     "project": {
+      "cents": -50000,
+      "kind": "money"
+     },
+     "project_operands": [
+      {
+       "ref": "sales[a].before_adjustment",
+       "value": {
+        "cents": -100000,
+        "kind": "money"
+       }
+      },
+      {
+       "ref": "sales[a].g",
+       "value": {
+        "cents": 50000,
+        "kind": "money"
+       }
+      }
+     ],
+     "project_return": "completed",
+     "source": {
+      "id": "sales.adjust.J.W",
+      "kind": "fixture"
+     }
+    },
+    {
+     "candidate": {
+      "kind": "hidden"
+     },
+     "candidate_operands": [
+      {
+       "ref": "sales[s2].h_d_minus_e",
+       "value": {
+        "input": "sales[s2].box",
+        "kind": "unknown",
+        "reason": "no input supplied for sales[s2].box"
+       }
+      },
+      {
+       "ref": "sales[s2].g",
+       "value": {
+        "input": "sales[s2].aggregate_eligible",
+        "kind": "unknown",
+        "reason": "no input supplied for sales[s2].aggregate_eligible"
+       }
+      }
+     ],
+     "instance": "sales[s2]",
+     "kind": "project-unknown",
+     "project": {
+      "input": "sales[s2].box",
+      "kind": "unknown",
+      "reason": "no input supplied for sales[s2].box"
+     },
+     "project_operands": [
+      {
+       "ref": "sales[s2].before_adjustment",
+       "value": {
+        "input": "sales[s2].box",
+        "kind": "unknown",
+        "reason": "no input supplied for sales[s2].box"
+       }
+      },
+      {
+       "ref": "sales[s2].g",
+       "value": {
+        "cents": 0,
+        "kind": "money"
+       }
+      }
+     ],
+     "project_return": "incomplete",
+     "source": {
+      "base": "mexist.f4952.exception.filing_4952",
+      "kind": "partial",
+      "withheld": "sales[s2].box"
+     }
+    },
+    {
+     "candidate": {
+      "kind": "hidden"
+     },
+     "candidate_operands": [
+      {
+       "ref": "sales[s2].h_d_minus_e",
+       "value": {
+        "cents": 0,
+        "kind": "money"
+       }
+      },
+      {
+       "ref": "sales[s2].g",
+       "value": {
+        "input": "sales[s2].code",
+        "kind": "unknown",
+        "reason": "no input supplied for sales[s2].code"
+       }
+      }
+     ],
+     "instance": "sales[s2]",
+     "kind": "project-unknown",
+     "project": {
+      "input": "sales[s2].code",
+      "kind": "unknown",
+      "reason": "no input supplied for sales[s2].code"
+     },
+     "project_operands": [
+      {
+       "ref": "sales[s2].before_adjustment",
+       "value": {
+        "cents": 0,
+        "kind": "money"
+       }
+      },
+      {
+       "ref": "sales[s2].g",
+       "value": {
+        "input": "sales[s2].code",
+        "kind": "unknown",
+        "reason": "no input supplied for sales[s2].code"
+       }
+      }
+     ],
+     "project_return": "incomplete",
+     "source": {
+      "base": "mexist.f4952.exception.filing_4952",
+      "kind": "partial",
+      "withheld": "sales[s2].code"
+     }
+    },
+    {
+     "candidate": {
+      "kind": "hidden"
+     },
+     "candidate_operands": [
+      {
+       "ref": "sales[s2].h_d_minus_e",
+       "value": {
+        "input": "sales[s2].proceeds",
+        "kind": "unknown",
+        "reason": "no input supplied for sales[s2].proceeds"
+       }
+      },
+      {
+       "ref": "sales[s2].g",
+       "value": {
+        "input": "sales[s2].aggregate_eligible",
+        "kind": "unknown",
+        "reason": "no input supplied for sales[s2].aggregate_eligible"
+       }
+      }
+     ],
+     "instance": "sales[s2]",
+     "kind": "project-unknown",
+     "project": {
+      "input": "sales[s2].proceeds",
+      "kind": "unknown",
+      "reason": "no input supplied for sales[s2].proceeds"
+     },
+     "project_operands": [
+      {
+       "ref": "sales[s2].before_adjustment",
+       "value": {
+        "input": "sales[s2].proceeds",
+        "kind": "unknown",
+        "reason": "no input supplied for sales[s2].proceeds"
+       }
+      },
+      {
+       "ref": "sales[s2].g",
+       "value": {
+        "cents": 0,
+        "kind": "money"
+       }
+      }
+     ],
+     "project_return": "incomplete",
+     "source": {
+      "base": "mexist.f4952.exception.filing_4952",
+      "kind": "partial",
+      "withheld": "sales[s2].proceeds"
+     }
+    },
+    {
+     "candidate": {
+      "kind": "hidden"
+     },
+     "candidate_operands": [
+      {
+       "ref": "sales[s2].h_d_minus_e",
+       "value": {
+        "input": "sales[s2].reported_basis",
+        "kind": "unknown",
+        "reason": "no input supplied for sales[s2].reported_basis"
+       }
+      },
+      {
+       "ref": "sales[s2].g",
+       "value": {
+        "input": "sales[s2].aggregate_eligible",
+        "kind": "unknown",
+        "reason": "no input supplied for sales[s2].aggregate_eligible"
+       }
+      }
+     ],
+     "instance": "sales[s2]",
+     "kind": "project-unknown",
+     "project": {
+      "input": "sales[s2].reported_basis",
+      "kind": "unknown",
+      "reason": "no input supplied for sales[s2].reported_basis"
+     },
+     "project_operands": [
+      {
+       "ref": "sales[s2].before_adjustment",
+       "value": {
+        "input": "sales[s2].reported_basis",
+        "kind": "unknown",
+        "reason": "no input supplied for sales[s2].reported_basis"
+       }
+      },
+      {
+       "ref": "sales[s2].g",
+       "value": {
+        "cents": 0,
+        "kind": "money"
+       }
+      }
+     ],
+     "project_return": "incomplete",
+     "source": {
+      "base": "mexist.f4952.exception.filing_4952",
+      "kind": "partial",
+      "withheld": "sales[s2].reported_basis"
+     }
+    }
+   ]
+  }
+ ],
+ "log_sha256_at_triage": "4724a1d008becc055e5d55fb3b1e7c1562802f122a8c18e48a835f529d788d7e",
+ "passes": {
+  "1bccdf73f5a8": {
+   "bank": {
+    "evaluation_failures": 0,
+    "fixtures": 2750,
+    "generated": 500,
+    "partial_bases": 40,
+    "partial_records": 444,
+    "return_states": {
+     "completed": 1627,
+     "incomplete": 637,
+     "refused": 1430
+    },
+    "seed": 20261026
+   },
+   "errors": [],
+   "failures": [],
+   "invalid_lines": [],
+   "receipt": ".transcription/sales.lines-99af51891860",
+   "response_sha256": "629af0cc7b6b50a4ca7fb29175d33478c679a864d6297aebf7c0d7e9b63bedff",
+   "review_scope": [
+    "sales.digital",
+    "sales.one",
+    "(e)",
+    "(g)"
+   ],
+   "state": "evaluated"
+  },
+  "446b4cbc7cad": {
+   "bank": {
+    "evaluation_failures": 0,
+    "fixtures": 2750,
+    "generated": 500,
+    "partial_bases": 40,
+    "partial_records": 444,
+    "return_states": {
+     "completed": 1627,
+     "incomplete": 637,
+     "refused": 1430
+    },
+    "seed": 20261026
+   },
+   "errors": [],
+   "failures": [],
+   "invalid_lines": [],
+   "receipt": ".transcription/sales.lines-5132f9108b8a",
+   "response_sha256": "160fd842a7b036cde83b8aa28812d1705839458f78f7de4d0d6c6d3a630201da",
+   "review_scope": [
+    "sales.route_if_chosen",
+    "sales.one"
+   ],
+   "state": "evaluated"
+  },
+  "60bd5eac256b": {
+   "bank": {
+    "evaluation_failures": 0,
+    "fixtures": 2750,
+    "generated": 500,
+    "partial_bases": 40,
+    "partial_records": 444,
+    "return_states": {
+     "completed": 1627,
+     "incomplete": 637,
+     "refused": 1430
+    },
+    "seed": 20261026
+   },
+   "errors": [],
+   "failures": [],
+   "invalid_lines": [],
+   "receipt": ".transcription/sales.lines-10810d359a8f",
+   "response_sha256": "c8609d4e0a8ade47e51ddb546a3d72a8aa69ea18ba4d4f78d60ee9f273471a53",
+   "review_scope": [
+    "sales.digital",
+    "sales.one",
+    "(e)",
+    "(g)",
+    "(h)"
+   ],
+   "state": "evaluated"
+  }
+ },
+ "policy": "executable-triage-v2",
+ "response_sha256": null,
+ "scope": "host-only executable triage; evidence for adjudication, no qualification or scoreboard credit",
+ "state": "no whole-form sections",
+ "subject_sha256": "2b1552956c205427c43c58be12d8ad1549a1ad5a40f4741cb7936171903122b8"
+}

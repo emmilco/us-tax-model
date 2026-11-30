@@ -2739,9 +2739,9 @@ params:
         den: 1000
       cite:
         doc: f4137
-        locator: p. 2, Form 4137 (2026), line 11
+        locator: p. 1, Form 4137 (2026), line 11
         quote: Multiply line 10 by 0.062 (social security tax rate)
-      source: draft
+      source: final
     f4137.rate_0145:
       type: Rate
       value:
@@ -2749,9 +2749,9 @@ params:
         den: 10000
       cite:
         doc: f4137
-        locator: p. 2, Form 4137 (2026), line 12
+        locator: p. 1, Form 4137 (2026), line 12
         quote: Multiply line 6 by 0.0145 (Medicare tax rate)
-      source: draft
+      source: final
     f8919.rate_062:
       type: Rate
       value:
@@ -3256,8 +3256,8 @@ params:
       cite:
         doc: i8995
         locator: p. 2, What's New, Minimum deduction for active qualified business income
-        quote: there is a minimum qualified business income deduction of $400 for taxpayers whose aggregate qualified business
-          income for such taxable year is at least $1,000
+        quote: there is a minimum qualified business income deduction of $400 for taxpayers whose aggregate active qualified
+          business income for such tax year is at least $1,000
       source: draft
       new_in_2026: true
       note: section 199A(i)(1)(B); read by the 2026 QBI operations (lane O7)
@@ -3267,8 +3267,8 @@ params:
       cite:
         doc: i8995
         locator: p. 2, What's New, Minimum deduction for active qualified business income
-        quote: there is a minimum qualified business income deduction of $400 for taxpayers whose aggregate qualified business
-          income for such taxable year is at least $1,000
+        quote: there is a minimum qualified business income deduction of $400 for taxpayers whose aggregate active qualified
+          business income for such tax year is at least $1,000
       source: draft
       new_in_2026: true
       note: section 199A(i)(2)(A); read by the 2026 QBI operations (lane O7)

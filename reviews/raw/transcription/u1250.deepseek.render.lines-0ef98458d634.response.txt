@@ -1,0 +1,7 @@
+lines:
+  - key: "11"
+    status: MISMATCH
+    reason: "IRS line 11 says “Enter the total of any amounts reported to you as ‘unrecaptured section 1250 gain’ on a Schedule K-1, Form 1099-DIV, or Form 2439 ... or in connection with a Form 1099-R”; the restatement uses only Form 1099-DIV box 2b (and zero otherwise), omitting the other reported amounts."
+  - key: "13"
+    status: MATCH
+    reason: "IRS line 13 says “Add lines 9 through 12,” and the restatement adds lines 9, 10, 11, and 12."

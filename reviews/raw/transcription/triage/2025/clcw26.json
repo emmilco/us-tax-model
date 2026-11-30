@@ -1,0 +1,2297 @@
+{
+ "bank": null,
+ "errors": [],
+ "failures": [],
+ "family": "claude",
+ "form": "clcw26",
+ "invalid_lines": [],
+ "lines": [
+  {
+   "absent": 0,
+   "agree": 2255,
+   "candidate": "clcw26.line8",
+   "compared": 2262,
+   "completed_witnesses": [
+    {
+     "candidate": {
+      "input": "clcw26.final_return",
+      "kind": "unknown",
+      "reason": "no input supplied for clcw26.final_return"
+     },
+     "candidate_operands": [
+      {
+       "ref": "clcw26.show_st",
+       "value": {
+        "kind": "bool",
+        "value": true
+       }
+      },
+      {
+       "ref": "true",
+       "value": {
+        "kind": "bool",
+        "value": true
+       }
+      },
+      {
+       "ref": "clcw26.final_return",
+       "value": {
+        "input": "clcw26.final_return",
+        "kind": "unknown",
+        "reason": "no input supplied for clcw26.final_return"
+       }
+      },
+      {
+       "ref": "false",
+       "value": {
+        "kind": "bool",
+        "value": false
+       }
+      },
+      {
+       "ref": "clcw26.h_st_raw",
+       "value": {
+        "cents": 1070100,
+        "kind": "money"
+       }
+      },
+      {
+       "ref": "clcw26.show_st",
+       "value": {
+        "kind": "bool",
+        "value": true
+       }
+      },
+      {
+       "ref": "false",
+       "value": {
+        "kind": "bool",
+        "value": false
+       }
+      },
+      {
+       "ref": "clcw26.final_return",
+       "value": {
+        "input": "clcw26.final_return",
+        "kind": "unknown",
+        "reason": "no input supplied for clcw26.final_return"
+       }
+      },
+      {
+       "ref": "true",
+       "value": {
+        "kind": "bool",
+        "value": true
+       }
+      },
+      {
+       "ref": "clcw26.h_zero",
+       "value": {
+        "cents": 0,
+        "kind": "money"
+       }
+      }
+     ],
+     "instance": "clcw26",
+     "kind": "candidate-unknown",
+     "project": {
+      "cents": 1070100,
+      "kind": "money"
+     },
+     "project_operands": [
+      {
+       "ref": "clcw26.line5",
+       "value": {
+        "cents": 1070100,
+        "kind": "money"
+       }
+      },
+      {
+       "ref": "clcw26.line7",
+       "value": {
+        "cents": 0,
+        "kind": "money"
+       }
+      }
+     ],
+     "project_return": "completed",
+     "source": {
+      "id": "classm.clcw26.2.deepseek",
+      "kind": "fixture"
+     }
+    },
+    {
+     "candidate": {
+      "input": "clcw26.final_return",
+      "kind": "unknown",
+      "reason": "no input supplied for clcw26.final_return"
+     },
+     "candidate_operands": [
+      {
+       "ref": "clcw26.show_st",
+       "value": {
+        "kind": "bool",
+        "value": true
+       }
+      },
+      {
+       "ref": "true",
+       "value": {
+        "kind": "bool",
+        "value": true
+       }
+      },
+      {
+       "ref": "clcw26.final_return",
+       "value": {
+        "input": "clcw26.final_return",
+        "kind": "unknown",
+        "reason": "no input supplied for clcw26.final_return"
+       }
+      },
+      {
+       "ref": "false",
+       "value": {
+        "kind": "bool",
+        "value": false
+       }
+      },
+      {
+       "ref": "clcw26.h_st_raw",
+       "value": {
+        "cents": 2247900,
+        "kind": "money"
+       }
+      },
+      {
+       "ref": "clcw26.show_st",
+       "value": {
+        "kind": "bool",
+        "value": true
+       }
+      },
+      {
+       "ref": "false",
+       "value": {
+        "kind": "bool",
+        "value": false
+       }
+      },
+      {
+       "ref": "clcw26.final_return",
+       "value": {
+        "input": "clcw26.final_return",
+        "kind": "unknown",
+        "reason": "no input supplied for clcw26.final_return"
+       }
+      },
+      {
+       "ref": "true",
+       "value": {
+        "kind": "bool",
+        "value": true
+       }
+      },
+      {
+       "ref": "clcw26.h_zero",
+       "value": {
+        "cents": 0,
+        "kind": "money"
+       }
+      }
+     ],
+     "instance": "clcw26",
+     "kind": "candidate-unknown",
+     "project": {
+      "cents": 2247900,
+      "kind": "money"
+     },
+     "project_operands": [
+      {
+       "ref": "clcw26.line5",
+       "value": {
+        "cents": 5482500,
+        "kind": "money"
+       }
+      },
+      {
+       "ref": "clcw26.line7",
+       "value": {
+        "cents": 3234600,
+        "kind": "money"
+       }
+      }
+     ],
+     "project_return": "completed",
+     "source": {
+      "id": "classm.asset.1",
+      "kind": "fixture"
+     }
+    }
+   ],
+   "differ": 7,
+   "handle": "8",
+   "in_scope": 2085,
+   "in_scope_agree": 2079,
+   "invalid": 0,
+   "kinds": {
+    "candidate-unknown": 6,
+    "project-refuses": 1
+   },
+   "kinds_by_return": {
+    "completed": {
+     "candidate-unknown": 2
+    },
+    "refused": {
+     "candidate-unknown": 4,
+     "project-refuses": 1
+    }
+   },
+   "open_at_triage": true,
+   "pass": "f224038388c3",
+   "project": "clcw26.line8",
+   "shown_when": "clcw26.show_st_carry",
+   "sources": {
+    "fixture": 1744,
+    "generated": 500,
+    "partial": 18
+   },
+   "status": "DISAGREE",
+   "triage": "differs",
+   "witnesses": [
+    {
+     "candidate": {
+      "input": "clcw26.final_return",
+      "kind": "unknown",
+      "reason": "no input supplied for clcw26.final_return"
+     },
+     "candidate_operands": [
+      {
+       "ref": "clcw26.show_st",
+       "value": {
+        "kind": "bool",
+        "value": true
+       }
+      },
+      {
+       "ref": "true",
+       "value": {
+        "kind": "bool",
+        "value": true
+       }
+      },
+      {
+       "ref": "clcw26.final_return",
+       "value": {
+        "input": "clcw26.final_return",
+        "kind": "unknown",
+        "reason": "no input supplied for clcw26.final_return"
+       }
+      },
+      {
+       "ref": "false",
+       "value": {
+        "kind": "bool",
+        "value": false
+       }
+      },
+      {
+       "ref": "clcw26.h_st_raw",
+       "value": {
+        "cents": 1070100,
+        "kind": "money"
+       }
+      },
+      {
+       "ref": "clcw26.show_st",
+       "value": {
+        "kind": "bool",
+        "value": true
+       }
+      },
+      {
+       "ref": "false",
+       "value": {
+        "kind": "bool",
+        "value": false
+       }
+      },
+      {
+       "ref": "clcw26.final_return",
+       "value": {
+        "input": "clcw26.final_return",
+        "kind": "unknown",
+        "reason": "no input supplied for clcw26.final_return"
+       }
+      },
+      {
+       "ref": "true",
+       "value": {
+        "kind": "bool",
+        "value": true
+       }
+      },
+      {
+       "ref": "clcw26.h_zero",
+       "value": {
+        "cents": 0,
+        "kind": "money"
+       }
+      }
+     ],
+     "instance": "clcw26",
+     "kind": "candidate-unknown",
+     "project": {
+      "cents": 1070100,
+      "kind": "money"
+     },
+     "project_operands": [
+      {
+       "ref": "clcw26.line5",
+       "value": {
+        "cents": 1070100,
+        "kind": "money"
+       }
+      },
+      {
+       "ref": "clcw26.line7",
+       "value": {
+        "cents": 0,
+        "kind": "money"
+       }
+      }
+     ],
+     "project_return": "completed",
+     "source": {
+      "id": "classm.clcw26.2.deepseek",
+      "kind": "fixture"
+     }
+    },
+    {
+     "candidate": {
+      "input": "clcw26.final_return",
+      "kind": "unknown",
+      "reason": "no input supplied for clcw26.final_return"
+     },
+     "candidate_operands": [
+      {
+       "ref": "clcw26.show_st",
+       "value": {
+        "kind": "bool",
+        "value": true
+       }
+      },
+      {
+       "ref": "true",
+       "value": {
+        "kind": "bool",
+        "value": true
+       }
+      },
+      {
+       "ref": "clcw26.final_return",
+       "value": {
+        "input": "clcw26.final_return",
+        "kind": "unknown",
+        "reason": "no input supplied for clcw26.final_return"
+       }
+      },
+      {
+       "ref": "false",
+       "value": {
+        "kind": "bool",
+        "value": false
+       }
+      },
+      {
+       "ref": "clcw26.h_st_raw",
+       "value": {
+        "cents": 2247900,
+        "kind": "money"
+       }
+      },
+      {
+       "ref": "clcw26.show_st",
+       "value": {
+        "kind": "bool",
+        "value": true
+       }
+      },
+      {
+       "ref": "false",
+       "value": {
+        "kind": "bool",
+        "value": false
+       }
+      },
+      {
+       "ref": "clcw26.final_return",
+       "value": {
+        "input": "clcw26.final_return",
+        "kind": "unknown",
+        "reason": "no input supplied for clcw26.final_return"
+       }
+      },
+      {
+       "ref": "true",
+       "value": {
+        "kind": "bool",
+        "value": true
+       }
+      },
+      {
+       "ref": "clcw26.h_zero",
+       "value": {
+        "cents": 0,
+        "kind": "money"
+       }
+      }
+     ],
+     "instance": "clcw26",
+     "kind": "candidate-unknown",
+     "project": {
+      "cents": 2247900,
+      "kind": "money"
+     },
+     "project_operands": [
+      {
+       "ref": "clcw26.line5",
+       "value": {
+        "cents": 5482500,
+        "kind": "money"
+       }
+      },
+      {
+       "ref": "clcw26.line7",
+       "value": {
+        "cents": 3234600,
+        "kind": "money"
+       }
+      }
+     ],
+     "project_return": "completed",
+     "source": {
+      "id": "classm.asset.1",
+      "kind": "fixture"
+     }
+    },
+    {
+     "candidate": {
+      "input": "clcw26.final_return",
+      "kind": "unknown",
+      "reason": "no input supplied for clcw26.final_return"
+     },
+     "candidate_operands": [
+      {
+       "ref": "clcw26.show_st",
+       "value": {
+        "kind": "bool",
+        "value": true
+       }
+      },
+      {
+       "ref": "true",
+       "value": {
+        "kind": "bool",
+        "value": true
+       }
+      },
+      {
+       "ref": "clcw26.final_return",
+       "value": {
+        "input": "clcw26.final_return",
+        "kind": "unknown",
+        "reason": "no input supplied for clcw26.final_return"
+       }
+      },
+      {
+       "ref": "false",
+       "value": {
+        "kind": "bool",
+        "value": false
+       }
+      },
+      {
+       "ref": "clcw26.h_st_raw",
+       "value": {
+        "cents": 100000,
+        "kind": "money"
+       }
+      },
+      {
+       "ref": "clcw26.show_st",
+       "value": {
+        "kind": "bool",
+        "value": true
+       }
+      },
+      {
+       "ref": "false",
+       "value": {
+        "kind": "bool",
+        "value": false
+       }
+      },
+      {
+       "ref": "clcw26.final_return",
+       "value": {
+        "input": "clcw26.final_return",
+        "kind": "unknown",
+        "reason": "no input supplied for clcw26.final_return"
+       }
+      },
+      {
+       "ref": "true",
+       "value": {
+        "kind": "bool",
+        "value": true
+       }
+      },
+      {
+       "ref": "clcw26.h_zero",
+       "value": {
+        "cents": 0,
+        "kind": "money"
+       }
+      }
+     ],
+     "instance": "clcw26",
+     "kind": "candidate-unknown",
+     "project": {
+      "cents": 100000,
+      "kind": "money"
+     },
+     "project_operands": [
+      {
+       "ref": "clcw26.line5",
+       "value": {
+        "cents": 400000,
+        "kind": "money"
+       }
+      },
+      {
+       "ref": "clcw26.line7",
+       "value": {
+        "cents": 300000,
+        "kind": "money"
+       }
+      }
+     ],
+     "project_return": "refused",
+     "source": {
+      "id": "classm.f8960.1",
+      "kind": "fixture"
+     }
+    },
+    {
+     "candidate": {
+      "input": "clcw26.final_return",
+      "kind": "unknown",
+      "reason": "no input supplied for clcw26.final_return"
+     },
+     "candidate_operands": [
+      {
+       "ref": "clcw26.show_st",
+       "value": {
+        "kind": "bool",
+        "value": true
+       }
+      },
+      {
+       "ref": "true",
+       "value": {
+        "kind": "bool",
+        "value": true
+       }
+      },
+      {
+       "ref": "clcw26.final_return",
+       "value": {
+        "input": "clcw26.final_return",
+        "kind": "unknown",
+        "reason": "no input supplied for clcw26.final_return"
+       }
+      },
+      {
+       "ref": "false",
+       "value": {
+        "kind": "bool",
+        "value": false
+       }
+      },
+      {
+       "ref": "clcw26.h_st_raw",
+       "value": {
+        "cite": {
+         "doc": "i1040gi",
+         "locator": "p. 27, Exception 2; f1099r Box 7"
+        },
+        "form": "Form 8606 or another Form 1099-R code",
+        "gate": "person[taxpayer].retirement[r1].bad_code",
+        "kind": "refusal",
+        "remedy": "A Roth IRA distribution other than a qualified distribution (code Q), code S other than from a traditional SIMPLE IRA, code 3 other than from an IRA, or a distribution code other than 7, 4, 2, 1, S, 3, G or Q, is outside this tool."
+       }
+      },
+      {
+       "ref": "clcw26.show_st",
+       "value": {
+        "kind": "bool",
+        "value": true
+       }
+      },
+      {
+       "ref": "false",
+       "value": {
+        "kind": "bool",
+        "value": false
+       }
+      },
+      {
+       "ref": "clcw26.final_return",
+       "value": {
+        "input": "clcw26.final_return",
+        "kind": "unknown",
+        "reason": "no input supplied for clcw26.final_return"
+       }
+      },
+      {
+       "ref": "true",
+       "value": {
+        "kind": "bool",
+        "value": true
+       }
+      },
+      {
+       "ref": "clcw26.h_zero",
+       "value": {
+        "cents": 0,
+        "kind": "money"
+       }
+      }
+     ],
+     "instance": "clcw26",
+     "kind": "project-refuses",
+     "project": {
+      "cite": {
+       "doc": "i1040gi",
+       "locator": "p. 27, Exception 2; f1099r Box 7"
+      },
+      "form": "Form 8606 or another Form 1099-R code",
+      "gate": "person[taxpayer].retirement[r1].bad_code",
+      "kind": "refusal",
+      "remedy": "A Roth IRA distribution other than a qualified distribution (code Q), code S other than from a traditional SIMPLE IRA, code 3 other than from an IRA, or a distribution code other than 7, 4, 2, 1, S, 3, G or Q, is outside this tool."
+     },
+     "project_operands": [
+      {
+       "ref": "clcw26.line5",
+       "value": {
+        "cents": 4445600,
+        "kind": "money"
+       }
+      },
+      {
+       "ref": "clcw26.line7",
+       "value": {
+        "cite": {
+         "doc": "i1040gi",
+         "locator": "p. 27, Exception 2; f1099r Box 7"
+        },
+        "form": "Form 8606 or another Form 1099-R code",
+        "gate": "person[taxpayer].retirement[r1].bad_code",
+        "kind": "refusal",
+        "remedy": "A Roth IRA distribution other than a qualified distribution (code Q), code S other than from a traditional SIMPLE IRA, code 3 other than from an IRA, or a distribution code other than 7, 4, 2, 1, S, 3, G or Q, is outside this tool."
+       }
+      }
+     ],
+     "project_return": "refused",
+     "source": {
+      "id": "classm.otjob.1",
+      "kind": "fixture"
+     }
+    },
+    {
+     "candidate": {
+      "input": "clcw26.final_return",
+      "kind": "unknown",
+      "reason": "no input supplied for clcw26.final_return"
+     },
+     "candidate_operands": [
+      {
+       "ref": "clcw26.show_st",
+       "value": {
+        "kind": "bool",
+        "value": true
+       }
+      },
+      {
+       "ref": "true",
+       "value": {
+        "kind": "bool",
+        "value": true
+       }
+      },
+      {
+       "ref": "clcw26.final_return",
+       "value": {
+        "input": "clcw26.final_return",
+        "kind": "unknown",
+        "reason": "no input supplied for clcw26.final_return"
+       }
+      },
+      {
+       "ref": "false",
+       "value": {
+        "kind": "bool",
+        "value": false
+       }
+      },
+      {
+       "ref": "clcw26.h_st_raw",
+       "value": {
+        "cents": 4223200,
+        "kind": "money"
+       }
+      },
+      {
+       "ref": "clcw26.show_st",
+       "value": {
+        "kind": "bool",
+        "value": true
+       }
+      },
+      {
+       "ref": "false",
+       "value": {
+        "kind": "bool",
+        "value": false
+       }
+      },
+      {
+       "ref": "clcw26.final_return",
+       "value": {
+        "input": "clcw26.final_return",
+        "kind": "unknown",
+        "reason": "no input supplied for clcw26.final_return"
+       }
+      },
+      {
+       "ref": "true",
+       "value": {
+        "kind": "bool",
+        "value": true
+       }
+      },
+      {
+       "ref": "clcw26.h_zero",
+       "value": {
+        "cents": 0,
+        "kind": "money"
+       }
+      }
+     ],
+     "instance": "clcw26",
+     "kind": "candidate-unknown",
+     "project": {
+      "cents": 4223200,
+      "kind": "money"
+     },
+     "project_operands": [
+      {
+       "ref": "clcw26.line5",
+       "value": {
+        "cents": 4523200,
+        "kind": "money"
+       }
+      },
+      {
+       "ref": "clcw26.line7",
+       "value": {
+        "cents": 300000,
+        "kind": "money"
+       }
+      }
+     ],
+     "project_return": "refused",
+     "source": {
+      "id": "classm.tcw.11",
+      "kind": "fixture"
+     }
+    },
+    {
+     "candidate": {
+      "input": "clcw26.final_return",
+      "kind": "unknown",
+      "reason": "no input supplied for clcw26.final_return"
+     },
+     "candidate_operands": [
+      {
+       "ref": "clcw26.show_st",
+       "value": {
+        "kind": "bool",
+        "value": true
+       }
+      },
+      {
+       "ref": "true",
+       "value": {
+        "kind": "bool",
+        "value": true
+       }
+      },
+      {
+       "ref": "clcw26.final_return",
+       "value": {
+        "input": "clcw26.final_return",
+        "kind": "unknown",
+        "reason": "no input supplied for clcw26.final_return"
+       }
+      },
+      {
+       "ref": "false",
+       "value": {
+        "kind": "bool",
+        "value": false
+       }
+      },
+      {
+       "ref": "clcw26.h_st_raw",
+       "value": {
+        "cents": 5941500,
+        "kind": "money"
+       }
+      },
+      {
+       "ref": "clcw26.show_st",
+       "value": {
+        "kind": "bool",
+        "value": true
+       }
+      },
+      {
+       "ref": "false",
+       "value": {
+        "kind": "bool",
+        "value": false
+       }
+      },
+      {
+       "ref": "clcw26.final_return",
+       "value": {
+        "input": "clcw26.final_return",
+        "kind": "unknown",
+        "reason": "no input supplied for clcw26.final_return"
+       }
+      },
+      {
+       "ref": "true",
+       "value": {
+        "kind": "bool",
+        "value": true
+       }
+      },
+      {
+       "ref": "clcw26.h_zero",
+       "value": {
+        "cents": 0,
+        "kind": "money"
+       }
+      }
+     ],
+     "instance": "clcw26",
+     "kind": "candidate-unknown",
+     "project": {
+      "cents": 5941500,
+      "kind": "money"
+     },
+     "project_operands": [
+      {
+       "ref": "clcw26.line5",
+       "value": {
+        "cents": 5941500,
+        "kind": "money"
+       }
+      },
+      {
+       "ref": "clcw26.line7",
+       "value": {
+        "cents": 0,
+        "kind": "money"
+       }
+      }
+     ],
+     "project_return": "refused",
+     "source": {
+      "id": "classm.clcw26.1",
+      "kind": "fixture"
+     }
+    },
+    {
+     "candidate": {
+      "input": "clcw26.final_return",
+      "kind": "unknown",
+      "reason": "no input supplied for clcw26.final_return"
+     },
+     "candidate_operands": [
+      {
+       "ref": "clcw26.show_st",
+       "value": {
+        "kind": "bool",
+        "value": true
+       }
+      },
+      {
+       "ref": "true",
+       "value": {
+        "kind": "bool",
+        "value": true
+       }
+      },
+      {
+       "ref": "clcw26.final_return",
+       "value": {
+        "input": "clcw26.final_return",
+        "kind": "unknown",
+        "reason": "no input supplied for clcw26.final_return"
+       }
+      },
+      {
+       "ref": "false",
+       "value": {
+        "kind": "bool",
+        "value": false
+       }
+      },
+      {
+       "ref": "clcw26.h_st_raw",
+       "value": {
+        "cents": 4591700,
+        "kind": "money"
+       }
+      },
+      {
+       "ref": "clcw26.show_st",
+       "value": {
+        "kind": "bool",
+        "value": true
+       }
+      },
+      {
+       "ref": "false",
+       "value": {
+        "kind": "bool",
+        "value": false
+       }
+      },
+      {
+       "ref": "clcw26.final_return",
+       "value": {
+        "input": "clcw26.final_return",
+        "kind": "unknown",
+        "reason": "no input supplied for clcw26.final_return"
+       }
+      },
+      {
+       "ref": "true",
+       "value": {
+        "kind": "bool",
+        "value": true
+       }
+      },
+      {
+       "ref": "clcw26.h_zero",
+       "value": {
+        "cents": 0,
+        "kind": "money"
+       }
+      }
+     ],
+     "instance": "clcw26",
+     "kind": "candidate-unknown",
+     "project": {
+      "cents": 4591700,
+      "kind": "money"
+     },
+     "project_operands": [
+      {
+       "ref": "clcw26.line5",
+       "value": {
+        "cents": 5704800,
+        "kind": "money"
+       }
+      },
+      {
+       "ref": "clcw26.line7",
+       "value": {
+        "cents": 1113100,
+        "kind": "money"
+       }
+      }
+     ],
+     "project_return": "refused",
+     "source": {
+      "id": "classm.f8863.2",
+      "kind": "fixture"
+     }
+    }
+   ]
+  },
+  {
+   "absent": 0,
+   "agree": 2255,
+   "candidate": "clcw26.line13",
+   "compared": 2262,
+   "completed_witnesses": [
+    {
+     "candidate": {
+      "input": "clcw26.final_return",
+      "kind": "unknown",
+      "reason": "no input supplied for clcw26.final_return"
+     },
+     "candidate_operands": [
+      {
+       "ref": "clcw26.show_lt",
+       "value": {
+        "kind": "bool",
+        "value": true
+       }
+      },
+      {
+       "ref": "true",
+       "value": {
+        "kind": "bool",
+        "value": true
+       }
+      },
+      {
+       "ref": "clcw26.final_return",
+       "value": {
+        "input": "clcw26.final_return",
+        "kind": "unknown",
+        "reason": "no input supplied for clcw26.final_return"
+       }
+      },
+      {
+       "ref": "false",
+       "value": {
+        "kind": "bool",
+        "value": false
+       }
+      },
+      {
+       "ref": "clcw26.h_lt_raw",
+       "value": {
+        "cents": 3143700,
+        "kind": "money"
+       }
+      },
+      {
+       "ref": "clcw26.show_lt",
+       "value": {
+        "kind": "bool",
+        "value": true
+       }
+      },
+      {
+       "ref": "false",
+       "value": {
+        "kind": "bool",
+        "value": false
+       }
+      },
+      {
+       "ref": "clcw26.final_return",
+       "value": {
+        "input": "clcw26.final_return",
+        "kind": "unknown",
+        "reason": "no input supplied for clcw26.final_return"
+       }
+      },
+      {
+       "ref": "true",
+       "value": {
+        "kind": "bool",
+        "value": true
+       }
+      },
+      {
+       "ref": "clcw26.h_zero",
+       "value": {
+        "cents": 0,
+        "kind": "money"
+       }
+      }
+     ],
+     "instance": "clcw26",
+     "kind": "candidate-unknown",
+     "project": {
+      "cents": 3143700,
+      "kind": "money"
+     },
+     "project_operands": [
+      {
+       "ref": "clcw26.line9",
+       "value": {
+        "cents": 3143700,
+        "kind": "money"
+       }
+      },
+      {
+       "ref": "clcw26.line12",
+       "value": {
+        "cents": 0,
+        "kind": "money"
+       }
+      }
+     ],
+     "project_return": "completed",
+     "source": {
+      "id": "classm.clcw26.2.deepseek",
+      "kind": "fixture"
+     }
+    },
+    {
+     "candidate": {
+      "input": "clcw26.final_return",
+      "kind": "unknown",
+      "reason": "no input supplied for clcw26.final_return"
+     },
+     "candidate_operands": [
+      {
+       "ref": "clcw26.show_lt",
+       "value": {
+        "kind": "bool",
+        "value": true
+       }
+      },
+      {
+       "ref": "true",
+       "value": {
+        "kind": "bool",
+        "value": true
+       }
+      },
+      {
+       "ref": "clcw26.final_return",
+       "value": {
+        "input": "clcw26.final_return",
+        "kind": "unknown",
+        "reason": "no input supplied for clcw26.final_return"
+       }
+      },
+      {
+       "ref": "false",
+       "value": {
+        "kind": "bool",
+        "value": false
+       }
+      },
+      {
+       "ref": "clcw26.h_lt_raw",
+       "value": {
+        "cents": 1062400,
+        "kind": "money"
+       }
+      },
+      {
+       "ref": "clcw26.show_lt",
+       "value": {
+        "kind": "bool",
+        "value": true
+       }
+      },
+      {
+       "ref": "false",
+       "value": {
+        "kind": "bool",
+        "value": false
+       }
+      },
+      {
+       "ref": "clcw26.final_return",
+       "value": {
+        "input": "clcw26.final_return",
+        "kind": "unknown",
+        "reason": "no input supplied for clcw26.final_return"
+       }
+      },
+      {
+       "ref": "true",
+       "value": {
+        "kind": "bool",
+        "value": true
+       }
+      },
+      {
+       "ref": "clcw26.h_zero",
+       "value": {
+        "cents": 0,
+        "kind": "money"
+       }
+      }
+     ],
+     "instance": "clcw26",
+     "kind": "candidate-unknown",
+     "project": {
+      "cents": 1062400,
+      "kind": "money"
+     },
+     "project_operands": [
+      {
+       "ref": "clcw26.line9",
+       "value": {
+        "cents": 1362400,
+        "kind": "money"
+       }
+      },
+      {
+       "ref": "clcw26.line12",
+       "value": {
+        "cents": 300000,
+        "kind": "money"
+       }
+      }
+     ],
+     "project_return": "completed",
+     "source": {
+      "id": "classm.s2.3.deepseek",
+      "kind": "fixture"
+     }
+    },
+    {
+     "candidate": {
+      "input": "clcw26.final_return",
+      "kind": "unknown",
+      "reason": "no input supplied for clcw26.final_return"
+     },
+     "candidate_operands": [
+      {
+       "ref": "clcw26.show_lt",
+       "value": {
+        "kind": "bool",
+        "value": true
+       }
+      },
+      {
+       "ref": "true",
+       "value": {
+        "kind": "bool",
+        "value": true
+       }
+      },
+      {
+       "ref": "clcw26.final_return",
+       "value": {
+        "input": "clcw26.final_return",
+        "kind": "unknown",
+        "reason": "no input supplied for clcw26.final_return"
+       }
+      },
+      {
+       "ref": "false",
+       "value": {
+        "kind": "bool",
+        "value": false
+       }
+      },
+      {
+       "ref": "clcw26.h_lt_raw",
+       "value": {
+        "cents": 1062400,
+        "kind": "money"
+       }
+      },
+      {
+       "ref": "clcw26.show_lt",
+       "value": {
+        "kind": "bool",
+        "value": true
+       }
+      },
+      {
+       "ref": "false",
+       "value": {
+        "kind": "bool",
+        "value": false
+       }
+      },
+      {
+       "ref": "clcw26.final_return",
+       "value": {
+        "input": "clcw26.final_return",
+        "kind": "unknown",
+        "reason": "no input supplied for clcw26.final_return"
+       }
+      },
+      {
+       "ref": "true",
+       "value": {
+        "kind": "bool",
+        "value": true
+       }
+      },
+      {
+       "ref": "clcw26.h_zero",
+       "value": {
+        "cents": 0,
+        "kind": "money"
+       }
+      }
+     ],
+     "instance": "clcw26",
+     "kind": "candidate-unknown",
+     "project": {
+      "cents": 1062400,
+      "kind": "money"
+     },
+     "project_operands": [
+      {
+       "ref": "clcw26.line9",
+       "value": {
+        "cents": 1362400,
+        "kind": "money"
+       }
+      },
+      {
+       "ref": "clcw26.line12",
+       "value": {
+        "cents": 300000,
+        "kind": "money"
+       }
+      }
+     ],
+     "project_return": "completed",
+     "source": {
+      "id": "classm.s2.3",
+      "kind": "fixture"
+     }
+    },
+    {
+     "candidate": {
+      "input": "clcw26.final_return",
+      "kind": "unknown",
+      "reason": "no input supplied for clcw26.final_return"
+     },
+     "candidate_operands": [
+      {
+       "ref": "clcw26.show_lt",
+       "value": {
+        "kind": "bool",
+        "value": true
+       }
+      },
+      {
+       "ref": "true",
+       "value": {
+        "kind": "bool",
+        "value": true
+       }
+      },
+      {
+       "ref": "clcw26.final_return",
+       "value": {
+        "input": "clcw26.final_return",
+        "kind": "unknown",
+        "reason": "no input supplied for clcw26.final_return"
+       }
+      },
+      {
+       "ref": "false",
+       "value": {
+        "kind": "bool",
+        "value": false
+       }
+      },
+      {
+       "ref": "clcw26.h_lt_raw",
+       "value": {
+        "cents": 3369500,
+        "kind": "money"
+       }
+      },
+      {
+       "ref": "clcw26.show_lt",
+       "value": {
+        "kind": "bool",
+        "value": true
+       }
+      },
+      {
+       "ref": "false",
+       "value": {
+        "kind": "bool",
+        "value": false
+       }
+      },
+      {
+       "ref": "clcw26.final_return",
+       "value": {
+        "input": "clcw26.final_return",
+        "kind": "unknown",
+        "reason": "no input supplied for clcw26.final_return"
+       }
+      },
+      {
+       "ref": "true",
+       "value": {
+        "kind": "bool",
+        "value": true
+       }
+      },
+      {
+       "ref": "clcw26.h_zero",
+       "value": {
+        "cents": 0,
+        "kind": "money"
+       }
+      }
+     ],
+     "instance": "clcw26",
+     "kind": "candidate-unknown",
+     "project": {
+      "cents": 3369500,
+      "kind": "money"
+     },
+     "project_operands": [
+      {
+       "ref": "clcw26.line9",
+       "value": {
+        "cents": 3669500,
+        "kind": "money"
+       }
+      },
+      {
+       "ref": "clcw26.line12",
+       "value": {
+        "cents": 300000,
+        "kind": "money"
+       }
+      }
+     ],
+     "project_return": "completed",
+     "source": {
+      "id": "classm.clcw26.4",
+      "kind": "fixture"
+     }
+    },
+    {
+     "candidate": {
+      "input": "clcw26.final_return",
+      "kind": "unknown",
+      "reason": "no input supplied for clcw26.final_return"
+     },
+     "candidate_operands": [
+      {
+       "ref": "clcw26.show_lt",
+       "value": {
+        "kind": "bool",
+        "value": true
+       }
+      },
+      {
+       "ref": "true",
+       "value": {
+        "kind": "bool",
+        "value": true
+       }
+      },
+      {
+       "ref": "clcw26.final_return",
+       "value": {
+        "input": "clcw26.final_return",
+        "kind": "unknown",
+        "reason": "no input supplied for clcw26.final_return"
+       }
+      },
+      {
+       "ref": "false",
+       "value": {
+        "kind": "bool",
+        "value": false
+       }
+      },
+      {
+       "ref": "clcw26.h_lt_raw",
+       "value": {
+        "cents": 1062400,
+        "kind": "money"
+       }
+      },
+      {
+       "ref": "clcw26.show_lt",
+       "value": {
+        "kind": "bool",
+        "value": true
+       }
+      },
+      {
+       "ref": "false",
+       "value": {
+        "kind": "bool",
+        "value": false
+       }
+      },
+      {
+       "ref": "clcw26.final_return",
+       "value": {
+        "input": "clcw26.final_return",
+        "kind": "unknown",
+        "reason": "no input supplied for clcw26.final_return"
+       }
+      },
+      {
+       "ref": "true",
+       "value": {
+        "kind": "bool",
+        "value": true
+       }
+      },
+      {
+       "ref": "clcw26.h_zero",
+       "value": {
+        "cents": 0,
+        "kind": "money"
+       }
+      }
+     ],
+     "instance": "clcw26",
+     "kind": "candidate-unknown",
+     "project": {
+      "cents": 1062400,
+      "kind": "money"
+     },
+     "project_operands": [
+      {
+       "ref": "clcw26.line9",
+       "value": {
+        "cents": 1362400,
+        "kind": "money"
+       }
+      },
+      {
+       "ref": "clcw26.line12",
+       "value": {
+        "cents": 300000,
+        "kind": "money"
+       }
+      }
+     ],
+     "project_return": "completed",
+     "source": {
+      "id": "classm.f8962.3",
+      "kind": "fixture"
+     }
+    }
+   ],
+   "differ": 7,
+   "handle": "13",
+   "in_scope": 2087,
+   "in_scope_agree": 2080,
+   "invalid": 0,
+   "kinds": {
+    "candidate-unknown": 7
+   },
+   "kinds_by_return": {
+    "completed": {
+     "candidate-unknown": 5
+    },
+    "refused": {
+     "candidate-unknown": 2
+    }
+   },
+   "open_at_triage": true,
+   "pass": "f224038388c3",
+   "project": "clcw26.line13",
+   "shown_when": "clcw26.show_lt_carry",
+   "sources": {
+    "fixture": 1744,
+    "generated": 500,
+    "partial": 18
+   },
+   "status": "DISAGREE",
+   "triage": "differs",
+   "witnesses": [
+    {
+     "candidate": {
+      "input": "clcw26.final_return",
+      "kind": "unknown",
+      "reason": "no input supplied for clcw26.final_return"
+     },
+     "candidate_operands": [
+      {
+       "ref": "clcw26.show_lt",
+       "value": {
+        "kind": "bool",
+        "value": true
+       }
+      },
+      {
+       "ref": "true",
+       "value": {
+        "kind": "bool",
+        "value": true
+       }
+      },
+      {
+       "ref": "clcw26.final_return",
+       "value": {
+        "input": "clcw26.final_return",
+        "kind": "unknown",
+        "reason": "no input supplied for clcw26.final_return"
+       }
+      },
+      {
+       "ref": "false",
+       "value": {
+        "kind": "bool",
+        "value": false
+       }
+      },
+      {
+       "ref": "clcw26.h_lt_raw",
+       "value": {
+        "cents": 3143700,
+        "kind": "money"
+       }
+      },
+      {
+       "ref": "clcw26.show_lt",
+       "value": {
+        "kind": "bool",
+        "value": true
+       }
+      },
+      {
+       "ref": "false",
+       "value": {
+        "kind": "bool",
+        "value": false
+       }
+      },
+      {
+       "ref": "clcw26.final_return",
+       "value": {
+        "input": "clcw26.final_return",
+        "kind": "unknown",
+        "reason": "no input supplied for clcw26.final_return"
+       }
+      },
+      {
+       "ref": "true",
+       "value": {
+        "kind": "bool",
+        "value": true
+       }
+      },
+      {
+       "ref": "clcw26.h_zero",
+       "value": {
+        "cents": 0,
+        "kind": "money"
+       }
+      }
+     ],
+     "instance": "clcw26",
+     "kind": "candidate-unknown",
+     "project": {
+      "cents": 3143700,
+      "kind": "money"
+     },
+     "project_operands": [
+      {
+       "ref": "clcw26.line9",
+       "value": {
+        "cents": 3143700,
+        "kind": "money"
+       }
+      },
+      {
+       "ref": "clcw26.line12",
+       "value": {
+        "cents": 0,
+        "kind": "money"
+       }
+      }
+     ],
+     "project_return": "completed",
+     "source": {
+      "id": "classm.clcw26.2.deepseek",
+      "kind": "fixture"
+     }
+    },
+    {
+     "candidate": {
+      "input": "clcw26.final_return",
+      "kind": "unknown",
+      "reason": "no input supplied for clcw26.final_return"
+     },
+     "candidate_operands": [
+      {
+       "ref": "clcw26.show_lt",
+       "value": {
+        "kind": "bool",
+        "value": true
+       }
+      },
+      {
+       "ref": "true",
+       "value": {
+        "kind": "bool",
+        "value": true
+       }
+      },
+      {
+       "ref": "clcw26.final_return",
+       "value": {
+        "input": "clcw26.final_return",
+        "kind": "unknown",
+        "reason": "no input supplied for clcw26.final_return"
+       }
+      },
+      {
+       "ref": "false",
+       "value": {
+        "kind": "bool",
+        "value": false
+       }
+      },
+      {
+       "ref": "clcw26.h_lt_raw",
+       "value": {
+        "cents": 1062400,
+        "kind": "money"
+       }
+      },
+      {
+       "ref": "clcw26.show_lt",
+       "value": {
+        "kind": "bool",
+        "value": true
+       }
+      },
+      {
+       "ref": "false",
+       "value": {
+        "kind": "bool",
+        "value": false
+       }
+      },
+      {
+       "ref": "clcw26.final_return",
+       "value": {
+        "input": "clcw26.final_return",
+        "kind": "unknown",
+        "reason": "no input supplied for clcw26.final_return"
+       }
+      },
+      {
+       "ref": "true",
+       "value": {
+        "kind": "bool",
+        "value": true
+       }
+      },
+      {
+       "ref": "clcw26.h_zero",
+       "value": {
+        "cents": 0,
+        "kind": "money"
+       }
+      }
+     ],
+     "instance": "clcw26",
+     "kind": "candidate-unknown",
+     "project": {
+      "cents": 1062400,
+      "kind": "money"
+     },
+     "project_operands": [
+      {
+       "ref": "clcw26.line9",
+       "value": {
+        "cents": 1362400,
+        "kind": "money"
+       }
+      },
+      {
+       "ref": "clcw26.line12",
+       "value": {
+        "cents": 300000,
+        "kind": "money"
+       }
+      }
+     ],
+     "project_return": "completed",
+     "source": {
+      "id": "classm.s2.3.deepseek",
+      "kind": "fixture"
+     }
+    },
+    {
+     "candidate": {
+      "input": "clcw26.final_return",
+      "kind": "unknown",
+      "reason": "no input supplied for clcw26.final_return"
+     },
+     "candidate_operands": [
+      {
+       "ref": "clcw26.show_lt",
+       "value": {
+        "kind": "bool",
+        "value": true
+       }
+      },
+      {
+       "ref": "true",
+       "value": {
+        "kind": "bool",
+        "value": true
+       }
+      },
+      {
+       "ref": "clcw26.final_return",
+       "value": {
+        "input": "clcw26.final_return",
+        "kind": "unknown",
+        "reason": "no input supplied for clcw26.final_return"
+       }
+      },
+      {
+       "ref": "false",
+       "value": {
+        "kind": "bool",
+        "value": false
+       }
+      },
+      {
+       "ref": "clcw26.h_lt_raw",
+       "value": {
+        "cents": 287700,
+        "kind": "money"
+       }
+      },
+      {
+       "ref": "clcw26.show_lt",
+       "value": {
+        "kind": "bool",
+        "value": true
+       }
+      },
+      {
+       "ref": "false",
+       "value": {
+        "kind": "bool",
+        "value": false
+       }
+      },
+      {
+       "ref": "clcw26.final_return",
+       "value": {
+        "input": "clcw26.final_return",
+        "kind": "unknown",
+        "reason": "no input supplied for clcw26.final_return"
+       }
+      },
+      {
+       "ref": "true",
+       "value": {
+        "kind": "bool",
+        "value": true
+       }
+      },
+      {
+       "ref": "clcw26.h_zero",
+       "value": {
+        "cents": 0,
+        "kind": "money"
+       }
+      }
+     ],
+     "instance": "clcw26",
+     "kind": "candidate-unknown",
+     "project": {
+      "cents": 287700,
+      "kind": "money"
+     },
+     "project_operands": [
+      {
+       "ref": "clcw26.line9",
+       "value": {
+        "cents": 287700,
+        "kind": "money"
+       }
+      },
+      {
+       "ref": "clcw26.line12",
+       "value": {
+        "cents": 0,
+        "kind": "money"
+       }
+      }
+     ],
+     "project_return": "refused",
+     "source": {
+      "id": "classm.f8960.1",
+      "kind": "fixture"
+     }
+    },
+    {
+     "candidate": {
+      "input": "clcw26.final_return",
+      "kind": "unknown",
+      "reason": "no input supplied for clcw26.final_return"
+     },
+     "candidate_operands": [
+      {
+       "ref": "clcw26.show_lt",
+       "value": {
+        "kind": "bool",
+        "value": true
+       }
+      },
+      {
+       "ref": "true",
+       "value": {
+        "kind": "bool",
+        "value": true
+       }
+      },
+      {
+       "ref": "clcw26.final_return",
+       "value": {
+        "input": "clcw26.final_return",
+        "kind": "unknown",
+        "reason": "no input supplied for clcw26.final_return"
+       }
+      },
+      {
+       "ref": "false",
+       "value": {
+        "kind": "bool",
+        "value": false
+       }
+      },
+      {
+       "ref": "clcw26.h_lt_raw",
+       "value": {
+        "cents": 1062400,
+        "kind": "money"
+       }
+      },
+      {
+       "ref": "clcw26.show_lt",
+       "value": {
+        "kind": "bool",
+        "value": true
+       }
+      },
+      {
+       "ref": "false",
+       "value": {
+        "kind": "bool",
+        "value": false
+       }
+      },
+      {
+       "ref": "clcw26.final_return",
+       "value": {
+        "input": "clcw26.final_return",
+        "kind": "unknown",
+        "reason": "no input supplied for clcw26.final_return"
+       }
+      },
+      {
+       "ref": "true",
+       "value": {
+        "kind": "bool",
+        "value": true
+       }
+      },
+      {
+       "ref": "clcw26.h_zero",
+       "value": {
+        "cents": 0,
+        "kind": "money"
+       }
+      }
+     ],
+     "instance": "clcw26",
+     "kind": "candidate-unknown",
+     "project": {
+      "cents": 1062400,
+      "kind": "money"
+     },
+     "project_operands": [
+      {
+       "ref": "clcw26.line9",
+       "value": {
+        "cents": 1362400,
+        "kind": "money"
+       }
+      },
+      {
+       "ref": "clcw26.line12",
+       "value": {
+        "cents": 300000,
+        "kind": "money"
+       }
+      }
+     ],
+     "project_return": "completed",
+     "source": {
+      "id": "classm.s2.3",
+      "kind": "fixture"
+     }
+    },
+    {
+     "candidate": {
+      "input": "clcw26.final_return",
+      "kind": "unknown",
+      "reason": "no input supplied for clcw26.final_return"
+     },
+     "candidate_operands": [
+      {
+       "ref": "clcw26.show_lt",
+       "value": {
+        "kind": "bool",
+        "value": true
+       }
+      },
+      {
+       "ref": "true",
+       "value": {
+        "kind": "bool",
+        "value": true
+       }
+      },
+      {
+       "ref": "clcw26.final_return",
+       "value": {
+        "input": "clcw26.final_return",
+        "kind": "unknown",
+        "reason": "no input supplied for clcw26.final_return"
+       }
+      },
+      {
+       "ref": "false",
+       "value": {
+        "kind": "bool",
+        "value": false
+       }
+      },
+      {
+       "ref": "clcw26.h_lt_raw",
+       "value": {
+        "cents": 2994300,
+        "kind": "money"
+       }
+      },
+      {
+       "ref": "clcw26.show_lt",
+       "value": {
+        "kind": "bool",
+        "value": true
+       }
+      },
+      {
+       "ref": "false",
+       "value": {
+        "kind": "bool",
+        "value": false
+       }
+      },
+      {
+       "ref": "clcw26.final_return",
+       "value": {
+        "input": "clcw26.final_return",
+        "kind": "unknown",
+        "reason": "no input supplied for clcw26.final_return"
+       }
+      },
+      {
+       "ref": "true",
+       "value": {
+        "kind": "bool",
+        "value": true
+       }
+      },
+      {
+       "ref": "clcw26.h_zero",
+       "value": {
+        "cents": 0,
+        "kind": "money"
+       }
+      }
+     ],
+     "instance": "clcw26",
+     "kind": "candidate-unknown",
+     "project": {
+      "cents": 2994300,
+      "kind": "money"
+     },
+     "project_operands": [
+      {
+       "ref": "clcw26.line9",
+       "value": {
+        "cents": 2994300,
+        "kind": "money"
+       }
+      },
+      {
+       "ref": "clcw26.line12",
+       "value": {
+        "cents": 0,
+        "kind": "money"
+       }
+      }
+     ],
+     "project_return": "refused",
+     "source": {
+      "id": "classm.tcw.11",
+      "kind": "fixture"
+     }
+    },
+    {
+     "candidate": {
+      "input": "clcw26.final_return",
+      "kind": "unknown",
+      "reason": "no input supplied for clcw26.final_return"
+     },
+     "candidate_operands": [
+      {
+       "ref": "clcw26.show_lt",
+       "value": {
+        "kind": "bool",
+        "value": true
+       }
+      },
+      {
+       "ref": "true",
+       "value": {
+        "kind": "bool",
+        "value": true
+       }
+      },
+      {
+       "ref": "clcw26.final_return",
+       "value": {
+        "input": "clcw26.final_return",
+        "kind": "unknown",
+        "reason": "no input supplied for clcw26.final_return"
+       }
+      },
+      {
+       "ref": "false",
+       "value": {
+        "kind": "bool",
+        "value": false
+       }
+      },
+      {
+       "ref": "clcw26.h_lt_raw",
+       "value": {
+        "cents": 3369500,
+        "kind": "money"
+       }
+      },
+      {
+       "ref": "clcw26.show_lt",
+       "value": {
+        "kind": "bool",
+        "value": true
+       }
+      },
+      {
+       "ref": "false",
+       "value": {
+        "kind": "bool",
+        "value": false
+       }
+      },
+      {
+       "ref": "clcw26.final_return",
+       "value": {
+        "input": "clcw26.final_return",
+        "kind": "unknown",
+        "reason": "no input supplied for clcw26.final_return"
+       }
+      },
+      {
+       "ref": "true",
+       "value": {
+        "kind": "bool",
+        "value": true
+       }
+      },
+      {
+       "ref": "clcw26.h_zero",
+       "value": {
+        "cents": 0,
+        "kind": "money"
+       }
+      }
+     ],
+     "instance": "clcw26",
+     "kind": "candidate-unknown",
+     "project": {
+      "cents": 3369500,
+      "kind": "money"
+     },
+     "project_operands": [
+      {
+       "ref": "clcw26.line9",
+       "value": {
+        "cents": 3669500,
+        "kind": "money"
+       }
+      },
+      {
+       "ref": "clcw26.line12",
+       "value": {
+        "cents": 300000,
+        "kind": "money"
+       }
+      }
+     ],
+     "project_return": "completed",
+     "source": {
+      "id": "classm.clcw26.4",
+      "kind": "fixture"
+     }
+    }
+   ]
+  }
+ ],
+ "log_sha256_at_triage": "c86b3fc1acad853fa952d11dbc1379895c0d5de0c5647f08973108a85193e817",
+ "passes": {
+  "f224038388c3": {
+   "bank": {
+    "evaluation_failures": 0,
+    "fixtures": 1744,
+    "generated": 500,
+    "partial_bases": 40,
+    "partial_records": 18,
+    "return_states": {
+     "completed": 1158,
+     "incomplete": 109,
+     "refused": 995
+    },
+    "seed": 20261026
+   },
+   "errors": [],
+   "failures": [],
+   "invalid_lines": [],
+   "receipt": ".transcription/clcw26.lines-5570158ebb58",
+   "response_sha256": "f26e74941bb13ea5188869d6438ccb3d884f2320fe758eb5aa2b8727e06a96d2",
+   "review_scope": [
+    "8",
+    "13"
+   ],
+   "state": "evaluated"
+  }
+ },
+ "policy": "executable-triage-v2",
+ "response_sha256": null,
+ "scope": "host-only executable triage; evidence for adjudication, no qualification or scoreboard credit",
+ "state": "no whole-form sections",
+ "subject_sha256": "2a984edbe6d9da070b430fdcdd0fc088fe0d89ec5120a22b2ca35241ba273d60"
+}

@@ -1,0 +1,918 @@
+You are checking whether a program's plain-English restatement of each printed line of an IRS form
+or worksheet says what the IRS text says. Work ONLY from the IRS text provided below. Do not rely on
+memory of the tax law or of any software; if the text does not say it, it is not evidence.
+
+# The form
+
+Form id: scveh
+Title: Schedule C line 9 and Part IV, and Form 4562 Part V — one vehicle used in a business
+Tax year: 2025
+
+# Restated lines
+
+Each line as the program restates it, with its value type and any refusal rule (a case the program
+declines to compute, naming the form the filer must use instead). Amounts are dollars; a "line N" is
+a line of this form unless another form's id precedes it. A value in quotes after the word helper is
+one of the program's intermediate values; helpers are not printed on the IRS form. Where a line to
+judge is itself a helper (keyed h1, h2, ...), its label states what the program means it to be and
+the restatement is how it is computed; judge both against the text. Other helpers are defined in
+the glossary. "Input" means the filer supplies the amount from the named record.
+
+This is a line-scoped review: only the lines listed here are judged in it; the form's other lines are judged separately.
+
+- printed "44c" (Count): Input — The other (personal) miles you drove this vehicle in 2025, counting miles driven for another business of yours (the vehicle is listed with that business too)
+- printed "9 (scveh.line9)" (NonNegDollars): Choose — [helper "Standard mileage rate or actual expenses" = 'standard' → helper "Standard mileage amount plus parking fees and tolls"] [helper "Standard mileage rate or actual expenses" = 'actual' → helper "Business portion of the operating expenses plus parking fees and tolls"]
+- printed "20a" (NonNegDollars): Choose — [helper "Leased and on actual expenses" = true → helper "The business portion of the lease payments"] [helper "Leased and on actual expenses" = false → helper "Zero"]
+- printed "(b)" (Enum(placed_year)): Input — The year you placed this vehicle in service in the business (2019 to 2025; a vehicle placed in service earlier is outside this tool)
+    refusal: when scveh.low_use is true, cannot complete Listed property used 50% or less in a qualified business use (Form 4562 line 27). A vehicle used 50% or less for business is depreciated under ADS and is outside this tool.
+- printed "13" (NonNegDollars): Divide helper "Business miles, as cents" by helper "Total miles, as cents", rounded to 6 decimal places; if the result is 1 or more, use 1 (and 0 if it is less than 0). Multiply column (d) by the result.
+    reported on this line only for an entry where: Part II of the worksheet is reached: owned and on actual expenses, and for a passenger automobile line 10 is less than line 9 (otherwise the line is left out for that entry)
+- printed "9 (scveh.line9w)" (NonNegDollars): Divide helper "Business miles, as cents" by helper "Total miles, as cents", rounded to 6 decimal places; if the result is 1 or more, use 1 (and 0 if it is less than 0). Multiply line 7 by the result.
+    reported on this line only for an entry where: Owned, on actual expenses and subject to the limits for passenger automobiles (the worksheet's limit lines apply) (otherwise the line is left out for that entry)
+
+# Glossary of helper values and gates
+
+A gate named in a refusal ("when X is true") is listed by its id with its label and restatement.
+Within a glossary entry, an unqualified line name belongs to the form named on that entry.
+
+- scveh.method "Standard mileage rate or actual expenses" (Enum(vehicle_method)): Input — For this vehicle, do you take the standard mileage rate (standard) or deduct actual expenses (actual)?
+- scveh.line9_standard "Standard mileage amount plus parking fees and tolls" (NonNegDollars): Add helper "Business miles times the standard mileage rate" and helper "Business parking fees and tolls".
+- scveh.line9_actual "Business portion of the operating expenses plus parking fees and tolls" (NonNegDollars): Add helper "The business portion of the operating expenses" and helper "Business parking fees and tolls".
+- scveh.is_actual_leased "Leased and on actual expenses" (Bool): Choose — [helper "Leased and on actual expenses: condition 1" = true → helper "Leased and on actual expenses: condition 2"] [helper "Leased and on actual expenses: condition 1" = false → helper "Year parameter household.no (false)"]
+- scveh.lease_business "The business portion of the lease payments" (NonNegDollars): Divide helper "Business miles, as cents" by helper "Total miles, as cents", rounded to 6 decimal places; if the result is 1 or more, use 1 (and 0 if it is less than 0). Multiply helper "Lease payments for the vehicle" by the result.
+    refusal: when scveh.lease_smr_bad is true, cannot complete Actual expenses on a leased vehicle after using the standard mileage rate for it in an earlier year, or on a leased vehicle converted between personal and business use in 2025. You can't use actual expenses for a leased vehicle after using the standard mileage rate for it; use the standard mileage rate for the rest of the lease. Actual expenses for a leased vehicle converted between personal and business use in 2025 are outside this tool.
+- scveh.zero "Zero" (NonNegDollars): Enter $0 (sales.zero).
+- scveh.low_use "Business use is 50% or less" (Bool): helper "Business use is more than 50%" = false
+- scveh.bm_c "Business miles, as cents" (NonNegDollars): Multiply helper "One cent" by the number on line 44a.
+- scveh.total_c "Total miles, as cents" (NonNegDollars): Add helper "Business miles, as cents" and helper "Commuting and other miles, as cents".
+    refusal: when scveh.no_miles is true, cannot complete A vehicle with actual expenses and no miles. The business-use percentage of a vehicle's actual expenses is its business miles divided by its total miles, so it cannot be figured for a vehicle with no miles in 2025. Enter the vehicle's miles, or leave out a vehicle that was not driven.
+- line (d) "Cost or other basis" (a line of this form judged separately) (NonNegDollars): Input — The vehicle's cost (including sales tax, destination charges and dealer preparation, and reduced by any gas guzzler tax) or other basis, not reduced by any section 179 deduction or depreciation (for a vehicle converted from personal use, the smaller of its adjusted basis or its fair market value on the date of conversion)
+    refusal: when scveh.too_old is true, cannot complete Vehicle placed in service before 2019. A vehicle placed in service before 2019 is outside this tool.
+    refusal: when scveh.screened is true, cannot complete Vehicle depreciation outside this tool (placed in service before 2019, an earlier special allowance, an earlier standard mileage rate, a disposition, a trade-in, earlier business use of 50% or less, and the other items of the screen). This vehicle's depreciation is outside this tool.
+- line 7 "Maximum depreciation deduction for this year from the appropriate table" (a line of this form judged separately) (NonNegDollars): Choose — [helper "Placed in service in 2025" = true → helper "Limit for a 2025 vehicle"] [helper "Placed in service in 2025" = false → helper "Limit for the vehicle's 2025 year of recovery"]
+- scveh.smr_amount "Business miles times the standard mileage rate" (NonNegDollars): Multiply helper "Standard mileage rate per mile" by the number on line 44a.
+    refusal: when scveh.smr_bad is true, cannot complete Standard mileage rate not available (not used in the vehicle's first year or for the whole lease, or five or more vehicles at once). Use actual expenses for this vehicle, or this vehicle is outside this tool.
+- scveh.parking "Business parking fees and tolls" (NonNegDollars): Input — Parking fees and tolls for this vehicle's business use in 2025 (zero if none)
+- scveh.operating_business "The business portion of the operating expenses" (NonNegDollars): Divide helper "Business miles, as cents" by helper "Total miles, as cents", rounded to 6 decimal places; if the result is 1 or more, use 1 (and 0 if it is less than 0). Multiply helper "Actual operating expenses of the vehicle" by the result.
+    refusal: when scveh.employee_bad is true, cannot complete Actual expenses for a vehicle your employees use for personal purposes (the 100% business use treatment). The business use of a vehicle your employees use for personal purposes is not figured from your miles; it is outside this tool.
+- scveh.is_actual_leased_test1 "Leased and on actual expenses: condition 1" (Bool): helper "Standard mileage rate or actual expenses" = 'actual'
+- scveh.is_actual_leased_test2 "Leased and on actual expenses: condition 2" (Bool): helper "Owned (not leased)" = false
+- scveh.no "Year parameter household.no (false)" (Bool): Enter false (household.no).
+- scveh.lease "Lease payments for the vehicle" (NonNegDollars): Input — Your 2025 lease payments for this vehicle
+- scveh.lease_smr_bad "Actual expenses on a leased vehicle after the standard mileage rate, or converted in 2025" (Bool): helper "The standard mileage rate was used for this leased vehicle before, or it was converted between personal and business use in 2025" = true
+- scveh.over_half "Business use is more than 50%" (Bool): helper "Business miles, as cents" > helper "Commuting and other miles, as cents"
+- scveh.cent "One cent" (NonNegDollars): Enter $0.01 (sc.one_cent).
+- line 44a "Business miles" (a line of this form judged separately) (Count): Input — The miles you drove this vehicle in 2025 for this business (not commuting)
+- scveh.nonbusiness_c "Commuting and other miles, as cents" (NonNegDollars): Add helper "Commuting miles, as cents" and helper "Other miles, as cents".
+- scveh.no_miles "Actual expenses claimed for a vehicle with no miles" (Bool): helper "Standard mileage rate or actual expenses" = 'actual' and line 44a = 0 (a count) and line 44b = 0 (a count) and line 44c = 0 (a count)
+- scveh.rate "Standard mileage rate per mile" (NonNegDollars): Enter $0.70 (sc.mileage_rate).
+- scveh.smr_bad "The standard mileage rate is not available for this vehicle" (Bool): helper "May you use the standard mileage rate for this vehicle? If you own this vehicle: did you use the standard mileage rate for it in the first year you used it for business? If you lease it: are you using the standard mileage rate for the entire lease period? (No if this is one of five or more vehicles you used in the business at the same time.)" = false
+- scveh.operating "Actual operating expenses of the vehicle" (NonNegDollars): Input — The total 2025 operating expenses of this vehicle: gasoline, oil, repairs, insurance, license plates and similar (not depreciation, not lease or rent payments, not interest, not parking and tolls)
+- scveh.employee_bad "Actual expenses for a vehicle your employees use for personal purposes" (Bool): helper "Your employees use this vehicle for personal purposes" = true
+- scveh.owned "Owned (not leased)" (Bool): Input — Do you own this vehicle (answer No if you lease it)?
+- scveh.cm_c "Commuting miles, as cents" (NonNegDollars): Multiply helper "One cent" by the number on line 44b.
+- scveh.om_c "Other miles, as cents" (NonNegDollars): Multiply helper "One cent" by the number on line 44c.
+- line 44b "Commuting miles" (a line of this form judged separately) (Count): Input — The commuting miles you drove this vehicle in 2025 (travel between your home and a work location, as defined in the instructions for line 44b); if you converted this vehicle during 2025 from personal to business use (or from business to personal use), only your commuting miles for the period you drove it for business
+
+# What to decide
+
+For each printed line, compare the restatement with what the IRS text says for that line: the line's
+own words on the form or worksheet, and any instruction text for it in the pages given. Decide:
+
+- MATCH: the restatement computes what the IRS line says, allowing for wording. A refusal or a
+  helper may narrow a line to the cases the program supports; that is still a MATCH when the
+  restatement is right within those cases and the refusal names what is excluded.
+- MISMATCH: the restatement computes something different from the IRS line: a different operand,
+  direction, rate, threshold, condition, rounding or omission that would change the value. Quote
+  the IRS words that differ.
+- UNCLEAR: the restatement cannot be judged from the IRS text given. Say what is missing.
+
+Judge every line listed above, in order, exactly once, keyed exactly as shown in quotes after
+"printed" (a printed number, or a marker qualified by a line id when rows share it) or by its helper name.
+
+# Output
+
+Return ONLY a YAML document of the form
+
+lines:
+  - key: "<printed number or helper name>"
+    status: MATCH | MISMATCH | UNCLEAR
+    reason: "<one or two sentences; for MISMATCH quote the IRS text that differs>"
+
+No prose before or after the YAML.
+
+# IRS text (archived snapshots; page markers show document, revision and page)
+
+===== i1040sc (2025) page 6 of 19, in reading order =====
+Qualified joint ventures should report rental real estate income not subject to self-employment tax on Schedule E (Form 1040). See Qualified Joint Venture, earlier, and the Instructions for Schedule E (Form 1040).
+!
+CAUTION
+Name, image, likeness (NIL) income. If you are a student-athlete, any monetary or financial gain, including non-cash compensation like merchandise or gift cards, you receive from a transaction in which you benefit from the use of your name, image, or likeness is NIL income. Generally, student-athletes are considered independent contractors for tax purposes and report NIL income and related expenses as self-employment income on Schedule C. However, report royalties and other NIL income that is not self-employment income on Schedule E instead.
+Medicaid waiver payments. If you are a sole proprietor in a business of providing home care services, certain Medicaid waiver payments you receive may be nontaxable. If you receive Medicaid waiver payments on a Form 1099-MISC or Form 1099-NEC that are excludable from gross income under Notice 2014-7, report the full amount of the payments as income on Schedule C, line 1. Then report the nontaxable and excludable amount as an expense in Part V, Other Expenses, and write “Notice 2014-7” next to the amount. These payments are nontaxable and excludable from income. Notice 2014-7 is available at IRS.gov/irb/2014-04_IRB#NOT-2014-7. For more information about these payments see the related questions and answers at Certain Medicaid Waiver Payments May Be Excludable From Income, available at IRS.gov/individuals/ certain-medicaid-waiver-payments-may-be-excludable-fromincome
+Installment sales. Generally, the installment method can’t be used to report income from the sale of (a) personal property regularly sold under the installment method, or (b) real property held for resale to customers. But the installment method can be used to report income from sales of certain residential lots and timeshares if you elect to pay interest on the tax due on that income after the year of sale. See section 453(l)(2)(B) for details. If you make this election, include the interest in the total on Schedule 2 (Form 1040), line 14, and enter the amount of interest and “453(l)(3)” on the line next to the entry space. If you use the installment method, attach a statement to your return. Show separately for 2025 and the 3 preceding years: gross sales, cost of goods sold, gross profit, percentage of gross profit to gross sales, amounts collected, and gross profit on amounts collected.
+Line 2
+Report your sales returns and allowances as a positive number on line 2. A sales return is a cash or credit refund you gave to customers who returned defective, damaged, or unwanted products. A sales allowance is a reduction in the selling price of products, instead of a cash or credit refund.
+Line 6
+Report on line 6 business income not reported elsewhere in Part I. Be sure to include amounts from the following. • Finance reserve income. • Scrap sales. • Bad debts you recovered. • Interest (such as on notes and accounts receivable). • State gasoline or fuel tax refunds you received in 2025. • Any amount of credit for biofuel claimed on line 3 of Form 6478. • Any amount of credit for biodiesel, renewable diesel, and sustainable aviation fuel claimed on line 11 of Form 8864.
+• Credit for federal tax paid on fuels claimed on your 2024 Form 1040 or 1040-SR. • Prizes and awards related to your trade or business. • Amounts you received in your trade or business as shown on Form 1099-PATR. • Other kinds of miscellaneous business income.
+If the business use percentage of any listed property (defined under Line 13, later) dropped to 50% or less in 2025, report on this line any recapture of excess depreciation, including any section 179 expense deduction. Use Part IV of Form 4797 to figure the recapture. Also, if the business use percentage drops to 50% or less on leased listed property (other than a vehicle), include on this line any inclusion amount. See chapter 5 of Pub. 946 to figure the amount.
+Part II. Expenses
+Capitalizing costs of producing property and acquiring property for resale. If you produced real or tangible personal property or acquired real or personal property for resale, you must generally capitalize certain expenses in inventory or other property. These expenses include the direct costs of the property and any indirect costs properly allocable to that property. Reduce the amounts on lines 8 through 27a and Part V by amounts capitalized. See Pub. 538 for a discussion of the uniform capitalization rules. Exception for a small business taxpayer. A small business taxpayer (defined later under Part III) is not required to capitalize certain expenses to inventory or other property. See Pub. 538 for more details. Exception for creative property. If you are a freelance artist, author, or photographer, you may be exempt from the capitalization rules. However, your personal efforts must have created (or reasonably be expected to create) the property. This exception does not apply to any expense related to printing, photographic plates, motion picture films, videotapes, or similar items. These expenses are subject to the capitalization rules. For details, see Uniform Capitalization Rules in Pub. 538.
+Line 9
+You can deduct the actual expenses of operating your car or truck or take the standard mileage rate. This is true even if you used your vehicle for hire (such as a taxicab). You must use actual expenses if you used five or more vehicles simultaneously in your business (such as in fleet operations). You can’t use actual expenses for a leased vehicle if you previously used the standard mileage rate for that vehicle.
+You can take the standard mileage rate for 2025 only if you:
+• Owned the vehicle and used the standard mileage rate for the
+first year you placed the vehicle in service, or • Leased the vehicle and are using the standard mileage rate for the entire lease period.
+If you take the standard mileage rate:
+• Multiply the number of business miles driven by 0.70. For
+example, 1,250 business miles driven × 0.70 = $875.00; • Add to this amount your parking fees and tolls; and • Enter the total on line 9. Do not deduct depreciation, rent or lease payments, or your actual operating expenses.
+If you use your vehicle for both business and personal purposes and you claimed a deduction in 2025 on Schedule 1-A (Form 1040) for the vehicle loan interest allocable to your personal use, then you can’t claim a deduction for that same interest on Schedule C. See Schedule 1-A (Form 1040) and its instructions for more information.
+!
+CAUTION
+If you deduct actual expenses:
+6
+
+
+===== i1040sc (2025) page 7 of 19, in reading order =====
+• Include on line 9 the business portion of expenses for gasoline, oil, repairs, insurance, license plates, etc.; and • Show depreciation on line 13 and rent or lease payments on line 20a.
+For details, see chapter 4 of Pub. 463.
+If you use your vehicle for both business and personal purposes and you claimed a deduction in 2025 on Schedule 1-A (Form 1040) for the vehicle loan interest allocable to your personal use, then you can’t claim a deduction for that same interest on Schedule C. See Schedule 1-A (Form 1040) and its instructions for more information.
+!
+CAUTION
+Information on your vehicle. If you claim any car and truck expenses, you must provide certain information on the use of your vehicle by completing one of the following. 1. Complete Schedule C, Part IV, if (a) you are claiming the standard mileage rate, you lease your vehicle, or your vehicle is fully depreciated; and (b) you are not required to file Form 4562 for any other reason. If you used more than one vehicle during the year, attach a statement with the information requested in Schedule C, Part IV, for each additional vehicle. 2. Complete Form 4562, Part V, if you are claiming depreciation on your vehicle or you are required to file Form 4562 for any other reason (see Line 13, later).
+Line 10
+Enter the total commissions and fees for the tax year. Do not include commissions or fees that are capitalized or deducted elsewhere on your return.
+You must file Form 1099-NEC to report certain commissions and fees of $600 or more during the year. See the Instructions for Forms 1099-MISC and 1099-NEC for details.
+Sales of property. Generally, commissions and other fees paid to facilitate the sale of property must be capitalized. However, if you are a dealer in property, enter on line 10 the commissions and fees you paid to facilitate the sale of that property.
+Note: A dealer in property is a person who regularly sells property in the ordinary course of their trade or business.
+For more information on the capitalization of commissions and fees, see the examples under Regulations section 1.263(a)-1(e)(3).
+Line 11
+Enter the total cost of contract labor for the tax year. Contract labor includes payments to persons you do not treat as employees (for example, independent contractors) for services performed for your trade or business. Do not include contract labor deducted elsewhere on your return, such as contract labor includible on line 17, 21, 26, or 37. Also, do not include salaries and wages paid to your employees; instead, see Line 26, later.
+You must file Form 1099-NEC to report contract labor payments of $600 or more during the year. See the Instructions for Forms 1099-MISC and 1099-NEC for details.
+Line 12
+Enter your deduction for depletion on this line. If you have timber depletion, attach Form T (Timber). See chapter 7 of Pub. 225 for additional details.
+Depletion is generally an item of tax preference under the Alternative Minimum Tax (AMT). See section 57.
+!
+CAUTION
+Line 13
+Depreciation and section 179 expense deduction. Depreciation is the annual deduction allowed to recover the cost or other basis of business or investment property having a useful life substantially beyond the tax year. You can also depreciate improvements made to leased business property. However, stock in trade, inventories, and land are not depreciable. Depreciation starts when you first use the property in your business or for the production of income. It ends when you take the property out of service, deduct all your depreciable cost or other basis, or no longer use the property in your business or for the production of income. You can also elect under section 179 to expense part or all of the cost of certain property you bought in 2025 for use in your business. See the Instructions for Form 4562 and Pub. 946 to figure the amount to enter on line 13.
+When to attach Form 4562. You must complete and attach Form 4562 only if you are claiming: • Depreciation on property placed in service during 2025; • Depreciation on listed property (defined later), regardless of the date it was placed in service; or • A section 179 expense deduction. If you acquired depreciable property for the first time in 2025, see Pub. 946.
+Listed property. Listed property generally includes, but is not limited to: • Passenger automobiles weighing 6,000 pounds or less; • Any other property used for transportation if the nature of the property lends itself to personal use, such as motorcycles, pickup trucks, etc.; and • Any property used for entertainment or recreational purposes (such as photographic, phonographic, communication, and video recording equipment). Exception. Listed property does not include photographic, phonographic, communication, or video equipment used exclusively in your trade or business or at your regular business establishment. For purposes of this exception, a portion of your home is treated as a regular business establishment only if that portion meets the requirements under section 280A(c)(1) for deducting expenses for the business use of your home. Recapture. See Line 6, earlier, if the business use percentage of any listed property dropped to 50% or less in 2025.
+Line 14
+Deduct contributions to employee benefit programs that are not an incidental part of a pension or profit-sharing plan included on line 19. Examples are accident and health plans, group-term life insurance, and dependent care assistance programs. If you made contributions on your behalf as a self-employed person to a dependent care assistance program, complete Form 2441, Parts I and III, to figure your deductible contributions to that program.
+You cannot deduct contributions you made on your behalf as a self-employed person for group-term life insurance.
+Do not include on line 14 any contributions you made on your behalf as a self-employed person to an accident and health plan. However, you may be able to deduct on Schedule 1 (Form 1040), line 17, the amount you paid for health insurance on behalf of yourself, your spouse, and dependents, even if you do not itemize your deductions. See the instructions for line 17, Schedule 1, contained within the Instructions for Form 1040.
+You must reduce your line 14 deduction by the amount of any credit for small employer health insurance premiums determined on Form 8941. See Form 8941 and its instructions to determine which expenses are eligible for the credit.
+7
+
+
+===== i1040sc (2025) page 8 of 19, in reading order =====
+Line 15
+Deduct premiums paid for business insurance on line 15. Deduct on line 14 amounts paid for employee accident and health insurance. Do not deduct amounts credited to a reserve for self-insurance or premiums paid for a policy that pays for your lost earnings due to sickness or disability. For details, see Pub. 334, chapter 8.
+Lines 16a and 16b
+Interest allocation rules. The tax treatment of interest expense differs depending on its type. For example, home mortgage interest and investment interest are treated differently. “Interest allocation” rules require you to allocate (classify) your interest expense so it is deducted (or capitalized) on the correct line of your return and receives the right tax treatment. These rules could affect how much interest you are allowed to deduct on Schedule C. Generally, you allocate interest expense by tracing how the proceeds of the loan were used. See chapter 4 of Pub. 225, generally, for details.
+If you use your vehicle for both business and personal purposes and you claimed a deduction in 2025 on Schedule 1-A (Form 1040) for the vehicle loan interest allocable to your personal use, then you can’t claim a deduction for that same interest on Schedule C. See Schedule 1-A (Form 1040) and its instructions for more information.
+!
+CAUTION
+Limitation on business interest. You must file Form 8990 to deduct any interest expenses of this trade or business unless you are a small business taxpayer (defined under Part III) or meet one of the other filing exceptions listed in the Instructions for Form 8990. If you must file Form 8990, figure the limit on your business interest expenses on Form 8990 before completing lines 16a and 16b. Follow the instructions under How to report, later, but report the reduced interest on lines 16a and 16b. The interest you can’t deduct this year will carry forward to next year on Form 8990. If you are a small business taxpayer or meet one of the other filing exceptions for Form 8990, follow the instructions under How to report, later, and report all of your deductible interest on lines 16a and 16b.
+How to report. If you have a mortgage on real property used in your business, enter on line 16a the interest you paid for 2025 to banks or other financial institutions for which you received a Form 1098 (or similar statement). If you did not receive a Form 1098, enter the interest on line 16b. If you paid more mortgage interest than is shown on Form 1098, include the amount on line 16a. Attach a statement to your return explaining the difference and enter “See attached” in the margin next to line 16a. Don’t include mortgage interest that must be capitalized, for example, added to basis. See Pub. 551, under Uniform Capitalization Rules, for details.
+The Tax Cuts and Jobs Act, section 11043, limited the deduction for mortgage interest paid on home equity loans and lines of credit. See section 163(h)(3)(F).
+!
+CAUTION
+If you and at least one other person (other than your spouse if you file a joint return) were liable for and paid interest on the mortgage and the other person received the Form 1098, include your share of the interest on line 16b. Attach a statement to your return showing the name and address of the person who received the Form 1098. In the margin next to line 16b, enter “See attached.”
+If you paid interest in 2025 that also applies to future years, deduct only the part that applies to 2025.
+Line 17
+Include on this line fees charged by accountants and attorneys that are ordinary and necessary expenses directly related to operating your business.
+Include fees for tax advice related to your business and for preparation of the tax forms related to your business. Also, include expenses incurred in resolving asserted tax deficiencies related to your business.
+For more information, see Pub. 334.
+Line 18
+Include on this line your expenses for office supplies and postage.
+Line 19
+Enter your deduction for the contributions you made for the benefit of your employees to a pension, profit-sharing, or annuity plan (including SEP, SIMPLE, and SARSEP plans described in Pub. 560). If the plan included you as a self-employed person, enter the contributions made as an employer on your behalf on Schedule 1 (Form 1040), line 16, not on Schedule C.
+This deduction may be subject to limitations. For more information on potential limitations, see Pub. 560.
+In most cases, you must file the applicable form listed below if you maintain a pension, profit-sharing, or other funded-deferred compensation plan. The filing requirement is not affected by whether or not the plan qualified under the Internal Revenue Code, or whether or not you claim a deduction for the current tax year. There is a penalty for failure to timely file these forms.
+Form 5500-EZ. File this form if you have a one-participant retirement plan that meets certain requirements. A one-participant plan is a plan that covers only you (or you and your spouse).
+Form 5500-SF. File this form electronically with the Department of Labor (at efast.dol.gov) if you have a small plan (fewer than 100 participants in most cases) that meets certain requirements.
+Form 5500. File this form electronically with the Department of Labor (at efast.dol.gov) for a plan that does not meet the requirements for filing Form 5500-EZ or Form 5500-SF. For details, see Pub. 560.
+Lines 20a and 20b
+If you rented or leased vehicles, machinery, or equipment, enter on line 20a the business portion of your rental cost. But if you leased a vehicle for a term of 30 days or more, you may have to reduce your deduction by the inclusion amount. See Leasing a Car in chapter 4 of Pub. 463 to figure this amount.
+Enter on line 20b amounts paid to rent or lease other property, such as office space in a building.
+Line 21
+Deduct the cost of incidental repairs and maintenance that do not add to the property’s value or appreciably prolong its life. Do not deduct the value of your own labor. Do not deduct amounts spent to restore or replace property; they must be capitalized.
+Line 22
+In most cases, you can deduct the cost of materials and supplies only to the extent you actually consumed and used them in your
+8
+
+
+===== i1040sc (2025) page 15 of 19, in reading order =====
+financing borrowed by you in connection with holding real property. See the Instructions for Form 6198 and Pub. 925. • Cash, property, or borrowed amounts used in the business (or contributed to the business or used to acquire the business) that are protected against loss by a guarantee, stop-loss agreement, or other similar arrangement (excluding casualty insurance and insurance against tort liability). • Amounts borrowed for use in the business from a person who has an interest in the business other than as a creditor or who is related under section 465(b)(3)(C) to a person (other than you) having such an interest.
+Figuring your loss. Before determining your loss, check box 32a or 32b to indicate whether the loss from your business activity is limited by the at-risk rules. Follow the instructions next that apply to your box 32 activity.
+Note: Line 32 doesn’t apply to filers of Form 1040-SS.
+All investment is at risk. If all amounts are at risk in this business, check box 32a. If you answered “Yes” on line G, your loss will not be reduced by the at-risk rules or the passive activity loss rules. See Line 31, earlier, for how to report your loss. If you answered “No” on line G, you may need to complete Form 8582 to figure your loss to enter on line 31. See the Instructions for Form 8582 for details.
+Some investment is not at risk. If some investment is not at risk, check box 32b; the at-risk rules apply to your loss. Be sure to attach Form 6198 to your return. If you answered "Yes" on line G, complete Form 6198 to figure the loss to enter on line 31. The passive activity loss rules do not apply. See Line 31, earlier, for how to report your loss. If you answered "No" on line G, the passive activity loss rules may apply. First, complete Form 6198 to figure the amount of your profit or (loss) for the at-risk activity, which may include amounts reported on other forms and schedules, and the at-risk amount for the activity. Follow the Instructions for Form 6198 to determine how much of your Schedule C loss will be allowed. After you figure the amount of your loss that is allowed under the at-risk rules, you may need to complete Form 8582 to figure the passive activity loss to enter on line 31. See the Instructions for Form 8582 for details.
+If you checked box 32b because some investment is not at risk and you do not attach Form 6198, the processing of your return may be delayed.
+!
+CAUTION
+At-risk loss deduction. Any loss from this business not allowed for 2025 only because of the at-risk rules is treated as a deduction allocable to the business in 2026.
+More information. For details, see the Instructions for Form 6198 and Pub. 925.
+Part III. Cost of Goods Sold
+In most cases, if you engaged in a trade or business in which the production, purchase, or sale of merchandise was an income-producing factor, you must take inventories into account at the beginning and end of your tax year.
+Exception for small business taxpayers. If you are a small business taxpayer, you can choose not to keep an inventory, but you must still use a method of accounting for inventory that clearly reflects income. If you choose not to keep an inventory, you won’t be treated as failing to clearly reflect income if your method of accounting for inventory treats inventory as nonincidental material or supplies or conforms to your financial accounting treatment of inventories. If, however, you choose to keep an inventory, you must generally value the inventory each
+year to determine your cost of goods sold in Part III of Schedule C. Small business taxpayer. You qualify as a small business taxpayer if you (a) have average annual gross receipts of $31 million or less for the 3 prior tax years (indexed for inflation), and (b) are not a tax shelter (as defined in section 448(d)(3)). If your business has not been in existence for all of the 3-tax-year period used in figuring average gross receipts, base your average on the period it has existed, and if your business has a predecessor entity, include the gross receipts of the predecessor entity from the 3-tax-year period when figuring average gross receipts. If your business (or predecessor entity) had short tax years for any of the 3-tax-year period, annualize your business’s gross receipts for the short tax years that are part of the 3-tax-year period. See Pub. 538 for more information. Treating inventory as nonincidental material or supplies. If you account for inventories as materials and supplies that are not incidental, you deduct the amounts paid to acquire or produce the inventoriable items (treated as materials and supplies) in the year in which they are first used or consumed in your operations. Financial accounting treatment of inventories. Your financial accounting treatment of inventories is determined with regard to the method of accounting you use in your applicable financial statement (as defined in section 451(b)(3)) or, if you don’t have an applicable financial statement, with regard to the method of accounting you use in your books and records that have been prepared in accordance with your accounting procedures. More information. For more information about this exception for small businesses using this method of accounting for inventoriable items, see Pub. 538. Changing your method of accounting for inventory. If you want to change your method of accounting for inventory, file Form 3115. For details, see Line F, earlier.
+Certain direct and indirect expenses may have to be capitalized or included in inventory. See Part II, earlier. See Pub. 538 for additional information.
+!
+CAUTION
+Line 33
+Your inventories can be valued at cost, the lower of cost or market, or any other method approved by the IRS.
+Line 33 doesn’t apply to filers of Form 1040-SS.
+Line 35
+If you are changing your method of accounting beginning with 2025, refigure last year’s closing inventory using your new method of accounting and enter the result on line 35. If there is a difference between last year’s closing inventory and the refigured amount, attach an explanation and take it into account when figuring your section 481(a) adjustment. For details, see the example under Line F, earlier.
+Part IV. Information on Your Vehicle
+Line 44b
+In most cases, commuting is travel between your home and a work location. If you converted your vehicle during the year from personal to business use (or vice versa), enter your commuting miles only for the period you drove your vehicle for business.
+Travel that meets any of the following conditions isn’t commuting; it is considered deductible business travel.
+15
+
+
+===== f1040sc (2025; created 2025-04-03) page 1 of 2, as laid out =====
+SCHEDULE C                                               Profit or Loss From Business                                                                         OMB No. 1545-0074
+(Form 1040)
+Department of the Treasury
+                                                                      (Sole Proprietorship)
+                                Attach to Form 1040, 1040-SR, 1040-SS, 1040-NR, or 1041; partnerships must generally file Form 1065.                              2025
+                                                                                                                                                              Attachment
+Internal Revenue Service                    Go to www.irs.gov/ScheduleC for instructions and the latest information.                                          Sequence No. 09
+Name of proprietor                                                                                                                      Social security number (SSN)
+
+
+A         Principal business or profession, including product or service (see instructions)                                             B Enter code from instructions
+
+C         Business name. If no separate business name, leave blank.                                                                     D Employer ID number (EIN) (see instr.)
+
+
+E         Business address (including suite or room no.)
+          City, town or post office, state, and ZIP code
+F         Accounting method:       (1)       Cash     (2)      Accrual     (3)     Other (specify)
+G         Did you “materially participate” in the operation of this business during 2025? If “No,” see instructions for limit on losses                       .     Yes         No
+H         If you started or acquired this business during 2025, check here . . . . . . . . . . .                                .   .    .       .   .    .   .
+I         Did you make any payments in 2025 that would require you to file Form(s) 1099? See instructions .                     .   .    .       .   .    .   .     Yes         No
+J         If “Yes,” did you or will you file required Form(s) 1099? . . . . . . . . . . . . . .                                 .   .    .       .   .    .   .     Yes         No
+    Part I      Income
+     1    Gross receipts or sales. See instructions for line 1 and check the box if this income was reported to you on
+          Form W-2 and the “Statutory employee” box on that form was checked . . . . . . . . .                                               1
+     2    Returns and allowances . . . . . . . . . . . . . . . . . . . . . . . . .                                                           2
+     3    Subtract line 2 from line 1 . . . . . . . . . . . . . . . . . . . . . . . .                                                        3
+     4    Cost of goods sold (from line 42) . . . . . . . . . . . . . . . . . . . . . .                                                      4
+     5    Gross profit. Subtract line 4 from line 3 . . . . . . . . . . . . . . . . .                                       .   .   .        5
+     6    Other income, including federal and state gasoline or fuel tax credit or refund (see instructions) .              .   .   .        6
+     7    Gross income. Add lines 5 and 6 . . . . . . . . . . . . . . . . . . .                                             .   .   .        7
+ Part II        Expenses. Enter expenses for business use of your home only on line 30.
+     8    Advertising .     .    .   .   .     8                                   18       Office expense (see instructions) .              18
+     9    Car and truck expenses                                                   19       Pension and profit-sharing plans .               19
+          (see instructions) . . .            9                                    20       Rent or lease (see instructions):
+    10    Commissions and fees .              10                                        a   Vehicles, machinery, and equipment            20a
+    11    Contract labor (see instructions)   11                                        b   Other business property . . .                 20b
+    12    Depletion . . . . .                 12                                   21       Repairs and maintenance . . .                    21
+    13    Depreciation and section 179                                             22       Supplies (not included in Part III) .            22
+          expense      deduction   (not
+          included in Part III) (see                                               23       Taxes and licenses . . . . .                     23
+          instructions)   . . . .             13                                   24       Travel and meals:
+    14    Employee benefit programs                                                     a   Travel . . . . . . . . .                      24a
+          (other than on line 19)     .       14                                        b   Deductible meals (see instructions)           24b
+    15    Insurance (other than health)       15                                   25       Utilities . . . . . . . .                        25
+    16    Interest (see instructions):                                             26       Wages (less employment credits)                  26
+      a   Mortgage (paid to banks, etc.)  16a                            27a Energy efficient commercial bldgs
+      b   Other . . . . . .               16b                                  deduction (attach Form 7205) . .                           27a
+    17    Legal and professional services  17                              b Other expenses (from line 48) . .                            27b
+    28    Total expenses before expenses for business use of home. Add lines 8 through 27b . . . . . . .                                   28
+    29    Tentative profit or (loss). Subtract line 28 from line 7 .   .   .   .   .    .   .   .   .   .   .   .   .   .   .   .   .        29
+    30    Expenses for business use of your home. Do not report these expenses elsewhere. Attach Form 8829
+          unless using the simplified method. See instructions.
+          Simplified method filers only: Enter the total square footage of (a) your home:
+          and (b) the part of your home used for business:                                                  . Use the Simplified
+          Method Worksheet in the instructions to figure the amount to enter on line 30             .   .    . . . . . . .                   30
+
+
+
+
+                                                                                                                                }
+    31    Net profit or (loss). Subtract line 30 from line 29.
+          • If a profit, enter on both Schedule 1 (Form 1040), line 3, and on Schedule SE, line 2. (If you
+          checked the box on line 1, see instructions.) Estates and trusts, enter on Form 1041, line 3.                                      31
+          • If a loss, you must go to line 32.
+
+
+
+
+                                                                                                                                }
+    32    If you have a loss, check the box that describes your investment in this activity. See instructions.
+
+          • If you checked 32a, enter the loss on both Schedule 1 (Form 1040), line 3, and on Schedule
+          SE, line 2. (If you checked the box on line 1, see the line 31 instructions.) Estates and trusts, enter on                      32a            All investment is at risk.
+          Form 1041, line 3.                                                                                                              32b            Some investment is not
+          • If you checked 32b, you must attach Form 6198. Your loss may be limited.                                                                     at risk.
+For Paperwork Reduction Act Notice, see the separate instructions.                              Cat. No. 11334P                 Schedule C (Form 1040) 2025 Created 4/3/25
+
+
+===== f1040sc (2025; created 2025-04-03) page 2 of 2, as laid out =====
+Schedule C (Form 1040) 2025                                                                                                                                                         Page 2
+Part III        Cost of Goods Sold (see instructions)
+
+ 33       Method(s) used to
+          value closing inventory:            a           Cost             b           Lower of cost or market              c           Other (attach explanation)
+ 34       Was there any change in determining quantities, costs, or valuations between opening and closing inventory?
+          If “Yes,” attach explanation . . . . . . . . . . . . . . . . . . . . . . . . .                                                                    .       Yes             No
+
+
+ 35       Inventory at beginning of year. If different from last year’s closing inventory, attach explanation .                            .   .       35
+
+
+ 36       Purchases less cost of items withdrawn for personal use                       .   .   .   .   .   .   .   .   .   .   .   .      .   .       36
+
+
+ 37       Cost of labor. Do not include any amounts paid to yourself .                      .   .   .   .   .   .   .   .   .   .   .      .   .       37
+
+ 38       Materials and supplies      .   .       .   .   .    .   .   .       .   .    .   .   .   .   .   .   .   .   .   .   .   .      .   .       38
+
+
+ 39       Other costs .   .   .   .   .   .       .   .   .    .   .   .       .   .    .   .   .   .   .   .   .   .   .   .   .   .      .   .       39
+
+
+ 40       Add lines 35 through 39 .       .       .   .   .    .   .   .       .   .    .   .   .   .   .   .   .   .   .   .   .   .      .   .       40
+
+ 41       Inventory at end of year .      .       .   .   .    .   .   .       .   .    .   .   .   .   .   .   .   .   .   .   .   .      .   .       41
+
+
+ 42       Cost of goods sold. Subtract line 41 from line 40. Enter the result here and on line 4 .                          .   .   .      .   .       42
+Part IV         Information on Your Vehicle. Complete this part only if you are claiming car or truck expenses on line 9 and
+                are not required to file Form 4562 for this business. See the instructions for line 13 to find out if you must file
+                Form 4562.
+
+ 43       When did you place your vehicle in service for business purposes? (month/day/year)                                        /              /
+
+ 44       Of the total number of miles you drove your vehicle during 2025, enter the number of miles you used your vehicle for:
+
+
+    a     Business                                            b Commuting (see instructions)                                                   c Other
+
+ 45       Was your vehicle available for personal use during off-duty hours?                        .   .   .   .   .   .   .   .   .      .   .   .   .    .   .     Yes           No
+
+
+ 46       Do you (or your spouse) have another vehicle available for personal use?.                         .   .   .   .   .   .   .      .   .   .   .    .   .     Yes           No
+
+
+ 47a      Do you have evidence to support your deduction?                      .   .    .   .   .   .   .   .   .   .   .   .   .   .      .   .   .   .    .   .     Yes           No
+
+
+      b   If “Yes,” is the evidence written?          .   .    .   .   .       .   .    .   .   .   .   .   .   .   .   .   .   .   .      .   .   .   .    .   .     Yes           No
+ Part V         Other Expenses. List below business expenses not included on lines 8-27a, or line 30.
+
+
+
+
+ 48       Total other expenses. Enter here and on line 27b                     .   .    .   .   .   .   .   .   .   .   .   .   .   .      .   .       48
+                                                                                                                                                                Schedule C (Form 1040) 2025
+
+
+===== i4562 (2025) page 13 of 24, in reading order =====
+Use line 20a for all property depreciated under ADS, except property that does not have a class life, residential rental and nonresidential real property, water utility property, and railroad gradings and tunnel bores. Use line 20b for property that does not have a class life. Use line 20c for residential rental property. Use line 20d for nonresidential real property. Residential rental property. The ADS recovery period for residential rental property placed in service after 2017 is 30 years. The ADS recovery period for residential rental property placed in service before January 1, 2018, is 30 years if the property is held by an electing real property trade or business (as defined in section 163(j)(7)(B)) and section 168(g)(1)(A), (B), (C), (D), or (E) did not apply to the property before January 1, 2018. Report depreciation for these assets on line 20c. For more information, see Pub. 946. Water utility property and railroad gradings and tunnel bores. These assets are 50-year property under ADS. Use line 20e for reporting water utility property and railroad grading and tunnel bores. For more information, see Pub. 946.
+Column (b)—Month and year placed in service. For residential rental property and 40-year property, enter the month and year placed in service or converted to use in a trade or business or for the production of income.
+Column (c)—Basis for depreciation (business/investment use only). See the instructions for line 19, column (c).
+Column (d)—Recovery period. On line 20a, enter the property’s class life.
+Column (e)—Convention. Under ADS, the applicable conventions are the same as those used under GDS. See the instructions for line 19, column (e).
+Column (g)—Depreciation deduction. Figure the depreciation deduction in the same manner as under GDS, except use the straight line method over the ADS recovery period and use the applicable convention.
+MACRS recapture. If you later dispose of property you depreciated using MACRS, any gain on the disposition is generally recaptured (included in income) as ordinary income up to the amount of the depreciation previously allowed or allowable for the property. Depreciation, for this purpose, includes any of the following amounts taken during the 2025 tax year. • Any section 179 expense deduction claimed on the property. • Any special depreciation allowance available for the property (unless you elected not to claim it). • Any deduction under section 179B for capital costs incurred in complying with Environmental Protection Agency sulfur regulations. There is no recapture for residential rental and nonresidential real property, unless that property is qualified property for which you claimed a special depreciation allowance (discussed earlier). For more information on depreciation recapture, see Pub. 946.
+Part IV. Summary
+Line 22
+A partnership or S corporation does not include any section 179 expense deduction (line 12) on this line. Instead, any section 179 expense deduction is passed through separately
+to the partners and shareholders on the appropriate line of their Schedules K-1.
+Lines 23a and 23b
+If you are subject to the uniform capitalization rules of section 263A, enter the increase in basis from costs you must capitalize. Complete lines 23a and 23b for assets shown in Part III that you have placed in service during the current tax year and have costs capitalized under section 263A. For a detailed discussion of who is subject to these rules, which costs must be capitalized, and allocation of costs among activities, see Regulations section 1.263A-1.
+Line 23a. If you are subject to the uniform capitalization rules specifically for interest costs under section 263A(f), enter the increase in basis from interest costs you must capitalize. For a detailed discussion on interest capitalization rules, see Regulation sections 1.263A-8 through 1.263A-12.
+Line 23b. If you are subject to the uniform capitalization rules specifically for interest costs under section 263A(f), enter the increase in basis from costs you must capitalize other than interest costs under section 263A(f). See Regulations section 1.263A-1. Also, see line 23a above.
+Part V. Listed Property
+If you claim the standard mileage rate, actual vehicle expenses (including depreciation), or depreciation on other listed property, you must provide the information requested in Part V, regardless of the tax year the property was placed in service. However, if you file Form 2106, report this information on that form and not in Part V. Also, if you file Schedule C (Form 1040) and are claiming the standard mileage rate or actual vehicle expenses (except depreciation), and you are not required to file Form 4562 for any other reason, report vehicle information in Part IV of Schedule C and not on Form 4562.
+Section A
+Caution: The section 179 expense deduction should be computed before calculating any special depreciation allowance and/or regular depreciation deduction. See the instructions for line 26, column (i). Listed property used 50% or less in a qualified business use (as defined in the instructions for lines 26 and 27 below) does not qualify for the section 179 expense deduction or special depreciation allowance.
+Line 24c
+Indicate whether you owned, leased, or chartered an aircraft during the tax year. Check all boxes that apply. See Business aircraft, later, for information on the requirements and tests for qualified business use of business aircraft.
+Line 25
+If you placed in service certain qualified listed property during the tax year, you may be able to deduct the special depreciation allowance. This property includes certain qualified property acquired after January 19, 2025, and certain qualified property acquired after September 27, 2017, and before January 20, 2025. See the instructions for line 14 for the definition of qualified property and how to figure the deduction. This special depreciation allowance is included in the overall limit on depreciation and section 179 expense deduction for passenger automobiles. See the tables for limitations on passenger vehicles and trucks and vans, later.
+13
+Instructions for Form 4562 (2025)
+
+
+===== i4562 (2025) page 14 of 24, in reading order =====
+Enter on line 25 your total special depreciation allowance for all qualified listed property.
+Lines 26 and 27
+Use line 26 to figure depreciation for property used more than 50% in a qualified business use. Use line 27 to figure the depreciation for property used 50% or less in a qualified business use. Also, see Limits for passenger automobiles, later.
+Caution: If you acquired the property through a trade-in, special rules apply for determining the basis, recovery period, depreciation method, and convention. For more details, see Property acquired in a like-kind exchange or involuntary conversion, earlier. Also, see Regulations section 1.168(i)-6(d)(3).
+Qualified business use. To determine whether to use line 26 or line 27 to report your listed property, you must first determine the percentage of qualified business use for each property. Generally, a qualified business use is any use in your trade or business. However, it does not include any of the following. • Investment use. • Leasing the property to a 5% owner or related person if the value related to such usage is not reported as income to the individual. • The use of the property as compensation for services performed by a 5% owner or related person. • The use of the property as compensation for services performed by any person (who is not a 5% owner or related person), unless an amount is included in that person’s income for the use of the property and, if required, income tax was withheld on that amount. • The use of property that is determined to be non-deductible under section 274.
+Excluding these uses above from the numerator, determine your percentage of qualified business use similar to the method used to figure the business/investment use percentage in column (c). Your percentage of qualified business use may be smaller than the business/investment use percentage.
+For more information, including the definition of a 5% owner and related person and exceptions, see Pub. 946. Business aircraft. In determining the qualified business use related to business aircraft two tests must be met to claim an accelerated depreciation method, including the special depreciation allowance. To claim accelerated depreciation on business aircraft you must meet the 50% test under section 280F(b) and the 25% test under section 280F(d)(6)(C)(ii). Failure to meet these tests disqualifies the aircraft from claiming accelerated depreciation, including the special depreciation allowance. Qualified business use for an aircraft is computed using each passenger on every flight leg. You must also maintain contemporaneous records to substantiate the following. • The amount of the aircraft expense, • Time and place of travel, • Business purpose of the travel, and • Business relationship of each individual using the aircraft. See Pub. 946. Also, see sections 280F(b) and 280F(d)(6) (C)(ii).
+Listed property recapture. If you used listed property more than 50% in a qualified business use in the year you placed the property in service, and used it 50% or less in a later year, you may have to include as income part of the depreciation,
+including the special depreciation allowance, deducted in prior years. Use Form 4797, Sales of Business Property, to figure the recapture amount.
+Column (a)—Type of property. List on a property-by-property basis all your listed property in the following order. 1. Automobiles and other vehicles. 2. Other listed property (computers and peripheral equipment placed in service before 2018, etc.).
+In column (a), list the makes and models of automobiles, and give a general description of other listed property. If you have more than five vehicles used 100% for business/investment purposes, you may group them by tax year. Otherwise, list each vehicle separately.
+Column (b)—Date placed in service. Enter the date the property was placed in service. If property held for personal use is converted to business/investment use, treat the property as placed in service on the date of conversion.
+Column (c)—Business/investment use percentage. Enter the percentage of business/investment use. For automobiles and other vehicles, determine this percentage by dividing the number of miles the vehicle is driven for trade or business purposes or for the production of income during the year (not to include any commuting mileage) by the total number of miles the vehicle is driven for all purposes. Treat vehicles used by employees as being used 100% for business/investment purposes if the value of personal use is included in the employees’ gross income, or the employees reimburse the employer for the personal use. For more information, see Pub. 463. For other listed property (such as computers placed in service before 2018 or video equipment), allocate the use based on the most appropriate unit of time the property is actually used (rather than merely being available for use). If during the tax year you convert property used solely for personal purposes to business/investment use (or vice versa), figure the percentage of business/investment use only for the number of months you use the property in your business or for the production of income. Multiply that percentage by the number of months you use the property in your business or for the production of income, and divide the result by 12.
+Column (d)—Cost or other basis. Enter the property’s actual cost (including sales tax) or other basis (unadjusted for prior years’ depreciation). If you traded in old property, see Property acquired in a like-kind exchange or involuntary conversion, earlier. For a vehicle, reduce your basis by any qualified electric vehicle credit you claimed for property placed in service before January 1, 2007, or by any alternative motor vehicle credit allowed. If you converted the property from personal use to business/investment use, your basis for depreciation is the smaller of the property’s adjusted basis or its fair market value on the date of conversion.
+Column (e)—Basis for depreciation (business/investment use only). Multiply column (d) by the percentage in column (c). From that result, subtract any section 179 expense deduction, any special depreciation allowance, any credit for employer-provided childcare facilities and services, and half of any investment credit taken before 1986 (unless
+14
+Instructions for Form 4562 (2025)
+
+
+===== i4562 (2025) page 15 of 24, in reading order =====
+you claimed the reduced credit). For automobiles and other listed property placed in service after 1985 (that is, transition property), reduce the depreciable basis by the entire investment credit.
+Column (f)—Recovery period. Enter the recovery period. For property placed in service after 1986 and used more than 50% in a qualified business use, use the table in the instructions for line 19, column (d). For property placed in service after 1986 and used 50% or less in a qualified business use, depreciate the property using the straight line method over its ADS recovery period. The ADS recovery period is 5 years for automobiles and computers.
+Column (g)—Method/convention. Enter the method and convention used to figure your depreciation deduction. See the instructions for line 19, columns (e) and (f). Enter “200 DB,” “150 DB,” or “S/L” for the depreciation method, and “HY,” “MM,” or “MQ” for half-year, mid-month, or mid-quarter conventions, respectively. For property placed in service before 1987, enter “PRE” if you used the prescribed percentages under ACRS. If you elected an alternate percentage or if you are required to depreciate the property using the straight line method, enter “S/L.”
+Column (h)—Depreciation deduction. See Limits for passenger automobiles, later, before entering an amount in column (h). For property used more than 50% in a qualified business use (line 26) and placed in service after 1986, figure column (h) by following the instructions for line 19, column (g). If placed in service before 1987, multiply column (e) by the applicable percentage given in Pub. 534 for ACRS property. If the recovery period for an automobile ended before your tax year beginning in 2025, enter your unrecovered basis, if any, in column (h). For property used 50% or less in a qualified business use (line 27) and placed in service after 1986, figure column (h) by dividing the amount in column (e) by the amount in column (f). Use the same conventions as discussed in the instructions for line 19, column (e). The amount in column (h) cannot exceed the property’s unrecovered basis. If the recovery period for an automobile ended before your tax year beginning in 2025, enter your unrecovered basis, if any, in column (h). For property placed in service before 1987 that was disposed of during the year, enter zero.
+Limits for passenger automobiles. The depreciation deduction, including the section 179 expense deduction and special depreciation allowance, for passenger automobiles is limited. For any passenger automobile (including an electric passenger automobile) you list on line 26 or line 27, the total of columns (h) and (i) on line 26 or 27 and column (h) on line 25 for that automobile cannot exceed the applicable limit shown in Table 1, 2, 3, or 4. If the business/investment use percentage in column (c) for the automobile is less than 100%, you must reduce the applicable limit to an amount equal to the limit multiplied by that percentage. For example, for an automobile (including a truck or van) placed in service in 2025 (for which you elect not to claim any special depreciation allowance) that is used 60% for business/ investment, the limit is $7,320 ($12,200 x 60% (0.60)). For purposes of the limits for passenger automobiles, the following apply. • Passenger automobiles are 4-wheeled vehicles manufactured primarily for use on public roads that are rated
+at 6,000 pounds unloaded gross vehicle weight or less (for a truck or van, gross vehicle weight is substituted for unloaded gross vehicle weight). • Electric passenger automobiles are vehicles produced by an original equipment manufacturer and designed to run primarily on electricity, placed in service after August 5, 1997, and before January 1, 2007. Exception. The following vehicles are not considered passenger automobiles. • An ambulance, hearse, or combination ambulance-hearse used in your trade or business. • A vehicle used in your trade or business of transporting persons or property for compensation or hire. • Any truck or van placed in service after July 6, 2003, that is a qualified nonpersonal use vehicle. A truck or van is a qualified nonpersonal use vehicle only if it has been specially modified with the result that it is not likely to be used more than a de minimis amount for personal purposes. For example, a van that has only a front bench for seating, in which permanent shelving has been installed, that constantly carries merchandise or equipment, and that has been specially painted with advertising or the company’s name, is a vehicle not likely to be used more than a de minimis amount for personal purposes. Exception for leasehold property. The business use requirement and the limits for passenger automobiles generally do not apply to passenger automobiles leased or held by anyone regularly engaged in the business of leasing passenger automobiles. For a detailed discussion on passenger automobiles, including leased automobiles, see Pub. 463.
+Table 1—Limits for Passenger Automobiles (including trucks and vans) Acquired Before September 28, 2017, and Placed in Service Before 2020
+AND the number of tax years in which this automobile has been in service is:
+THEN the limit on your depreciation and section 179 expense deduction is:
+IF you placed your automobile in service:
+3
+$9,600
+Jan. 1–Dec. 31, 2018
+4 or more
+$5,760
+Jan. 1–Dec. 31, 2019
+3
+$9,700
+4 or more
+$5,760
+15
+Instructions for Form 4562 (2025)
+
+
+===== n-25-05 (Notice 2025-5) page 1 of 5, as laid out =====
+2025 Standard Mileage Rates
+
+
+
+
+Notice 2025-5
+
+
+SECTION 1. PURPOSE
+
+        This notice provides the optional 2025 standard mileage rates for taxpayers to
+
+use in computing the deductible costs of operating an automobile for business,
+
+charitable, medical, or moving expense purposes. This notice also provides the amount
+
+taxpayers must use in calculating reductions to basis for depreciation taken under the
+
+business standard mileage rate, and the maximum standard automobile cost that may
+
+be used in computing the allowance under a fixed and variable rate (FAVR) plan.
+
+Additionally, this notice provides the maximum fair market value (FMV) of employer-
+
+provided automobiles first made available to employees for personal use in calendar
+
+year 2025 for which employers may use the fleet-average valuation rule in § 1.61-
+
+21(d)(5)(v) or the vehicle cents-per-mile valuation rule in § 1.61-21(e). 1
+
+SECTION 2. BACKGROUND
+
+        Rev. Proc. 2019-46, 2019-49 I.R.B. 1301, provides rules for computing the
+
+deductible costs of operating an automobile for business, charitable, medical, or moving
+
+expense purposes, and for substantiating, under § 274(d) and § 1.274-5, the amount of
+
+
+
+1
+ Unless otherwise specified, all “section” or “§” references are to sections of the Internal Revenue Code
+(Code) or the Income Tax Regulations (26 CFR part 1).
+
+
+===== n-25-05 (Notice 2025-5) page 2 of 5, as laid out =====
+                                           -2-
+
+ordinary and necessary business expenses of local transportation or travel away from
+
+home. Taxpayers using the standard mileage rates must comply with Rev. Proc. 2019-
+
+46. However, a taxpayer is not required to use the substantiation methods described in
+
+Rev. Proc. 2019-46, but instead may substantiate using actual allowable expense
+
+amounts if the taxpayer maintains adequate records or other sufficient evidence.
+
+       An independent contractor conducts an annual study for the Internal Revenue
+
+Service of the fixed and variable costs of operating an automobile to determine the
+
+standard mileage rates for business, medical, and moving use reflected in this notice.
+
+The standard mileage rate for charitable use is set by § 170(i).
+
+       Longstanding regulations under § 61 provide special valuation rules for
+
+employer-provided automobiles. The amount that must be included in the employee’s
+
+income and wages for the personal use of an employer-provided automobile generally
+
+is determined by reference to the automobile’s FMV. If an employer chooses to use a
+
+special valuation rule, the special value is treated as the FMV of the benefit for income
+
+tax and employment tax purposes. Section 1.61-21(b)(4). Two such special valuation
+
+rules, the fleet-average valuation rule and the vehicle cents-per-mile valuation rule, are
+
+set forth in § 1.61-21(d)(5)(v) and § 1.61-21(e), respectively. These two special
+
+valuation rules are subject to limitations, including that they may be used only in
+
+connection with automobiles having values that do not exceed a maximum amount set
+
+forth in the regulations.
+
+SECTION 3. STANDARD MILEAGE RATES
+
+       The standard mileage rate for transportation or travel expenses for 2025 is 70
+
+cents per mile for all miles of business use (business standard mileage rate). See
+
+
+===== n-25-05 (Notice 2025-5) page 3 of 5, as laid out =====
+                                            -3-
+
+section 4 of Rev. Proc. 2019-46. However, § 11045 of Public Law 115-97, 131. Stat.
+
+2054 (December 22, 2017), commonly known as the Tax Cuts and Jobs Act (TCJA)
+
+suspends all miscellaneous itemized deductions that are subject to the two-percent of
+
+adjusted gross income floor under § 67, including unreimbursed employee travel
+
+expenses, for taxable years beginning after December 31, 2017, and before January 1,
+
+2026. Thus, the business standard mileage rate provided in this notice cannot be used
+
+to claim an itemized deduction for unreimbursed employee travel expenses during the
+
+suspension. Notwithstanding the foregoing suspension of miscellaneous itemized
+
+deductions, deductions for expenses that are deductible in determining adjusted gross
+
+income are not suspended. For example, members of a reserve component of the
+
+Armed Forces of the United States (Armed Forces), state or local government officials
+
+paid in whole or in part on a fee basis, and certain performing artists are entitled to
+
+deduct unreimbursed employee travel expenses as an adjustment to total income on
+
+line 12 of Schedule 1 of Form 1040 (2024), U.S. Individual Income Tax Return, not as
+
+an itemized deduction on Schedule A of Form 1040 (2024), and therefore may continue
+
+to use the business standard mileage rate.
+
+       The standard mileage rate is 14 cents per mile for use of an automobile in
+
+rendering gratuitous services to a charitable organization under § 170. See section 5 of
+
+Rev. Proc. 2019-46.
+
+       The standard mileage rate for 2025 is unchanged from 2024 at 21 cents per mile
+
+for use of an automobile: (1) for medical care described in § 213; or (2) as part of a
+
+move for which the expenses are deductible under § 217(g). See section 5 of Rev.
+
+Proc. 2019-46. Section 11049 of the TCJA suspends the deduction for moving
+
+
+===== n-25-05 (Notice 2025-5) page 4 of 5, as laid out =====
+                                            -4-
+
+expenses for taxable years beginning after December 31, 2017, and before January 1,
+
+2026. However, the suspension does not apply to members of the Armed Forces on
+
+active duty who move pursuant to a military order and incident to a permanent change
+
+of station. Thus, except for taxpayers to whom § 217(g) applies, the standard mileage
+
+rate provided in this notice is not applicable for the use of an automobile as part of a
+
+move occurring during the suspension.
+
+SECTION 4. BASIS REDUCTION AMOUNT
+
+       For automobiles a taxpayer uses for business purposes, the portion of the
+
+business standard mileage rate treated as depreciation is 26 cents per mile for 2021, 26
+
+cents per mile for 2022, 28 cents per mile for 2023, and 30 cents per mile for 2024, and
+
+33 cents per mile for 2025. See section 4.04 of Rev. Proc. 2019-46.
+
+SECTION 5. MAXIMUM STANDARD AUTOMOBILE COST
+
+       For purposes of computing the allowance under a FAVR plan, the standard
+
+automobile cost may not exceed $61,200 for automobiles (including trucks and vans).
+
+See section 6.02(6) of Rev. Proc. 2019-46.
+
+SECTION 6. MAXIMUM VALUE OF EMPLOYER-PROVIDED AUTOMOBILES
+
+       For purposes of the fleet-average valuation rule in § 1.61-21(d)(5)(v) and the
+
+vehicle cents-per-mile valuation rule in § 1.61-21(e), the maximum FMV of automobiles
+
+(including trucks and vans) first made available to employees in calendar year 2025 is
+
+$61,200.
+
+SECTION 7. EFFECTIVE DATE
+
+       This notice is effective for: (1) deductible transportation expenses paid or
+
+incurred on or after January 1, 2025; (2) mileage allowances or reimbursements paid to
+
+
+===== n-25-05 (Notice 2025-5) page 5 of 5, as laid out =====
+                                            -5-
+
+a charitable volunteer or a member of the Armed Forces to whom § 217(g) applies: (a)
+
+on or after January 1, 2025, and (b) for transportation expenses the charitable volunteer
+
+or such member of the Armed Forces pays or incurs on or after January 1, 2025; and
+
+(3) for purposes of the maximum FMV of employer-provided automobiles for which
+
+employers may use the fleet-average valuation rule in § 1.61-21(d)(5)(v) or the vehicle
+
+cents-per-mile rule in § 1.61-21(e), automobiles first made available to employees for
+
+personal use on or after January 1, 2025.
+
+SECTION 8. EFFECT ON OTHER DOCUMENTS
+
+      Notice 2024-08 is superseded.
+
+DRAFTING INFORMATION
+
+      The principal author of this notice is Christian Lagorio of the Office of Associate
+
+Chief Counsel (Income Tax and Accounting). For further information on this notice
+
+regarding the use of an employee-provided automobile, contact Mr. Lagorio at (202)
+
+317-7005 (not a toll-free number). For further information on this notice regarding the
+
+use of an employer-provided automobile, contact Stephanie Caden of the Office of
+
+Associate Chief Counsel (Employee Benefits, Exempt Organizations, and Employment
+
+Taxes), at (202) 317-4774 (not a toll-free number).
+
+
+===== p946 (For use in preparing 2025 returns) page 37 of 113, in reading order =====
+Using the MACRS Percentage Tables
+To help you figure your deduction under MACRS, the IRS has established percentage tables that incorporate the applicable convention and depreciation method. These percentage tables are in Appendix A near the end of this publication.
+Which table to use. Appendix A contains the MACRS Percentage Table Guide, which is designed to help you locate the correct percentage table to use for depreciating your property. The percentage tables immediately follow the guide.
+Rules Covering the Use of the Tables
+The following rules cover the use of the percentage tables.
+1. You must apply the rates in the percentage tables to your property’s unadjusted basis.
+2. You cannot use the percentage tables for a short tax year. See Figuring the Deduction for a Short Tax Year, later, for information on the short tax year rules.
+3. Once you start using the percentage tables for any item of property, you must generally continue to use them for the entire recovery period of the property.
+4. You must stop using the tables if you adjust the basis of the property for any reason other than:
+a. Depreciation allowed or allowable, or
+b. An addition or improvement to that property that is depreciated as a separate item of property.
+Basis adjustments other than those made due to the items listed in (4) include an increase in basis for the recapture of a clean-fuel deduction or credit and a reduction in basis for a casualty loss.
+Basis adjustment due to recapture of clean-fuel vehicle deduction or credit. If you increase the basis of your property because of the recapture of part or all of a deduction for clean-fuel vehicles or the credit for clean-fuel vehicle refueling property placed in service before January 1, 2006, you cannot continue to use the percentage tables. For the year of the adjustment and the remaining recovery period, you must figure the depreciation deduction yourself using the property’s adjusted basis at the end of the year. See Figuring the Deduction Without Using the Tables, later.
+Basis adjustment due to casualty loss. If you reduce the basis of your property because of a casualty, you cannot continue to use the percentage tables. For the year of the adjustment and the remaining recovery period, you must figure the depreciation yourself using the property’s adjusted basis at the end of the year. See Figuring the Deduction Without Using the Tables, later.
+Example. On October 26, 2024, Sandra and Frank Elm, calendar year taxpayers, bought and placed in service in their business a new item of 7-year property. It cost $39,000 and they elected a section 179 deduction of
+$24,000. They also made an election under section 168(k) (7) not to deduct the special depreciation allowance for 7-year property placed in service in 2024. Their unadjusted basis after the section 179 deduction was $15,000 ($39,000 – $24,000). They figured their MACRS depreciation deduction using the percentage tables. For 2024, their MACRS depreciation deduction was $536. In July 2025, the property was vandalized and they had a deductible casualty loss of $3,000. Sandra and Frank must adjust the property’s basis for the casualty loss, so they can no longer use the percentage tables. Their adjusted basis at the end of 2025, before figuring their 2025 depreciation, is $11,464. They figure that amount by subtracting the 2024 MACRS depreciation of $536 and the casualty loss of $3,000 from the unadjusted basis of $15,000. They must now figure their depreciation for 2025 without using the percentage tables.
+Figuring the Unadjusted Basis of Your Property
+You must apply the table rates to your property’s unadjusted basis each year of the recovery period. Unadjusted basis is the same basis amount you would use to figure gain on a sale, but you figure it without reducing your original basis by any MACRS depreciation taken in earlier years. However, you do reduce your original basis by other amounts, including the following.
+• Any amortization taken on the property. • Any section 179 deduction claimed. • Any special depreciation allowance taken on the prop-
+erty.
+For business property you purchase during the year, the unadjusted basis is its cost minus these and other applicable adjustments. If you trade property, your unadjusted basis in the property received is the cash paid plus the adjusted basis of the property traded minus these adjustments.
+MACRS Worksheet
+You can use this worksheet to help you figure your depreciation deduction using the percentage tables. Use a separate worksheet for each item of property. Then, use the information from this worksheet to prepare Form 4562.
+Caution: Do not use this worksheet for automobiles. Use the Depreciation Worksheet for Passenger Automobiles in chapter 5.
+MACRS Worksheet Keep for Your Records
+Part I
+1. MACRS system (GDS or ADS) . . . . . . . . . . . . . . . . . . . . . . . . . . . . 2. Property class . . . . . . . . . . . . . . . . . . . 3. Date placed in service . . . . . . . . . . . .
+Publication 946 (2025)
+Chapter 4
+Figuring Depreciation Under MACRS
+37
+
+
+===== p946 (For use in preparing 2025 returns) page 61 of 113, as laid out =====
+2
+ If you acquired the vehicle before 5/06/03, the maximum                  5
+                                                                            If you elected not to claim any special depreciation allowance or
+deduction is $22,880. If you elected not to claim any special             the vehicle is not qualified property, the maximum deduction is
+depreciation allowance for the vehicle, the vehicle is not qualified      $3,260.
+property, or the vehicle is qualified Liberty Zone property, the          6
+                                                                            If you elected not to claim any special depreciation allowance or
+maximum deduction is $9,080.
+                                                                          the vehicle is not qualified property, the maximum deduction is
+3
+  If you elected not to claim any special depreciation allowance          $3,160.
+for the vehicle, the vehicle is not qualified property, or the vehicle    7
+                                                                            If you elected not to claim any special depreciation allowance
+is qualified Liberty Zone property, the maximum deduction is
+                                                                          for the vehicle or the vehicle is not qualified property, the
+$9,080.
+                                                                          maximum deduction is $3,060.
+                                                                          8
+                                                                            If you elected not to claim any special depreciation allowance
+                                                                          for the vehicle or the vehicle is not qualified property, the
+Trucks and Vans
+                                                                          maximum deduction is $3,160.
+The maximum depreciation deductions for trucks and
+vans placed in service after 2002 are higher than those for              Depreciation Worksheet for Passenger
+other passenger automobiles. The maximum deduction                       Automobiles
+amounts for trucks and vans are shown in the following ta-
+ble.                                                                     You can use the Depreciation Worksheet for Passenger
+                                                                         Automobiles on the next page to figure your depreciation
+            Maximum Depreciation Deduction                               deduction using the percentage tables. Then, use the in-
+    for Trucks and Vans Placed in Service Before 2018                    formation from this worksheet to prepare Form 4562.
+        Date                                                  4th &
+       Placed           1st         2nd          3rd          Later      Deductions After the Recovery Period
+     in Service        Year         Year         Year         Years
+                                                                         If the depreciation deductions for your automobile are re-
+       2017         $11,560   1
+                                   $5,700       $3,450       $2,075      duced under the passenger automobile limits, you will
+                                                                         have unrecovered basis in your automobile at the end of
+       2016          11,560   1
+                                    5,700        3,350        2,075
+                                                                         the recovery period. If you continue to use the automobile
+       2015          11,460   2
+                                    5,600        3,350        1,975      for business, you can deduct that unrecovered basis after
+       2014          11,460   3
+                                    5,500        3,350        1,975      the recovery period ends. You can claim a depreciation
+                                                                         deduction in each succeeding tax year until you recover
+       2013          11,360   4
+                                    5,400        3,250        1,975      your full basis in the car. The maximum amount you can
+       2012          11,360   4
+                                    5,300        3,150        1,875      deduct each year is determined by the date you placed
+                                                                         the car in service and your business/investment-use per-
+       2011          11,2605        5,200        3,150        1,875      centage. See Maximum Depreciation Deduction, earlier.
+       2010          11,1606        5,100        3,050        1,875         Unrecovered basis is the cost or other basis of the pas-
+       2009          11,060   7
+                                    4,900        2,950        1,775      senger automobile reduced by any clean-fuel vehicle de-
+                                                                         duction, electric vehicle credit, depreciation, and section
+       2008          11,1608        5,100        3,050        1,875
+                                                                         179 deductions that would have been allowable if you had
+       2007           3,260         5,200        3,050        1,875      used the car 100% for business and investment use and
+       2006           3,260         5,200        3,150        1,875      the passenger automobile limits had not applied.
+1
+  If you elected not to claim any special depreciation allowance or         Caution: You cannot claim a depreciation deduction
+the vehicle is not qualified property, the maximum deduction is          for listed property other than passenger automobiles after
+$3,560.                                                                  the recovery period ends. There is no unrecovered basis
+2
+  If you elected not to claim any special depreciation allowance or
+                                                                         at the end of the recovery period because you are consid-
+the vehicle is not qualified property, the maximum deduction is
+                                                                         ered to have used this property 100% for business and in-
+$3,460. Also, if you placed the vehicle in service in a tax year
+                                                                         vestment purposes during all of the recovery period.
+beginning in 2015 and ending in 2016, and you elected to                    Example. In May 2019, you bought and placed in
+accelerate certain credits in lieu of the special depreciation for       service a car costing $31,500. The car was 5-year prop-
+that tax year, the maximum deduction is $3,460.                          erty under GDS (MACRS). You did not elect a section 179
+3
+  If you elected not to claim any special depreciation allowance or      deduction and elected not to claim any special deprecia-
+the vehicle is not qualified property, the maximum deduction is          tion allowance for the 5-year property. You used the car
+$3,460.                                                                  exclusively for business during the recovery period (2019
+                                                                         through 2024). You figured your depreciation as shown
+4
+  If you elected not to claim any special depreciation allowance or
+                                                                         below.
+the vehicle is not qualified property, the maximum deduction is
+$3,360.
+
+
+
+Publication 946 (2025)                      Chapter 5       Additional Rules for Listed Property                                             61
+
+
+===== p946 (For use in preparing 2025 returns) page 62 of 113, as laid out =====
+     Depreciation Worksheet for Passenger Automobiles                                                                                      Keep for Your Records
+                                                                                                Part I
+           1. MACRS system (GDS or ADS) . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .
+           2. Property class . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .
+           3. Date placed in service . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .
+           4. Recovery period . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .
+           5. Method and convention . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .
+           6. Depreciation rate (from tables) . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .
+          7. Maximum depreciation deduction for this year from the appropriate
+             table . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .
+          8. Business/investment-use percentage . . . . . . . . . . . . . . . . . . . . . . . . . . . . .
+          9. Multiply line 7 by line 8. This is your adjusted maximum depreciation
+             deduction . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .
+         10. Section 179 deduction claimed this year (not more than line 9).
+             Enter -0- if this is not the year you placed the car in service . . . . . . . . .
+
+                Note:
+                1) If line 10 is equal to line 9, stop here. Your combined section 179 and depreciation deduction (including
+                your special depreciation allowance) is limited to the amount on line 9.
+                2) If line 10 is less than line 9, complete Part II.
+
+                                                                                           Part II
+         11. Subtract line 10 from line 9. This is the limit on the amount you can
+             deduct for depreciation (including any special depreciation
+             allowance) . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .
+         12. Cost or other basis (reduced by any alternative motor vehicle credit1
+             or credit for electric vehicles2) . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .
+         13. Multiply line 12 by line 8. This is your business/investment cost . . . . . .
+         14. Section 179 deduction claimed in the year you placed the car in
+             service . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .
+         15. Subtract line 14 from line 13. This is your tentative basis for
+             depreciation . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .
+         16. Multiply line 15 by the applicable percentage if the special
+             depreciation allowance applies. This is your special depreciation
+             allowance. Enter -0- if this is not the year you placed the car in service,
+             the car is not qualified property, or you elected not to claim a special
+             depreciation allowance . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .
+       Note:
+       1) If line 16 is equal to line 11, stop here. Your depreciation deduction (including your special depreciation
+       allowance) is limited to the amount on line 11.
+       2) If line 16 is less than line 11, complete Part III.
+                                                                                       Part III
+         17. Subtract line 16 from line 11. This is the limit on the amount you can
+             deduct for MACRS depreciation . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .
+         18. Subtract line 16 from line 15. This is your basis for depreciation . . . . .
+         19. Multiply line 18 by line 6. This is your tentative MACRS depreciation
+             deduction . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .
+         20. Enter the lesser of line 17 or line 19. This is your MACRS depreciation
+             deduction . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .
+1
+  When figuring the amount to enter on line 12, do not reduce your cost or other basis by any section 179 deduction you claimed for
+your car.
+2
+  Reduce the basis by the lesser of $4,000 or 10% of the cost of the vehicle even if the credit is less than that amount.
+
+62                                                     Chapter 5            Additional Rules for Listed Property                                 Publication 946 (2025)
+
+
+===== p463 (For use in preparing 2025 returns) page 25 of 62, in reading order =====
+Depreciation Deduction
+If you use actual car expenses to figure your deduction for a car you own and use in your business, you can claim a depreciation deduction. This means you can deduct a certain amount each year as a recovery of your cost or other basis in your car.
+You generally need to know the following things about the car you intend to depreciate.
+• Your basis in the car. • The date you place the car in service. • The method of depreciation and recovery period you
+will use.
+Basis. Your basis in a car for figuring depreciation is generally its cost. This includes any amount you borrow or pay in cash, other property, or services. Generally, you figure depreciation on your car, truck, or van using your unadjusted basis (see Unadjusted basis, later). However, in some situations, you will use your adjusted basis (your basis reduced by depreciation allowed or allowable in earlier years). For one of these situations, see Exception under Methods of depreciation, later. If you change the use of a car from personal to business, your basis for depreciation is the lesser of the fair market value (FMV) or your adjusted basis in the car on the date of conversion. Additional rules concerning basis are discussed later in this chapter under Unadjusted basis.
+Placed in service. You generally place a car in service when it is available for use in your work or business, in an income-producing activity, or in a personal activity. Depreciation begins when the car is placed in service for use in your work or business or for the production of income. For purposes of figuring depreciation, if you first start using the car only for personal use and later convert it to business use, you place the car in service on the date of conversion.
+Car placed in service and disposed of in the same year. If you place a car in service and dispose of it in the same tax year, you can’t claim any depreciation deduction for that car.
+Methods of depreciation. Generally, you figure depreciation on cars using MACRS discussed later in this chapter.
+Exception. If you used the standard mileage rate in the first year of business use and change to the actual expenses method in a later year, you can’t depreciate your car under the MACRS rules. You must use straight line depreciation over the estimated remaining useful life of the car. The amount you depreciate can’t be more than the depreciation limit that applies for that year. See Depreciation Limits, later. To figure depreciation under the straight line method, you must reduce your basis in the car (but not below zero) by a set rate per mile for all miles for which you used the standard mileage rate. The rate per mile varies depending
+on the year(s) you used the standard mileage rate. For the rate(s) to use, see Depreciation adjustment when you used the standard mileage rate under Disposition of a Car, later. This reduction of basis is in addition to those basis adjustments described later under Unadjusted basis. You must use your adjusted basis in your car to figure your depreciation deduction. For additional information on the straight line method of depreciation, see Pub. 946.
+More-than-50%-use test. Generally, you must use your car more than 50% for qualified business use (defined next) during the year to use MACRS. You must meet this more-than-50%-use test each year of the recovery period (6 years under MACRS) for your car. If your business use is 50% or less, you must use the straight line method to depreciate your car. This is explained later under Car Used 50% or Less for Business.
+Qualified business use. A qualified business use is any use in your trade or business. It doesn’t include use for the production of income (investment use) or use provided under lease to, or as compensation to, a 5% owner or related person. However, you do combine your business and investment use to figure your depreciation deduction for the tax year.
+Use of your car by another person. Don’t treat any use of your car by another person as use in your trade or business unless that use meets one of the following conditions.
+• It is directly connected with your business. • It is properly reported by you as income to the other
+person (and, if you have to, you withhold tax on the income).
+• It results in a payment of fair market rent. This includes
+any payment to you for the use of your car.
+Business use changes. If you used your car more than 50% in qualified business use in the year you placed it in service, but 50% or less in a later year (including the year of disposition), you have to change to the straight line method of depreciation. See Qualified business use 50% or less in a later year under Car Used 50% or Less for Business, later.
+Tip: Property doesn’t cease to be used more than 50% in qualified business use by reason of a transfer at death.
+Use for more than one purpose. If you use your car for more than one purpose during the tax year, you must allocate the use to the various purposes. You do this on the basis of mileage. Figure the percentage of qualified business use by dividing the number of miles you drive your car for business purposes during the year by the total number of miles you drive the car during the year for any purpose.
+Change from personal to business use. If you change the use of a car from 100% personal use to business use during the tax year, you may not have mileage records for the time before the change to business use. In this case,
+Publication 463 (2025)
+Chapter 4
+Transportation
+25
+
+
+===== p463 (For use in preparing 2025 returns) page 26 of 62, in reading order =====
+you figure the percentage of business use for the year as follows.
+1. Determine the percentage of business use for the period following the change. Do this by dividing business miles by total miles driven during that period.
+2. Multiply the percentage in (1) by a fraction. The numerator (top number) is the number of months the car is used for business, and the denominator (bottom number) is 12.
+Example. You use a car only for personal purposes during the first 6 months of the year. During the last 6 months of the year, you drive the car a total of 15,000 miles of which 12,000 miles are for business. This gives you a business-use percentage of 80% (12,000 ÷ 15,000) for that period. Your business use for the year is 40% (80% (0.80) × 6 / 12 ).
+Limits. The amount you can claim for section 179, special depreciation allowance, and depreciation deductions may be limited. The maximum amount you can claim depends on the year in which you placed your car in service. You have to reduce the maximum amount if you didn’t use the car exclusively for business. See Depreciation Limits, later.
+Unadjusted basis. You use your unadjusted basis (often referred to as your basis or your basis for depreciation) to figure your depreciation using the MACRS depreciation chart, explained later under Modified Accelerated Cost Recovery System (MACRS). Your unadjusted basis for figuring depreciation is your original basis increased or decreased by certain amounts. To figure your unadjusted basis, begin with your car’s original basis, which is generally its cost. Cost includes sales taxes (see Sales taxes, earlier), destination charges, and dealer preparation. Increase your basis by any substantial improvements you make to your car, such as adding air conditioning or a new engine. Decrease your basis by any section 179 deduction, special depreciation allowance, gas guzzler tax, and vehicle credits claimed. See Pub. 551, Basis of Assets, for further details.
+Caution: If your business use later falls to 50% or less, you may have to recapture (include in your income) any excess depreciation. See Car Used 50% or Less for Business, later, for more information.
+If you acquired the car by gift or inheritance, see Pub. 551, Basis of Assets, for information on your basis in the car.
+Improvements. A major improvement to a car is treated as a new item of 5-year recovery property. It is treated as placed in service in the year the improvement is made. It doesn’t matter how old the car is when the improvement is added. Follow the same steps for depreciating the improvement as you would for depreciating the original cost of the car. However, you must treat the improvement and the car as a whole when applying the limits on the depreciation deductions. Your car’s depreciation deduction for the year (plus any section 179 deduction, special
+depreciation allowance, and depreciation on any improvements) can’t be more than the depreciation limit that applies for that year. See Depreciation Limits, later.
+Car trade-in. If you traded one car (the “old car”) for another car (the “new car”) in 2025, you must treat the transaction as a disposition of the old car and the purchase of the new car. You must treat the old car as disposed of at the time of the trade-in. The depreciable basis of the new car is the adjusted basis of the old car (figured as if 100% of the car’s use had been for business purposes) plus any additional amount you paid for the new car. You then figure your depreciation deduction for the new car beginning with the date you placed it in service. You must also complete Form 2106, Part II, Section D. This method is explained later, beginning at Effect of trade-in on basis.
+Caution: Form 2106 is only used by Armed Forces reservists, qualified performing artists, fee-basis state or local government officials, and employees with impairment-related work expenses. Due to the suspension of miscellaneous itemized deductions subject to the 2% floor under section 67(a), employees who don’t fit into one of the listed categories may not use Form 2106.
+Effect of trade-in on basis. The discussion that follows applies to trade-ins of cars in 2025, where the election was made to treat the transaction as a disposition of the old car and the purchase of the new car. For information on how to figure depreciation for cars involved in a like-kind exchange (trade-in) in 2025, for which the election wasn’t made, see Pub. 946 and Regulations section 1.168(i)-6(d)(3).
+Note: Like-kind exchanges completed after December 31, 2017, are generally limited to exchanges of real property not held primarily for sale. Regulations section 1.168(i)-6 doesn’t reflect this change in law.
+Traded car used only for business. If you trade in a car you used only in your business for another car that will be used only in your business, your original basis in the new car is your adjusted basis in the old car, plus any additional amount you pay for the new car.
+Example. You trade in a car that has an adjusted basis of $5,000 for a new car. In addition, you pay cash of $20,000 for the new car. Your original basis of the new car is $25,000 (your $5,000 adjusted basis in the old car plus the $20,000 cash paid). Your unadjusted basis is $25,000 unless you claim the section 179 deduction, special depreciation allowance, or have other increases or decreases to your original basis, discussed under Unadjusted basis, earlier.
+Traded car used partly in business. If you trade in a car you used partly in your business for a new car you will use in your business, you must make a “trade-in” adjustment for the personal use of the old car. This adjustment has the effect of reducing your basis in your old car, but not below zero, for purposes of figuring your depreciation deduction for the new car. (This adjustment isn’t used, however, when you determine the gain or loss on the later
+26
+Chapter 4
+Transportation
+Publication 463 (2025)
+

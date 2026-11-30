@@ -19,20 +19,19 @@ changes:
       quote: Total qualified business (loss) carryforward. Combine lines 2 and 3. If greater than zero, enter -0-
     - doc: i8995
       page: 2
-      quote: There is a minimum qualified business income deduction of $400 for taxpayers whose aggregate qualified business
-        income for such taxable year is at least $1,000 with respect to all qualified trades or businesses in which the taxpayer
-        materially participates, within the meaning of section 469(h).
+      quote: There is a minimum qualified business income deduction of $400 for taxpayers whose aggregate active qualified
+        business income for such tax year is at least $1,000 with respect to all qualified trades or businesses in which the
+        taxpayer materially participates, within the meaning of section 469(h).
     - doc: i8995
       page: 6
-      quote: If the smaller of line 10 or 14 is less than $400, enter $400 if the aggregate qualified business income from
-        lines 1i through 1v, column (c) with respect to all qualified trades or businesses in which you materially participated
+      quote: Enter $400 if your active qualified business income is at least $1,000. If you aren’t eligible for a minimum
+        deduction for active qualified business income, enter zero.
     - doc: plaw-119-21
       page: 91
       quote: the deduction allowed under subsection (a) for the taxable year shall be equal to the greater of
     verified: draft
     note: 'Line 16 is $400 when the active QBI is at least $1,000 and zero otherwise, and line 17 the greater of lines 15
-      and 16: the same amount as the i8995 Line 17 text ("If the smaller of line 10 or 14 is less than $400, enter $400 if
-      ..."), which reconciles the instructions'' heading with the form. The active QBI is line 2: every Schedule C business
+      and 16: as the i8995 Line 16 text says ("Enter $400 if your active qualified business income is at least $1,000"). The active QBI is line 2: every Schedule C business
       on a completed return answered Yes to line G (material participation, or the oil and gas working-interest exception,
       whose depletion the Schedule C screen refuses). Line 20 (the ESBT box) is a trust''s and is not encoded. The ids f8995.qbi_loss_carryforward
       and f8995.reit_ptp_loss_carryforward keep the carryforwards, now printed 18 and 19.'
@@ -62,7 +61,7 @@ changes:
           cite:
             doc: i8995
             locator: p. 2, What’s New, "There is a minimum qualified business income deduction of $400 for taxpayers whose
-              aggregate qualified business income for such taxable year is at least $1,000"
+              aggregate active qualified business income for such tax year is at least $1,000"
     - add_line:
         after: f8995.min_amount
         line:
@@ -78,9 +77,8 @@ changes:
             - param: qbi.min_active
           cite:
             doc: i8995
-            locator: p. 6, Line 17, "If the smaller of line 10 or 14 is less than $400, enter $400 if the aggregate qualified
-              business income from lines 1i through 1v, column (c) with respect to all qualified trades or businesses in which
-              you materially participated for the taxable year, within the meaning of section 469(h), is at least $1,000."
+            locator: p. 6, Line 16, "The minimum deduction is available only with respect to active qualified business
+              income." and "Enter $400 if your active qualified business income is at least $1,000."
     - add_line:
         after: f8995.min_qualifies
         line:
@@ -106,8 +104,8 @@ changes:
           cite:
             doc: f8995
             locator: p. 2, "Minimum deduction for active qualified business income (see instructions)" (line 16); i8995 p.
-              6, Line 16, "If you have active qualified business income from one or more active qualified trades or businesses,
-              enter the minimum"
+              6, Line 16, "Enter $400 if your active qualified business income is at least $1,000. If you aren’t eligible for
+              a minimum deduction for active qualified business income, enter zero."
     - add_line:
         after: f8995.minimum
         line:

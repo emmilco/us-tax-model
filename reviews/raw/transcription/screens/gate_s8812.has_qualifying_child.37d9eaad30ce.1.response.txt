@@ -1,0 +1,8 @@
+```yaml
+verdict: "COVERS"
+findings:
+  - kind: "WIDE"
+    situation: "A filer has three or more qualifying children (line 16b is $5,100 or more), or line 16a is zero, so the bona fide resident of Puerto Rico status changes no amount on Schedule 8812, yet the condition holds and the question is asked."
+    irs_text: "f1040s8812 (2025) p. 2, after line 20: \"Next. On line 16b, is the amount $5,100 or more? No. If you are a bona fide resident of Puerto Rico, go to line 21. ... Yes. If line 20 is equal to or more than line 17, skip Part II-B ... Otherwise, go to line 21.\""
+    why: "The Puerto Rico routing only matters when line 16b is under $5,100 and line 16a is above zero. When line 16b is $5,100 or more, the filer reaches line 21 the same way whether or not they lived in Puerto Rico. The gate leans to yes by design, so this costs only an extra question."
+```

@@ -1,0 +1,9 @@
+```yaml
+lines:
+  - key: "8"
+    status: UNCLEAR
+    reason: "The IRS line asks for the 'Total social security wages and social security tips (total of boxes 3 and 7 on Form(s) W-2)' plus RRTA compensation (refused) plus Form 4137 line 10. The Form 4137 line 10 operand matches, but 'person line wages' is defined only as 'Total w2.wages for this person'. The given text does not show whether that is box 3 plus box 7 or box 1 wages, which can differ."
+  - key: "9"
+    status: MATCH
+    reason: "The IRS text says 'Subtract line 8 from line 7. If line 8 is more than line 7, enter -0-'. Flooring the difference at zero gives the same value."
+```

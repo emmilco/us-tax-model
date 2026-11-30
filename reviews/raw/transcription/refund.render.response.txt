@@ -1,0 +1,30 @@
+```yaml
+lines:
+  - key: "1"
+    status: MISMATCH
+    reason: "The IRS caps line 1 at \"the amount of your state and local income taxes shown on your 2024 Schedule A, line 5d\", but the restatement caps it at all of 5d, which also includes real estate and personal property taxes. The refusals also omit Exceptions 1, 2 and 5 (\"a refund in 2025 that is for a tax year other than 2024\", a refund \"other than an income tax refund\", and \"You made your last payment of 2024 estimated state or local income tax in 2025\"), so those cases are computed instead of refused."
+  - key: "2"
+    status: MATCH
+    reason: "Subtracting 2024 Schedule A line 5e from line 5d, with a floor of zero, matches the Yes branch, and the No branch effectively makes line 2 zero. The refusal for 5e greater than 5d only narrows the inputs."
+  - key: "3"
+    status: MATCH
+    reason: "Line 1 minus line 2, floored at zero, matches \"Subtract line 2 from line 1\". When line 2 is zero it gives line 1, as \"Enter the amount from line 1 on line 3\" requires, and the STOP case gives zero."
+  - key: "4"
+    status: MATCH
+    reason: "Matches \"Enter your total itemized deductions from your 2024 Schedule A, line 17.\""
+  - key: "5"
+    status: MATCH
+    reason: "The amounts by 2024 filing status match: single or married filing separately $14,600, married filing jointly or qualifying surviving spouse $29,200, and head of household $21,900."
+  - key: "6"
+    status: UNCLEAR
+    reason: "The per-box amounts are undefined helpers, so they cannot be checked against \"Multiply the number of boxes checked by $1,550 ($1,950 if your 2024 filing status was single or head of household)\". The restatement also drops the spouse boxes for qualifying surviving spouse, and does not state the married-filing-separately condition (spouse \"had no income, isn't filing a return, and can't be claimed as a dependent\")."
+  - key: "7"
+    status: MATCH
+    reason: "Matches \"Add lines 5 and 6\"."
+  - key: "8"
+    status: MATCH
+    reason: "Line 4 minus line 7, floored at zero, matches the Yes/No branches of line 8 (STOP gives zero). The married-filing-separately case enters line 4 when the spouse itemized, as the Note says."
+  - key: "9"
+    status: MATCH
+    reason: "The smaller of line 3 or line 8 matches the IRS line. The result is zero when line 1 is not more than line 2, matching the STOP at line 3."
+```

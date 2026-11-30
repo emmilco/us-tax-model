@@ -1,0 +1,396 @@
+```yaml
+lines:
+  - id: f1095a.h_no_b_issue
+    printed: "(helper)"
+    label: "Column B is not blank or zero in a month with a column A amount, there was no unreported change in circumstances, and there is no other reason to believe the Marketplace reported the wrong applicable SLCSP premium"
+    type: Bool
+    expr:
+      op: test
+      all:
+        - {op: test, eq: [f1095a.b_blank, {const: false}]}
+        - {op: test, eq: [f1095a.b_changed, {const: false}]}
+        - {op: test, eq: [f1095a.b_doubt, {const: false}]}
+  - id: f1095a.uniform
+    printed: "(helper)"
+    label: "Full-year coverage with no changes on Form 1095-A, Part III, column A or B: the enrollment premium was the same for every month of 2025 and the (correct applicable) SLCSP premium is the same for every month of 2025"
+    type: Bool
+    expr:
+      op: test
+      any:
+        - op: test
+          all:
+            - {op: test, eq: [f1095a.h_no_b_issue, {const: true}]}
+            - {op: test, eq: [f1095a.same_months, {const: true}]}
+        - op: test
+          all:
+            - {op: test, eq: [f1095a.h_no_b_issue, {const: false}]}
+            - {op: test, eq: [f1095a.b_fixed_same, {const: true}]}
+    note: "Open: the line 10 test also requires enrollment for all 12 months. No separate input asks this; the reading taken is that same_months (the same column A amount in every month, January to December) covers it. A form with column B blank or zero, an unreported change, or another doubt about column B is uniform only if the corrected column B, and column A, are the same in every month (b_fixed_same). A void or superseded form is not handled here; Form 8962 screens it through f1095a.void."
+  - id: f1095a.h_zero
+    printed: "(helper)"
+    label: "Zero"
+    type: NonNegDollars
+    expr: {op: param, ref: ss.zero}
+  - id: f1095a.h_a_jan_m
+    printed: "(helper)"
+    label: "January, column A, monthly route"
+    type: NonNegDollars
+    expr: {op: copy, from: f1095a.in_a_jan}
+  - id: f1095a.a_jan
+    printed: "(helper)"
+    label: "Form 1095-A, line 21, column A (January enrollment premiums)"
+    type: NonNegDollars
+    expr:
+      op: choose
+      alternatives:
+        - {guard: {op: test, eq: [f1095a.uniform, {const: true}]}, then: f1095a.mo_a}
+        - {guard: {op: test, eq: [f1095a.uniform, {const: false}]}, then: f1095a.in_a_jan}
+  - id: f1095a.a_feb
+    printed: "(helper)"
+    label: "Form 1095-A, line 22, column A (February enrollment premiums)"
+    type: NonNegDollars
+    expr:
+      op: choose
+      alternatives:
+        - {guard: {op: test, eq: [f1095a.uniform, {const: true}]}, then: f1095a.mo_a}
+        - {guard: {op: test, eq: [f1095a.uniform, {const: false}]}, then: f1095a.in_a_feb}
+  - id: f1095a.a_mar
+    printed: "(helper)"
+    label: "Form 1095-A, line 23, column A (March enrollment premiums)"
+    type: NonNegDollars
+    expr:
+      op: choose
+      alternatives:
+        - {guard: {op: test, eq: [f1095a.uniform, {const: true}]}, then: f1095a.mo_a}
+        - {guard: {op: test, eq: [f1095a.uniform, {const: false}]}, then: f1095a.in_a_mar}
+  - id: f1095a.a_apr
+    printed: "(helper)"
+    label: "Form 1095-A, line 24, column A (April enrollment premiums)"
+    type: NonNegDollars
+    expr:
+      op: choose
+      alternatives:
+        - {guard: {op: test, eq: [f1095a.uniform, {const: true}]}, then: f1095a.mo_a}
+        - {guard: {op: test, eq: [f1095a.uniform, {const: false}]}, then: f1095a.in_a_apr}
+  - id: f1095a.a_may
+    printed: "(helper)"
+    label: "Form 1095-A, line 25, column A (May enrollment premiums)"
+    type: NonNegDollars
+    expr:
+      op: choose
+      alternatives:
+        - {guard: {op: test, eq: [f1095a.uniform, {const: true}]}, then: f1095a.mo_a}
+        - {guard: {op: test, eq: [f1095a.uniform, {const: false}]}, then: f1095a.in_a_may}
+  - id: f1095a.a_jun
+    printed: "(helper)"
+    label: "Form 1095-A, line 26, column A (June enrollment premiums)"
+    type: NonNegDollars
+    expr:
+      op: choose
+      alternatives:
+        - {guard: {op: test, eq: [f1095a.uniform, {const: true}]}, then: f1095a.mo_a}
+        - {guard: {op: test, eq: [f1095a.uniform, {const: false}]}, then: f1095a.in_a_jun}
+  - id: f1095a.a_jul
+    printed: "(helper)"
+    label: "Form 1095-A, line 27, column A (July enrollment premiums)"
+    type: NonNegDollars
+    expr:
+      op: choose
+      alternatives:
+        - {guard: {op: test, eq: [f1095a.uniform, {const: true}]}, then: f1095a.mo_a}
+        - {guard: {op: test, eq: [f1095a.uniform, {const: false}]}, then: f1095a.in_a_jul}
+  - id: f1095a.a_aug
+    printed: "(helper)"
+    label: "Form 1095-A, line 28, column A (August enrollment premiums)"
+    type: NonNegDollars
+    expr:
+      op: choose
+      alternatives:
+        - {guard: {op: test, eq: [f1095a.uniform, {const: true}]}, then: f1095a.mo_a}
+        - {guard: {op: test, eq: [f1095a.uniform, {const: false}]}, then: f1095a.in_a_aug}
+  - id: f1095a.a_sep
+    printed: "(helper)"
+    label: "Form 1095-A, line 29, column A (September enrollment premiums)"
+    type: NonNegDollars
+    expr:
+      op: choose
+      alternatives:
+        - {guard: {op: test, eq: [f1095a.uniform, {const: true}]}, then: f1095a.mo_a}
+        - {guard: {op: test, eq: [f1095a.uniform, {const: false}]}, then: f1095a.in_a_sep}
+  - id: f1095a.a_oct
+    printed: "(helper)"
+    label: "Form 1095-A, line 30, column A (October enrollment premiums)"
+    type: NonNegDollars
+    expr:
+      op: choose
+      alternatives:
+        - {guard: {op: test, eq: [f1095a.uniform, {const: true}]}, then: f1095a.mo_a}
+        - {guard: {op: test, eq: [f1095a.uniform, {const: false}]}, then: f1095a.in_a_oct}
+  - id: f1095a.a_nov
+    printed: "(helper)"
+    label: "Form 1095-A, line 31, column A (November enrollment premiums)"
+    type: NonNegDollars
+    expr:
+      op: choose
+      alternatives:
+        - {guard: {op: test, eq: [f1095a.uniform, {const: true}]}, then: f1095a.mo_a}
+        - {guard: {op: test, eq: [f1095a.uniform, {const: false}]}, then: f1095a.in_a_nov}
+  - id: f1095a.a_dec
+    printed: "(helper)"
+    label: "Form 1095-A, line 32, column A (December enrollment premiums)"
+    type: NonNegDollars
+    expr:
+      op: choose
+      alternatives:
+        - {guard: {op: test, eq: [f1095a.uniform, {const: true}]}, then: f1095a.mo_a}
+        - {guard: {op: test, eq: [f1095a.uniform, {const: false}]}, then: f1095a.in_a_dec}
+  - id: f1095a.h_b_jan_raw
+    printed: "(helper)"
+    label: "January applicable SLCSP premium on this form, before the one-form-per-state rule"
+    type: NonNegDollars
+    expr:
+      op: choose
+      alternatives:
+        - {guard: {op: test, eq: [f1095a.uniform, {const: true}]}, then: f1095a.mo_b}
+        - {guard: {op: test, eq: [f1095a.uniform, {const: false}]}, then: f1095a.in_b_jan}
+  - id: f1095a.b_jan
+    printed: "(helper)"
+    label: "Form 1095-A, line 21, column B (January applicable SLCSP premium), counted from only one Form 1095-A in the same state"
+    type: NonNegDollars
+    expr:
+      op: choose
+      alternatives:
+        - {guard: {op: test, eq: [f1095a.b_counted, {const: true}]}, then: f1095a.h_b_jan_raw}
+        - {guard: {op: test, eq: [f1095a.b_counted, {const: false}]}, then: f1095a.h_zero}
+    note: "Enter the amount from column B of only one Form 1095-A for policies in the same state. Do not add the amounts from each form. Forms from different states are added. A form whose column B is not counted contributes zero."
+  - id: f1095a.h_b_feb_raw
+    printed: "(helper)"
+    label: "February applicable SLCSP premium on this form, before the one-form-per-state rule"
+    type: NonNegDollars
+    expr:
+      op: choose
+      alternatives:
+        - {guard: {op: test, eq: [f1095a.uniform, {const: true}]}, then: f1095a.mo_b}
+        - {guard: {op: test, eq: [f1095a.uniform, {const: false}]}, then: f1095a.in_b_feb}
+  - id: f1095a.b_feb
+    printed: "(helper)"
+    label: "Form 1095-A, line 22, column B (February applicable SLCSP premium), counted from only one Form 1095-A in the same state"
+    type: NonNegDollars
+    expr:
+      op: choose
+      alternatives:
+        - {guard: {op: test, eq: [f1095a.b_counted, {const: true}]}, then: f1095a.h_b_feb_raw}
+        - {guard: {op: test, eq: [f1095a.b_counted, {const: false}]}, then: f1095a.h_zero}
+  - id: f1095a.h_b_mar_raw
+    printed: "(helper)"
+    label: "March applicable SLCSP premium on this form, before the one-form-per-state rule"
+    type: NonNegDollars
+    expr:
+      op: choose
+      alternatives:
+        - {guard: {op: test, eq: [f1095a.uniform, {const: true}]}, then: f1095a.mo_b}
+        - {guard: {op: test, eq: [f1095a.uniform, {const: false}]}, then: f1095a.in_b_mar}
+  - id: f1095a.b_mar
+    printed: "(helper)"
+    label: "Form 1095-A, line 23, column B (March applicable SLCSP premium), counted from only one Form 1095-A in the same state"
+    type: NonNegDollars
+    expr:
+      op: choose
+      alternatives:
+        - {guard: {op: test, eq: [f1095a.b_counted, {const: true}]}, then: f1095a.h_b_mar_raw}
+        - {guard: {op: test, eq: [f1095a.b_counted, {const: false}]}, then: f1095a.h_zero}
+  - id: f1095a.h_b_apr_raw
+    printed: "(helper)"
+    label: "April applicable SLCSP premium on this form, before the one-form-per-state rule"
+    type: NonNegDollars
+    expr:
+      op: choose
+      alternatives:
+        - {guard: {op: test, eq: [f1095a.uniform, {const: true}]}, then: f1095a.mo_b}
+        - {guard: {op: test, eq: [f1095a.uniform, {const: false}]}, then: f1095a.in_b_apr}
+  - id: f1095a.b_apr
+    printed: "(helper)"
+    label: "Form 1095-A, line 24, column B (April applicable SLCSP premium), counted from only one Form 1095-A in the same state"
+    type: NonNegDollars
+    expr:
+      op: choose
+      alternatives:
+        - {guard: {op: test, eq: [f1095a.b_counted, {const: true}]}, then: f1095a.h_b_apr_raw}
+        - {guard: {op: test, eq: [f1095a.b_counted, {const: false}]}, then: f1095a.h_zero}
+  - id: f1095a.h_b_may_raw
+    printed: "(helper)"
+    label: "May applicable SLCSP premium on this form, before the one-form-per-state rule"
+    type: NonNegDollars
+    expr:
+      op: choose
+      alternatives:
+        - {guard: {op: test, eq: [f1095a.uniform, {const: true}]}, then: f1095a.mo_b}
+        - {guard: {op: test, eq: [f1095a.uniform, {const: false}]}, then: f1095a.in_b_may}
+  - id: f1095a.b_may
+    printed: "(helper)"
+    label: "Form 1095-A, line 25, column B (May applicable SLCSP premium), counted from only one Form 1095-A in the same state"
+    type: NonNegDollars
+    expr:
+      op: choose
+      alternatives:
+        - {guard: {op: test, eq: [f1095a.b_counted, {const: true}]}, then: f1095a.h_b_may_raw}
+        - {guard: {op: test, eq: [f1095a.b_counted, {const: false}]}, then: f1095a.h_zero}
+  - id: f1095a.h_b_jun_raw
+    printed: "(helper)"
+    label: "June applicable SLCSP premium on this form, before the one-form-per-state rule"
+    type: NonNegDollars
+    expr:
+      op: choose
+      alternatives:
+        - {guard: {op: test, eq: [f1095a.uniform, {const: true}]}, then: f1095a.mo_b}
+        - {guard: {op: test, eq: [f1095a.uniform, {const: false}]}, then: f1095a.in_b_jun}
+  - id: f1095a.b_jun
+    printed: "(helper)"
+    label: "Form 1095-A, line 26, column B (June applicable SLCSP premium), counted from only one Form 1095-A in the same state"
+    type: NonNegDollars
+    expr:
+      op: choose
+      alternatives:
+        - {guard: {op: test, eq: [f1095a.b_counted, {const: true}]}, then: f1095a.h_b_jun_raw}
+        - {guard: {op: test, eq: [f1095a.b_counted, {const: false}]}, then: f1095a.h_zero}
+  - id: f1095a.h_b_jul_raw
+    printed: "(helper)"
+    label: "July applicable SLCSP premium on this form, before the one-form-per-state rule"
+    type: NonNegDollars
+    expr:
+      op: choose
+      alternatives:
+        - {guard: {op: test, eq: [f1095a.uniform, {const: true}]}, then: f1095a.mo_b}
+        - {guard: {op: test, eq: [f1095a.uniform, {const: false}]}, then: f1095a.in_b_jul}
+  - id: f1095a.b_jul
+    printed: "(helper)"
+    label: "Form 1095-A, line 27, column B (July applicable SLCSP premium), counted from only one Form 1095-A in the same state"
+    type: NonNegDollars
+    expr:
+      op: choose
+      alternatives:
+        - {guard: {op: test, eq: [f1095a.b_counted, {const: true}]}, then: f1095a.h_b_jul_raw}
+        - {guard: {op: test, eq: [f1095a.b_counted, {const: false}]}, then: f1095a.h_zero}
+  - id: f1095a.h_b_aug_raw
+    printed: "(helper)"
+    label: "August applicable SLCSP premium on this form, before the one-form-per-state rule"
+    type: NonNegDollars
+    expr:
+      op: choose
+      alternatives:
+        - {guard: {op: test, eq: [f1095a.uniform, {const: true}]}, then: f1095a.mo_b}
+        - {guard: {op: test, eq: [f1095a.uniform, {const: false}]}, then: f1095a.in_b_aug}
+  - id: f1095a.b_aug
+    printed: "(helper)"
+    label: "Form 1095-A, line 28, column B (August applicable SLCSP premium), counted from only one Form 1095-A in the same state"
+    type: NonNegDollars
+    expr:
+      op: choose
+      alternatives:
+        - {guard: {op: test, eq: [f1095a.b_counted, {const: true}]}, then: f1095a.h_b_aug_raw}
+        - {guard: {op: test, eq: [f1095a.b_counted, {const: false}]}, then: f1095a.h_zero}
+  - id: f1095a.h_b_sep_raw
+    printed: "(helper)"
+    label: "September applicable SLCSP premium on this form, before the one-form-per-state rule"
+    type: NonNegDollars
+    expr:
+      op: choose
+      alternatives:
+        - {guard: {op: test, eq: [f1095a.uniform, {const: true}]}, then: f1095a.mo_b}
+        - {guard: {op: test, eq: [f1095a.uniform, {const: false}]}, then: f1095a.in_b_sep}
+  - id: f1095a.b_sep
+    printed: "(helper)"
+    label: "Form 1095-A, line 29, column B (September applicable SLCSP premium), counted from only one Form 1095-A in the same state"
+    type: NonNegDollars
+    expr:
+      op: choose
+      alternatives:
+        - {guard: {op: test, eq: [f1095a.b_counted, {const: true}]}, then: f1095a.h_b_sep_raw}
+        - {guard: {op: test, eq: [f1095a.b_counted, {const: false}]}, then: f1095a.h_zero}
+  - id: f1095a.h_b_oct_raw
+    printed: "(helper)"
+    label: "October applicable SLCSP premium on this form, before the one-form-per-state rule"
+    type: NonNegDollars
+    expr:
+      op: choose
+      alternatives:
+        - {guard: {op: test, eq: [f1095a.uniform, {const: true}]}, then: f1095a.mo_b}
+        - {guard: {op: test, eq: [f1095a.uniform, {const: false}]}, then: f1095a.in_b_oct}
+  - id: f1095a.b_oct
+    printed: "(helper)"
+    label: "Form 1095-A, line 30, column B (October applicable SLCSP premium), counted from only one Form 1095-A in the same state"
+    type: NonNegDollars
+    expr:
+      op: choose
+      alternatives:
+        - {guard: {op: test, eq: [f1095a.b_counted, {const: true}]}, then: f1095a.h_b_oct_raw}
+        - {guard: {op: test, eq: [f1095a.b_counted, {const: false}]}, then: f1095a.h_zero}
+  - id: f1095a.h_b_nov_raw
+    printed: "(helper)"
+    label: "November applicable SLCSP premium on this form, before the one-form-per-state rule"
+    type: NonNegDollars
+    expr:
+      op: choose
+      alternatives:
+        - {guard: {op: test, eq: [f1095a.uniform, {const: true}]}, then: f1095a.mo_b}
+        - {guard: {op: test, eq: [f1095a.uniform, {const: false}]}, then: f1095a.in_b_nov}
+  - id: f1095a.b_nov
+    printed: "(helper)"
+    label: "Form 1095-A, line 31, column B (November applicable SLCSP premium), counted from only one Form 1095-A in the same state"
+    type: NonNegDollars
+    expr:
+      op: choose
+      alternatives:
+        - {guard: {op: test, eq: [f1095a.b_counted, {const: true}]}, then: f1095a.h_b_nov_raw}
+        - {guard: {op: test, eq: [f1095a.b_counted, {const: false}]}, then: f1095a.h_zero}
+  - id: f1095a.h_b_dec_raw
+    printed: "(helper)"
+    label: "December applicable SLCSP premium on this form, before the one-form-per-state rule"
+    type: NonNegDollars
+    expr:
+      op: choose
+      alternatives:
+        - {guard: {op: test, eq: [f1095a.uniform, {const: true}]}, then: f1095a.mo_b}
+        - {guard: {op: test, eq: [f1095a.uniform, {const: false}]}, then: f1095a.in_b_dec}
+  - id: f1095a.b_dec
+    printed: "(helper)"
+    label: "Form 1095-A, line 32, column B (December applicable SLCSP premium), counted from only one Form 1095-A in the same state"
+    type: NonNegDollars
+    expr:
+      op: choose
+      alternatives:
+        - {guard: {op: test, eq: [f1095a.b_counted, {const: true}]}, then: f1095a.h_b_dec_raw}
+        - {guard: {op: test, eq: [f1095a.b_counted, {const: false}]}, then: f1095a.h_zero}
+  - id: f1095a.line33a
+    printed: "(helper)"
+    label: "Form 1095-A, line 33, column A: annual enrollment premiums (total of lines 21 through 32)"
+    type: NonNegDollars
+    expr:
+      op: sum
+      of: [f1095a.a_jan, f1095a.a_feb, f1095a.a_mar, f1095a.a_apr, f1095a.a_may, f1095a.a_jun, f1095a.a_jul, f1095a.a_aug, f1095a.a_sep, f1095a.a_oct, f1095a.a_nov, f1095a.a_dec]
+  - id: f1095a.line33b
+    printed: "(helper)"
+    label: "Form 1095-A, line 33, column B: annual applicable SLCSP premium (total of lines 21 through 32), from only one Form 1095-A in the same state"
+    type: NonNegDollars
+    expr:
+      op: sum
+      of: [f1095a.b_jan, f1095a.b_feb, f1095a.b_mar, f1095a.b_apr, f1095a.b_may, f1095a.b_jun, f1095a.b_jul, f1095a.b_aug, f1095a.b_sep, f1095a.b_oct, f1095a.b_nov, f1095a.b_dec]
+    note: "This is the corrected applicable SLCSP premium where column B is missing or wrong. It is zero for a form whose column B is not counted (another form in the same state supplies it)."
+  - id: f1095a.h_c_sum
+    printed: "(helper)"
+    label: "Total of lines 21 through 32, column C"
+    type: NonNegDollars
+    expr:
+      op: sum
+      of: [f1095a.in_c_jan, f1095a.in_c_feb, f1095a.in_c_mar, f1095a.in_c_apr, f1095a.in_c_may, f1095a.in_c_jun, f1095a.in_c_jul, f1095a.in_c_aug, f1095a.in_c_sep, f1095a.in_c_oct, f1095a.in_c_nov, f1095a.in_c_dec]
+  - id: f1095a.line33c
+    printed: "(helper)"
+    label: "Form 1095-A, line 33, column C: annual advance payment of premium tax credit"
+    type: NonNegDollars
+    expr:
+      op: choose
+      alternatives:
+        - {guard: {op: test, eq: [f1095a.uniform, {const: true}]}, then: f1095a.c_total}
+        - {guard: {op: test, eq: [f1095a.uniform, {const: false}]}, then: f1095a.h_c_sum}
+    note: "Line 33 is the total of lines 21 through 32. When the form is uniform, the supplied line 33 column C amount is used. Otherwise the monthly column C amounts are added."
+```

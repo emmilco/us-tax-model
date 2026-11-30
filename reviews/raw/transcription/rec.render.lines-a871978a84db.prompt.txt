@@ -1,0 +1,340 @@
+You are checking whether a program's plain-English restatement of each printed line of an IRS form
+or worksheet says what the IRS text says. Work ONLY from the IRS text provided below. Do not rely on
+memory of the tax law or of any software; if the text does not say it, it is not evidence.
+
+# The form
+
+Form id: rec
+Title: Pub. 525 Worksheets 2a and 2 — recoveries of 2024 itemized deductions (Schedule 1, lines 1 and 8z)
+Tax year: 2025
+
+# Restated lines
+
+Each line as the program restates it, with its value type and any refusal rule (a case the program
+declines to compute, naming the form the filer must use instead). Amounts are dollars; a "line N" is
+a line of this form unless another form's id precedes it. A value in quotes after the word helper is
+one of the program's intermediate values; helpers are not printed on the IRS form. Where a line to
+judge is itself a helper (keyed h1, h2, ...), its label states what the program means it to be and
+the restatement is how it is computed; judge both against the text. Other helpers are defined in
+the glossary. "Input" means the filer supplies the amount from the named record.
+
+This is a line-scoped review: only the lines listed here are judged in it; the form's other lines are judged separately.
+
+- printed "2a:2" (NonNegDollars): Enter the amount from helper "Refunds of 2024 real estate and personal property taxes (zero without one)".
+- printed "2" (NonNegDollars): Add helper "Mortgage interest refunded (zero without one)", helper "Medical reimbursements counted, not more than the 2024 medical deduction", and helper "Other refunds counted, not more than the 2024 deduction for them".
+
+# Glossary of helper values and gates
+
+A gate named in a refusal ("when X is true") is listed by its id with its label and restatement.
+Within a glossary entry, an unqualified line name belongs to the form named on that entry.
+
+- rec.property_tax_if_has "Refunds of 2024 real estate and personal property taxes (zero without one)" (NonNegDollars): Choose — [helper "A refund of 2024 real estate or personal property tax, asked only when Worksheet 2 is used (no otherwise)" = true → helper "Refunds of 2024 real estate and personal property taxes received in 2025"] [helper "A refund of 2024 real estate or personal property tax, asked only when Worksheet 2 is used (no otherwise)" = false → helper "Year parameter sales.zero"]
+- rec.mortgage_if_has "Mortgage interest refunded (zero without one)" (NonNegDollars): Choose — [helper "Mortgage interest refunded, asked only when Worksheet 2 is used (no otherwise)" = true → helper "Mortgage interest deducted for 2024 and refunded in 2025"] [helper "Mortgage interest refunded, asked only when Worksheet 2 is used (no otherwise)" = false → helper "Year parameter sales.zero"]
+- rec.medical_counted "Medical reimbursements counted, not more than the 2024 medical deduction" (NonNegDollars): Enter the smaller of helper "Medical reimbursements (zero without one)" or helper "The 2024 medical deduction, asked only with a medical reimbursement (zero without one)".
+- rec.other_counted "Other refunds counted, not more than the 2024 deduction for them" (NonNegDollars): Enter the smaller of helper "Other itemized deductions refunded (zero without one)" or helper "The 2024 deduction for those items, asked only with such a refund (zero without one)".
+- rec.has_property_tax_if_path "A refund of 2024 real estate or personal property tax, asked only when Worksheet 2 is used (no otherwise)" (Bool): Choose — [helper "Worksheet 2 is used — money was paid back for 2024 and you itemized deductions for 2024" = true → helper "Was any of it a refund of 2024 real estate or personal property tax?"] [helper "Worksheet 2 is used — money was paid back for 2024 and you itemized deductions for 2024" = false → helper "Year parameter sa.no (no)"]
+- rec.property_tax "Refunds of 2024 real estate and personal property taxes received in 2025" (NonNegDollars): Input — The refunds you (or, on a joint return, your spouse) received in 2025 of state and local real estate taxes and state and local personal property taxes you deducted for 2024
+- rec.zero "Year parameter sales.zero" (NonNegDollars): Enter $0 (sales.zero).
+- rec.has_mortgage_if_path "Mortgage interest refunded, asked only when Worksheet 2 is used (no otherwise)" (Bool): Choose — [helper "Worksheet 2 is used — money was paid back for 2024 and you itemized deductions for 2024" = true → helper "Was any of it 2024 mortgage interest refunded (Form 1098 box 4)?"] [helper "Worksheet 2 is used — money was paid back for 2024 and you itemized deductions for 2024" = false → helper "Year parameter sa.no (no)"]
+- rec.mortgage "Mortgage interest deducted for 2024 and refunded in 2025" (NonNegDollars): Input — The refund or credit received in 2025 of home mortgage interest deducted on your (or, on a joint return, your and your spouse's) 2024 Schedule A (box 4 of Form 1098), but not more than the mortgage interest deducted
+- rec.medical_if_has "Medical reimbursements (zero without one)" (NonNegDollars): Choose — [helper "A medical reimbursement, asked only when Worksheet 2 is used (no otherwise)" = true → helper "Reimbursements in 2025 of 2024 medical and dental expenses"] [helper "A medical reimbursement, asked only when Worksheet 2 is used (no otherwise)" = false → helper "Year parameter sales.zero"]
+- rec.medical_deducted_if_has "The 2024 medical deduction, asked only with a medical reimbursement (zero without one)" (NonNegDollars): Choose — [helper "A medical reimbursement, asked only when Worksheet 2 is used (no otherwise)" = true → helper "The medical and dental expense deduction on your 2024 Schedule A, line 4"] [helper "A medical reimbursement, asked only when Worksheet 2 is used (no otherwise)" = false → helper "Year parameter sales.zero"]
+- rec.other_if_has "Other itemized deductions refunded (zero without one)" (NonNegDollars): Choose — [helper "Another itemized deduction refunded, asked only when Worksheet 2 is used (no otherwise)" = true → helper "Other 2024 itemized deductions refunded or reimbursed in 2025"] [helper "Another itemized deduction refunded, asked only when Worksheet 2 is used (no otherwise)" = false → helper "Year parameter sales.zero"]
+- rec.other_deducted_if_has "The 2024 deduction for those items, asked only with such a refund (zero without one)" (NonNegDollars): Choose — [helper "Another itemized deduction refunded, asked only when Worksheet 2 is used (no otherwise)" = true → helper "The amount deducted on your 2024 Schedule A for the items refunded"] [helper "Another itemized deduction refunded, asked only when Worksheet 2 is used (no otherwise)" = false → helper "Year parameter sales.zero"]
+- rec.path "Worksheet 2 is used — money was paid back for 2024 and you itemized deductions for 2024" (Bool): Choose — [scope helper "In 2025, were you (or, on a joint return, your spouse) paid back an amount you deducted or took a credit for on an earlier year's return, other than a state or local income tax refund?" = false → helper "Year parameter sa.no (no)"] [scope helper "In 2025, were you (or, on a joint return, your spouse) paid back an amount you deducted or took a credit for on an earlier year's return, other than a state or local income tax refund?" = true → refund helper "Did you itemize deductions on Schedule A for 2024?"]
+- rec.has_property_tax "Was any of it a refund of 2024 real estate or personal property tax?" (Bool): Input — Was any of it a refund of state or local real estate tax or personal property tax you deducted for 2024?
+- rec.no "Year parameter sa.no (no)" (Bool): Enter false (sa.no).
+- rec.has_mortgage "Was any of it 2024 mortgage interest refunded (Form 1098 box 4)?" (Bool): Input — Was any of it a refund or credit of home mortgage interest you deducted for 2024 (box 4 of Form 1098)?
+- rec.has_medical_if_path "A medical reimbursement, asked only when Worksheet 2 is used (no otherwise)" (Bool): Choose — [helper "Worksheet 2 is used — money was paid back for 2024 and you itemized deductions for 2024" = true → helper "Was any of it a reimbursement of 2024 medical or dental expenses?"] [helper "Worksheet 2 is used — money was paid back for 2024 and you itemized deductions for 2024" = false → helper "Year parameter sa.no (no)"]
+- rec.medical "Reimbursements in 2025 of 2024 medical and dental expenses" (NonNegDollars): Input — The reimbursements you (or, on a joint return, your spouse) received in 2025 of medical and dental expenses paid in 2024
+- rec.medical_deducted "The medical and dental expense deduction on your 2024 Schedule A, line 4" (NonNegDollars): Input — The amount on line 4 of your 2024 Schedule A (the medical and dental expenses you deducted)
+- line 4 "Itemized deductions for the prior year. For 2024: Schedule A (Form 1040), line 17" (a line of this form judged separately) (NonNegDollars): Enter the amount from refund helper "Your total itemized deductions from your 2024 Schedule A, line 17".
+- rec.has_other_if_path "Another itemized deduction refunded, asked only when Worksheet 2 is used (no otherwise)" (Bool): Choose — [helper "Worksheet 2 is used — money was paid back for 2024 and you itemized deductions for 2024" = true → helper "Was any of it a refund of something else you itemized for 2024?"] [helper "Worksheet 2 is used — money was paid back for 2024 and you itemized deductions for 2024" = false → helper "Year parameter sa.no (no)"]
+- rec.other "Other 2024 itemized deductions refunded or reimbursed in 2025" (NonNegDollars): Input — The refunds and reimbursements you (or, on a joint return, your spouse) received in 2025 of other deductions on your 2024 Schedule A (not state or local taxes, mortgage interest or medical expenses)
+- rec.other_deducted "The amount deducted on your 2024 Schedule A for the items refunded" (NonNegDollars): Input — The amount deducted on your 2024 Schedule A for the items so refunded or reimbursed
+- scope.recovery "In 2025, were you (or, on a joint return, your spouse) paid back an amount you deducted or took a credit for on an earlier year's return, other than a state or local income tax refund?" (on scope) (Bool): Input — In 2025, were you (or, on a joint return, your spouse) paid back an amount you deducted or took a credit for on an earlier year's return, other than a state or local income tax refund?
+- refund.itemized "Did you itemize deductions on Schedule A for 2024?" (on refund) (Bool): Input — Did you itemize deductions on Schedule A for 2024?
+- rec.has_medical "Was any of it a reimbursement of 2024 medical or dental expenses?" (Bool): Input — Was any of it a reimbursement, for example from insurance, of 2024 medical or dental expenses you deducted on your 2024 Schedule A?
+- rec.has_other "Was any of it a refund of something else you itemized for 2024?" (Bool): Input — Was any of it a refund or reimbursement of something else you deducted on your 2024 Schedule A (not state or local income, real estate, personal property or sales tax, mortgage interest, or medical expenses), such as a casualty loss reimbursed?
+
+# What to decide
+
+For each printed line, compare the restatement with what the IRS text says for that line: the line's
+own words on the form or worksheet, and any instruction text for it in the pages given. Decide:
+
+- MATCH: the restatement computes what the IRS line says, allowing for wording. A refusal or a
+  helper may narrow a line to the cases the program supports; that is still a MATCH when the
+  restatement is right within those cases and the refusal names what is excluded.
+- MISMATCH: the restatement computes something different from the IRS line: a different operand,
+  direction, rate, threshold, condition, rounding or omission that would change the value. Quote
+  the IRS words that differ.
+- UNCLEAR: the restatement cannot be judged from the IRS text given. Say what is missing.
+
+Judge every line listed above, in order, exactly once, keyed exactly as shown in quotes after
+"printed" (a printed number, or a marker qualified by a line id when rows share it) or by its helper name.
+
+# Output
+
+Return ONLY a YAML document of the form
+
+lines:
+  - key: "<printed number or helper name>"
+    status: MATCH | MISMATCH | UNCLEAR
+    reason: "<one or two sentences; for MISMATCH quote the IRS text that differs>"
+
+No prose before or after the YAML.
+
+# IRS text (archived snapshots; page markers show document, revision and page)
+
+===== p525 (2025) page 24 of 42, in reading order =====
+Form 8853. To claim an exclusion for accelerated death benefits made on a per diem or other periodic basis, you must file Form 8853 with your return. You don’t have to file Form 8853 to exclude accelerated death benefits paid on the basis of actual expenses incurred.
+Recoveries
+A recovery is a return of an amount you deducted or took a credit for in an earlier year. The most common recoveries are refunds, reimbursements, and rebates of itemized deductions. You may also have recoveries of nonitemized deductions (such as payments on previously deducted bad debts) and recoveries of items for which you previously claimed a tax credit.
+Tax benefit rule. You must include a recovery in your income in the year you receive it up to the amount by which the deduction or credit you took for the recovered amount reduced your tax in the earlier year. For this purpose, any increase to an amount carried over to the current year that resulted from the deduction or credit is considered to have reduced your tax in the earlier year.
+Federal income tax refund. Refunds of federal income taxes aren’t included in your income because they’re never allowed as a deduction from income.
+State tax refund. If you received a state or local income tax refund (or credit or offset) in 2025, you must generally include it in income if you deducted the tax in an earlier year. The payer should send Form 1099-G to you by January 31, 2026. The IRS will also receive a copy of the Form 1099-G. If you file Form 1040 or 1040-SR, use the State and Local Income Tax Refund Worksheet under Instructions for Schedule 1 in the Instructions for Form 1040 to figure the amount (if any) to include in your income. See Itemized Deduction Recoveries, later, for when you must use Worksheet 2, later in this publication. If you could choose to deduct for a tax year either: • State and local income taxes, or • State and local general sales taxes, then
+the maximum refund that you may have to include in income is limited to the excess of the tax you chose to deduct for that year over the tax you didn’t choose to deduct for that year.
+Example 26. For 2024, you can choose a $10,000 state income tax deduction or a $9,000 state general sales tax deduction. You choose to deduct the state income tax. In 2025, you receive a $2,500 state income tax refund. The maximum refund that you may have to include in income is $1,000 because you could have deducted $9,000 in state general sales tax.
+Example 27. For 2024, you can choose a $9,500 state general sales tax deduction based on actual expenses or a $9,200 state income tax deduction. You choose to deduct the general sales tax deduction. In 2025, you return an item you had purchased and receive a $500 sales tax refund. In 2025, you also receive a
+$1,500 state income tax refund. The maximum refund that you may have to include in income is $500 because it’s less than the excess of the tax deducted ($9,500) over the tax you didn’t choose to deduct ($9,200 − $1,500 = $7,700). Because you didn’t choose to deduct the state income tax, you don’t include the state income tax refund in income.
+Mortgage interest refund. If you received a refund or credit in 2025 of mortgage interest paid in an earlier year, the amount should be shown in box 4 of Form 1098. Don’t subtract the refund amount from the interest you paid in 2025. You may have to include it in your income under the rules explained in the following discussions.
+Interest on recovery. If you receive interest on any of the amounts you recover, this interest must be reported as interest income in the year received. For example, report any interest you received on state or local income tax refunds on Form 1040, 1040-SR, or 1040-NR, line 2b.
+Recovery and expense in same year. If the refund or other recovery and the expense occur in the same year, the recovery reduces the deduction or credit and isn’t reported as income.
+Recovery for 2 or more years. If you receive a refund or other recovery that is for amounts you paid in 2 or more separate years, you must allocate, on a pro rata basis, the recovered amount between the years in which you paid it. This allocation is necessary to determine the amount of recovery from any earlier years and to determine the amount, if any, of your allowable deduction for this item for the current year.
+Example 28. You paid 2024 estimated state income tax of $4,000 in four equal payments. You made your fourth payment in January 2025. You had no state income tax withheld during 2024. In 2025, you received a $400 tax refund based on your 2024 state income tax return. You claimed itemized deductions each year on Schedule A (Form 1040). You must allocate the $400 refund between 2024 and 2025, the years in which you paid the tax on which the refund is based. You paid 75% ($3,000 ÷ $4,000) of the estimated tax in 2024, so 75% of the $400 refund, or $300, is for amounts you paid in 2024 and is a recovery item. If all of the $300 is a taxable recovery item, you’ll include $300 on Schedule 1 (Form 1040), line 1, for 2025, and attach a copy of your calculation showing why that amount is less than the amount shown on the Form 1099-G you received from the state. The balance ($100) of the $400 refund is for your January 2025 estimated tax payment. When you figure your deduction for state and local income taxes paid during 2025, you’ll reduce the $1,000 paid in January by $100. Your deduction for state and local income taxes paid during 2025 will include the January net amount of $900 ($1,000 − $100), plus any estimated state income taxes paid in 2025 for 2025, and any state income tax withheld during 2025.
+Joint state or local income tax return. If you filed a joint state or local income tax return in an earlier year and you aren’t filing a joint Form
+1040 or 1040-SR with the same person for 2025, any refund of a deduction claimed on that state or local income tax return must be allocated to the person that paid the expense. If both persons paid a portion of the expense, allocate the refund based on your individual portion. For example, if you paid 25% of the expense, then you would use 25% of the refund to figure if you must include any portion of the refund in your income.
+Registered domestic partners (RDPs) domiciled in community property states. For the rules that apply to RDPs who are domiciled in community property states, see Pub. 555 and Form 8958.
+Deductions not itemized. If you didn’t itemize deductions for the year for which you received the recovery of an expense that was deductible only if you itemized, don’t include any of the recovery amount in your income.
+Example 29. You claimed the standard deduction on your 2024 federal income tax return. In 2025, you received a refund of your 2024 state income tax. Don’t report any of the refund as income because you didn’t itemize deductions for 2024.
+Itemized Deduction Recoveries
+The following discussion explains how to determine the amount to include in your income from a recovery of an amount deducted in an earlier year as an itemized deduction. However, you generally don’t need to use this discussion if you file Form 1040 or 1040-SR and the recovery is for state or local income taxes paid in 2024. Instead, use the State and Local Income Tax Refund Worksheet under Instructions for Schedule 1 in the Instructions for Form 1040 to figure the amount (if any) to include in your income.
+You can’t use the State and Local Income Tax Refund Worksheet—Schedule 1, Line 1, and must use this discussion if you’re a nonresident alien (discussed later) or any of the following statements are true.
+1. You received a refund in 2025 that is for a tax year other than 2024.
+2. You received a refund other than an income tax refund, such as a general sales tax or real property tax refund, in 2025 of an amount deducted or credit claimed in an earlier year.
+3. You had taxable income on your 2024 Form 1040, line 15, but no tax on your Form 1040, line 16, because of the 0% tax rate on net capital gains and qualified dividends in certain situations. See Capital gains, later.
+4. Your 2024 state and local income tax refund is more than your 2024 state and local income tax deduction minus the amount you could have deducted as your 2024 state and local general sales taxes.
+5. You made your last payment of 2024 estimated state or local income tax in 2025.
+6. You owed AMT in 2024.
+24
+Publication 525 (2025)
+
+
+===== p525 (2025) page 25 of 42, in reading order =====
+7. You couldn’t use the full amount of credits you were entitled to in 2024 because the total credits were more than the amount shown on your 2024 Form 1040, line 18.
+8. You could be claimed as a dependent by someone else in 2024.
+9. You received a refund because of a jointly filed state or local income tax return, but you aren’t filing a joint 2025 Form 1040 or 1040-SR with the same person.
+Caution: If you also recovered an amount deducted as a nonitemized deduction, figure the amount of that recovery to include in your income and add it to your adjusted gross income (AGI) before applying the rules explained here. See Nonitemized Deduction Recoveries, later.
+Nonresident aliens. If you’re a nonresident alien and file Form 1040-NR, you can’t claim the standard deduction. If you recover an itemized deduction that you claimed in an earlier year, you must generally include the full amount of the recovery in your income in the year you receive it. However, if you had no taxable income in that earlier year (see Negative taxable income, later), you should complete Worksheet 2 to determine the amount you must include in income. If any other statement under Total recovery included in income, later, isn’t true, see the discussion referenced in the applicable statement to determine the amount to include in income.
+Capital gains. If you determined your tax in the earlier year by using the Schedule D Tax Worksheet, or the Qualified Dividends and Capital Gain Tax Worksheet, and you receive a refund in 2025 of a deduction claimed in that year, you’ll have to refigure your tax for the earlier year to determine if the recovery must be included in your income. If inclusion of the recovery doesn’t change your total tax, you don’t include the recovery in income. However, if your total tax increases by any amount, you must include the recovery in your income up to the amount of the deduction that reduced your tax in the earlier year.
+Total recovery included in income. If you recover any itemized deduction that you claimed in an earlier year, you must generally include the full amount of the recovery in your income in the year you receive it. This rule applies if, for the earlier year, all of the following statements are true.
+1. Your itemized deductions exceeded the standard deduction by at least the amount of the recovery. (If your itemized deductions didn’t exceed the standard deduction by at least the amount of the recovery, see Standard deduction limit, later.)
+2. You had taxable income. (If you had no taxable income, see Negative taxable income, later.)
+3. Your deduction for the item recovered equals or exceeds the amount recovered. (If your deduction was less than the amount recovered, see Recovery limited to deduction, later.)
+4. You had no unused tax credits. (If you had unused tax credits, see Unused tax credits, later.)
+5. You weren’t subject to AMT. (If you were subject to AMT, see Subject to AMT, later.)
+If any of the earlier statements aren’t true, see Total recovery not included in income, later.
+State tax refund. In addition to the previous five items, you must include in your income the full amount of a refund of state or local income tax or general sales tax if the excess of the tax you deducted over the tax you didn’t deduct is more than the refund of the tax deducted. If the refund is more than the excess, see Total recovery not included in income, later.
+Where to report. Enter your state or local income tax refund on Schedule 1 (Form 1040), line 1, and the total of all other recoveries as other income on Schedule 1 (Form 1040), line 8z.
+Example 30. For 2024, you filed a joint return on Form 1040. Your taxable income was $60,000 and you weren’t entitled to any tax credits. Your standard deduction was $29,200, and you had itemized deductions of $30,700. In 2025, you received the following recoveries for amounts deducted on your 2024 return.
+Medical expenses . . . . . . . . . . . . . . . . . . . State and local income tax refund . . . . . . . . . Refund of mortgage interest . . . . . . . . . . . .
+$200 400 325
+Total recoveries . . . . . . . . . . . . . . .
+$925
+None of the recoveries were more than the deductions taken for 2024. The difference between the state and local income tax you deducted and your local general sales tax you could have deducted was more than $400. Your total recoveries are less than the amount by which your itemized deductions exceeded the standard deduction ($30,700 − $29,200 = $1,500), so you must include your total recoveries in your income for 2025. Report the state and local income tax refund of $400 on Schedule 1 (Form 1040), line 1, and the balance of your recoveries, $525, on Schedule 1 (Form 1040), line 8z.
+Total recovery not included in income. If one or more of the five statements listed earlier under Total recovery included in income isn’t true, you may be able to exclude at least part of the recovery from your income. See the discussion referenced in the applicable statement. You may be able to use Worksheet 2 to determine the part of your recovery to include in your income. You can also use Worksheet 2 to determine the part of a state tax refund (discussed earlier) to include in income.
+Allocating the included part. If you aren’t required to include all of your recoveries in your income, and you have both a state income tax refund and other itemized deduction recoveries, you must allocate the taxable recoveries between the state income tax refund you report on Schedule 1 (Form 1040 or 1040-NR), line 1, and the amount you report as other income on Schedule 1 (Form 1040 or 1040-NR), line 8z. If
+you don’t use Worksheet 2, make the allocation as follows.
+1. Divide your state income tax refund by the total of all your itemized deduction recoveries.
+2. Multiply the amount of taxable recoveries by the percentage in (1). This is the amount you report as a state income tax refund.
+3. Subtract the result in (2) above from the amount of taxable recoveries. This is the amount you report as other income.
+Example 31. In 2025, you recovered $2,500 of your 2024 itemized deductions claimed on Schedule A (Form 1040), but the recoveries you must include in your 2025 income are only $1,500. Of the $2,500 you recovered, $500 was due to your state income tax refund. Your state income tax was more than your state general sales tax by $600. The amount you report as a state tax refund on Schedule 1 (Form 1040), line 1, is $300 [($500 ÷ $2,500) × $1,500]. The balance of the taxable recoveries, $1,200, is reported as other income on Schedule 1 (Form 1040), line 8z.
+Standard deduction limit. You’re generally allowed to claim the standard deduction if you don’t itemize your deductions. Only your itemized deductions that are more than your standard deduction are subject to the recovery rule (unless you’re required to itemize your deductions). If your total deductions on the earlier year return weren’t more than your income for that year, include in your income this year the lesser of: • Your recoveries, or • The amount by which your itemized deductions exceeded the standard deduction.
+Standard deduction for earlier years. To determine if amounts recovered in the current year must be included in your income, you must know the standard deduction for your filing status for the year the deduction was claimed. Look in the instructions for your tax return from prior years to locate the standard deduction for the filing status for that prior year. If you filed Form 1040-NR, you couldn’t claim the standard deduction except for certain nonresident aliens from India; see Pub. 519.
+Example 32. You filed a joint return on Form 1040 for 2024 with taxable income of $45,000. Your itemized deductions were $29,450. The standard deduction that you could have claimed was $29,200. In 2025, you recovered $2,100 of your 2024 itemized deductions. None of the recoveries were more than the actual deductions for 2024. Include $250 of the recoveries in your 2025 income. This is the smaller of your recoveries ($2,100) or the amount by which your itemized deductions were more than the standard deduction ($29,450 − $29,200 = $250).
+Negative taxable income. If your taxable income for the prior year (Worksheet 2, line 10) was a negative amount, the recovery you must include in income is reduced by that amount.
+Publication 525 (2025)
+25
+
+
+===== p525 (2025) page 26 of 42, as laid out =====
+You have a negative taxable income for 2024 if                  $200 as an itemized deduction. In 2025, you re-                                     amount you actually paid reduced by
+your:                                                           ceived a $500 reimbursement from your medi-                                         the recovery amount.
+ • Form 1040, the sum of lines 12 and 13,                       cal insurance for your 2024 expenses. The only
+     was more than line 11; or                                  amount of the $500 reimbursement that must                                       Note: If you were required to itemize
+ • Form 1040-NR, line 14, was more than                         be included in your income for 2025 is $200, the                              your deductions in the earlier year, use
+     line 11.                                                   amount actually deducted.                                                     step 1b and not step 1a.
+                                                                                                                                         2. Subtract the amount in step 1 from the
+    Example 33. The facts are the same as in                    Overall limitation on itemized deductions                                   amount of itemized deductions actually al-
+Example 32, except line 14 was $200 more than                   no longer applies. For tax years beginning                                  lowed in the earlier year after applying the
+line 11 on your 2024 Form 1040, giving you a                    after 2017, there is no limitation on itemized de-                          limit on itemized deductions.
+negative taxable income of $200. You must in-                   ductions based on your AGI.
+clude $50 in your 2025 income, rather than                          To determine the part of the recovery you                          The result of step 2 is the amount of the recov-
+$250.                                                           must include in income, follow the two steps be-                       ery to include in your income for the year you re-
+                                                                low.                                                                   ceive the recovery. If your taxable income for
+Recovery limited to deduction. You don’t in-                                                                                           the earlier year was a negative amount, reduce
+clude in your income any amount of your recov-                     1. Figure the greater of:                                           your recovery by the negative amount.
+ery that is more than the amount you deducted                            a. The standard deduction for the earlier                         If you had unused tax credits in the earlier
+in the earlier year. The amount you include in                              year, or                                                   year, see Unused tax credits, later.
+your income is limited to the smaller of:                                                                                                  For more information on this calculation, see
+  • The amount deducted, or                                              b. The amount of itemized deductions                          Revenue Ruling 93-75. This ruling is in Cumula-
+  • The amount recovered.                                                   you would have been allowed for the                        tive Bulletin 1993-2.
+                                                                            earlier year if you had figured them us-
+   Example 34. For 2024, you paid $1,700 for                                ing only the net amount of the recov-
+medical expenses. Because of the limit on de-                               ery item. The net amount is the
+ducting medical expenses, you deducted only
+
+Worksheet 2a. Computations for Worksheet 2, Lines 1a and 1b (Keep for Your Records.)
+
+ To determine amounts to enter on lines 1a and 1b of Worksheet 2, complete the following.
+
+        1.   Enter the income tax refund from Form(s) 1099-G (or similar statement) . . . . . . . . . . . . . . .                                               1.
+        2.   Enter the refunds received for state and local real estate taxes and state and local personal
+             property taxes . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .       2.
+        3.   Total state and local refunds. Add lines 1 and 2. But don’t enter more than the amount of
+             your state and local taxes shown on your 2024 Schedule A (Form 1040), line 5d . . . . . . . .                                                      3.
+        4.   Is the amount of state and local income taxes (or general sales taxes), real estate taxes,
+             and personal property taxes paid in 2024 (generally, this is the amount reported on your
+             2024 Schedule A (Form 1040), line 5d) more than the amount on your 2024 Schedule A
+             (Form 1040), line 5e?
+
+                No. Enter the amount from line 3 on line 4 and go to line 6.
+
+                Yes. Subtract the amount on your 2024 Schedule A (Form 1040), line 5e, from the
+             amount of state and local income taxes (or general sales taxes), real estate taxes, and
+             personal property taxes paid in 2024 (generally, this is the amount reported on your 2024
+             Schedule A (Form 1040), line 5d). Enter the result here . . . . . . . . . . . . . . . . . . . . . . . . . . . . .                                  4.
+        5.   Is the amount on line 3 more than the amount on line 4?
+
+                No. [STOP] None of the refunds on line 1 or 2 are taxable.
+
+                Yes. Subtract line 4 from line 3 and enter the result here . . . . . . . . . . . . . . . . . . . . . . . . . .                                  5.
+        6.   Add lines 1 and 2 and enter the result here . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .                          6.
+        7.   Amount to include on Worksheet 2, line 1a:
+              • If line 5 is blank, enter the amount from line 1.
+              • If there is an amount on line 5, divide line 1 by line 6. Then multiply by the amount on
+                line 5 and enter the result here and on Worksheet 2, line 1a . . . . . . . . . . . . . . . . . . . . . .                                        7.
+        8.   Amount to include on Worksheet 2, line 1b:
+              • If line 5 is blank, enter the amount from line 2.
+              • If there is an amount on line 5, divide line 2 by line 6. Then multiply by the amount on
+                line 5 and enter the result here and on Worksheet 2, line 1b . . . . . . . . . . . . . . . . . . . . . .                                        8.
+
+
+
+
+26                                                                                                                                                               Publication 525 (2025)
+
+
+===== p525 (2025) page 27 of 42, as laid out =====
+Worksheet 2. Recoveries of Itemized Deductions (Keep for Your Records.)
+
+ To determine whether you should complete this worksheet to figure the part of a recovery amount to include in income on your 2025
+ tax return, see Itemized Deduction Recoveries. You generally don’t need to use this worksheet if you file Form 1040 or 1040-SR and
+ the recovery is for state or local income taxes paid for the immediately preceding tax year. If you recovered amounts from more than
+ 1 year, such as a state income tax refund from 2024 and a casualty loss reimbursement from 2023, complete a separate worksheet
+ for each year. Use information from your tax return for the year the expense was deducted.
+
+ A recovery is included in income only to the extent of the deduction amount that reduced your tax in the prior year (year of the
+ deduction). If you were subject to the AMT or your tax credits reduced your tax to zero, see Unused tax credits and Subject to AMT
+ under Itemized Deduction Recoveries. If your recovery was for an itemized deduction that was limited, you should read Itemized
+ deductions limited under Itemized Deduction Recoveries.
+
+ NOTE: Before completing lines 1a and 1b, see Worksheet 2a, Computations for Worksheet 2, Lines 1a and 1b.
+
+     1a.     State/local income tax refund or credit1 . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .                       1a.
+     1b.     State/local real estate and personal property taxes1 . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .                               1b.
+      2.     Enter the total of all other Schedule A (Form 1040) refunds or reimbursements (excluding the
+             amounts you entered on lines 1a and 1b)2 . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .                            2.
+       3.    Add lines 1a, 1b, and 2 . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .               3.
+       4.    Itemized deductions for the prior year. For 2024:
+               • Schedule A (Form 1040), line 17
+               • Schedule A (Form 1040-NR), line 8 . . . . . . . . . . . . . . . . . . . . . . . . . . . . 4.
+       5.    Enter any amount previously refunded to you (don’t enter an amount from
+             line 1a, 1b, or 2) . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .         5.
+       6.    Subtract line 5 from line 4 . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .                6.
+       7.    Standard deduction for the prior year.3 If you filed Form 1040-NR,
+             enter -0- . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .    7.
+       8.    Subtract line 7 from line 6. If the result is zero or less, stop here. The amounts on lines 1a, 1b, and 2
+             aren’t taxable . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .        8.
+      9.     Enter the smaller of line 3 or line 8 . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .                   9.
+     10.     Taxable income for prior year4 (2024 Form 1040, line 15; or 2024 Form
+             1040-NR, line 15) . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 10.
+     11.     Amount to include in income for 2025:
+               • If line 10 is zero or more, enter the amount from line 9.
+               • If line510 is a negative amount, add lines 9 and 10 and enter the result (but not less than
+                  zero) . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .   11.
+
+             If line 11 equals line 3:
+                 Enter the amount from line 1a on Schedule 1 (Form 1040), line 1; or
+                 Enter the amounts from lines 1b and 2 on Schedule 1 (Form 1040), line 8z.
+
+             If line 11 is less than line 3 and either line 1a or line 1b or line 2 is zero:
+                 If there is an amount on line 1a, enter the amount from line 11 on Schedule 1 (Form 1040), line 1; or
+                 If there is an amount on lines 1b and/or 2, enter the amount from line 11 on Schedule 1 (Form 1040), line 8z.
+
+             If line 11 is less than line 3, and there are amounts on line 1a and on line 1b or 2, complete the following
+             worksheet.
+            A. Divide the amount on line 1a by the amount on line 3. Enter the
+               percentage . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . A.
+            B. Multiply the amount on line 11 by the percentage on line A. Enter the result here and on Schedule
+               1 (Form 1040), line 1 . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .              B.
+            C. Subtract the amount on line B from the amount on line 11. Enter the result here and on Schedule
+               1 (Form 1040), line 8z . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .               C.
+
+ 1
+     Don’t enter more than the amount deducted for the prior year. Don’t enter more than the excess of your state and local income tax deduction over your
+      state and local general sales taxes you could have deducted.
+ 2
+     Don’t enter more than the amount deducted for the prior year. If you deducted state and local general sales taxes and received a refund of those taxes,
+      include the amount on line 2, but don’t enter more than the excess of your sales tax deduction over your state and local income tax you could have
+      deducted.
+ 3
+     See the instructions for prior-year forms at IRS.gov for prior-year standard deduction.
+ 4
+     If taxable income is a negative amount, enter that amount in brackets. Don’t enter zero unless your taxable income is exactly zero. See Negative taxable
+       income. Taxable income will have to be adjusted for any net operating loss carryover. For more information, see the Instructions for Form 172.
+ 5
+     For example, $700 + ($400) = $300.
+Unused tax credits. If you recover an item de-                         taxable income and refigure the tax and the                              year. For this purpose, any increase to a credit
+ducted in an earlier year in which you had un-                         credits on the refigured amount. If the refigured                        carried over to the current year that resulted
+used tax credits, you must refigure the earlier                        tax, after application of the credits, is more than                      from deducting the recovered amount in the
+year’s tax to determine if you must include the                        the actual tax in the earlier year, include the re-                      earlier year is considered to have reduced your
+recovery in your income. To do this, add the                           covery in your income up to the amount of the                            tax in the earlier year. If the recovery is for an
+amount of the recovery to your earlier year’s                          deduction that reduced the tax in the earlier                            itemized deduction claimed in a year in which
+
+Publication 525 (2025)                                                                                                                                                                         27
+
+
+===== i1040gi (2025; printed date 2026-02-25) page 88 of 126, in reading order =====
+Instructions for Schedule 1 Additional Income and Adjustments to Income
+General Instructions
+Use Schedule 1 to report income or adjustments to income that can’t be entered directly on Form 1040, 1040-SR, or 1040-NR.
+Additional income is entered on Schedule 1, Part I. The amount on line 10 of Schedule 1 is entered on Form 1040, 1040-SR, or 1040-NR, line 8.
+Adjustments to income are entered on Schedule 1, Part II. The amount on line 26 is entered on Form 1040, 1040-SR, or 1040-NR, line 10.
+Form(s) 1099-K
+If, for tax year 2025, you received a Form(s) 1099-K that shows payments that were included in error (for example, money for gifts or reimbursements) or for personal items that you sold at a loss (for example, an old refrigerator), enter the amount that was included in error or for personal items sold at a loss in the entry space at the top of Schedule 1. • If the entire amount reported to you on Form(s) 1099-K was in error or for personal items sold at a loss, enter the total amount from Form(s) 1099-K, box 1(a), in the entry space at the top of Schedule 1. • If only some of the amount reported to you on Form(s) 1099-K in box 1(a) was in error or for personal items sold at a loss, only enter the amount that was in error or for personal items sold at a loss in the entry space at the top of Schedule 1. The remaining amounts reported to you on Form(s) 1099-K should be reported elsewhere on your return depending on the nature of the transactions. • If you received more than one incorrect Form(s) 1099-K, with amounts reported in error or for personal items sold at a loss, add the incorrect amounts together and enter the total incorrect amount in the entry space at the top of Schedule 1. The remaining amounts reported to you on Form(s) 1099-K in
+box 1(a) should be reported elsewhere on your return depending on the nature of the transactions.
+If you received a Form 1099-K
+for a personal item that you
+TIP
+sold at a gain, don’t report this amount in the entry space at the top of Schedule 1; instead, report it as you would report any other capital gain on Form 8949 and Schedule D.
+For 2025, payment card com-
+panies, payment apps, and on-
+TIP
+line marketplaces will be required to send you a Form 1099-K only if the amount of your business transactions during the year is more than $20,000 and the total number of your transactions is more than 200.
+Example–Incorrect Form 1099-K. You received a Form 1099-K that incorrectly showed $800 of payments to you in box 1(a). You would enter $800 in the entry space at the top of Schedule 1.
+Example–Personal item sold at a loss. You bought a couch for $1,000 and sold it through a third-party vendor for $700, which was reported in box 1(a) of your Form 1099-K. You would enter $700 in the entry space at the top of Schedule 1.
+Example–Personal items sold at a loss and a gain. In addition to selling your couch for $700, you also sold a handbag that you bought for $800 and sold for $1,200. Your Form 1099-K shows $1,900 in box 1(a). You would enter $700 in the entry space at the top of Schedule 1 for your loss on selling the couch, and the remaining $400 of gain from the sale of the handbag would be reported as capital gain on Form 8949 and Schedule D.
+Example–Multiple incorrect Form(s) 1099-K. You received a Form 1099-K that incorrectly showed $800 of payments to you in box 1(a). You also received a Form 1099-K that reported $6,000 in box 1(a) but $700 of that amount was reported in error. You
+would enter $1,500 in the entry space at the top of Schedule 1. The remaining $5,300 should be reported elsewhere on your return depending on the nature of the transactions.
+Additional Income
+Line 1
+Taxable Refunds, Credits, or Offsets of State and Local Income Taxes
+None of your refund is taxable
+if, in the year you paid the tax,
+TIP
+you either (a) didn’t itemize deductions, or (b) elected to deduct state and local general sales taxes instead of state and local income taxes.
+If you received a refund, credit, or offset of state or local income taxes in 2025, you may be required to report this amount. If you didn’t receive a Form 1099-G, check with the government agency that made the payments to you. Your 2025 Form 1099-G may have been made available to you only in an electronic format, and you will need to get instructions from the agency to retrieve this document. Report any taxable refund you received even if you didn’t receive Form 1099-G.
+If you chose to apply part or all of the refund to your 2025 estimated state or local income tax, the amount applied is treated as received in 2025. If the refund was for a tax you paid in 2024 and you deducted state and local income taxes on your 2024 Schedule A, use the State and Local Income Tax Refund Worksheet in these instructions to see if any of your refund is taxable. Exception. See Itemized Deduction Recoveries in Pub. 525 instead of using the State and Local Income Tax Refund Worksheet in these instructions if any of the following applies.
+88
+

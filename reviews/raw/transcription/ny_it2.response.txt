@@ -1,0 +1,41 @@
+```yaml
+lines:
+  - id: ny_it2.h_state_shown
+    printed: "(helper)"
+    label: "Box 17a is completed: New York State income tax withheld is shown on this Form W-2"
+    type: Bool
+    expr:
+      op: test
+      gt: [ny_it2.state_withheld, {const: 0}]
+    note: "The IT-2 instructions say to leave boxes 16a and 17a blank if you have no New York State wages or withholding. The interface has no New York State wages input. So box 17a is shown only when New York State withholding (W-2 box 17 for NY) is more than zero. A blank box and a zero box carry the same amount."
+  - id: ny_it2.state_whole
+    printed: "17a (whole dollars)"
+    label: "Box 17a NYS income tax withheld (enter whole dollar amounts only; drop amounts below 50 cents and increase amounts from 50 to 99 cents to the next dollar)"
+    type: NonNegDollars
+    expr:
+      op: round
+      of: ny_it2.state_withheld
+      unit: 100
+      rule: half_up
+    shown_when: ny_it2.h_state_shown
+    note: "Rounding rule from 'Entering whole dollar amounts': amounts below 50 cents are dropped, and 50 to 99 cents go up to the next dollar. This is half-up rounding to the dollar. The rounded amounts from all IT-2 records go into Form IT-201, line 72."
+  - id: ny_it2.h_city_shown
+    printed: "(helper)"
+    label: "Box 19 (NYC locality) is completed: New York City income tax withheld is shown on this Form W-2"
+    type: Bool
+    expr:
+      op: test
+      gt: [ny_it2.city_withheld, {const: 0}]
+    note: "The instructions say to complete locality boxes 18 through 20 only for NYC or Yonkers wages and withholding, if reported on the federal Form W-2. There is no locality-wages input. So the NYC box 19 amount is shown only when NYC withholding is more than zero."
+  - id: ny_it2.city_whole
+    printed: "19 (whole dollars)"
+    label: "Box 19 Local income tax withheld, locality NYC (enter whole dollar amounts only; drop amounts below 50 cents and increase amounts from 50 to 99 cents to the next dollar)"
+    type: NonNegDollars
+    expr:
+      op: round
+      of: ny_it2.city_withheld
+      unit: 100
+      rule: half_up
+    shown_when: ny_it2.h_city_shown
+    note: "On the form, box 19 holds either NYC or Yonkers withholding (in Locality a or b). This line is the NYC amount, which goes to Form IT-201, line 73. The Yonkers amount (ny_it2.yonkers_withheld, for line 74) was not requested here as a separate whole-dollar line. Rounding is half-up to the dollar, as for box 17a."
+```

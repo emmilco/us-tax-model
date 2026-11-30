@@ -1,0 +1,7 @@
+verdict: "WIDE"
+findings:
+  - kind: "WIDE"
+    situation: "A filer whose Form 1095-A policy is shared with another tax family (for example, a former spouse after a 2025 divorce, or a child someone else claims) completes Part IV and is allocated only a percentage of the policy's APTC, but truthfully enters the full May column C amount printed on the form."
+    source_text: "i8962 (2025) p. 17, Column (f): \"If you completed Part IV for any Form 1095-A, include only the amounts of the monthly APTC allocated to you, if any, using the allocation percentage you entered on Form 8962, lines 30 through 33, column (g)\""
+    why: "The question asks for the May 2025 column C amount on the form, and that unallocated figure feeds line 16(f) and, through it, line 11(f). In shared-policy cases the lines need only the allocated share. The listed refusal names only married filing separately, so it does not clearly cover allocations that arise under other filing statuses."
+    bound: ""

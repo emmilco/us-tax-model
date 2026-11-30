@@ -1,0 +1,10 @@
+verdict: "SOURCE"
+findings:
+  - kind: "SOURCE"
+    situation: "A filer installs an electric or natural gas heat pump that does not achieve the highest CEE efficiency tier."
+    irs_text: "i5695 p. 7, Lines 29a Through 29h: \"Enter the QMID and amount you paid for the most expensive electric or natural gas heat pump that achieves the highest efficiency tier established by the CEE...\"; gate: \"An electric or natural gas heat pump was installed\""
+    why: "The IRS line condition requires the highest CEE efficiency tier, while the gate only asks whether an electric or natural gas heat pump was installed. The gate can therefore be true when line 29a and line 29b have no amount."
+  - kind: "WIDE"
+    situation: "A standard-efficiency electric or natural gas heat pump is installed."
+    irs_text: "i5695 p. 7, Lines 29a Through 29h: \"...that achieves the highest efficiency tier established by the CEE...\""
+    why: "The gate is true for any electric or natural gas heat pump, but lines 29a and 29b are zero unless the highest CEE tier is met."

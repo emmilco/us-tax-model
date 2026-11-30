@@ -1,0 +1,22 @@
+lines:
+  - key: "1"
+    status: MISMATCH
+    reason: "IRS line 1 says 'Enter the total of all collectibles gain or (loss) from items you reported on Form 8949, Part II'; the restatement uses a $0 div helper with NonNegDollars, omitting that gain/loss."
+  - key: "2"
+    status: MATCH
+    reason: "Within the supported distribution-only cases, line 2 is $0 when there is no section 1202 exclusion, and the div helper refuses when section 1202 distributions are present, naming Form 8949 code Q / Form 6251 as excluded."
+  - key: "3"
+    status: MISMATCH
+    reason: "IRS line 3 says 'Enter the total of all collectibles gain or (loss) from Form 4684, line 4 (but only if Form 4684, line 15, is more than zero); Form 6252; Form 6781, Part II; and Form 8824'; the restatement is a $0 div helper and omits those sources and losses."
+  - key: "5"
+    status: MISMATCH
+    reason: "IRS line 5 also includes 'Schedule K-1 (Form 1041), box 11, code D'; the restatement only takes Schedule D line 14."
+  - key: "4"
+    status: MISMATCH
+    reason: "IRS line 4 says 'Enter the total of any collectibles gain reported to you on: Form 1099-DIV, box 2d; Form 2439, box 1d; and Schedule K-1 from a partnership, S corporation, estate, or trust'; the restatement only uses Form 1099-DIV box 2d."
+  - key: "6"
+    status: MATCH
+    reason: "Taking the smaller of Schedule D line 7 and zero gives the line 7 loss when it is a loss, and zero otherwise, matching IRS line 6."
+  - key: "7"
+    status: MATCH
+    reason: "The helper adds lines 1 through 6 and floors at zero; subtracting the zero helper does not change that, matching IRS line 7."

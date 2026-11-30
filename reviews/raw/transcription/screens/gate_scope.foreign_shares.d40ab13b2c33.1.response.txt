@@ -1,0 +1,10 @@
+verdict: "COVERS"
+findings:
+  - kind: "WIDE"
+    situation: "A filer holds a small minority stake in a foreign operating company that is neither a controlled foreign corporation nor a passive foreign investment company."
+    irs_text: "i1040gi p. 91, Line 8n: 'Section 951 generally requires that a U.S. shareholder of a controlled foreign corporation include in income its pro rata share'; i1040gi p. 34, Line 16: 'Any tax from Form 8621, line 16e, relating to a section 1291 fund'"
+    why: "The gate is answered yes by any foreign share or option holding, but the cited lines have no amount unless the company is a CFC or the fund is a section 1291 PFIC. This is intentionally overinclusive."
+  - kind: "WIDE"
+    situation: "A filer holds shares of a PFIC for which a QEF or mark-to-market election applies, so no section 1291 tax or interest is reported."
+    irs_text: "i1040gi p. 34, Line 16: 'Any tax from Form 8621, line 16e, relating to a section 1291 fund'; i1040gi p. 114, Line 17p: 'interest amount from Form 8621, line 16f, relating to distributions from, and dispositions of, stock of a section 1291 fund'"
+    why: "The gate asks about any PFIC, while these lines matter only for a section 1291 fund; a non-section-1291 PFIC triggers extra questions but no cited amount."

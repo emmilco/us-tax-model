@@ -1,0 +1,14 @@
+```yaml
+verdict: "NARROW"
+findings:
+  - kind: "NARROW"
+    situation: "A self-employed filer made nondeductible SEP contributions in an earlier year and is carrying the excess into 2025, but made only a small 2025 contribution or none."
+    source_text: "p560 p. 11: 'The most you can deduct for your contributions to your or your employee's SEP IRA is the lesser of ... Your contributions (including any excess contributions carryover)'; 'you can carry over and deduct the difference in later years'"
+    why: "The question asks only for contributions made for 2025, so a truthful answer leaves out the prior-year carryover. Schedule 1, line 16 then drops a deductible carryover, and the excess gate compares the wrong total."
+    bound: ""
+  - kind: "WIDE"
+    situation: "A self-employed filer's SEP IRA is a Roth SEP IRA, so the employer contributions they made for themselves for 2025 go into a Roth account."
+    source_text: "p560 p. 9: 'A SEP IRA may either be a traditional IRA (a traditional SEP IRA) or a Roth IRA (a Roth SEP IRA)'; p. 10: 'For contributions to a Roth SEP IRA ... employer matching and nonelective contributions should be reported in boxes 1 and 2a of Form 1099-R'"
+    why: "The question ('Contributions to your own SEP IRA for 2025') covers Roth SEP contributions. Those contributions are taxable to the participant rather than excluded, so they should not reach the line 16 deduction. The worksheet removes Roth amounts in step 20, but the question does not."
+    bound: ""
+```

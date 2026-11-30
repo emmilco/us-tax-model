@@ -1,0 +1,29 @@
+```yaml
+claims:
+  - item: "sa.mortgage_interest"
+    sentences:
+      - quote: "If you are claiming the mortgage interest credit (for holders of qualified mortgage credit certificates issued by state or local governmental units or agencies), subtract the amount shown on Form 8396, line 3, from the total deductible interest you paid on your home mortgage."
+        page: "i1040sca p. 8"
+      - quote: "Don't include on Schedule A items deducted elsewhere, such as on Form 1040, Form 1040-SR, Schedule 1-A, or Schedule C, E, or F."
+        page: "i1040sca p. 1"
+    why_uncovered: "The line 8a question asks for Form 1098 interest and points on a main or second home. It reduces that amount only for a shared loan and interest prepaid for a period after 2025. Nothing asks about a Form 8396 mortgage credit certificate, and no refusal covers one, so the Form 8396 line 3 amount is never subtracted. The real estate tax path does split a rental's taxes between Schedule E and Schedule A (rental_tax_sum, and 'not used for business' on line 5b). The mortgage interest question does not do the same: it never tells the filer to leave out interest on a rented second home that is already deducted on Schedule E, which this tool supports. That interest would be deducted twice."
+    effect: "amount"
+  - item: "sa.line11"
+    sentences:
+      - quote: "Gifts to civic leagues, social and sports clubs, labor unions, and chambers of commerce."
+        page: "i1040sca p. 10"
+      - quote: "Gifts to organizations engaged in certain political activities that are of direct financial interest to your trade or business."
+        page: "i1040sca p. 10"
+      - quote: "To be contemporaneous, you must get the written acknowledgment from the charitable organization by the date you file your return or the due date (including extensions) for filing your return, whichever is earlier."
+        page: "i1040sca p. 10"
+      - quote: "You can deduct up to $50 a month for each full calendar month the student lives with you."
+        page: "p526 p. 6"
+      - quote: "For example, if you are providing a home for a student as part of a state or local government program, you can't deduct your expenses as charitable contributions."
+        page: "p526 p. 6"
+      - quote: "If you issue and deliver a promissory note to a charity as a contribution, it isn't a contribution until you make the note payments."
+        page: "p526 p. 22"
+      - quote: "If your contribution depends on a future act or event to become effective, you can't take a deduction unless there is only a negligible chance the act or event won't take place."
+        page: "p526 p. 22"
+    why_uncovered: "The line 11 question's leave-out list covers political contributions, club and lodge dues, for-profit and lobbying groups, and several other items. It does not exclude gifts to civic leagues, labor unions or chambers of commerce. It also does not exclude gifts to organizations whose political activities are of direct financial interest to the filer's business. The question requires an acknowledgment for gifts of $250 or more but not the deadline that makes it contemporaneous. sa.gifts expressly invites the costs of hosting a student, but line 11 has no $50-per-month cap and no exclusion for government programs or for relatives and dependents. Nothing addresses the timing rule for promissory notes or conditional gifts."
+    effect: "amount"
+```

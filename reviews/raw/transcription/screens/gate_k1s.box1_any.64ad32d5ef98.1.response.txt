@@ -1,0 +1,10 @@
+verdict: "NARROW"
+findings:
+  - kind: "NARROW"
+    situation: "An S corporation has no box 1 ordinary business income or loss, but the shareholder has deductions or credits from a corporate trade or business activity and the shareholder's or spouse's work affects whether those deductions or credits are nonpassive."
+    irs_text: "i1120ssk p. 5: 'Income (loss), deductions, and credits from an activity are nonpassive if you determine that: • You materially participated in a trade or business activity of the corporation...'"
+    why: "The work question is asked only if box 1 shows an amount, so with zero box 1 the tool treats work as false; the IRS text can make material participation matter for deductions and credits from the activity even without a box 1 amount."
+  - kind: "NARROW"
+    situation: "An S corporation has no box 1 amount, but it has deductions or credits from an activity of trading personal property for its owners."
+    irs_text: "i1120ssk p. 4: 'Passive activities don’t include the following. ... 4. Activities of trading personal property for the account of owners of interests in the activities.'"
+    why: "The trading question is gated off when box 1 is zero, but the IRS text treats that trading activity as outside passive activities, which can matter for deductions or credits even when box 1 itself is zero."

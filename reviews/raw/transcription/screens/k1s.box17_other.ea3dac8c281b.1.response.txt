@@ -1,0 +1,12 @@
+```yaml
+verdict: "WIDE"
+findings:
+  - kind: "WIDE"
+    situation: "Box 17 shows code AJ (excess business loss information) because the corporation had business deductions, but the filer has no business loss overall, so Form 461 does not apply and the tool would compute the return correctly by ignoring the statement. The filer must still tick 'A code other than A, B, V or AC' and is refused."
+    irs_text: "i1120ssk p. 18, Code AJ: \"If the corporation has deductions attributable to a business activity, it'll provide a statement ... You can use this, along with other information, to figure any excess business loss limitation. See section 461(l) and the Instructions for Form 461\"; question: \"Does box 17 of this Schedule K-1 show any code other than A, B, V or AC?\""
+    why: "Code AJ is information that matters only if an excess business loss limitation applies. Corporations attach it routinely, so the code-based wording refuses many filers whose return needs nothing beyond what the tool computes."
+  - kind: "WIDE"
+    situation: "Box 17 shows code AA or AB (excess taxable income or excess business interest income), but the filer is not required to file Form 8990, so the amounts need no reporting. The filer must still answer YES."
+    irs_text: "i1120ssk p. 18, Code AA: \"Report this amount of excess taxable income in column (c) of Form 8990, Schedule B, line 45, if you are required to file Form 8990\"; Code AB: same, column (d), \"if you are required to file Form 8990\""
+    why: "Under the IRS text these codes are used only if the shareholder must file Form 8990. Otherwise ignoring them is correct, yet any code outside A, B, V and AC forces YES."
+```

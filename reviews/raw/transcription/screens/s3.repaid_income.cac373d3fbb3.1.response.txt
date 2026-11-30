@@ -1,0 +1,16 @@
+```yaml
+verdict: "NARROW"
+findings:
+  - kind: "NARROW"
+    situation: "A filer has a refundable credit or payment on Schedule 3 line 13a, 13c, 13d or 13z, such as a Form 2439 undistributed capital gains credit, a net elective payment from Form 3800, a deferred 965 amount, or a section 960(c) or Form 1062 amount, and has repaid nothing. That filer truthfully answers NO, and the tool enters $0 on line 14."
+    irs_text: "f1040s3 (2025) line 14: \"Total other payments or refundable credits. Add lines 13a through 13z\"; line 13a \"Form 2439\"; i1040gi p. 117, Line 13z: \"Use line 13z to report the credit under section 960(c)... Also use line 13z to report the amount of U.S. tax allocable to the U.S. Virgin Islands... enter 75% of your applicable net tax liability from Form 1062, line 14.\""
+    why: "The tool computes the whole of line 14 as zero, but this question only asks about repaid income, which is line 13b. Nothing in its wording leads a filer with amounts on 13a, 13c, 13d or 13z to answer YES."
+  - kind: "UNCLEAR"
+    situation: "On a joint return, each spouse repaid $3,000 or less, but together they repaid more than $3,000, for example $2,000 each. A filer could read the question per person and answer NO."
+    irs_text: "p525 p. 36, Caution: \"When determining whether the amount you repaid was less than $3,000, consider the total amount being repaid on the return. Each instance of repayment isn't considered separately.\""
+    why: "The wording \"you (or, on a joint return, your spouse)... more than $3,000 in total\" and the help text \"Add up everything you (or... your spouse) paid back\" can be read as testing each spouse separately. The IRS test uses the combined total on the return."
+  - kind: "WIDE"
+    situation: "A filer repaid more than $3,000 of income from an earlier year that was not held under a claim of right, for example misappropriated funds. No line 13b credit is available, so the tool's $0 would be correct, yet the wording makes the filer answer YES."
+    irs_text: "p525 p. 36: \"you can deduct the repayment... if you included the income under a claim of right. This means that at the time you included the income, it appeared that you had an unrestricted right to it\"; i1040gi p. 117, Line 13b: \"amounts you included in your income in an earlier year because it appeared you had a right to the income\""
+    why: "The question asks only whether more than $3,000 \"that you had reported as income in an earlier year\" was paid back. It leaves out the claim-of-right condition that makes the line 13b credit available."
+```

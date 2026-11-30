@@ -1,0 +1,342 @@
+```yaml
+lines:
+  - key: "(line 38)"
+    status: MATCH
+    reason: "Each schedule is keyed on 'If line 38 is:', so the input is IT-201 line 38 as supplied by the calling line."
+  - key: "(band 1) (single.b1.excess)"
+    status: MATCH
+    reason: "Single/MFS band 1 is '4% of line 38'. That equals line 38 minus $0."
+  - key: "(band 1) (single.b1.product)"
+    status: UNCLEAR
+    reason: "The 4% rate matches '4% of line 38'. The provided text gives no rule for rounding the product to whole dollars (half up)."
+  - key: "(band 1) (single.b1.base)"
+    status: MATCH
+    reason: "Band 1 has no fixed amount, so the base is $0."
+  - key: "The tax is (single.b1.tax)"
+    status: MATCH
+    reason: "Base plus product equals '4% of line 38'."
+  - key: "(band 2) (single.b2.excess)"
+    status: MATCH
+    reason: "Matches 'of the excess over $8,500'."
+  - key: "(band 2) (single.b2.product)"
+    status: UNCLEAR
+    reason: "The 4.5% rate matches. The provided text does not state any whole-dollar rounding of the product."
+  - key: "(band 2) (single.b2.base)"
+    status: MATCH
+    reason: "Matches '$340 plus'."
+  - key: "The tax is (single.b2.tax)"
+    status: MATCH
+    reason: "Matches '$340 plus 4.5% of the excess over $8,500'."
+  - key: "(band 3) (single.b3.excess)"
+    status: MATCH
+    reason: "Matches 'of the excess over 11,700'."
+  - key: "(band 3) (single.b3.product)"
+    status: UNCLEAR
+    reason: "The 5.25% rate matches. The provided text does not state any whole-dollar rounding of the product."
+  - key: "(band 3) (single.b3.base)"
+    status: MATCH
+    reason: "Matches '484 plus'."
+  - key: "The tax is (single.b3.tax)"
+    status: MATCH
+    reason: "Matches '484 plus 5.25% of the excess over 11,700'."
+  - key: "(band 4) (single.b4.excess)"
+    status: MATCH
+    reason: "Matches 'of the excess over 13,900'."
+  - key: "(band 4) (single.b4.product)"
+    status: UNCLEAR
+    reason: "The 5.5% rate matches. The provided text does not state any whole-dollar rounding of the product."
+  - key: "(band 4) (single.b4.base)"
+    status: MATCH
+    reason: "Matches '600 plus'."
+  - key: "The tax is (single.b4.tax)"
+    status: MATCH
+    reason: "Matches '600 plus 5.5% of the excess over 13,900'."
+  - key: "(band 5) (single.b5.excess)"
+    status: MATCH
+    reason: "Matches 'of the excess over 80,650'."
+  - key: "(band 5) (single.b5.product)"
+    status: UNCLEAR
+    reason: "The 6% rate matches. The provided text does not state any whole-dollar rounding of the product."
+  - key: "(band 5) (single.b5.base)"
+    status: MATCH
+    reason: "Matches '4,271 plus'."
+  - key: "The tax is (single.b5.tax)"
+    status: MATCH
+    reason: "Matches '4,271 plus 6% of the excess over 80,650'."
+  - key: "(band 6) (single.b6.excess)"
+    status: MATCH
+    reason: "Matches 'of the excess over 215,400'."
+  - key: "(band 6) (single.b6.product)"
+    status: UNCLEAR
+    reason: "The 6.85% rate matches. The provided text does not state any whole-dollar rounding of the product."
+  - key: "(band 6) (single.b6.base)"
+    status: MATCH
+    reason: "Matches '12,356 plus'."
+  - key: "The tax is (single.b6.tax)"
+    status: MATCH
+    reason: "Matches '12,356 plus 6.85% of the excess over 215,400'."
+  - key: "(band 7) (single.b7.excess)"
+    status: MATCH
+    reason: "Matches 'of the excess over 1,077,550'."
+  - key: "(band 7) (single.b7.product)"
+    status: UNCLEAR
+    reason: "The 9.65% rate matches. The provided text does not state any whole-dollar rounding of the product."
+  - key: "(band 7) (single.b7.base)"
+    status: MATCH
+    reason: "Matches '71,413 plus'."
+  - key: "The tax is (single.b7.tax)"
+    status: MATCH
+    reason: "Matches '71,413 plus 9.65% of the excess over 1,077,550'."
+  - key: "(band 8) (single.b8.excess)"
+    status: MATCH
+    reason: "Matches 'of the excess over 5,000,000'."
+  - key: "(band 8) (single.b8.product)"
+    status: UNCLEAR
+    reason: "The 10.3% rate matches. The provided text does not state any whole-dollar rounding of the product."
+  - key: "(band 8) (single.b8.base)"
+    status: MATCH
+    reason: "Matches '449,929 plus'."
+  - key: "The tax is (single.b8.tax)"
+    status: MATCH
+    reason: "Matches '449,929 plus 10.3% of the excess over 5,000,000'."
+  - key: "(band 9) (single.b9.excess)"
+    status: MATCH
+    reason: "Matches 'of the excess over 25,000,000'."
+  - key: "(band 9) (single.b9.product)"
+    status: UNCLEAR
+    reason: "The 10.9% rate matches. The provided text does not state any whole-dollar rounding of the product."
+  - key: "(band 9) (single.b9.base)"
+    status: MATCH
+    reason: "Matches '2,509,929 plus'."
+  - key: "The tax is (single.b9.tax)"
+    status: MATCH
+    reason: "Matches '2,509,929 plus 10.9% of the excess over 25,000,000'."
+  - key: "The tax is (single.result)"
+    status: MATCH
+    reason: "The band boundaries ('over ... but not over ...') match the single/MFS schedule rows: 8,500; 11,700; 13,900; 80,650; 215,400; 1,077,550; 5,000,000; 25,000,000."
+  - key: "(band 1) (mfj.b1.excess)"
+    status: MATCH
+    reason: "MFJ/QSS band 1 is '4% of line 38'. That equals line 38 minus $0."
+  - key: "(band 1) (mfj.b1.product)"
+    status: UNCLEAR
+    reason: "The 4% rate matches. The provided text does not state any whole-dollar rounding of the product."
+  - key: "(band 1) (mfj.b1.base)"
+    status: MATCH
+    reason: "Band 1 has no fixed amount, so the base is $0."
+  - key: "The tax is (mfj.b1.tax)"
+    status: MATCH
+    reason: "Base plus product equals '4% of line 38'."
+  - key: "(band 2) (mfj.b2.excess)"
+    status: MATCH
+    reason: "Matches 'of the excess over $17,150'."
+  - key: "(band 2) (mfj.b2.product)"
+    status: UNCLEAR
+    reason: "The 4.5% rate matches. The provided text does not state any whole-dollar rounding of the product."
+  - key: "(band 2) (mfj.b2.base)"
+    status: MATCH
+    reason: "Matches '$686 plus'."
+  - key: "The tax is (mfj.b2.tax)"
+    status: MATCH
+    reason: "Matches '$686 plus 4.5% of the excess over $17,150'."
+  - key: "(band 3) (mfj.b3.excess)"
+    status: MATCH
+    reason: "Matches 'of the excess over 23,600'."
+  - key: "(band 3) (mfj.b3.product)"
+    status: UNCLEAR
+    reason: "The 5.25% rate matches. The provided text does not state any whole-dollar rounding of the product."
+  - key: "(band 3) (mfj.b3.base)"
+    status: MATCH
+    reason: "Matches '976 plus'."
+  - key: "The tax is (mfj.b3.tax)"
+    status: MATCH
+    reason: "Matches '976 plus 5.25% of the excess over 23,600'."
+  - key: "(band 4) (mfj.b4.excess)"
+    status: MATCH
+    reason: "Matches 'of the excess over 27,900'."
+  - key: "(band 4) (mfj.b4.product)"
+    status: UNCLEAR
+    reason: "The 5.5% rate matches. The provided text does not state any whole-dollar rounding of the product."
+  - key: "(band 4) (mfj.b4.base)"
+    status: MATCH
+    reason: "Matches '1,202 plus'."
+  - key: "The tax is (mfj.b4.tax)"
+    status: MATCH
+    reason: "Matches '1,202 plus 5.5% of the excess over 27,900'."
+  - key: "(band 5) (mfj.b5.excess)"
+    status: MATCH
+    reason: "Matches 'of the excess over 161,550'."
+  - key: "(band 5) (mfj.b5.product)"
+    status: UNCLEAR
+    reason: "The 6% rate matches. The provided text does not state any whole-dollar rounding of the product."
+  - key: "(band 5) (mfj.b5.base)"
+    status: MATCH
+    reason: "Matches '8,553 plus'."
+  - key: "The tax is (mfj.b5.tax)"
+    status: MATCH
+    reason: "Matches '8,553 plus 6% of the excess over 161,550'."
+  - key: "(band 6) (mfj.b6.excess)"
+    status: MATCH
+    reason: "Matches 'of the excess over 323,200'."
+  - key: "(band 6) (mfj.b6.product)"
+    status: UNCLEAR
+    reason: "The 6.85% rate matches. The provided text does not state any whole-dollar rounding of the product."
+  - key: "(band 6) (mfj.b6.base)"
+    status: MATCH
+    reason: "Matches '18,252 plus'."
+  - key: "The tax is (mfj.b6.tax)"
+    status: MATCH
+    reason: "Matches '18,252 plus 6.85% of the excess over 323,200'."
+  - key: "(band 7) (mfj.b7.excess)"
+    status: MATCH
+    reason: "Matches 'of the excess over 2,155,350'."
+  - key: "(band 7) (mfj.b7.product)"
+    status: UNCLEAR
+    reason: "The 9.65% rate matches. The provided text does not state any whole-dollar rounding of the product."
+  - key: "(band 7) (mfj.b7.base)"
+    status: MATCH
+    reason: "Matches '143,754 plus'."
+  - key: "The tax is (mfj.b7.tax)"
+    status: MATCH
+    reason: "Matches '143,754 plus 9.65% of the excess over 2,155,350'."
+  - key: "(band 8) (mfj.b8.excess)"
+    status: MATCH
+    reason: "Matches 'of the excess over 5,000,000'."
+  - key: "(band 8) (mfj.b8.product)"
+    status: UNCLEAR
+    reason: "The 10.3% rate matches. The provided text does not state any whole-dollar rounding of the product."
+  - key: "(band 8) (mfj.b8.base)"
+    status: MATCH
+    reason: "Matches '418,263 plus'."
+  - key: "The tax is (mfj.b8.tax)"
+    status: MATCH
+    reason: "Matches '418,263 plus 10.3% of the excess over 5,000,000'."
+  - key: "(band 9) (mfj.b9.excess)"
+    status: MATCH
+    reason: "Matches 'of the excess over 25,000,000'."
+  - key: "(band 9) (mfj.b9.product)"
+    status: UNCLEAR
+    reason: "The 10.9% rate matches. The provided text does not state any whole-dollar rounding of the product."
+  - key: "(band 9) (mfj.b9.base)"
+    status: MATCH
+    reason: "Matches '2,478,263 plus'."
+  - key: "The tax is (mfj.b9.tax)"
+    status: MATCH
+    reason: "Matches '2,478,263 plus 10.9% of the excess over 25,000,000'."
+  - key: "The tax is (mfj.result)"
+    status: MATCH
+    reason: "The band boundaries match the MFJ/QSS schedule rows: 17,150; 23,600; 27,900; 161,550; 323,200; 2,155,350; 5,000,000; 25,000,000."
+  - key: "(band 1) (hoh.b1.excess)"
+    status: MATCH
+    reason: "HOH band 1 is '4% of line 38'. That equals line 38 minus $0."
+  - key: "(band 1) (hoh.b1.product)"
+    status: UNCLEAR
+    reason: "The 4% rate matches. The provided text does not state any whole-dollar rounding of the product."
+  - key: "(band 1) (hoh.b1.base)"
+    status: MATCH
+    reason: "Band 1 has no fixed amount, so the base is $0."
+  - key: "The tax is (hoh.b1.tax)"
+    status: MATCH
+    reason: "Base plus product equals '4% of line 38'."
+  - key: "(band 2) (hoh.b2.excess)"
+    status: MATCH
+    reason: "Matches 'of the excess over $12,800'."
+  - key: "(band 2) (hoh.b2.product)"
+    status: UNCLEAR
+    reason: "The 4.5% rate matches. The provided text does not state any whole-dollar rounding of the product."
+  - key: "(band 2) (hoh.b2.base)"
+    status: MATCH
+    reason: "Matches '$512 plus'."
+  - key: "The tax is (hoh.b2.tax)"
+    status: MATCH
+    reason: "Matches '$512 plus 4.5% of the excess over $12,800'."
+  - key: "(band 3) (hoh.b3.excess)"
+    status: MATCH
+    reason: "Matches 'of the excess over 17,650'."
+  - key: "(band 3) (hoh.b3.product)"
+    status: UNCLEAR
+    reason: "The 5.25% rate matches. The provided text does not state any whole-dollar rounding of the product."
+  - key: "(band 3) (hoh.b3.base)"
+    status: MATCH
+    reason: "Matches '730 plus'."
+  - key: "The tax is (hoh.b3.tax)"
+    status: MATCH
+    reason: "Matches '730 plus 5.25% of the excess over 17,650'."
+  - key: "(band 4) (hoh.b4.excess)"
+    status: MATCH
+    reason: "Matches 'of the excess over 20,900'."
+  - key: "(band 4) (hoh.b4.product)"
+    status: UNCLEAR
+    reason: "The 5.5% rate matches. The provided text does not state any whole-dollar rounding of the product."
+  - key: "(band 4) (hoh.b4.base)"
+    status: MATCH
+    reason: "Matches '901 plus'."
+  - key: "The tax is (hoh.b4.tax)"
+    status: MATCH
+    reason: "Matches '901 plus 5.5% of the excess over 20,900'."
+  - key: "(band 5) (hoh.b5.excess)"
+    status: MATCH
+    reason: "Matches 'of the excess over 107,650'."
+  - key: "(band 5) (hoh.b5.product)"
+    status: UNCLEAR
+    reason: "The 6% rate matches. The provided text does not state any whole-dollar rounding of the product."
+  - key: "(band 5) (hoh.b5.base)"
+    status: MATCH
+    reason: "Matches '5,672 plus'."
+  - key: "The tax is (hoh.b5.tax)"
+    status: MATCH
+    reason: "Matches '5,672 plus 6% of the excess over 107,650'."
+  - key: "(band 6) (hoh.b6.excess)"
+    status: MATCH
+    reason: "Matches 'of the excess over 269,300'."
+  - key: "(band 6) (hoh.b6.product)"
+    status: UNCLEAR
+    reason: "The 6.85% rate matches. The provided text does not state any whole-dollar rounding of the product."
+  - key: "(band 6) (hoh.b6.base)"
+    status: MATCH
+    reason: "Matches '15,371 plus'."
+  - key: "The tax is (hoh.b6.tax)"
+    status: MATCH
+    reason: "Matches '15,371 plus 6.85% of the excess over 269,300'."
+  - key: "(band 7) (hoh.b7.excess)"
+    status: MATCH
+    reason: "Matches 'of the excess over 1,616,450'."
+  - key: "(band 7) (hoh.b7.product)"
+    status: UNCLEAR
+    reason: "The 9.65% rate matches. The provided text does not state any whole-dollar rounding of the product."
+  - key: "(band 7) (hoh.b7.base)"
+    status: MATCH
+    reason: "Matches '107,651 plus'."
+  - key: "The tax is (hoh.b7.tax)"
+    status: MATCH
+    reason: "Matches '107,651 plus 9.65% of the excess over 1,616,450'."
+  - key: "(band 8) (hoh.b8.excess)"
+    status: MATCH
+    reason: "Matches 'of the excess over 5,000,000'."
+  - key: "(band 8) (hoh.b8.product)"
+    status: UNCLEAR
+    reason: "The 10.3% rate matches. The provided text does not state any whole-dollar rounding of the product."
+  - key: "(band 8) (hoh.b8.base)"
+    status: MATCH
+    reason: "Matches '434,163 plus'."
+  - key: "The tax is (hoh.b8.tax)"
+    status: MATCH
+    reason: "Matches '434,163 plus 10.3% of the excess over 5,000,000'."
+  - key: "(band 9) (hoh.b9.excess)"
+    status: MATCH
+    reason: "Matches 'of the excess over 25,000,000'."
+  - key: "(band 9) (hoh.b9.product)"
+    status: UNCLEAR
+    reason: "The 10.9% rate matches. The provided text does not state any whole-dollar rounding of the product."
+  - key: "(band 9) (hoh.b9.base)"
+    status: MATCH
+    reason: "Matches '2,494,163 plus'."
+  - key: "The tax is (hoh.b9.tax)"
+    status: MATCH
+    reason: "Matches '2,494,163 plus 10.9% of the excess over 25,000,000'."
+  - key: "The tax is (hoh.result)"
+    status: MATCH
+    reason: "The band boundaries match the HOH schedule rows: 12,800; 17,650; 20,900; 107,650; 269,300; 1,616,450; 5,000,000; 25,000,000."
+  - key: "The tax is (tax)"
+    status: MATCH
+    reason: "Matches the schedule headings: 'Married filing jointly and qualifying surviving spouse—filing status ② and ⑤', 'Single and married filing separately—filing status ① and ③', 'Head of household—filing status ④'. The note that NY AGI over $107,650 requires a separate tax computation is left to the calling line."
+```

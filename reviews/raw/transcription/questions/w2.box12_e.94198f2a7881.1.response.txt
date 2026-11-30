@@ -1,0 +1,9 @@
+```yaml
+verdict: "WIDE"
+findings:
+  - kind: "WIDE"
+    situation: "A filer's W-2 shows several code E entries in box 12, including USERRA make-up deferrals for earlier years (for example \"E 23 2250.00\" and \"E 7000.00\"), and the filer enters the total of all code E entries as \"the code E amount.\""
+    source_text: "iw2w3 p. 20: \"If any elective deferrals ... during the year are make-up amounts under the Uniformed Services Employment and Reemployment Rights Act of 1994 (USERRA) for a prior year, you must enter the prior-year contributions separately. Beginning with the earliest year, enter the code, the year, and the amount.\" f8880 p. 1, line 2: \"Elective deferrals to a 401(k) or other qualified employer plan ... for 2025\"; question help: \"The code E amount in box 12, zero if none.\""
+    why: "Form 8880 line 2 counts only deferrals for 2025. The question and its help do not tell the filer to leave out code E entries that carry a prior-year designation, so a truthful answer can include make-up contributions for earlier years."
+    bound: ""
+```

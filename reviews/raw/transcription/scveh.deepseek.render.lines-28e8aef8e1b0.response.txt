@@ -1,0 +1,4 @@
+lines:
+  - key: "(screen) (scveh.screen)"
+    status: MISMATCH
+    reason: "The screen treats 'an electric vehicle placed in service before 2007' as a special case, but the IRS text defines the special electric-vehicle category as 'vehicles produced by an original equipment manufacturer and designed to run primarily on electricity, placed in service after August 5, 1997, and before January 1, 2007'; the lower date and design/OEM limits are omitted."

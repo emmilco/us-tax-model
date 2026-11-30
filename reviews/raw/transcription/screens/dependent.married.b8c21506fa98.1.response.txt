@@ -1,0 +1,6 @@
+verdict: "WIDE"
+findings:
+  - kind: "WIDE"
+    situation: "A married dependent who does not file a joint return for 2025, or files a joint return only to claim a refund of withheld income tax or estimated tax paid, and is otherwise claimable."
+    irs_text: "If the person is married but doesn’t file a joint return or files a joint return only to claim a refund of withheld income tax or estimated tax paid, you may be able to claim that person as a dependent. (i1040gi p. 21, Married person)"
+    why: "The question asks whether the person was married at the end of 2025, so it forces YES for this filer even though the IRS permits the dependent claim; the tool then refuses instead of computing the allowed dependency."

@@ -1,0 +1,6 @@
+verdict: "NARROW"
+findings:
+  - kind: "NARROW"
+    situation: "A taxpayer paid in 2025 for solar equipment for a home under construction, but the equipment had not yet been put in and the home was not first used until after 2025."
+    irs_text: "i5695 p. 1, Costs: \"costs connected with the construction of a home are treated as being paid when your original use of the constructed home begins\""
+    why: "The question asks only whether equipment was physically “put in” by 2025, so a filer whose construction cost was paid but not yet installed can truthfully answer No, causing the tool to include a cost the IRS rule defers until original use."

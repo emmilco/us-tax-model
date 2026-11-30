@@ -1,0 +1,9 @@
+```yaml
+lines:
+  - key: "9"
+    status: MISMATCH
+    reason: "The IRS line says \"Total other income. Add lines 8a through 8z\", but the restatement leaves out lines 8d, 8l, 8n, 8o, 8p and 8q. The line8_other gate only fires for the 8m, 8t and 8u items, so a filer with an amount on any of the other omitted lines gets no refusal, and a negative 8d exclusion would change the total."
+  - key: "10"
+    status: MISMATCH
+    reason: "The IRS line says \"Combine lines 1 through 7 and 9\", but the helper adds only lines 1, 2a, 3, 7 and 9, and line 5 is added separately. Lines 4 (Other gains or (losses)) and 6 (Farm income or (loss)) are missing, even though the helper's own label claims to include them, and no refusal for line 10 names Form 4797/4684 or Schedule F."
+```

@@ -1,0 +1,16 @@
+```yaml
+verdict: "WIDE"
+findings:
+  - kind: "WIDE"
+    situation: "A filer who rents a property for profit but also rented it to a friend or relative at a reduced rent for some days answers YES because of the example, although those days are only personal-use days and the property is still reported on Schedule E."
+    irs_text: "Question: 'Was it rented not to make a profit, for example to a friend at a low rent?' vs. i1040se (2025) p. 5, Line 2: 'A day of personal use is any day, or part of a day, that the unit was used by: ... Anyone who pays less than a fair rental price for the unit'; p527 (2025) p. 28: 'If you use a dwelling unit for personal purposes, but not as a home, report all the rental income in your income ... divide your expenses between the rental use and the personal use'"
+    why: "The IRS treats below-fair-rent days to a friend as personal use within a Schedule E rental, not as a not-for-profit activity. The example pushes such filers to YES, so line 21 is refused even though rents less expenses is still the right computation."
+  - kind: "UNCLEAR"
+    situation: "A filer whose rental produced a loss or no profit this year may read 'not rented to make a profit' as describing the result rather than the purpose, and answer YES."
+    irs_text: "p527 (2025) p. 17: 'don't use that schedule to report a not-for-profit activity. See Not Rented for Profit'; i1040se (2025) p. 5: 'If you did not use the unit as a home, you can deduct all your expenses for the rental part, subject to the at-risk rules and the passive activity loss rules'"
+    why: "The IRS test is whether the activity is engaged in to make a profit, not whether it made one. A loss-making for-profit rental belongs on Schedule E with a negative line 21, but the wording does not make clear that intent, not outcome, is what is being asked."
+  - kind: "NARROW"
+    situation: "A filer who used a dwelling unit as a home and rented it out at fair rent for fewer than 15 days, intending profit from those rentals, truthfully answers NO, and the tool computes line 21 from rents and expenses."
+    irs_text: "i1040se (2025) p. 5, Line 2: 'If you did use the unit as a home and rented the unit out for fewer than 15 days in 2025, do not report the rental income and do not deduct any rental expenses'; p527 (2025) p. 28: 'its primary function isn't considered to be rental and it shouldn't be reported on Schedule E'"
+    why: "This case also falls outside Schedule E line 21, but the profit-motive wording does not reach it. A for-profit filer answers NO and gets a line 21 the IRS says not to report."
+```

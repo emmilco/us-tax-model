@@ -1,0 +1,7 @@
+verdict: "WIDE"
+findings:
+  - kind: "WIDE"
+    situation: "A filer whose child came to live with them in 2025 through an informal arrangement, such as a relative or friend handing over care with no agency or court involved, may truthfully answer yes because they consider the child a foster child placed with them, but the help never defines 'eligible foster child'."
+    source_text: "i1040gi p. 15: \"A foster child is any child placed with you by an authorized placement agency or by judgment, decree, or other order of any court of competent jurisdiction.\" Question: \"or placed with you as an eligible foster child, during 2025?\""
+    why: "The shortened-year rule applies only to a foster child placed by an authorized agency or court order, and the question and help do not state that limit. An informal placement can therefore return yes and wrongly trigger the 'lived with you more than half the time since placed' treatment."
+    bound: ""

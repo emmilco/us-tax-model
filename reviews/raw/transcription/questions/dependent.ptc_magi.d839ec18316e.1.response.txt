@@ -1,0 +1,14 @@
+```yaml
+verdict: "NARROW"
+findings:
+  - kind: "NARROW"
+    situation: "The filer files Form 8814 for a child dependent and Form 8814, line 4 is more than $1,350; the child files no return, so there is no 'line 11a' to report, yet Worksheet 1-2 needs the child's amounts."
+    source_text: "i8962 (2025) p. 8, Line 2b: \"If you are filing Form 8814 ... and the amount on Form 8814, line 4, is more than $1,350, you must include on line 1 of Worksheet 1-2 the sum of the tax-exempt interest from Form 8814, line 1b; the lesser of Form 8814, line 4 or line 5; and any nontaxable social security benefits your child received.\""
+    why: "The question asks only for figures from the dependent's own return, and no listed refusal covers Form 8814. A truthful filer reports nothing for this child (and the gate would likely answer false), so line 2b leaves out amounts the instructions require."
+    bound: ""
+  - kind: "UNCLEAR"
+    situation: "A dependent who filed Form 2555 could reasonably report the foreign earned income, the separate exclusion lines, or several lines (e.g., 42 and 45) instead of only lines 45 and 50."
+    source_text: "i8962 (2025) p. 8, Worksheet 1-2, line 3: \"Enter any amounts for your dependents from Form 2555, lines 45 and 50\""
+    why: "The question says only \"plus any Form 2555 amounts\" without naming lines 45 and 50. Reasonable readings give different totals, including double counting the exclusion that line 45 already includes."
+    bound: ""
+```

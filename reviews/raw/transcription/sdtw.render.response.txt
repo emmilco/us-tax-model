@@ -1,0 +1,144 @@
+```yaml
+lines:
+  - key: "1"
+    status: MISMATCH
+    reason: "The restatement always takes Form 1040 line 15. The IRS text adds: \"However, if you are filing Form 2555 (relating to foreign earned income), enter instead the amount from line 3 of the Foreign Earned Income Tax Worksheet\". No refusal names Form 2555 as excluded."
+  - key: "2"
+    status: MATCH
+    reason: "Qualified dividends from Form 1040 line 3a, as the line says."
+  - key: "3"
+    status: MATCH
+    reason: "This is the amount from Form 4952 line 4g. Refusals exclude carryovers, unsupported items, alternative allocation and invalid elections."
+  - key: "4"
+    status: MATCH
+    reason: "This is Form 4952 line 4e, or zero when Form 4952 isn't filed. The footnote's dotted-line \"Elec.\" amount is excluded by the alternative-allocation refusal on the line 4g helper."
+  - key: "5"
+    status: MATCH
+    reason: "Subtract line 4 from line 3, floored at zero, as printed."
+  - key: "6"
+    status: MATCH
+    reason: "Subtract line 5 from line 2, floored at zero, as printed."
+  - key: "7"
+    status: MATCH
+    reason: "Smaller of Schedule D line 15 or line 16, as printed."
+  - key: "8"
+    status: MATCH
+    reason: "Smaller of line 3 or line 4, as printed."
+  - key: "9"
+    status: MATCH
+    reason: "Subtract line 8 from line 7, floored at zero, as printed."
+  - key: "10"
+    status: MATCH
+    reason: "Add lines 6 and 9, as printed."
+  - key: "11"
+    status: MATCH
+    reason: "Adds Schedule D lines 18 and 19. Those lines are zero when Schedule D line 17 is No, consistent with Schedule D's skip instruction."
+  - key: "12"
+    status: MATCH
+    reason: "Smaller of line 9 or line 11, as printed."
+  - key: "13"
+    status: MATCH
+    reason: "Subtract line 12 from line 10, as printed."
+  - key: "14"
+    status: MATCH
+    reason: "Subtract line 13 from line 1, floored at zero, as printed."
+  - key: "15"
+    status: MATCH
+    reason: "Uses $48,350 for single and MFS, $96,700 for MFJ and QSS, and $64,750 for HOH. These match the printed amounts."
+  - key: "16"
+    status: MATCH
+    reason: "Smaller of line 1 or line 15, as printed."
+  - key: "17"
+    status: MATCH
+    reason: "Smaller of line 14 or line 16, as printed."
+  - key: "18"
+    status: MATCH
+    reason: "Subtract line 10 from line 1, floored at zero, as printed."
+  - key: "19"
+    status: MATCH
+    reason: "Smaller of line 1 or the ceiling: $197,300 for single, MFS and HOH, and $394,600 for MFJ and QSS. These match the printed amounts."
+  - key: "20"
+    status: MATCH
+    reason: "Smaller of line 14 or line 19, as printed."
+  - key: "21"
+    status: MATCH
+    reason: "Larger of line 18 or line 20, as printed."
+  - key: "22"
+    status: MATCH
+    reason: "Subtract line 17 from line 16, as printed."
+  - key: "23"
+    status: MATCH
+    reason: "Smaller of line 1 or line 13, zero when lines 1 and 16 are the same. This matches \"If lines 1 and 16 are the same, skip lines 23 through 43\"."
+  - key: "24"
+    status: MATCH
+    reason: "Amount from line 22, zero when skipped, as printed."
+  - key: "25"
+    status: MATCH
+    reason: "Subtract line 24 from line 23, floored at zero, under the line 22 skip rule."
+  - key: "26"
+    status: MATCH
+    reason: "Uses $533,400 for single, $300,000 for MFS, $600,050 for MFJ and QSS, and $566,700 for HOH. These match the printed amounts."
+  - key: "27"
+    status: MATCH
+    reason: "Smaller of line 1 or line 26, under the skip rule."
+  - key: "28"
+    status: MATCH
+    reason: "Add lines 21 and 22, under the skip rule."
+  - key: "29"
+    status: MATCH
+    reason: "Subtract line 28 from line 27, floored at zero, under the skip rule."
+  - key: "30"
+    status: MATCH
+    reason: "Smaller of line 25 or line 29, under the skip rule."
+  - key: "31"
+    status: MATCH
+    reason: "Line 30 times 15%, as printed."
+  - key: "32"
+    status: MATCH
+    reason: "Add lines 24 and 30, under the skip rule."
+  - key: "33"
+    status: MATCH
+    reason: "Subtract line 32 from line 23. The line is zero when lines 1 and 32 are the same, or when the earlier skip applied."
+  - key: "34"
+    status: MATCH
+    reason: "Line 33 times 20%, under the same skip rule."
+  - key: "35"
+    status: MATCH
+    reason: "Smaller of line 9 or Schedule D line 19. Lines 35–40 are skipped when Schedule D line 19 is zero, as printed."
+  - key: "36"
+    status: MATCH
+    reason: "Add lines 10 and 21, under the line 19 skip rule."
+  - key: "37"
+    status: MATCH
+    reason: "Amount from line 1, under the skip rule."
+  - key: "38"
+    status: MATCH
+    reason: "Subtract line 37 from line 36, floored at zero, under the skip rule."
+  - key: "39"
+    status: MATCH
+    reason: "Subtract line 38 from line 35, floored at zero, under the skip rule."
+  - key: "40"
+    status: MATCH
+    reason: "Line 39 times 25%, under the skip rule."
+  - key: "41"
+    status: MATCH
+    reason: "Add lines 21, 22, 30, 33 and 39, reported only when Schedule D line 18 is more than zero. The gate also computes this line when line 19 is zero, but there line 42 works out to zero, so the result matches the printed skip rule."
+  - key: "42"
+    status: MATCH
+    reason: "Subtract line 41 from line 1, under the line 18 skip rule."
+  - key: "43"
+    status: MATCH
+    reason: "Line 42 times 28%, under the line 18 skip rule."
+  - key: "44"
+    status: MATCH
+    reason: "Tax on line 21: the Tax Table below $100,000, otherwise the Tax Computation Worksheet, as printed."
+  - key: "45"
+    status: MATCH
+    reason: "Add lines 31, 34, 40, 43 and 44, as printed."
+  - key: "46"
+    status: MATCH
+    reason: "Tax on line 1: the Tax Table below $100,000, otherwise the Tax Computation Worksheet, as printed."
+  - key: "47"
+    status: MATCH
+    reason: "Smaller of line 45 or line 46, as printed."
+```

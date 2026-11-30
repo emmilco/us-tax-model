@@ -1,0 +1,9 @@
+lines:
+  - id: asset.placed_this_year
+    printed: "(helper)"
+    label: "Placed in service during the tax year beginning in 2025 (reported on lines 19a through 19j rather than line 17)"
+    type: Bool
+    expr:
+      op: test
+      eq: ["asset.placed", {const: "y2025"}]
+    note: "The i4562 text sends assets placed in service during the tax year beginning in 2025 to lines 19a-19j. It sends assets placed in service in tax years beginning before 2025 to line 17. I read this result as true exactly when the year placed in service (asset.placed, column (b)) is 2025. A short tax year is screened out by asset.short_year, so I assumed the 2025 tax year is the calendar year."

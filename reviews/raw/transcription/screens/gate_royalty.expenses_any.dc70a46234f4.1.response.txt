@@ -1,0 +1,6 @@
+verdict: "COVERS"
+findings:
+  - kind: "WIDE"
+    situation: "Filer paid legal fees to defend or protect title to the royalty property; the gate is true because the filer paid costs, but line 10 should be zero because those fees must be capitalized."
+    irs_text: "i1040se p. 6, Line 10: 'Do not deduct legal fees paid or incurred to defend or protect title to property, to recover property, or to develop or improve property. Instead, you must capitalize these fees and add them to the property’s basis.'"
+    why: "The gate asks only whether any costs were paid or taken out, so it opens on these capitalized fees even though the cited text gives no line 10 deduction."

@@ -1,0 +1,18 @@
+lines:
+  - id: s2.line2
+    printed: "2"
+    label: "Alternative minimum tax. Attach Form 6251"
+    type: NonNegDollars
+    expr: {op: param, ref: ss.zero}
+    refuses: [s2.amt]
+  - id: s2.line3
+    printed: "3"
+    label: "Add lines 1z and 2. Enter here and on Form 1040, 1040-SR, or 1040-NR, line 17"
+    type: NonNegDollars
+    expr: {op: sum, of: [s2.line1z, s2.line2]}
+  - id: s2.line21
+    printed: "21"
+    label: "Add lines 4, 7 through 16, 18, and 19. These are your total other taxes. Enter here and on Form 1040 or 1040-SR, line 23; or Form 1040-NR, line 23b"
+    type: NonNegDollars
+    expr: {op: sum, of: [s2.line4, s2.line8, s2.line11, s2.line12, s2.line18]}
+    refuses: [s2.other]

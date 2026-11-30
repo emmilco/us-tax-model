@@ -1,0 +1,22 @@
+```yaml
+lines:
+  - id: person.h_ss8_firms
+    printed: "(helper)"
+    label: "Number of firms listed on lines 1 through 5 of this person's Forms 8919 with reason code G in column (c)"
+    type: Count
+    expr:
+      op: sum_over
+      collection: f8919firm
+      field: f8919firm.one
+      where:
+        op: test
+        eq: [f8919firm.reason, {const: "g"}]
+  - id: person.f8919_ss8
+    printed: "(helper)"
+    label: "If you select reason code G, you must file Form SS-8 on or before the date you file Form 8919."
+    type: Bool
+    expr:
+      op: test
+      gt: [person.h_ss8_firms, {const: 0, type: Count}]
+    note: "The supplied text does not define this interface. It is read from the Form 8919 text: 'If you select reason code G, you must file Form SS-8 on or before the date you file Form 8919'. Reason code G also covers the case 'If none of the reason codes apply to you ... enter reason code G and file Form SS-8'. The line is therefore true when any firm row of this person's Forms 8919 has reason code G in column (c), and false otherwise. Reason code H says 'Don't file Form SS-8'. Reason codes A and C involve an SS-8 already filed or IRS correspondence, so the text imposes no filing requirement for them and they do not set the line. The line tests f8919firm.reason directly rather than the project helper f8919firm.code_g."
+```

@@ -1,0 +1,175 @@
+lines:
+  - key: "Filing Status"
+    status: MATCH
+    reason: "The restatement is the Form 1040 filing-status checkbox input."
+  - key: "1a"
+    status: MATCH
+    reason: "IRS line 1a is the total Form W-2 box 1 amount, and the restatement sums that item over the filer and spouse entries."
+  - key: "1e"
+    status: MATCH
+    reason: "IRS line 1e is taxable dependent care benefits from Form 2441 line 26, with zero when there are no such benefits."
+  - key: "1z"
+    status: MISMATCH
+    reason: "IRS line 1z says 'Add lines 1a through 1h', but the restatement adds only line 1a and line 1e, omitting lines 1b through 1d and 1f through 1h."
+  - key: "2a"
+    status: MATCH
+    reason: "IRS line 2a includes tax-exempt interest and tax-exempt OID net of amortized premium plus exempt-interest dividends."
+  - key: "2b"
+    status: MATCH
+    reason: "IRS line 2b is taxable interest, which Schedule B line 4 computes as line 2 minus line 3."
+  - key: "3b"
+    status: MATCH
+    reason: "IRS line 3b is ordinary dividends, taken from Schedule B ordinary dividends."
+  - key: "3a"
+    status: MATCH
+    reason: "IRS line 3a is total qualified dividends; the restatement treats it as a supplied subtotal."
+  - key: "4a"
+    status: MATCH
+    reason: "IRS line 4a reports IRA distributions; the helper sums the supported IRA line 4a amounts."
+  - key: "4b"
+    status: MATCH
+    reason: "IRS line 4b is the taxable amount of IRA distributions; the helper sums the supported taxable IRA amounts."
+  - key: "4c"
+    status: MATCH
+    reason: "Within supported Form 1099-R cases, the restatement checks line 4c when there is an IRA rollover."
+  - key: "5a"
+    status: MATCH
+    reason: "IRS line 5a reports pension and annuity distributions; the helper sums the supported line 5a amounts."
+  - key: "5b"
+    status: MATCH
+    reason: "IRS line 5b is the taxable amount of pension and annuity distributions."
+  - key: "5c"
+    status: MATCH
+    reason: "Within supported Form 1099-R cases, the restatement checks line 5c when there is a pension rollover."
+  - key: "6a"
+    status: MATCH
+    reason: "IRS line 6a takes the Social Security Benefits Worksheet line 1 total from box 5 of Forms SSA-1099 and RRB-1099."
+  - key: "6b"
+    status: MATCH
+    reason: "IRS line 6b is the taxable Social Security benefits amount from the worksheet line 18."
+  - key: "6c"
+    status: MATCH
+    reason: "IRS line 6c is the lump-sum election checkbox; the restatement checks it only when benefits exist and the election is made."
+  - key: "6d"
+    status: MATCH
+    reason: "IRS line 6d is checked for a married-filing-separately filer who lived apart from the spouse for all of 2025."
+  - key: "7a"
+    status: MATCH
+    reason: "IRS line 7a is the capital gain or limited capital loss from Schedule D."
+  - key: "8"
+    status: MATCH
+    reason: "IRS line 8 is additional income from Schedule 1 line 10."
+  - key: "9"
+    status: MATCH
+    reason: "IRS line 9 adds lines 1z, 2b, 3b, 4b, 5b, 6b, 7a, and 8."
+  - key: "10"
+    status: MATCH
+    reason: "IRS line 10 is adjustments to income from Schedule 1 line 26."
+  - key: "11a"
+    status: MATCH
+    reason: "IRS line 11a subtracts line 10 from line 9."
+  - key: "11b"
+    status: MATCH
+    reason: "IRS line 11b is the amount from line 11a."
+  - key: "12e"
+    status: MATCH
+    reason: "IRS line 12e is the standard deduction or itemized deductions amount selected from Schedule A."
+  - key: "13a"
+    status: MATCH
+    reason: "IRS line 13a is the qualified business income deduction from Form 8995 or Form 8995-A."
+  - key: "13b"
+    status: MATCH
+    reason: "IRS line 13b is the additional deductions amount from Schedule 1-A line 38."
+  - key: "14"
+    status: MATCH
+    reason: "IRS line 14 adds lines 12e, 13a, and 13b."
+  - key: "15"
+    status: MATCH
+    reason: "IRS line 15 subtracts line 14 from line 11b and floors at zero."
+  - key: "16"
+    status: MISMATCH
+    reason: "The restatement also requires the Qualified Dividends and Capital Gain Tax Worksheet to apply, but the IRS says to use the Schedule D Tax Worksheet if 'You have to file Form 4952 and you have an amount on line 4g, even if you don’t need to file Schedule D.'"
+  - key: "17"
+    status: MATCH
+    reason: "IRS line 17 is the amount from Schedule 2 line 3."
+  - key: "18"
+    status: MATCH
+    reason: "IRS line 18 adds lines 16 and 17."
+  - key: "19"
+    status: MATCH
+    reason: "IRS line 19 is the child tax credit or credit for other dependents from Schedule 8812 line 14."
+  - key: "20"
+    status: MATCH
+    reason: "IRS line 20 is the amount from Schedule 3 line 8."
+  - key: "21"
+    status: MATCH
+    reason: "IRS line 21 adds lines 19 and 20."
+  - key: "22"
+    status: MATCH
+    reason: "IRS line 22 subtracts line 21 from line 18 and floors at zero."
+  - key: "23"
+    status: MATCH
+    reason: "IRS line 23 is other taxes from Schedule 2 line 21."
+  - key: "24"
+    status: MATCH
+    reason: "IRS line 24 adds lines 22 and 23."
+  - key: "25a"
+    status: MATCH
+    reason: "IRS line 25a is federal income tax withheld from Forms W-2, shown in box 2."
+  - key: "25b"
+    status: MATCH
+    reason: "IRS line 25b is federal income tax withheld shown on Forms 1099, Form SSA-1099 box 6, and Form RRB-1099 box 10."
+  - key: "25c"
+    status: MATCH
+    reason: "IRS line 25c includes withholding from Forms W-2G, Schedules K-1, Forms 1042-S, 8805, and 8288-A, plus Additional Medicare Tax withheld from Form 8959 line 24."
+  - key: "25d"
+    status: MATCH
+    reason: "IRS line 25d adds lines 25a, 25b, and 25c."
+  - key: "26"
+    status: MATCH
+    reason: "IRS line 26 is 2025 estimated tax payments and the amount applied from the 2024 return."
+  - key: "27a"
+    status: MATCH
+    reason: "IRS line 27a is the earned income credit figured under the EIC worksheet."
+  - key: "27b"
+    status: MATCH
+    reason: "Within supported cases, the clergy Schedule SE checkbox is refused when Schedule 1 or Schedule SE treatment outside the tool is present."
+  - key: "27c"
+    status: MISMATCH
+    reason: "IRS says 'Check the box on line 27c if you do not want to claim the earned income credit or if you have been instructed to check the box'; the restatement deliberately omits the filer's own choice not to claim the EIC."
+  - key: "Dependents (separated spouses)"
+    status: MATCH
+    reason: "The restatement matches the special rule for separated spouses used for the EIC checkbox in the Dependents section."
+  - key: "28"
+    status: MATCH
+    reason: "IRS line 28 is the additional child tax credit from Schedule 8812 line 27."
+  - key: "28 (box)"
+    status: MISMATCH
+    reason: "IRS line 28 says 'If you do not want to claim the ACTC, check here'; the restatement hard-codes the box to false, so it cannot reflect a taxpayer's election not to claim the ACTC."
+  - key: "29"
+    status: MISMATCH
+    reason: "The eligibility test uses only expenses paid and dependent status, but Form 8863 instructions state, for example, 'You cannot claim an education credit ... if ... Your filing status is married filing separately' and impose other eligibility limits."
+  - key: "30"
+    status: MATCH
+    reason: "Within the supported cases, IRS line 30 refundable adoption credit is zero because other credit forms are refused."
+  - key: "31"
+    status: MATCH
+    reason: "IRS line 31 is the amount from Schedule 3 line 15."
+  - key: "32"
+    status: MATCH
+    reason: "IRS line 32 adds lines 27a, 28, 29, 30, and 31."
+  - key: "33"
+    status: MATCH
+    reason: "IRS line 33 adds lines 25d, 26, and 32."
+  - key: "34"
+    status: MATCH
+    reason: "IRS line 34 is the overpayment amount from subtracting line 24 from line 33, floored at zero."
+  - key: "35a"
+    status: MATCH
+    reason: "IRS line 35a is the amount of line 34 the taxpayer wants refunded."
+  - key: "36"
+    status: MATCH
+    reason: "IRS line 36 is the amount of line 34 the taxpayer wants applied to 2026 estimated tax."
+  - key: "37"
+    status: MATCH
+    reason: "IRS line 37 is the amount owed from subtracting line 33 from line 24, floored at zero."

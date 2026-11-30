@@ -1,0 +1,13 @@
+```yaml
+claims:
+  - item: "ssb.benefits"
+    sentences:
+      - quote: "U.S. citizens who are residents of the following countries are exempt from U.S. tax on their benefits."
+        page: "p915 p. 5"
+      - quote: "• Canada. • Egypt. • Germany. • Ireland. • Israel. • Italy. (You must also be a citizen of Italy for the exemption to apply.)"
+        page: "p915 p. 5"
+      - quote: "• Romania. • United Kingdom."
+        page: "p915 p. 5"
+    why_uncovered: "The net-benefits question asks for box 5 totals, adjusted only for Canadian or German benefits and benefits that belong to a child. Nothing asks whether the filer is a U.S. citizen living in one of the listed treaty countries, which would make the benefits exempt. Nothing asks about the extra Italian-citizenship condition, and no refusal covers this case. The nonresident-alien refusal handled elsewhere does not apply, because these filers are U.S. citizens. As encoded, such a filer's benefits would flow through lines 1–18 and could be taxed on line 6b."
+    effect: "amount"
+```

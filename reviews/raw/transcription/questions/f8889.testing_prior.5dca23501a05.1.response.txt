@@ -1,0 +1,12 @@
+verdict: "WIDE"
+findings:
+  - kind: "WIDE"
+    situation: "A filer who was not an eligible individual on December 1, 2024 (for example HDHP coverage January to June 2024, then other coverage or Medicare) but had more contributed for 2024 than those months allowed truthfully answers Yes, although the last-month rule never applied and the surplus is an ordinary excess contribution."
+    source_text: "i8889 p. 2: \"You may consider yourself an \"eligible individual\" for the entire year if you are an eligible individual on the 1st day of the last month of the tax year\"; i8889 p. 4, Line 3 rule 5: \"If you were not an eligible individual on the first day of the last month of your tax year, use the Line 3 Limitation Chart and Worksheet\"; i8889 p. 4: \"Code section 4973 imposes a 6% tax on excess contributions to an HSA.\""
+    why: "The question (\"was more put into your HSA, by you, your employer or anyone else, than the months you could have an HSA, and the kind of plan you had in each, allowed?\") and the help (\"Answer Yes if more went in for 2024 than your own months allowed\") never make eligibility on December 1, 2024 a condition of Yes. Excess contributions with no last-month rule are therefore reported as \"the last-month rule was used\" and can start a Part III testing-period inclusion that the text limits to \"contributions made that would not have been made except for the last-month rule\"."
+    bound: ""
+  - kind: "WIDE"
+    situation: "A filer who is unsure whether 2024 contributions exceeded the month-by-month limit, including one who was eligible in all twelve months of 2024 with the same coverage, is told to answer Yes."
+    source_text: "i8889 p. 9, Line 18: \"Enter on line 18 the excess of the amount contributed over the redetermined amount.\"; i8889 p. 2: \"you will have to include in income the total contributions made that would not have been made except for the last-month rule\""
+    why: "The help's \"If you are not sure, answer Yes\" produces a Yes where no contribution depended on the last-month rule, so the line reads the rule as used when the text gives nothing to include."
+    bound: ""

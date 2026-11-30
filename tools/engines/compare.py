@@ -314,6 +314,43 @@ def current_names(engines, canonical_lines):
             lim["lines"] = [name(l) for l in lim["lines"]]
 
 
+# The tax year the engines' line maps (run_engines.py, ots_adapter.py, ustaxes_adapter.py) and this comparison's own
+# line sets are written for. For another year, year_lines keeps only the lines that year builds.
+ENGINES_YEAR = 2025
+
+
+def year_lines(engines, canonical_lines):
+    """For a year other than ENGINES_YEAR, every engine's values, limitations and declarations, and TAX_LINES and
+    NOT_COMPUTED_ALLOW, restricted to the lines the year builds, so a line a later year's operations remove (Form
+    5695's Part I and II lines in 2026; tools/year_shared_refs.py lists them) is neither compared nor reported. A
+    line is built when the build has it (an instance key `form[...].x` by its line `form.x`), or, for a line of
+    VIRTUAL_PARTS, when it has every part. Run after current_names. In ENGINES_YEAR nothing is dropped, so a line a
+    map misnames still shows as uncomputed."""
+    global TAX_LINES, NOT_COMPUTED_ALLOW
+    if int(Y) == ENGINES_YEAR:
+        return
+    def built(line):
+        m = re.search(r"([a-z0-9_]+)\[[^\]]*\]\.([^.\[\]]+)$", line)
+        base = f"{m.group(1)}.{m.group(2)}" if m else line
+        if line in VIRTUAL_PARTS:
+            return all(built(p) for p in VIRTUAL_PARTS[line])
+        return base in canonical_lines
+    for eng in engines.values():
+        eng["lines"] = {cid: {l: v for l, v in ls.items() if built(l)} for cid, ls in eng["lines"].items()}
+        for lim in eng.get("limitations", []):
+            lim["lines"] = [l for l in lim["lines"] if built(l)]
+        pt = eng.get("pass_through") or {}
+        for key in ("components", "unmapped"):
+            if isinstance(pt.get(key), dict):
+                pt[key] = {l: v for l, v in pt[key].items() if built(l)}
+        if isinstance(pt.get("lines"), list):
+            pt["lines"] = [l for l in pt["lines"] if built(l)]
+        if isinstance(eng.get("components"), dict):
+            eng["components"] = {l: v for l, v in eng["components"].items() if built(l)}
+    TAX_LINES = {l for l in TAX_LINES if built(l)}
+    NOT_COMPUTED_ALLOW = {l: v for l, v in NOT_COMPUTED_ALLOW.items() if built(l)}
+
+
 def prints(x):
     """The cents a double near exact value x (cents) prints as with "%.2f": the nearer cent,
     or both neighbours when x is within the engine's slack of a half cent."""
@@ -887,6 +924,7 @@ def main():
     tables = load_tables()
     canonical_lines, canonical_tables = load_lines()
     current_names(engines, canonical_lines)
+    year_lines(engines, canonical_lines)
 
     stats = defaultdict(Counter)          # (engine, line) -> category counts
     summary = defaultdict(Counter)        # (engine, line) -> compared / nonzero counts for the JSON summary

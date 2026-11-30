@@ -1,0 +1,16 @@
+```yaml
+verdict: "NARROW"
+findings:
+  - kind: "NARROW"
+    situation: "An unmarried-at-year-end filer who had self-only HDHP coverage for only part of 2025, or whose coverage type changed, was married until a 2025 divorce or death to a spouse with family HDHP coverage during months both were eligible; the computed condition is false and the question is never asked."
+    irs_text: "i8889 p. 4, How To Complete Part I: \"if you and your spouse are both eligible individuals and either of you has an HDHP with family coverage, you both are treated as having only the family coverage plan. Disregard any plans with self-only coverage\"; p. 4, Line 3 rule 1: \"Use the family coverage amount if you or your spouse had an HDHP with family coverage\"; p. 7, Line 6: \"Spouses who have separate HSAs and had family coverage under an HDHP at any time during 2025\""
+    why: "The IRS rule applies to any month the filer and spouse were both eligible, whatever the filer's coverage in other months. The gate maps the 'changed' coverage pattern straight to false, so a then-spouse's family coverage in those months is never captured on this line."
+  - kind: "NARROW"
+    situation: "A filer with self-only HDHP coverage on the first day of all twelve months was not an eligible individual in some month (for example, Medicare enrollment), and was married until a 2025 divorce or death to a spouse with family coverage during months both were eligible."
+    irs_text: "i8889 p. 4, How To Complete Part I: \"if you and your spouse are both eligible individuals and either of you has an HDHP with family coverage, you both are treated as having only the family coverage plan\""
+    why: "The family-coverage treatment still governs the months both spouses were eligible. The helper requires eligibility in every month, so the condition is false and the question is not reached."
+  - kind: "WIDE"
+    situation: "The then-spouse had family HDHP coverage but was not an eligible individual (for example, was enrolled in Medicare or had other disqualifying coverage) during the marriage months."
+    irs_text: "i8889 p. 4, How To Complete Part I: \"if you and your spouse are both eligible individuals and either of you has an HDHP with family coverage\""
+    why: "The question does not ask whether the then-spouse was an eligible individual, so a Yes, which ends the interview, can arise where the IRS rule does not apply."
+```

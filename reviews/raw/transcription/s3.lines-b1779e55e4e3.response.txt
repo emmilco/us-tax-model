@@ -1,0 +1,205 @@
+```yaml
+lines:
+  - id: s3.adoption_if_any
+    printed: "(helper)"
+    label: "Adoption question answered only where an adoption in 2024 or 2025 was reported: adopted a child whose adoption became final in 2025, or paid 2025 adoption expenses"
+    type: Bool
+    expr:
+      op: test
+      all:
+        - {op: test, eq: [s3.adoption_any, {const: true}]}
+        - {op: test, eq: [s3.adoption, {const: true}]}
+    note: "The interface name is not defined by the IRS text. Reading chosen: s3.adoption is asked only when s3.adoption_any is yes, so this line is true when both are yes."
+  - id: s3.h_adoption_now
+    printed: "(helper)"
+    label: "Adoption credit for 2025 (Schedule 3, line 6c; i8839 statements 1b, 2, 3): adoption final in or before 2025, and expenses were not for the adoption of your spouse's child"
+    type: Bool
+    expr:
+      op: test
+      all:
+        - {op: test, eq: [s3.adoption_if_any, {const: true}]}
+        - {op: test, eq: [s3.adoption_final, {const: true}]}
+        - {op: test, eq: [s3.adoption_stepchild, {const: false}]}
+  - id: s3.h_adoption_earlier
+    printed: "(helper)"
+    label: "Adoption credit for 2025 (i8839 statement 1a): 2024 expenses for an eligible U.S. child where the adoption was not final at the end of 2024"
+    type: Bool
+    expr:
+      op: test
+      all:
+        - {op: test, eq: [s3.adoption_any, {const: true}]}
+        - {op: test, eq: [s3.adoption_earlier, {const: true}]}
+        - {op: test, eq: [s3.adoption_us, {const: true}]}
+  - id: s3.prior_amt_if_forms
+    printed: "(helper)"
+    label: "2024 alternative minimum tax liability (2024 Form 6251, line 11), asked only where the 2024 return included forms other than Form 1040 and its schedules"
+    type: Bool
+    expr:
+      op: test
+      all:
+        - {op: test, eq: [s3.prior_other_forms, {const: true}]}
+        - {op: test, eq: [s3.prior_amt, {const: true}]}
+    note: "The interface name is not defined by the IRS text. Reading chosen: a 2024 AMT liability needs Form 6251, a form other than Form 1040, so s3.prior_amt is asked only when s3.prior_other_forms is yes."
+  - id: s3.h_prior_amt_credit
+    printed: "(helper)"
+    label: "Credit for prior year minimum tax (line 6b; i8801 Who Should File): 2024 AMT liability and adjustments or preferences other than exclusion items"
+    type: Bool
+    expr:
+      op: test
+      all:
+        - {op: test, eq: [s3.prior_amt_if_forms, {const: true}]}
+        - {op: test, eq: [s3.prior_amt_deferral, {const: true}]}
+  - id: s3.h_prior_forms
+    printed: "(helper)"
+    label: "Carryforward from 2024 of a credit on line 6a, 6b, 6c, 6g, 6h, 6i or 6k (2024 return includes Form 3800, 8396, 8801, 8582-CR, 8839, 8859 or 8912)"
+    type: Bool
+    expr:
+      op: test
+      all:
+        - {op: test, eq: [s3.prior_other_forms, {const: true}]}
+        - {op: test, eq: [s3.prior_forms, {const: true}]}
+  - id: s3.h_age65_count
+    printed: "(helper)"
+    label: "Number of people on the return age 65 or older at the end of 2025 (Schedule R, Qualified Individual)"
+    type: Count
+    expr:
+      op: sum_over
+      collection: person
+      field: person.one
+      where: {op: test, eq: [person.age65, {const: true}]}
+  - id: s3.h_elderly
+    printed: "(helper)"
+    label: "Credit for the elderly or the disabled claimed (line 6d; Schedule R): a qualified individual (age 65 or older, or retired on permanent and total disability) who claims the credit"
+    type: Bool
+    expr:
+      op: test
+      all:
+        - op: test
+          any:
+            - {op: test, gt: [s3.h_age65_count, {const: 0, type: Count}]}
+            - {op: test, eq: [s3.disability_retired, {const: true}]}
+        - {op: test, eq: [s3.elderly_credit, {const: true}]}
+  - id: s3.h_ev_vehicle
+    printed: "(helper)"
+    label: "Clean vehicle credit (line 6f) or credit for previously owned clean vehicles (line 6m): a clean vehicle acquired before October 1, 2025, for which the credit is claimed or was transferred to the dealer (Form 8936 required)"
+    type: Bool
+    expr:
+      op: test
+      all:
+        - {op: test, eq: [s3.ev, {const: true}]}
+        - {op: test, eq: [s3.ev_bought, {const: true}]}
+        - op: test
+          any:
+            - {op: test, eq: [s3.ev_credit, {const: true}]}
+            - {op: test, eq: [s3.ev_dealer, {const: true}]}
+  - id: s3.h_ev_equipment
+    printed: "(helper)"
+    label: "Alternative fuel vehicle refueling property credit (line 6j; Form 8911)"
+    type: Bool
+    expr:
+      op: test
+      all:
+        - {op: test, eq: [s3.ev, {const: true}]}
+        - {op: test, eq: [s3.ev_equipment, {const: true}]}
+  - id: s3.h_mcc
+    printed: "(helper)"
+    label: "Mortgage interest credit (line 6g): a mortgage credit certificate was issued by a state or local government (Form 8396)"
+    type: Bool
+    expr: {op: test, eq: [s3.mcc, {const: true}]}
+  - id: s3.other_credit
+    printed: "(helper)"
+    label: "Some credit on Schedule 3, lines 6a through 6z, may apply"
+    type: Bool
+    expr:
+      op: test
+      any:
+        - {op: test, eq: [s3.h_prior_amt_credit, {const: true}]}
+        - {op: test, eq: [s3.h_prior_forms, {const: true}]}
+        - {op: test, eq: [s3.h_adoption_now, {const: true}]}
+        - {op: test, eq: [s3.h_adoption_earlier, {const: true}]}
+        - {op: test, eq: [s3.h_elderly, {const: true}]}
+        - {op: test, eq: [s3.h_ev_vehicle, {const: true}]}
+        - {op: test, eq: [s3.h_mcc, {const: true}]}
+        - {op: test, eq: [s3.h_ev_equipment, {const: true}]}
+        - {op: test, eq: [s3.credit_bond, {const: true}]}
+        - {op: test, eq: [scope.f8978_if_business_before, {const: true}]}
+    note: "The interface name is not defined by the IRS text. Reading chosen: true when any screening answer shows a credit from lines 6a through 6z (other nonrefundable credits), which this tool does not compute."
+  - id: s3.line7
+    printed: "7"
+    label: "Total other nonrefundable credits. Add lines 6a through 6z"
+    type: NonNegDollars
+    expr: {op: param, ref: ss.zero}
+    refuses:
+      - s3.h_prior_amt_credit
+      - s3.h_prior_forms
+      - s3.h_adoption_now
+      - s3.h_adoption_earlier
+      - s3.h_elderly
+      - s3.h_ev_vehicle
+      - s3.h_mcc
+      - s3.h_ev_equipment
+      - s3.credit_bond
+      - scope.f8978_if_business_before
+    note: "The tool computes no credit on lines 6a-6z, so line 7 is the only case it computes: zero. Each credit's screening answer is listed under refuses. The parameter ss.zero is used as the zero money constant because there is no s3 zero parameter. A general business credit claimed by a Schedule C business (line 6a, sc.business_credit) is a field of a nested collection with no return-level aggregate here; it is not screened on this line. Line 6l uses the scope screen for Form 8978."
+  - id: s3.h_kerosene
+    printed: "(helper)"
+    label: "Credit for federal tax on undyed kerosene used in the home for heating, lighting or cooking (Form 4136)"
+    type: Bool
+    expr:
+      op: test
+      all:
+        - {op: test, eq: [s3.kerosene, {const: true}]}
+        - {op: test, eq: [s3.kerosene_credit, {const: true}]}
+  - id: s3.line12
+    printed: "12"
+    label: "Credit for federal tax on fuels. Attach Form 4136"
+    type: NonNegDollars
+    expr: {op: param, ref: ss.zero}
+    refuses: [s3.h_kerosene]
+    note: "The tool does not compute the fuel tax credit, so line 12 is zero unless the kerosene screen refuses it. The business fuel credit screen (sc.fuel_credit) is a field of a nested Schedule C collection with no return-level aggregate supplied here; it is not screened on this line."
+  - id: s3.h_foreign_refundable
+    printed: "(helper)"
+    label: "Deferred net 965 tax liability (line 13d), section 960(c) credit or U.S. tax allocable to the U.S. Virgin Islands (line 13z)"
+    type: Bool
+    expr:
+      op: test
+      all:
+        - {op: test, eq: [s3.foreign_any, {const: true}]}
+        - op: test
+          any:
+            - {op: test, eq: [s3.section965, {const: true}]}
+            - {op: test, eq: [s3.section960c, {const: true}]}
+            - {op: test, eq: [s3.virgin_islands, {const: true}]}
+  - id: s3.h_farmland
+    printed: "(helper)"
+    label: "Election to defer net income tax on the sale of qualified farmland property: 75% of applicable net tax liability from Form 1062, line 14 (line 13z, 1062NL)"
+    type: Bool
+    expr:
+      op: test
+      all:
+        - {op: test, eq: [s3.farmland, {const: true}]}
+        - {op: test, eq: [s3.farmland_deferral, {const: true}]}
+  - id: s3.line14
+    printed: "14"
+    label: "Total other payments or refundable credits. Add lines 13a through 13z"
+    type: NonNegDollars
+    expr: {op: param, ref: ss.zero}
+    refuses:
+      - sd.f2439
+      - s3.repaid_income
+      - s3.h_foreign_refundable
+      - s3.h_farmland
+    note: "The tool computes no amount on lines 13a-13z, so line 14 is zero, with the screens for Form 2439 (13a), the section 1341 credit (13b), the 965, 960(c) and Virgin Islands items (13d, 13z) and the Form 1062 deferral (13z) listed under refuses. No input screens the net elective payment election amount (line 13c, Form 3800 Part III); that limitation is recorded here and no input is added."
+```
+
+I've transcribed lines 7, 12 and 14. The tool computes none of the credits that feed them, so each is zero and lists, under `refuses`, the screening answers that would put an amount on it.
+
+- **Zero constant:** there's no zero parameter for Schedule 3, so all three lines use `ss.zero` as their zero.
+- **Interface names you'll want to check:** the IRS pages don't define `s3.adoption_if_any`, `s3.prior_amt_if_forms` or `s3.other_credit`. I chose a reading for each and said so in a note on the line:
+  - `s3.adoption_if_any` is true when `s3.adoption_any` and `s3.adoption` are both yes.
+  - `s3.prior_amt_if_forms` is true when `s3.prior_other_forms` and `s3.prior_amt` are both yes.
+  - `s3.other_credit` is true when any line 6a–6z screen is true.
+- **Gaps:**
+  - The Schedule C screens for a general business credit (`sc.business_credit`, line 6a) and a fuel tax credit (`sc.fuel_credit`, line 12) are inside a nested collection with no return-level total. Neither is screened on these lines.
+  - No input screens the net elective payment amount on line 13c, and I didn't add one.
+- **Lines from other forms:** line 7 refuses on `scope.f8978_if_business_before` (for line 6l), and line 14 refuses on `sd.f2439` (for line 13a).

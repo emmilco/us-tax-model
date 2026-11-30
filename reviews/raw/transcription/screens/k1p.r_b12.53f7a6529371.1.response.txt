@@ -1,0 +1,12 @@
+```yaml
+verdict: "NARROW"
+findings:
+  - kind: "NARROW"
+    situation: "Box 12 shows \"STMT\" (or an asterisk pointing to an attached statement) instead of a dollar figure, so the section 179 information is on an attached statement."
+    irs_text: "i1065sk1 p. 14: \"the partnership will enter an asterisk (*) in the left column and enter 'STMT' in the dollar amount entry space to indicate the information is provided on an attached statement\"; p. 18: \"The partnership will report on an attached statement your allowable share of the cost of any qualified enterprise zone or qualified real property\""
+    why: "The screen heading says \"an amount or STMT\", but the question under the box asks only whether box 12 \"show[s] an amount\". A filer whose box 12 reads STMT could truthfully answer NO. The tool would then ignore a section 179 item that has to go to Form 4562 Part I."
+  - kind: "UNCLEAR"
+    situation: "Box 12 shows \"0\" or a dash."
+    irs_text: "i1065sk1 p. 18: \"Use this amount, along with the total cost of section 179 property placed in service during the year from other sources, to complete Part I of Form 4562\""
+    why: "\"Show an amount\" could be read to include a printed zero. A filer reading it that way would answer YES and be refused, even though a zero section 179 deduction is what the tool already computes."
+```

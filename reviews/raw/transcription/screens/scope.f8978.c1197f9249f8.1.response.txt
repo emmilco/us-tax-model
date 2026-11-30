@@ -1,0 +1,20 @@
+```yaml
+verdict: "NARROW"
+findings:
+  - kind: "NARROW"
+    situation: "The filer or spouse was a shareholder of an S corporation, or a beneficiary of a trust or estate, that passed audit adjustments through to them on a Form 8986, so they must file Form 8978 and enter its line 14 amount."
+    irs_text: "i1040gi (2025) p. 116, Line 6l: \"Enter the amount from Form 8978, line 14 (relating to partner’s audit liability under section 6226).\""
+    why: "Under section 6226, S corporations, trusts and estates can pass adjustments through to their owners on Form 8986. The question asks only about \"a partnership that you ... were in\", so such a filer can truthfully answer NO, and the tool zeroes line 6l."
+  - kind: "NARROW"
+    situation: "The filer received a Form 8986 that pushes out adjustments from a partnership's administrative adjustment request (an amended partnership filing) rather than from an IRS examination."
+    irs_text: "i1040gi (2025) p. 116, Line 6l: \"Enter the amount from Form 8978, line 14 ...\""
+    why: "Form 8978 also reports adjustments pushed out from an administrative adjustment request. A filer whose Form 8986 did not come from an audit can read \"about changes made by an audit\" as not applying and answer NO."
+  - kind: "WIDE"
+    situation: "The filer received a Form 8986 in an earlier year, already reported it on that year's Form 8978, and received none for 2025."
+    irs_text: "Question: \"Did a partnership that you ... were in send a Form 8986 about changes made by an audit?\"; i1040gi (2025) p. 116: \"Enter the amount from Form 8978, line 14 (relating to partner’s audit liability under section 6226).\""
+    why: "Form 8978 is filed for the reporting year, which is the year that includes the date the Form 8986 was furnished. The question has no time limit, so a filer with only an earlier-year Form 8986 answers YES even though the 2025 line 6l amount is zero, which the tool computes correctly."
+  - kind: "UNCLEAR"
+    situation: "The filer received a Form 8986 in early 2026, before filing the 2025 return, for a partnership audit."
+    irs_text: "i1040gi (2025) p. 116, Line 6l: \"Enter the amount from Form 8978, line 14 ...\""
+    why: "\"Did ... send\" does not say which year the form was furnished in. A filer could reasonably answer YES or NO for a form that belongs to the 2026 reporting year rather than 2025."
+```

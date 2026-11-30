@@ -1,0 +1,14 @@
+```yaml
+verdict: "NARROW"
+findings:
+  - kind: "NARROW"
+    situation: "The filer paid costs to resolve an IRS-asserted tax deficiency for the business, such as representation or audit-defense costs, and does not see them as fees for tax advice or for preparing the forms."
+    source_text: "i1040sc (2025) p. 8, Line 17: \"Also, include expenses incurred in resolving asserted tax deficiencies related to your business.\""
+    why: "The question names only fees for operating the business, for tax advice and for preparing the business tax forms. A truthful filer could leave out deficiency-resolution expenses that line 17, and therefore line 28, must include."
+    bound: ""
+  - kind: "WIDE"
+    situation: "The filer paid attorney fees to buy business real property or equipment, or to organize the business, and reports them because they relate to the business."
+    source_text: "Question: \"Fees of accountants and attorneys directly related to operating the business\"; i1040sc (2025) p. 8, Line 17: \"fees ... that are ordinary and necessary expenses directly related to operating your business.\""
+    why: "The question drops the \"ordinary and necessary\" qualifier. A filer could therefore include professional fees that must be capitalized rather than deducted currently, which would overstate line 28 and the pre-179 business income figure."
+    bound: ""
+```

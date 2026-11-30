@@ -1,0 +1,65 @@
+```yaml
+lines:
+  - id: rental.h_zero
+    printed: "(helper)"
+    label: "Zero (helper constant)"
+    type: NonNegDollars
+    expr: {op: param, ref: sales.zero}
+    cite: "i1040se (2025) p. 8, Line 22"
+  - id: rental.h_loss21
+    printed: "(helper)"
+    label: "The (loss) from line 21, as a positive amount (zero if line 21 is not a loss)"
+    type: NonNegDollars
+    expr: {op: subtract_floor0, from: rental.h_zero, take: rental.line21}
+    cite: "i1040se (2025) p. 8, Line 22: Enter the (loss) from line 21 on line 22"
+  - id: rental.h_overall_loss_pos
+    printed: "(helper)"
+    label: "Does the activity have an overall loss (current loss plus prior-year unallowed loss) on Form 8582?"
+    type: Bool
+    expr: {op: test, gt: [rental.overall_loss, {const: 0}]}
+    cite: "i8582 (2025) p. 13, Part VIII"
+  - id: rental.h_8582_amt
+    printed: "(helper)"
+    label: "Loss allowed for this rental after completing Form 8582, including any prior-year unallowed loss you can include this year"
+    type: NonNegDollars
+    expr:
+      op: choose
+      alternatives:
+        - guard: {op: test, eq: [rental.h_overall_loss_pos, {const: true}]}
+          then: rental.allowed
+        - guard: {op: test, eq: [rental.h_overall_loss_pos, {const: false}]}
+          then: rental.prior_loss
+    cite: "i1040se (2025) p. 8, Line 22; i8582 (2025) p. 13, Part VIII, column (c)"
+    note: "Open: where the activity has no overall loss (current-year income at least equal to the prior-year unallowed loss), the text does not list it in Part VIII. Chosen reading: the prior-year unallowed loss (IV/V (c)) is then allowed in full and included on line 22. Where there is an overall loss, the allowed amount is Part VIII column (c)."
+  - id: rental.h_deduct
+    printed: "(helper)"
+    label: "Deductible rental real estate loss, as a positive amount"
+    type: NonNegDollars
+    expr:
+      op: choose
+      alternatives:
+        - guard: {op: test, eq: [f8582.required, {const: true}]}
+          then: rental.h_8582_amt
+        - guard: {op: test, eq: [f8582.required, {const: false}]}
+          then: rental.h_loss21
+    cite: "i1040se (2025) p. 8, Line 22"
+    note: "Open: the text says to enter the line 21 (loss) on line 22 when Form 8582 is not needed (loss not passive, or the exception for certain rental real estate activities is met). Chosen reading: when Form 8582 is not required there is no prior-year unallowed loss to include, since the exception requires none. Line 22 is therefore the line 21 loss in that case."
+  - id: rental.h_line22_shown
+    printed: "(helper)"
+    label: "Is line 22 completed (a rental real estate loss on line 21, or an allowed loss to include)?"
+    type: Bool
+    expr:
+      op: test
+      any:
+        - {op: test, lt: [rental.line21, {const: 0}]}
+        - {op: test, gt: [rental.h_deduct, {const: 0}]}
+    cite: "i1040se (2025) p. 8, Line 22"
+  - id: rental.line22
+    printed: "22"
+    label: "Deductible rental real estate loss after limitation, if any, on Form 8582"
+    type: Dollars
+    expr: {op: subtract, from: rental.h_zero, take: rental.h_deduct}
+    cite: "i1040se (2025) p. 8, Line 22"
+    shown_when: rental.h_line22_shown
+    note: "Line 22 is a loss, printed in parentheses. It is stored as a negative amount (zero when there is no deductible loss)."
+```

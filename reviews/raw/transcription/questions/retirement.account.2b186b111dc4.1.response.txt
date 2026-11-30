@@ -1,0 +1,9 @@
+```yaml
+verdict: "UNCLEAR"
+findings:
+  - kind: "UNCLEAR"
+    situation: "A filer receives a distribution from a Roth IRA that receives SEP contributions (a Roth SEP IRA) and must choose between traditional_ira, whose wording says it 'includes SEP', and roth_ira, which mentions only 'a Roth IRA or Roth SIMPLE IRA'."
+    source_text: "i1040gi p. 26: \"an IRA includes a traditional IRA (which includes a traditional IRA that receives contributions from a simplified employee pension (SEP) arrangement), Roth IRA (which includes a Roth IRA that receives contributions from a SEP arrangement)\""
+    why: "The traditional_ira option says it 'includes SEP' without limiting this to traditional SEP IRAs, and the roth_ira option does not mention Roth SEP IRAs, so a Roth SEP holder could reasonably choose traditional_ira. That choice sets retirement.roth to false and sends the distribution down the traditional-IRA path instead of Exception 2, item 2, which changes line 4b."
+    bound: ""
+```

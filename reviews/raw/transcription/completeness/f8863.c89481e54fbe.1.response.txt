@@ -1,0 +1,17 @@
+```yaml
+claims:
+  - item: "f8863.eligible"
+    sentences:
+      - quote: "3. You (or your spouse) were a nonresident alien for any part of 2025 and didn’t elect to be treated as a resident alien for tax purposes."
+        page: "i8863 p. 3"
+      - quote: "To be eligible to claim the American opportunity credit or the lifetime learning credit, the law requires a taxpayer (or a dependent) to have received Form 1098-T, Tuition Statement, from an eligible educational institution, whether domestic or foreign."
+        page: "i8863 p. 1"
+      - quote: "After January 31, 2026, but before you file the return, you or the student must request that the educational institution furnish a Form 1098-T."
+        page: "i8863 p. 1"
+      - quote: "You must fully cooperate with the educational institution’s efforts to gather the information needed to furnish the Form 1098-T."
+        page: "i8863 p. 1"
+      - quote: "6. The student received Form 1098-T from the educational institution for 2025 or you followed the procedures under Form 1098-T requirement, earlier."
+        page: "i8863 p. 4"
+    why_uncovered: "f8863.eligible tests only three things: the filing status is not married filing separately, expenses were paid, and no one on the return is claimed as a dependent. Nothing asks whether the filer or spouse was a nonresident alien for any part of 2025 without electing resident treatment. The only nonresident-alien refusal listed is on the EIC, which this form does not read. The Form 1098-T requirement also has no coverage. It applies to both credits and is the sixth AOC student requirement. f8863.aoc_rules_* lists only lines 23 to 26, the TINs and the EIN, and nothing asks whether a 1098-T was received, whether the institution was exempt from issuing one, or whether the required request steps were followed."
+    effect: "eligibility"
+```

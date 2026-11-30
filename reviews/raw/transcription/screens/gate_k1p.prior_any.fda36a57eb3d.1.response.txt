@@ -1,0 +1,12 @@
+```yaml
+verdict: "NARROW"
+findings:
+  - kind: "NARROW"
+    situation: "On a 2025 joint return, the K-1 belongs to the spouse, whose loss from this partnership was disallowed on the spouse's own separate 2024 return (married filing separately, or married in 2025), so the filer could truthfully answer no about 'your 2024 return'."
+    irs_text: "i8582 (2025) p. 10, Part IV/Part V, Column (c): \"Enter the prior-year unallowed losses for each activity. You find these amounts in Part VII, column (c), of your 2024 Form 8582.\""
+    why: "On a joint return the carryover from the spouse's separate 2024 Form 8582 goes in column (c), but the question asks only about 'your 2024 return or an earlier one' and never mentions the spouse's return. The box 1, 2 and 3 carryover lines are then never asked and are treated as zero."
+  - kind: "WIDE"
+    situation: "A loss from this partnership was held back in an earlier year but fully allowed by 2024, so nothing remains in 2024 Part VII, column (c), yet the filer truthfully answers yes."
+    irs_text: "i8582 (2025) p. 10, Column (c): \"You find these amounts in Part VII, column (c), of your 2024 Form 8582.\""
+    why: "Only losses still unallowed after 2024 get an amount, but 'held back ... on your 2024 return or an earlier one' also covers losses that were later used up. The only cost is a few extra questions."
+```

@@ -1,0 +1,55 @@
+lines:
+  - key: "1"
+    status: MATCH
+    reason: "The IRS line asks for the total box 5 amount from all Forms SSA-1099 and RRB-1099; the restatement uses the same helper."
+  - key: "2"
+    status: MATCH
+    reason: "IRS line 2 multiplies line 1 by 50% (0.50), which is the same as 1/2; the refusals name the publication worksheets and other excluded cases."
+  - key: "3"
+    status: MATCH
+    reason: "IRS line 3 combines Form 1040 lines 1z, 2b, 3b, 4b, 5b, 7a, and 8, exactly as restated."
+  - key: "4"
+    status: MATCH
+    reason: "IRS line 4 enters the amount, if any, from Form 1040 line 2a; the restatement does the same."
+  - key: "5"
+    status: MATCH
+    reason: "IRS line 5 combines lines 2, 3, and 4; the restatement adds those same lines."
+  - key: "6"
+    status: MATCH
+    reason: "IRS line 6 totals Schedule 1 lines 11 through 20, 23, and 25; the restatement covers the supported items and refuses the excluded Schedule 1 adjustments (lines 12, 14, and 23)."
+  - key: "7"
+    status: MATCH
+    reason: "IRS line 7 subtracts line 6 from line 5 when line 6 is less, otherwise no benefits are taxable; the restatement's zero-or-less rule gives the same line value."
+  - key: "8"
+    status: MATCH
+    reason: "IRS line 8 uses $32,000 for MFJ and $25,000 for single, HOH, QSS, or MFS lived apart all year; MFS lived with spouse skips lines 8 through 15, as restated."
+  - key: "9"
+    status: MATCH
+    reason: "IRS line 9 subtracts line 8 from line 7 when line 8 is less, otherwise no benefits are taxable; the restatement's zero-or-less rule gives the same line value."
+  - key: "10"
+    status: MATCH
+    reason: "IRS line 10 uses $12,000 for MFJ and $9,000 for single, HOH, QSS, or MFS lived apart all year, matching the restatement."
+  - key: "11"
+    status: MATCH
+    reason: "IRS line 11 subtracts line 10 from line 9 and enters -0- if zero or less, exactly as restated."
+  - key: "12"
+    status: MATCH
+    reason: "IRS line 12 enters the smaller of line 9 or line 10, exactly as restated."
+  - key: "13"
+    status: MATCH
+    reason: "IRS line 13 enters one-half of line 12, which is the same as multiplying by 1/2."
+  - key: "14"
+    status: MATCH
+    reason: "IRS line 14 enters the smaller of line 2 or line 13, exactly as restated."
+  - key: "15"
+    status: MATCH
+    reason: "IRS line 15 multiplies line 11 by 85% (0.85); omitting the zero instruction does not change the computed value."
+  - key: "16"
+    status: MATCH
+    reason: "IRS line 16 normally adds lines 14 and 15, but for MFS lived with spouse it uses line 7 times 85%; the restatement captures both branches."
+  - key: "17"
+    status: MATCH
+    reason: "IRS line 17 multiplies line 1 by 85% (0.85), exactly as restated."
+  - key: "18"
+    status: MATCH
+    reason: "IRS line 18 enters the smaller of line 16 or line 17; when there are no benefits the result is zero, matching the restatement's no-amount branch."

@@ -1,0 +1,621 @@
+You are checking whether a program's plain-English restatement of each printed line of an IRS form
+or worksheet says what the IRS text says. Work ONLY from the IRS text provided below. Do not rely on
+memory of the tax law or of any software; if the text does not say it, it is not evidence.
+
+# The form
+
+Form id: f8889
+Title: Form 8889 — Health Savings Accounts (Parts I and II)
+Tax year: 2025
+
+# Restated lines
+
+Each line as the program restates it, with its value type and any refusal rule (a case the program
+declines to compute, naming the form the filer must use instead). Amounts are dollars; a "line N" is
+a line of this form unless another form's id precedes it. A value in quotes after the word helper is
+one of the program's intermediate values; helpers are not printed on the IRS form. Where a line to
+judge is itself a helper (keyed h1, h2, ...), its label states what the program means it to be and
+the restatement is how it is computed; judge both against the text. Other helpers are defined in
+the glossary. "Input" means the filer supplies the amount from the named record.
+
+This is a line-scoped review: only the lines listed here are judged in it; the form's other lines are judged separately.
+
+- printed "13" (NonNegDollars): Choose — [helper "Any HSA contributions for 2025 (yours or your employer's)" = true → helper "Generally, enter the smaller of line 2 or line 12"] [helper "Any HSA contributions for 2025 (yours or your employer's)" = false → helper "Year parameter sales.zero"]
+    refusal: when f8889.unsupported is true, cannot complete Form 8889 Part III, Form 8853, a Form 8889 for a person who died in 2025 (prepare it with the decedent's final return), or other HSA situations. Qualified HSA funding distributions, Archer MSAs, prior-year excess contributions, testing-period failures, inherited HSAs, deemed distributions, withdrawals of excess contributions and repaid mistaken distributions are outside this tool.
+- printed "16" (NonNegDollars): Choose — [helper "Any HSA distributions in 2025" = true → helper "Line 14c less line 15, not less than zero, before the HSA screen"] [helper "Any HSA distributions in 2025" = false → helper "Year parameter sales.zero"]
+    refusal: when f8889.unsupported is true, cannot complete Form 8889 Part III, Form 8853, a Form 8889 for a person who died in 2025 (prepare it with the decedent's final return), or other HSA situations. Qualified HSA funding distributions, Archer MSAs, prior-year excess contributions, testing-period failures, inherited HSAs, deemed distributions, withdrawals of excess contributions and repaid mistaken distributions are outside this tool.
+- printed "17b" (NonNegDollars): Choose — [helper "Any taxable HSA distributions (line 16 more than zero)" = true → helper "20% of the distributions subject to the additional tax"] [helper "Any taxable HSA distributions (line 16 more than zero)" = false → helper "Year parameter sales.zero"]
+
+# Glossary of helper values and gates
+
+A gate named in a refusal ("when X is true") is listed by its id with its label and restatement.
+Within a glossary entry, an unqualified line name belongs to the form named on that entry.
+
+- f8889.any "Any HSA contributions for 2025 (yours or your employer's)" (Bool): (line 2 > $0 (sales.zero) or line 9 > $0 (sales.zero))
+- f8889.line13_figured "Generally, enter the smaller of line 2 or line 12" (NonNegDollars): Enter the smaller of line 2 or line 12.
+    refusal: when f8889.mfs is true, cannot complete Form 8889 on a married filing separately return. Married filing separately is outside this tool; the HSA rules for spouses are supported on a joint return.
+    refusal: when f8889.bad_months is true, cannot complete Form 8889 line 3 month counts. The number of eligible months must be at most 12 and the number of family months at most the eligible months, and the December 1 coverage must agree with them (December 1 is one of the months counted). Check the answers.
+    refusal: when f8889.excess is true, cannot complete Excess employer HSA contributions not included in Form W-2 box 1. Employer contributions above the limit that your employer did not include in box 1 are other income, which this tool does not take; ask the employer for a corrected Form W-2.
+- f8889.zero "Year parameter sales.zero" (NonNegDollars): Enter $0 (sales.zero).
+- f8889.unsupported "Any of these: a qualified HSA funding distribution from an IRA in 2025; contributions to an Archer MSA for 2025 (Form 8853), or, if you or your spouse had family coverage at any time during 2025, any contribution by anyone to your spouse's Archer MSA; excess HSA contributions from an earlier year that remain in your HSA; failing to remain an eligible individual during a testing period that began in an earlier year; an HSA you acquired because of the account beneficiary's death; the HSA of a person who died in 2025 whose estate is the beneficiary; a deemed distribution (a prohibited transaction, or an HSA used as security for a loan); a withdrawal of excess contributions or their earnings (made in 2025, or in 2026 by the due date of your 2025 return, including extensions); or a mistaken distribution you repaid; or this person died in 2025?" (Bool): Input — Any of these: a qualified HSA funding distribution from an IRA in 2025; contributions by you or your employer to an Archer MSA for 2025 (Form 8853), or, if you or your spouse had family coverage under an HDHP at any time during 2025, any contribution by anyone to your spouse's Archer MSA; excess HSA contributions from an earlier year that remain in your HSA; failing to remain an eligible individual during a testing period that began in an earlier year (last-month rule or qualified HSA funding distribution); an HSA you acquired because of the account beneficiary's death; the HSA of a person who died in 2025 whose estate is the beneficiary (its value at death is included on the final return); a deemed distribution from an HSA in 2025 (a prohibited transaction, or any part of an HSA used as security for a loan); a withdrawal of excess contributions or their earnings, made in 2025 or in 2026 by the due date of your 2025 return, including extensions; a mistaken distribution you repaid to your HSA; or this person died in 2025 (a joint return with a spouse who died in 2025, or the final return of a person who died in 2025), since the last month of a decedent's tax year is the month of death, not December?
+- line 2 "HSA contributions you made for 2025 (or those made on your behalf), including those made by the unextended due date of your tax return that were for 2025. Do not include employer contributions, contributions through a cafeteria plan, rollovers, or direct trustee-to-trustee transfers from another of your HSAs" (a line of this form judged separately) (NonNegDollars): Input — HSA contributions you made for 2025 (or those made on your behalf), including those made by April 15, 2026 that were for 2025 (or by a later date if you served in, or in support of, the U.S. Armed Forces in a designated combat zone or contingency operation); do not include employer contributions, payroll contributions through a cafeteria plan, rollovers, amounts the trustee of another of your HSAs transferred directly to this one (a trustee-to-trustee transfer), or qualified HSA funding distributions; zero if none
+- line 12 "Subtract line 11 from line 8. If zero or less, enter -0-" (a line of this form judged separately) (NonNegDollars): Subtract line 11 from line 8. If zero or less, enter -0-.
+- f8889.has_dist "Any HSA distributions in 2025" (Bool): line 14a > $0 (sales.zero)
+- f8889.line16_figured "Line 14c less line 15, not less than zero, before the HSA screen" (NonNegDollars): Subtract line 15 from line 14c. If zero or less, enter -0-.
+- line 15 "Qualified medical expenses paid using HSA distributions (see instructions)" (a line of this form judged separately) (NonNegDollars): Choose — [helper "Any HSA distributions in 2025" = true → helper "Qualified medical expenses paid using HSA distributions"] [helper "Any HSA distributions in 2025" = false → helper "Year parameter sales.zero"]
+- f8889.has_taxable "Any taxable HSA distributions (line 16 more than zero)" (Bool): line 16 > $0 (sales.zero)
+- f8889.line17b_figured "20% of the distributions subject to the additional tax" (NonNegDollars): Multiply helper "Distributions included on line 16 that are subject to the additional 20% tax" by 20% (0.20) (hsa.additional_rate).
+- line 9 "Employer contributions made to your HSAs for 2025" (a line of this form judged separately) (NonNegDollars): Input — Employer contributions to your HSAs for 2025, including payroll contributions through a cafeteria plan (Form W-2 box 12, code W, less employer contributions for 2024 included there, plus employer contributions for 2025 made in 2026); zero if none
+- f8889.mfs "Married filing separately" (Bool): f1040 line Filing Status = 'mfs'
+- f8889.bad_months "The month counts or the December 1 coverage are impossible (asked only when coverage changed during the year; one coverage type all year gives twelve eligible months and that December 1 coverage)" (Bool): Choose — [helper "HDHP coverage in 2025: self-only all year, family all year, or changed during the year (including starting or ending)" = 'self_only' → helper "Year parameter hsa.year_counts_hold (false)"] [helper "HDHP coverage in 2025: self-only all year, family all year, or changed during the year (including starting or ending)" = 'family' → helper "Year parameter hsa.year_counts_hold (false)"] [helper "HDHP coverage in 2025: self-only all year, family all year, or changed during the year (including starting or ending)" = 'changed' → helper "The month counts or the December 1 coverage are impossible (more than 12 eligible months, more family months than eligible months, or a December 1 coverage the month counts cannot include)"]
+- f8889.excess "Employer contributions above the limit that are not included in Form W-2 box 1" (Bool): line 11 > line 8 and helper "The excess employer contributions are included in Form W-2 box 1" = false
+- line 14a "Total distributions you received in 2025 from all HSAs (see instructions)" (a line of this form judged separately) (NonNegDollars): Input — Total distributions you received in 2025 from all of your own HSAs (box 1 of your Forms 1099-SA, including distributions you rolled over, but not an amount the trustee transferred directly to the trustee of another of your HSAs); zero if none
+- line 14c "Subtract line 14b from line 14a" (a line of this form judged separately) (NonNegDollars): Subtract line 14b from line 14a. If zero or less, enter -0-.
+- f8889.subject "Distributions included on line 16 that are subject to the additional 20% tax" (NonNegDollars): Choose — [line 17a = false → line 16] [line 17a = true → helper "The part of line 16 subject to the additional 20% tax when some of it meets an exception"]
+- f8889.coverage_year "HDHP coverage in 2025: self-only all year, family all year, or changed during the year (including starting or ending)" (Enum(hsa_year_coverage)): Input — Was your high-deductible health plan (HDHP) coverage self-only all year, family all year, or did it change during 2025 (including starting or ending)?
+
+    - Self-only all year: on the first day of every month of 2025 you were an eligible individual with self-only HDHP coverage, and no month counts as family coverage under the rules below.
+    - Family all year: on the first day of every month of 2025 you were an eligible individual with family HDHP coverage, or counted as having it under the rules below.
+    - Changed: anything else, including coverage that started, ended or changed type during 2025, any month in which you were not an eligible individual, or if you are not sure. The month-by-month questions follow.
+
+    An eligible individual on the first day of a month:
+    - is covered by an HDHP
+    - has no other health coverage, apart from the coverage the instructions disregard (accident, disability, dental, vision, long-term care, telehealth and other remote care, workers' compensation, tort or property liability insurance, insurance for a specified disease or illness, and insurance paying a fixed amount per day of hospitalization); a general-purpose health FSA or HRA that pays your medical expenses, yours or your spouse's, is other health coverage, while VA care for a service-connected disability and benefits under surprise billing laws are not
+    - is not enrolled in Medicare, counting Medicare coverage backdated to an earlier month
+    - cannot be claimed as a dependent on someone else's 2025 return
+
+    A month counts as family coverage:
+    - if you were covered by a family HDHP (HDHP coverage for you and at least one other person, such as an employee-plus-spouse or employee-plus-children tier), including as a member of someone else's plan (your spouse's or a parent's, for example)
+    - if you were covered by a self-only HDHP and a family HDHP at the same time
+    - if you and your spouse were both eligible individuals and either of you had family HDHP coverage
+- f8889.counts_hold "Year parameter hsa.year_counts_hold (false)" (Bool): Enter false (hsa.year_counts_hold).
+- f8889.bad_months_counted "The month counts or the December 1 coverage are impossible (more than 12 eligible months, more family months than eligible months, or a December 1 coverage the month counts cannot include)" (Bool): (helper "Number of months of 2025 on the first day of which you were an eligible individual" > 12 (a count) or helper "Of those eligible months, the number in which you had or were treated as having family HDHP coverage" > helper "Number of months of 2025 on the first day of which you were an eligible individual" or helper "The HDHP coverage on December 1, 2025: asked only when coverage changed during the year; self-only or family all year is that coverage on December 1" = 'self_only' and helper "Of those eligible months, the number in which you had or were treated as having family HDHP coverage" = helper "Number of months of 2025 on the first day of which you were an eligible individual" or helper "The HDHP coverage on December 1, 2025: asked only when coverage changed during the year; self-only or family all year is that coverage on December 1" = 'family' and helper "Of those eligible months, the number in which you had or were treated as having family HDHP coverage" = 0 (a count) or helper "The HDHP coverage on December 1, 2025: asked only when coverage changed during the year; self-only or family all year is that coverage on December 1" ≠ 'none' and helper "Number of months of 2025 on the first day of which you were an eligible individual" = 0 (a count) or helper "The HDHP coverage on December 1, 2025: asked only when coverage changed during the year; self-only or family all year is that coverage on December 1" = 'none' and helper "Number of months of 2025 on the first day of which you were an eligible individual" = 12 (a count))
+- f8889.employer_in_box1 "The excess employer contributions are included in Form W-2 box 1" (Bool): Input — Are your employer's HSA contributions above the limit included in your wages in Form W-2 box 1? (Answer no if the employer has not included them; asked only when employer contributions exceed the limit.)
+- line 8 "Add lines 6 and 7" (a line of this form judged separately) (NonNegDollars): Add line 6 and line 7.
+- line 11 "Add lines 9 and 10" (a line of this form judged separately) (NonNegDollars): Add line 9 and line 10.
+- f8889.subject_excepted "The part of line 16 subject to the additional 20% tax when some of it meets an exception" (NonNegDollars): Enter the amount from helper "The part of line 16 that does not meet any of the exceptions".
+    refusal: when f8889.subject_bad is true, cannot complete Form 8889 line 17b. The part subject to the additional 20% tax is part of line 16 and cannot be more than it.
+- line 17a "If any of the distributions included on line 16 meet any of the Exceptions to the Additional 20% Tax (see instructions), check here" (a line of this form judged separately) (Bool): Input — Were any of your taxable HSA distributions made after you became disabled or turned age 65 (the exceptions to the additional 20% tax)?
+- f8889.months_eligible "Number of months of 2025 on the first day of which you were an eligible individual" (Count): Input — Number of months of 2025 on the first day of which you were an eligible individual (covered by a high-deductible health plan, with no other disqualifying health coverage, not enrolled in Medicare, and not able to be claimed as a dependent on someone else's 2025 return)
+- f8889.months_family "Of those eligible months, the number in which you had or were treated as having family HDHP coverage" (Count): Input — Of those eligible months, the number in which you had or were treated as having family (not self-only) high-deductible health plan coverage on the first day of the month; zero if your coverage was self-only in all of them. If you and your spouse were both eligible individuals for a month and either of you had family HDHP coverage, count that month as family coverage for both of you and disregard either spouse's self-only plan. Count the actual eligible months here; the separate last-month-rule question determines whether December 1 coverage is treated as applying throughout the year.
+- f8889.dec_coverage_if_changed "The HDHP coverage on December 1, 2025: asked only when coverage changed during the year; self-only or family all year is that coverage on December 1" (Enum(hsa_coverage)): Choose — [helper "HDHP coverage in 2025: self-only all year, family all year, or changed during the year (including starting or ending)" = 'self_only' → helper "Year parameter hsa.year_self_only (self-only)"] [helper "HDHP coverage in 2025: self-only all year, family all year, or changed during the year (including starting or ending)" = 'family' → helper "Year parameter hsa.year_family (family)"] [helper "HDHP coverage in 2025: self-only all year, family all year, or changed during the year (including starting or ending)" = 'changed' → helper "HDHP coverage you had or were treated as having on December 1, 2025: none, self_only or family"]
+- f8889.subject_part "The part of line 16 that does not meet any of the exceptions" (NonNegDollars): Input — The part of your taxable HSA distributions (Form 8889 line 16) that was made before you became disabled or turned age 65 (the part subject to the additional 20% tax); zero if all of it was made after
+- f8889.subject_bad "The part subject to the additional 20% tax is more than line 16" (Bool): helper "The part of line 16 that does not meet any of the exceptions" > line 16
+- f8889.year_self_only "Year parameter hsa.year_self_only (self-only)" (Enum(hsa_coverage)): Enter self_only (hsa.year_self_only).
+- f8889.year_family "Year parameter hsa.year_family (family)" (Enum(hsa_coverage)): Enter family (hsa.year_family).
+- f8889.dec_coverage "HDHP coverage you had or were treated as having on December 1, 2025: none, self_only or family" (Enum(hsa_coverage)): Input — The high-deductible health plan coverage you had or were treated as having on December 1, 2025: none (you were not an eligible individual that day), self_only, or family. Family is HDHP coverage for you and at least one other person, and includes coverage as a member of someone else's family HDHP (your spouse's or a parent's, for example) and a self-only HDHP and a family HDHP held at the same time. If you and your spouse were both eligible individuals that day and either of you had family HDHP coverage, answer family for both spouses and disregard either spouse's self-only plan.
+
+Lines of other forms named above, with the IRS wording of each:
+- f1040 line Filing Status: "Single. Married filing jointly (even if only one had income). Married filing separately. Head of household (HOH). Qualifying surviving spouse (QSS)."
+
+# What to decide
+
+For each printed line, compare the restatement with what the IRS text says for that line: the line's
+own words on the form or worksheet, and any instruction text for it in the pages given. Decide:
+
+- MATCH: the restatement computes what the IRS line says, allowing for wording. A refusal or a
+  helper may narrow a line to the cases the program supports; that is still a MATCH when the
+  restatement is right within those cases and the refusal names what is excluded.
+- MISMATCH: the restatement computes something different from the IRS line: a different operand,
+  direction, rate, threshold, condition, rounding or omission that would change the value. Quote
+  the IRS words that differ.
+- UNCLEAR: the restatement cannot be judged from the IRS text given. Say what is missing.
+
+Judge every line listed above, in order, exactly once, keyed exactly as shown in quotes after
+"printed" (a printed number, or a marker qualified by a line id when rows share it) or by its helper name.
+
+# Output
+
+Return ONLY a YAML document of the form
+
+lines:
+  - key: "<printed number or helper name>"
+    status: MATCH | MISMATCH | UNCLEAR
+    reason: "<one or two sentences; for MISMATCH quote the IRS text that differs>"
+
+No prose before or after the YAML.
+
+# IRS text (archived snapshots; page markers show document, revision and page)
+
+===== f8889 (2025; created 2025-03-28) page 1 of 1, as laid out =====
+       8889                                       Health Savings Accounts (HSAs)                                               OMB No. 1545-0074
+
+
+                                                                                                                                2025
+Form
+                                                  Attach to Form 1040, 1040-SR, or 1040-NR.
+Department of the Treasury                                                                                                     Attachment
+Internal Revenue Service             Go to www.irs.gov/Form8889 for instructions and the latest information.                   Sequence No. 52
+Name(s) shown on Form 1040, 1040-SR, or 1040-NR                                                         Social security number of HSA beneficiary.
+                                                                                                        If both spouses have HSAs, see instructions.
+
+
+Before you begin: Complete Form 8853, Archer MSAs and Long-Term Care Insurance Contracts, if required.
+ Part I   HSA Contributions and Deduction. See the instructions before completing this part. If you are filing jointly
+          and both you and your spouse each have separate HSAs, complete a separate Part I for each spouse.
+  1     Check the box to indicate your coverage under a high-deductible health plan (HDHP) during 2025.
+        See instructions . . . . . . . . . . . . . . . . . . . . . . . . . . . . .                                          Self-only        Family
+  2     HSA contributions you made for 2025 (or those made on your behalf), including those made by the
+        unextended due date of your tax return that were for 2025. Do not include employer contributions,
+        contributions through a cafeteria plan, or rollovers. See instructions . . . . . . . . . . .                       2
+  3     If you were under age 55 at the end of 2025 and, on the first day of every month during 2025, you
+        were, or were considered, an eligible individual with the same coverage, enter $4,300 ($8,550 for
+        family coverage). All others, see the instructions for the amount to enter . . . . . . . . . .                     3
+  4     Enter the amount you and your employer contributed to your Archer MSAs for 2025 from Form 8853,
+        lines 1 and 2. If you or your spouse had family coverage under an HDHP at any time during 2025, also
+        include any amount contributed to your spouse’s Archer MSAs . . . . . . . . . . . . .                              4
+  5     Subtract line 4 from line 3. If zero or less, enter -0- . . . . . . . . . . . . . . . . .                          5
+  6     Enter the amount from line 5. But if you and your spouse each have separate HSAs and had family
+        coverage under an HDHP at any time during 2025, see the instructions for the amount to enter . .                   6
+  7     If you were age 55 or older at the end of 2025, married, and you or your spouse had family coverage
+        under an HDHP at any time during 2025, enter your additional contribution amount. See instructions .               7
+  8     Add lines 6 and 7 . . . . . . . . . . . . . . . . . . . . . . . . . . . .                                          8
+  9     Employer contributions made to your HSAs for 2025 . . . . . . . .                 9
+ 10     Qualified HSA funding distributions . . . . . . . . . . . . . .                  10
+ 11     Add lines 9 and 10 . . . . . . . . . . . . . . . . . . . . . . . . . . . .                                        11
+ 12     Subtract line 11 from line 8. If zero or less, enter -0- . . . . . . . . . . . . . . . . .                        12
+ 13     HSA deduction (see instructions) . . . . . . . . . . . . . . . . . . . . . . .                                    13
+ Part II       HSA Distributions. If you are filing jointly and both you and your spouse each have separate HSAs, complete
+               a separate Part II for each spouse.
+ 14a Total distributions you received in 2025 from all HSAs (see instructions) . . . . . . . . . .                       14a
+    b Distributions included on line 14a that you rolled over to another HSA. Also include any excess
+      contributions (and the earnings on those excess contributions) included on line 14a that were
+      withdrawn by the due date of your return. See instructions     . . . . . . . . . . . . . .                         14b
+    c Subtract line 14b from line 14a . . . . . . . . . . . . . . . . . . . . . . . .                                    14c
+ 15   Qualified medical expenses paid using HSA distributions (see instructions) . . . . . . . . .                        15
+ 16   Taxable HSA distributions. Subtract line 15 from line 14c. If zero or less, enter -0-. Also, include this
+      amount in the total on Schedule 1 (Form 1040), Part I, line 8f . . . . . . . . . . . . . .                          16
+ 17a If any of the distributions included on line 16 meet any of the Exceptions to the Additional 20%
+      Tax (see instructions), check here . . . . . . . . . . . . . . . . . . . . . .
+    b Additional 20% tax (see instructions). Enter 20% (0.20) of the distributions included on line 16 that
+      are subject to the additional 20% tax. Also, include this amount in the total on Schedule 2 (Form
+      1040), Part II, line 17c . . . . . . . . . . . . . . . . . . . . . . . . . . .                                     17b
+Part III       Income and Additional Tax for Failure To Maintain HDHP Coverage. See the instructions before
+               completing this part. If you are filing jointly and both you and your spouse each have separate HSAs,
+               complete a separate Part III for each spouse.
+ 18     Last-month rule . . . . . . . . . . . . . . . . . . . . . . . . . . . . .                                         18
+ 19     Qualified HSA funding distribution . . . . . . . . . . . . . . . . . . . . . . .                                  19
+ 20     Total income. Add lines 18 and 19. Include this amount on Schedule 1 (Form 1040), Part I, line 8f .               20
+ 21     Additional tax. Multiply line 20 by 10% (0.10). Include this amount in the total on Schedule 2 (Form
+        1040), Part II, line 17d . . . . . . . . . . . . . . . . . . . . . . . . . . .                                    21
+For Paperwork Reduction Act Notice, see your tax return instructions.               Cat. No. 37621P               Form 8889 (2025) Created 3/28/25
+
+
+===== i8889 (2025) page 1 of 9, in reading order =====
+2025
+Instructions for Form 8889
+Health Savings Accounts (HSAs)
+Section references are to the Internal Revenue Code unless otherwise noted.
+Future Developments
+Go to IRS.gov/Form8889 for the latest information.
+What's New
+P.L. 119-21, July 4, 2025, amended Code section 223 to provide that: 1. An HSA eligible individual may have disregarded coverage (besides the HDHP) for telehealth and other remote care. 2. A plan will not fail to be treated as a HDHP by reason of failing to have a deductible for telehealth and other remote care services.
+The amendments apply to plan years beginning after 2024.
+Reminders
+Preventive care for purposes of qualifying as a high deductible health plan under section 223. Notice 2024-75, October 28, 2024, expands the list of preventive care benefits permitted to be provided by a high deductible health plan (HDHP) without a deductible, or with a deductible below the applicable minimum deductible for the HDHP, to include over-the-counter oral contraceptives (including emergency contraceptives) and male condoms. Notice 2024-75 also clarifies that (1) all types of breast cancer screening for individuals who have not been diagnosed with breast cancer are treated as preventive care, (2) continuous glucose monitors for individuals diagnosed with diabetes are generally treated as preventive care, and (3) the safe harbor for absence of a deductible for certain insulin products applies without regard to whether the insulin product is prescribed to treat an individual diagnosed with diabetes or prescribed for the purpose of preventing the exacerbation of diabetes or the development of a secondary condition. (See Notice 2024-75, 2024-44 I.R.B. 1026, available at IRS.gov/irb/2024-44_IRB#NOT-2024-75.)
+Expenses treated as amounts paid for medical care. Notice 2024-71, October 28, 2024, provides a safe harbor under section 213 of the Internal Revenue Code for amounts paid for condoms. The Treasury Department and the IRS will treat amounts paid for condoms as amounts paid for medical care under section 213(d). Because amounts paid for condoms are treated as expenses for medical care under section 213(d), if the other requirements of section 213(a) are met (for example, if a taxpayer's total medical expenses exceed the 7.5% adjusted gross income limitation and are not compensated for by insurance or otherwise), then amounts paid by the taxpayer for condoms for the taxpayer, the taxpayer's spouse, or the taxpayer's dependent are deductible as expenses for medical care under section 213. Additionally, because amounts paid for condoms are treated as expenses for medical care under section 213(d), the
+amounts are also eligible to be paid or reimbursed under a health FSA, Archer MSA, HRA, or HSA. However, if an amount paid for condoms is paid or reimbursed under a health FSA, Archer MSA, HRA, HSA, or any other health plan or otherwise, it is not a deductible expense under section 213. (See Notice 2024-71, 2024-44 I.R.B. 1026, available at IRS.gov/irb/2024-44_IRB#NOT-2024-71.)
+Q&As on certain qualified medical expenses. You can find answers to questions regarding whether certain costs related to nutrition, wellness, and general health are medical expenses that may be paid or reimbursed under an HSA at IRS.gov/Individuals/Frequently-asked-questions-about- medical-expenses-related-to-nutrition-wellness-and-generalhealth.
+Ask your HSA trustee whether your HSA and trustee meet the requirements of Code section 223.
+!
+CAUTION
+Ask your health insurance provider(s) whether your HDHP and any disregarded coverage meet the requirements of Code section 223.
+!
+CAUTION
+General Instructions
+Purpose of Form
+Use Form 8889 to:
+• Report contributions to your HSA, • Figure your HSA deduction, • Report distributions from HSAs, and • Figure amounts you must include in income and additional
+tax you may owe if you fail to be an eligible individual.
+Additional information. See Pub. 969, Health Savings Accounts and Other Tax-Favored Health Plans, for more details on HSAs. Also, see the Instructions for Form 1040 and the Instructions for Form 1040-NR.
+Who Must File
+You must file Form 8889 if any of the following applies. • You, your employer, or someone else made contributions to your HSA. • Your HSA made a distribution. • You failed to be an “eligible individual” during a “testing period” and must recognize income. • You acquired an interest in an HSA because of the death of the account beneficiary. See Death of Account Beneficiary, later.
+If you (or your spouse, if filing jointly) received HSA distributions in 2025, you must file Form 8889 with Form 1040, Form 1040-SR, or Form 1040-NR, even if you have no taxable income or any other reason for filing Form 1040, Form 1040-SR, or Form 1040-NR.
+!
+CAUTION
+Instructions for Form 8889 (2025) Catalog Number 37971Y
+Nov 25, 2025
+Department of the Treasury Internal Revenue Service www.irs.gov
+
+
+===== i8889 (2025) page 2 of 9, in reading order =====
+Definitions
+Eligible Individual
+To be eligible to have contributions made to your HSA, you must be covered under a high deductible health plan (HDHP) and have no other health coverage except certain disregarded coverage. If you are an eligible individual, anyone can contribute to your HSA. However, you cannot be enrolled in Medicare or be another person's dependent. An individual does not fail to be treated as an eligible individual for any period merely because the individual receives hospital care or medical services under any law administered by the Secretary of Veterans Affairs for a service-connected disability. You will not fail to be considered an eligible individual because you receive benefits from a health plan under surprise billing laws. You must be, or be considered, an eligible individual on the first day of a month to take an HSA deduction for that month (see Last-month rule next).
+Last-month rule. You may consider yourself an "eligible individual" for the entire year if you are an eligible individual on the 1st day of the last month of the tax year (December 1, for most individuals). You are then subject to a "testing period". See below. Testing period. The testing period begins with the last month of your tax year and ends on the last day of the 12th month following that month (for example, December 1, 2025 – December 31, 2026). If you fail to remain an eligible individual during this period, other than because of death or becoming disabled, you will have to include in income the total contributions made that would not have been made except for the last-month rule. You include this amount in income in the year in which you fail to be an eligible individual. This amount is also subject to a 10% additional tax. (See Part III.)
+Certain coverage disregarded. An eligible individual may have: 1. Coverage for any benefit provided by permitted insurance; and 2. Coverage for accidents, disability, dental care, vision care, long-term care, or telehealth and other remote care. (Code section 223(c)(1)(B).)
+Permitted insurance. “Permitted insurance” means: A. Insurance if substantially all of the coverage provided relates to: 1. Liabilities incurred under workers’ compensation laws, 2. Tort liabilities, and/or 3. Liabilities relating to ownership or use of property;
+B. Insurance for a specified disease or illness; and C. Insurance paying a fixed amount per day (or other period) of hospitalization.
+Account Beneficiary
+The account beneficiary is the individual on whose behalf the HSA was established.
+HSA
+Generally, an HSA is a health savings account set up exclusively for paying the qualified medical expenses of the
+account beneficiary or the account beneficiary's spouse or dependents.
+Distributions From an HSA
+Distributions from an HSA used exclusively to pay qualified medical expenses of the account beneficiary, spouse, or dependents are excludable from gross income. (See the Line 15 instructions for information on medical expenses of dependents.) You can receive distributions from an HSA even if you are not currently eligible to have contributions made to the HSA. Any part of a distribution not used to pay qualified medical expenses is includible in gross income and is subject to an additional 20% tax unless an exception applies.
+Qualified Medical Expenses
+Generally, “qualified medical expenses” for HSA purposes are unreimbursed medical expenses that could otherwise be deducted on Schedule A (Form 1040). See the Instructions for Schedule A and Pub. 502, Medical and Dental Expenses. As the HSA account beneficiary, you can pay these expenses for medical care for yourself, your spouse, and your dependents. Even though nonprescription medicines (other than insulin) do not qualify for the medical and dental expenses deduction, they do qualify as expenses for HSA purposes. The cost of menstrual care products (tampons, pads, liners, cups, sponges, or other similar products) are also reimbursable for HSA purposes. Amounts paid for condoms are treated as amounts paid for medical care and qualify as reimbursable expenses for HSA purposes.
+Amounts you pay for personal protective equipment, such as masks, hand sanitizer, and sanitizing wipes for you, your spouse, and your dependents for the primary purpose of preventing the spread of COVID-19 are treated as medical expenses eligible to be reimbursed from an HSA.
+The cost of home testing for COVID-19 for you, your spouse, or your dependents is an eligible medical expense for tax purposes, which may be paid or reimbursed from an HSA.
+You can find answers regarding whether certain costs related to nutrition, wellness, and general health are medical expenses that may be paid or reimbursed under an HSA at IRS.gov/Individuals/Frequently-asked-questions-about- medical-expenses-related-to-nutrition-wellness-and-generalhealth.
+Expenses incurred before you establish your HSA are not qualified medical expenses. If, under the last-month rule, you are considered to be an eligible individual for the entire year for determining the contribution amount, only those expenses incurred after you actually establish your HSA are qualified medical expenses.
+You cannot treat insurance premiums as qualified medical expenses unless the premiums are for: 1. Long-term care (LTC) insurance, 2. Health care continuation coverage (such as coverage under COBRA), 3. Health care coverage while receiving unemployment compensation under federal or state law, or
+2
+Instructions for Form 8889 (2025)
+
+
+===== i8889 (2025) page 3 of 9, in reading order =====
+4. Medicare and other health care coverage if you were 65 or older (other than premiums for a Medicare supplemental policy, such as Medigap).
+Coverage under (2) and (3) can be for your spouse or
+a dependent meeting the requirement. For (4), if you,
+TIP
+the account beneficiary, are under age 65, Medicare premiums for your spouse or dependents (who are age 65 or older) are generally not qualified medical expenses.
+High Deductible Health Plan
+An HDHP is a health plan that meets the following requirements.
+Self-only coverage
+Family coverage
+Minimum annual deductible
+$3,300
+$1,650
+Maximum annual out-of-pocket expenses*
+$8,300
+$16,600
+* This limit does not apply to deductibles and expenses for out-of-network services if the plan uses a network of providers. Instead, only deductibles and out-of-pocket expenses (such as copayments and other amounts, but not premiums) for services within the network should be used to figure whether the limit is reached.
+Safe harbor for absence of deductible for certain insulin products. In general, a plan will not fail to be treated as a high deductible health plan by reason of failing to have a deductible for selected insulin products. (See Code section 223(c)(2)(G).) This applies without regard to whether the insulin product is prescribed to treat an individual diagnosed with diabetes or prescribed for the purpose of preventing the exacerbation of diabetes or the development of a secondary condition. (See Notice 2024-75.)
+Safe harbor for absence of preventive care deductible. A plan will not fail to be treated as a high deductible health plan by reason of failing to have a deductible for preventive care. (See Code section 223(c)(2)(C) and Notice 2024-75.)
+Safe harbor for absence of deductible for telehealth. A plan will not fail to be treated as a high deductible health plan by reason of failing to have a deductible for telehealth and other remote care services. (Code section 223(c)(2)(E).)
+Special rule for surprise billing. A plan will not fail to be treated as a high deductible health plan by reason of providing benefits for medical care in accordance with surprise billing laws prior to the satisfaction of a deductible. (Code section 223(c)(2)(F).)
+Death of Account Beneficiary
+If the account beneficiary's surviving spouse is the designated beneficiary, the HSA is treated as if the surviving spouse were the account beneficiary. The surviving spouse completes Form 8889 as though the HSA belonged to the surviving spouse.
+If the designated beneficiary is not the account beneficiary's surviving spouse, or there is no designated
+beneficiary, the account ceases to be an HSA as of the date of death. The beneficiary completes Form 8889 as follows. • Enter “Death of HSA account beneficiary” across the top of Form 8889. • Enter the name(s) shown on the beneficiary's tax return and the beneficiary's SSN in the spaces provided at the top of the form and skip Part I. • On Part II, line 14a, enter the fair market value of the HSA as of the date of death. • On Part II, line 15, for a beneficiary other than the estate, enter qualified medical expenses incurred by the account beneficiary before the date of death that the beneficiary paid within 1 year after the date of death. • Complete the rest of Part II.
+If the account beneficiary's estate is the beneficiary, the value of the HSA as of the date of death is included on the account beneficiary's final income tax return. Complete Form 8889 as described above, except you should complete Part I, if applicable.
+The distribution is not subject to the additional 20% tax. Report any earnings on the account after the date of death as income on your tax return.
+Note. If, during the tax year, you are the beneficiary of two or more HSAs or you are a beneficiary of an HSA and you have your own HSA, you must complete a separate Form 8889 for each HSA. Enter “statement” at the top of each Form 8889 and complete the form as instructed. Next, complete a controlling Form 8889, combining the amounts shown on each of the statement Forms 8889. Attach the statements to your paper tax return after the controlling Form 8889.
+Deemed Distributions From HSAs
+The following situations result in deemed distributions from your HSA. • You engaged in any transaction prohibited by section 4975 with respect to any of your HSAs, at any time in 2025. Your account ceases to be an HSA as of January 1, 2025, and you must include the fair market value of all assets in the account as of January 1, 2025, on line 14a. • You used any portion of any of your HSAs as security for a loan at any time in 2025. You must include the fair market value of the assets used as security for the loan as income on Schedule 1 (Form 1040), line 8f.
+Any deemed distribution will not be treated as used to pay qualified medical expenses. Generally, these distributions are subject to the additional 20% tax.
+Rollovers
+A rollover is a tax-free distribution (withdrawal) of assets from one HSA or Archer MSA that is reinvested in another HSA of the same account beneficiary. Generally, you must complete the rollover within 60 days after you received the distribution. An HSA can only receive one rollover contribution during a 1-year period. See Pub. 590-A, Contributions to Individual Retirement Arrangements (IRAs), for more details and additional requirements regarding rollovers.
+Note. If you instruct the trustee of your HSA to transfer funds directly to the trustee of another of your HSAs, the transfer is not considered a rollover. There is no limit on the number of these transfers. Do not include the amount transferred in
+3
+Instructions for Form 8889 (2025)
+
+
+===== i8889 (2025) page 4 of 9, in reading order =====
+income, deduct it as a contribution, or include it as a distribution on line 14a.
+Tax on excess contributions
+Code section 4973 imposes a 6% tax on excess contributions to an HSA. See Code section 4973 and Form 5329.
+Specific Instructions
+Name and social security number (SSN). Enter your name(s) as shown on your tax return and the SSN of the HSA account beneficiary. If married filing jointly and both you and your spouse have HSAs, complete a separate Form 8889 for each of you.
+Part I—HSA Contributions and Deductions
+Use Part I to figure: • Your HSA deduction, • Any excess contributions you made (or those made on your behalf), and • Any excess contributions made by an employer (see Excess Employer Contributions, later).
+Figuring Your HSA Deduction
+The maximum amount that can be contributed to your HSA depends on the type of HDHP coverage you have. If you have self-only coverage, your maximum contribution is $4,300. If you have family coverage, your maximum contribution is $8,550.
+Note. If you are age 55 or older at the end of your tax year, you can make an additional contribution of $1,000.
+Your maximum contribution is reduced by any employer contributions to your HSA, any contributions made to your Archer MSA, and any qualified HSA funding distributions.
+You cannot deduct any contributions for any month in which you were enrolled in Medicare. Also, you cannot deduct contributions if you are someone else's dependent for 2025.
+How To Complete Part I
+If both you and your spouse have HSAs, complete lines 1 through 13 as instructed on the form. However, if you and your spouse are both eligible individuals and either of you has an HDHP with family coverage, you both are treated as having only the family coverage plan. Disregard any plans with self-only coverage.
+Complete a separate Form 8889 for each spouse. Combine the amounts on line 13 of both Forms 8889 and enter this amount on Schedule 1 (Form 1040), line 13. Be sure to attach both Forms 8889 to your paper tax return.
+Line 1
+If you were covered, or considered covered, by a self-only HDHP and a family HDHP at different times during the year, check the box for the plan that was in effect for a longer period. If you were covered by both a self-only HDHP and a family HDHP at the same time, you are treated as having family coverage during that period. If you and your spouse are considered covered by a family HDHP, you are considered covered by a family HDHP regardless of whether
+you file jointly or separately. If, on the first day of the last month of your tax year (December 1 for most taxpayers), you had family coverage, check the “family” box.
+Line 2
+Include on line 2 only those amounts you, or others on your behalf, contributed to your HSA for 2025. Also, include amounts contributed for 2025 made in 2026 by the unextended deadline for filing your 2025 federal income tax return, April 15, 2026. If you were serving in, or in support of, the U.S. Armed Forces in a designated combat zone or contingency operation, you may be able to file later. See Pub. 3 for details. Thus, you may contribute to your 2025 HSA through April 15, 2026, or a later date if you served in a designated combat zone or contingency operation.
+Do not include employer contributions (see line 9) or amounts rolled over from another HSA or Archer MSA. See Rollovers, earlier. Also, do not include any qualified HSA funding distributions (see line 10). Payroll contributions through a salary reduction agreement elected by an employee (a cafeteria plan) are treated as employer contributions and are not included on line 2.
+Line 3
+When figuring the amount to enter on line 3, apply the following rules. 1. Use the family coverage amount if you or your spouse had an HDHP with family coverage. Disregard any plan with self-only coverage. 2. If the last-month rule (see Last-month rule, earlier) applies, you are considered an eligible individual for the entire year. You are treated as having the same HDHP coverage for the entire year as you had on the first day of the last month of your tax year. 3. If you were, or were considered, an eligible individual for the entire year and you did not change your type of coverage, enter $4,300 for a self-only HDHP or $8,550 for a family HDHP on line 3. (See (6) in this list.) 4. If you were, or were considered, an eligible individual for the entire year and you changed your type of coverage during the year, enter on line 3 (see (6) in this list) the greater of: a. The limitation shown on the last line of the Line 3 Limitation Chart and Worksheet (in these instructions), or b. The maximum amount that can be contributed based on the type of HDHP coverage you had on the first day of the last month of your tax year.
+If you had family coverage on the first day of the last
+month, you do not need to use the worksheet; enter
+TIP
+$8,550 on line 3.
+5. If you were not an eligible individual on the first day of the last month of your tax year, use the Line 3 Limitation Chart and Worksheet (in these instructions) to determine the amount to enter on line 3. (See (6) in this list.) 6. If, at the end of 2025, you were age 55 or older and unmarried or married with self-only HDHP coverage for the entire year, you can increase the amount determined in (3) or (4) by $1,000 (the additional contribution amount). The $1,000 additional contribution amount is not allocable among spouses, unlike the $8,550 family contribution discussed below. For the Line 3 Limitation Chart and Worksheet, the additional contribution amount is included for each month you are an eligible individual.
+4
+Instructions for Form 8889 (2025)
+
+
+===== i8889 (2025) page 6 of 9, as laid out =====
+                            Line 3 Limitation Chart and Worksheet
+
+      Before you begin: √ See the instructions for line 3, earlier.
+                        √ Go through this chart for each month of 2025.
+                        √ Keep for your records.
+
+      Start Here
+                                                           Yes
+    Were you enrolled in Medicare for the month?
+
+                       No
+
+    Were you an eligible individual (see Eligible                     Enter -0- on
+                                                           No
+    Individual, earlier) on the first day of the month                the line below
+    (see the line 3 instructions, earlier)?                           for the month.
+
+                      Yes
+
+    What type of coverage did your HDHP provide on the first day of the month?
+
+             Self-only coverage                          Family coverage
+       Enter $4,300 on the line below           Enter $8,550 on the line below for
+       for the month. If you were age           the month. If, at the end of 2025,
+       55 or older at the end of 2025,          you were unmarried and age 55 or
+       enter $5,300 for the month.              older, enter $9,550 for the month.
+
+
+
+                                                                   Amount from
+    Month in 2025                                                  chart above
+     January      . . . . . . . . . . . . . . . . . $
+     February     . . . . . . . . . . . . . . . . . $
+     March      . . . . . . . . . . . . . . . . . . $
+     April   . . . . . . . . . . . . . . . . . . . $
+     May     . . . . . . . . . . . . . . . . . . . $
+     June . . . . . . . . . . . . . . . . . . . $
+     July    . . . . . . . . . . . . . . . . . . . $
+     August     . . . . . . . . . . . . . . . . . . $
+     September       . . . . . . . . . . . . . . . . $
+     October      . . . . . . . . . . . . . . . . . $
+     November        . . . . . . . . . . . . . . . . $
+     December        . . . . . . . . . . . . . . . . $
+    Total for all months     . . . . . . . . . . . . . $
+    Limitation. Divide the total by 12.
+    Enter here and on line 3 . . . . . . . . . . . . $
+6                                                                            Instructions for Form 8889 (2025)
+
+
+===== i8889 (2025) page 7 of 9, in reading order =====
+Employer Contribution Worksheet
+Keep for Your Records
+1. Enter the employer contributions reported on your 2025 Form W-2, box 12, code W . . . . . . . . . . . . . . . . . . . . . .
+1.
+2. Enter employer contributions made in 2025 for tax year 2024 . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .
+2.
+3. Subtract line 2 from line 1 . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .
+3.
+4. Enter employer contributions made in 2026 for tax year 2025 . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .
+4.
+5. Employer contributions for 2025. Add lines 3 and 4. Enter here and on your 2025 Form 8889, line 9 . . . . . . .
+5.
+Line 6
+Spouses who have separate HSAs and had family coverage under an HDHP at any time during 2025, use the following rules to figure the amount on line 6. • If you are treated as having family coverage for each month, divide the amount on line 5 equally between you and your spouse, unless you both agree on a different allocation (such as allocating nothing to one spouse). Enter your allocable share on line 6. • If you are not treated as having family coverage for each month, use the following steps to determine the amount to enter on line 6. Step 1. Refigure the contribution limit that would have been entered on line 5 if you had entered on line 3 the total of the worksheet amounts only for the months you were treated as having family coverage. When refiguring line 5, use the same amount you previously entered on line 4. Step 2. Divide the refigured contribution limit from Step 1 equally between you and your spouse, unless you both agree on a different allocation (such as allocating nothing to one spouse). Step 3. Subtract the part of the contribution limit allocated to your spouse in Step 2 from the amount determined in Step 1. Step 4. Determine any other contribution limits that apply for the tax year and add that amount to the result in Step 3. Enter the total on line 6.
+Line 7 Additional Contribution Amount
+If, at the end of 2025, you were age 55 or older and married, use the Additional Contribution Amount Worksheet (in these instructions) if both of the following apply. 1. You or your spouse had family coverage under an HDHP and were, or were considered to be, an eligible individual on the first day of the month. 2. You were not enrolled in Medicare for the month.
+Enter the result on line 7.
+If items (1) and (2) apply to all months during 2025,
+enter $1,000 on line 7.
+TIP
+Additional Contribution Amount Worksheet
+1. $1,000 × number of months eligible . . . . . . . . .
+2. Divide line 1 by 12. Enter here and on line 7 . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .
+Line 9 Employer Contributions
+Employer contributions (including employee payroll contributions through a cafeteria plan) include any amount an employer contributes to any HSA for you for 2025. Also, include contributions made by a health insurance plan on an employer's behalf. These contributions should be shown on Form W-2, box 12, code W. If either of the following apply, complete the Employer Contribution Worksheet. • Employer contributions for 2024 are included on your 2025 Form W-2, box 12, code W. • Employer contributions for 2025 are made in 2026. If your employer made excess contributions, you may have to report the excess as income. See Excess Employer Contributions, later.
+Line 10
+Qualified HSA funding distribution. A distribution from your traditional IRA or Roth IRA to your HSA in a direct trustee-to-trustee transfer is called an HSA funding distribution. Note that these funds are not being distributed from your HSA, but rather are being distributed from your IRA and contributed to your HSA. Enter this amount on line 10. The qualified HSA funding distribution is not included in your income, is not deductible, and reduces the amount that can be contributed to your HSA by you and from other sources (including employer contributions). This distribution cannot be made from an ongoing SEP IRA or SIMPLE IRA. For this purpose, a SEP IRA or SIMPLE IRA is ongoing if an employer contribution is made for the plan year ending with or within your tax year in which the distribution would be made. The maximum amount that can be excluded from income is based on your age at the end of the year and your HDHP coverage (self-only or family) at the time of the distribution. You can make only one qualified HSA funding distribution during your lifetime. However, if you make the distribution during a month when you have self-only HDHP coverage, you can make another qualified HSA funding distribution in a later month in that tax year if you change to family HDHP coverage. See the discussions under Line 13 for the treatment of excess contributions. See Pub. 969 for more information.
+7
+Instructions for Form 8889 (2025)
+
+
+===== i8889 (2025) page 8 of 9, in reading order =====
+Testing period. If you received a traditional IRA or Roth IRA distribution, you must remain an eligible individual during the testing period. The testing period begins with the month in which the traditional IRA or Roth IRA distribution is contributed to the HSA and lasts through the last day of the 12th month following that month. For example, if the distribution is contributed on June 17, 2025, the testing period lasts through June 30, 2026. If you fail to remain an eligible individual during this period, other than because of death or becoming disabled, you will have to include the qualified HSA funding distribution in income in the year in which you fail to be an eligible individual. This amount is also subject to a 10% additional tax. (See Part III.)
+Line 13
+Generally, enter the smaller of line 2 or line 12 on line 13 and on Schedule 1 (Form 1040), Part II, line 13. However, if the amount on line 2 is more than the amount on line 13, you, your employer, or someone else contributed more to your HSA than is allowable and you may have to pay an additional tax on the excess contributions. Figure the excess contributions using the following instructions. See Form 5329, Additional Taxes on Qualified Plans (Including IRAs) and Other Tax-Favored Accounts, to figure the additional tax.
+Note. If the amount on line 2 is less than the amount on line 12 and you have prior year excess contributions, see Prior Year Excess Contributions, later.
+Excess Contributions You Make
+To figure your excess contributions (including those made on your behalf), subtract your deductible contributions (line 13) from your actual contributions (line 2). However, you can withdraw some or all of your excess contributions for 2025 and they will be treated as if they had not been contributed if: • You make the withdrawal by the due date, including extensions, of your 2025 tax return (but see the Note under Excess Employer Contributions, later); • You do not claim a deduction for the amount of the withdrawn contributions; and • You also withdraw any income earned on the withdrawn contributions and include the earnings in “Other income” on your tax return for the year you withdraw the contributions and earnings.
+Excess Employer Contributions
+Excess employer contributions are the excess, if any, of your employer's contributions over your limitation on line 8. If you made a qualified HSA funding distribution (line 10) during the tax year, reduce your limitation (line 8) by that distribution/ contribution before you determine whether you have excess employer contributions. If the excess was not included in income on Form W-2, you must report it as “Other income” on your tax return. However, you can withdraw some or all of the excess employer contributions for 2025 and they will be treated as if they had not been contributed if: • You make the withdrawal by the due date, including extensions, of your 2025 tax return (but see the following Note); • You do not claim an exclusion from income for the amount of the withdrawn contributions; and • You also withdraw any income earned on the withdrawn contributions and include the earnings in “Other income” on
+your tax return for the year you withdraw the contributions and earnings.
+Note. If you timely filed your return without withdrawing the excess contributions, you can still make the withdrawal no later than 6 months after the due date of your tax return, excluding extensions. If you do, file an amended return with “Filed pursuant to section 301.9100-2” written at the top. Include an explanation of the withdrawal. Make all necessary changes on the amended return (for example, if you reported the contributions as excess contributions on your original return, include an amended Form 5329 reflecting that the withdrawn contributions are no longer treated as having been contributed).
+Prior Year Excess Contributions
+If your current year contributions from line 2 are less than your current year maximum HSA contribution limit shown on line 12 and you have prior year excess contributions, see the Instructions for Form 5329, Part VII, line 43, for more information.
+Any excess contribution remaining at the end of the tax year is subject to the additional tax. See Form 5329.
+Part II—HSA Distributions
+Line 14a
+Enter the total distributions your HSAs made in 2025. These amounts should be shown on Form 1099-SA, box 1.
+Line 14b
+Include on line 14b any distributions your HSA made in 2025 that qualified as a rollover contribution to another HSA. See Rollovers, earlier. Also include any excess contributions (and the earnings on those excess contributions) included on line 14a that were withdrawn by the due date, including extensions, of your return. See the instructions for line 13, earlier.
+Line 15
+Only include on line 15 distributions from your HSA that were used to pay you for qualified medical expenses not reimbursed by insurance or other coverage and that you incurred after the HSA was established. Do not include the distribution of an excess contribution taken out after the due date, including extensions, of your return even if used for qualified medical expenses.
+!
+CAUTION
+In general, include on line 15 distributions from all HSAs in 2025 that were used for the qualified medical expenses of: 1. You and your spouse. 2. All your dependents. 3. Any person who would be a dependent except that: a. The person filed a joint return. b. The person had gross income. c. You, or your spouse if filing jointly, are dependents of someone else.
+8
+Instructions for Form 8889 (2025)
+
+
+===== i8889 (2025) page 9 of 9, in reading order =====
+For this purpose, a child of parents who are divorced,
+separated, or living apart for the last 6 months of the
+TIP
+calendar year is treated as the dependent of both parents whether or not the custodial parent releases claim to the child as the custodial parent’s dependent.
+You cannot take a deduction on Schedule A (Form 1040) for any amount you include on line 15.
+!
+CAUTION
+Lines 17a and 17b Additional 20% Tax
+HSA distributions included in income (line 16) are subject to an additional 20% tax unless one of the following exceptions applies.
+Exceptions to the Additional 20% Tax
+The additional 20% tax does not apply to distributions made after the account beneficiary: • Dies, • Becomes disabled or • Turns age 65.
+If any of the exceptions apply to any of the distributions included on line 16, check the box on line 17a. Enter on line 17b only 20% (0.20) of any amount included on line 16 that does not meet any of the exceptions.
+Note. There may be very limited and unusual circumstances in which you may be able to return mistaken distributions such that the amount will not be subject to the additional tax.
+For more information, see Notice 2004-50, Q/A 37 and 76, at IRS.gov/IRB/2004-33_IRB#NOT-2004-50.
+Part III—Income and Additional Tax for Failure To Maintain HDHP Coverage
+Use Part III to figure any additional income and adjustments to income that must be reported on Schedule 1 (Form 1040) and additional taxes that must be reported on Schedule 2 (Form 1040) for failure to be an eligible individual during the testing period for: • Last-month rule (see Last-month rule, earlier), or • A qualified HSA funding distribution (see the Instructions for line 10, earlier).
+See the discussion, earlier, on determining the testing period for both the last-month rule and a qualified HSA funding distribution. Include the amount in income in the year in which you fail to be an eligible individual.
+Line 18
+You can use the Line 3 Limitation Chart and Worksheet (in these instructions) for the year the contribution was made to determine the contribution you could have made if the last-month rule did not apply. Enter on line 18 the excess of the amount contributed over the redetermined amount.
+Line 19
+Enter the total of any qualified HSA funding distribution (see line 10).
+9
+Instructions for Form 8889 (2025)
+
+
+===== i1040gi (2025; printed date 2026-02-25) page 12 of 126, in reading order =====
+Line Instructions for Forms 1040 and 1040-SR
+Also see the instructions for Schedule 1 through Schedule 3 that follow the Form 1040 and 1040-SR instructions.
+!
+CAUTION
+What form to file. Everyone can file Form 1040. Form 1040-SR is available to you if you were born before January 2, 1961. Fiscal-year filers. If you are a fiscal-year filer using a tax year other than January 1 through December 31, 2025, enter the beginning and ending months of your fiscal year in the entry space provided at the top of page 1 of Form 1040 or 1040-SR. Section references are to the Internal Revenue Code.
+Name and Address
+Print or type the information in the spaces provided. If you are married filing a separate return, enter your spouse’s name in the entry space below the filing status checkboxes instead of below your name. If you are currently incarcerated, enter your inmate identifying number near your last name.
+If you filed a joint return for
+2024 and you are filing a joint
+TIP
+return for 2025 with the same spouse, be sure to enter your names and SSNs in the same order as on your 2024 return.
+Name Change
+If you changed your name because of marriage, divorce, etc., be sure to report the change to the Social Security Administration (SSA) before filing your return. This prevents delays in processing your return and issuing refunds. It also safeguards your future social security benefits.
+Address Change
+If you plan to move after filing your return, use Form 8822 to notify the IRS of your new address.
+P.O. Box
+Enter your box number only if your post office doesn’t deliver mail to your home.
+Foreign Address
+If you have a foreign address, enter the city name on the appropriate line. Don’t enter any other information on that line, but do complete the spaces below that line (Foreign country name, Foreign
+province/state/county, and Foreign postal code).
+Don’t abbreviate the country name.
+Death of a Taxpayer
+If a taxpayer died before filing a return for 2025, the taxpayer’s spouse or personal representative may have to file and sign a return for that taxpayer. A personal representative can be an executor, administrator, or anyone who is in charge of the deceased taxpayer’s property. If the deceased taxpayer didn’t have to file a return but had tax withheld, a return must be filed to get a refund. The person who files the return must check the “Deceased” box at the top of page 1 of Form 1040 or 1040-SR. They must also enter the date of death in the entry spaces. If a return is being filed for both spouses who died in 2025, the person who files the return must check the “Deceased” box and enter the date of death for both the primary taxpayer and the spouse.
+If your spouse died in 2025 and you didn’t remarry in 2025, or if your spouse died in 2026 before filing a return for 2025, you can file a joint return. A joint return should show your spouse’s 2025 income before death and your income for all of 2025. Check the “Deceased” box at the top of page 1 of Form 1040 or 1040-SR and enter the date your spouse died in the entry spaces after “Spouse.” Enter “Filing as surviving spouse” in the area where you sign the return. If someone other than you is the personal representative, they must also sign the return.
+Failure to complete this section may delay the processing of the return.
+All payers of income, including financial institutions, should be promptly notified of the taxpayer’s death. This will ensure the proper reporting of in-
+come earned by the taxpayer’s estate or heirs. A deceased taxpayer’s social security number shouldn’t be used for tax years after the year of death, except for estate tax return purposes.
+Social Security Number (SSN)
+An incorrect or missing SSN can increase your tax, reduce your refund, or delay your refund. To apply for an SSN, fill in Form SS-5 and return it, along with the appropriate evidence documents, to the Social Security Administration (SSA). You can get Form SS-5 online at SSA.gov/forms/ss-5.pdf, from your local SSA office, or by calling the SSA at 800-772-1213. It usually takes about 2 weeks to get an SSN once the SSA has all the evidence and information it needs.
+Check that both the name and SSN on your Forms 1040 or 1040-SR, W-2, and 1099 agree with your social security card. If they don’t, certain deductions and credits on Form 1040 or 1040-SR may be reduced or disallowed and you may not receive credit for your social security earnings. If your Form W-2 shows an incorrect SSN or name, notify your employer or the form-issuing agent as soon as possible to make sure your earnings are credited to your social security record. If the name or SSN on your social security card is incorrect, call the SSA.
+Once you are issued an SSN, use it to file your tax return. Use your SSN to file your tax return even if your SSN does not authorize employment or if you have been issued an SSN that authorizes employment and you lose your employ-
+12
+Need more information or forms? Visit IRS.gov.
+
+
+===== i1040gi (2025; printed date 2026-02-25) page 14 of 126, in reading order =====
+U.S. residents for the entire year if both of you are U.S. citizens or residents at the end of the year and either (or both) of you were a nonresident at the beginning of the year (the dual-status spouse(s)). You can only make this choice for 1 year, and it does not apply to any future years. If you and your spouse are making either of these choices to be treated as U.S. residents for 2025, check the box in the Filing Status section and enter the name of the nonresident spouse or dual-status spouse(s) (whichever applies to you) in the entry space. Also check the box and enter their name if you and your nonresident spouse made the choice to be treated as residents in a prior year and the choice remains in effect.
+To make either choice for 2025, you and your spouse must file a joint return and attach a statement, signed by both spouses, to your return. To find out what information must be included in the statement, as well as more information on these choices, see Nonresident Spouse Treated as a Resident for nonresident aliens and Choosing Resident Alien Status for dual-status aliens in Pub. 519.
+!
+CAUTION
+Married Filing Separately
+Check the “Married filing separately” box in the Filing Status section on page 1 of Form 1040 or 1040-SR if you are married at the end of 2025 and file a separate return. Enter your spouse’s name in the entry space. Be sure to enter your spouse’s SSN or ITIN in the space for spouse’s SSN on Form 1040 or 1040-SR. If your spouse doesn’t have and isn’t required to have an SSN or ITIN, enter “NRA” in the entry space.
+For electronic filing, enter the spouse’s name or “NRA” if the spouse doesn’t have an SSN or ITIN in the entry space.
+If you are married and file a separate return, you generally report only your own income, deductions, and credits. Generally, you are responsible only for the tax on your own income. Different rules apply to people in community property states; see Pub. 555.
+However, you will usually pay more tax than if you use another filing status for which you qualify. Also, if you file a
+separate return, you can’t take the deduction for qualified tips, the deduction for qualified overtime, the enhanced senior deduction, the student loan interest deduction, or the education credits, and you will only be able to take the earned income credit and child and dependent care credit in very limited circumstances. You also can’t take the standard deduction if your spouse itemizes deductions. For situations when you might want to file separately, see Joint and several tax liability, earlier.
+You may be able to file as head
+of household if you had a child
+TIP
+living with you and you lived apart from your spouse during the last 6 months of 2025. See Married persons who live apart, later.
+Head of Household
+You can check the “Head of household” box in the Filing Status section on page 1 of Form 1040 or 1040-SR if you are unmarried and provide a home for certain other persons. You are considered unmarried for this purpose if any of the following applies. • You were legally separated according to your state law under a decree of divorce or separate maintenance at the end of 2025. But if, at the end of 2025, your divorce wasn’t final (an interlocutory decree), you are considered married. • You are married but lived apart from your spouse for the last 6 months of 2025 and you meet the other rules under Married persons who live apart, later. • You are married and your spouse was a nonresident alien at any time during the year and the election to treat the alien spouse as a resident alien is not made. See Nonresident aliens and dual-status aliens, earlier. Check the “Head of household” box only if you are unmarried (or considered unmarried) and either Test 1 or Test 2 applies. Test 1. You paid over half the cost of keeping up a home that was the main home for all of 2025 of your parent whom you can claim as a dependent, except under a multiple support agreement (see Who Qualifies as Your Dependent, later). Your parent didn’t have to live with you.
+Test 2. You paid over half the cost of keeping up a home in which you lived and in which one of the following also lived for more than half of the year (if half or less, see Exception to time lived with you, later). 1. Any person whom you can claim as a dependent. But don’t include: a. Your child whom you claim as your dependent because of the rule for Children of divorced or separated parents under Who Qualifies as Your Dependent, later; b. Any person who is your dependent only because the person lived with you for all of 2025; or c. Any person you claimed as a dependent under a multiple support agreement. See Who Qualifies as Your Dependent, later. 2. Your unmarried qualifying child who isn’t your dependent. 3. Your married qualifying child who isn’t your dependent only because you can be claimed as a dependent on someone else’s 2025 return. 4. Your qualifying child who, even though you are the custodial parent, isn’t your dependent because of the rule for Children of divorced or separated parents under Who Qualifies as Your Dependent, later. If the child isn’t claimed as your dependent, enter the child’s name in the entry space below qualifying surviving spouse. If you don’t enter the name, it will take us longer to process your return.
+Qualifying child. To find out if someone is your qualifying child, see Step 1 under Who Qualifies as Your Dependent, later. Dependent. To find out if someone is your dependent, see Who Qualifies as Your Dependent, later.
+The dependents you claim are
+those you list by name and SSN
+TIP
+in the Dependents section on Form 1040 or 1040-SR.
+Exception to time lived with you. Temporary absences by you or the other person for special circumstances, such as school, vacation, business, medical care, military service, or detention in a
+14
+Need more information or forms? Visit IRS.gov.
+
+
+===== p969 (2025) page 4 of 22, in reading order =====
+• A maximum limit on the sum of the annual deductible
+and out-of-pocket medical expenses that you must pay for covered expenses. Out-of-pocket expenses include co-payments and other amounts but don’t include premiums.
+An HDHP may provide preventive care benefits without a deductible or with a deductible less than the minimum annual deductible. Preventive care includes but isn’t limited to the following.
+1. Periodic health evaluations, including tests and diagnostic procedures ordered in connection with routine examinations, such as annual physicals.
+2. Routine prenatal and well-child care.
+3. Child and adult immunizations.
+4. Tobacco cessation programs.
+5. Obesity weight-loss programs.
+6. Screening services. This includes screening services for the following.
+a. Cancer.
+b. Heart and vascular diseases.
+c. Infectious diseases.
+d. Mental health conditions.
+e. Substance abuse.
+f. Metabolic, nutritional, and endocrine conditions.
+g. Musculoskeletal disorders.
+h. Obstetric and gynecological conditions.
+i. Pediatric conditions.
+j. Vision and hearing disorders.
+For more information on screening services, see Notice 2004-23, 2004-15 I.R.B. 725, available at IRS.gov/irb/2004-15_IRB#NOT-2004-23. For additional guidance on preventive care, see Notice 2004-50, 2004-2 C.B. 196, Q&A 26 and 27, available at IRS.gov/irb/2004-33_IRB#NOT-2004-50; Notice 2013-57, 2013-40 I.R.B. 293, available at IRS.gov/pub/irs-drop/n-13-57.pdf; and Notice 2024-75, 2024-44 I.R.B. 1026, available at IRS.gov/irb/2024-44_IRB#NOT-2024-75. Preventive care can also include coverage for treatment of individuals with certain chronic conditions listed in the Appendix of Notice 2019-45, 2019-32 I.R.B. 593, if such services were received or items were incurred on or after July 17, 2019. For information on preventive care for chronic conditions, see Notice 2019-45, 2019-32 I.R.B. 593, available at IRS.gov/pub/irs-drop/ n-19-45.pdf.
+The following table shows the minimum annual deductible and maximum annual deductible and other out-of-pocket expenses for HDHPs for 2025.
+Self-only coverage
+Family coverage
+Minimum annual deductible
+$1,650
+$3,300
+Maximum annual deductible and other out-of-pocket expenses*
+$8,300
+$16,600
+* This limit doesn’t apply to deductibles and expenses for out-of-network services if the plan uses a network of providers. Instead, only deductibles and out-of-pocket expenses for services within the network should be used to figure whether the limit applies.
+Tip: The following table shows the minimum annual deductible and maximum annual deductible and other out-of-pocket expenses for HDHPs for 2026.
+Self-only coverage
+Family coverage
+Minimum annual deductible
+$1,700
+$3,400
+Maximum annual deductible and other out-of-pocket expenses*
+$8,500
+$17,000
+* This limit doesn’t apply to deductibles and expenses for out-of-network services if the plan uses a network of providers. Instead, only deductibles and out-of-pocket expenses for services within the network should be used to figure whether the limit applies.
+Self-only HDHP coverage is HDHP coverage for only an eligible individual. Family HDHP coverage is HDHP coverage for an eligible individual and at least one other individual (whether or not that individual is an eligible individual).
+Family plans that don’t meet the high deductible rules. There are some family plans that have deductibles for both the family as a whole and for individual family members. Under these plans, if you meet the individual deductible for one family member, you don’t have to meet the higher annual deductible amount for the family. If either the deductible for the family as a whole or the deductible for an individual family member is less than the minimum annual deductible for family coverage, the plan doesn’t qualify as an HDHP.
+Other health coverage. If you (and your spouse, if you have family coverage) have HDHP coverage, you can’t generally have any other health coverage. However, you can still be an eligible individual even if your spouse has non-HDHP coverage, provided you aren’t covered by that plan. You can have additional insurance that provides benefits only for the following items.
+• Liabilities incurred under workers’ compensation laws,
+tort liabilities, or liabilities related to ownership or use of property.
+• A specific disease or illness. • A fixed amount per day (or other period) of hospitaliza-
+tion.
+4
+Publication 969 (2025)
+
+
+===== p969 (2025) page 5 of 22, in reading order =====
+You can also have coverage (whether provided through insurance or otherwise) for the following items.
+• Accidents. • Disability. • Dental care. • Vision care. • Long-term care. • Telehealth and other remote care.
+Caution: Plans in which substantially all of the coverage is through the items listed earlier aren’t HDHPs. For example, if your plan provides coverage substantially all of which is for a specific disease or illness, the plan isn’t an HDHP for purposes of establishing an HSA.
+Prescription drug plans. You can have a prescrip- tion drug plan, either as part of your HDHP or a separate plan (or rider), and qualify as an eligible individual if the plan doesn’t provide benefits until the minimum annual deductible of the HDHP has been met. If you can receive benefits before that deductible is met, you aren’t an eligible individual.
+Other employee health plans. An employee covered by an HDHP and a health FSA or an HRA that pays or reimburses qualified medical expenses can’t generally make contributions to an HSA. FSAs and HRAs are discussed later. However, an employee can make contributions to an HSA while covered under an HDHP and one or more of the following arrangements.
+• Limited-purpose health FSA or HRA. These arrange-
+ments can pay or reimburse the items listed earlier under Other health coverage except long-term care. Also, these arrangements can pay or reimburse preventive care expenses because they can be paid without having to satisfy the deductible.
+• Suspended HRA. Before the beginning of an HRA
+coverage period, you can elect to suspend the HRA. The HRA doesn’t pay or reimburse, at any time, the medical expenses incurred during the suspension period except preventive care and items listed under Other health coverage, earlier. When the suspension period ends, you are no longer eligible to make contributions to an HSA.
+• Post-deductible health FSA or HRA. These arrange-
+ments don’t pay or reimburse any medical expenses incurred before the minimum annual deductible amount is met. The deductible for these arrangements doesn’t have to be the same as the deductible for the HDHP, but benefits may not be provided before the minimum annual deductible amount is met.
+• Retiree-only HRA. This arrangement pays or reimbur-
+ses only those medical expenses incurred after retirement. After retirement with such an HRA, you are no longer eligible to make contributions to an HSA.
+Health FSA—grace period. Coverage during a grace period by a general purpose health FSA is allowed if the
+balance in the health FSA at the end of its prior-year plan is zero.
+Contributions to an HSA
+Any eligible individual can contribute to an HSA. For an employee’s HSA, the employee, the employee’s employer, or both may contribute to the employee’s HSA in the same year. For an HSA established by a self-employed (or unemployed) individual, the individual can contribute. Family members or any other person may also make contributions on behalf of an eligible individual.
+Contributions to an HSA must be made in cash. Contributions of stock or property aren’t allowed.
+Limit on Contributions
+The amount you or any other person can contribute to your HSA depends on the type of HDHP coverage you have, your age, the date you become an eligible individual, and the date you cease to be an eligible individual. For 2025, if you have self-only HDHP coverage, you can contribute up to $4,300. If you have family HDHP coverage, you can contribute up to $8,550.
+Tip: For 2026, if you have self-only HDHP coverage, you can contribute up to $4,400. If you have family HDHP coverage, you can contribute up to $8,750.
+If you are or were considered (under the last-month rule, discussed later) an eligible individual for the entire year and didn’t change your type of coverage, you can contribute the full amount based on your type of coverage. However, if you weren’t an eligible individual for the entire year or changed your coverage during the year, your contribution limit is the greater of:
+1. The limitation shown on the Line 3 Limitation Chart and Worksheet in the Instructions for Form 8889, Health Savings Accounts (HSAs); or
+2. The maximum annual HSA contribution based on your HDHP coverage (self-only or family) on the first day of the last month of your tax year.
+Tip: If you had family HDHP coverage on the first day of the last month of your tax year, your contribution limit for 2025 is $8,550 even if you changed coverage during the year.
+Last-month rule. Under the last-month rule, if you are an eligible individual on the first day of the last month of your tax year (December 1 for most taxpayers), you are considered an eligible individual for the entire year. You are treated as having the same HDHP coverage for the entire year as you had on the first day of the last month if you didn’t otherwise have coverage.
+Testing period. If contributions were made to your HSA based on you being an eligible individual for the entire year under the last-month rule, you must remain an eligible individual during the testing period. For the last-month rule, the testing period begins with the last
+Publication 969 (2025)
+5
+
+
+===== p969 (2025) page 7 of 22, in reading order =====
+amounts contributed to your account by your employer through a cafeteria plan.
+Enrolled in Medicare. Beginning with the first month you are enrolled in Medicare, your contribution limit is zero. This rule applies to periods of retroactive Medicare coverage. So if you delayed applying for Medicare and later your enrollment is backdated, any contributions to your HSA made during the period of retroactive coverage are considered excess. See Excess contributions, later.
+Example. You turned age 65 in July 2025 and enrol- led in Medicare. You had an HDHP with self-only coverage and are eligible for an additional contribution of $1,000. Your contribution limit is $2,650 ($5,300 × 6 ÷ 12).
+Qualified HSA funding distribution. A qualified HSA funding distribution may be made from your traditional IRA or Roth IRA to your HSA. This distribution can’t be made from an ongoing SEP IRA or SIMPLE IRA. For this purpose, a SEP IRA or SIMPLE IRA is ongoing if an employer contribution is made for the plan year ending with or within the tax year in which the distribution would be made. The maximum qualified HSA funding distribution depends on the HDHP coverage (self-only or family) you have on the first day of the month in which the contribution is made and your age as of the end of the tax year. The distribution must be made directly by the trustee of the IRA to the trustee of the HSA. The distribution isn’t included in your income, isn’t deductible, and reduces the amount that can be contributed to your HSA. The qualified HSA funding distribution is shown on Form 8889 for the year in which the distribution is made. You can generally make only one qualified HSA funding distribution during your lifetime. However, if you make a distribution during a month when you have self-only HDHP coverage, you can make another qualified HSA funding distribution in a later month in that tax year if you change to family HDHP coverage. The total qualified HSA funding distribution can’t be more than the contribution limit for family HDHP coverage plus any additional contribution to which you are entitled.
+Funding distribution—testing period. You must remain an eligible individual during the testing period. For a qualified HSA funding distribution, the testing period begins with the month in which the qualified HSA funding distribution is contributed and ends on the last day of the 12th month following that month. If you fail to remain an eligible individual during the testing period for reasons other than death or becoming disabled, you will have to include in income the qualified HSA funding distribution. You include this amount in income in the year in which you fail to be an eligible individual. This amount is also subject to a 10% additional tax. The income and the additional tax are calculated on Form 8889, Part III. Each qualified HSA funding distribution allowed has its own testing period. For example, you are an eligible individual, age 45, with self-only HDHP coverage. On June 18, 2025, you make a qualified HSA funding distribution. On July 27, 2025, you enroll in family HDHP coverage and on August 17, 2025, you make a qualified HSA funding
+distribution. Your testing period for the first distribution begins in June 2025 and ends on June 30, 2026. Your testing period for the second distribution begins in August 2025 and ends on August 31, 2026.
+Rollovers
+A rollover contribution isn’t included in your income, isn’t deductible, and doesn’t reduce your contribution limit.
+Archer MSAs and other HSAs. You can roll over amounts from Archer MSAs and other HSAs into an HSA. You don’t have to be an eligible individual to make a rollover contribution from your existing HSA to a new HSA. Rollover contributions don’t need to be in cash. Rollovers aren’t subject to the annual contribution limits. You must roll over the amount within 60 days after the date of receipt. You can make only one rollover contribution to an HSA during a 1-year period.
+Note: If you instruct the trustee of your HSA to transfer funds directly to the trustee of another of your HSAs, the transfer isn’t considered a rollover. There is no limit on the number of these transfers. Don’t include the amount transferred in income, deduct it as a contribution, or include it as a distribution on Form 8889.
+When To Contribute
+You can make contributions to your HSA for 2025 through April 15, 2026. If you fail to be an eligible individual during 2025, you can still make contributions through April 15, 2026, for the months you were an eligible individual.
+Your employer can make contributions to your HSA from January 1, 2026, through April 15, 2026, that are allocated to 2025. Your employer must notify you and the trustee of your HSA that the contribution is for 2025. The contribution will be reported on your 2026 Form W-2, Wage and Tax Statement.
+Reporting Contributions on Your Return
+Contributions made by your employer aren’t included in your income. Contributions to an employee’s account by an employer using the amount of an employee’s salary reduction through a cafeteria plan are treated as employer contributions. Generally, you can claim contributions you made and contributions made by any other person other than your employer on your behalf as a deduction.
+Contributions by a partnership to a partner’s HSA that are treated as distributions to the partner are not deductible by the partnership and do not affect the distributive shares of partnership income and deductions. These distributions are not included in the partner’s net earnings from self-employment. The partner, if an eligible individual as defined in section 223(c)(1), is entitled to deduct the amount of the contributions made to the partner’s HSA during the tax year as an adjustment to gross income on their federal income tax return. For more information, see
+Publication 969 (2025)
+7
+

@@ -1,0 +1,12 @@
+```yaml
+verdict: "NARROW"
+findings:
+  - kind: "NARROW"
+    situation: "The corporation reports box 15, code F (other AMT items) as an asterisk with \"STMT\" in the dollar column instead of a number, so a filer reading only \"show an amount\" answers NO and the AMT items are ignored."
+    irs_text: "i1120ssk p. 6: \"For those informational items that can't be reported as a single dollar amount, the corporation will enter an asterisk in the left column and enter 'STMT' in the dollar amount entry space\"; i1120ssk p. 15: \"Code F. Other AMT items. Report the information on the statement attached by the corporation on the applicable lines of Form 6251\""
+    why: "The screen heading mentions \"an amount, STMT or a check\", but the question under box 15 asks only whether the box shows \"an amount\". A filer whose box 15 shows only a code with STMT can truthfully answer NO, so Form 6251 items the tool does not handle go unreported."
+  - kind: "UNCLEAR"
+    situation: "Box 15 shows a code with a zero or a negative figure, such as a negative code A depreciation adjustment or a code B adjusted loss, and the filer is unsure whether that counts as \"an amount\"."
+    irs_text: "i1120ssk p. 15: \"Code B. Adjusted gain or loss. This amount is your share of the corporation's adjusted gain or loss. If you are an individual shareholder, report this amount on Form 6251, line 2k.\""
+    why: "A filer could read \"show an amount\" as meaning a positive dollar figure and answer NO for a loss or negative adjustment, even though Form 6251 still needs that figure."
+```

@@ -1,0 +1,15 @@
+```yaml
+lines:
+  - id: f8919firm.one
+    printed: "(helper)"
+    label: "Lines 1 through 5. Complete a separate line for each firm."
+    type: Count
+    expr: {op: param, ref: ss.one}
+    note: "The IRS text does not define this result. It is read as the count of one for this firm's row, since each firm takes one line, so that summing it over the rows gives the number of firms listed. The value comes from the year parameter ss.one (1) because no other Count constant is available."
+  - id: f8919firm.code_g
+    printed: "(helper)"
+    label: "Column (c). Enter reason code G (I filed Form SS-8 with the IRS and haven't received a reply; or none of the reason codes apply but you believe you should have been treated as an employee). If you select reason code G, you must file Form SS-8 on or before the date you file Form 8919."
+    type: Bool
+    expr: {op: test, eq: [f8919firm.reason, {const: "g"}]}
+    note: "Read as true when reason code G is entered for this firm in column (c). That is the case in which the text requires Form SS-8 to be filed on or before the date Form 8919 is filed."
+```

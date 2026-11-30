@@ -157,7 +157,7 @@ Logs re-reviewed today on the package's tree; triage rerun with `tools/transcrip
 
 ## Landing round (2026-11-14)
 
-Interview redraft (landing worktree), Claude line-scoped pass 44e57e57a147. Triage `.transcription/triage/2025/sc.json` (executable-triage-v2, regenerated 2026-11-14 on the fresh build; not rerun). Rulings applied with `rule.py`; full text in the log and sidecar.
+Interview redraft (landing worktree), Claude line-scoped pass 44e57e57a147. Triage `reviews/raw/transcription/triage/2025/sc.json` (executable-triage-v2, regenerated 2026-11-14 on the fresh build; not rerun). Rulings applied with `rule.py`; full text in the log and sidecar.
 
 | family | kind | line | class | evidence | deciding source | reason |
 | --- | --- | --- | --- | --- | --- | --- |

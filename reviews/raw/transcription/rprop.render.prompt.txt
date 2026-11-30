@@ -1,0 +1,741 @@
+You are checking whether a program's plain-English restatement of each printed line of an IRS form
+or worksheet says what the IRS text says. Work ONLY from the IRS text provided below. Do not rely on
+memory of the tax law or of any software; if the text does not say it, it is not evidence.
+
+# The form
+
+Form id: rprop
+Title: Form 4562 — one building or improvement of a rental property
+Tax year: 2025
+
+# Restated lines
+
+Each line as the program restates it, with its value type and any refusal rule (a case the program
+declines to compute, naming the form the filer must use instead). Amounts are dollars; a "line N" is
+a line of this form unless another form's id precedes it. A value in quotes after the word helper is
+one of the program's intermediate values; helpers are not printed on the IRS form. Where a line to
+judge is itself a helper (keyed h1, h2, ...), its label states what the program means it to be and
+the restatement is how it is computed; judge both against the text. Other helpers are defined in
+the glossary. "Input" means the filer supplies the amount from the named record.
+
+- printed "(a)" (Enum(rprop_kind)): Input — What is this?
+
+    - residential: a building (or an improvement to one) whose rent comes mostly (80% or more) from homes
+    - nonresidential: any other building, such as shops or offices, or an improvement to one
+    - personal: something other than a building or part of one, such as an appliance, carpet, furniture, a fence or a driveway
+- printed "(screen) (rprop.short_class)" (Bool): Input — Is it a farm building (such as a barn, a silo or a greenhouse), or a building used mainly to sell gasoline or other motor fuel, or an improvement to one?
+- printed "(b) (rprop.month)" (Enum(month)): Input — The month it was first ready and available for rent (placed in service) by you
+- printed "(b) (rprop.year)" (Enum(realty_year)): Input — The year it was first ready and available for rent (placed in service) by you; before1987 if earlier than 1987
+- printed "(c)" (NonNegDollars): Input — Its basis for depreciation: what you paid for the building or improvement, not the land (for a home you lived in before renting it, the smaller of its value and your adjusted basis when you began renting it); your share
+- printed "(screen) (rprop.qip)" (Bool): Input — Is any part of it an improvement to the inside of the building, made after the building was first placed in service by anyone, other than an enlargement, an elevator or escalator, or the internal structural framework?
+- printed "(screen) (rprop.disposed)" (Bool): Input — In 2025, was it sold, traded, given away, destroyed or torn out, or did you stop renting it for good?
+- printed "(screen) (rprop.fast)" (Bool): Input — Did you deduct any cost in one year (bonus depreciation or section 179), or depreciate it other than straight line over 27.5 or 39 years?
+- printed "(screen) (rprop.ads)" (Bool): Input — Do you depreciate it over 30 or 40 years (the alternative depreciation system, ADS), by choice or because you must?
+- printed "(screen) (rprop.basis_changed)" (Bool): Input — Since renting began, has anything but depreciation changed its cost for tax purposes, like a casualty loss or easement payment?
+- printed "(screen) (rprop.credit)" (Bool): Input — Did you take a credit or special deduction for part of its cost, like for disabled access or barrier removal?
+- printed "(screen) (rprop.coop)" (Bool): Input — Is it stock in a cooperative housing corporation (a co-op apartment you rent out)?
+- printed "(screen) (rprop.exchanged)" (Bool): Input — Did you get it other than by buying or building it, such as in a trade for other property (a like-kind exchange), to replace property destroyed, stolen or taken by a government (an involuntary conversion), as a gift or an inheritance, from your spouse or former spouse, or as pay for work?
+- printed "(g)" (NonNegDollars): Multiply column (c) by helper "Rate from Table A-6 or A-7a for the month placed in service and the year of recovery".
+    refusal: when rprop.personal is true, cannot complete Form 4562 (personal property or land improvements in a rental). Appliances, carpet, furniture, fences and other property that is not a building are outside this tool.
+    refusal: when rprop.screen is true, cannot complete Form 4562 (real property outside the mid-month tables). Real property depreciated another way, with a changed basis, disposed of, qualified improvement property, property with a credit or deduction for part of its cost, cooperative stock, a farm building or a motor fuels outlet, or property received other than by purchase or construction (in a like-kind exchange or an involuntary conversion, as a gift or an inheritance, from a spouse or former spouse, or for services) is outside this tool.
+    refusal: when rprop.early_nonres is true, cannot complete Form 4562 (nonresidential real property placed in service before 1994). Nonresidential real property placed in service before 1994 is outside this tool.
+
+# Glossary of helper values and gates
+
+A gate named in a refusal ("when X is true") is listed by its id with its label and restatement.
+Within a glossary entry, an unqualified line name belongs to the form named on that entry.
+
+- rprop.rate "Rate from Table A-6 or A-7a for the month placed in service and the year of recovery" (Rate): Find the entry in MACRS mid-month straight-line tables for real property (Pub. 946, Tables A-6 and A-7a) for kind column (a) and month column (b) (rprop.month) and year helper "Year of recovery in 2025".
+- rprop.personal "Personal property or a land improvement in a rental" (Bool): column (a) = 'personal'
+- rprop.screen "Depreciation of this property outside the tables this tool uses" (Bool): (helper "Retired from service in 2025 (sold or exchanged, converted to personal use, abandoned or destroyed)" = true or helper "A special depreciation allowance or section 179 deduction claimed, or depreciated by a method other than straight line over 27.5 or 39 years" = true or helper "Depreciated under the alternative depreciation system (ADS), elected or required" = true or helper "Basis adjusted after it was placed in service for anything other than depreciation or an improvement depreciated as a separate item (for example a casualty loss or an easement)" = true or helper "Basis reduced by a credit or deduction (for example the disabled access credit, the deduction for removal of barriers to the disabled and the elderly, or the section 179D deduction)" = true or helper "Stock in a cooperative housing corporation" = true or helper "Acquired other than by purchase or construction (like-kind exchange, involuntary conversion, gift, inheritance, transfer from a spouse or former spouse, or for services)" = true or helper "Qualified improvement property, asked only of nonresidential real property placed in service after 2017 (false otherwise)" = true or helper "Farm building or motor fuels outlet, asked only of nonresidential real property (false otherwise)" = true)
+- rprop.early_nonres "Nonresidential real property placed in service before 1994 (31.5-year)" (Bool): column (a) = 'nonresidential' and helper "Year of recovery in 2025" > 32 (a count)
+- rprop.recovery_year "Year of recovery in 2025" (Count): Find the entry in Year of recovery in 2025 of real property, by year placed in service for placed column (b) (rprop.year).
+- rprop.qip_if_new_nonres "Qualified improvement property, asked only of nonresidential real property placed in service after 2017 (false otherwise)" (Bool): Choose — [helper "Nonresidential real property placed in service after 2017, which may be qualified improvement property" = true → helper "Qualified improvement property (an improvement to an interior portion of a building that is nonresidential real property, placed in service after the building was first placed in service; not an enlargement, an elevator or escalator, or the internal structural framework)"] [helper "Nonresidential real property placed in service after 2017, which may be qualified improvement property" = false → helper "Year parameter household.no (false)"]
+- rprop.short_class_if_nonres "Farm building or motor fuels outlet, asked only of nonresidential real property (false otherwise)" (Bool): Choose — [column (a) = 'nonresidential' → helper "A farm building, single purpose agricultural or horticultural structure, or retail motor fuels outlet (10-, 15- or 20-year property), or an improvement to one"] [column (a) = 'residential' → helper "Year parameter household.no (false)"] [column (a) = 'personal' → helper "Year parameter household.no (false)"]
+- rprop.new_nonres "Nonresidential real property placed in service after 2017, which may be qualified improvement property" (Bool): column (a) = 'nonresidential' and helper "Year of recovery in 2025" ≤ 8 (a count)
+- rprop.no "Year parameter household.no (false)" (Bool): Enter false (household.no).
+
+# What to decide
+
+For each printed line, compare the restatement with what the IRS text says for that line: the line's
+own words on the form or worksheet, and any instruction text for it in the pages given. Decide:
+
+- MATCH: the restatement computes what the IRS line says, allowing for wording. A refusal or a
+  helper may narrow a line to the cases the program supports; that is still a MATCH when the
+  restatement is right within those cases and the refusal names what is excluded.
+- MISMATCH: the restatement computes something different from the IRS line: a different operand,
+  direction, rate, threshold, condition, rounding or omission that would change the value. Quote
+  the IRS words that differ.
+- UNCLEAR: the restatement cannot be judged from the IRS text given. Say what is missing.
+
+Judge every line listed above, in order, exactly once, keyed exactly as shown in quotes after
+"printed" (a printed number, or a marker qualified by a line id when rows share it) or by its helper name.
+
+# Output
+
+Return ONLY a YAML document of the form
+
+lines:
+  - key: "<printed number or helper name>"
+    status: MATCH | MISMATCH | UNCLEAR
+    reason: "<one or two sentences; for MISMATCH quote the IRS text that differs>"
+
+No prose before or after the YAML.
+
+# IRS text (archived snapshots; page markers show document, revision and page)
+
+===== i4562 (2025) page 9 of 24, in reading order =====
+Caution: If you elect the section 179 expense deduction or take the special depreciation allowance for qualified computer software, you must reduce the amount on which you figure your regular depreciation deduction by the amount deducted.
+2. Any right to receive tangible property or services under a contract or granted by a governmental unit (not acquired as part of a business). 3. Any interest in a patent or copyright not acquired as part of a business. 4. Residential mortgage servicing rights. Use the straight line method over 108 months. 5. Other intangible assets with a limited useful life that cannot be estimated with reasonable accuracy. Generally, use the straight line method over 15 years. See Regulations section 1.167(a)-3(b) for details and exceptions.
+Caution: Prior years’ depreciation, plus current year’s depreciation, can never exceed the depreciable basis of the property.
+Part III. MACRS Depreciation
+The term “Modified Accelerated Cost Recovery System” (MACRS) includes the General Depreciation System (GDS) and the Alternative Depreciation System (ADS). Generally, MACRS is used to depreciate any tangible property placed in service after 1986. However, MACRS does not apply to films, videotapes, and sound recordings. For more details and exceptions, see Pub. 946.
+Section A
+Line 17
+For tangible property placed in service in tax years beginning before 2025 and depreciated under MACRS (“MACRS asset”), enter the deductions for the current year. To figure the deductions, see the instructions for line 19, column (g).
+Note: If you dispose of a portion of a MACRS asset and are required to (or elect to) take the basis of the asset into account, you must reduce the basis and depreciation reserve of the MACRS asset by the basis and depreciation reserve attributable to the disposed portion as of the first day of the tax year before you compute the depreciation deduction for the current year. To figure the depreciation deduction for the remaining MACRS asset and the disposed portion, see the instructions for line 19, column (g). For more information, see Regulations section 1.168(i)-8.
+Line 18
+To simplify the computation of MACRS depreciation, you can elect to group assets into one or more general asset accounts. The assets in each general asset account are depreciated as a single asset.
+Each general asset account must include only assets that were placed in service during the same tax year and that have the same depreciation method, recovery period, and convention. However, an asset cannot be included in a general asset account if the asset is used both for personal purposes and business/investment purposes.
+When an asset in an account is disposed of, the amount realized must generally be recognized as ordinary income. The unadjusted depreciable basis and depreciation reserve
+of the general asset account are not affected as a result of a disposition.
+Special rules apply to passenger automobiles, assets generating foreign source income, assets converted to personal use, certain asset dispositions, and like-kind exchanges or involuntary conversions of property in a general asset account. For more details, see Regulations section 1.168(i)-1 (as in effect for tax years beginning on or after January 1, 2014).
+To make the election, check the box on line 18. You must make the election on your return filed no later than the due date (including extensions) for the tax year in which the assets included in the general asset account were placed in service. Once made, the election is irrevocable and applies to the tax year for which the election is made and all later tax years.
+For more information on depreciating property in a general asset account, see Pub. 946.
+Section B
+Property acquired in a like-kind exchange or involuntary conversion. Generally, you must depreciate the carryover basis of property you acquire in a like-kind exchange or involuntary conversion during the current tax year over the remaining recovery period of the property exchanged or involuntarily converted. Use the same depreciation method and convention that was used for the exchanged or involuntarily converted property. Treat any excess basis as newly placed in service property. Figure depreciation separately for the carryover basis and the excess basis, if any. These rules apply only to acquired property with the same or a shorter recovery period or the same or a more accelerated depreciation method than the property exchanged or involuntarily converted. For additional rules, see Regulations section 1.168(i)-6(c) and Pub. 946. Election out. Instead of using the above rules, you can elect, for depreciation purposes, to treat the adjusted basis of the exchanged property as if it was disposed of at the time of the exchange or involuntary conversion. Generally, treat the carryover basis and excess basis, if any, for the acquired property as if placed in service on the date you acquired it. The depreciable basis of the new property is the adjusted basis of the exchanged or involuntarily converted property plus any additional amount paid for it. See Regulations section 1.168(i)-6(i). To make the election, figure the depreciation deduction for the new property in Part III. For listed property, use Part V. Attach a statement indicating “Election made under section 1.168(i)-6(i)” for each property involved in the exchange or involuntary conversion. The election must be made separately by each person acquiring replacement property (for example, by the partnership, by the S corporation, or by the common parent of a consolidated group). The election must be made on your timely filed return (including extensions). Once made, the election cannot be revoked without IRS consent.
+Caution: Generally, a like-kind exchange after December 31, 2017, is an exchange of real property.
+Lines 19a Through 19j
+Use lines 19a through 19j only for assets placed in service during the tax year beginning in 2025 and depreciated under
+9
+Instructions for Form 4562 (2025)
+
+
+===== i4562 (2025) page 10 of 24, in reading order =====
+GDS, except for automobiles and other listed property (which are reported in Part V).
+Note: If you elect not to claim the special depreciation allowance for qualified production property, include the deduction for MACRS depreciation for this property in the total reported on line 19j and enter “See attachment” in the bottom margin of the form. On the attached statement identify the property as “QPP” and indicate the amount of MACRS depreciation claimed for this property. See Qualified Production Property, earlier, for details on which property qualifies as qualified production property.
+Column (a)—Classification of property. Sort the property you acquired and placed in service during the tax year beginning in 2025 according to its classification (3-year property, 5-year property, etc.) as shown in column (a) of lines 19a through 19j. The classifications for some property are shown below. For property not shown, see Determining the classification, later. 3-year property includes the following. • A race horse that is more than 2 years old at the time it is placed in service. • Any horse (other than a race horse) that is more than 12 years old at the time it is placed in service. • Any qualified rent-to-own property (as defined in section 168(i)(14)). 5-year property includes the following. • Automobiles. • Light general purpose trucks. • Typewriters, calculators, copiers, and duplicating equipment. • Any semi-conductor manufacturing equipment. • Any qualified technological equipment. • Any section 1245 property used in connection with research and experimentation. • Certain energy property specified in section 168(e)(3)(B) (vi). • Appliances, carpets, furniture, etc., used in a rental real estate activity. • Any new machinery or equipment (other than any grain bin, cotton ginning asset, fence, or other land improvement) used in a farming business and placed in service after 2017, in tax years ending after 2017. The original use of the property must begin with you after 2017. • Any qualified facility (as defined in section 45Y(b)(1)(A)), any qualified property (as defined in subsection (b)(2) of section 48E) which is a qualified investment (as defined in subsection (b)(1) of such section), or any energy storage technology (as defined in subsection (c)(2) of such section) and placed in service after 2025. 7-year property includes the following. • Office furniture and equipment. • Railroad track. • Any motorsports entertainment complex (as defined in section 168(i)(15)). • Any natural gas gathering line (as defined in section 168(i) (17)) placed in service after April 11, 2005, the original use of which begins with you after April 11, 2005, and is not under self-construction or subject to a binding contract in existence before April 12, 2005. Also, no AMT adjustment is required. • Any used agricultural machinery and equipment placed in service after 2017, grain bins, cotton ginning assets, or fences used in a farming business (but no other land improvements).
+• Any property that does not have a class life and is not otherwise classified. 10-year property includes the following. • Vessels, barges, tugs, and similar water transportation equipment. • Any single purpose agricultural or horticultural structure (see section 168(i)(13)). • Any tree or vine bearing fruits or nuts. • Any qualified smart electric meter property. • Any qualified smart electric grid system property. 15-year property includes the following. • Any municipal wastewater treatment plant. • Any telephone distribution plant and comparable equipment used for 2-way exchange of voice and data communications. • Any section 1250 property that is a retail motor fuels outlet (whether or not food or other convenience items are sold there). • Initial clearing and grading land improvements for gas utility property. • Certain electric transmission property specified in section 168(e)(3)(E)(v) placed in service after April 11, 2005, the original use of which begins with you after April 11, 2005, and is not under self-construction or subject to a binding contract in existence before April 12, 2005. • Qualified improvement property, as defined in section 168(e)(6), placed in service by you after December 31, 2017. 20-year property includes the following. • Farm buildings (other than single purpose agricultural or horticultural structures). • Municipal sewers not classified as 25-year property. • Initial clearing and grading land improvements for electric utility transmission and distribution plants. 25-year property is water utility property, which is: • Property that is an integral part of the gathering, treatment, or commercial distribution of water that, without regard to this classification, would be 20-year property; and • Municipal sewers. This classification does not apply to property placed in service under a binding contract in effect at all times since June 9, 1996. Residential rental property is a building in which 80% or more of the total rent is from dwelling units. Nonresidential real property is any real property that is neither residential rental property nor property with a class life of less than 27.5 years. 50-year property includes any improvements necessary to construct or improve a roadbed or right-of-way for railroad track that qualifies as a railroad grading or tunnel bore under section 168(e)(4).
+Determining the classification. If your depreciable property is not listed above, determine the classification as follows. 1. Find the property’s class life. See the Table of Class Lives and Recovery Periods in Pub. 946. 2. Use the following table to find the classification in column (b) that corresponds to the class life of the property in column (a).
+10
+Instructions for Form 4562 (2025)
+
+
+===== i4562 (2025) page 11 of 24, in reading order =====
+(a) Class life (in years) (See Pub. 946.)
+(b) Classification
+4 or less . . . . . . . . . . . . . . . . . . . . More than 4 but less than 10 . . . . . . . . 10 or more but less than 16 . . . . . . . . 16 or more but less than 20 . . . . . . . . 20 or more but less than 25 . . . . . . . . 25 or more . . . . . . . . . . . . . . . . . . .
+3-year property 5-year property 7-year property 10-year property 15-year property 20-year property
+Column (b)—Month and year placed in service. For lines19i and 19j, enter the month and year you placed the property in service. If you converted property held for personal use to use in a trade or business or for the production of income, treat the property as being placed in service on the conversion date.
+Column (c)—Basis for depreciation (business/investment use only). To find the basis for depreciation, multiply the cost or other basis of the property by the percentage of business/investment use. From that result, subtract any credits and deductions allocable to the property. The following are examples of some credits and deductions that reduce the basis for depreciation. • Section 179 expense deduction. • Deduction under section 179D for certain energy efficient commercial building property. • Deduction for removal of barriers to the disabled and the elderly. • Disabled access credit. • Enhanced oil recovery credit. • Credit for alternative fuel vehicle refueling property. • Credit for employer-provided childcare facilities and services. • Any special depreciation allowance included on line 14. • Any basis adjustment for investment credit property. See section 50(c). • Any basis adjustment for advanced manufacturing investment credit property. See section 48D(d)(5). For additional credits and deductions that affect the depreciable basis, see section 1016 and Pub. 946.
+Column (d)—Recovery period. Determine the recovery period from the following table. See Pub. 946 for more information on the recovery period for MACRS property.
+Recovery Period for Most Property
+Classification 3-year property . . . . . . . . . . . . . . . . . . . . 5-year property . . . . . . . . . . . . . . . . . . . . 7-year property . . . . . . . . . . . . . . . . . . . . 10-year property . . . . . . . . . . . . . . . . . . . 15-year property . . . . . . . . . . . . . . . . . . . 20-year property . . . . . . . . . . . . . . . . . . . 25-year property . . . . . . . . . . . . . . . . . . . Residential rental property . . . . . . . . . . . . . Nonresidential real property . . . . . . . . . . . . Railroad gradings and tunnel bores . . . . . . .
+Recovery period 3 yrs. 5 yrs. 7 yrs. 10 yrs. 15 yrs. 20 yrs. 25 yrs. 27.5 yrs. 39 yrs. 50 yrs.
+Column (e)—Convention. The applicable convention determines the portion of the tax year for which depreciation is allowable during a year property is either placed in service or disposed of. There are three types of conventions. To select the correct convention, you must know the type of property and when you placed the property in service.
+Half-year convention. This convention applies to all property reported on lines 19a through 19h, unless the mid-quarter convention applies. It does not apply to residential rental property, nonresidential real property, and railroad gradings and tunnel bores. It treats all property placed in service (or disposed of) during any tax year as placed in service (or disposed of) on the midpoint of that tax year. Enter “HY” in column (e). Mid-quarter convention. If the total depreciable bases (before any special depreciation allowance) of MACRS property placed in service during the last 3 months of your tax year exceed 40% of the total depreciable bases of MACRS property placed in service during the entire tax year, the mid-quarter, instead of the half-year, convention generally applies. In determining whether the mid-quarter convention applies, do not take into account the following. • Property that is being depreciated under a method other than MACRS. • Any residential rental property, nonresidential real property, or railroad gradings and tunnel bores. • Property that is placed in service and disposed of within the same tax year. The mid-quarter convention treats all property placed in service (or disposed of) during any quarter as placed in service (or disposed of) on the midpoint of that quarter. However, no depreciation is allowed under this convention for property that is placed in service and disposed of within the same tax year. Enter “MQ” in column (e). Mid-month convention. This convention applies only to residential rental property (line 19i), nonresidential real property (line 19j), and railroad gradings and tunnel bores. It treats all property placed in service (or disposed of) during any month as placed in service (or disposed of) on the midpoint of that month. Enter “MM” in column (e).
+Column (f)—Method. Applicable depreciation methods are prescribed for each classification of property as follows. However, you can make an irrevocable election to use the straight line method for all property within a classification that is placed in service during the tax year. Enter “200 DB” for 200% declining balance, “150 DB” for 150% declining balance, or “S/L” for straight line. • 3-, 5-, 7-, and 10-year property. Generally, the applicable method is the 200% declining balance method, switching to the straight line method in the first tax year that the straight line rate exceeds the declining balance rate.
+Note: The straight line method is the only applicable method for trees and vines bearing fruits or nuts. The 150% declining balance method is the only applicable method for any qualified smart electric meter or any qualified smart electric grid system property placed in service after October 3, 2008. For 3-, 5-, 7-, or 10-year property eligible for the 200% declining balance method, you can make an irrevocable election to use the 150% declining balance method, switching to the straight line method in the first tax year that the straight line rate exceeds the declining balance rate. The election applies to all property within the classification for which it is made and that was placed in service during the tax year. You will not have an AMT adjustment for any property included under this election. For 3-, 5-, 7-, or 10-year property used in a farming business and placed in service after 2017, in tax years ending after 2017, the 150% declining balance method is no longer required. However, the 150% declining balance
+11
+Instructions for Form 4562 (2025)
+
+
+===== i4562 (2025) page 12 of 24, in reading order =====
+method will continue to apply to any 15- or 20-year property used in a farming business to which the straight line method does not apply or to property for which you elect the use of the 150% declining balance method.
+• 15- and 20-year property and property used in a farming business. The applicable method is the 150% declining balance method, switching to the straight line method in the first tax year that the straight line rate exceeds the declining balance rate. For 3-, 5-, 7-, and 10-year property used in a farming business and placed in service after 2017, see 3-, 5-, 7-, or 10-year property above. • Water utility property, residential rental property, nonresidential real property, or any railroad grading or tunnel bore. The only applicable method is the straight line method.
+Column (g)—Depreciation deduction. To figure the depreciation deduction, you may use optional Tables A through E, which begin later. Multiply column (c) by the applicable rate from the appropriate table. See Pub. 946 for complete tables. If you disposed of the property during the current tax year, multiply the result by the applicable decimal amount from the tables in Step 3, later. Or, you may compute the deduction yourself by completing the following steps. Step 1. Determine the depreciation rate as follows. • If you are using the 200% or 150% declining balance method in column (f), divide the declining balance rate (use 2.00 for 200 DB or 1.50 for 150 DB) by the number of years in the recovery period in column (d). For example, for property depreciated using the 200 DB method over a recovery period of 5 years, divide 2.00 by 5 for a rate of 40%. You must switch to the straight line rate in the first year that the straight line rate exceeds the declining balance rate. • If you are using the straight line method, divide 1.00 by the remaining number of years in the recovery period as of the beginning of the tax year (but not less than 1). For example, if there are 6 1 / 2 years remaining in the recovery period as of the beginning of the year, divide 1.00 by 6.5 for a rate of 15.38%. Step 2. Multiply the percentage rate determined in Step 1 by the property’s unrecovered basis (basis for depreciation (as defined in column (c)) reduced by all prior years’ depreciation. Step 3. For property placed in service or disposed of during the current tax year, multiply the result from Step 2 by the applicable decimal amount from the tables below (based on the convention shown in column (e)).
+Half-year (HY) convention . . . . . . . . . . . . . . . . . . . . .
+0.5
+Mid-quarter (MQ) convention
+Placed in service (or disposed of) during the: 1st quarter . . . . . . . . . . 2nd quarter . . . . . . . . . 3rd quarter . . . . . . . . . . 4th quarter . . . . . . . . . .
+Placed in service 0.875 0.625 0.375 0.125
+Disposed of 0.125 0.375 0.625 0.875
+Mid-month (MM) convention Placed in service (or disposed of) during the: 1st month . . . . . . . . . . . 2nd month . . . . . . . . . . . 3rd month . . . . . . . . . . . 4th month . . . . . . . . . . . 5th month . . . . . . . . . . . 6th month . . . . . . . . . . . 7th month . . . . . . . . . . . 8th month . . . . . . . . . . . 9th month . . . . . . . . . . . 10th month . . . . . . . . . . . 11th month . . . . . . . . . . . 12th month . . . . . . . . . . .
+Placed in service 0.9583 0.8750 0.7917 0.7083 0.6250 0.5417 0.4583 0.3750 0.2917 0.2083 0.1250 0.0417
+Disposed of 0.0417 0.1250 0.2083 0.2917 0.3750 0.4583 0.5417 0.6250 0.7083 0.7917 0.8750 0.9583
+Short tax years. See Pub. 946 for rules on how to compute the depreciation deduction for property placed in service in a short tax year.
+Section C
+Lines 20a Through 20e
+Complete lines 20a through 20e for assets, other than automobiles and other listed property, placed in service only during the tax year beginning in 2025 and depreciated under ADS. Report on line 17 MACRS depreciation on assets placed in service in prior years.
+Under ADS, use the applicable depreciation method, the applicable recovery period, and the applicable convention to compute depreciation.
+The following types of property must be depreciated under ADS. • Tangible property used predominantly outside the United States. • Tax-exempt use property. • Tax-exempt bond financed property. • Imported property covered by an executive order of the President of the United States. • Property used predominantly in a farming business and placed in service during any tax year in which you made an election under section 263A(d)(3) to not have the uniform capitalization rules of section 263A apply. • Any nonresidential real property, residential rental property, or qualified improvement property held by an electing real property trade or business (as defined in section 163(j)(7) (B)). • Any property that has a recovery period of 10 years or more under section 168(c) that is held by an electing farming business (as defined in section 163(j)(7)(C)).
+Instead of depreciating property under GDS (line 19), you can make an irrevocable election for any classification of property for any tax year to use ADS. For residential rental and nonresidential real property, you can make this election separately for each property. You make this election by completing line 20 of Form 4562.
+Column (a)—Classification of property. Use the following rules to determine the classification of the property under ADS. Under ADS, the depreciation deduction for most property is based on the property’s class life. See section 168(g)(3) for special rules for determining the class life for certain property. See Pub. 946 for information on recovery periods for ADS and the Table of Class Lives and Recovery Periods.
+12
+Instructions for Form 4562 (2025)
+
+
+===== i4562 (2025) page 13 of 24, in reading order =====
+Use line 20a for all property depreciated under ADS, except property that does not have a class life, residential rental and nonresidential real property, water utility property, and railroad gradings and tunnel bores. Use line 20b for property that does not have a class life. Use line 20c for residential rental property. Use line 20d for nonresidential real property. Residential rental property. The ADS recovery period for residential rental property placed in service after 2017 is 30 years. The ADS recovery period for residential rental property placed in service before January 1, 2018, is 30 years if the property is held by an electing real property trade or business (as defined in section 163(j)(7)(B)) and section 168(g)(1)(A), (B), (C), (D), or (E) did not apply to the property before January 1, 2018. Report depreciation for these assets on line 20c. For more information, see Pub. 946. Water utility property and railroad gradings and tunnel bores. These assets are 50-year property under ADS. Use line 20e for reporting water utility property and railroad grading and tunnel bores. For more information, see Pub. 946.
+Column (b)—Month and year placed in service. For residential rental property and 40-year property, enter the month and year placed in service or converted to use in a trade or business or for the production of income.
+Column (c)—Basis for depreciation (business/investment use only). See the instructions for line 19, column (c).
+Column (d)—Recovery period. On line 20a, enter the property’s class life.
+Column (e)—Convention. Under ADS, the applicable conventions are the same as those used under GDS. See the instructions for line 19, column (e).
+Column (g)—Depreciation deduction. Figure the depreciation deduction in the same manner as under GDS, except use the straight line method over the ADS recovery period and use the applicable convention.
+MACRS recapture. If you later dispose of property you depreciated using MACRS, any gain on the disposition is generally recaptured (included in income) as ordinary income up to the amount of the depreciation previously allowed or allowable for the property. Depreciation, for this purpose, includes any of the following amounts taken during the 2025 tax year. • Any section 179 expense deduction claimed on the property. • Any special depreciation allowance available for the property (unless you elected not to claim it). • Any deduction under section 179B for capital costs incurred in complying with Environmental Protection Agency sulfur regulations. There is no recapture for residential rental and nonresidential real property, unless that property is qualified property for which you claimed a special depreciation allowance (discussed earlier). For more information on depreciation recapture, see Pub. 946.
+Part IV. Summary
+Line 22
+A partnership or S corporation does not include any section 179 expense deduction (line 12) on this line. Instead, any section 179 expense deduction is passed through separately
+to the partners and shareholders on the appropriate line of their Schedules K-1.
+Lines 23a and 23b
+If you are subject to the uniform capitalization rules of section 263A, enter the increase in basis from costs you must capitalize. Complete lines 23a and 23b for assets shown in Part III that you have placed in service during the current tax year and have costs capitalized under section 263A. For a detailed discussion of who is subject to these rules, which costs must be capitalized, and allocation of costs among activities, see Regulations section 1.263A-1.
+Line 23a. If you are subject to the uniform capitalization rules specifically for interest costs under section 263A(f), enter the increase in basis from interest costs you must capitalize. For a detailed discussion on interest capitalization rules, see Regulation sections 1.263A-8 through 1.263A-12.
+Line 23b. If you are subject to the uniform capitalization rules specifically for interest costs under section 263A(f), enter the increase in basis from costs you must capitalize other than interest costs under section 263A(f). See Regulations section 1.263A-1. Also, see line 23a above.
+Part V. Listed Property
+If you claim the standard mileage rate, actual vehicle expenses (including depreciation), or depreciation on other listed property, you must provide the information requested in Part V, regardless of the tax year the property was placed in service. However, if you file Form 2106, report this information on that form and not in Part V. Also, if you file Schedule C (Form 1040) and are claiming the standard mileage rate or actual vehicle expenses (except depreciation), and you are not required to file Form 4562 for any other reason, report vehicle information in Part IV of Schedule C and not on Form 4562.
+Section A
+Caution: The section 179 expense deduction should be computed before calculating any special depreciation allowance and/or regular depreciation deduction. See the instructions for line 26, column (i). Listed property used 50% or less in a qualified business use (as defined in the instructions for lines 26 and 27 below) does not qualify for the section 179 expense deduction or special depreciation allowance.
+Line 24c
+Indicate whether you owned, leased, or chartered an aircraft during the tax year. Check all boxes that apply. See Business aircraft, later, for information on the requirements and tests for qualified business use of business aircraft.
+Line 25
+If you placed in service certain qualified listed property during the tax year, you may be able to deduct the special depreciation allowance. This property includes certain qualified property acquired after January 19, 2025, and certain qualified property acquired after September 27, 2017, and before January 20, 2025. See the instructions for line 14 for the definition of qualified property and how to figure the deduction. This special depreciation allowance is included in the overall limit on depreciation and section 179 expense deduction for passenger automobiles. See the tables for limitations on passenger vehicles and trucks and vans, later.
+13
+Instructions for Form 4562 (2025)
+
+
+===== i4562 (2025) page 15 of 24, in reading order =====
+you claimed the reduced credit). For automobiles and other listed property placed in service after 1985 (that is, transition property), reduce the depreciable basis by the entire investment credit.
+Column (f)—Recovery period. Enter the recovery period. For property placed in service after 1986 and used more than 50% in a qualified business use, use the table in the instructions for line 19, column (d). For property placed in service after 1986 and used 50% or less in a qualified business use, depreciate the property using the straight line method over its ADS recovery period. The ADS recovery period is 5 years for automobiles and computers.
+Column (g)—Method/convention. Enter the method and convention used to figure your depreciation deduction. See the instructions for line 19, columns (e) and (f). Enter “200 DB,” “150 DB,” or “S/L” for the depreciation method, and “HY,” “MM,” or “MQ” for half-year, mid-month, or mid-quarter conventions, respectively. For property placed in service before 1987, enter “PRE” if you used the prescribed percentages under ACRS. If you elected an alternate percentage or if you are required to depreciate the property using the straight line method, enter “S/L.”
+Column (h)—Depreciation deduction. See Limits for passenger automobiles, later, before entering an amount in column (h). For property used more than 50% in a qualified business use (line 26) and placed in service after 1986, figure column (h) by following the instructions for line 19, column (g). If placed in service before 1987, multiply column (e) by the applicable percentage given in Pub. 534 for ACRS property. If the recovery period for an automobile ended before your tax year beginning in 2025, enter your unrecovered basis, if any, in column (h). For property used 50% or less in a qualified business use (line 27) and placed in service after 1986, figure column (h) by dividing the amount in column (e) by the amount in column (f). Use the same conventions as discussed in the instructions for line 19, column (e). The amount in column (h) cannot exceed the property’s unrecovered basis. If the recovery period for an automobile ended before your tax year beginning in 2025, enter your unrecovered basis, if any, in column (h). For property placed in service before 1987 that was disposed of during the year, enter zero.
+Limits for passenger automobiles. The depreciation deduction, including the section 179 expense deduction and special depreciation allowance, for passenger automobiles is limited. For any passenger automobile (including an electric passenger automobile) you list on line 26 or line 27, the total of columns (h) and (i) on line 26 or 27 and column (h) on line 25 for that automobile cannot exceed the applicable limit shown in Table 1, 2, 3, or 4. If the business/investment use percentage in column (c) for the automobile is less than 100%, you must reduce the applicable limit to an amount equal to the limit multiplied by that percentage. For example, for an automobile (including a truck or van) placed in service in 2025 (for which you elect not to claim any special depreciation allowance) that is used 60% for business/ investment, the limit is $7,320 ($12,200 x 60% (0.60)). For purposes of the limits for passenger automobiles, the following apply. • Passenger automobiles are 4-wheeled vehicles manufactured primarily for use on public roads that are rated
+at 6,000 pounds unloaded gross vehicle weight or less (for a truck or van, gross vehicle weight is substituted for unloaded gross vehicle weight). • Electric passenger automobiles are vehicles produced by an original equipment manufacturer and designed to run primarily on electricity, placed in service after August 5, 1997, and before January 1, 2007. Exception. The following vehicles are not considered passenger automobiles. • An ambulance, hearse, or combination ambulance-hearse used in your trade or business. • A vehicle used in your trade or business of transporting persons or property for compensation or hire. • Any truck or van placed in service after July 6, 2003, that is a qualified nonpersonal use vehicle. A truck or van is a qualified nonpersonal use vehicle only if it has been specially modified with the result that it is not likely to be used more than a de minimis amount for personal purposes. For example, a van that has only a front bench for seating, in which permanent shelving has been installed, that constantly carries merchandise or equipment, and that has been specially painted with advertising or the company’s name, is a vehicle not likely to be used more than a de minimis amount for personal purposes. Exception for leasehold property. The business use requirement and the limits for passenger automobiles generally do not apply to passenger automobiles leased or held by anyone regularly engaged in the business of leasing passenger automobiles. For a detailed discussion on passenger automobiles, including leased automobiles, see Pub. 463.
+Table 1—Limits for Passenger Automobiles (including trucks and vans) Acquired Before September 28, 2017, and Placed in Service Before 2020
+AND the number of tax years in which this automobile has been in service is:
+THEN the limit on your depreciation and section 179 expense deduction is:
+IF you placed your automobile in service:
+3
+$9,600
+Jan. 1–Dec. 31, 2018
+4 or more
+$5,760
+Jan. 1–Dec. 31, 2019
+3
+$9,700
+4 or more
+$5,760
+15
+Instructions for Form 4562 (2025)
+
+
+===== p946 (For use in preparing 2025 returns) page 16 of 113, in reading order =====
+Tangible personal property. Tangible personal property is any tangible property that is not real property. It includes the following property.
+• Machinery and equipment. • Property contained in or attached to a building (other
+than structural components), such as refrigerators, grocery store counters, office equipment, printing presses, testing equipment, and signs.
+• Gasoline storage tanks and pumps at retail service
+stations.
+• Livestock, including horses, cattle, hogs, sheep,
+goats, and mink and other fur-bearing animals.
+• Portable air conditioners or heaters placed in service
+by you in tax years beginning after 2015.
+• Certain property used predominantly to furnish lodg-
+ing or in connection with the furnishing of lodging (except as provided in section 50(b)(2)).
+The treatment of property as tangible personal property for the section 179 deduction is not controlled by its treatment under local law. For example, property may not be tangible personal property for the deduction even if treated so under local law, and some property (such as fixtures) may be tangible personal property for the deduction even if treated as real property under local law.
+Off-the-shelf computer software. Off-the-shelf computer software is qualifying property for purposes of the section 179 deduction. This is computer software that is readily available for purchase by the general public, is subject to a nonexclusive license, and has not been substantially modified. It includes any program designed to cause a computer to perform a desired function. However, a database or similar item is not considered computer software unless it is in the public domain and is incidental to the operation of otherwise qualifying software.
+Qualified section 179 real property. You can elect to treat certain qualified real property you placed in service during the tax year as section 179 property. If this election is made, the term “section 179 property” will include any qualified real property that is:
+• Qualified improvement property, as described in sec-
+tion 168(e)(6) of the Internal Revenue Code; and
+• Any of the following improvements to nonresidential
+real property placed in service after the date the nonresidential real property was first placed in service.
+1. Roofs.
+2. Heating, ventilation, and air-conditioning property.
+3. Fire protection and alarm systems.
+4. Security systems.
+For more information, see Special rules for qualified section 179 real property, later.
+Qualified improvement property. Generally, this is any improvement to an interior portion of a building that is nonresidential real property if the improvement is placed
+in service after the date the building was first placed in service. Also, qualified improvement property does not include the cost of any improvement attributable to the following.
+• The enlargement of the building. • Any elevator or escalator. • The internal structural framework of the building.
+Property Acquired for Business Use
+To qualify for the section 179 deduction, your property must have been acquired for use in your trade or business. Property you acquire only for the production of income, such as investment property, rental property (if renting property is not your trade or business), and property that produces royalties, does not qualify.
+Partial business use. When you use property for both business and nonbusiness purposes, you can elect the section 179 deduction only if you use the property more than 50% for business in the year you place it in service. If you use the property more than 50% for business, multiply the cost of the property by the percentage of business use. Use the resulting business cost to figure your section 179 deduction.
+Example. May Oak bought and placed in service an item of section 179 property costing $11,000. May used the property 80% for business and 20% for personal purposes. The business part of the cost of the property is $8,800 (80% (0.80) × $11,000).
+Property Acquired by Purchase
+To qualify for the section 179 deduction, your property must have been acquired by purchase. For example, property acquired by gift or inheritance does not qualify.
+Property is not considered acquired by purchase in the following situations.
+1. It is acquired by one component member of a controlled group from another component member of the same group.
+2. Its basis is determined either:
+a. In whole or in part by its adjusted basis in the hands of the person from whom it was acquired, or
+b. Under the stepped-up basis rules for property acquired from a decedent.
+3. It is acquired from a related person.
+Related persons. Related persons are described under Related persons, earlier. However, to determine whether property qualifies for the section 179 deduction, treat as an individual’s family only their spouse, ancestors, and lineal descendants and substitute "50%" for "10%" each place it appears.
+16
+Chapter 2
+Electing the Section 179 Deduction
+Publication 946 (2025)
+
+
+===== p946 (For use in preparing 2025 returns) page 31 of 113, in reading order =====
+good working order with no further obligations and no entitlement to a return of any prior payments.
+• Provides that legal title to the property remains with
+the rent-to-own dealer until the customer makes either all the required payments or the early purchase payments required under the contract to acquire legal title.
+• Provides that the customer has no right to sell, sub-
+lease, mortgage, pawn, pledge, or otherwise dispose of the property until all contract payments have been made.
+Motorsports entertainment complex. This is a racing track facility permanently situated on land that hosts one or more racing events for automobiles, trucks, or motorcycles during the 36-month period after the first day of the month in which the facility is placed in service. The events must be open to the public for the price of admission.
+Qualified smart electric grid system. A qualified smart electric grid system means any smart grid property used as part of a system for electric distribution grid communications, monitoring, and management placed in service after October 3, 2008, by a taxpayer who is a supplier of electrical energy or a provider of electrical energy services. Smart grid property includes electronics and related equipment that is capable of:
+• Sensing, collecting, and monitoring data of or from all
+portions of a utility’s electric distribution grid;
+• Providing real-time, two-way communications to moni-
+tor or to manage the grid; and
+• Providing real-time analysis of an event prediction
+based on collected data that can be used to provide electric distribution system reliability, quality, and performance.
+Retail motor fuels outlet. Real property is a retail motor fuels outlet if it is used to a substantial extent in the retail marketing of petroleum or petroleum products (whether or not it is also used to sell food or other convenience items) and meets any one of the following three tests.
+• It is not larger than 1,400 square feet. • 50% or more of the gross revenues generated from
+the property are derived from petroleum sales.
+• 50% or more of the floor space in the property is devo-
+ted to petroleum marketing sales.
+A retail motor fuels outlet does not include any facility related to petroleum and natural gas trunk pipelines.
+Qualified improvement property. Generally, this is any improvement to an interior part of a building that is nonresidential real property, and the improvement is section 1250 property, is made by you, and is placed in service by you after 2017 and after the date the building was first placed in service by any person.
+However, a qualified improvement does not include any improvement for which the expenditure is attributable to any of the following.
+• The enlargement of the building. • Any elevator or escalator. • The internal structural framework of the building.
+Qualified smart electric meter. A qualified smart electric meter is any time-based meter and related communication equipment, which is placed in service by a supplier of electric energy or a provider of electric energy services and which is capable of being used by you as part of a system that meets all of the following requirements.
+• Measures and records electricity usage data on a
+time-differentiated basis in at least 24 separate time segments per day.
+• Provides for the exchange of information between the
+supplier or provider and the customer’s smart electric meter in support of time-based rates or other forms of demand response.
+• Provides data to the supplier or provider so that the
+supplier or provider can provide energy usage information to customers electronically.
+• Provides all commercial and residential customers of
+such supplier or provider with net metering. Net metering means allowing a customer a credit, if any, as complies with applicable federal and state laws and regulations for providing electricity to the supplier or provider.
+Natural gas gathering line and electric transmission property. Any natural gas gathering line placed in service after April 11, 2005, is treated as 7-year property, and electric transmission property (that is section 1245 property) used in the transmission at 69 or more kilovolts of electricity and any natural gas distribution line placed in service after April 11, 2005, are treated as 15-year property, if the following requirements are met.
+• The original use of the property must have begun with
+you after April 11, 2005. Original use means the first use to which the property is put, whether or not by you. Therefore, property used by any person before April 12, 2005, is not original use. Original use in- cludes additional capital expenditures you incurred to recondition or rebuild your property. However, original use does not include the cost of reconditioned or rebuilt property you acquired. Property containing used parts will not be treated as reconditioned or rebuilt if the cost of the used parts is not more than 20% of the total cost of the property.
+• The property must not be placed in service under a
+binding contract in effect before April 12, 2005.
+• The property must not be self-constructed property
+(property you manufacture, construct, or produce for your own use) if you began the manufacture, construction, or production of the property before April 12, 2005. Property that is manufactured, constructed, or
+Publication 946 (2025)
+Chapter 4
+Figuring Depreciation Under MACRS
+31
+
+
+===== p946 (For use in preparing 2025 returns) page 37 of 113, in reading order =====
+Using the MACRS Percentage Tables
+To help you figure your deduction under MACRS, the IRS has established percentage tables that incorporate the applicable convention and depreciation method. These percentage tables are in Appendix A near the end of this publication.
+Which table to use. Appendix A contains the MACRS Percentage Table Guide, which is designed to help you locate the correct percentage table to use for depreciating your property. The percentage tables immediately follow the guide.
+Rules Covering the Use of the Tables
+The following rules cover the use of the percentage tables.
+1. You must apply the rates in the percentage tables to your property’s unadjusted basis.
+2. You cannot use the percentage tables for a short tax year. See Figuring the Deduction for a Short Tax Year, later, for information on the short tax year rules.
+3. Once you start using the percentage tables for any item of property, you must generally continue to use them for the entire recovery period of the property.
+4. You must stop using the tables if you adjust the basis of the property for any reason other than:
+a. Depreciation allowed or allowable, or
+b. An addition or improvement to that property that is depreciated as a separate item of property.
+Basis adjustments other than those made due to the items listed in (4) include an increase in basis for the recapture of a clean-fuel deduction or credit and a reduction in basis for a casualty loss.
+Basis adjustment due to recapture of clean-fuel vehicle deduction or credit. If you increase the basis of your property because of the recapture of part or all of a deduction for clean-fuel vehicles or the credit for clean-fuel vehicle refueling property placed in service before January 1, 2006, you cannot continue to use the percentage tables. For the year of the adjustment and the remaining recovery period, you must figure the depreciation deduction yourself using the property’s adjusted basis at the end of the year. See Figuring the Deduction Without Using the Tables, later.
+Basis adjustment due to casualty loss. If you reduce the basis of your property because of a casualty, you cannot continue to use the percentage tables. For the year of the adjustment and the remaining recovery period, you must figure the depreciation yourself using the property’s adjusted basis at the end of the year. See Figuring the Deduction Without Using the Tables, later.
+Example. On October 26, 2024, Sandra and Frank Elm, calendar year taxpayers, bought and placed in service in their business a new item of 7-year property. It cost $39,000 and they elected a section 179 deduction of
+$24,000. They also made an election under section 168(k) (7) not to deduct the special depreciation allowance for 7-year property placed in service in 2024. Their unadjusted basis after the section 179 deduction was $15,000 ($39,000 – $24,000). They figured their MACRS depreciation deduction using the percentage tables. For 2024, their MACRS depreciation deduction was $536. In July 2025, the property was vandalized and they had a deductible casualty loss of $3,000. Sandra and Frank must adjust the property’s basis for the casualty loss, so they can no longer use the percentage tables. Their adjusted basis at the end of 2025, before figuring their 2025 depreciation, is $11,464. They figure that amount by subtracting the 2024 MACRS depreciation of $536 and the casualty loss of $3,000 from the unadjusted basis of $15,000. They must now figure their depreciation for 2025 without using the percentage tables.
+Figuring the Unadjusted Basis of Your Property
+You must apply the table rates to your property’s unadjusted basis each year of the recovery period. Unadjusted basis is the same basis amount you would use to figure gain on a sale, but you figure it without reducing your original basis by any MACRS depreciation taken in earlier years. However, you do reduce your original basis by other amounts, including the following.
+• Any amortization taken on the property. • Any section 179 deduction claimed. • Any special depreciation allowance taken on the prop-
+erty.
+For business property you purchase during the year, the unadjusted basis is its cost minus these and other applicable adjustments. If you trade property, your unadjusted basis in the property received is the cash paid plus the adjusted basis of the property traded minus these adjustments.
+MACRS Worksheet
+You can use this worksheet to help you figure your depreciation deduction using the percentage tables. Use a separate worksheet for each item of property. Then, use the information from this worksheet to prepare Form 4562.
+Caution: Do not use this worksheet for automobiles. Use the Depreciation Worksheet for Passenger Automobiles in chapter 5.
+MACRS Worksheet Keep for Your Records
+Part I
+1. MACRS system (GDS or ADS) . . . . . . . . . . . . . . . . . . . . . . . . . . . . 2. Property class . . . . . . . . . . . . . . . . . . . 3. Date placed in service . . . . . . . . . . . .
+Publication 946 (2025)
+Chapter 4
+Figuring Depreciation Under MACRS
+37
+
+
+===== p946 (For use in preparing 2025 returns) page 40 of 113, in reading order =====
+seventh month of the third recovery year) from Table A-6. You then apply the mid-month convention for the 2 1 / 2 months of use in 2025. Treat the month of disposition as one-half month of use. Multiply $3,636 by the fraction, 2.5 over 12, to get your 2025 depreciation deduction of $757.50.
+Figuring the Deduction Without Using the Tables
+Instead of using the rates in the percentage tables to figure your depreciation deduction, you can figure it yourself. Before making the computation each year, you must reduce your adjusted basis in the property by the depreciation claimed the previous year(s).
+Caution: Figuring MACRS deductions without using the tables will generally result in a slightly different amount than using the tables.
+Declining Balance Method
+When using a declining balance method, you apply the same depreciation rate each year to the adjusted basis of your property. You must use the applicable convention for the first tax year and you must switch to the straight line method beginning in the first year for which it will give an equal or greater deduction. The straight line method is explained later.
+You figure depreciation for the year you place property in service as follows.
+1. Multiply your adjusted basis in the property by the declining balance rate.
+2. Apply the applicable convention.
+You figure depreciation for all other years (before the year you switch to the straight line method) as follows.
+1. Reduce your adjusted basis in the property by the depreciation allowed or allowable in earlier years.
+2. Multiply this new adjusted basis by the same declining balance rate used in earlier years.
+If you dispose of property before the end of its recovery period, see Using the Applicable Convention, later, for information on how to figure depreciation for the year you dispose of it.
+Figuring depreciation under the declining balance method and switching to the straight line method is illustrated in Example 1, later, under Examples.
+Declining balance rate. You figure your declining balance rate by dividing the specified declining balance percentage (150% or 200% changed to a decimal) by the number of years in the property’s recovery period. For example, for 3-year property depreciated using the 200% declining balance method, divide 2.00 (200%) by 3 to get 0.6667, or a 66.67% declining balance rate. For 15-year property depreciated using the 150% declining balance
+method, divide 1.50 (150%) by 15 to get 0.10, or a 10% declining balance rate. The following table shows the declining balance rate for each property class and the first year for which the straight line method gives an equal or greater deduction.
+Property Class
+Declining Balance Rate
+Method
+Year
+3-year
+200% DB
+66.667%
+3rd
+5-year
+200% DB
+40.0
+4th
+7-year
+200% DB
+28.571
+5th
+10-year
+200% DB
+20.0
+7th
+15-year
+150% DB
+10.0
+7th
+20-year
+150% DB
+7.5
+9th
+Straight Line Method
+When using the straight line method, you apply a different depreciation rate each year to the adjusted basis of your property. You must use the applicable convention in the year you place the property in service and the year you dispose of the property.
+You figure depreciation for the year you place property in service as follows.
+1. Multiply your adjusted basis in the property by the straight line rate.
+2. Apply the applicable convention.
+You figure depreciation for all other years (including the year you switch from the declining balance method to the straight line method) as follows.
+1. Reduce your adjusted basis in the property by the depreciation allowed or allowable in earlier years (under any method).
+2. Determine the depreciation rate for the year.
+3. Multiply the adjusted basis figured in (1) by the depreciation rate figured in (2).
+If you dispose of property before the end of its recovery period, see Using the Applicable Convention, later, for information on how to figure depreciation for the year you dispose of it.
+Straight line rate. You determine the straight line depreciation rate for any tax year by dividing the number 1 by the years remaining in the recovery period at the beginning of that year. When figuring the number of years remaining, you must take into account the convention used in the year you placed the property in service. If the number of years remaining is less than 1, the depreciation rate for that tax year is 1.0 (100%).
+Using the Applicable Convention
+The applicable convention (discussed earlier under Which Convention Applies) affects how you figure your
+40
+Chapter 4
+Figuring Depreciation Under MACRS
+Publication 946 (2025)
+
+
+===== p946 (For use in preparing 2025 returns) page 73 of 113, as laid out =====
+Table A-5.        3-, 5-, 7-, 10-, 15-, and 20-Year Property
+                  Mid-Quarter Convention
+                  Placed in Service in Fourth Quarter
+                                      Depreciation rate for recovery period
+  Year
+                 3-year           5-year       7-year      10-year      15-year            20-year
+
+   1              8.33%            5.00%        3.57%       2.50%          1.25%            0.938%
+   2             61.11            38.00        27.55       19.50           9.88             7.430
+   3             20.37            22.80        19.68       15.60           8.89             6.872
+   4             10.19            13.68        14.06       12.48           8.00             6.357
+   5                              10.94        10.04        9.98           7.20             5.880
+
+   6                               9.58         8.73         7.99          6.48             5.439
+   7                                            8.73         6.55          5.90             5.031
+   8                                            7.64         6.55          5.90             4.654
+   9                                                         6.56          5.90             4.458
+  10                                                         6.55          5.91             4.458
+
+  11                                                         5.74          5.90             4.458
+  12                                                                       5.91             4.458
+  13                                                                       5.90             4.458
+  14                                                                       5.91             4.458
+  15                                                                       5.90             4.458
+
+  16                                                                       5.17             4.458
+  17                                                                                        4.458
+  18                                                                                        4.459
+  19                                                                                        4.458
+  20                                                                                        4.459
+
+  21                                                                                        3.901
+
+
+
+Table A-6.        Residential Rental Property
+                  Mid-Month Convention
+                  Straight Line—27.5 Years
+                                                             Month property placed in service
+  Year
+             1             2               3      4          5         6            7               8    9        10       11       12
+
+   1     3.485%           3.182%      2.879%    2.576%     2.273%    1.970%        1.667%      1.364%   1.061%   0.758%   0.455%   0.152%
+ 2–9     3.636            3.636       3.636     3.636      3.636     3.636         3.636       3.636    3.636    3.636    3.636    3.636
+  10     3.637            3.637       3.637     3.637      3.637     3.637         3.636       3.636    3.636    3.636    3.636    3.636
+  11     3.636            3.636       3.636     3.636      3.636     3.636         3.637       3.637    3.637    3.637    3.637    3.637
+  12     3.637            3.637       3.637     3.637      3.637     3.637         3.636       3.636    3.636    3.636    3.636    3.636
+
+  13     3.636            3.636       3.636     3.636      3.636     3.636         3.637       3.637    3.637    3.637    3.637    3.637
+  14     3.637            3.637       3.637     3.637      3.637     3.637         3.636       3.636    3.636    3.636    3.636    3.636
+  15     3.636            3.636       3.636     3.636      3.636     3.636         3.637       3.637    3.637    3.637    3.637    3.637
+  16     3.637            3.637       3.637     3.637      3.637     3.637         3.636       3.636    3.636    3.636    3.636    3.636
+  17     3.636            3.636       3.636     3.636      3.636     3.636         3.637       3.637    3.637    3.637    3.637    3.637
+
+  18     3.637            3.637       3.637     3.637      3.637     3.637         3.636       3.636    3.636    3.636    3.636    3.636
+  19     3.636            3.636       3.636     3.636      3.636     3.636         3.637       3.637    3.637    3.637    3.637    3.637
+  20     3.637            3.637       3.637     3.637      3.637     3.637         3.636       3.636    3.636    3.636    3.636    3.636
+  21     3.636            3.636       3.636     3.636      3.636     3.636         3.637       3.637    3.637    3.637    3.637    3.637
+  22     3.637            3.637       3.637     3.637      3.637     3.637         3.636       3.636    3.636    3.636    3.636    3.636
+
+  23     3.636            3.636       3.636     3.636      3.636     3.636         3.637       3.637    3.637    3.637    3.637    3.637
+  24     3.637            3.637       3.637     3.637      3.637     3.637         3.636       3.636    3.636    3.636    3.636    3.636
+  25     3.636            3.636       3.636     3.636      3.636     3.636         3.637       3.637    3.637    3.637    3.637    3.637
+  26     3.637            3.637       3.637     3.637      3.637     3.637         3.636       3.636    3.636    3.636    3.636    3.636
+  27     3.636            3.636       3.636     3.636      3.636     3.636         3.637       3.637    3.637    3.637    3.637    3.637
+
+  28     1.97             2.273       2.576     2.879      3.182     3.485         3.636       3.636    3.636    3.636    3.636    3.636
+  29                                                                               0.152       0.455    0.758    1.061    1.364    1.667
+
+
+
+
+Publication 946 (2025)                                                                                                                     73
+
+
+===== p946 (For use in preparing 2025 returns) page 74 of 113, as laid out =====
+ Table A-7.       Nonresidential Real Property
+                  Mid-Month Convention
+                  Straight Line—31.5 Years
+                                                  Month property placed in service
+     Year
+              1        2        3        4        5         6         7         8       9        10         11      12
+
+       1    3.042%    2.778%   2.513%   2.249%   1.984%   1.720%    1.455%    1.190%   0.926%   0.661%    0.397%   0.132%
+     2–7    3.175     3.175    3.175    3.175    3.175    3.175     3.175     3.175    3.175    3.175     3.175    3.175
+       8    3.175     3.174    3.175    3.174    3.175    3.174     3.175     3.175    3.175    3.175     3.175    3.175
+       9    3.174     3.175    3.174    3.175    3.174    3.175     3.174     3.175    3.174    3.175     3.174    3.175
+      10    3.175     3.174    3.175    3.174    3.175    3.174     3.175     3.174    3.175    3.174     3.175    3.174
+
+     11     3.174     3.175    3.174    3.175    3.174    3.175     3.174     3.175    3.174    3.175     3.174    3.175
+     12     3.175     3.174    3.175    3.174    3.175    3.174     3.175     3.174    3.175    3.174     3.175    3.174
+     13     3.174     3.175    3.174    3.175    3.174    3.175     3.174     3.175    3.174    3.175     3.174    3.175
+     14     3.175     3.174    3.175    3.174    3.175    3.174     3.175     3.174    3.175    3.174     3.175    3.174
+     15     3.174     3.175    3.174    3.175    3.174    3.175     3.174     3.175    3.174    3.175     3.174    3.175
+
+     16     3.175     3.174    3.175    3.174    3.175    3.174     3.175     3.174    3.175    3.174     3.175    3.174
+     17     3.174     3.175    3.174    3.175    3.174    3.175     3.174     3.175    3.174    3.175     3.174    3.175
+     18     3.175     3.174    3.175    3.174    3.175    3.174     3.175     3.174    3.175    3.174     3.175    3.174
+     19     3.174     3.175    3.174    3.175    3.174    3.175     3.174     3.175    3.174    3.175     3.174    3.175
+     20     3.175     3.174    3.175    3.174    3.175    3.174     3.175     3.174    3.175    3.174     3.175    3.174
+
+     21     3.174     3.175    3.174    3.175    3.174    3.175     3.174     3.175    3.174    3.175     3.174    3.175
+     22     3.175     3.174    3.175    3.174    3.175    3.174     3.175     3.174    3.175    3.174     3.175    3.174
+     23     3.174     3.175    3.174    3.175    3.174    3.175     3.174     3.175    3.174    3.175     3.174    3.175
+     24     3.175     3.174    3.175    3.174    3.175    3.174     3.175     3.174    3.175    3.174     3.175    3.174
+     25     3.174     3.175    3.174    3.175    3.174    3.175     3.174     3.175    3.174    3.175     3.174    3.175
+
+     26     3.175     3.174    3.175    3.174    3.175    3.174     3.175     3.174    3.175    3.174     3.175    3.174
+     27     3.174     3.175    3.174    3.175    3.174    3.175     3.174     3.175    3.174    3.175     3.174    3.175
+     28     3.175     3.174    3.175    3.174    3.175    3.174     3.175     3.174    3.175    3.174     3.175    3.174
+     29     3.174     3.175    3.174    3.175    3.174    3.175     3.174     3.175    3.174    3.175     3.174    3.175
+     30     3.175     3.174    3.175    3.174    3.175    3.174     3.175     3.174    3.175    3.174     3.175    3.174
+
+     31     3.174     3.175    3.174    3.175    3.174    3.175     3.174     3.175    3.174    3.175     3.174    3.175
+     32     1.720     1.984    2.249    2.513    2.778    3.042     3.175     3.174    3.175    3.174     3.175    3.174
+     33                                                             0.132     0.397    0.661    0.926     1.190    1.455
+
+
+
+ Table A-7a. Nonresidential Real Property
+             Mid-Month Convention
+             Straight Line—39 Years
+                                                  Month property placed in service
+     Year
+              1        2        3        4        5         6         7         8       9        10         11      12
+
+    1       2.461%    2.247%   2.033%   1.819%   1.605%   1.391%    1.177%    0.963%   0.749%   0.535%    0.321%   0.107%
+ 2–39       2.564     2.564    2.564    2.564    2.564    2.564     2.564     2.564    2.564    2.564     2.564    2.564
+   40       0.107     0.321    0.535    0.749    0.963    1.177     1.391     1.605    1.819    2.033     2.247    2.461
+
+
+
+
+74                                                                                                    Publication 946 (2025)
+
+
+===== i1040se (2025) page 6 of 11, in reading order =====
+estate) you held for the primary purpose of renting to produce income. Do not use Schedule E to report income and expenses from rentals of real estate you held for sale to customers in the ordinary course of your business as a real estate dealer. Instead, use Schedule C for those rentals.
+For more details on rental income, see Pub. 527.
+Rental income from farm production or crop shares. Report farm rental income and expenses on Form 4835 if: • You are an individual, • You received rental income based on crops or livestock produced by the tenant, and • You did not materially participate in the management or operation of the farm.
+Line 4
+Report on line 4 royalties from oil, gas, or mineral properties (not including operating interests); copyrights; name, image, and likeness (NIL) rights (such as licensing and merchandising agreements); and patents. Use a separate column (A, B, or C) for each royalty property.
+If you received $10 or more in royalties during 2025, the payer should send you a Form 1099-MISC or similar statement by January 31, 2026, showing the amount you received. Report this amount on line 4.
+If you are in business as a self-employed writer, inventor, artist, etc., report your royalty income and expenses on Schedule C, not on Schedule E.
+If you are a student-athlete, any monetary or financial gain, including non-cash compensation like merchandise or gift cards, you received from a transaction in which you benefit from the use of your name, image, or likeness is NIL income. If your NIL income is derived from business activities such as sponsorship deals or service income, report your income and expenses on Schedule C, not Schedule E. However, if your NIL income is royalty income that is not self-employment income, report the NIL royalty income and expenses on Schedule E.
+You may be able to treat amounts received as “royalties” for the transfer of a patent or amounts received on the disposal of coal and iron ore as the sale of a capital asset. For details, see Pub. 544.
+Enter on line 4 the gross amount of royalty income, even if state or local taxes were withheld from oil or gas payments you received. Include taxes withheld by the producer on line 16.
+General Instructions for Lines 5 Through 21
+Enter your rental and royalty expenses for each property in the appropriate column. You can deduct all ordinary and necessary expenses, such as taxes, interest, repairs, insurance, management fees, agents’ commissions, and depreciation.
+Do not deduct the value of your own labor or amounts paid for capital investments or capital improvements.
+Enter your total expenses for mortgage interest (line 12), depreciation expenses and depletion (line 18), and total expenses (line 20) on lines 23c through 23e, respectively, even if you have only one property.
+Renting out part of your home. If you rent out only part of your home or other property, deduct the part of your expenses that applies to the rented part.
+Credit or deduction for access expenditures. You may be able to claim a tax credit for eligible expenditures paid or incurred in 2025 to provide access to your business for individuals with disabilities. See Form 8826 for details.
+You can also elect to deduct up to $15,000 of qualified costs paid or incurred in 2025 to remove architectural or transportation barriers to individuals with disabilities and the elderly. You cannot take both the credit and the deduction for the same expenditures.
+Line 6
+You can deduct ordinary and necessary auto and travel expenses related to your rental activities, including 50% of meal expenses incurred while traveling away from home.
+In most cases, you can either deduct your actual expenses or take the standard mileage rate. You must use actual expenses if you used more than four vehicles simultaneously in your rental activities (as in fleet operations). You cannot use actual expenses for a leased vehicle if you previously used the standard mileage rate for that vehicle.
+You can use the standard mileage rate for 2025 only if you:
+• Owned the vehicle and used the standard mileage rate for the
+first year you placed the vehicle in service; or • Leased the vehicle and are using the standard mileage rate for the entire lease period (except the period, if any, before 1998).
+If you take the standard mileage rate, multiply the number of miles driven in connection with your rental activities by 70 cents a mile. Include this amount and your parking fees and tolls on line 6.
+You cannot deduct rental or lease payments, depreciation, or your actual auto expenses if you use the standard mileage rate.
+!
+CAUTION
+If you deduct actual auto expenses:
+• Include on line 6 the rental activity portion of the cost of
+gasoline, oil, repairs, insurance, tires, license plates, etc.; and • Show auto rental or lease payments on line 19 and depreciation on line 18.
+If you claim any auto expenses (actual or the standard mileage rate), you must complete Part V of Form 4562 and attach Form 4562 to your tax return.
+See Pub. 527 and Pub. 463 for details.
+If you use your vehicle for both business and personal purposes and you claimed a deduction in 2025 on Schedule 1-A (Form 1040) for the vehicle loan interest allocable to your personal use, then you can’t claim a deduction for that same interest on Schedule E. See Schedule 1-A (Form 1040) and its instructions for more information.
+!
+CAUTION
+Line 10
+Include on line 10 fees for tax advice and the preparation of tax forms related to your rental real estate or royalty properties.
+Do not deduct legal fees paid or incurred to defend or protect title to property, to recover property, or to develop or improve property. Instead, you must capitalize these fees and add them to the property’s basis.
+Lines 12 and 13
+In most cases, to determine the interest expense allocable to your rental activities, you must have records to show how the proceeds of each debt were used. Specific tracing rules apply for allocating debt proceeds and repayment. In general, you allocate interest on a loan the same way you allocate the loan proceeds. You allocate loan proceeds by tracing disbursements to specific uses.
+6
+
+
+===== p527 (2025) page 8 of 37, in reading order =====
+2.
+Depreciation of Rental Property
+You recover the cost of income-producing property through yearly tax deductions. You do this by depreciating the property; that is, by deducting some of the cost each year on your tax return.
+Three factors determine how much depreciation you can deduct each year: (1) your basis in the property, (2) the recovery period for the property, and (3) the depreciation method used. You can’t simply deduct your mortgage or principal payments, or the cost of furniture, fixtures, and equipment, as an expense.
+You can deduct depreciation only on the part of your property used for rental purposes. Depreciation reduces your basis for figuring gain or loss on a later sale or exchange.
+You may have to use Form 4562 to figure and report your depreciation. See Which Forms To Use in chapter 3. Also, see Pub. 946.
+Section 179 deduction. The section 179 deduction is a means of recovering part or all of the cost of certain qualifying property in the year you place the property in service. It is separate from your depreciation deduction. See chapter 2 of Pub. 946 for more information about claiming this deduction.
+Alternative minimum tax (AMT). If you use accelerated depreciation, you may be subject to the AMT. Accelerated depreciation allows you to deduct more depreciation earlier in the recovery period than you could deduct using a straight line method (same deduction each year). The prescribed depreciation methods for rental real estate aren’t accelerated, so the depreciation deduction isn’t adjusted for the AMT. However, accelerated methods are generally used for other property connected with rental activities (for example, appliances and wall-to-wall carpeting).
+Table 1-1. Examples of Improvements
+Additions Bedroom Bathroom Deck Garage Porch Patio
+Miscellaneous Storm windows, doors New roof Central vacuum Wiring upgrades Satellite dish Security system
+Lawn & Grounds Landscaping Driveway Walkway Fence Retaining wall Sprinkler system Swimming pool
+Heating & Air Conditioning Heating system Central air conditioning Furnace Duct work Central humidifier Filtration system
+To find out if you are subject to the AMT, see the Instructions for Form 6251.
+The Basics
+The following section discusses the information you will need to have about the rental property and the decisions to be made before figuring your depreciation deduction.
+What Rental Property Can Be Depreciated?
+You can depreciate your property if it meets all the following requirements.
+• You own the property. • You use the property in your business or income-pro-
+ducing activity (such as rental property).
+• The property has a determinable useful life. • The property is expected to last more than 1 year.
+Property you own. To claim depreciation, you must usually be the owner of the property. You are considered to be the owner of the property even if it’s subject to a debt.
+Rented property. Generally, if you pay rent for property, you can’t depreciate that property. Usually, only the owner can depreciate it. However, if you make permanent improvements to leased property, you may be able to depreciate the improvements. See Additions or improvements to property, later in this chapter, under Recovery Periods Under GDS.
+Cooperative apartments. If you are a tenant-stockholder in a cooperative housing corporation and rent your cooperative apartment to others, you can depreciate your stock in the corporation. See chapter 4.
+Property having a determinable useful life. To be depreciable, your property must have a determinable useful life. This means that it must be something that wears out, decays, gets used up, becomes obsolete, or loses its value from natural causes.
+Plumbing Septic system Water heater Soft water system Filtration system
+Interior Improvements Built-in appliances Kitchen modernization Flooring Wall-to-wall carpeting
+Insulation Attic Walls, floor Pipes, duct work
+8
+Chapter 2
+Depreciation of Rental Property
+Publication 527 (2025)
+
+
+===== p527 (2025) page 9 of 37, in reading order =====
+What Rental Property Can’t Be Depreciated?
+Certain property can’t be depreciated. This includes land and certain excepted property.
+Land. You can’t depreciate the cost of land because land generally doesn’t wear out, become obsolete, or get used up. But if it does, the loss is accounted for upon disposition. The costs of clearing, grading, planting, and landscaping are usually all part of the cost of land and can’t be depreciated. You may, however, be able to depreciate certain land preparation costs if the costs are so closely associated with other depreciable property that you can determine a life for them along with the life of the associated property.
+Example. You built a new house to use as a rental and paid for grading, clearing, seeding, and planting bushes and trees. Some of the bushes and trees were planted right next to the house, while others were planted around the outer border of the lot. If you replace the house, you would have to destroy the bushes and trees right next to it. These bushes and trees are closely associated with the house, so they have a determinable useful life. Therefore, you can depreciate them. Add your other land preparation costs to the basis of your land because they have no determinable life and you can’t depreciate them.
+Excepted property. Even if the property meets all the requirements listed earlier under What Rental Property Can Be Depreciated, you can’t depreciate the following property.
+• Property placed in service and disposed of (or taken
+out of business use) in the same year.
+• Equipment used to build capital improvements. You
+must add otherwise allowable depreciation on the equipment during the period of construction to the basis of your improvements.
+For more information, see chapter 1 of Pub. 946.
+When Does Depreciation Begin and End?
+You begin to depreciate your rental property when you place it in service for the production of income. You stop depreciating it either when you have fully recovered your cost or other basis, or when you retire it from service, whichever happens first.
+Placed in Service
+You place property in service in a rental activity when it is ready and available for a specific use in that activity. Even if you aren’t using the property, it is in service when it is ready and available for its specific use.
+Example 1. On November 22 of last year, you purchased a dishwasher for your rental property. The appliance was delivered on December 7, but wasn’t installed and ready for use until January 3 of this year. Because the
+dishwasher wasn’t ready for use last year, it isn’t considered placed in service until this year. If the appliance had been installed and ready for use when it was delivered in December of last year, it would have been considered placed in service in December, even if it wasn’t actually used until this year.
+Example 2. On April 6, you purchased a house to use as residential rental property. You made extensive repairs to the house and had it ready for rent on July 5. You began to advertise the house for rent in July and actually rented it beginning September 1. The house is considered placed in service in July when it was ready and available for rent. You can begin to depreciate the house in July.
+Example 3. You moved from your home in July. During August and September, you made several repairs to the house. On October 1, you listed the property for rent with a real estate company, which rented it on December 1. The property is considered placed in service on October 1, the date when it was available for rent.
+Conversion to business use. If you place property in service in a personal activity, you can’t claim depreciation. However, if you change the property’s use to business or the production of income, you can begin to depreciate it at the time of the change. You place the property in service for business or income-producing use on the date of the change.
+Example. You bought a house and used it as your personal home several years before you converted it to rental property. Although its specific use was personal and no depreciation was allowable, you placed the home in service when you began using it as your home. You can begin to claim depreciation in the year you converted it to rental property because at that time its use changed to the production of income.
+Idle Property
+Continue to claim a deduction for depreciation on property used in your rental activity even if it is temporarily idle (not in use). For example, if you must make repairs after a tenant moves out, you still depreciate the rental property during the time it isn’t available for rent.
+Cost or Other Basis Fully Recovered
+You must stop depreciating property when the total of your yearly depreciation deductions equals your cost or other basis of your property. For this purpose, your yearly depreciation deductions include any depreciation that you were allowed to claim, even if you didn’t claim it. See Basis of Depreciable Property, later.
+Retired From Service
+You stop depreciating property when you retire it from service, even if you haven’t fully recovered its cost or other basis. You retire property from service when you permanently withdraw it from use in a trade or business or from
+Publication 527 (2025)
+Chapter 2
+Depreciation of Rental Property
+9
+
+
+===== p527 (2025) page 11 of 37, in reading order =====
+fees, charges for improvements or repairs, and sales commissions.
+The following are settlement fees and closing costs you can’t include in your basis in the property.
+1. Fire insurance premiums.
+2. Rent or other charges relating to occupancy of the property before closing.
+3. Charges connected with getting or refinancing a loan, such as:
+a. Points (discount points, loan origination fees),
+b. Loan assumption fees,
+c. Cost of a credit report, and
+d. Fees for an appraisal required by a lender.
+Also, don’t include amounts placed in escrow for the future payment of items such as taxes and insurance.
+Assumption of a mortgage. If you buy property and become liable for an existing mortgage on the property, your basis is the amount you pay for the property plus the amount remaining to be paid on the mortgage.
+Example. You buy a building for $60,000 cash and assume a mortgage of $240,000 on it. Your basis is $300,000.
+Separating cost of land and buildings. If you buy buildings and your cost includes the cost of the land on which they stand, you must divide the cost between the land and the buildings to figure the basis for depreciation of the buildings. The part of the cost that you allocate to each asset is the ratio of the FMV of that asset to the FMV of the whole property at the time you buy it. If you aren’t certain of the FMVs of the land and the buildings, you can divide the cost between them based on their assessed values for real estate tax purposes.
+Example. You buy a house and land for $200,000. The purchase contract doesn’t specify how much of the purchase price is for the house and how much is for the land. The latest real estate tax assessment on the property was based on an assessed value of $160,000, of which $136,000 was for the house and $24,000 was for the land. You can allocate 85% ($136,000 ÷ $160,000) of the purchase price to the house and 15% ($24,000 ÷ $160,000) of the purchase price to the land. Your basis in the house is $170,000 (85% of $200,000) and your basis in the land is $30,000 (15% of $200,000).
+Basis Other Than Cost
+You can’t use cost as a basis for property that you received:
+• In return for services you performed; • In an exchange for other property; • As a gift; • From your spouse, or from your former spouse as the
+result of a divorce; or
+• As an inheritance.
+If you received property in one of these ways, see Pub. 551 for information on how to figure your basis.
+Adjusted Basis
+To figure your property’s basis for depreciation, you may have to make certain adjustments (increases and decreases) to the basis of the property for events occurring between the time you acquired the property and the time you placed it in service for business or the production of income. The result of these adjustments to the basis is the adjusted basis.
+Increases to basis. You must increase the basis of any property by the cost of all items properly added to a capital account. These include the following.
+• The cost of any additions or improvements made be-
+fore placing your property into service as a rental that have a useful life of more than 1 year.
+• Amounts spent after a casualty to restore the dam-
+aged property.
+• The cost of extending utility service lines to the prop-
+erty.
+• Legal fees, such as the cost of defending and perfect-
+ing title, or settling zoning issues.
+Additions or improvements. Add to the basis of your property the amount an addition or improvement actually costs you, including any amount you borrowed to make the addition or improvement. This includes all direct costs, such as material and labor, but doesn’t include your own labor. It also includes all expenses related to the addition or improvement. For example, if you had an architect draw up plans for remodeling your property, the architect’s fee is a part of the cost of the remodeling. Or, if you had your lot surveyed to put up a fence, the cost of the survey is a part of the cost of the fence. Keep separate accounts for depreciable additions or improvements made after you place the property in service in your rental activity. For information on depreciating additions or improvements, see Additions or improvements to property, later in this chapter, under Recovery Periods Under GDS.
+The cost of landscaping improvements is usually treated as an addition to the basis of the land, which isn’t depreciable. However, see What Rental Property Can’t Be Depreciated, earlier.
+!
+CAUTION
+Assessments for local improvements. Assessments for items which tend to increase the value of property, such as streets and sidewalks, must be added to the basis of the property. For example, if your city installs curbing on the street in front of your house, and assesses you and your neighbors for its cost, you must add the assessment to the basis of your property. Also, add the cost of legal fees paid to obtain a decrease in an assessment
+Publication 527 (2025)
+Chapter 2
+Depreciation of Rental Property
+11
+
+
+===== p527 (2025) page 12 of 37, in reading order =====
+levied against property to pay for local improvements. You can’t deduct these items as taxes or depreciate them. However, you can deduct assessments for the purpose of maintenance or repairs or for the purpose of meeting interest charges related to the improvements. Don’t add them to your basis in the property.
+Deducting vs. capitalizing costs. Don’t add to your basis costs you can deduct as current expenses. However, there are certain costs you can choose either to deduct or to capitalize. If you capitalize these costs, include them in your basis. If you deduct them, don’t include them in your basis. The costs you may choose to deduct or capitalize include carrying charges, such as interest and taxes, that you must pay to own property. For more information about deducting or capitalizing costs and how to make the election, see Carrying Charges in sections 263A and 266.
+Decreases to basis. You must decrease the basis of your property by any items that represent a return of your cost. These include the following.
+• Insurance or other payment you receive as the result
+of a casualty or theft loss.
+• Casualty loss not covered by insurance for which you
+took a deduction.
+• Amount(s) you receive for granting an easement. • Residential energy credits you were allowed before
+1986 or after 2005 if you added the cost of the energy items to the basis of your home.
+• Exclusion from income of subsidies for energy conser-
+vation measures.
+• Special depreciation allowance or a section 179 de-
+duction claimed on qualified property.
+• Depreciation you deducted or could have deducted on
+your tax returns under the method of depreciation you chose. If you didn’t deduct enough or deducted too much in any year, see Depreciation under Decreases to Basis in Pub. 551.
+If your rental property was previously used as your main home, you must also decrease the basis by the following.
+• Gain you postponed from the sale of your main home
+before May 7, 1997, if the replacement home was converted to your rental property.
+• District of Columbia first-time homebuyer credit al-
+lowed on the purchase of your main home after August 4, 1997, and before January 1, 2012.
+• Amount of qualified principal residence indebtedness
+discharged on or after January 1, 2007.
+Special Depreciation Allowance
+For 2025, some properties used in connection with residential real property activities may qualify for a special depreciation allowance. This allowance is figured before you figure your regular depreciation deduction. See chapter 3 of Pub. 946 for details. Also, see the instructions for Form 4562, line 14.
+If you qualify for, but choose not to take, a special depreciation allowance, you must attach a statement to your return. The details of this election are in chapter 3 of Pub. 946 and the instructions for Form 4562, line 14.
+MACRS Depreciation
+Most business and investment property placed in service after 1986 is depreciated using MACRS.
+This section explains how to determine which MACRS depreciation system applies to your property. It also discusses other information you need to know before you can figure depreciation under MACRS. This information includes the property’s:
+• Recovery class, • Applicable recovery period, • Convention, • Placed-in-service date, • Basis for depreciation, and • Depreciation method.
+Depreciation Systems
+MACRS consists of two systems that determine how you depreciate your property—the General Depreciation System (GDS) and the Alternative Depreciation System (ADS). You must use GDS unless you are specifically required by law to use ADS or you elect to use ADS.
+Excluded Property
+You can’t use MACRS for certain personal property (such as furniture or appliances) placed in service in your rental property in 2025 if it had been previously placed in service before 1987, when MACRS became effective.
+In most cases, personal property is excluded from MACRS if you (or a person related to you) owned or used it in 1986 or if your tenant is a person (or someone related to the person) who owned or used it in 1986. However, the property isn’t excluded if your 2025 deduction under MACRS (using a half-year convention) is less than the deduction you would have under ACRS. For more information, see What Method Can You Use To Depreciate Your Property? in chapter 1 of Pub. 946.
+12
+Chapter 2
+Depreciation of Rental Property
+Publication 527 (2025)
+

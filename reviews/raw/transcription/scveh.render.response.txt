@@ -1,0 +1,84 @@
+```yaml
+lines:
+  - key: "43"
+    status: MISMATCH
+    reason: "The program asks only for the year (for example 2023). Schedule C line 43 asks for a full date: \"When did you place your vehicle in service for business purposes? (month/day/year)\"."
+  - key: "44a"
+    status: MATCH
+    reason: "Line 44a asks for the miles of 2025 business use. Form 4562 column (c) instructions exclude commuting from business miles."
+  - key: "44b"
+    status: MATCH
+    reason: "Line 44b asks for commuting miles. The instructions define commuting as travel between home and a work location, and the restatement refers to them."
+  - key: "44c"
+    status: MATCH
+    reason: "Line 44c asks for the other miles driven in 2025, and the restatement asks the same."
+  - key: "(screen) (scveh.smr_ok)"
+    status: MATCH
+    reason: "The question follows the line 9 instructions. The standard rate requires owning the vehicle and using the rate in its first year, or leasing it and using the rate for the entire lease. Actual expenses are required with five or more vehicles used simultaneously."
+  - key: "(screen) (scveh.employee_use)"
+    status: MATCH
+    reason: "This follows the Form 4562 column (c) text. Vehicles used by employees are treated as 100% business use if the value of personal use is included in the employees' gross income or the employees reimburse the employer."
+  - key: "9 (scveh.line9)"
+    status: MATCH
+    reason: "The standard case is business miles × 0.70 plus parking fees and tolls, as the instructions and Notice 2025-5 say. The actual case is the business portion (business miles ÷ total miles) of operating expenses, the instructions' \"business portion of expenses for gasoline, oil, repairs, insurance, license plates, etc.\", plus business parking and tolls. Excluded cases are refused."
+  - key: "(screen) (scveh.lease_smr_before)"
+    status: MATCH
+    reason: "This tracks \"You can't use actual expenses for a leased vehicle if you previously used the standard mileage rate for that vehicle.\" The program refuses that case."
+  - key: "20a"
+    status: MATCH
+    reason: "Line 20a takes \"the business portion of your rental cost\" when actual expenses are used. Under the standard rate, lease payments are not deducted. Pub. 946 says to report the lease inclusion amount as other income on the same schedule, not on this line."
+  - key: "(b)"
+    status: MISMATCH
+    reason: "The program records only a year. Form 4562 column (b) instructions say \"Enter the date the property was placed in service.\" The low-use refusal properly excludes vehicles reported on line 27."
+  - key: "(screen) (scveh.screen)"
+    status: MATCH
+    reason: "The excluded cases match the IRS text. They include trade-ins, ADS, the listed-property exclusions, the qualified-business-use exclusions, the special-allowance exceptions, the casualty basis adjustment, short tax years, leasing and recordkeeping. Each falls outside what the program computes and is refused."
+  - key: "(d)"
+    status: MATCH
+    reason: "This matches column (d): \"actual cost (including sales tax) or other basis (unadjusted for prior years' depreciation)\". A converted vehicle uses the smaller of adjusted basis or FMV. Vehicle-credit reductions and trade-ins are refused through the screen."
+  - key: "13"
+    status: MATCH
+    reason: "Pub. 946 worksheet line 13 says \"Multiply line 12 by line 8\": cost times the business-use percentage. For vehicles that percentage is business miles divided by total miles."
+  - key: "(i)"
+    status: MISMATCH
+    reason: "The program prints the raw election. It is not limited to the passenger automobile cap and is not set to zero for a vehicle placed in service before 2025. Column (i) is the amount elected \"(subject to the limits for passenger automobiles)\". Section 179 applies only to property \"placed in service during the tax year\"."
+  - key: "(screen) (scveh.bonus_same)"
+    status: MATCH
+    reason: "The i4562 election out applies \"for any class of property ... for all such property in such class\". A choice that differs within the 5-year class is refused."
+  - key: "7"
+    status: MATCH
+    reason: "Worksheet line 7 is the maximum deduction from the Pub. 946 table. For a 2025 vehicle that is $20,200 with the special allowance and $12,200 without it (footnote 1). Earlier vehicles use their year-of-recovery entry."
+  - key: "9 (scveh.line9w)"
+    status: MATCH
+    reason: "Worksheet line 9 says \"Multiply line 7 by line 8\", and line 8 is the business-use percentage."
+  - key: "10"
+    status: MATCH
+    reason: "Worksheet line 10 is the \"Section 179 deduction claimed this year (not more than line 9). Enter -0- if this is not the year you placed the car in service\". The program follows this."
+  - key: "11"
+    status: MATCH
+    reason: "Worksheet line 11 says \"Subtract line 10 from line 9.\""
+  - key: "14"
+    status: MATCH
+    reason: "Worksheet line 14 is the section 179 deduction claimed in the year placed in service. For a 2025 vehicle that is line 10; otherwise the earlier year's amount is entered."
+  - key: "15"
+    status: MATCH
+    reason: "Worksheet line 15 says \"Subtract line 14 from line 13.\""
+  - key: "16"
+    status: MATCH
+    reason: "The program multiplies line 15 by the applicable percentage: 100% if acquired after January 19, 2025 (or 40% if elected), and 40% if acquired earlier. It enters -0- if the vehicle was not placed in service this year or the allowance is elected out, as i4562 line 14 and the worksheet say."
+  - key: "25"
+    status: MISMATCH
+    reason: "The program prints line 25 only for passenger automobiles under the limits. A listed-property vehicle outside the limits, such as a heavier SUV, with a special allowance gets no line 25. Line 25 says \"Enter on line 25 your total special depreciation allowance for all qualified listed property\", and listed property includes \"SUVs\"."
+  - key: "17"
+    status: MATCH
+    reason: "Worksheet line 17 says \"Subtract line 16 from line 11.\""
+  - key: "18"
+    status: MATCH
+    reason: "Worksheet line 18 says \"Subtract line 16 from line 15.\""
+  - key: "19"
+    status: MATCH
+    reason: "Worksheet line 19 says \"Multiply line 18 by line 6\", the table rate for 5-year property under the applicable convention. The program's mid-quarter test uses bases after section 179 and before the special allowance, as Pub. 946 says. Line 19 is zero after the recovery period, where the table gives no rate."
+  - key: "20"
+    status: MATCH
+    reason: "Worksheet line 20 says \"Enter the lesser of line 17 or line 19.\""
+```

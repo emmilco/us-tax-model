@@ -1,0 +1,12 @@
+verdict: "WIDE"
+findings:
+  - kind: "WIDE"
+    situation: "The filer's pre-2019 decree requires cash payments that continue after the recipient spouse's death, or that a payment due at death replaces. The filer includes them because nothing in the question rules them out."
+    source_text: "p504 p. 14: 'There is no liability to make any payment (in cash or property) after the death of the recipient spouse.'; p504 p. 15: 'If any part of payments you make must continue to be made for any period after your spouse's death, that part of your payments isn't alimony whether made before or after the death.' and Substitute payments: 'the otherwise qualifying payments aren't alimony.'"
+    why: "The question's exclusions list child support, property settlements, community income, the payer's property, designated non-alimony, joint returns, same household and post-2018 changes. It never excludes payments that survive the recipient's death or substitute payments. The listed later screens cover only more than one agreement, recapture and child support, so these non-alimony amounts reach line 19a."
+    bound: ""
+  - kind: "UNCLEAR"
+    situation: "The filer must pay the mortgage or real estate taxes on a home owned jointly with the spouse, and the question doesn't say whether that counts as 'payments to keep up ... your property' or as payments to a third party for the spouse."
+    source_text: "p504 p. 13: 'If your divorce or separation instrument states that you must pay expenses for a home owned by you and your spouse or former spouse, some of your payments may be alimony. See Table 4.'; p504 p. 14 Table 4: mortgage payments on a jointly owned home → 'half of the total payments'; real estate taxes held as tenants by the entirety or in joint tenancy → 'none of the payments'"
+    why: "For a jointly owned home, one filer may leave out all of these payments as upkeep of their own property, while another includes all of them as housing costs paid for the spouse. Under Table 4 the correct amount is often half, or none, depending on the expense and how title is held."
+    bound: ""

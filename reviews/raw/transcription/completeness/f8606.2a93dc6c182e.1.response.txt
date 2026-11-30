@@ -1,0 +1,27 @@
+```yaml
+claims:
+  - item: "f8606.line1"
+    sentences:
+      - quote: "Nondeductible contributions to a traditional IRA do not include employer contributions (including contributions made pursuant to a salary reduction arrangement) made to a SEP IRA under a SEP arrangement or to a SIMPLE IRA under a SIMPLE IRA plan."
+        page: "i8606 p. 2"
+      - quote: "If you recharacterized a 2025 Roth IRA contribution as a traditional IRA contribution, or vice versa, treat the contribution as having been made to the second IRA, not the first IRA."
+        page: "i8606 p. 2"
+      - quote: "If you didn’t have any deductible contributions, you can make nondeductible contributions up to your contribution limit (see Overall Contribution Limit for Traditional and Roth IRAs, earlier)."
+        page: "i8606 p. 9"
+      - quote: "Include on line 1 any repayment of a qualified reservist distribution."
+        page: "i8606 p. 9"
+      - quote: "Don’t include on line 1 contributions that you had returned to you with the related earnings (or less any loss)."
+        page: "i8606 p. 9"
+    why_uncovered: "Line 1 only asks for nondeductible contributions for 2025, including those made January 1 through April 15, 2026, and cites the IRA Deduction Worksheet subtraction. It does not exclude employer SEP or SIMPLE contributions. It does not apply recharacterization treatment. It does not cap the entry at the contribution limit. It does not add qualified reservist distribution repayments. It does not exclude contributions returned with their earnings. No question or refusal addresses any of these adjustments."
+    effect: "amount"
+  - item: "f8606.files"
+    sentences:
+      - quote: "You received distributions from a Roth IRA in 2025 (other than a rollover, recharacterization, or return of certain contributions—see the instructions for Part III, later)."
+        page: "i8606 p. 2"
+      - quote: "You received a distribution from an inherited traditional IRA that has a basis, or you received a distribution from an inherited Roth IRA that wasn’t a qualified distribution."
+        page: "i8606 p. 2"
+      - quote: "If you aren’t required to file an income tax return but are required to file 2025 Form 8606, sign 2025 Form 8606 and send it to the IRS at the same time and place you would otherwise file 2025 Form 1040, 1040-SR, or 1040-NR."
+        page: "i8606 p. 2"
+    why_uncovered: "The files helper triggers only on nondeductible contributions to a traditional IRA. The f8606.dist question and its refusal cover only traditional IRA distributions and conversions. Neither covers a Roth IRA distribution or an inherited Roth IRA distribution that wasn't a qualified distribution, both of which require Form 8606 and a taxable-amount computation. Nothing covers the stand-alone filing and signature requirement for a person who isn't required to file a return."
+    effect: "amount"
+```

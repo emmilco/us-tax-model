@@ -1,0 +1,20 @@
+```yaml
+verdict: "NARROW"
+findings:
+  - kind: "NARROW"
+    situation: "A filer moves into a newly built home in 2025 whose solar panels were installed in 2024 while the home was under construction, so the filer truthfully answers that nothing was installed in 2025."
+    irs_text: "i5695 p. 1, Costs: \"For purposes of the residential clean energy credit only, costs connected with the construction of a home are treated as being paid when your original use of the constructed home begins.\""
+    why: "Under this rule the solar costs count as paid in 2025 and belong on line 1. The gate asks about installation in 2025, so this filer answers no and line 1 is set to zero."
+  - kind: "NARROW"
+    situation: "A reconstructed home with solar installed before 2025 is first used after reconstruction in 2025, so the filer answers that nothing was installed in 2025."
+    irs_text: "i5695 p. 1, Costs: \"or, in the case of costs connected with the reconstruction of your home, when your original use of the reconstructed home begins.\""
+    why: "The costs are treated as paid when use of the reconstructed home begins, which can be a later year than installation. The gate's 2025-installation wording misses these costs."
+  - kind: "UNCLEAR"
+    situation: "A condominium association or housing cooperative installs solar on the building in 2025, and an owner or tenant-stockholder does not see it as something installed 'at a home' of theirs."
+    irs_text: "i5695 p. 2, Association or cooperative costs: \"you are treated as having paid your proportionate share of any costs of such association or corporation.\""
+    why: "Nothing in the gate wording tells the filer to count association or cooperative projects, so a truthful no is plausible even though the filer's share belongs on line 1."
+  - kind: "WIDE"
+    situation: "Solar is installed in 2025 on a home under construction that the filer does not begin using until 2026."
+    irs_text: "i5695 p. 1, Costs: \"costs connected with the construction of a home are treated as being paid when your original use of the constructed home begins.\""
+    why: "The gate holds because something was installed in 2025, but these costs are not 2025 costs for line 1."
+```

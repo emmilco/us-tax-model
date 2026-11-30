@@ -1,0 +1,9 @@
+```yaml
+verdict: "NARROW"
+findings:
+  - kind: "NARROW"
+    situation: "The institution charges a mandatory nonacademic fee (a student activity, athletic or course lab fee) as a condition of attendance rather than of enrollment, and the filer leaves it out because the question lists only 'required enrollment fees'."
+    source_text: "i8863 p. 4: \"tuition and fees required for the student's enrollment or attendance\"; \"Qualified education expenses include nonacademic fees, such as student activity fees, athletic fees, or other expenses unrelated to the academic course of instruction, only if the fee must be paid to the institution as a condition of enrollment or attendance.\""
+    why: "The question's fee item says only 'required enrollment fees'. It leaves out fees required for attendance and does not say that mandatory nonacademic fees count, so a truthful filer can understate the institution-required expenses that lines 27 and 31 need."
+    bound: ""
+```

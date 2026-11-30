@@ -1,0 +1,12 @@
+```yaml
+verdict: "UNCLEAR"
+findings:
+  - kind: "UNCLEAR"
+    situation: "Box 4b holds the entry \"STMT\" or an asterisk, and the guaranteed payments for capital appear only on an attached statement, so the box shows no dollar figure."
+    irs_text: "\"the partnership will enter an asterisk (*) in the left column and enter 'STMT' in the dollar amount entry space to indicate the information is provided on an attached statement\" (i1065sk1 2025 p. 14); \"These are guaranteed payments other than for services, such as for the use of capital ... Amounts on this line should be reported in column (k) of Schedule E (Form 1040), line 28\" (i1065sk1 2025 p. 15)"
+    why: "The screen heading says \"show an amount or STMT,\" but the question under the box asks only \"Does box 4b ... show an amount?\". A filer whose box reads \"STMT\" could truthfully answer No, and the tool would then treat payments that belong in Schedule E column (k) as zero."
+  - kind: "WIDE"
+    situation: "Box 4b is printed with 0 or -0-, so the tool's zero treatment is correct, but the filer may still tick the box because the box 'shows an amount'."
+    irs_text: "Question: \"Does box 4b (guaranteed payments for capital) show an amount?\"; IRS: \"Amounts on this line should be reported in column (k) of Schedule E (Form 1040), line 28\" (i1065sk1 2025 p. 15)"
+    why: "Asking whether the box shows any amount, rather than a nonzero amount, can make a filer answer Yes when the reported figure is zero. That refuses a K-1 the tool computes correctly."
+```

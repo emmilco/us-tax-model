@@ -1,0 +1,53 @@
+```yaml
+lines:
+  - id: sb.h_bond_adjust
+    printed: "(helper)"
+    label: "Interest or dividends need an adjustment on Schedule B (accrued interest, OID or bond premium adjustment, Form 8815 exclusion, or another adjustment)"
+    type: Bool
+    expr:
+      op: test
+      all:
+        - {op: test, eq: [sb.bonds_any, {const: true}]}
+        - {op: test, eq: [sb.bond_special, {const: true}]}
+    note: "Open: whether sb.bond_special is asked only when sb.bonds_any is true. Chosen: the adjustment screen counts only when both are true. The tool does not compute the Accrued Interest, OID Adjustment, ABP Adjustment or Form 8815 amounts that the instructions subtract below the line 1 subtotal."
+
+  - id: sb.line2
+    printed: "2"
+    label: "Add the amounts on line 1"
+    type: NonNegDollars
+    expr:
+      op: sum_over
+      collection: interest
+      field: interest.amount
+    refuses: [sb.nominee, sb.h_bond_adjust]
+    note: "Line 1 lists all taxable interest from each payer. The instructions subtract a Nominee Distribution, Accrued Interest, OID Adjustment or ABP Adjustment from the line 1 subtotal to reach line 2. The tool does not compute these amounts, so it refuses those cases and line 2 is the total of the payer amounts."
+
+  - id: sb.line3
+    printed: "3"
+    label: "Excludable interest on series EE and I U.S. savings bonds issued after 1989. Attach Form 8815"
+    type: NonNegDollars
+    expr:
+      op: param
+      ref: ss.zero
+    refuses: [sb.h_bond_adjust]
+    note: "The Form 8815 exclusion is screened out (sb.bond_special lists it), so the only case computed has no excludable interest. A zero-valued money parameter (ss.zero) stands for that zero; no Schedule B zero parameter is supplied."
+
+  - id: sb.line6
+    printed: "6"
+    label: "Add the amounts on line 5. Enter the total here and on Form 1040 or 1040-SR, line 3b"
+    type: NonNegDollars
+    expr:
+      op: copy
+      from: sb.ordinary_dividends
+    refuses: [sb.nominee, sb.h_bond_adjust]
+    note: "Line 5 reports all ordinary dividends (Form 1099-DIV box 1a), which the supplied input gives as a total. The instructions subtract a nominee distribution from the line 5 subtotal to reach line 6. That case is refused, as is any other adjustment to dividends (the last bullet of sb.bond_special)."
+
+  - id: sb.interest_total
+    printed: "(helper)"
+    label: "Total taxable interest listed on line 1 (line 2)"
+    type: NonNegDollars
+    expr:
+      op: copy
+      from: sb.line2
+    note: "Open: whether the interface means the line 2 total or the line 4 taxable interest. In every case the tool computes, line 3 is zero, so line 4 equals line 2. Chosen: line 2, which is NonNegDollars as the interface requires; line 4 is declared Dollars."
+```

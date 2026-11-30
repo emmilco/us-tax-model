@@ -13,6 +13,15 @@ with the microdata at `.engines/data/populace_us_2024.h5` (`fetch_microdata.sh`)
 either is missing.
 
     .engines/venv/bin/python -I tools/coverage/estimate.py
+    python3 tools/coverage/estimate.py --check
+    python3 tools/coverage/estimate.py --self-test
+
+--check (check-all step `filer_coverage`; any interpreter with PyYAML, no microdata) fails, naming what differs,
+when the report no longer describes the tree: the refusal gates in the forms are not the gates it lists (measured
+and unmeasured), `categories.json` is not the catalog it was computed from (its hash), or the Markdown is not the
+rendering of the JSON. Every input of the estimate beyond those is pinned: the archived IRS tables, the microdata
+(its hash) and the code. tools/preflight.sh reruns the estimate when --check fails and the engines interpreter
+exists, so a run fails on it only where the estimate cannot be computed.
 """
 import argparse
 import sys
@@ -80,6 +89,64 @@ def form_gates():
     return gates
 
 
+def catalog_sha256():
+    return sha256(CATALOG)
+
+
+def stale(report, markdown, gates, catalog_hash, groups):
+    """What makes `report` (the JSON) and `markdown` no longer the estimate of this tree; empty when current."""
+    problems = []
+    listed = set(report.get("gates_mapped", [])) | set(report.get("gates_unmeasured", []))
+    if listed != gates:
+        for what, ids in (("in the forms, not in the report", gates - listed), ("in the report, gone from the forms", listed - gates)):
+            if ids:
+                problems.append(f"refusal gates {what}: " + ", ".join(sorted(ids)))
+    if report.get("catalog_sha256") != catalog_hash:
+        problems.append(f"{CATALOG.relative_to(ROOT)} changed since the estimate was computed")
+    if not problems and markdown != render(report, groups):
+        problems.append(f"{REPORT_MD.relative_to(ROOT)} is not the rendering of {REPORT_JSON.relative_to(ROOT)}")
+    return problems
+
+
+def check():
+    if not REPORT_JSON.exists() or not REPORT_MD.exists():
+        print(f"coverage estimate: {REPORT_JSON.relative_to(ROOT)} or {REPORT_MD.relative_to(ROOT)} missing; "
+              "run .engines/venv/bin/python -I tools/coverage/estimate.py", file=sys.stderr)
+        return 1
+    catalog = json.loads(CATALOG.read_text())
+    problems = stale(json.loads(REPORT_JSON.read_text()), REPORT_MD.read_text(), form_gates(), catalog_sha256(),
+                     catalog["groups"])
+    if problems:
+        for p in problems:
+            print(f"coverage estimate: {p}", file=sys.stderr)
+        print("coverage estimate: out of date; run .engines/venv/bin/python -I tools/coverage/estimate.py "
+              "(engines interpreter and microdata: tools/engines/setup.sh, tools/coverage/fetch_microdata.sh)",
+              file=sys.stderr)
+        return 1
+    print(f"coverage estimate: current ({REPORT_MD.relative_to(ROOT)})")
+    return 0
+
+
+def self_test():
+    """Plant a gate added to the forms, a gate removed, a changed catalog and an edited report."""
+    groups = {"g": "Group"}
+    report = {"irs_total_returns": 100.0, "simulated_year": YEAR,
+              "coverage": {"central": 0.8, "low": 0.7, "high": 0.9}, "gates_mapped": ["a.x"],
+              "gates_unmeasured": ["b.y"], "coverage_without_model_only_category": {}, "greedy_order": [],
+              "gain_if_covered_alone": {}, "categories": [], "raking_max_share_error": 1e-7, "catalog_sha256": "h"}
+    md = render(report, groups)
+    assert stale(report, md, {"a.x", "b.y"}, "h", groups) == []
+    added = stale(report, md, {"a.x", "b.y", "c.z"}, "h", groups)
+    assert added == ["refusal gates in the forms, not in the report: c.z"], added
+    gone = stale(report, md, {"a.x"}, "h", groups)
+    assert gone == ["refusal gates in the report, gone from the forms: b.y"], gone
+    assert "changed since the estimate" in stale(report, md, {"a.x", "b.y"}, "other", groups)[0]
+    assert "not the rendering" in stale(report, md.replace("80.0%", "81.0%"), {"a.x", "b.y"}, "h", groups)[0]
+    assert stale({**report, "catalog_sha256": None}, md, {"a.x", "b.y"}, "h", groups)
+    print("coverage estimate self-test: ok")
+    return 0
+
+
 def micro_flags(categories):
     """Per-filing-unit flags for every microdata predicate, cached by dataset and predicate."""
     import numpy as np
@@ -126,7 +193,14 @@ def rake(weight, flags, targets, total, iterations=5000, tolerance=1e-6):
 
 
 def main():
-    argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter).parse_args()
+    parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    parser.add_argument("--check", action="store_true", help="fail when the report no longer describes the tree")
+    parser.add_argument("--self-test", action="store_true")
+    args = parser.parse_args()
+    if args.self_test:
+        return self_test()
+    if args.check:
+        return check()
     try:
         import numpy as np
         import pandas  # noqa: F401
@@ -207,7 +281,7 @@ def main():
               "coverage": {"central": central, "low": low, "high": high,
                            "microdata_part": m, "irs_only_independent_factor": indep, "irs_only_share_sum": s},
               "categories": rows, "greedy_order": steps, "coverage_without_model_only_category": sensitivity, "gain_if_covered_alone": alone,
-              "gates_mapped": all_gates, "gates_unmeasured": unmeasured}
+              "gates_mapped": all_gates, "gates_unmeasured": unmeasured, "catalog_sha256": catalog_sha256()}
     REPORT_JSON.write_text(json.dumps(result, indent=1) + "\n")
     REPORT_MD.write_text(render(result, groups))
     print(f"coverage estimate: {central*100:.1f}% of returns (range {low*100:.1f}% to {high*100:.1f}%); report {REPORT_MD.relative_to(ROOT)}")

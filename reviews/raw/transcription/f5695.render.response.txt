@@ -1,0 +1,219 @@
+```yaml
+lines:
+  - key: "1"
+    status: MATCH
+    reason: "Matches line 1 and the instructions: amounts paid for solar electric property at a U.S. home that need not be the main home. Labor is included, subsidies reduce cost, and the roofing-tile and swimming-pool/hot-tub caveats are stated."
+  - key: "2"
+    status: MATCH
+    reason: "Matches the instructions: at least half the energy must come from the sun and the property must be certified by SRCC or a state-endorsed entity. The home need not be the main home, and labor is included."
+  - key: "3"
+    status: MATCH
+    reason: "Matches line 3 and the definition of small wind energy property costs for a U.S. home that need not be the main home, with labor included."
+  - key: "4"
+    status: MATCH
+    reason: "Matches line 4 and the instructions, including meeting the Energy Star requirements in effect at the time of purchase."
+  - key: "5a"
+    status: MATCH
+    reason: "Matches the 3 kWh capacity test on line 5a. Its timing rules follow the instructions: costs are treated as paid at completion of original installation, or when original use of a constructed or reconstructed home begins. Association and cooperative shares are included."
+  - key: "5b"
+    status: MATCH
+    reason: "Enters battery costs only if 5a is Yes and zero otherwise, as line 5b says."
+  - key: "6a"
+    status: MATCH
+    reason: "Adds lines 1 through 5b. The refusals properly name the less-than-80%-nonbusiness-use allocation and construction-timing cases as excluded."
+  - key: "6b"
+    status: MATCH
+    reason: "Multiplies line 6a by 30% (0.30), as line 6b says."
+  - key: "7a"
+    status: MATCH
+    reason: "Asks whether fuel cell property was installed on or in connection with a main home in the United States, as line 7a says."
+  - key: "11"
+    status: MATCH
+    reason: "Is zero when there is no fuel cell property, per 'Skip lines 7b through 11'. The fuel cell computation is refused when 7a is Yes."
+  - key: "12"
+    status: MATCH
+    reason: "Enters the 2024 Form 5695 line 16 carryforward, as line 12 says."
+  - key: "13"
+    status: MATCH
+    reason: "Adds lines 6b, 11 and 12. The gating only zeroes 6b and 11 when nothing was installed, in which case those lines are zero anyway."
+  - key: "14"
+    status: MATCH
+    reason: "Uses the Residential Clean Energy Credit Limit Worksheet: line 18 minus the listed credits, floored at zero. Credits outside the tool are refused."
+  - key: "15"
+    status: MATCH
+    reason: "Enters the smaller of line 13 or line 14, as line 15 says."
+  - key: "16"
+    status: MATCH
+    reason: "Subtracts line 15 from line 13 when line 15 is less, as line 16 says; the result cannot be negative."
+  - key: "17a"
+    status: MATCH
+    reason: "Asks about improvements to a U.S. main home owned during 2025, with only one main home allowed, per Section A and the line 17a/17d instructions."
+  - key: "17b"
+    status: MATCH
+    reason: "Asks the same question as line 17b."
+  - key: "17c"
+    status: MATCH
+    reason: "Asks the same question as line 17c and the instructions."
+  - key: "17e"
+    status: MATCH
+    reason: "Asks about improvements related to construction of a new home rather than an existing home, addition or renovation, per the line 17e instructions."
+  - key: "18a"
+    status: MATCH
+    reason: "Describes IECC-qualifying insulation or air sealing costs and excludes installation labor, per the instructions."
+  - key: "18b"
+    status: MATCH
+    reason: "Computes 30% of line 18a capped at $1,200, and only when Section A may be completed."
+  - key: "19a"
+    status: MATCH
+    reason: "Enters the most expensive Energy Star exterior door, excluding labor."
+  - key: "19c"
+    status: MATCH
+    reason: "Enters line 19a times 30%, not more than $250."
+  - key: "19d (i)"
+    status: MATCH
+    reason: "Enters the next most expensive qualifying door, per line 19d."
+  - key: "19d (ii)"
+    status: MATCH
+    reason: "Enters the next most expensive qualifying door after (i), per line 19d."
+  - key: "19e"
+    status: MATCH
+    reason: "Enters all other qualifying exterior doors, per line 19e."
+  - key: "19f"
+    status: MATCH
+    reason: "Adds lines 19d and 19e."
+  - key: "19g"
+    status: MATCH
+    reason: "Multiplies line 19f by 30%."
+  - key: "19h"
+    status: MATCH
+    reason: "Adds lines 19c and 19g, not more than $500, and only when Section A is completed."
+  - key: "20a (i)"
+    status: MATCH
+    reason: "Enters the most expensive window or skylight meeting Energy Star most efficient requirements (line 20b instructions; FS-2025-01 A1), excluding labor."
+  - key: "20a (ii)"
+    status: MATCH
+    reason: "Enters the second most expensive qualifying window or skylight, consistent with line 20a."
+  - key: "20a (iii)"
+    status: MATCH
+    reason: "Enters the third most expensive qualifying window or skylight, consistent with line 20a."
+  - key: "20a (iv)"
+    status: MATCH
+    reason: "Enters the fourth most expensive qualifying window or skylight, consistent with line 20a."
+  - key: "20b"
+    status: MATCH
+    reason: "Enters all other windows and skylights meeting Energy Star most efficient requirements, per the line 20b instructions."
+  - key: "20c"
+    status: MATCH
+    reason: "Adds lines 20a and 20b."
+  - key: "20d"
+    status: MATCH
+    reason: "Computes 30% of line 20c, not more than $600, and only when Section A is completed."
+  - key: "21a"
+    status: MATCH
+    reason: "Asks about qualified energy property costs for a U.S. home used as a residence, which may be a second or rented home per FS-2025-01."
+  - key: "21b"
+    status: MATCH
+    reason: "Asks the same question as line 21b."
+  - key: "22a"
+    status: MATCH
+    reason: "Enters the most expensive central air conditioner at the CEE highest tier in effect at the start of 2025, with labor included."
+  - key: "22b"
+    status: MATCH
+    reason: "Enters all other qualifying central air conditioners, per line 22b."
+  - key: "22c"
+    status: MATCH
+    reason: "Adds lines 22a and 22b."
+  - key: "22d"
+    status: MATCH
+    reason: "Computes 30% capped at $600, and only when lines 21a and 21b are both Yes ('Skip lines 22 through 25')."
+  - key: "23a (i)"
+    status: MATCH
+    reason: "Enters the most expensive CEE-highest-tier natural gas, propane or oil water heater, with labor included."
+  - key: "23a (ii)"
+    status: MATCH
+    reason: "Enters the second most expensive such water heater, per line 23a."
+  - key: "23b"
+    status: MATCH
+    reason: "Enters all other qualifying water heaters, per line 23b."
+  - key: "23c"
+    status: MATCH
+    reason: "Adds lines 23a and 23b."
+  - key: "23d"
+    status: MATCH
+    reason: "Computes 30% capped at $600, gated by lines 21a and 21b."
+  - key: "24a"
+    status: MATCH
+    reason: "Enters the most expensive CEE-tier furnace or boiler, including the 2021 Energy Star and 20% eligible-fuel-blend requirement for oil units."
+  - key: "24b"
+    status: MATCH
+    reason: "Enters all other qualifying furnaces and hot water boilers, per line 24b."
+  - key: "24c"
+    status: MATCH
+    reason: "Adds lines 24a and 24b."
+  - key: "24d"
+    status: MATCH
+    reason: "Computes 30% capped at $600, gated by lines 21a and 21b."
+  - key: "25a"
+    status: MATCH
+    reason: "Covers enabling property installed with enabled property in 2025, with the enabled-property list taken from the line 25b codes. Includes the consecutive-year election from the instructions."
+  - key: "25c"
+    status: MATCH
+    reason: "Describes NEC-compliant enabling property of at least 200 amps, installed with enabled property, with labor included, per the line 25c instructions."
+  - key: "25e"
+    status: MATCH
+    reason: "Computes 30% of line 25c capped at $600, and only when lines 21a, 21b and 25a are all Yes."
+  - key: "26a"
+    status: MATCH
+    reason: "Matches the home energy audit requirements in the instructions and FS-2025-01: a main home that is owned or rented, a Qualified Home Energy Auditor, and the required report contents."
+  - key: "26b"
+    status: MATCH
+    reason: "Enters amounts paid for home energy audits in 2025."
+  - key: "26c"
+    status: MATCH
+    reason: "Computes 30% of line 26b capped at $150, and only when 26a is Yes; it is correctly not gated by line 21."
+  - key: "27"
+    status: MATCH
+    reason: "Adds lines 18b, 19h, 20d, 22d, 23d, 24d, 25e and 26c."
+  - key: "28"
+    status: MATCH
+    reason: "Enters the smaller of line 27 or $1,200."
+  - key: "29a"
+    status: MATCH
+    reason: "Enters the most expensive CEE-highest-tier electric or natural gas heat pump, with labor included."
+  - key: "29b"
+    status: MATCH
+    reason: "Enters all other qualifying heat pumps, per line 29b."
+  - key: "29c"
+    status: MATCH
+    reason: "Enters the most expensive CEE-highest-tier heat pump water heater, with labor included."
+  - key: "29d"
+    status: MATCH
+    reason: "Enters all other qualifying heat pump water heaters, per line 29d."
+  - key: "29e"
+    status: MATCH
+    reason: "Enters the most expensive biomass stove or boiler with at least 75% thermal efficiency (HHV)."
+  - key: "29f"
+    status: MATCH
+    reason: "Enters all other qualifying biomass stoves and boilers, per line 29f."
+  - key: "29g"
+    status: MATCH
+    reason: "Adds lines 29a through 29f."
+  - key: "29h"
+    status: MATCH
+    reason: "Computes 30% of line 29g capped at $2,000, gated by lines 21a and 21b ('Skip ... line 29')."
+  - key: "30"
+    status: MATCH
+    reason: "Adds lines 28 and 29h. The refusals name the excluded business-use, joint-occupancy, separate-main-home and new-construction cases."
+  - key: "31"
+    status: MATCH
+    reason: "Uses the Energy Efficient Home Improvement Credit Limit Worksheet: line 18 minus the listed Schedule 3 credits, floored at zero. Credits outside the tool are refused."
+  - key: "32"
+    status: MATCH
+    reason: "Enters the smaller of line 30 or line 31, and zero when Part II is not used."
+  - key: "32a"
+    status: MATCH
+    reason: "Checks the box when the joint occupant rule applies, per the line 32a instructions."
+  - key: "32b"
+    status: MATCH
+    reason: "Checks the box for condominium or cooperative occupants claiming a fractional share, per the line 32b instructions."
+```

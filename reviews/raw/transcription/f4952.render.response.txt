@@ -1,0 +1,48 @@
+```yaml
+lines:
+  - key: "1"
+    status: MATCH
+    reason: "Line 1 is 'Investment interest expense paid or accrued in 2025', which the filer supplies. The unsupported gate on line 2 refuses interest that the instructions exclude or route elsewhere: passive activity, tax-exempt, royalty, trade or business, and at-risk interest."
+  - key: "4a"
+    status: MATCH
+    reason: "Line 4a is gross income from property held for investment, which includes 'interest, ordinary dividends ... annuities, and royalties'. Adding taxable interest (f1040 line 2b) and ordinary dividends (f1040 line 3b) matches within scope. Annuities, royalties, K-1 and other investment income are refused by the unsupported gate."
+  - key: "4g"
+    status: MATCH
+    reason: "Line 4g is the amount 'that you elect to include in investment income', supplied by the filer. The validated helper enforces the limit 'don't enter more than the sum of lines 4b and 4e', and the alternative 'Elec.' allocation is refused."
+  - key: "2"
+    status: MATCH
+    reason: "Line 2 is 'Disallowed investment interest expense from 2024 Form 4952, line 7'. The restatement enters that amount when a carryforward exists and zero otherwise. The refusals cover only excluded cases."
+  - key: "3"
+    status: MATCH
+    reason: "The form says 'Add lines 1 and 2', and the restatement does the same."
+  - key: "4b"
+    status: MATCH
+    reason: "Line 4b asks for 'the portion of ordinary dividends included on line 4a that are qualified dividends' and points to Form 1040 line 3a for the definition. Line 3a dividends are included in line 3b, which feeds line 4a."
+  - key: "4c"
+    status: MATCH
+    reason: "The form says 'Subtract line 4b from line 4a', and the restatement does the same. The refusal only rejects inconsistent inputs where line 4b exceeds line 4a."
+  - key: "4d"
+    status: MATCH
+    reason: "Line 4d is 'the excess, if any, of your total gains over your total losses', including capital gain distributions and loss carryovers. In the supported securities-only slice, that equals Schedule D line 16 floored at zero; other source forms, collectibles and other special sales are refused."
+  - key: "4e"
+    status: MATCH
+    reason: "Line 4e is the smaller of line 4d or net capital gain, defined as 'the excess ... of your net long-term capital gain over your net short-term capital loss'. The smaller of Schedule D lines 15 and 16, floored at zero, equals that excess."
+  - key: "4f"
+    status: MATCH
+    reason: "The form says 'Subtract line 4e from line 4d', and the restatement does the same."
+  - key: "4h"
+    status: MATCH
+    reason: "The form says 'Add lines 4c, 4f, and 4g'. The restatement uses the validated line 4g amount, which is zero when line 4g is blank."
+  - key: "5"
+    status: MATCH
+    reason: "Line 5 investment expenses are 'allowed deductions, other than interest expense'. The restatement enters zero, and the unsupported gate refuses any such deductible expense, such as depreciation, depletion or K-1 expenses."
+  - key: "6"
+    status: MATCH
+    reason: "The form says 'Subtract line 5 from line 4h. If zero or less, enter -0-', and the restatement does the same."
+  - key: "7"
+    status: MATCH
+    reason: "The form says 'Subtract line 6 from line 3. If zero or less, enter -0-', and the restatement does the same."
+  - key: "8"
+    status: MATCH
+    reason: "The form says 'Enter the smaller of line 3 or line 6'. When the form is not used, line 3 is zero, so entering zero gives the same value. Routing to Schedule E, business schedules and Form 6198 is refused by the unsupported gate."
+```

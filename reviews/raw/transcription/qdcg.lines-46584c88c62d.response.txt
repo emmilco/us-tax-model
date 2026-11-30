@@ -1,0 +1,37 @@
+```yaml
+lines:
+  - id: qdcg.line2
+    printed: "2"
+    label: "Enter the amount from Form 1040 or 1040-SR, line 3a"
+    type: NonNegDollars
+    expr: {op: copy, from: f1040.line3a}
+    note: "The footnote sends Form 2555 filers to the Foreign Earned Income Tax Worksheet footnote. That text is not supplied here, so only the line 3a amount is encoded."
+  - id: qdcg.h_sd_smaller
+    printed: "(helper)"
+    label: "Smaller of line 15 or line 16 of Schedule D"
+    type: Dollars
+    expr: {op: smaller_of, of: [sd.line15, sd.line16]}
+  - id: qdcg.h_sd_amount
+    printed: "(helper)"
+    label: "Smaller of Schedule D line 15 or line 16; if either line 15 or line 16 is blank or a loss, enter -0-"
+    type: NonNegDollars
+    expr: {op: subtract_floor0, from: qdcg.h_sd_smaller, take: {param: sales.zero}}
+    note: "If either line is a loss, the smaller of the two is zero or less, so flooring the smaller amount at zero gives the -0- the text calls for. A blank line is read as zero."
+  - id: qdcg.h_no_sd_amount
+    printed: "(helper)"
+    label: "Amount from Form 1040 or 1040-SR, line 7a"
+    type: NonNegDollars
+    expr: {op: subtract_floor0, from: f1040.line7a, take: {param: sales.zero}}
+    note: "The No branch says to enter line 7a and gives no zero floor. Without Schedule D, line 7a holds only capital gain distributions, which cannot be negative. The floor at zero is there only so the NonNegDollars type can be proved; it does not change any value."
+  - id: qdcg.line3
+    printed: "3"
+    label: "Are you filing Schedule D? Yes. Enter the smaller of line 15 or line 16 of Schedule D. If either line 15 or line 16 is blank or a loss, enter -0-. No. Enter the amount from Form 1040 or 1040-SR, line 7a."
+    type: NonNegDollars
+    expr:
+      op: choose
+      alternatives:
+        - guard: {op: test, eq: [qdcg.schedule_d_filed, {const: true}]}
+          then: qdcg.h_sd_amount
+        - guard: {op: test, eq: [qdcg.schedule_d_filed, {const: false}]}
+          then: qdcg.h_no_sd_amount
+```

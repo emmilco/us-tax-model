@@ -1,0 +1,14 @@
+```yaml
+verdict: "WIDE"
+findings:
+  - kind: "WIDE"
+    situation: "A filer whose Form 1099-DIV includes dividends received as a nominee answers with the total including those amounts, as the help tells them to, and that total flows unreduced to Schedule B line 6."
+    source_text: "i1040sb p. 2, Line 5, Nominees: \"report the total on line 5... Below this subtotal, enter 'Nominee Distribution' and show the total ordinary dividends you received as a nominee. Subtract this amount from the subtotal and enter the result on line 6.\""
+    why: "The help says to include \"dividends that belong to someone else (as a nominee)\", but sb.line6 takes the answer directly with no nominee subtraction. Line 6 therefore includes dividends that belong to another person, when it should hold the line 5 subtotal minus the nominee distribution."
+    bound: ""
+  - kind: "WIDE"
+    situation: "A married filer filing separately follows the help and includes Forms 1099-DIV issued in the spouse's name, so the spouse's dividends are counted on the filer's own Schedule B."
+    source_text: "i1040sb p. 2, Line 5: \"Report on line 5 all of your ordinary dividends.\""
+    why: "The help says \"in your or your spouse's name\" with no limit to joint returns. Only the gate's help limits spouse amounts to \"On a joint return\", so a separate filer would report dividends that are not theirs."
+    bound: ""
+```

@@ -1,0 +1,141 @@
+```yaml
+lines:
+  - key: "1a(d)"
+    status: MATCH
+    reason: "Sums column (d) proceeds for box A sales routed to aggregate, which is line 1a: short-term 1099-B transactions with basis reported and no adjustments. Ineligible aggregate entries and digital assets (1099-DA) are refused."
+  - key: "1a(e)"
+    status: MATCH
+    reason: "For box A, column (e) is the basis shown on the broker report, which is the reported basis line 1a requires."
+  - key: "1a(g)"
+    status: MATCH
+    reason: "The aggregate route requires code 'none', so column (g) sums to zero. This fits line 1a, which is limited to transactions 'for which you have no adjustments'."
+  - key: "1a(h)"
+    status: MATCH
+    reason: "Column (h) is proceeds less basis plus column (g), summed. This follows 'Subtract the cost or other basis in column (e) from the proceeds (sales price) in column (d).'"
+  - key: "1b(d)"
+    status: MATCH
+    reason: "Sums proceeds for box A transactions reported in detail, which is line 1b ('Box A or Box G checked'). Box G digital assets are refused."
+  - key: "1b(e)"
+    status: MATCH
+    reason: "For box A, column (e) is the reported basis even if incorrect. This matches the 8949 instruction to 'enter the basis shown on Form 1099-B ... in column (e), even though that basis is incorrect.'"
+  - key: "1b(g)"
+    status: MATCH
+    reason: "Column (g) combines the code B correction (reported minus correct basis, matching worksheet lines 3–4) with the code W nondeductible loss as a positive amount. Both follow the 8949 instructions."
+  - key: "1b(h)"
+    status: MATCH
+    reason: "Column (h) is (d) minus (e) combined with (g), summed over box A detail entries, as the line 1b column (h) instructions say."
+  - key: "2(d)"
+    status: MATCH
+    reason: "Sums proceeds for box B detail entries; line 2 is 'Box B or Box H checked'. Box H is refused as a digital asset."
+  - key: "2(e)"
+    status: MATCH
+    reason: "For box B (basis not reported), column (e) is the correct basis. This matches 'enter the correct basis in column (e), and enter -0- in column (g).'"
+  - key: "2(g)"
+    status: MATCH
+    reason: "The basis correction applies only when basis was reported to the IRS, so box B gets no code B adjustment in (g). Only a code W adjustment can apply, consistent with the instructions."
+  - key: "2(h)"
+    status: MATCH
+    reason: "(d) minus (e) combined with (g), summed over box B entries."
+  - key: "3(d)"
+    status: MATCH
+    reason: "Sums proceeds for box C entries; line 3 is 'Box C or Box I checked'. Box I is refused, and box C entries use net proceeds when there is no report."
+  - key: "3(e)"
+    status: MATCH
+    reason: "For box C, column (e) is the correct adjusted basis from records. Code B with box C is refused."
+  - key: "3(g)"
+    status: MATCH
+    reason: "Only a code W adjustment can apply to box C, and it is entered as a positive amount per the code W instructions."
+  - key: "3(h)"
+    status: MATCH
+    reason: "(d) minus (e) combined with (g), summed over box C entries."
+  - key: "8a(d)"
+    status: MATCH
+    reason: "Sums proceeds for box D aggregate-route sales, which is line 8a: long-term transactions with basis reported and no adjustments. Ineligible entries are refused."
+  - key: "8a(e)"
+    status: MATCH
+    reason: "For box D, column (e) is the reported basis, as line 8a requires."
+  - key: "8a(g)"
+    status: MATCH
+    reason: "The aggregate route requires no codes, so column (g) is zero, matching 'for which you have no adjustments'."
+  - key: "8a(h)"
+    status: MATCH
+    reason: "Column (d) minus (e) plus (g), summed, consistent with the line 8a example."
+  - key: "8b(d)"
+    status: MATCH
+    reason: "Sums proceeds for box D detail entries; line 8b is 'Box D or Box J checked'. Box J is refused."
+  - key: "8b(e)"
+    status: MATCH
+    reason: "For box D, column (e) is the reported basis even if incorrect, with the correction made in (g)."
+  - key: "8b(g)"
+    status: MATCH
+    reason: "Combines the code B correction (reported minus correct basis) with the code W positive adjustment, per the 8949 instructions."
+  - key: "8b(h)"
+    status: MATCH
+    reason: "(d) minus (e) combined with (g), summed over box D detail entries."
+  - key: "9(d)"
+    status: MATCH
+    reason: "Sums proceeds for box E entries; line 9 is 'Box E or Box K checked'. Box K is refused."
+  - key: "9(e)"
+    status: MATCH
+    reason: "For box E (basis not reported), column (e) is the correct basis, as instructed."
+  - key: "9(g)"
+    status: MATCH
+    reason: "No code B adjustment applies when basis was not reported; only code W can apply, consistent with the instructions."
+  - key: "9(h)"
+    status: MATCH
+    reason: "(d) minus (e) combined with (g), summed over box E entries."
+  - key: "10(d)"
+    status: MATCH
+    reason: "Sums proceeds for box F entries; line 10 is 'Box F or Box L checked'. Box L is refused."
+  - key: "10(e)"
+    status: MATCH
+    reason: "For box F, column (e) is the correct adjusted basis from records. Code B with box F is refused."
+  - key: "10(g)"
+    status: MATCH
+    reason: "Only a code W positive adjustment can apply to box F entries, per the instructions."
+  - key: "10(h)"
+    status: MATCH
+    reason: "(d) minus (e) combined with (g), summed over box F entries."
+  - key: "4"
+    status: MATCH
+    reason: "Line 4 reports gains from Forms 6252, 4684, 6781 and 8824. It is zero, and the program refuses whenever such forms apply, so the line is correctly narrowed."
+  - key: "5"
+    status: MATCH
+    reason: "Line 5 reports net short-term gain or loss from Schedule K-1. It is zero, and the program refuses when K-1 capital gains or losses exist."
+  - key: "6"
+    status: MATCH
+    reason: "When 2024 line 21 showed a loss, line 6 enters Capital Loss Carryover Worksheet line 8 as a negative amount, matching the parenthesized line 6 ('from line 8 of your Capital Loss Carryover Worksheet'). Otherwise it is zero."
+  - key: "11"
+    status: MATCH
+    reason: "Line 11 reports gains from Forms 4797, 2439, 6252, 4684, 6781 and 8824. It is zero, and the program refuses when any of these forms applies."
+  - key: "12"
+    status: MATCH
+    reason: "Line 12 reports net long-term K-1 gain or loss. It is zero, and the program refuses when K-1 capital items exist."
+  - key: "14"
+    status: MATCH
+    reason: "When 2024 line 21 showed a loss, line 14 enters worksheet line 13 as a negative amount, matching 'Enter the amount, if any, from line 13 of your Capital Loss Carryover Worksheet' shown in parentheses."
+  - key: "13"
+    status: MATCH
+    reason: "Line 13 enters total capital gain distributions (Form 1099-DIV box 2a), matching 'Report the total gain (box 2a) on Schedule D, line 13'. Unsupported distribution cases are refused."
+  - key: "7"
+    status: MATCH
+    reason: "Matches 'Combine lines 1a through 6 in column (h)'. Line 6 is carried as a negative amount."
+  - key: "15"
+    status: MATCH
+    reason: "Matches 'Combine lines 8a through 14 in column (h)'. Line 14 is carried as a negative amount."
+  - key: "16"
+    status: MATCH
+    reason: "Matches 'Combine lines 7 and 15'."
+  - key: "17"
+    status: MATCH
+    reason: "Matches 'Are lines 15 and 16 both gains?' as both amounts being greater than zero."
+  - key: "20"
+    status: MISMATCH
+    reason: "The restatement answers line 20 in every case. The IRS says 'If line 16 is a loss, skip lines 17 through 20' and, on line 17 No, 'Skip lines 18 through 21, and go to line 22'. On those paths the program answers Yes (QDCGT, don't complete lines 21 and 22) where the line should be skipped."
+  - key: "21"
+    status: MATCH
+    reason: "When line 16 is a loss, line 21 takes the larger signed amount of line 16 and -$3,000 (-$1,500 MFS). This equals 'the smaller of: The loss on line 16; or ($3,000), or if married filing separately, ($1,500)' treated as positive numbers."
+  - key: "22"
+    status: MISMATCH
+    reason: "The restatement answers line 22 unconditionally. The IRS line 20 says 'Don't complete lines 21 and 22 below', so line 22 should be completed only when line 16 is a loss or zero or line 17 is No."
+```

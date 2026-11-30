@@ -1,0 +1,364 @@
+```yaml
+lines:
+  - id: f8582.h_zero
+    printed: "(helper)"
+    label: "Zero"
+    type: NonNegDollars
+    expr: {op: param, ref: sales.zero}
+
+  - id: f8582.h_1a_rental
+    printed: "(helper)"
+    label: "Part IV, column (a): Schedule E rental real estate activities with active participation"
+    type: NonNegDollars
+    expr:
+      op: sum_over
+      collection: rental
+      field: rental.net_income
+      where: {op: test, eq: [rental.part4, {const: true}]}
+  - id: f8582.h_1a_k1p
+    printed: "(helper)"
+    label: "Part IV, column (a): partnership rental real estate activities with active participation"
+    type: NonNegDollars
+    expr: {op: sum_over, collection: person, field: person.k1p_total_p4_income}
+  - id: f8582.h_1a_k1s
+    printed: "(helper)"
+    label: "Part IV, column (a): S corporation rental real estate activities with active participation"
+    type: NonNegDollars
+    expr: {op: sum_over, collection: person, field: person.k1s_total_p4_income}
+  - id: f8582.line1a
+    printed: "1a"
+    label: "Activities with net income (enter the amount from Part IV, column (a))"
+    type: NonNegDollars
+    expr: {op: sum, of: [f8582.h_1a_rental, f8582.h_1a_k1p, f8582.h_1a_k1s]}
+
+  - id: f8582.h_1b_rental
+    printed: "(helper)"
+    label: "Part IV, column (b): Schedule E rental real estate activities with active participation"
+    type: NonNegDollars
+    expr:
+      op: sum_over
+      collection: rental
+      field: rental.net_loss
+      where: {op: test, eq: [rental.part4, {const: true}]}
+  - id: f8582.h_1b_k1p
+    printed: "(helper)"
+    label: "Part IV, column (b): partnership activities"
+    type: NonNegDollars
+    expr: {op: sum_over, collection: person, field: person.k1p_total_p4_loss}
+  - id: f8582.h_1b_k1s
+    printed: "(helper)"
+    label: "Part IV, column (b): S corporation activities"
+    type: NonNegDollars
+    expr: {op: sum_over, collection: person, field: person.k1s_total_p4_loss}
+  - id: f8582.h_1b_total
+    printed: "(helper)"
+    label: "Total of Part IV, column (b), as a positive amount"
+    type: NonNegDollars
+    expr: {op: sum, of: [f8582.h_1b_rental, f8582.h_1b_k1p, f8582.h_1b_k1s]}
+  - id: f8582.line1b
+    printed: "1b"
+    label: "Activities with net loss (enter the amount from Part IV, column (b))"
+    type: Dollars
+    expr: {op: subtract, from: f8582.h_zero, take: f8582.h_1b_total}
+    note: "The form prints line 1b in parentheses (a loss). Recorded as a negative amount so that line 1d combines lines 1a, 1b and 1c by addition."
+
+  - id: f8582.h_1c_rental
+    printed: "(helper)"
+    label: "Part IV, column (c): Schedule E rental real estate prior years' unallowed losses"
+    type: NonNegDollars
+    expr:
+      op: sum_over
+      collection: rental
+      field: rental.prior_loss
+      where: {op: test, eq: [rental.part4, {const: true}]}
+  - id: f8582.h_1c_k1p
+    printed: "(helper)"
+    label: "Part IV, column (c): partnership activities"
+    type: NonNegDollars
+    expr: {op: sum_over, collection: person, field: person.k1p_total_p4_prior}
+  - id: f8582.h_1c_k1s
+    printed: "(helper)"
+    label: "Part IV, column (c): S corporation activities"
+    type: NonNegDollars
+    expr: {op: sum_over, collection: person, field: person.k1s_total_p4_prior}
+  - id: f8582.h_1c_total
+    printed: "(helper)"
+    label: "Total of Part IV, column (c), as a positive amount"
+    type: NonNegDollars
+    expr: {op: sum, of: [f8582.h_1c_rental, f8582.h_1c_k1p, f8582.h_1c_k1s]}
+  - id: f8582.line1c
+    printed: "1c"
+    label: "Prior years' unallowed losses (enter the amount from Part IV, column (c))"
+    type: Dollars
+    expr: {op: subtract, from: f8582.h_zero, take: f8582.h_1c_total}
+    note: "The form prints line 1c in parentheses (a loss). Recorded as a negative amount."
+
+  - id: f8582.line1d
+    printed: "1d"
+    label: "Combine lines 1a, 1b, and 1c"
+    type: Dollars
+    expr: {op: sum, of: [f8582.line1a, f8582.line1b, f8582.line1c]}
+
+  - id: f8582.h_2a_rental
+    printed: "(helper)"
+    label: "Part V, column (a): Schedule E rental activities not in Part IV"
+    type: NonNegDollars
+    expr:
+      op: sum_over
+      collection: rental
+      field: rental.net_income
+      where: {op: test, eq: [rental.part4, {const: false}]}
+  - id: f8582.h_2a_k1p
+    printed: "(helper)"
+    label: "Part V, column (a): partnership activities"
+    type: NonNegDollars
+    expr: {op: sum_over, collection: person, field: person.k1p_total_p5_income}
+  - id: f8582.h_2a_k1s
+    printed: "(helper)"
+    label: "Part V, column (a): S corporation activities"
+    type: NonNegDollars
+    expr: {op: sum_over, collection: person, field: person.k1s_total_p5_income}
+  - id: f8582.line2a
+    printed: "2a"
+    label: "Activities with net income (enter the amount from Part V, column (a))"
+    type: NonNegDollars
+    expr: {op: sum, of: [f8582.h_2a_rental, f8582.h_2a_k1p, f8582.h_2a_k1s]}
+    note: "Rental entries not routed to Part IV (rental.part4 false) are taken as Part V entries. Their net income and loss fields are assumed to be zero where the rental is not a passive activity reported on this form."
+
+  - id: f8582.h_2b_rental
+    printed: "(helper)"
+    label: "Part V, column (b): Schedule E rental activities not in Part IV"
+    type: NonNegDollars
+    expr:
+      op: sum_over
+      collection: rental
+      field: rental.net_loss
+      where: {op: test, eq: [rental.part4, {const: false}]}
+  - id: f8582.h_2b_k1p
+    printed: "(helper)"
+    label: "Part V, column (b): partnership activities"
+    type: NonNegDollars
+    expr: {op: sum_over, collection: person, field: person.k1p_total_p5_loss}
+  - id: f8582.h_2b_k1s
+    printed: "(helper)"
+    label: "Part V, column (b): S corporation activities"
+    type: NonNegDollars
+    expr: {op: sum_over, collection: person, field: person.k1s_total_p5_loss}
+  - id: f8582.h_2b_total
+    printed: "(helper)"
+    label: "Total of Part V, column (b), as a positive amount"
+    type: NonNegDollars
+    expr: {op: sum, of: [f8582.h_2b_rental, f8582.h_2b_k1p, f8582.h_2b_k1s]}
+  - id: f8582.line2b
+    printed: "2b"
+    label: "Activities with net loss (enter the amount from Part V, column (b))"
+    type: Dollars
+    expr: {op: subtract, from: f8582.h_zero, take: f8582.h_2b_total}
+    note: "The form prints line 2b in parentheses (a loss). Recorded as a negative amount."
+
+  - id: f8582.h_2c_rental
+    printed: "(helper)"
+    label: "Part V, column (c): Schedule E rental prior years' unallowed losses not in Part IV"
+    type: NonNegDollars
+    expr:
+      op: sum_over
+      collection: rental
+      field: rental.prior_loss
+      where: {op: test, eq: [rental.part4, {const: false}]}
+  - id: f8582.h_2c_k1p
+    printed: "(helper)"
+    label: "Part V, column (c): partnership activities"
+    type: NonNegDollars
+    expr: {op: sum_over, collection: person, field: person.k1p_total_p5_prior}
+  - id: f8582.h_2c_k1s
+    printed: "(helper)"
+    label: "Part V, column (c): S corporation activities"
+    type: NonNegDollars
+    expr: {op: sum_over, collection: person, field: person.k1s_total_p5_prior}
+  - id: f8582.h_2c_total
+    printed: "(helper)"
+    label: "Total of Part V, column (c), as a positive amount"
+    type: NonNegDollars
+    expr: {op: sum, of: [f8582.h_2c_rental, f8582.h_2c_k1p, f8582.h_2c_k1s]}
+  - id: f8582.line2c
+    printed: "2c"
+    label: "Prior years' unallowed losses (enter the amount from Part V, column (c))"
+    type: Dollars
+    expr: {op: subtract, from: f8582.h_zero, take: f8582.h_2c_total}
+    note: "The form prints line 2c in parentheses (a loss). Recorded as a negative amount."
+
+  - id: f8582.line2d
+    printed: "2d"
+    label: "Combine lines 2a, 2b, and 2c"
+    type: Dollars
+    expr: {op: sum, of: [f8582.line2a, f8582.line2b, f8582.line2c]}
+
+  - id: f8582.line3
+    printed: "3"
+    label: "Combine lines 1d and 2d and subtract any prior year unallowed CRD. See instructions. If this line is zero or more, stop here and include this form with your return; all losses are allowed, including any prior year unallowed losses entered on line 1c or 2c."
+    type: Dollars
+    expr: {op: sum, of: [f8582.line1d, f8582.line2d]}
+    note: "The interface supplies no input for prior-year unallowed commercial revitalization deductions (CRD), and no screening input excludes them. CRD is taken as none. The CRD worksheet for line 9 is likewise not encoded."
+
+  - id: f8582.h_mfs_together
+    printed: "(helper)"
+    label: "Married filing separately and lived with spouse at any time during the year"
+    type: Bool
+    expr:
+      op: test
+      all:
+        - {op: test, eq: [f1040.status, {const: "mfs"}]}
+        - {op: test, eq: [household.mfs_apart_all_year, {const: false}]}
+    note: "Read from household.mfs_apart_all_year, which is taken to be true exactly when a married-filing-separately filer lived apart from the spouse all year."
+  - id: f8582.h_part3
+    printed: "(helper)"
+    label: "Line 3 is a loss (continue past line 3)"
+    type: Bool
+    expr: {op: test, lt: [f8582.line3, {const: 0}]}
+  - id: f8582.h_part2
+    printed: "(helper)"
+    label: "Part II is completed: line 3 is a loss, line 1d is a loss, and not married filing separately living with spouse"
+    type: Bool
+    expr:
+      op: test
+      all:
+        - {op: test, lt: [f8582.line3, {const: 0}]}
+        - {op: test, lt: [f8582.line1d, {const: 0}]}
+        - {op: test, not: {op: test, eq: [f8582.h_mfs_together, {const: true}]}}
+
+  - id: f8582.h_loss1d
+    printed: "(helper)"
+    label: "Loss on line 1d, as a positive amount"
+    type: NonNegDollars
+    expr: {op: subtract_floor0, from: f8582.h_zero, take: f8582.line1d}
+  - id: f8582.h_loss3
+    printed: "(helper)"
+    label: "Loss on line 3, as a positive amount"
+    type: NonNegDollars
+    expr: {op: subtract_floor0, from: f8582.h_zero, take: f8582.line3}
+  - id: f8582.line4
+    printed: "4"
+    label: "Enter the smaller of the loss on line 1d or the loss on line 3"
+    type: NonNegDollars
+    expr: {op: smaller_of, of: [f8582.h_loss1d, f8582.h_loss3]}
+    shown_when: f8582.h_part2
+
+  - id: f8582.line5
+    printed: "5"
+    label: "Enter $150,000. If married filing separately, see instructions"
+    type: NonNegDollars
+    expr: {op: param, ref: f8582.phaseout_end}
+    shown_when: f8582.h_part2
+    note: "Married filing separately: $75,000, which applies only to filers who lived apart all year. Filers who lived together at any time skip Part II (line 9 is zero)."
+
+  - id: f8582.h_magi_income
+    printed: "(helper)"
+    label: "Income amounts used to figure adjusted gross income, other than taxable social security benefits and passive activity income or loss"
+    type: Dollars
+    expr:
+      op: sum
+      of: [f1040.line1z, f1040.line2b, f1040.line3b, f1040.line4b, f1040.line5b, f1040.line7a, s1.line10_ex5, sche.nonpassive_net]
+  - id: f8582.h_magi_adj
+    printed: "(helper)"
+    label: "Adjustments to income other than IRA, self-employment tax and student loan interest deductions"
+    type: NonNegDollars
+    expr:
+      op: sum
+      of: [s1.line11, s1.line13, s1.line16, s1.line17, s1.line18, s1.line19a, s1.line25]
+  - id: f8582.h_magi
+    printed: "(helper)"
+    label: "Modified adjusted gross income"
+    type: Dollars
+    expr: {op: subtract, from: f8582.h_magi_income, take: f8582.h_magi_adj}
+  - id: f8582.line6
+    printed: "6"
+    label: "Enter modified adjusted gross income, but not less than zero. See instructions"
+    type: NonNegDollars
+    expr: {op: subtract_floor0, from: f8582.h_magi, take: {const: 0}}
+    shown_when: f8582.h_part2
+    note: "The text gives MAGI as the amounts used to figure AGI, leaving out passive activity losses, taxable social security (1040 line 6b), IRA deductions, the deductible part of SE tax, and the student loan interest deduction. The available catalog lines are used for this. Schedule 1 additional income is taken without line 5 (s1.line10_ex5), and the nonpassive Schedule E/K-1 net (sche.nonpassive_net) is added back as nonpassive income. Adjustments are Schedule 1 lines 11, 13, 16, 17, 18, 19a and 25. The other adjustment lines are outside scope or are excluded by the text. Whether sche.nonpassive_net includes portfolio royalties is not determined by the text."
+
+  - id: f8582.h_show78
+    printed: "(helper)"
+    label: "Lines 7 and 8 completed (Part II and line 6 less than line 5)"
+    type: Bool
+    expr:
+      op: test
+      all:
+        - {op: test, eq: [f8582.h_part2, {const: true}]}
+        - {op: test, lt: [f8582.line6, f8582.line5]}
+  - id: f8582.line7
+    printed: "7"
+    label: "Subtract line 6 from line 5"
+    type: NonNegDollars
+    expr: {op: subtract_floor0, from: f8582.line5, take: f8582.line6}
+    shown_when: f8582.h_show78
+    note: "If line 6 is greater than or equal to line 5, lines 7 and 8 are skipped and line 9 is zero. The floor at zero gives that result."
+
+  - id: f8582.h_line8_raw
+    printed: "(helper)"
+    label: "Line 7 multiplied by 50%"
+    type: NonNegDollars
+    expr: {op: multiply_rate, amount: f8582.line7, rate: {param: f8582.rate}}
+  - id: f8582.h_special_max
+    printed: "(helper)"
+    label: "$25,000 ($12,500 if married filing separately and lived apart all year)"
+    type: NonNegDollars
+    expr: {op: param, ref: f8582.special_max}
+  - id: f8582.line8
+    printed: "8"
+    label: "Multiply line 7 by 50% (0.50). Do not enter more than $25,000. If married filing separately, see instructions"
+    type: NonNegDollars
+    expr: {op: smaller_of, of: [f8582.h_line8_raw, f8582.h_special_max]}
+    shown_when: f8582.h_show78
+
+  - id: f8582.h_line9_raw
+    printed: "(helper)"
+    label: "Smaller of line 4 or line 8"
+    type: NonNegDollars
+    expr: {op: smaller_of, of: [f8582.line4, f8582.line8]}
+  - id: f8582.line9
+    printed: "9"
+    label: "Enter the smaller of line 4 or line 8. If line 3 includes any CRD, see instructions"
+    type: NonNegDollars
+    expr:
+      op: choose
+      alternatives:
+        - guard: {op: test, eq: [f8582.h_part2, {const: true}]}
+          then: f8582.h_line9_raw
+        - guard: {op: test, not: {op: test, eq: [f8582.h_part2, {const: true}]}}
+          then: f8582.h_zero
+    shown_when: f8582.h_part2
+    note: "When Part II is not completed (line 2d is the only loss, or married filing separately living with spouse), line 9 is taken as zero. The CRD worksheet is not encoded because CRD is outside the supplied inputs."
+
+  - id: f8582.line10
+    printed: "10"
+    label: "Add the income, if any, on lines 1a and 2a and enter the total"
+    type: NonNegDollars
+    expr: {op: sum, of: [f8582.line1a, f8582.line2a]}
+    shown_when: f8582.h_part3
+
+  - id: f8582.h_line11_sum
+    printed: "(helper)"
+    label: "Add lines 9 and 10"
+    type: NonNegDollars
+    expr: {op: sum, of: [f8582.line9, f8582.line10]}
+  - id: f8582.h_all_losses
+    printed: "(helper)"
+    label: "All losses, including prior year unallowed losses on lines 1c and 2c (allowed in full when line 3 is zero or more)"
+    type: NonNegDollars
+    expr: {op: sum, of: [f8582.h_1b_total, f8582.h_1c_total, f8582.h_2b_total, f8582.h_2c_total]}
+  - id: f8582.line11
+    printed: "11"
+    label: "Total losses allowed from all passive activities for 2025. Add lines 9 and 10. See instructions to find out how to report the losses on your tax return"
+    type: NonNegDollars
+    expr:
+      op: choose
+      alternatives:
+        - guard: {op: test, ge: [f8582.line3, {const: 0}]}
+          then: f8582.h_all_losses
+        - guard: {op: test, lt: [f8582.line3, {const: 0}]}
+          then: f8582.h_line11_sum
+    shown_when: f8582.h_part3
+    note: "Line 3 says that if it is zero or more, stop: all losses are allowed, including prior year unallowed losses. In that case the value is the total of all losses on lines 1b, 1c, 2b and 2c (the line itself is not completed). Otherwise it is line 9 plus line 10."
+```

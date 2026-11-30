@@ -1,0 +1,4 @@
+lines:
+  - key: "6"
+    status: MATCH
+    reason: "This follows the line 6 instructions for spouses with separate HSAs who had family coverage: Step 1 refigures line 5 using only the family months, Steps 2–3 keep your equal or agreed share, and Step 4 adds the other limits (self-only months and family months your spouse was not eligible). Using the smaller of the two spouses' family amounts as the shared months matches Pub. 969: 'The rules for married people apply only if both spouses are eligible individuals'. One residual edge case: equal family amounts drawn from different months, each while the other spouse was ineligible, would pass the check and wrongly be treated as shared."

@@ -1,0 +1,736 @@
+You are filling in one IRS form or worksheet by hand for one taxpayer, working ONLY from the IRS
+text provided below and the amounts given here. Do not rely on memory of the tax law or of any
+software. Follow the printed line instructions exactly, including every "if zero or less, enter -0-",
+every "smaller of" and "larger of", every skip instruction, and every filing-status choice.
+
+# The document
+
+Form id: s8812
+Title: Schedule 8812 — Credits for Qualifying Children and Other Dependents
+Tax year: 2025
+Filing status: Head of household
+
+# Amounts given
+
+These are the amounts that flow into this document from the rest of the return, and the amounts the
+filer supplies. Use them as they are; they are already correct. Amounts are dollars and cents.
+
+- Earned Income Credit (EIC)—Steps 1 to 6 and Worksheet A—Line 27a: Add lines 3 and 4. This is your earned income: $32,936.00
+- Earned Income Credit (EIC)—Steps 1 to 6 and Worksheet A—Line 27a: Step 5, question 2: self-employed (Worksheet B): no
+- Earned Income Credit (EIC)—Steps 1 to 6 and Worksheet A—Line 27a, line 4b (Worksheet B, line 4b. Combine lines 1e, 2c, 3, and 4a. This is your total earned income): $32,936.00
+- Form 1040 — U.S. Individual Income Tax Return (the lines this tool computes), line 11a (Subtract line 10 from line 9. This is your adjusted gross income): $32,936.00
+- Form 1040 — U.S. Individual Income Tax Return (the lines this tool computes), line 18 (Add lines 16 and 17): $0.00
+- Form 1040 — U.S. Individual Income Tax Return (the lines this tool computes), line 1z (Add lines 1a through 1h): $32,936.00
+- Form 1040 — U.S. Individual Income Tax Return (the lines this tool computes), line 27a (Earned income credit (EIC)): $2,798.00
+- Form 5695 — Residential Energy Credits (Parts I and II): Claiming the residential clean energy credit (Part I is completed and line 13 is more than zero): no
+- Form 8959 — Additional Medicare Tax on wages and self-employment income, line 13 (Multiply f8959.line12 by medicare.additional_rate): $0.00
+- Form 8959 — Additional Medicare Tax on wages and self-employment income, line 19 (Total W-2 box 6): $478.00
+- Form 8959 — Additional Medicare Tax on wages and self-employment income, line 22 (Subtract f8959.line21 from f8959.line19; if zero or less, enter zero): $0.43
+- Form 8959 — Additional Medicare Tax on wages and self-employment income, line 7 (Multiply f8959.line6 by medicare.additional_rate): $0.00
+- Schedule 1 — Additional Income and Adjustments to Income (the lines this tool computes), line 15 (Deductible part of self-employment tax. Attach Schedule SE): $0.00
+- Schedule 1 — Additional Income and Adjustments to Income (the lines this tool computes), line 3 (Business income or (loss). Attach Schedule C): $0.00
+- Schedule 2 — Additional Taxes (the lines this tool computes), line 5 (Social security and Medicare tax on unreported tip income. Attach Form 4137): $0.00
+- Schedule 2 — Additional Taxes (the lines this tool computes), line 6 (Uncollected social security and Medicare tax on wages. Attach Form 8919): $0.00
+- Schedule 3 — selected lines, line 1 (Foreign tax credit): $0.00
+- Schedule 3 — selected lines, line 11 (Excess social security and tier 1 RRTA tax withheld): $0.00
+- Schedule 3 — selected lines, line 2 (Credit for child and dependent care expenses from Form 2441, line 11. Attach Form 2441): $0.00
+- Schedule 3 — selected lines, line 3 (Education credits from Form 8863, line 19): $0.00
+- Schedule 3 — selected lines, line 4 (Retirement savings contributions credit. Attach Form 8880): $0.00
+- Schedule 3 — selected lines, line 5a (Residential clean energy credit from Form 5695, line 15): $0.00
+- Schedule 3 — selected lines, line 5b (Energy efficient home improvement credit from Form 5695, line 32): $0.00
+- a record the filer supplies: Did you (or, on a joint return, your spouse) receive any nontaxable combat pay in 2025 (it is generally shown in Form W-2, box 12, code Q)?: no
+- a record the filer supplies: Were you (or, on a joint return, your spouse) a bona fide resident of Puerto Rico in 2025?: no
+
+Entries of the keyed collections the document totals (each entry with the fields it reads):
+- dependent[dep_a]: One person listed = 1; Qualifying child for the child tax credit (Step 3) = no; Child tax credit amount for this person before limits ($2,200 for a qualifying child, else 0) = $0.00; One person listed = 1; Dependent for the credit for other dependents (Steps 3 and 5) = yes; Credit for other dependents amount for this person before limits ($500 for an other dependent, else 0) = $500.00; Additional child tax credit ceiling for this person ($1,700 for a qualifying child, else 0) = $0.00
+- dependent[dep_b]: One person listed = 1; Qualifying child for the child tax credit (Step 3) = no; Child tax credit amount for this person before limits ($2,200 for a qualifying child, else 0) = $0.00; One person listed = 1; Dependent for the credit for other dependents (Steps 3 and 5) = yes; Credit for other dependents amount for this person before limits ($500 for an other dependent, else 0) = $500.00; Additional child tax credit ceiling for this person ($1,700 for a qualifying child, else 0) = $0.00
+- dependent[dep_c]: One person listed = 1; Qualifying child for the child tax credit (Step 3) = yes; Child tax credit amount for this person before limits ($2,200 for a qualifying child, else 0) = $2,200.00; One person listed = 1; Dependent for the credit for other dependents (Steps 3 and 5) = no; Credit for other dependents amount for this person before limits ($500 for an other dependent, else 0) = $0.00; Additional child tax credit ceiling for this person ($1,700 for a qualifying child, else 0) = $1,700.00
+- person[taxpayer]: This person's Medicaid waiver payments on Schedule 1 line 8s not chosen as earned income = $0.00; Total w2.box4 for this person = $2,448.00
+
+# Lines to fill
+
+Work these lines of the document in order. Each is named by its printed number as it appears in the
+IRS text (where two lines share a number, followed by a name in parentheses: answer with the whole
+handle, exactly as given), with its value type: a money line takes a dollar amount; a Bool line takes yes or no; a
+Count line takes a whole number. A line the instructions tell you to skip, or that is blank, is
+written as blank.
+
+Only printed IRS output lines are requested. Work any intermediate steps you need from the source, but do not report unrequested implementation helpers.
+
+- line 1: Enter the amount from line 11a of your Form 1040, 1040-SR, or 1040-NR [value type: Dollars]
+- line 2a: Enter income from Puerto Rico that you excluded [value type: NonNegDollars]
+- line 2b: Enter the amounts from lines 45 and 50 of your Form 2555 [value type: NonNegDollars]
+- line 2c: Enter the amount from line 15 of your Form 4563 [value type: NonNegDollars]
+- line 2d: Add lines 2a through 2c [value type: NonNegDollars]
+- line 3: Add lines 1 and 2d [value type: Dollars]
+- line 4: Number of qualifying children under age 17 with the required social security number [value type: Count]
+- line 5: Multiply line 4 by $2,200 [value type: NonNegDollars]
+- line 6: Number of other dependents, including any qualifying children who are not under age 17 or who do not have the required social security number [value type: Count]
+- line 7: Multiply line 6 by $500 [value type: NonNegDollars]
+- line 8: Add lines 5 and 7 [value type: NonNegDollars]
+- line 9: Enter the amount shown below for your filing status. Married filing jointly—$400,000; all other filing statuses—$200,000 [value type: NonNegDollars]
+- line 10: Subtract line 9 from line 3. If zero or less, enter -0-. If more than zero and not a multiple of $1,000, enter the next multiple of $1,000 [value type: NonNegDollars]
+- line 11: Multiply line 10 by 5% (0.05) [value type: NonNegDollars]
+- line 12: Is the amount on line 8 more than the amount on line 11? No. Stop here; you cannot take the credits. Yes. Subtract line 11 from line 8 [value type: NonNegDollars]
+- line (CLW A 1): Credit Limit Worksheet A, line 1. Enter the amount from line 18 of your Form 1040 [value type: Dollars]
+- line (CLW A 2): Credit Limit Worksheet A, line 2. Schedule 3 lines 1, 2, 3, 4, 5b, 6d, 6f, 6l and 6m; in this tool lines 1, 2, 3, 4 and 5b, the other credits being refused [value type: Dollars]
+- line (CLW A 3): Credit Limit Worksheet A, line 3. Subtract line 2 from line 1 [value type: Dollars]
+- line (CLW A 4): Credit Limit Worksheet A, line 4. If you are not completing Credit Limit Worksheet B, enter -0-; otherwise, enter the amount from Credit Limit Worksheet B [value type: NonNegDollars]
+- line (CLW A 5): Credit Limit Worksheet A, line 5. Subtract line 4 from line 3. Enter here and on Schedule 8812, line 13 [value type: Dollars]
+- line 13: Enter the amount from Credit Limit Worksheet A [value type: Dollars]
+- line 14: Enter the smaller of line 12 or line 13. This is your child tax credit and credit for other dependents [value type: Dollars]
+- line 16a: Subtract line 14 from line 12. If zero, stop here; you cannot take the additional child tax credit [value type: NonNegDollars]
+- line 16b: Number of qualifying children under age 17 with the required social security number x $1,700. If zero, stop here [value type: NonNegDollars]
+- line 17: Enter the smaller of line 16a or line 16b [value type: NonNegDollars]
+- line 18a: Earned income (see instructions) [value type: Dollars]
+- line 18b: Nontaxable combat pay (see instructions) [value type: NonNegDollars]
+- line 19: Is the amount on line 18a more than $2,500? No. Leave line 19 blank and enter -0- on line 20. Yes. Subtract $2,500 from the amount on line 18a [value type: NonNegDollars]
+- line 20: Multiply the amount on line 19 by 15% (0.15) and enter the result [value type: NonNegDollars]
+- line 27: This is your additional child tax credit. Enter this amount on Form 1040, line 28 [value type: NonNegDollars]
+
+# Output
+
+Return ONLY a YAML document of the form
+
+lines:
+  - printed: "<printed>"
+    value: "<dollars.cents, or yes/no, or a whole number, or blank>"
+    work: "<one short line showing the arithmetic or the rule applied>"
+
+No prose before or after the YAML.
+
+# IRS text (archived snapshots; page markers show document, revision and page)
+
+===== f1040s8812 (2025; created 2025-07-30) page 1 of 2, as laid out =====
+SCHEDULE 8812                                       Credits for Qualifying Children                                                    OMB No. 1545-0074
+(Form 1040)                                            and Other Dependents
+                                                       Attach to Form 1040, 1040-SR, or 1040-NR.
+                                                                                                                                        2025
+Department of the Treasury                                                                                                             Attachment
+Internal Revenue Service            Go to www.irs.gov/Schedule8812 for instructions and the latest information.                        Sequence No. 47
+Name(s) shown on return                                                                                                     Your social security number
+
+
+  Part I       Child Tax Credit and Credit for Other Dependents
+   1     Enter the amount from line 11a of your Form 1040, 1040-SR, or 1040-NR . . . . . . . . . . . .                             1
+   2a    Enter income from Puerto Rico that you excluded . . . . . . . . . . .                          2a
+     b   Enter the amounts from lines 45 and 50 of your Form 2555 . . . . . . . .                       2b
+     c   Enter the amount from line 15 of your Form 4563 . . . . . . . . . . .                          2c
+     d   Add lines 2a through 2c . . . . . . . . . . . . . . . . . . . . . . . . . . .                                            2d
+   3     Add lines 1 and 2d . . . . . . . . . . . . . . . . . . . . . . . . . . . .                                                3
+   4     Number of qualifying children under age 17 with the required social security number              4
+   5     Multiply line 4 by $2,200 . . . . . . . . . . . . . . . . . . . . . . . . . .                                             5
+   6     Number of other dependents, including any qualifying children who are not under age
+         17 or who do not have the required social security number . . . . . . . .                        6
+         Caution: Do not include yourself, your spouse, or anyone who is not a U.S. citizen, U.S. national, or U.S. resident
+         alien. Also, do not include anyone you included on line 4.
+   7     Multiply line 6 by $500 . . . . . . . . . . . . . . . . . . . . . . . . . . .                                             7
+   8     Add lines 5 and 7 . . . . . . . . . . . . . . . . . . . . . . . . . . . . .                                               8
+   9     Enter the amount shown below for your filing status.
+         • Married filing jointly—$400,000
+         • All other filing statuses—$200,000   }    . . . . . . . . . . . . . . . . . . . . . .                                   9
+ 10      Subtract line 9 from line 3.
+
+
+                                                                                                    }
+         • If zero or less, enter -0-.
+         • If more than zero and not a multiple of $1,000, enter the next multiple of $1,000. For
+         example, if the result is $425, enter $1,000; if the result is $1,025, enter $2,000, etc.       . . . . . . .            10
+ 11      Multiply line 10 by 5% (0.05) . . . . . . . . . . . . . . . . . . . . . . . . .                                          11
+ 12      Is the amount on line 8 more than the amount on line 11? . . . . . . . . . . . . . . . . .                               12
+              No. Stop here. You cannot take the child tax credit, credit for other dependents, or additional child tax credit.
+              Yes. Subtract line 11 from line 8. Enter the result.
+ 13      Enter the amount from Credit Limit Worksheet A . . . . . . . . . . . . . . . . . .                                       13
+ 14      Enter the smaller of line 12 or line 13. This is your child tax credit and credit for other dependents . . .             14
+         Enter this amount on Form 1040, 1040-SR, or 1040-NR, line 19.
+ If the amount on line 12 is more than the amount on line 14, you may be able to take the additional child tax credit on Form 1040,
+  1040-SR, or 1040-NR, line 28. Complete your Form 1040 or Form 1040-SR through line 27a (or Form 1040-NR through line 26)
+                             (also complete Schedule 3 (Form 1040), line 11) before completing Part II-A.
+For Paperwork Reduction Act Notice, see your tax return instructions.                Cat. No. 59761M          Schedule 8812 (Form 1040) 2025 Created 7/30/25
+
+
+===== f1040s8812 (2025; created 2025-07-30) page 2 of 2, as laid out =====
+Schedule 8812 (Form 1040) 2025                                                                                                                   Page 2
+Part II-A Additional Child Tax Credit for All Filers
+Caution: If you file Form 2555, you cannot claim the additional child tax credit.
+ 15    Reserved for future use . . . . . . . . . . . . . . . . . . . . . . . . . . .                                           15
+ 16a Subtract line 14 from line 12. If zero, stop here; you cannot take the additional child tax credit   . . . . .           16a
+    b Number of qualifying children under age 17 with the required social security number:                       x $1,700.
+       Enter the result. If zero, stop here; you cannot claim the additional child tax credit . . . . . . . . .               16b
+       TIP: The number of children you use for this line is the same as the number of children you used for line 4.
+ 17    Enter the smaller of line 16a or line 16b . . . . . . . . . . . . . . . . . . . . . .                                   17
+ 18a Earned income (see instructions) . . . . . . . . . . . . . . . .                              18a
+    b Nontaxable combat pay (see instructions) . . . . . .                 18b
+ 19    Is the amount on line 18a more than $2,500?
+            No. Leave line 19 blank and enter -0- on line 20.
+            Yes. Subtract $2,500 from the amount on line 18a. Enter the result       . . . .        19
+ 20    Multiply the amount on line 19 by 15% (0.15) and enter the result . . . . . . . . . . . . . .                           20
+       Next. On line 16b, is the amount $5,100 or more?
+            No. If you are a bona fide resident of Puerto Rico, go to line 21. Otherwise, skip Part II-B and enter the
+                  smaller of line 17 or line 20 on line 27.
+            Yes. If line 20 is equal to or more than line 17, skip Part II-B and enter the amount from line 17 on line 27.
+                  Otherwise, go to line 21.
+Part II-B Certain Filers Who Have Three or More Qualifying Children and Bona Fide Residents of Puerto Rico
+ 21     Withheld social security, Medicare, and Additional Medicare taxes from Form(s) W-2,
+        boxes 4 and 6. If married filing jointly, include your spouse’s amounts with yours. If
+        your employer withheld or you paid Additional Medicare Tax or tier 1 RRTA taxes, or
+        if you are a bona fide resident of Puerto Rico, see instructions . . . . . . .        21
+ 22     Enter the total of the amounts from Schedule 1 (Form 1040), line 15; Schedule 2 (Form
+        1040), line 5; Schedule 2 (Form 1040), line 6; and Schedule 2 (Form 1040), line 13 .  22
+ 23     Add lines 21 and 22 . . . . . . . . . . . . . . . . . . . .                           23
+ 24     1040 and
+
+
+                                                                                              }
+        1040-SR filers: Enter the total of the amounts from Form 1040 or 1040-SR, line 27a,
+                            and Schedule 3 (Form 1040), line 11.
+        1040-NR filers: Enter the amount from Schedule 3 (Form 1040), line 11.                24
+ 25     Subtract line 24 from line 23. If zero or less, enter -0- . . . . . . . . . . . . .               .   .   .   .   .    25
+ 26     Enter the larger of line 20 or line 25 . . . . . . . . . . . . . . . . . .                        .   .   .   .   .    26
+        Next, enter the smaller of line 17 or line 26 on line 27.
+Part II-C Additional Child Tax Credit
+ 27     This is your additional child tax credit. Enter this amount on Form 1040, 1040-SR, or 1040-NR, line 28 .          .    27
+                                                                                                                          Schedule 8812 (Form 1040) 2025
+
+
+===== i1040s8812 (2025; printed date 2026-01-23) page 1 of 9, in reading order =====
+2025
+Instructions for Schedule 8812 (Form 1040)
+Credits for Qualifying Children and Other Dependents
+Section references are to the Internal Revenue Code unless otherwise noted.
+Future Developments
+For the latest information about developments related to Schedule 8812 and its instructions, such as legislation enacted after they were published, go to IRS.gov/Schedule8812.
+What’s New
+Trump accounts and new Form 4547. Recent legislation allows parents, guardians, and other authorized individuals to elect to establish a new type of individual retirement account, called a Trump account, for the exclusive benefit of certain children. If the child was born after 2024 and before 2029, is a U.S. citizen, and meets certain other requirements, the authorized individual may also elect to receive a $1,000 pilot program contribution to the child’s Trump account. Both elections can be made on Form 4547, which can be filed at the same time as the authorized individual’s 2025 income tax return. For more information on Trump accounts, and to learn how to make these elections, see Form 4547 and its instructions.
+Social security number (SSN) required to claim the child tax credit (CTC) and additional child tax credit (ACTC). Beginning in tax year 2025, you must have a valid SSN to claim the CTC or ACTC. If you are filing a joint return, only one filer must have a valid SSN. The other filer must have either an SSN or an individual taxpayer identification number (ITIN), and it must have been issued on or before the due date of your return. For more information, see SSN Required Before the Due Date of Your Return To Claim the CTC and ACTC, later.
+CTC amount increased. The maximum amount of CTC for each qualifying child increased to $2,200.
+Reminders
+ACTC amount. The maximum amount of ACTC for each qualifying child is $1,700.
+Delayed refund for returns claiming ACTC. The IRS can’t issue refunds before mid-February 2026 for returns that properly claim ACTC. This time frame applies to the entire refund, not just the portion associated with ACTC.
+Abbreviations. The following abbreviations will be used in these instructions when appropriate. • ACTC means additional child tax credit. • ATIN means adoption taxpayer identification number. • CTC means child tax credit. • ITIN means individual taxpayer identification number. • ODC means credit for other dependents. • SSN means social security number. • TIN means taxpayer identification number. A TIN may be an ATIN, an ITIN, or an SSN. Other abbreviations may be used in these instructions and will be defined as needed.
+General Instructions
+Purpose of Form
+Use Schedule 8812 (Form 1040) to figure your child tax credit (CTC), credit for other dependents (ODC), and additional child tax credit (ACTC).
+Taxpayer Identification Number Requirements
+SSN Required Before the Due Date of Your Return To Claim the CTC and ACTC
+If you, and your spouse if filing jointly, do not have a valid SSN, you can’t claim the CTC or ACTC on either your original or an amended 2025 return. If you are filing a joint return, only one spouse is required to have a valid SSN to be eligible for the CTC or ACTC. The other spouse must have either an SSN or ITIN, and it must have been issued on or before the due date of the return.
+Valid SSN. For the CTC and ACTC, a valid SSN is one that is valid for employment and that is issued by the Social Security Administration before the due date of your 2025 return (including extensions).
+Qualifying child required to have an SSN. If you have a qualifying child who does not have a valid SSN, you can’t use the child to claim the CTC or ACTC on either your original or an amended 2025 return. See Valid SSN, earlier. If your qualifying child does not have a valid SSN, but has another type of taxpayer identification number issued on or before the due date of your 2025 return (including extensions), you may be able to claim the ODC for that child. See Credit for Other Dependents (ODC), later. Death or birth of child. If your qualifying child was born and died in 2025 and you do not have an SSN for the child, attach a copy of the child’s birth certificate, death certificate, or hospital records. The document must show the child was born alive.
+TIN Required by Due Date of Your Return To Claim the ODC
+If you, or your spouse if filing jointly, do not have an SSN or ITIN issued on or before the due date of your 2025 return (including extensions), you can’t claim the ODC on either your original or an amended 2025 return.
+If you apply for an ITIN on or before the due date of your 2025 return (including extensions) and the IRS issues you an ITIN as a result of the application, the IRS will consider your ITIN as issued on or before the due date of your return.
+Dependent required to have a TIN. If you have a dependent who does not have an SSN, ITIN, or ATIN issued on or before the due date of your 2025 return (including extensions), you can’t use that dependent to claim the ODC on either your original or an amended 2025 return.
+Instructions for Schedule 8812 (Form 1040) (2025) Catalog Number 59790P
+Jan 23, 2026
+Department of the Treasury Internal Revenue Service www.irs.gov
+
+
+===== i1040s8812 (2025; printed date 2026-01-23) page 2 of 9, in reading order =====
+If you apply for an ITIN or ATIN for the dependent on or before the due date of your 2025 return (including extensions) and the IRS issues the ITIN or ATIN as a result of the application, the IRS will consider the ITIN or ATIN as issued on or before the due date of your return.
+Improper Claims
+If you erroneously claim the CTC, ACTC, or ODC and it is later determined that your error was due to reckless or intentional disregard of the CTC, ACTC, or ODC rules, you will not be allowed to claim any of these credits for 2 years even if you are otherwise eligible to do so. If it is determined that your error was due to fraud, you will not be allowed to claim any of these credits for 10 years. You may also have to pay penalties. See How to appeal the disallowance period in the Instructions for Form 8862, Information To Claim Certain Credits After Disallowance, for more information about what to do if you disagree with our determination that you can’t claim the credit for 2 or 10 years.
+Form 8862 may be required.
+If your CTC, ACTC, or ODC for a year after 2015 was denied or reduced for any reason other than a math or clerical error, you must attach Form 8862 to your tax return to claim the CTC, ACTC, or ODC unless an exception applies. See Form 8862 and its instructions for more information, including whether an exception applies.
+Effect of Credit on Welfare Benefits
+Any refund you receive as a result of taking the ACTC can’t be counted as income when determining if you or anyone else is eligible for benefits or assistance, or how much you or anyone else can receive, under any federal program or under any state or local program financed in whole or in part with federal funds. These programs include Temporary Assistance for Needy Families (TANF), Medicaid, Supplemental Security Income (SSI), and Supplemental Nutrition Assistance Program (formerly food stamps). In addition, when determining eligibility, the refund can’t be counted as a resource for at least 12 months after you receive it. Check with your local benefits coordinator to find out if your refund will affect your benefits.
+Credits for Qualifying Children
+The CTC and ACTC are credits for individuals who claim a child as a dependent if the child meets certain conditions. To claim a child for the CTC and ACTC, the child must be your dependent, under age 17 at the end of 2025, and meet all the conditions in Steps 1 through 3 under Who Qualifies as Your Dependent in the Instructions for Form 1040.
+Example 1. Your child turned 17 on December 30, 2025, and is a citizen of the United States and claimed as a dependent on your return. You can’t use the child to claim the CTC or ACTC because the child was not under age 17 at the end of 2025.
+For each qualifying child for whom you are claiming the CTC or ACTC, you must check the “Child tax credit” box in row (7) of the Dependents section on page 1 of Form 1040 or 1040-SR (row (6) on Form 1040-NR) for the child.
+Adopted child.
+An adopted child is always treated as your own child. An adopted child includes a child lawfully placed with you for legal adoption.
+If your child is age 17 or older at the end of 2025, see Credit for Other Dependents (ODC) next.
+TIP
+Credit for Other Dependents (ODC)
+The ODC is for individuals with a dependent who meets the following conditions. 1. The person is claimed as a dependent on your return. To determine if an individual is your dependent, begin with Step 1 under Who Qualifies as Your Dependent in the Instructions for Form 1040. 2. The person can’t be used by you to claim the CTC or ACTC. See Credits for Qualifying Children, earlier. 3. The person was a U.S. citizen, U.S. national, or U.S. resident alien. For more information, see Pub. 519. If the person is your adopted child, see Adopted child, later. 4. The person has an SSN, ITIN, or ATIN issued on or before the due date of your return (including extensions). See Dependent required to have a TIN, earlier.
+Example 2. Your sibling’s 10-year-old child lives in Mexico and qualifies as your dependent. The child is not a U.S. citizen, U.S. national, or U.S. resident alien. You can’t use the child to claim the ODC.
+For each dependent for whom you are claiming the ODC, you must check the “Credit for other dependents” box in row (7) of the Dependents section on page 1 of Form 1040 or 1040-SR (row (6) on Form 1040-NR) for the dependent.
+You can’t use the same child to claim the credits under Credits for Qualifying Children and the ODC.
+!
+CAUTION
+Adopted child.
+An adopted child is always treated as your own child. An adopted child includes a child lawfully placed with you for legal adoption.
+If you are a U.S. citizen or U.S. national and your adopted child lived with you all year as a member of your household in 2025, that child meets condition (3), earlier, to be a qualifying person for the ODC.
+Limits on the CTC and ODC
+The maximum credit amount of your CTC and ODC may be reduced if either (1) or (2) applies. 1. The amount on line 18 of your Form 1040, 1040-SR, or 1040-NR is less than both credits. If the amount is zero, you cannot take either credit because there is no tax to reduce. But you may be able to take the ACTC if you are claiming the CTC (you cannot take the ACTC if you are only claiming the ODC). See Part II-A Additional Child Tax Credit for All Filers, later. 2. Your modified adjusted gross income (AGI) is more than the amount shown below for your filing status. • Married filing jointly –$400,000 • All other filing statuses –$200,000
+Modified AGI.
+For purposes of the CTC and ODC, your modified AGI is the amount on line 3 of Schedule 8812.
+Specific Instructions
+Part I — Child Tax Credit and Credit for Other Dependents
+Line 4
+Add the number of “Child tax credit” boxes checked in row (7) of the Dependents section on Form 1040 or 1040-SR (row (6) on Form 1040-NR) and enter the result on line 4.
+2
+
+
+===== i1040s8812 (2025; printed date 2026-01-23) page 3 of 9, in reading order =====
+You can’t check both the child tax credit box and the credit for other dependents box for the same person.
+!
+CAUTION
+Line 6
+Add the number of “Credit for other dependents” boxes checked in row (7) of the Dependents section on Form 1040 or 1040-SR (row (6) on Form 1040-NR) and enter the result on line 6.
+You can’t check both the child tax credit box and the credit for other dependents box for the same person.
+!
+CAUTION
+Line 13
+Enter the amount from Credit Limit Worksheet A.
+When completing Credit Limit Worksheet A, you may be instructed to complete Credit Limit Worksheet B if you meet certain conditions. Complete Credit Limit Worksheet B only if you meet all of the following. 1. You are claiming one or more of the following credits. a. Mortgage interest credit, Form 8396. b. Adoption credit, Form 8839. c. Residential clean energy credit, Form 5695, Part I. d. District of Columbia first-time homebuyer credit, Form 8859. 2. You are not filing Form 2555. 3. Line 4 of Schedule 8812 is more than zero.
+Part II-A—Additional Child Tax Credit for All Filers
+If the amount on line 12 is more than line 14, you may be
+able to take the additional child tax credit. Complete your
+TIP
+Form 1040, or Form 1040-SR through line 27a (or Form 1040-NR through line 26). Also, complete Schedule 3, (Form 1040) line 11, before completing Part II-A.
+If you file Form 2555, you cannot claim the additional child tax credit.
+!
+CAUTION
+Bona Fide Residents of Puerto Rico
+If you were a bona fide resident of Puerto Rico, you may be eligible to claim the ACTC if you had at least one qualifying child. You can claim the ACTC in Part II of Form 1040-SS, U.S. Self-Employment Tax Return (Including the Additional Child Tax Credit for Bona Fide Residents of Puerto Rico), instead of Form 1040 or 1040-SR and Schedule 8812 if you aren’t required to file Form 1040 or 1040-SR.
+To determine your ACTC on Schedule 8812, complete Part II-A and II-B as follows. On line 18a, include only earned income
+you reported on Form 1040 or 1040-SR. Don’t include income earned in Puerto Rico, which you exclude from U.S. tax as a bona fide resident of Puerto Rico. On line 21, include all your withheld social security, Medicare, and Additional Medicare taxes, including those taxes withheld by Puerto Rican employers that are shown on Puerto Rico Form(s) 499R-2/W-2PR.
+Generally, you were a bona fide resident of Puerto Rico if, during 2025, you: • Met the presence test, • Did not have a tax home outside of Puerto Rico, and • Did not have a closer connection to the United States or to a foreign country than you have to Puerto Rico.
+For more information on bona fide resident status, see Pub. 570.
+Line 15
+Line 15 has been reserved for future use
+Line 18a
+If you have net earnings from self-employment and you use either optional method to figure those net earnings, use the Earned Income Worksheet, later, to figure the amount to enter on line 18a; otherwise, all other taxpayers can use the Earned Income Chart, later, to figure the amount to enter on line 18a.
+Income excluded under a tax treaty is also excluded from the computation of earned income on line 18a.
+!
+CAUTION
+Line 18b
+Enter on line 18b the total amount of nontaxable combat pay that you (and your spouse if filing jointly) received in 2025. This amount will be reported either on line 1i of Form 1040, or 1040-SR, or should be shown in Form W-2, box 12, with code Q.
+Part II-B—Certain Filers Who Have Three or More Qualifying Children and Bona Fide Residents of Puerto Rico
+Line 21
+If you are completing Part II-B and your employer withheld or you paid Additional Medicare Tax or tier 1 RRTA tax, use the Additional Medicare Tax and RRTA Tax Worksheet, later, to figure the amount to enter on line 21.
+Withheld social security, Medicare, and Additional
+Medicare taxes should be shown on Form(s) W-2, boxes
+TIP
+4 and 6, and Puerto Rico Form(s) 499R-2/W-2PR, boxes 21 and 23.
+3
+
+
+===== i1040s8812 (2025; printed date 2026-01-23) page 4 of 9, as laid out =====
+Credit Limit Worksheet A                                                                                                                    Keep for Your Records
+    1.   Enter the amount from line 18 of your Form 1040, 1040–SR, or 1040–NR.                                          ..............              1.
+    2.   Add the following amounts (if applicable) from:
+         Schedule 3, line 1 . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .           +
+         Schedule 3, line 2 . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .           +
+         Schedule 3, line 3 . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .           +
+         Schedule 3, line 4 . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .           +
+         Schedule 3, line 5b . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .            +
+         Schedule 3, line 6d . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .            +
+         Schedule 3, line 6f . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .            +
+         Schedule 3, line 6l . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .          +
+         Schedule 3, line 6m . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .              +
+                                                                                 Enter the total.           2.
+    3.   Subtract line 2 from line 1. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .   3.
+         Complete Credit Limit Worksheet B only if you meet all the following.
+         1. You are claiming one or more of the following credits.
+              a. Mortgage interest credit, Form 8396.
+              b. Adoption credit, Form 8839.
+              c. Residential clean energy credit, Form 5695, Part I.
+              d. District of Columbia first-time homebuyer credit, Form
+              8859.
+         2. You are not filing Form 2555.
+         3. Line 4 of Schedule 8812 is more than zero.
+    4.   If you are not completing Credit Limit Worksheet B, enter -0-; otherwise, enter the amount                                                 4.
+         from Credit Limit Worksheet B. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .
+    5.   Subtract line 4 from line 3. Enter here and on Schedule 8812, line 13. . . . . . . . . . . . . . . . . . .                                 5.
+
+
+
+
+4
+
+
+===== i1040s8812 (2025; printed date 2026-01-23) page 5 of 9, as laid out =====
+Credit Limit Worksheet B                                                                                                                      Keep for Your Records
+ Before you begin:                   Complete the Earned Income Worksheet, later, in these instructions.
+                                     1040 and 1040-SR filers. Complete line 27a; Schedule 2, lines 5, 6, and 13; and Schedule 3,
+                                     line 11 of your return if they apply to you.
+                                     1040-NR filers. Complete Schedule 2, lines 5, 6, and 13; and Schedule 3, line 11 of your return if
+                                     they apply to you.
+                               Caution. Use this worksheet only if you meet each of the items discussed under line 3 of Credit Limit
+                               Worksheet A, including that you are not filing Form 2555.
+ 1.   Enter the amount from Schedule 8812, line 12 . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 1.
+ 2.   Number of qualifying children under age 17 with the required social security number: ____ ×
+                                                                                                                                                                 2.
+      $1,700. Enter the result . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .
+      TIP: The number of children you use for this line is the same as the
+      number of children you used for line 4 of Schedule 8812.
+ 3.   Enter your earned income from line 7 of the Earned Income
+      Worksheet . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 3.
+ 4.   Is the amount on line 3 more than $2,500? . . . . . . . . . . . . . . . . . . . . . . . . . 4.
+        No. Leave line 4 blank, enter -0- on line 5, and
+      go to line 6.
+        Yes. Subtract $2,500 from the amount on line 3.
+      Enter the result.
+ 5.   Multiply the amount on line 4 by 15% (0.15) and enter the result . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 5.
+ 6.   On line 2 of this worksheet, is the amount $5,100 or more?
+        No. If you are a bona fide resident of Puerto Rico and line 5 above is
+      less than line 1 above, go to line 7. Otherwise, leave lines 7 through 10
+      blank, enter -0- on line 11, and go to line 12.
+         Yes. If line 5 above is equal to or more than line 1 above, leave lines 7
+      through 10 blank, enter -0- on line 11, and go to line 12. Otherwise, go
+      to line 7.
+ 7.   *If your employer withheld or you paid Additional Medicare Tax or Tier 1
+      RRTA taxes, use the Additional Medicare Tax and RRTA Tax Worksheet
+      to figure the amount to enter; otherwise enter the following
+      amounts. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 7.
+      • Social security tax withheld from Form(s) W-2, box 4,
+            and Puerto Rico Form(s) 499R-2/W-2PR, box 21, and
+      • Medicare tax withheld from Form(s) W-2, box 6, and
+         Puerto Rico Form(s) 499R-2/W-2PR, box 23.
+ 8.   *Enter the total of any amounts from —
+      • Schedule 1, line 15;
+      • Schedule 2, line 5;                                                         . . . . . . . . . . . 8.
+      • Schedule 2, line 6; and
+      • Schedule 2, line 13.
+ 9.   Add lines 7 and 8. Enter the total . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 9.
+
+
+
+
+                                                                                                                                                                      5
+
+
+===== i1040s8812 (2025; printed date 2026-01-23) page 6 of 9, as laid out =====
+Credit Limit Worksheet B—Continued
+10.   1040 and 1040-SR filers. Enter the total of the
+      amounts from Form 1040 or 1040-SR, line 27a, and
+      Schedule 3, line 11.
+      1040-NR filers. Enter the amount from Schedule 3,
+      line 11.                                                                                . . . . . . . . . . . 10.
+11.   Subtract line 10 from line 9. If the result is zero or less, enter -0- . . . . . . . . . . . . . . . . . . . . . . . . . 11.
+12.   Enter the larger of line 5 or line 11 . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 12.
+13.   Enter the smaller of line 2 or line 12 . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 13.
+14.   Is the amount on line 13 of this worksheet more than the amount on
+      line 1?
+         No. Subtract line 13 from line 1. Enter the result.
+         Yes. Enter -0-.                                                                                                  . . . . . . . . . . . . . . 14.
+      Next, figure the amount of any of the following credits that you are
+      claiming.
+      • Mortgage interest credit, Form 8396.
+      • Adoption credit, Form 8839.
+      • Residential clean energy credit, Form 5695, Part I.
+      • District of Columbia first-time homebuyer credit, Form 8859.
+      Then, go to line 15.
+15.   Enter the total of the amounts from —
+      • Schedule 3, line 5a;
+      • Schedule 3, line 6c;
+      • Schedule 3, line 6g; and
+      • Schedule 3, line 6h.                                                                                              . . . . . . . . . . . . . . 15.
+                                                                                                                                                     Enter this amount on
+                                                                                                                                                     line 4 of Credit Limit
+                                                                                                                                                     Worksheet A.
+* If married filing jointly, include your spouse’s amounts with yours when completing lines 7 and 8.
+
+
+
+
+6
+
+
+===== i1040s8812 (2025; printed date 2026-01-23) page 7 of 9, in reading order =====
+Earned Income Chart — Line 18a
+IF you...
+have net earnings from self-employment
+are taking the EIC on Form 1040 or 1040-SR, line 27a,
+are not taking the EIC
+AND you...
+use either optional method to figure those net earnings,
+completed Worksheet B, relating to the EIC, in your Instructions for Form 1040,
+did not complete Worksheet B, relating to the EIC, in your Instructions for Form 1040,
+THEN enter on line 18a...
+the amount figured using the Earned Income Worksheet next (even if you are also taking the EIC).
+your earned income from Worksheet B (in your Instructions for Form 1040), line 4b, plus all of your nontaxable combat pay if you did not elect to include it in earned income for the EIC. If you were a member of the clergy, subtract (a) the rental value of a home or the nontaxable portion of an allowance for a home furnished to you (including payments for utilities), and (b) the value of meals and lodging provided to you, your spouse, and your dependents for your employer’s convenience.
+your earned income from Step 5 of the EIC instructions in your tax return instructions, plus all of your nontaxable combat pay if you did not elect to include it in earned income for the EIC.
+the amount figured using the Earned Income Worksheet next.
+7
+
+
+===== i1040s8812 (2025; printed date 2026-01-23) page 8 of 9, as laid out =====
+Earned Income Worksheet                                                                                                      Keep for Your Records
+Before you begin:
+   Use this worksheet only if you were sent here from Credit Limit Worksheet B, earlier, or the instructions for line
+   18a.
+   Disregard community property laws when figuring the amounts to enter on this worksheet.
+   If married filing jointly, include your spouse’s amounts with yours when completing this worksheet.
+
+
+    1.  a. Enter the amount from line 1z of Form 1040, 1040-SR, or 1040-NR . . . . . . .                                                          1a.
+        b. Enter the amount of any nontaxable combat pay received. Also enter this
+           amount on Schedule 8812, line 18b. This amount will be reported either on
+           line 1i of Form 1040 or 1040-SR, or should be shown in Form(s) W-2,
+           box 12, with code Q . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .            1b.
+           Next, if you are filing Schedule C, F, or SE, or you received a Schedule K-1
+           (Form 1065), go to line 2a. Otherwise, skip lines 2a through 2e and go to
+           line 3.
+ 2. a. Enter any statutory employee income reported on line 1 of
+           Schedule C . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .     2a.
+        b. Enter any net profit or (loss) from Schedule C, line 31, and Schedule K-1
+           (Form 1065), box 14, code A (other than farming). Reduce any
+           Schedule K-1 amounts as described in the instructions for completing
+           Schedule SE in the Partner’s Instructions for Schedule K-1. Do not include
+           on this line any statutory employee income or any other amounts exempt
+           from self-employment tax. Options and commodities dealers must add any
+           gain or subtract any loss (in the normal course of dealing in or trading
+           section 1256 contracts) from section 1256 contracts or related
+           property . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 2b.
+        c. Enter any net farm profit or (loss) from Schedule F, line 34, and from farm
+           partnerships, Schedule K-1 (Form 1065), box 14, code A*. Reduce any
+           Schedule K-1 amounts as described in the instructions for completing
+           Schedule SE in the Partner’s Instructions for Schedule K-1. Do not include
+           on this line any amounts exempt from self-employment tax . . . . . . . . . . . . . . . 2c.
+        d. If you used the farm optional method to figure net earnings from
+           self-employment, enter the amount from Schedule SE, line 15. Otherwise,
+           skip this line and enter on line 2e the amount from line 2c . . . . . . . . . . . . . . . . 2d.
+        e. If line 2c is a profit, enter the smaller of line 2c or line 2d. If line 2c is a
+           (loss), enter the (loss) from line 2c . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .                      2e.
+ 3. Combine lines 1a, 1b, 2a, 2b, and 2e. If zero or less, stop. Do not complete the
+     rest of this worksheet. Instead, enter -0- on line 3 of Credit Limit Worksheet B or
+     line 18a of Schedule 8812, whichever applies . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .                                 3.
+ 4. Enter the Medicaid waiver payment amounts excluded from income on
+     Schedule 1 (Form 1040), line 8s, unless you choose to include these amounts in
+     earned income. See the instructions for Schedule 1, line 8s. If you and your
+     spouse both received Medicaid waiver payments during the year, you and your
+     spouse can make different choices about including the full amount of your
+     payments in earned income. Enter only the amount of the Medicaid waiver
+     payments that you or your spouse, if filing a joint return, do not want to include in
+     earned income. To include all nontaxable Medicaid waiver payment amounts in
+     earned income, enter -0- . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 4.
+ 5. Enter the amount from Schedule 1 (Form 1040), line 15 . . . . . . . . . . . . . . . . . . . . . . . 5.
+ 6. Add lines 4 and 5 . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .     6.
+ 7. Subtract line 6 from line 3 . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .           7.
+           • If you were sent here from Credit Limit Worksheet B, enter this amount
+           on line 3 of that worksheet.
+           • If you were sent here from the instructions for line 18a, enter this amount
+           on line 18a of Schedule 8812.
+*If you have any Schedule K-1 amounts and you are not required to file Schedule SE, complete the
+appropriate line(s) of Schedule SE. Put your name and social security number on Schedule SE and
+attach it to your return.
+
+
+
+
+8
+
+
+===== i1040s8812 (2025; printed date 2026-01-23) page 9 of 9, as laid out =====
+Additional Medicare Tax and RRTA Tax Worksheet                                                                                                                    Keep for Your Records
+ If your employer withheld or you paid Additional Medicare Tax or Tier 1 RRTA taxes, use this worksheet to figure the amount to enter on line 21 of Schedule 8812 and
+line 7 of Credit Limit Worksheet B.
+
+Social security tax, Medicare tax, and Additional Medicare Tax on Wages.
+   1. Enter the social security tax withheld (Form(s) W-2, box 4, and Puerto Rico Form(s) 499R-2/W-2PR, box 21) . . . . . . . . . . . . . . . 1.
+
+   2. Enter the Medicare tax withheld (Form(s) W-2, box 6, and Puerto Rico Form(s) 499R-2/W-2PR, box 23). These boxes include any
+      Additional Medicare Tax withheld . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 2.
+   3. Enter any amount from Form 8959, line 7 . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 3.
+
+   4. Add lines 1, 2, and 3         . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 4.
+
+   5. Enter the Additional Medicare Tax withheld (Form 8959, line 22)                      . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 5.
+
+   6. Subtract line 5 from line 4 . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 6.
+
+Additional Medicare Tax on Self-Employment Income.
+
+   7. Enter one-half of the Additional Medicare Tax, if any, on self-employment income (one-half of Form 8959, line 13) . . . . . . . . . . . . 7.
+
+Tier 1 RRTA taxes as an employee of a railroad (enter amounts on lines 8, 9, 10, and 11) or employee representative (enter amounts on lines 12, 13, 14, and 15).
+Do not include amounts in Form W-2, box 14, that are identified as Additional Medicare Tax or Tier 2 tax. Do not include amounts shown on Form CT-2 on line 3 for
+Additional Medicare Tax or line 4 for Tier 2 tax.
+
+   8. Enter the Tier 1 tax (Form(s) W-2, box 14) . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 8.
+
+   9. Enter the Medicare tax (Form(s) W-2, box 14) . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 9.
+
+  10. Enter the Additional Medicare Tax, if any, on RRTA compensation as an employee (Form 8959, line 17). Do not use the same
+      amount from Form 8959, line 17, for both this line 10 and line 14 . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 10.
+  11. Add lines 8, 9, and 10          . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 11.
+
+  12. Enter one-half of Tier 1 tax (one-half of Forms CT-2, line 1, for all 4 quarters of 2025) . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 12.
+
+  13. Enter one-half of Tier 1 Medicare tax (one-half of Forms CT-2, line 2, for all 4 quarters of 2025) . . . . . . . . . . . . . . . . . . . . . . . . 13.
+
+  14. Enter one-half of the Additional Medicare Tax, if any, on RRTA compensation as an employee representative (one-half of Form
+      8959, line 17). Do not use the same amount from Form 8959, line 17, for both this line 14 and line 10 . . . . . . . . . . . . . . . . . . . . 14.
+  15. Add lines 12, 13, and 14 . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 15.
+
+Line 21 Amount.
+  16. Add lines 6, 7, 11, and 15. Enter here and on line 21 of Schedule 8812 and, if applicable, line 7 of Credit Limit Worksheet
+      B . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 16.
+
+
+
+
+                                                                                                                                                                                          9
+
+
+===== f1040sse (2025; created 2025-05-07) page 1 of 2, as laid out =====
+SCHEDULE SE                                                                                                                                OMB No. 1545-0074
+(Form 1040)                                                 Self-Employment Tax
+Department of the Treasury                     Attach to Form 1040, 1040-SR, 1040-SS, or 1040-NR.
+                                                                                                                                            2025
+                                                                                                                                           Attachment
+Internal Revenue Service              Go to www.irs.gov/ScheduleSE for instructions and the latest information.                            Sequence No. 17
+Name of person with self-employment income (as shown on Form 1040, 1040-SR, 1040-SS, or 1040-NR)   Social security number of person
+                                                                                                   with self-employment income
+ Part I        Self-Employment Tax
+Note: If your only income subject to self-employment tax is church employee income, see instructions for how to report your income
+and the definition of church employee income.
+A       If you are a minister, member of a religious order, or Christian Science practitioner and you filed Form 4361, but you had
+        $400 or more of other net earnings from self-employment, check here and continue with Part I . . . . . . . . .
+Skip lines 1a and 1b if you use the farm optional method in Part II. See instructions.
+  1a Net farm profit or (loss) from Schedule F, line 34, and farm partnerships, Schedule K-1 (Form 1065),
+        box 14, code A . . . . . . . . . . . . . . . . . . . . . . . . . . . . .                                      1a
+    b If you received social security retirement or disability benefits, enter the amount of Conservation Reserve
+        Program payments included on Schedule F, line 4b, or listed on Schedule K-1 (Form 1065), box 20, code AQ 1b (              )
+Skip line 2 if you use the nonfarm optional method in Part II. See instructions.
+  2     Net profit or (loss) from Schedule C, line 31; and Schedule K-1 (Form 1065), box 14, code A (other than
+        farming). See instructions for other income to report or if you are a minister or member of a religious order  2
+  3     Combine lines 1a, 1b, and 2 . . . . . . . . . . . . . . . . . . . . . . . . .                                  3
+  4a If line 3 is more than zero, multiply line 3 by 92.35% (0.9235). Otherwise, enter amount from line 3 .           4a
+        Note: If line 4a is less than $400 due to Conservation Reserve Program payments on line 1b, see instructions.
+    b If you elect one or both of the optional methods, enter the total of lines 15 and 17 here . . . . .             4b
+    c Combine lines 4a and 4b. If less than $400, stop; you don’t owe self-employment tax. Exception: If
+        less than $400 and you had church employee income, enter -0- and continue . . . . . . . .                     4c
+  5a Enter your church employee income from Form W-2. See instructions for
+        definition of church employee income . . . . . . . . . . . . .                         5a
+    b Multiply line 5a by 92.35% (0.9235). If less than $100, enter -0- . . . . . . . . . . . . .                     5b
+  6     Add lines 4c and 5b . . . . . . . . . . . . . . . . . . . . . . . . . . .                                      6
+  7     Maximum amount of combined wages and self-employment earnings subject to social security tax or
+        the 6.2% portion of the 7.65% railroad retirement (tier 1) tax for 2025 . . . . . . . . . . .                  7   $176,100
+  8a  Total social security wages and tips (total of boxes 3 and 7 on Form(s) W-2)
+      and railroad retirement (tier 1) compensation. If $176,100 or more, skip lines
+      8b through 10, and go to line 11 . . . . . . . . . . . . . . .                         8a
+    b Unreported tips subject to social security tax from Form 4137, line 10 . . .           8b
+    c Wages subject to social security tax from Form 8919, line 10 . . . . . .               8c
+    d Add lines 8a, 8b, and 8c . . . . . . . . . . . . . . . . . . . . . . . . . .                                                    8d
+  9   Subtract line 8d from line 7. If zero or less, enter -0- here and on line 10 and go to line 11 . . . .                           9
+ 10   Multiply the smaller of line 6 or line 9 by 12.4% (0.124) . . . . . . . . . . . . . . . .                                       10
+ 11   Multiply line 6 by 2.9% (0.029) . . . . . . . . . . . . . . . . . . . . . . . .                                                 11
+ 12   Self-employment tax. Add lines 10 and 11. Enter here and on Schedule 2 (Form 1040), line 4, or
+      Form 1040-SS, Part I, line 3 . . . . . . . . . . . . . . . . . . . . . . . .                                                    12
+ 13   Deduction for one-half of self-employment tax.
+      Multiply line 12 by 50% (0.50). Enter here and on Schedule 1 (Form 1040),
+      line 15 . . . . . . . . . . . . . . . . . . . . . . . .                                13
+For Paperwork Reduction Act Notice, see your tax return instructions.                     Cat. No. 11358Z          Schedule SE (Form 1040) 2025 Created 5/7/25
+
+
+===== f1040sse (2025; created 2025-05-07) page 2 of 2, as laid out =====
+Schedule SE (Form 1040) 2025                                                                                                                            Page 2
+    Part II   Optional Methods To Figure Net Earnings (see instructions)
+Farm Optional Method. You may use this method only if (a) your gross farm income1 wasn’t more than
+$10,860, or (b) your net farm profits2 were less than $7,840.
+ 14   Maximum income for optional methods . . . . . . . . . . . . . . . . . . . . .                                               14              $7,240
+ 15   Enter the smaller of: two-thirds (2/3) of gross farm income1 (not less than zero) or $7,240. Also, include
+      this amount on line 4b above . . . . . . . . . . . . . . . . . . . . . . . .                                                15
+Nonfarm Optional Method. You may use this method only if (a) your net nonfarm profits3 were less than $7,840
+and also less than 72.189% of your gross nonfarm income,4 and (b) you had net earnings from self-employment
+of at least $400 in 2 of the prior 3 years. Caution: You may use this method no more than five times.
+ 16     Subtract line 15 from line 14 . . . . . . . . . . . . . . . . . . . . . . . . .                                           16
+ 17     Enter the smaller of: two-thirds (2/3) of gross nonfarm income4 (not less than zero) or the amount on
+        line 16. Also, include this amount on line 4b above . . . . . . . . . . . . . . . . .                                     17
+1                                                                                   3
+  From Sch. F, line 9; and Sch. K-1 (Form 1065), box 14, code B.                      From Sch. C, line 31; and Sch. K-1 (Form 1065), box 14, code A.
+2                                                                                   4
+  From Sch. F, line 34; and Sch. K-1 (Form 1065), box 14, code A—minus the amount     From Sch. C, line 7; and Sch. K-1 (Form 1065), box 14, code C.
+  you would have entered on line 1b had you not used the optional method.
+                                                                                                                               Schedule SE (Form 1040) 2025
+
+
+===== i1040gi (2025; printed date 2026-02-25) page 17 of 126, in reading order =====
+Who Qualifies as Your Dependent
+Dependents, Qualifying Child for Child Tax Credit, and Credit for Other Dependents
+Follow the steps in the following flowchart to find out if a person qualifies as your dependent and to find out if your dependent qualifies you to take the child tax credit or the credit for other dependents. If you have more than four dependents, check the box under Dependents on page 1 of Form 1040 or 1040-SR and include a statement showing the information requested in the Dependents section.
+The dependents you claim are those you list by name and SSN in the Dependents section on Form 1040 or 1040-SR.
+TIP
+Before you begin. See the definition of Social security number, later. If you want to claim the child tax credit, you must have a valid SSN, which means it must be valid for employment and issued before the due date of your return (including extensions). If you are filing a joint return, only one spouse is required to have a valid SSN to be eligible for the CTC and ACTC. The other spouse must have either an SSN or ITIN, and it must have been issued on or before the due date of the return (including extensions). If you want to claim the credit for other dependents, you, and your spouse if filing jointly, must have either an SSN or ITIN issued on or before the due date of your 2025 return (including extensions).
+Do You Have a Qualifying Child?
+Step 1
+A qualifying child is your...
+Son, daughter, stepchild, foster child, brother, sister, stepbrother, stepsister, half brother, half sister, or a descendant of any of them (for example, your grandchild, niece, or nephew)
+AND
+was ...
+Under age 19 at the end of 2025 and younger than you (or your spouse if filing jointly)
+or
+Under age 24 at the end of 2025, a full-time student (defined later), and younger than you (or your spouse if filing jointly). If the child is a full-time student, check the “Full-time student” box on row (6) of the Dependents section on page 1 of Form 1040 or 1040-SR
+or Any age and permanently and totally disabled (defined later). If the child is permanently and totally disabled, check the “Permanently and totally disabled” box on row (6) of the Dependents section on page 1 of Form 1040 or 1040-SR.
+AND
+Who didn't provide over half of their own support for 2025 (see Pub. 501)
+AND
+Who isn't filing a joint return for 2025 or is filing a joint return for 2025 only to claim a refund of withheld income tax or estimated tax paid (see Pub. 501 for details and examples)
+AND
+Who lived with you for more than half of 2025. If the child didn’t live with you for the required time, see Exception to time lived with you, later. If the child lived with you for more than half of 2025, check the “Yes” box (box (a)) on row (5) of the Dependents section on page 1 of Form 1040 or 1040-SR.
+If the child meets the conditions to be a qualifying child of any other person (other than your spouse if filing jointly) for 2025, see Qualifying child of more than one person, later.
+!
+CAUTION
+1. Do you have a child who meets the conditions to be your qualifying child? Yes. Go to Step 2. No. Go to Step 4.
+17
+Need more information or forms? Visit IRS.gov.
+
+
+===== i1040gi (2025; printed date 2026-02-25) page 18 of 126, in reading order =====
+Is Your Qualifying Child Your Dependent?
+Step 2
+1. Was the child a U.S. citizen, U.S. national, U.S. resident alien, or a resident of Canada or Mexico? (See Pub. 519 for the definition of a U.S. national or U.S. resident alien. If the child was adopted, see Exception to citizen test, later.) Yes. Continue No. STOP
+䊲
+You can’t claim this child as a dependent.
+2. Was the child married? Yes. See Married person, later.
+No. Continue
+䊲
+3. Are you filing a joint return for 2025? Yes. You can claim this No. Continue child as a dependent. 䊲 Complete rows (1) through (4), (5)(a), and (6) of the Dependents section on page 1 of Form 1040 or 1040-SR for this child. Then, go to Step 3.
+4. Could you be claimed as a dependent on someone else’s 2025 tax return? (If the person who could claim you on their 2025 tax return is not required to file, and isn’t filing a 2025 tax return or is filing a 2025 return only to claim a refund of withheld income tax or estimated tax paid, check “No.”) No. You can claim this Yes. STOP child as a dependent. You can't claim any Complete rows (1) dependents. Complete through (4), (5)(a), and the rest of Form 1040 or (6) of the Dependents 1040-SR and any section on page 1 of applicable schedules. Form 1040 or 1040-SR for this child. Then, go to Step 3.
+Does Your Qualifying Child Qualify You for the Child Tax Credit or Credit for Other Dependents?
+Step 3
+1. Did the child have an SSN, ITIN, or adoption taxpayer identification number (ATIN) issued on or before the due date of your return (including extensions)? (Answer “Yes” if you are applying for an ITIN or ATIN for the child on or before the due date of your return (including extensions).) Yes. Continue No. STOP
+䊲
+You can’t claim the child tax credit or the credit for other dependents for this child.
+2. Was the child a U.S. citizen, U.S. national, or U.S. resident alien? (See Pub. 519 for the definition of a U.S. national or U.S. resident alien. If the child was adopted, see Exception to citizen test, later.) Yes. Continue No. STOP
+䊲
+You can’t claim the child tax credit or the credit for other dependents for this child.
+3. Was the child under age 17 at the end of 2025? Yes. Continue No. You can claim the credit for other 䊲 dependents for this child. Check the “Credit for other dependents” box on row (7) of the Dependents section on page 1 of Form 1040 or 1040-SR for this person.
+4. Did you, or your spouse if filing a joint return, and this child have SSNs valid for employment and issued before the due date of your 2025 return (including extensions)? (See Social Security Number, later.) Yes. You can claim the No. Go to Step 5. child tax credit for this person. Check the “Child tax credit” box on row (7) of the Dependents section on page 1 of Form 1040 or 1040-SR for this person.
+18
+Need more information or forms? Visit IRS.gov.
+
+
+===== i1040gi (2025; printed date 2026-02-25) page 19 of 126, in reading order =====
+Is Your Qualifying Relative Your Dependent?
+Step 4
+A qualifying relative is your...
+Son, daughter, stepchild, foster child, or a descendant of any of them (for example, your grandchild)
+or
+Brother, sister, half brother, half sister, or a son or daughter of any of them (for example, your niece or nephew)
+or
+Father, mother, or an ancestor or sibling of either of them (for example, your grandmother, grandfather, aunt, or uncle)
+or
+Stepbrother, stepsister, stepfather, stepmother, son-in-law, daughter-in-law, father-in-law, mother-in-law, brother-in-law, or sister-in-law
+or
+Any other person (other than your spouse) who lived with you all year as a member of your household if your relationship didn’t violate local law. If the person didn’t live with you for the required time, see Exception to time lived with you, later.
+AND
+Who wasn’t a qualifying child (see Step 1) of any taxpayer for 2025. For this purpose, a person isn’t a taxpayer if the person isn’t required to file a U.S. income tax return and either doesn’t file such a return or files only to get a refund of withheld income tax or estimated tax paid. See Pub. 501 for details and examples.
+AND
+Who had gross income of less than $5,200 in 2025. If the person was permanently and totally disabled, see Exception to gross income test, later.
+AND
+For whom you provided over half of the person’s support in 2025. But see Children of divorced or separated parents, Multiple support agreements, and Kidnapped child, later.
+1. Does any person meet the conditions to be your qualifying relative? Yes. Continue No. STOP
+䊲
+2. Was your qualifying relative a U.S. citizen, U.S. national, U.S. resident alien, or a resident of Canada or Mexico? (See Pub. 519 for the definition of a U.S. national or U.S. resident alien. If your qualifying relative was adopted, see Exception to citizen test, later.) Yes. Continue No. STOP
+䊲
+You can’t claim this person as a dependent.
+3. Was your qualifying relative married? Yes. See Married No. Continue person, later. 䊲
+4. Are you filing a joint return for 2025? Yes. You can claim No. Continue this person as a 䊲 dependent. Complete rows (1) through (4), (5) (a), and (6) of the Dependents section on page 1 of Form 1040 or 1040-SR. Then, go to Step 5.
+5. Could you be claimed as a dependent on someone else’s 2025 tax return? (If the person who could claim you on their 2025 tax return is not required to file, and isn’t filing a 2025 tax return or is filing a 2025 return only to claim a refund of withheld income tax or estimated tax paid, check “No.”) No. You can claim this Yes. STOP person as a dependent. You can’t claim any Complete rows (1) dependents. Complete through (4), (5)(a), and the rest of Form 1040 or (6) of the Dependents 1040-SR and any section on page 1 of applicable schedules. Form 1040 or 1040-SR. Then, go to Step 5.
+Does Your Qualifying Relative Qualify You for the Credit for Other Dependents?
+Step 5
+1. Did you, and your spouse if filing a joint return, have either an SSN or ITIN issued on or before the due date of your 2025 return (including extensions)? (Answer “Yes” if you are applying for an ITIN on or before the return due date (including extensions).) Yes. Continue No. STOP
+䊲
+You can’t claim the credit for other dependents.
+2. Did your qualifying relative have an SSN, ITIN, or ATIN issued on or before the due date of your 2025 return (including extensions)? (Answer “Yes” if you are applying for an ITIN or ATIN for the qualifying relative on or before the return due date (including extensions).) Yes. Continue No. STOP
+䊲
+You can’t claim the credit for other dependents for this qualifying relative.
+3. Was your qualifying relative a U.S. citizen, U.S. national, or U.S. resident alien? (See Pub. 519 for the definition of a
+19
+Need more information or forms? Visit IRS.gov.
+

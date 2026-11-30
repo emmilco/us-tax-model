@@ -1,0 +1,20 @@
+```yaml
+lines:
+  - id: s1.h_zero_8r
+    printed: "(helper)"
+    label: "Zero (no scholarship or fellowship grant received)"
+    type: NonNegDollars
+    expr: {op: param, ref: ss.zero}
+  - id: s1.line8r
+    printed: "8r"
+    label: "Scholarship and fellowship grants not reported on Form W-2"
+    type: NonNegDollars
+    expr:
+      op: choose
+      alternatives:
+        - guard: {op: test, eq: [s1.scholarship_any, {const: true}]}
+          then: s1.scholarship_taxable
+        - guard: {op: test, eq: [s1.scholarship_any, {const: false}]}
+          then: s1.h_zero_8r
+    note: "The instructions say to enter grants not reported on Form W-2 and, for a degree candidate, only the amounts used for expenses other than tuition and course-related expenses (room, board, travel). Pub. 525 adds the part that is payment for required services, except under the listed programs. The supplied input s1.scholarship_taxable already applies these rules, so line 8r takes it when a grant was received and zero otherwise. A zero-valued NonNegDollars year parameter (ss.zero) is used for the zero branch because no local zero parameter is catalogued."
+```

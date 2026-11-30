@@ -1,0 +1,391 @@
+You are checking whether a program's plain-English restatement of each printed line of an IRS form
+or worksheet says what the IRS text says. Work ONLY from the IRS text provided below. Do not rely on
+memory of the tax law or of any software; if the text does not say it, it is not evidence.
+
+# The form
+
+Form id: royalty
+Title: Schedule E, Part I — one royalty property
+Tax year: 2025
+
+# Restated lines
+
+Each line as the program restates it, with its value type and any refusal rule (a case the program
+declines to compute, naming the form the filer must use instead). Amounts are dollars; a "line N" is
+a line of this form unless another form's id precedes it. A value in quotes after the word helper is
+one of the program's intermediate values; helpers are not printed on the IRS form. Where a line to
+judge is itself a helper (keyed h1, h2, ...), its label states what the program means it to be and
+the restatement is how it is computed; judge both against the text. Other helpers are defined in
+the glossary. "Input" means the filer supplies the amount from the named record.
+
+- printed "4" (NonNegDollars): Input — Royalties from it in 2025 before any taxes the payer withheld (Form 1099-MISC box 2), your share
+- printed "10" (NonNegDollars): Choose — [helper "Any expenses for this royalty" = true → helper "Legal and other professional fees paid in 2025"] [helper "Any expenses for this royalty" = false → helper "Zero"]
+- printed "16" (NonNegDollars): Choose — [helper "Any expenses for this royalty" = true → helper "Taxes paid in 2025"] [helper "Any expenses for this royalty" = false → helper "Zero"]
+- printed "19" (NonNegDollars): Choose — [helper "Any expenses for this royalty" = true → helper "Other paid in 2025"] [helper "Any expenses for this royalty" = false → helper "Zero"]
+- printed "20" (NonNegDollars): Add line 10, line 16, and line 19.
+- printed "21" (Dollars): Subtract line 20 from line 4.
+    refusal: when royalty.business is true, cannot complete Schedule C (royalties from your own trade or business). Royalties from your own business or services (as a self-employed writer, artist, inventor or other creator, or name, image and likeness income from sponsorships or services), or from a working interest, are reported on Schedule C; this tool does not prepare them on Schedule E.
+    refusal: when royalty.depletion is true, cannot complete Schedule E, line 18 (depletion). Depletion is outside this tool.
+    refusal: when royalty.capital is true, cannot complete Form 4797 or Schedule D (patent transfer, or coal or iron ore). Royalties that may be treated as the sale of a capital asset (from a patent you transferred, or coal or iron ore you disposed of) are outside this tool.
+    refusal: when royalty.vehicle is true, cannot complete Schedule E, line 6 (auto and travel). Car, truck and travel costs of a royalty are outside this tool.
+    refusal: when royalty.depreciation is true, cannot complete Schedule E, line 18 (depreciation). Depreciation or amortization for a royalty is outside this tool.
+
+# Glossary of helper values and gates
+
+A gate named in a refusal ("when X is true") is listed by its id with its label and restatement.
+Within a glossary entry, an unqualified line name belongs to the form named on that entry.
+
+- royalty.expenses_any "Any expenses for this royalty" (Bool): Input — Did you pay costs for it, or were any taken out of your payments (such as fees, severance or production taxes, or production costs)?
+- royalty.amt10 "Legal and other professional fees paid in 2025" (NonNegDollars): Input — Legal and other professional fees for it, paid in 2025; zero if none
+- royalty.zero "Zero" (NonNegDollars): Enter $0 (sales.zero).
+- royalty.amt16 "Taxes paid in 2025" (NonNegDollars): Input — Taxes on it paid in 2025, such as severance or production taxes, including any the payer withheld; zero if none
+- royalty.amt19 "Other paid in 2025" (NonNegDollars): Input — Other costs of it (not depletion), paid in 2025, or taken out of your payments if the royalties you entered are before they were taken out; zero if none
+- royalty.business "Royalty from the filer's own business or services (a self-employed writer, artist, inventor or other creator, or name, image and likeness income from sponsorships or services), or from an operating (working) interest in minerals" (Bool): Input — Did it come from your own business or services (as a self-employed writer, artist, musician, inventor or other creator, or name, image and likeness income from sponsorships or services), or from an operating (working) interest in oil, gas or other minerals?
+- royalty.depletion "Depletion claimed" (Bool): Input — Do you claim depletion for it (oil, gas or minerals)?
+- royalty.capital "Payment for a transferred patent, or for coal or iron ore disposed of, that may be a sale of a capital asset" (Bool): Input — Is it a payment for a patent you transferred, or for coal or iron ore you disposed of?
+- royalty.vehicle "Car, truck or travel expenses for the royalty (line 6)" (Bool): Input — Do you have car, truck or travel costs for it?
+- royalty.depreciation "Depreciation or amortization for the royalty (line 18)" (Bool): Input — Do you depreciate or amortize anything for it, such as a copyright or patent you bought?
+
+# What to decide
+
+For each printed line, compare the restatement with what the IRS text says for that line: the line's
+own words on the form or worksheet, and any instruction text for it in the pages given. Decide:
+
+- MATCH: the restatement computes what the IRS line says, allowing for wording. A refusal or a
+  helper may narrow a line to the cases the program supports; that is still a MATCH when the
+  restatement is right within those cases and the refusal names what is excluded.
+- MISMATCH: the restatement computes something different from the IRS line: a different operand,
+  direction, rate, threshold, condition, rounding or omission that would change the value. Quote
+  the IRS words that differ.
+- UNCLEAR: the restatement cannot be judged from the IRS text given. Say what is missing.
+
+Judge every line listed above, in order, exactly once, keyed exactly as shown in quotes after
+"printed" (a printed number, or a marker qualified by a line id when rows share it) or by its helper name.
+
+# Output
+
+Return ONLY a YAML document of the form
+
+lines:
+  - key: "<printed number or helper name>"
+    status: MATCH | MISMATCH | UNCLEAR
+    reason: "<one or two sentences; for MISMATCH quote the IRS text that differs>"
+
+No prose before or after the YAML.
+
+# IRS text (archived snapshots; page markers show document, revision and page)
+
+===== i1040se (2025) page 3 of 11, in reading order =====
+corporation, estate, or trust. See Passive Activity Loss Rules, later, in the General Instructions. If the loss is from a partnership or S corporation, also see Passive activity loss rules, later, in Part II. • Excess business loss rules apply to losses from all noncorporate trades or businesses. This loss limitation is figured using Form 461 after you complete your Schedule E. Any limitation to your loss resulting from these rules will not be reflected on your Schedule E. Instead, it will be included as income on Schedule 1 (Form 1040), line 8p, and treated as a net operating loss that must be carried forward and deducted in a subsequent year. These rules also apply to losses from a partnership or S corporation.
+At-Risk Rules
+In most cases, you must complete Form 6198 to figure your loss if you have: • A loss from an activity carried on as a trade or business or for the production of income, and • Amounts in the activity for which you are not at risk.
+The at-risk rules in most cases limit the amount of loss (including loss on the disposition of assets) you can claim to the amount you could actually lose in the activity. However, the at-risk rules do not apply to losses from an activity of holding real property placed in service before 1987. They also do not apply to losses from your interest acquired before 1987 in a pass-through entity engaged in such activity. The activity of holding mineral property does not qualify for this exception.
+In most cases, you are not at risk for amounts such as the following. • Nonrecourse loans used to finance the activity, to acquire property used in the activity, or to acquire your interest in the activity that are not secured by your own property (other than property used in the activity). However, there is an exception for certain nonrecourse financing borrowed by you in connection with the activity of holding real property (other than mineral property). See Qualified nonrecourse financing, later. • Cash, property, or borrowed amounts used in the activity (or contributed to the activity, or used to acquire your interest in the activity) that are protected against loss by a guarantee, stop-loss agreement, or other similar arrangement (excluding casualty insurance and insurance against tort liability). • Amounts borrowed for use in the activity from a person who has an interest in the activity (other than as a creditor) or who is related under section 465(b)(3)(C) to a person (other than you) having such an interest.
+Qualified nonrecourse financing. Qualified nonrecourse financing is treated as an amount at risk if it is secured by real property used in an activity of holding real property subject to the at-risk rules. Qualified nonrecourse financing is financing for which no one is personally liable for repayment and is: • Borrowed by you in connection with the activity of holding real property (other than mineral property); • Not convertible from a debt obligation to an ownership interest; and • Loaned or guaranteed by any federal, state, or local government, or borrowed by you from a qualified person. Qualified person. A qualified person is a person who actively and regularly engages in the business of lending money, such as a bank or savings and loan association. A qualified person cannot be: • Related to you (unless the nonrecourse financing obtained is commercially reasonable and on substantially the same terms as loans involving unrelated persons), • The seller of the property (or a person related to the seller), or • A person who receives a fee due to your investment in real property (or a person related to that person).
+More information. For more details about the at-risk rules, see the Instructions for Form 6198 and Pub. 925.
+Passive Activity Loss Rules
+The passive activity loss rules may limit the amount of losses you can deduct. These rules apply to losses in Parts I, II, and III, and line 40 of Schedule E.
+Losses from passive activities may be subject first to the at-risk rules. Losses deductible under the at-risk rules are then subject to the passive activity loss rules.
+You can deduct losses from passive activities in most cases only to the extent of income from passive activities. An exception for certain rental real estate activities (explained later) may apply.
+Passive Activity
+A passive activity is any business activity in which you did not materially participate and any rental activity, except as explained later. If you are a limited partner, in most cases, you are not treated as having materially participated in the partnership’s activities for the year.
+The rental of a real or personal property is a rental activity under the passive activity loss rules in most cases, but exceptions do apply. If your rental of a property is not treated as a rental activity, you must determine whether or not it is a trade or business activity and, if so, whether you materially participated in the activity for the year.
+See the Instructions for Form 8582 to determine whether you materially participated in the activity and for the definition of “rental activity.”
+See Pub. 925 for special rules that apply to rentals of:
+• Substantially nondepreciable property, • Property incidental to development activities, and • Property related to activities in which you materially
+participate.
+Activities That Are Not Passive Activities
+Activities of real estate professionals. If you were a real estate professional for 2025, any rental real estate activity in which you materially participated is not a passive activity. You were a real estate professional for the year only if you met both of the following conditions. • More than half of the personal services you performed in trades or businesses during the year were performed in real property trades or businesses in which you materially participated. • You performed more than 750 hours of services during the year in real property trades or businesses in which you materially participated. If you are married filing jointly, either you or your spouse must meet both of the above conditions without taking into account services performed by the other spouse. A real property trade or business is any real property development, redevelopment, construction, reconstruction, acquisition, conversion, rental, operation, management, leasing, or brokerage trade or business. Services you performed as an employee are not treated as performed in a real property trade or business unless you owned more than 5% of the stock (or more than 5% of the capital or profits interest) in the employer. If you qualify as a real estate professional, rental real estate activities in which you materially participated are not passive activities. For purposes of determining whether you materially participated in your rental real estate activities, each interest in rental real estate is a separate activity unless you elect to treat all your interests in rental real estate as one activity. To make this election, attach a statement to your original tax return that
+3
+
+
+===== i1040se (2025) page 4 of 11, in reading order =====
+declares you are a qualifying taxpayer for the year and you are making the election under section 469(c)(7)(A). The election applies for the year made and all later years in which you are a real estate professional. You can revoke the election only if your facts and circumstances materially change.
+If you did not make this election on your timely filed
+return, you may be eligible to make a late election to
+TIP
+treat all your interest in rental real estate as one activity. See Rev. Proc. 2011-34, 2011-24 I.R.B. 875, available at IRS.gov/irb/2011-24_IRB#RP-2011-34
+If you were a real estate professional for 2025, complete Schedule E, line 43.
+Other activities. The rental of a dwelling unit that you used as a home is not subject to the passive loss limitation rules. See Line 2, later, to see if you used the dwelling unit as a home. A working interest in an oil or gas well you held directly or through an entity that did not limit your liability is not a passive activity even if you did not materially participate. Royalty income not derived in the ordinary course of a trade or business reported on Schedule E in most cases is not considered income from a passive activity. For more details on passive activities, see the Instructions for Form 8582 and Pub. 925.
+Exception for Certain Rental Real Estate Activities
+If you meet all of the following conditions, your rental real estate losses are not limited by the passive activity loss rules, and you do not need to complete Form 8582. If you do not meet all of these conditions, see the Instructions for Form 8582 to find out if you must complete and attach Form 8582 to figure any losses allowed. 1. Rental real estate activities are your only passive activities. 2. You do not have any prior-year unallowed losses from any passive activities. 3. All of the following apply if you have an overall net loss from these activities. a. You actively participated (defined later) in all of the rental real estate activities. b. If married filing separately, you lived apart from your spouse all year. c. Your overall net loss from these activities is $25,000 or less ($12,500 or less if married filing separately). d. You have no current or prior-year unallowed credits from passive activities. e. Your modified adjusted gross income (MAGI) is $100,000 or less ($50,000 or less if married filing separately). For a definition of MAGI, see Special $25,000 allowance in Pub. 925. Also, see Line 6 in the Instructions for Form 8582. f. You do not hold any interest in a rental real estate activity as a limited partner or as a beneficiary of an estate or a trust.
+Active participation. You can meet the active participation requirement without regular, continuous, and substantial involvement in real estate activities. But you must have participated in making management decisions or arranging for others to provide services (such as repairs) in a significant and bona fide sense. Such management decisions include: • Approving new tenants, • Deciding on rental terms, • Approving capital or repair expenditures, and • Other similar decisions.
+You are not considered to actively participate if, at any time during the tax year, your interest (including your spouse’s interest) in the activity was less that 10% by value of all interests in the activity. Except as provided in regulations, limited partners aren’t treated as actively participating in a partnership’s rental real estate activities.
+Recordkeeping
+You must keep records to support items reported on Schedule E in case the IRS has questions about them. If the IRS examines your tax return, you may be asked to explain the items reported. Good records will help you explain any item and arrive at the correct tax with a minimum of effort. If you do not have records, you may have to spend time getting statements and receipts from various sources. If you cannot produce the correct documents, you may have to pay additional tax and be subject to penalties.
+Specific Instructions
+Filers of Form 1041. If you are a fiduciary filing Schedule E with Form 1041, enter the estate’s or trust’s employer identification number (EIN) in the space for “Your social security number.”
+Part I
+Before you begin, see Line 3 and Line 4, later, to determine if you should report your rental real estate and royalty income on Schedule C or Form 4835 , instead of Schedule E.
+!
+CAUTION
+Line A
+If you made any payments in 2025 that would require you to file any Forms 1099, check the “Yes” box. Otherwise, check the “No” box. In general, if you paid at least $600 for services performed by someone who is not your employee (nonemployee compensation), you must file Form 1099-NEC. Generally, you must file Form 1099-MISC if you paid at least $600 in rents, prizes, medical and health care payments, or other miscellaneous amounts that would be income to the person receiving them. See the 2025 General Instructions for Certain Information Returns if you are unsure whether you were required to file any Forms 1099. Also, see the separate instructions for each Form 1099.
+Income or Loss From Rental Real Estate and Royalties
+Use Part I to report the following. • Income and expenses from rental real estate (including personal property leased with real estate). • Royalty income and expenses. • For an estate or trust only, farm rental income and expenses based on crops or livestock produced by the tenant. Estates and trusts do not use Form 4835 or Schedule F (Form 1040) for this purpose.
+If you own a part interest in a rental real estate property, report only your part of the income and expenses on Schedule E.
+Complete lines 1a, 1b, and 2 for each rental real estate property. For royalty property, enter code “6” on line 1b and leave lines 1a and 2 blank for that property.
+If you have more than three rental real estate or royalty properties, complete and attach as many Schedules E as you need to list them. But answer lines A and B and fill in lines 23a through 26 on only one Schedule E. The figures on lines 23a through 26 on that Schedule E should be the combined totals for all properties reported on your Schedules E. If you are also using
+4
+
+
+===== i1040se (2025) page 5 of 11, in reading order =====
+page 2 of Schedule E, use the same Schedule E on which you entered the combined totals for Part I.
+Personal property. Do not use Schedule E to report income and expenses from the rental of personal property, such as equipment or vehicles. Instead, use Schedule C if you are in the business of renting personal property. You are in the business of renting personal property if the primary purpose for renting the property is income or profit and you are involved in the rental activity with continuity and regularity. If your rental of personal property is not a business, see the instructions for Schedule 1 (Form 1040), lines 8l and 24b, to find out how to report the income and expenses.
+Extraterritorial income exclusion. Except as otherwise provided in the Internal Revenue Code, gross income includes all income from whatever source derived. Gross income, however, does not include extraterritorial income that is qualifying foreign trade income under certain circumstances. Use Form 8873 to figure the extraterritorial income exclusion. Report it on Schedule E as explained in the Instructions for Form 8873.
+Chapter 11 bankruptcy cases. If you were a debtor in a chapter 11 bankruptcy case, see Chapter 11 Bankruptcy Cases under Income in the Instructions for Form 1040.
+Income you report on Schedule E may be qualified
+business income and entitle you to a deduction on Form
+TIP
+1040, 1040-SR, or 1040-NR. See the Instructions for Form 8995-A for more information about this deduction.
+Line 1a
+For rental real estate property only, show the street address, city or town, state, and ZIP code. If the property is located in a foreign country, enter the city, province or state, country, and postal code.
+Line 1b
+Enter one of the codes listed under “Type of Property” in Part I of the form.
+Land rental. Enter code “5” for rental of land. For details about the tax treatment of income from this type of rental property, see Rental of Nondepreciable Property in Pub. 925.
+Self-rental. Enter code “7” for self-rental if you rent property to a trade or business in which you materially participated. See Rental of Property to a Nonpassive Activity in Pub. 925 for details about the tax treatment of income from this type of rental property.
+Other. Enter code “8” if the property is not one of the other types listed on the form. Attach a statement to your return describing the property.
+Line 2
+If you rented out a dwelling unit that you also used for personal purposes during the year, you may not be able to deduct all the expenses for the rental part. “Dwelling unit” (unit) means a house, apartment, condominium, mobile home, boat, or similar property.
+For each property listed on line 1a, report the number of days in the year each property was rented at fair rental value and the number of days of personal use.
+A day of personal use is any day, or part of a day, that the unit was used by: • You for personal purposes; • Any other person for personal purposes, if that person owns part of the unit (unless rented to that person under a “shared equity” financing agreement);
+• Anyone in your family (or in the family of someone else who owns part of the unit), unless the unit is rented at a fair rental price to that person as his or her main home; • Anyone who pays less than a fair rental price for the unit; or • Anyone under an agreement that lets you use some other unit.
+Do not count as personal use:
+• Any day you spent working substantially full time repairing and
+maintaining the unit, even if family members used it for recreational purposes on that day; or • Any days you used the unit as your main home before or after renting it or offering it for rent, if you rented or tried to rent it for at least 12 consecutive months (or for a period of less than 12 consecutive months at the end of which you sold or exchanged it).
+Whether or not you can deduct expenses for the unit depends on whether or not you used the unit as a home in 2025. You used the unit as a home if your personal use of the unit was more than the greater of: • 14 days, or • 10% of the total days it was rented to others at a fair rental price.
+If you did not use the unit as a home, you can deduct all your expenses for the rental part, subject to the at-risk rules and the passive activity loss rules, explained earlier.
+If you did use the unit as a home and rented the unit out for fewer than 15 days in 2025, do not report the rental income and do not deduct any rental expenses. If you itemize deductions on Schedule A, you can deduct allowable interest, taxes, and casualty losses.
+If you did use the unit as a home and rented the unit out for 15 or more days in 2025, you may not be able to deduct all your rental expenses. See Pub. 527 for more information.
+Regardless of whether you used the unit as a home, expenses related to days of personal use do not qualify as rental expenses. You must allocate your expenses based on the number of days of personal use to total use of the property. For example, you used your property for personal use for 7 days and rented it for 63 days. In most cases, 10% (7 ÷ 70) of your expenses are not rental expenses and cannot be deducted on Schedule E.
+!
+CAUTION
+QJV. Check the box for “QJV” if you owned the property as a member of a QJV reporting income not subject to self-employment tax. See Qualified Joint Venture (QJV), earlier.
+Line 3
+If you received rental income from real estate (including personal property leased with real estate), report the income on line 3. Use a separate column (A, B, or C) for each rental property. Include income received for renting a room or other space.
+Any other income should be included and reported on line 3, with a statement attached to your return.
+If you received services or property instead of money as rent, report the fair market value of the services or property as rental income on line 3.
+Generally, rental real estate activity is reported on Schedule E even if it is also a trade or business activity; however, if you provided significant services to the renter, such as maid service, report the rental activity on Schedule C, not on Schedule E. Significant services do not include the furnishing of heat and light, cleaning of public areas, trash collection, or similar services.
+If you were a real estate dealer, include only the rent received from real estate (including personal property leased with this real
+5
+
+
+===== i1040se (2025) page 6 of 11, in reading order =====
+estate) you held for the primary purpose of renting to produce income. Do not use Schedule E to report income and expenses from rentals of real estate you held for sale to customers in the ordinary course of your business as a real estate dealer. Instead, use Schedule C for those rentals.
+For more details on rental income, see Pub. 527.
+Rental income from farm production or crop shares. Report farm rental income and expenses on Form 4835 if: • You are an individual, • You received rental income based on crops or livestock produced by the tenant, and • You did not materially participate in the management or operation of the farm.
+Line 4
+Report on line 4 royalties from oil, gas, or mineral properties (not including operating interests); copyrights; name, image, and likeness (NIL) rights (such as licensing and merchandising agreements); and patents. Use a separate column (A, B, or C) for each royalty property.
+If you received $10 or more in royalties during 2025, the payer should send you a Form 1099-MISC or similar statement by January 31, 2026, showing the amount you received. Report this amount on line 4.
+If you are in business as a self-employed writer, inventor, artist, etc., report your royalty income and expenses on Schedule C, not on Schedule E.
+If you are a student-athlete, any monetary or financial gain, including non-cash compensation like merchandise or gift cards, you received from a transaction in which you benefit from the use of your name, image, or likeness is NIL income. If your NIL income is derived from business activities such as sponsorship deals or service income, report your income and expenses on Schedule C, not Schedule E. However, if your NIL income is royalty income that is not self-employment income, report the NIL royalty income and expenses on Schedule E.
+You may be able to treat amounts received as “royalties” for the transfer of a patent or amounts received on the disposal of coal and iron ore as the sale of a capital asset. For details, see Pub. 544.
+Enter on line 4 the gross amount of royalty income, even if state or local taxes were withheld from oil or gas payments you received. Include taxes withheld by the producer on line 16.
+General Instructions for Lines 5 Through 21
+Enter your rental and royalty expenses for each property in the appropriate column. You can deduct all ordinary and necessary expenses, such as taxes, interest, repairs, insurance, management fees, agents’ commissions, and depreciation.
+Do not deduct the value of your own labor or amounts paid for capital investments or capital improvements.
+Enter your total expenses for mortgage interest (line 12), depreciation expenses and depletion (line 18), and total expenses (line 20) on lines 23c through 23e, respectively, even if you have only one property.
+Renting out part of your home. If you rent out only part of your home or other property, deduct the part of your expenses that applies to the rented part.
+Credit or deduction for access expenditures. You may be able to claim a tax credit for eligible expenditures paid or incurred in 2025 to provide access to your business for individuals with disabilities. See Form 8826 for details.
+You can also elect to deduct up to $15,000 of qualified costs paid or incurred in 2025 to remove architectural or transportation barriers to individuals with disabilities and the elderly. You cannot take both the credit and the deduction for the same expenditures.
+Line 6
+You can deduct ordinary and necessary auto and travel expenses related to your rental activities, including 50% of meal expenses incurred while traveling away from home.
+In most cases, you can either deduct your actual expenses or take the standard mileage rate. You must use actual expenses if you used more than four vehicles simultaneously in your rental activities (as in fleet operations). You cannot use actual expenses for a leased vehicle if you previously used the standard mileage rate for that vehicle.
+You can use the standard mileage rate for 2025 only if you:
+• Owned the vehicle and used the standard mileage rate for the
+first year you placed the vehicle in service; or • Leased the vehicle and are using the standard mileage rate for the entire lease period (except the period, if any, before 1998).
+If you take the standard mileage rate, multiply the number of miles driven in connection with your rental activities by 70 cents a mile. Include this amount and your parking fees and tolls on line 6.
+You cannot deduct rental or lease payments, depreciation, or your actual auto expenses if you use the standard mileage rate.
+!
+CAUTION
+If you deduct actual auto expenses:
+• Include on line 6 the rental activity portion of the cost of
+gasoline, oil, repairs, insurance, tires, license plates, etc.; and • Show auto rental or lease payments on line 19 and depreciation on line 18.
+If you claim any auto expenses (actual or the standard mileage rate), you must complete Part V of Form 4562 and attach Form 4562 to your tax return.
+See Pub. 527 and Pub. 463 for details.
+If you use your vehicle for both business and personal purposes and you claimed a deduction in 2025 on Schedule 1-A (Form 1040) for the vehicle loan interest allocable to your personal use, then you can’t claim a deduction for that same interest on Schedule E. See Schedule 1-A (Form 1040) and its instructions for more information.
+!
+CAUTION
+Line 10
+Include on line 10 fees for tax advice and the preparation of tax forms related to your rental real estate or royalty properties.
+Do not deduct legal fees paid or incurred to defend or protect title to property, to recover property, or to develop or improve property. Instead, you must capitalize these fees and add them to the property’s basis.
+Lines 12 and 13
+In most cases, to determine the interest expense allocable to your rental activities, you must have records to show how the proceeds of each debt were used. Specific tracing rules apply for allocating debt proceeds and repayment. In general, you allocate interest on a loan the same way you allocate the loan proceeds. You allocate loan proceeds by tracing disbursements to specific uses.
+6
+
+
+===== i1040se (2025) page 7 of 11, in reading order =====
+The easiest way to trace disbursements to specific uses
+is to keep the proceeds of a particular loan separate
+TIP
+from any other funds.
+Limitation on business interest. Interest you paid as part of your rental real estate activity is not subject to the limitation on business interest unless your rental real estate activity is a trade or business. If your rental real estate activity is a trade or business, you must file Form 8990 to deduct any interest expenses of that rental real estate activity unless you meet one of the filing exceptions in the Instructions for Form 8990. If the interest you paid in your rental real estate trade or business is limited, figure the limit on your business interest expenses on Form 8990 before completing lines 12 and 13. Follow the instructions under How to report, later, but report the reduced interest on lines 12 and 13. The interest you can’t deduct this year will carry forward to next year on Form 8990. If your real estate activity is not a trade or business or you meet one of the filing exceptions for Form 8990, follow the instructions under How to report, later, and report all of your deductible interest on lines 12 and 13.
+How to report. If you have a mortgage on your rental property, enter on line 12 the amount of interest you paid for 2025 to banks or other financial institutions. Do not deduct prepaid interest when you paid it. You can deduct it only in the year to which it is properly allocable. Points, including loan origination fees, charged only for the use of money must be deducted over the life of the loan. If you paid $600 or more in interest on a mortgage during 2025, the recipient should send you a Form 1098 or similar statement by January 31, 2026, showing the total interest received from you. If you paid more mortgage interest than is shown on your Form 1098 or similar statement, see Pub. 334 regarding deduction limits to find out if you can deduct part or all of the additional interest. If you can, enter the entire deductible amount on line 12. Attach a statement to your return explaining the difference. In the space to the left of line 12, enter “See attached.”
+Note: If the recipient was not a financial institution or you did not receive a Form 1098 from the recipient, report your deductible mortgage interest on line 13. If you and at least one other person (other than your spouse if you file a joint return) were liable for and paid interest on the mortgage, and the other person received Form 1098, report your share of the deductible interest on line 13. Attach a statement to your return showing the name and address of the person who received Form 1098. On the dotted line next to line 13, enter “See attached.”
+If you use your vehicle for both business and personal purposes and you claimed a deduction in 2025 on Schedule 1-A (Form 1040) for the vehicle loan interest allocable to your personal use, then you can’t claim a deduction for that same interest on Schedule E. See Schedule 1-A (Form 1040) and its instructions for more information.
+!
+CAUTION
+Line 14
+You can deduct the amounts paid for repairs and maintenance. However, you cannot deduct the cost of improvements. Repairs and maintenance costs are those costs that keep the property in an ordinarily efficient operating condition. Examples are fixing a broken lock or painting a room.
+In contrast, improvements are amounts paid to better or restore your property or adapt it to a new or different use. Examples of improvements are adding substantial insulation or
+replacing an entire HVAC system. Amounts paid to improve your property must generally be capitalized and depreciated (that is, they cannot be deducted in full in the year they are paid or incurred). See Line 18, later.
+Line 17
+You can deduct the cost of ordinary and necessary telephone calls related to your rental activities or royalty income (for example, calls to the renter). However, the base rate (including taxes and other charges) for local telephone service for the first telephone line into your residence is a personal expense and is not deductible.
+Line 18
+Depreciation is the annual deduction you must take to recover the cost or other basis of business or investment property having a useful life substantially beyond the tax year. Land is not depreciable.
+Depreciation starts when the property is available and ready for use in your business or for the production of income. It ends when you deduct all your depreciable cost or other basis or no longer use the property in your business or for the production of income.
+See the Instructions for Form 4562 to figure the amount of depreciation to enter on line 18.
+You must complete and attach Form 4562 only if you are claiming: • Depreciation on property first placed in service during 2025; • Depreciation on listed property (defined in the Instructions for Form 4562), including a vehicle, regardless of the date it was placed in service; or • A section 179 expense deduction or amortization of costs that began in 2025.
+See Pub. 527 for more information on depreciation of residential rental property. See Pub. 946 for a more comprehensive guide to depreciation.
+If you have an economic interest in mineral property, you may be able to take a deduction for depletion. Mineral property includes oil and gas wells, mines, and other natural deposits (including geothermal deposits). See section 614 and the related regulations for rules on how to treat separate mineral interests.
+Separating cost of land and buildings. If you buy buildings and your cost includes the cost of the land on which they stand, you must divide the cost between the land and the buildings to figure the basis for depreciation of the buildings. The part of the cost that you allocate to each asset is the ratio of the fair market value of that asset to the fair market value of the whole property at the time you buy it. If you are not certain of the fair market values of the land and the buildings, you can divide the cost between them based on their assessed values for real estate tax purposes.
+Line 19
+Enter on line 19 any ordinary and necessary expenses not listed on lines 5 through 18.
+You may be able to deduct, on line 19, part or all of the cost of energy efficient commercial building property and energy efficient building retrofit property placed in service during the tax year. For details, see section 179D, Form 7205 and its separate instructions, and Rev. Proc. 2024-23, 2024-24 I.R.B. 580, available at Rev. Proc. 2024-23.
+Line 21
+If you have amounts for which you are not at risk, use Form 6198 to determine the amount of your deductible loss. Enter that
+7
+
+
+===== f1040se (2025) page 1 of 2, as laid out =====
+SCHEDULE E                                            Supplemental Income and Loss                                                       OMB No. 1545-0074
+
+
+                                                                                                                                          2025
+(Form 1040)                  (From rental real estate, royalties, partnerships, S corporations, estates, trusts, REMICs, etc.)
+Department of the Treasury                       Attach to Form 1040, 1040-SR, 1040-NR, or 1041.
+                                                                                                                                         Attachment
+Internal Revenue Service               Go to www.irs.gov/ScheduleE for instructions and the latest information.                          Sequence No. 13
+Name(s) shown on return                                                                                                  Your social security number
+
+
+ Part I        Income or Loss From Rental Real Estate and Royalties
+               Note: If you are in the business of renting personal property, use Schedule C. See instructions. If you are an individual, report farm
+               rental income or loss from Form 4835 on page 2, line 40.
+ A     Did you make any payments in 2025 that would require you to file Form(s) 1099? See instructions .                .    .   .   .       Yes       No
+ B     If “Yes,” did you or will you file required Form(s) 1099? . . . . . . . . . . . . . .                            .    .   .   .       Yes       No
+  1a      Physical address of each property (street, city, state, ZIP code)
+  A
+  B
+  C
+  1b      Type of Property       2    For each rental real estate property listed                      Fair Rental          Personal Use            QJV
+          (from list below)           above, report the number of fair rental and                         Days                  Days
+  A                                   personal use days. Check the QJV box only               A
+  B                                   if you meet the requirements to file as a
+                                                                                              B
+                                      qualified joint venture. See instructions.
+  C                                                                                           C
+Type of Property:
+   1 Single Family Residence               3 Vacation/Short-Term Rental            5 Land              7 Self-Rental
+   2 Multi-Family Residence                4 Commercial                            6 Royalties         8 Other (describe)
+                                                                                                       Properties:
+Income:                                                                              A                       B                                  C
+  3   Rents received . . . . . . . . . . . . . .                       3
+  4   Royalties received . . . . . . . . . . . . .                     4
+Expenses:
+  5   Advertising . . . . . . . . . . . . . . .                        5
+  6   Auto and travel (see instructions) . . . . . . .                 6
+  7   Cleaning and maintenance . . . . . . . . . .                     7
+  8   Commissions . . . . . . . . . . . . . .                          8
+  9   Insurance . . . . . . . . . . . . . . . .                        9
+ 10   Legal and other professional fees . . . . . . .                 10
+ 11   Management fees . . . . . . . . . . . . .                       11
+ 12   Mortgage interest paid to banks, etc. (see instructions)        12
+ 13   Other interest . . . . . . . . . . . . . .                      13
+ 14   Repairs . . . . . . . . . . . . . . . . .                       14
+ 15   Supplies . . . . . . . . . . . . . . . .                        15
+ 16   Taxes . . . . . . . . . . . . . . . . .                         16
+ 17   Utilities . . . . . . . . . . . . . . . . .                     17
+ 18   Depreciation expense or depletion . . . . . . .                 18
+ 19   Other (list)                                                    19
+ 20   Total expenses. Add lines 5 through 19 . . . . .                20
+ 21   Subtract line 20 from line 3 (rents) and/or 4 (royalties). If
+      result is a (loss), see instructions to find out if you must
+      file Form 6198 . . . . . . . . . . . . . .                      21
+ 22   Deductible rental real estate loss after limitation, if any,
+      on Form 8582 (see instructions) . . . . . . . .                 22 (                       )(                   )(                                     )
+ 23a Total of all amounts reported on line 3 for all rental properties     . . . .          23a
+    b Total of all amounts reported on line 4 for all royalty properties . . . .            23b
+    c Total of all amounts reported on line 12 for all properties . . . . . .               23c
+    d Total of all amounts reported on line 18 for all properties . . . . . .               23d
+    e Total of all amounts reported on line 20 for all properties . . . . . .               23e
+ 24   Income. Add positive amounts shown on line 21. Do not include any losses              . . . . . . .          24
+ 25   Losses. Add royalty losses from line 21 and rental real estate losses from line 22. Enter total losses here  25 (                                      )
+ 26   Total rental real estate and royalty income or (loss). Combine lines 24 and 25. Enter the result
+      here. If Parts II, III, and IV, and line 40 on page 2 do not apply to you, also enter this amount on
+      Schedule 1 (Form 1040), line 5. Otherwise, include this amount in the total on line 41 on page 2 .           26
+For Paperwork Reduction Act Notice, see the separate instructions.                  Cat. No. 11344L              Schedule E (Form 1040) 2025 Created 5/6/25
+
+
+===== f1040se (2025) page 2 of 2, as laid out =====
+Schedule E (Form 1040) 2025                                                       Attachment Sequence No. 13                                                                Page 2
+Name(s) shown on return. Do not enter name and social security number if shown on other side.                                                Your social security number
+
+
+Caution: The IRS compares amounts reported on your tax return with amounts shown on Schedule(s) K-1.
+ Part II       Income or Loss From Partnerships and S Corporations
+               Note: If you report a loss, receive a distribution, dispose of stock, or receive a loan repayment from an S corporation, you must check
+               the box in column (e) on line 28 and attach the required basis computation. If you report a loss from an at-risk activity for which any
+               amount is not at risk, you must check the box in column (f) on line 28 and attach Form 6198. See instructions.
+ 27     Are you reporting any loss not allowed in a prior year due to the at-risk or basis limitations, a prior year unallowed loss from a
+        passive activity (if that loss was not reported on Form 8582), or unreimbursed partnership expenses? If you answered “Yes,”
+        see instructions before completing this section . . . . . . . . . . . . . . . . . . . .                              Yes       No
+ 28                                                                           (b) Enter P for   (c) Check if                                        (e) Check if    (f) Check if
+                                    (a) Name                                                                           (d) Employer
+                                                                              partnership; S      foreign                                        basis computation any amount is
+                                                                                                                   identification number
+                                                                            for S corporation   partnership                                          is required     not at risk
+   A
+   B
+   C
+   D
+                          Passive Income and Loss                                                              Nonpassive Income and Loss
+                 (g) Passive loss allowed              (h) Passive income           (i) Nonpassive loss allowed         (j) Section 179 expense           (k) Nonpassive income
+             (attach Form 8582 if required)            from Schedule K-1                 (see Schedule K-1)            deduction from Form 4562             from Schedule K-1
+  A
+  B
+  C
+  D
+ 29a    Totals
+    b   Totals
+ 30     Add columns (h) and (k) of line 29a . . . . . . . . . . . . . . . .                                                .     .   .   .   .     30
+ 31     Add columns (g), (i), and (j) of line 29b . . . . . . . . . . . . . . .                                            .     .   .   .   .     31 (                            )
+ 32     Total partnership and S corporation income or (loss). Combine lines 30 and 31                                      .     .   .   .   .     32
+Part III       Income or Loss From Estates and Trusts
+ 33                                                                                                                                                         (b) Employer
+                                                                    (a) Name
+                                                                                                                                                        identification number
+   A
+   B
+                                   Passive Income and Loss                                                             Nonpassive Income and Loss
+               (c) Passive deduction or loss allowed                (d) Passive income                          (e) Deduction or loss                   (f) Other income from
+                   (attach Form 8582 if required)                   from Schedule K-1                            from Schedule K-1                           Schedule K-1
+  A
+  B
+ 34a    Totals
+    b   Totals
+ 35     Add columns (d) and (f) of line 34a . . . . . . . . . . .                                    .   .     .   .   .   .     .   .   .   .     35
+ 36     Add columns (c) and (e) of line 34b . . . . . . . . . . .                                    .   .     .   .   .   .     .   .   .   .     36 (                            )
+ 37     Total estate and trust income or (loss). Combine lines 35 and 36 .                           .   .     .   .   .   .     .   .   .   .     37
+Part IV        Income or Loss From Real Estate Mortgage Investment Conduits (REMICs)—Residual Holder
+ 38                         (a) Name                                (b) Employer            (c) Excess inclusion from           (d) Taxable income           (e) Income from
+                                                                                              Schedules Q, line 2c                 (net loss) from
+                                                                identification number            (see instructions)            Schedules Q, line 1b        Schedules Q, line 3b
+
+
+ 39     Combine columns (d) and (e) only. Enter the result here and include in the total on line 41 below .                                        39
+ Part V        Summary
+ 40     Net farm rental income or (loss) from Form 4835. Also, complete line 42 below . . . . . . .                                                40
+ 41     Total income or (loss). Combine lines 26, 32, 37, 39, and 40. Enter the result here and on Schedule
+        1 (Form 1040), line 5 . . . . . . . . . . . . . . . . . . . . . . . . . .                                                                  41
+ 42     Reconciliation of farming and fishing income. Enter your gross
+        farming and fishing income reported on Form 4835, line 7; Schedule K-1
+        (Form 1065), box 14, code B; Schedule K-1 (Form 1120-S), box 17, code
+        AN; and Schedule K-1 (Form 1041), box 14, code F. See instructions .                                 42
+ 43     Reconciliation for real estate professionals. If you were a real estate
+        professional (see instructions), enter the net income or (loss) you
+        reported anywhere on Form 1040, Form 1040-SR, or Form 1040-NR
+        from all rental real estate activities in which you materially participated
+        under the passive activity loss rules . . . . . . . . . . . .                                        43
+                                                                                                                                                      Schedule E (Form 1040) 2025
+

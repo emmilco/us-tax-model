@@ -1,0 +1,12 @@
+```yaml
+verdict: "NARROW"
+findings:
+  - kind: "NARROW"
+    situation: "A general partner whose partnership held a working interest in oil or gas wells during its tax year, but sold or abandoned the wells before year end, can truthfully answer NO to the present-tense 'do you hold'. Their K-1 items from that interest are still nonpassive, and the tool would compute them as if the screen did not apply."
+    irs_text: "i1065sk1 p. 8: \"Passive activities don't include the following. ... 3. Working interests in oil or gas wells if you were a general partner.\" i1065sk1 p. 11: \"If you have net income (loss), deductions, or credits from any of the following activities, treat such amounts as nonpassive ... 1. Working interests in oil and gas wells if you're a general partner.\""
+    why: "The IRS rule depends on whether the interest was held during the tax year, including an interest disposed of during the year. The question asks only about current holding, so a filer whose interest ended before answering says NO."
+  - kind: "UNCLEAR"
+    situation: "An LLC member-manager is gated in because the first box in item G covers both 'general partner' and 'LLC member-manager'. Such a filer cannot tell whether the question's phrase 'As a general partner' describes them."
+    irs_text: "i1065sk1 p. 2: \"A general partner is a partner who is personally liable for partnership debts.\" i1065sk1 p. 8: \"Working interests in oil or gas wells if you were a general partner.\""
+    why: "A member-manager with limited liability may answer YES, treating the item G box as making them a 'general partner', or NO, because they are not personally liable. The question gives no guidance on which reading the tool intends."
+```

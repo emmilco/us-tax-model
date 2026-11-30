@@ -1,0 +1,10 @@
+verdict: "WIDE"
+findings:
+  - kind: "WIDE"
+    situation: "An individual partner's K-1 shows an amount in box 14 code C, but the partner does not elect the nonfarm optional method, so the code C amount affects no line of the return and the tool's computation would be correct."
+    irs_text: "Question: 'Does box 14 show an amount with code B (gross farming or fishing income) or code C (gross nonfarm income)?' vs. i1065sk1 (2025) p. 22, Code C: 'If you're an individual partner, use this amount to figure net earnings from self-employment under the nonfarm optional method on Schedule SE (Form 1040), Part II.'"
+    why: "The only use the IRS gives for code C is the optional method, which the filer chooses. A filer not using it must still answer YES and is refused, although ignoring code C is correct. Code B differs because it must still be reported on Schedule E line 42 even without the farm optional method."
+  - kind: "UNCLEAR"
+    situation: "Box 14 shows code B or C with an asterisk and 'STMT' in the dollar column, and the gross farming/fishing or nonfarm income figure appears only on the attached statement."
+    irs_text: "i1065sk1 (2025) p. 14: 'For those informational items that can't be reported as a single dollar amount, the partnership will enter an asterisk (*) in the left column and enter \"STMT\" in the dollar amount entry space'; p. 22, Code B: 'enter the amount from this line, as an item of information, on Schedule E (Form 1040), line 42.'"
+    why: "The screen heading mentions 'an amount, STMT or a check', but this question asks only whether box 14 'show[s] an amount'. A filer whose box 14 shows STMT could truthfully answer NO, so the tool would ignore a code B item the IRS text requires to be reported."

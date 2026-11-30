@@ -1,0 +1,9 @@
+```yaml
+verdict: "WIDE"
+findings:
+  - kind: "WIDE"
+    situation: "A farmer or fisherman whose 2024 New York adjusted gross income was over $150,000 truthfully answers yes, so the line uses the 110% safe harbor, but the text keeps that filer at 100%."
+    source_text: "ny_it201i p. 23, Line 81: \"if your 2024 New York adjusted gross income was more than $150,000 (or $75,000 if you are married filing separately for 2025) and you are not a farmer or a fisherman, your 2025 prepayments must equal at least 110%\"; question: \"Was your 2024 New York adjusted gross income (on your 2024 return) more than $150,000 ($75,000 if you are married filing separately for 2025)?\""
+    why: "The question and its help ask only about the income threshold and leave out the 'not a farmer or a fisherman' condition. A truthful yes from a farmer or fisherman therefore selects the 110% column when the text requires 100%."
+    bound: ""
+```

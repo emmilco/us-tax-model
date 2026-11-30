@@ -1,0 +1,10 @@
+lines:
+  - key: "military_move"
+    status: MATCH
+    reason: "The IRS text allows the line 14 deduction when the filer is \"a member of the Armed Forces on active duty and due to a military order you move because of a permanent change of station.\" It also covers \"claiming only storage fees during your absence from the United States.\" The question screens for both cases. Because it only routes filers out of scope, asking more broadly (no active-duty test, adding \"not paid back\") still catches every case the IRS text covers."
+  - key: "military_move_if_armed_forces"
+    status: MATCH
+    reason: "The moving-expense deduction applies only to \"a member of the Armed Forces on active duty,\" and any such filer will answer Yes to the 2022-or-later service question. Treating the answer as false when that question is No therefore drops no eligible filer."
+  - key: "schedule1"
+    status: MATCH
+    reason: "Each item in the OR list leads to a Schedule 1 entry under the IRS text: reservist and performer costs (line 12), military moving (line 14), personal-property rental (lines 8l/24b), K-1 and REMIC income (Schedule E), farming (Schedule F), clergy and church-employee income (Schedule SE, line 15 deduction), statutory employee (Schedule C), Archer MSA (line 23), and a self-employed plan other than SEP or SIMPLE (line 16). The rest are reforestation (24d), Trade Act repayment (24e), and attorney fees for discrimination, U.S. Government, section 1862(b)(3)(A) and whistleblower claims (24h/24i). The text given cannot confirm which Schedule 1 items the tool computes itself, but every listed question is correctly a Schedule 1 trigger."

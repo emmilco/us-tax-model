@@ -1,0 +1,10 @@
+verdict: "NARROW"
+findings:
+  - kind: "NARROW"
+    situation: "On a joint return, the filer's spouse, not the filer, used loan proceeds to buy shares of or contribute capital to this S corporation and the spouse's share of the corporation's deductible interest expense must be reported."
+    irs_text: "If you used loan proceeds to buy an interest in, or make a contribution to the capital of, an S corporation (debt-financed acquisition), report your share of deductible S corporation interest expense..." (i1040se p. 9)
+    why: "The screen asks whether 'you' paid the interest and does not ask about the spouse, so a filer could truthfully answer NO for themselves while the joint return still includes the spouse's debt-financed acquisition."
+  - kind: "NARROW"
+    situation: "The filer used loan proceeds to buy shares of or contribute capital to this S corporation but paid no interest in 2025 on that loan, such as an interest-free acquisition loan, while the corporation had deductible interest expense to allocate."
+    irs_text: "If you used loan proceeds to buy an interest in, or make a contribution to the capital of, an S corporation (debt-financed acquisition), report your share of deductible S corporation interest expense..." (i1040se p. 9)
+    why: "The IRS trigger is use of loan proceeds, not payment of interest in 2025; the question's 'paid interest in 2025' wording lets a truthful filer answer NO and the tool would ignore the required share of S corporation interest expense."

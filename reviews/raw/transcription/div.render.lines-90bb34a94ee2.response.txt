@@ -1,0 +1,45 @@
+```yaml
+lines:
+  - key: "amt"
+    status: MATCH
+    reason: "Box 13 'Shows exempt-interest dividends subject to the alternative minimum tax... See the Instructions for Form 6251.' Flagging any positive box 13 amount for AMT review matches this."
+  - key: "unsupported"
+    status: MATCH
+    reason: "Boxes 9 and 10 'Show cash and noncash liquidation distributions,' and the program declines them as a named scope limit. For box 3, 'To the extent of your cost (or other basis)... the distribution reduces your basis... Any amount received in excess of your basis is taxable to you as capital gain.' Refusing when a distribution exceeded basis matches that excess-gain case."
+  - key: "screen"
+    status: MATCH
+    reason: "The line is a $0 placeholder behind refusals, and each refusal is supported by the text: box 2c 'may be subject to an exclusion' (Form 8949 code 'Q', Form 6251 line 13); boxes 1b/5 are 'the portion of the amount in box 1a'; boxes 2b/2c/2d are 'the portion of the amount in box 2a'; box 13 is subject to AMT; box 3 excess over basis is capital gain. The text does not say 2b, 2c and 2d are disjoint, so the sum-exceeds-2a test inside bad_special is not directly supported, but it only adds a refusal."
+  - key: "has_return_of_capital"
+    status: MATCH
+    reason: "A positive box 3 'Nondividend distributions' amount matches 'Box 3. Shows a return of capital.'"
+  - key: "other_boxes"
+    status: MATCH
+    reason: "This is a screening input asking whether boxes 2b, 2c, 2d, 3, 9, 10 or 13 show amounts. All of these are printed boxes on the form, and the instructions treat amounts in 2b/2c/2d as requiring Schedule D handling."
+  - key: "other_boxes_if_dividends"
+    status: MATCH
+    reason: "The screening question is asked only when the filer owned shares or got a Form 1099-DIV, and is false otherwise. This is consistent with the form applying only to recipients of dividends and distributions."
+  - key: "capital_gain_boxes"
+    status: MATCH
+    reason: "Boxes 2b, 2c and 2d each show 'the portion of the amount in box 2a', so they can be nonzero only when box 2a is above zero. Gating on box 2a > 0 is consistent with the text."
+  - key: "box2b_if_capital_gain"
+    status: MATCH
+    reason: "Takes the box 2b input, 'the portion of the amount in box 2a that is unrecaptured section 1250 gain', when 2a is positive and the box screen is yes, and $0 otherwise."
+  - key: "box2c_if_capital_gain"
+    status: MATCH
+    reason: "Takes the box 2c input, 'the portion of the amount in box 2a that is section 1202 gain', under the same gating, and $0 otherwise."
+  - key: "box2d_if_capital_gain"
+    status: MATCH
+    reason: "Takes the box 2d input, 'the portion of the amount in box 2a that is 28% rate gain from sales or exchanges of collectibles', under the same gating, and $0 otherwise."
+  - key: "box3_if_dividends"
+    status: MATCH
+    reason: "Takes the box 3 'Nondividend distributions' input when the box screen is yes, and $0 otherwise. Box 3 is not a portion of 2a, so it correctly does not depend on box 2a."
+  - key: "box9_if_dividends"
+    status: MATCH
+    reason: "Takes the box 9 'Cash liquidation distributions' input when the box screen is yes, and $0 otherwise."
+  - key: "box10_if_dividends"
+    status: MATCH
+    reason: "Takes the box 10 'Noncash liquidation distributions' input when the box screen is yes, and $0 otherwise."
+  - key: "box13_if_dividends"
+    status: MATCH
+    reason: "Takes the box 13 'Specified private activity bond interest dividends' input when the box screen is yes, and $0 otherwise."
+```

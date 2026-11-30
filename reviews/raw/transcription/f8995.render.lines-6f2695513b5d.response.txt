@@ -1,0 +1,12 @@
+```yaml
+lines:
+  - key: "3"
+    status: MISMATCH
+    reason: "The restatement does get the sign right: it enters the carryforward as a negative, matching the parentheses printed on line 3. But it only uses last year's Form 8995/8995-A line 16 amount, and treats it as zero if there was no 2024 form. The instructions say to \"Include here the qualified portion of trade or business (loss) carryforward allowed in calculating taxable income in the current year,\" and that \"the qualified portion of the loss or deduction allowed under each provision is treated as a qualified net loss carryforward ... See Line 3.\" Those previously suspended losses are omitted, and no refusal names the omission."
+  - key: "4"
+    status: MATCH
+    reason: "It combines lines 2 and 3 (subtracting zero changes nothing) and enters zero if the result is zero or less, as in \"Combine lines 2 and 3. If zero or less, enter -0-.\""
+  - key: "16"
+    status: MATCH
+    reason: "It uses the combined lines 2 and 3 when the total is negative and zero otherwise, which matches \"Combine lines 2 and 3. If greater than zero, enter -0-\". A total of exactly zero gives zero either way."
+```

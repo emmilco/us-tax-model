@@ -1,0 +1,16 @@
+```yaml
+verdict: "NARROW"
+findings:
+  - kind: "NARROW"
+    situation: "The rental was first offered for rent in 2024 or earlier, the filer elected to amortize pre-rental start-up costs paid before then, and the 2025 share of that amortization still belongs in this rental's expenses."
+    irs_text: "i4562 (2025) p. 18: \"Any cost not deducted currently must be amortized ratably over a 180-month period. The amortization period starts with the month you begin business operations.\""
+    why: "The question asks only about a rental first offered in 2025, so this filer truthfully answers NO. The tool then leaves out a continuing 2025 amortization deduction for pre-rental costs, which is the treatment the refusal says it does not handle."
+  - kind: "NARROW"
+    situation: "In 2025 the filer paid costs to get a property ready or to find tenants, but the property was not yet offered for rent by December 31, 2025."
+    irs_text: "p527 (2025) p. 5, Pre-rental expenses: \"You can deduct your ordinary and necessary expenses for managing, conserving, or maintaining rental property from the time you make it available for rent.\""
+    why: "The property was not \"first offered for rent in 2025\", so a truthful answer is NO. The tool would then subtract these costs on line 20 as current rental expenses, even though none of them fall after the property was made available for rent."
+  - kind: "UNCLEAR"
+    situation: "A property rented in earlier years was taken back for personal use and offered for rent again in 2025, with costs paid during the gap to get it ready."
+    irs_text: "p527 (2025) p. 5: \"from the time you make it available for rent\"; i1040se (2025) p. 5: \"Any days you used the unit as your main home before or after renting it or offering it for rent\""
+    why: "A filer could read \"first offered for rent in 2025\" as the first time ever, and answer NO because it was rented before. Or the filer could read it as the start of this rental period, and answer YES. The costs paid before the property was made available again are pre-rental either way."
+```

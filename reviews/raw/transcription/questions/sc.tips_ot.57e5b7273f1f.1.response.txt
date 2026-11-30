@@ -1,0 +1,14 @@
+```yaml
+verdict: "WIDE"
+findings:
+  - kind: "WIDE"
+    situation: "A sole proprietor's Schedule C business has no tips but receives qualified overtime on Form 1099-NEC, so the filer answers yes and the business is counted toward the line 5 count of businesses with tips."
+    source_text: "i1040gi p. 104, line 5: \"Include the qualified tips you and/or your spouse received in the course of a trade or business... If you and/or your spouse received qualified tips in the course of more than one trade or business, complete the Multiple Trades or Businesses Worksheet\"; p. 108, line 14b: \"Enter on Line 14b only the qualified overtime compensation amount that is included in Form 1099-NEC, box 1, or Form 1099-MISC, box 3\""
+    why: "The line cites only line 5, and line 5's per-business count and net income limit apply to qualified tips received in a trade or business. Overtime goes on line 14b, which uses a per-payor worksheet rather than a per-business one. Folding overtime into the question counts businesses that line 5 does not reach."
+    bound: ""
+  - kind: "UNCLEAR"
+    situation: "A business received qualified tips but has a net loss after allocable deductions, so no tip deduction survives for it."
+    source_text: "i1040gi p. 104: \"but only to the extent the trade or business in which you received the qualified tips has net income... Do not reduce it below zero.\""
+    why: "The phrase \"that you would deduct on Schedule 1-A\" can be read as \"received qualified tips here,\" which gives yes. It can also be read as \"will end up deducting an amount after the net income limit,\" which gives no. The two readings change whether the business is counted."
+    bound: ""
+```

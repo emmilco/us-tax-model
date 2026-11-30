@@ -1,0 +1,9 @@
+```yaml
+verdict: "NARROW"
+findings:
+  - kind: "NARROW"
+    situation: "A filer made after-tax voluntary employee contributions to a qualified retirement plan, reported only in box 14 or not on the W-2 at all, with no box 12 amount under the listed codes. A truthful 'no' then sets the deferral to zero, although line 2 must include those contributions."
+    source_text: "f8880 p. 2, Line 2: \"Include on line 2 any of the following amounts. ... • Voluntary employee contributions to a qualified retirement plan, as defined in section 4974(c) (including the federal TSP).\" ... \"These amounts may be shown in box 12 of your Form(s) W-2\""
+    why: "The instructions say these amounts 'may' appear in box 12. No box 12 code covers after-tax voluntary employee contributions, so a question limited to the listed box 12 codes cannot capture them, and line 2 is understated."
+    bound: ""
+```

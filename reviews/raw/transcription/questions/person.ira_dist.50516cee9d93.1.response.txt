@@ -1,0 +1,9 @@
+```yaml
+verdict: "NARROW"
+findings:
+  - kind: "NARROW"
+    situation: "A filer took a 2025 traditional IRA distribution and later repaid it in a way the instructions treat as a rollover (for example, a qualified disaster or emergency distribution repayment), had no other distribution or conversion, and answers no because the question says not to count rollovers."
+    source_text: "f8606 (2025) p.1, Part I: \"For this purpose, “distributions” does not include rollovers (but does include certain 2025 retirement plan distribution repayments treated as rollovers (see instructions))\"; line 7: \"but do include certain 2025 retirement plan distribution repayments treated as rollovers\""
+    why: "The question repeats the rollover exclusion but leaves out the form's carve-back for repayments treated as rollovers. A truthful filer in this case answers no, but the line needs yes, so lines 4 to 13 would be skipped when the form requires them."
+    bound: ""
+```

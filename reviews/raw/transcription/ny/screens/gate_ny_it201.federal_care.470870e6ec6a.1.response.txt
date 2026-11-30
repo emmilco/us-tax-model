@@ -1,0 +1,16 @@
+```yaml
+verdict: "UNCLEAR"
+findings:
+  - kind: "UNCLEAR"
+    situation: "On a joint return, care is paid so the working spouse can work while the filer is a full-time student or is disabled. The computed helper asks only \"so you could work or look for work?\", so a filer who reads \"you\" as themselves alone could answer no."
+    irs_text: "ny_it216i p. 1: \"The care was provided so you (and your spouse, if you were married) could work or look for work. ... If you or your spouse was a student or disabled, see the lines 6 and 7 instructions on page 5.\""
+    why: "The gate's stated wording covers the spouse, but the f2441 helper questions it is actually computed from say only \"you.\" A filer who is the student or disabled spouse could truthfully answer no, which zeroes line 64 when the federal credit, and so the New York credit, would apply."
+  - kind: "UNCLEAR"
+    situation: "On a joint return, the spouse rather than the filer paid the care expenses. The helper \"Did you pay for the care...\" could be read as asking only about the filer's own payments."
+    irs_text: "ny_it201i p. 19, Line 64: \"Would you qualify to claim the federal child and dependent care credit for 2025 (whether or not you actually claimed it)?\""
+    why: "Eligibility depends on the expenses of the joint filing unit. A helper phrased only as \"you\" lets a filer answer no when only the spouse paid."
+  - kind: "WIDE"
+    situation: "The filer paid for care or received dependent care benefits but fails another federal requirement, such as Married filing separately without being treated as unmarried, or a care provider who is the filer's dependent."
+    irs_text: "ny_it216i p. 1: \"If you do not meet all the requirements to be treated as unmarried, you generally cannot claim the credit.\""
+    why: "The condition holds but no credit applies. The gated question then filters this case out, so the only cost is one extra question."
+```

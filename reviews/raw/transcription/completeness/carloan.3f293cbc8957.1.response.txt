@@ -1,0 +1,17 @@
+```yaml
+claims:
+  - item: "carloan.eligible"
+    sentences:
+      - quote: "In order to take the QPVLI deduction, you must include the vehicle identification number (VIN) of the purchased applicable passenger vehicle (APV) (see Applicable passenger vehicle, later) on your tax return."
+        page: "i1040gi p. 109"
+      - quote: "If you paid QPVLI allocable to multiple APVs, include the VIN of each APV."
+        page: "i1040gi p. 109"
+      - quote: "If the purchased APV was replaced due to an unforeseen intervening event (for example, a defective APV was replaced under a state lemon law), include the VIN of the substitute APV."
+        page: "i1040gi p. 109"
+      - quote: "Enter the VIN(s) of the APV(s) on line 22, column (i)."
+        page: "i1040gi p. 110"
+      - quote: "If you need to report more than two VINs, attach a statement to your return showing the information required on line 22."
+        page: "i1040gi p. 110"
+    why_uncovered: "The encoding has no line 22, column (i) item and never asks for the vehicle's VIN. No eligibility test requires a VIN, so the deduction is allowed without one. Nothing handles the rule to report the substitute vehicle's VIN after an unforeseen replacement such as a lemon-law replacement. Nothing produces or refuses the attached statement needed when there are more than two VINs."
+    effect: "eligibility"
+```

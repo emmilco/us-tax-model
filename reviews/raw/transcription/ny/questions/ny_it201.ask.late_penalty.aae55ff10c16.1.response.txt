@@ -1,0 +1,9 @@
+```yaml
+verdict: "NARROW"
+findings:
+  - kind: "NARROW"
+    situation: "A filer with a valid extension who files by the extended due date but did not pay the full tax by April 15, 2026 owes interest, yet may answer no because they do not see themselves as filing or paying late."
+    source_text: "ny_it201i p. 24: \"If you owe a late filing penalty, late payment penalty, or interest: ... Enter the penalty and interest amount on line 82.\"; \"To avoid interest and penalty charges, you must file your return and pay the total amount you owe by April 15, 2026.\""
+    why: "The text needs a yes whenever any interest is owed, including interest on tax unpaid after April 15 during an extension. The question ties the answer to filing or paying 'late', so an extension filer who is on time for filing can truthfully answer no, and the gate is then wrongly left closed."
+    bound: ""
+```

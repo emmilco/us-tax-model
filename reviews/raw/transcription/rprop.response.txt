@@ -1,0 +1,180 @@
+```yaml
+lines:
+  - id: rprop.placed_2025
+    printed: "(helper)"
+    label: "Placed in service during the tax year beginning in 2025 (Form 4562, lines 19a through 19j are used only for assets placed in service during the tax year beginning in 2025; line 17 is used for property placed in service in tax years beginning before 2025)"
+    type: Bool
+    expr: {op: test, eq: [rprop.year, {const: "y2025"}]}
+    note: "Read as true exactly when the year placed in service (column (b)) is 2025. This decides whether the deduction belongs on line 19 (19b, 19i or 19j) or on line 17."
+
+  - id: rprop.h_cent
+    printed: "(helper)"
+    label: "One cent, a marker that counts this item"
+    type: NonNegDollars
+    expr: {op: param, ref: rental.day_cents}
+
+  - id: rprop.h_zero
+    printed: "(helper)"
+    label: "Zero"
+    type: NonNegDollars
+    expr: {op: param, ref: sales.zero}
+
+  - id: rprop.is_2025
+    printed: "(helper)"
+    label: "Marker for property placed in service in 2025 (1 cent if so, zero otherwise)"
+    type: NonNegDollars
+    expr:
+      op: choose
+      alternatives:
+        - guard: {op: test, eq: [rprop.placed_2025, {const: true}]}
+          then: rprop.h_cent
+        - guard: {op: test, eq: [rprop.placed_2025, {const: false}]}
+          then: rprop.h_zero
+    note: "The IRS pages do not define this interface. It is read as a one-cent marker, so that a total over the property's items counts the items placed in service in 2025 (compare rental.count25, a money-typed count). If the consumer instead expects the 2025 basis or the 2025 deduction, this reading is wrong."
+
+  - id: rprop.h_ryear
+    printed: "(helper)"
+    label: "Year of recovery in 2025, by year placed in service"
+    type: Count
+    expr: {op: keyed_lookup, table: realty_recovery_year, keys: [rprop.year]}
+
+  - id: rprop.h_rate_mm
+    printed: "(helper)"
+    label: "Rate from the mid-month straight-line table (Pub. 946 Table A-6, residential rental, 27.5 years; Table A-7a, nonresidential real, 39 years) for the month placed in service and the year of recovery"
+    type: Rate
+    expr: {op: keyed_lookup, table: macrs_mm, keys: [rprop.kind, rprop.month, rprop.h_ryear]}
+
+  - id: rprop.h_dep_mm
+    printed: "(helper)"
+    label: "Multiply column (c) by the applicable rate from the appropriate table (real property, mid-month convention)"
+    type: NonNegDollars
+    expr: {op: multiply_rate, amount: rprop.basis, rate: rprop.h_rate_mm}
+
+  - id: rprop.h_y5
+    printed: "(helper)"
+    label: "5-year property (appliances, carpets, furniture, etc., used in a rental real estate activity)"
+    type: Enum(macrs_period)
+    expr: {op: param, ref: sc.period_y5}
+
+  - id: rprop.h_hy
+    printed: "(helper)"
+    label: "Half-year convention (HY)"
+    type: Enum(macrs_convention)
+    expr: {op: param, ref: sc.conv_hy}
+
+  - id: rprop.h_last5
+    printed: "(helper)"
+    label: "Last year of recovery of 5-year property"
+    type: Count
+    expr: {op: keyed_lookup, table: macrs_last_year, keys: [rprop.h_y5]}
+
+  - id: rprop.h_rate_hy
+    printed: "(helper)"
+    label: "Rate from the 5-year, half-year convention table for the year of recovery"
+    type: Rate
+    expr: {op: keyed_lookup, table: macrs_gds, keys: [rprop.h_y5, rprop.h_hy, rprop.h_ryear]}
+
+  - id: rprop.h_dep_hy
+    printed: "(helper)"
+    label: "Multiply column (c) by the applicable rate from the appropriate table (5-year property, half-year convention)"
+    type: NonNegDollars
+    expr: {op: multiply_rate, amount: rprop.basis, rate: rprop.h_rate_hy}
+
+  - id: rprop.h_pre
+    printed: "(helper)"
+    label: "Placed in service before 1987 (MACRS generally applies only to property placed in service after 1986)"
+    type: Bool
+    expr: {op: test, eq: [rprop.year, {const: "before1987"}]}
+
+  - id: rprop.h_res_done
+    printed: "(helper)"
+    label: "Residential rental property past its last year with a rate in Table A-6"
+    type: Bool
+    expr:
+      op: test
+      all:
+        - {op: test, eq: [rprop.kind, {const: "residential"}]}
+        - op: test
+          any:
+            - {op: test, gt: [rprop.h_ryear, {const: 29, type: Count}]}
+            - op: test
+              all:
+                - {op: test, eq: [rprop.h_ryear, {const: 29, type: Count}]}
+                - op: test
+                  any:
+                    - {op: test, eq: [rprop.month, {const: "m1"}]}
+                    - {op: test, eq: [rprop.month, {const: "m2"}]}
+                    - {op: test, eq: [rprop.month, {const: "m3"}]}
+                    - {op: test, eq: [rprop.month, {const: "m4"}]}
+                    - {op: test, eq: [rprop.month, {const: "m5"}]}
+                    - {op: test, eq: [rprop.month, {const: "m6"}]}
+
+  - id: rprop.h_non_done
+    printed: "(helper)"
+    label: "Nonresidential real property with no rate left in 2025"
+    type: Bool
+    expr:
+      op: test
+      all:
+        - {op: test, eq: [rprop.kind, {const: "nonresidential"}]}
+        - op: test
+          any:
+            - {op: test, ge: [rprop.h_ryear, {const: 34, type: Count}]}
+            - op: test
+              all:
+                - {op: test, eq: [rprop.h_ryear, {const: 33, type: Count}]}
+                - op: test
+                  any:
+                    - {op: test, eq: [rprop.month, {const: "m1"}]}
+                    - {op: test, eq: [rprop.month, {const: "m2"}]}
+                    - {op: test, eq: [rprop.month, {const: "m3"}]}
+                    - {op: test, eq: [rprop.month, {const: "m4"}]}
+    note: "Nonresidential real property placed in service in 1987 to 1992 was depreciated over 31.5 years (Pub. 946 Table A-7, which has no rate after year 33), so it has no deduction in 2025. Property placed in service in January to April 1993 has none either, because Table A-7 is blank in year 33 for those months. May 1993 is open: property placed in service before May 13 is 31.5-year property and later property is 39-year property, and the month alone does not tell which. May 1993 is treated as 39-year property (Table A-7a). The supplied macrs_mm table covers only Tables A-6 and A-7a."
+
+  - id: rprop.h_pers_done
+    printed: "(helper)"
+    label: "5-year property past its last year of recovery"
+    type: Bool
+    expr:
+      op: test
+      all:
+        - {op: test, eq: [rprop.kind, {const: "personal"}]}
+        - {op: test, gt: [rprop.h_ryear, rprop.h_last5]}
+
+  - id: rprop.h_done
+    printed: "(helper)"
+    label: "No depreciation deduction for 2025 (recovery complete, or not MACRS property)"
+    type: Bool
+    expr:
+      op: test
+      any:
+        - {op: test, eq: [rprop.h_pre, {const: true}]}
+        - {op: test, eq: [rprop.h_res_done, {const: true}]}
+        - {op: test, eq: [rprop.h_non_done, {const: true}]}
+        - {op: test, eq: [rprop.h_pers_done, {const: true}]}
+    note: "Property placed in service before 1987 is not MACRS property. Its ACRS recovery ended long before 2025, so it gets zero. This assumes the guard on rprop.h_pre settles the result before the recovery-year lookup, which may have no row for before1987."
+
+  - id: rprop.dep
+    printed: "(g)"
+    label: "Depreciation deduction. Multiply column (c) by the applicable rate from the appropriate table."
+    type: NonNegDollars
+    expr:
+      op: choose
+      alternatives:
+        - guard: {op: test, eq: [rprop.h_done, {const: true}]}
+          then: rprop.h_zero
+        - guard:
+            op: test
+            all:
+              - {op: test, eq: [rprop.h_done, {const: false}]}
+              - {op: test, ne: [rprop.kind, {const: "personal"}]}
+          then: rprop.h_dep_mm
+        - guard:
+            op: test
+            all:
+              - {op: test, eq: [rprop.h_done, {const: false}]}
+              - {op: test, eq: [rprop.kind, {const: "personal"}]}
+          then: rprop.h_dep_hy
+    refuses: [rprop.screen]
+    note: "Residential rental property uses 27.5 years and nonresidential real property uses 39 years, both mid-month (MM) and straight line, from the table rate for the month placed in service and the year of recovery. Property that is not a building is treated as 5-year property ('Appliances, carpets, furniture, etc., used in a rental real estate activity') with the half-year convention. Three points are open. First, whether the mid-quarter convention applies depends on all MACRS property placed in service during the year (the 40% test), which this slice cannot see, so half-year is used. Second, a fence or driveway is a land improvement whose class depends on its class life (Pub. 946), which is not among the inputs; it is treated as 5-year property here, which may be wrong. Third, disposals, basis changes, ADS, the special allowance and section 179 are refused through rprop.screen."
+```

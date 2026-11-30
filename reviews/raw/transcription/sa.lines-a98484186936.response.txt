@@ -1,0 +1,297 @@
+```yaml
+lines:
+  - id: sa.h_zero
+    printed: "(helper)"
+    label: "Zero"
+    type: NonNegDollars
+    expr: {op: param, ref: sales.zero}
+
+  - id: sa.h_withheld_if_any
+    printed: "(helper)"
+    label: "State and local income taxes withheld from your salary during 2025 (Form W-2), if any"
+    type: NonNegDollars
+    expr:
+      op: choose
+      alternatives:
+        - guard: {op: test, eq: [sa.state_tax_any, {const: true}]}
+          then: sa.line5a
+        - guard: {op: test, eq: [sa.state_tax_any, {const: false}]}
+          then: sa.h_zero
+
+  - id: sa.h_other_income_tax_if_any
+    printed: "(helper)"
+    label: "Other state and local income taxes paid in 2025 (withheld from other income, paid for a prior year, estimated payments, mandatory fund contributions), if any"
+    type: NonNegDollars
+    expr:
+      op: choose
+      alternatives:
+        - guard: {op: test, eq: [sa.state_tax_other_any, {const: true}]}
+          then: sa.state_tax_other
+        - guard: {op: test, eq: [sa.state_tax_other_any, {const: false}]}
+          then: sa.h_zero
+
+  - id: sa.line5a_total
+    printed: "5a"
+    label: "State and local income taxes or general sales taxes. You may include either income taxes or general sales taxes on line 5a, but not both. If you elect to include general sales taxes instead of income taxes, check this box"
+    type: NonNegDollars
+    expr: {op: sum, of: [sa.h_withheld_if_any, sa.h_other_income_tax_if_any]}
+    refuses: [sa.sales_tax_wish]
+    note: "The general sales tax election (actual expenses or optional tables) is not computed; the box case is refused through sa.sales_tax_wish and only the income-tax case is encoded."
+
+  - id: sa.home_asked
+    printed: "(helper)"
+    label: "Did you own a home or other real estate, or pay interest on a loan secured by a boat, camper or mobile home, or on a mortgage on a home in another person's name (home mortgage questions apply)?"
+    type: Bool
+    expr:
+      op: test
+      any:
+        - {op: test, eq: [sa.home_owner, {const: true}]}
+        - {op: test, eq: [sa.home_other, {const: true}]}
+    note: "The pages do not define this interface; read as whether the home mortgage interest questions (line 8) apply to the return, that is, the filer owned a home or real estate or paid interest on a qualifying home-type loan."
+
+  - id: sa.h_mortgage_limited
+    printed: "(helper)"
+    label: "One or more of the limits on home mortgage interest applies (proceeds not used to buy, build or substantially improve the home; debt over the limit; mortgages more than fair market value); see Pub. 936"
+    type: Bool
+    expr:
+      op: test
+      all:
+        - {op: test, eq: [sa.home_asked, {const: true}]}
+        - op: test
+          any:
+            - {op: test, eq: [sa.mortgage_over_limit, {const: true}]}
+            - {op: test, eq: [sa.mortgage_other_use, {const: true}]}
+
+  - id: sa.h_mortgage_credit
+    printed: "(helper)"
+    label: "Claiming the mortgage interest credit (subtract Form 8396, line 3, from deductible interest)"
+    type: Bool
+    expr:
+      op: test
+      all:
+        - {op: test, eq: [sa.home_asked, {const: true}]}
+        - {op: test, eq: [s3.mcc, {const: true}]}
+    note: "The instructions say to subtract Form 8396, line 3, from line 8a when claiming the mortgage interest credit; that subtraction is not computed here, so a filer holding a mortgage credit certificate is refused at line 8a."
+
+  - id: sa.line8a
+    printed: "8a"
+    label: "Home mortgage interest and points reported to you on Form 1098. See instructions if limited"
+    type: NonNegDollars
+    expr:
+      op: choose
+      alternatives:
+        - guard: {op: test, eq: [sa.home_asked, {const: true}]}
+          then: sa.mortgage_interest
+        - guard: {op: test, eq: [sa.home_asked, {const: false}]}
+          then: sa.h_zero
+    refuses: [sa.h_mortgage_limited, sa.h_mortgage_credit]
+
+  - id: sa.h_gift_limited
+    printed: "(helper)"
+    label: "Deduction for gifts by cash or check is limited (see Pub. 526)"
+    type: Bool
+    expr:
+      op: test
+      all:
+        - {op: test, eq: [sa.gifts, {const: true}]}
+        - {op: test, eq: [sa.charity_limited, {const: true}]}
+
+  - id: sa.line11_if_gifts
+    printed: "11"
+    label: "Gifts by cash or check. If you made any gift of $250 or more, see instructions"
+    type: NonNegDollars
+    expr:
+      op: choose
+      alternatives:
+        - guard: {op: test, eq: [sa.gifts, {const: true}]}
+          then: sa.line11
+        - guard: {op: test, eq: [sa.gifts, {const: false}]}
+          then: sa.h_zero
+    refuses: [sa.h_gift_limited]
+
+  - id: sa.line16
+    printed: "16"
+    label: "Other—from list in instructions. List type and amount"
+    type: NonNegDollars
+    expr: {op: smaller_of, of: [sa.gambling_losses, s1.line8b]}
+    refuses: [sa.estate_tax_income, sa.bond_premium, sa.debt_instrument_loss, sa.pension_unrecovered, sa.impairment_work, s3.repaid_income]
+    note: "Only gambling losses (to the extent of gambling winnings on Schedule 1, line 8b) are computed. The other listed items are refused through their screening inputs. Casualty and theft losses of income-producing property and a net qualified disaster loss have no supplied input; they are outside this slice and treated as absent."
+
+  - id: sa.h_base
+    printed: "(helper)"
+    label: "Standard deduction for your filing status"
+    type: NonNegDollars
+    expr: {op: param, ref: sa.standard_base}
+
+  - id: sa.h_extra
+    printed: "(helper)"
+    label: "Additional amount for each box checked on line 12d"
+    type: NonNegDollars
+    expr: {op: param, ref: sa.standard_extra}
+
+  - id: sa.h_tp_age_count
+    printed: "(helper)"
+    label: "You were born before January 2, 1961 (boxes checked)"
+    type: Count
+    expr:
+      op: sum_over
+      collection: person
+      field: person.one
+      where:
+        op: test
+        all:
+          - {op: test, eq: [person.role, {const: "taxpayer"}]}
+          - {op: test, eq: [person.age65_box, {const: true}]}
+
+  - id: sa.h_tp_blind_count
+    printed: "(helper)"
+    label: "You are blind (boxes checked)"
+    type: Count
+    expr:
+      op: sum_over
+      collection: person
+      field: person.one
+      where:
+        op: test
+        all:
+          - {op: test, eq: [person.role, {const: "taxpayer"}]}
+          - {op: test, eq: [person.blind, {const: true}]}
+
+  - id: sa.h_sp_age_count
+    printed: "(helper)"
+    label: "Spouse was born before January 2, 1961 (boxes checked)"
+    type: Count
+    expr:
+      op: sum_over
+      collection: person
+      field: person.one
+      where:
+        op: test
+        all:
+          - {op: test, eq: [person.role, {const: "spouse"}]}
+          - {op: test, eq: [person.age65_box, {const: true}]}
+
+  - id: sa.h_sp_blind_count
+    printed: "(helper)"
+    label: "Spouse is blind (boxes checked)"
+    type: Count
+    expr:
+      op: sum_over
+      collection: person
+      field: person.one
+      where:
+        op: test
+        all:
+          - {op: test, eq: [person.role, {const: "spouse"}]}
+          - {op: test, eq: [person.blind, {const: true}]}
+
+  - id: sa.h_tp_age_amt
+    printed: "(helper)"
+    label: "Additional amount for your age box"
+    type: NonNegDollars
+    expr: {op: multiply_count, amount: sa.h_extra, count: sa.h_tp_age_count}
+
+  - id: sa.h_tp_blind_amt
+    printed: "(helper)"
+    label: "Additional amount for your blindness box"
+    type: NonNegDollars
+    expr: {op: multiply_count, amount: sa.h_extra, count: sa.h_tp_blind_count}
+
+  - id: sa.h_sp_age_amt
+    printed: "(helper)"
+    label: "Additional amount for spouse's age box"
+    type: NonNegDollars
+    expr: {op: multiply_count, amount: sa.h_extra, count: sa.h_sp_age_count}
+
+  - id: sa.h_sp_blind_amt
+    printed: "(helper)"
+    label: "Additional amount for spouse's blindness box"
+    type: NonNegDollars
+    expr: {op: multiply_count, amount: sa.h_extra, count: sa.h_sp_blind_count}
+
+  - id: sa.h_sp_amt
+    printed: "(helper)"
+    label: "Additional amounts for spouse's boxes"
+    type: NonNegDollars
+    expr: {op: sum, of: [sa.h_sp_age_amt, sa.h_sp_blind_amt]}
+
+  - id: sa.h_spouse_boxes_apply
+    printed: "(helper)"
+    label: "Spouse boxes may be checked (married filing jointly, or married filing separately with a spouse who had no income, isn't filing and can't be claimed as a dependent)"
+    type: Bool
+    expr:
+      op: test
+      any:
+        - {op: test, eq: [f1040.status, {const: "mfj"}]}
+        - op: test
+          all:
+            - {op: test, eq: [f1040.status, {const: "mfs"}]}
+            - {op: test, eq: [sa.spouse_extra, {const: true}]}
+    note: "Spouse boxes are not checked for head of household; for qualifying surviving spouse the chart allows only the filer's two boxes. For married filing separately the spouse's boxes are read from the spouse's person entry when sa.spouse_extra is yes."
+
+  - id: sa.h_sp_amt_if_apply
+    printed: "(helper)"
+    label: "Additional amounts for spouse's boxes, where spouse boxes may be checked"
+    type: NonNegDollars
+    expr:
+      op: choose
+      alternatives:
+        - guard: {op: test, eq: [sa.h_spouse_boxes_apply, {const: true}]}
+          then: sa.h_sp_amt
+        - guard: {op: test, eq: [sa.h_spouse_boxes_apply, {const: false}]}
+          then: sa.h_zero
+
+  - id: sa.h_std_figured
+    printed: "(helper)"
+    label: "Standard deduction (amount for filing status plus amounts for boxes checked on line 12d)"
+    type: NonNegDollars
+    expr: {op: sum, of: [sa.h_base, sa.h_tp_age_amt, sa.h_tp_blind_amt, sa.h_sp_amt_if_apply]}
+
+  - id: sa.h_spouse_itemizes_mfs
+    printed: "(helper)"
+    label: "Married filing separately and your spouse itemizes deductions (line 12b)"
+    type: Bool
+    expr:
+      op: test
+      all:
+        - {op: test, eq: [f1040.status, {const: "mfs"}]}
+        - {op: test, eq: [sa.spouse_itemizes, {const: true}]}
+
+  - id: sa.h_standard
+    printed: "(helper)"
+    label: "Standard deduction (zero if the box on line 12b is checked)"
+    type: NonNegDollars
+    expr:
+      op: choose
+      alternatives:
+        - guard: {op: test, eq: [sa.h_spouse_itemizes_mfs, {const: true}]}
+          then: sa.h_zero
+        - guard: {op: test, eq: [sa.h_spouse_itemizes_mfs, {const: false}]}
+          then: sa.h_std_figured
+    refuses: [sa.dependent, sa.excluded_income]
+    note: "The Standard Deduction Worksheet for Dependents and the dual-status zero are not computed; they are refused through sa.dependent. The increased standard deduction for a net qualified disaster loss has no supplied input and is not computed. sa.excluded_income is listed because Schedule A line 5e then needs the State and Local Tax Deduction Worksheet amounts (Form 2555/4563, Puerto Rico) that are not supplied."
+
+  - id: sa.itemizes
+    printed: "(helper)"
+    label: "Itemize deductions (Schedule A, line 17) instead of taking the standard deduction"
+    type: Bool
+    expr:
+      op: test
+      any:
+        - {op: test, gt: [sa.line17, sa.h_standard]}
+        - {op: test, eq: [sa.elect_itemize, {const: true}]}
+        - {op: test, eq: [sa.h_spouse_itemizes_mfs, {const: true}]}
+    note: "Read as: itemize when total itemized deductions exceed the standard deduction (the larger of the two), when the filer elects to itemize (line 18 box), or when the standard deduction is zero because a married-filing-separately spouse itemizes. On a tie the standard deduction is taken."
+
+  - id: sa.deduction
+    printed: "(helper)"
+    label: "Standard deduction or itemized deductions (Form 1040, line 12e)"
+    type: NonNegDollars
+    expr:
+      op: choose
+      alternatives:
+        - guard: {op: test, eq: [sa.itemizes, {const: true}]}
+          then: sa.line17
+        - guard: {op: test, eq: [sa.itemizes, {const: false}]}
+          then: sa.h_standard
+```

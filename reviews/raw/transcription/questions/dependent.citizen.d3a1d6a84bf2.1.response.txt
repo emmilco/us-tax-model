@@ -1,0 +1,9 @@
+```yaml
+verdict: "NARROW"
+findings:
+  - kind: "NARROW"
+    situation: "A U.S. citizen filer has a nonresident-alien child who was lawfully placed with them for legal adoption and lived with them all year, but the adoption was not yet final, so the filer answers no because the child is not yet their 'adopted child'."
+    source_text: "i1040gi p. 20, Adopted child: \"An adopted child is always treated as your own child. An adopted child includes a child lawfully placed with you for legal adoption.\"; Exception to citizen test: \"If you are a U.S. citizen or U.S. national and your adopted child lived with you all year as a member of your household, that child meets the requirement to be a U.S. citizen\""
+    why: "The question says 'your adopted child' but does not say this includes a child placed with you for adoption. A filer whose adoption is still pending would answer no, which takes the child out of the dependent, child tax credit and credit for other dependents lines that the exception should reach."
+    bound: ""
+```

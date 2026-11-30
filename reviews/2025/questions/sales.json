@@ -20,7 +20,7 @@
      "model": "claude-opus-5-5",
      "cost": 0.046892,
      "date": "2026-11-10",
-     "response": ".transcription/questions/sales.aggregate_eligible.9ac3a231b788.1.response.txt"
+     "response": "reviews/raw/transcription/questions/sales.aggregate_eligible.9ac3a231b788.1.response.txt"
     }
    ],
    "type": "Bool",
@@ -76,7 +76,7 @@
      "model": "claude-opus-5-5",
      "cost": 0.164152,
      "date": "2026-11-10",
-     "response": ".transcription/questions/sales.box.fa144fa05461.1.response.txt"
+     "response": "reviews/raw/transcription/questions/sales.box.fa144fa05461.1.response.txt"
     }
    ],
    "type": "Enum(sales_box)",
@@ -156,7 +156,7 @@
      "model": "claude-opus-5-5",
      "cost": 0.12499199999999999,
      "date": "2026-11-10",
-     "response": ".transcription/questions/sales.code.f76dba9d2f28.1.response.txt"
+     "response": "reviews/raw/transcription/questions/sales.code.f76dba9d2f28.1.response.txt"
     }
    ],
    "type": "Enum(sales_code)",
@@ -234,7 +234,7 @@
      "model": "claude-opus-5-5",
      "cost": 0.139516,
      "date": "2026-11-10",
-     "response": ".transcription/questions/sales.correct_basis.75d6ec717056.1.response.txt"
+     "response": "reviews/raw/transcription/questions/sales.correct_basis.75d6ec717056.1.response.txt"
     }
    ],
    "type": "NonNegDollars",
@@ -309,7 +309,7 @@
      "model": "claude-opus-5-5",
      "cost": 0.133904,
      "date": "2026-11-10",
-     "response": ".transcription/questions/sales.proceeds.ad37f14df200.1.response.txt"
+     "response": "reviews/raw/transcription/questions/sales.proceeds.ad37f14df200.1.response.txt"
     }
    ],
    "type": "NonNegDollars",
@@ -399,7 +399,7 @@
      "model": "claude-opus-5-5",
      "cost": 0.074004,
      "date": "2026-11-10",
-     "response": ".transcription/questions/sales.reported_basis.dda8393f1b2d.1.response.txt"
+     "response": "reviews/raw/transcription/questions/sales.reported_basis.dda8393f1b2d.1.response.txt"
     }
    ],
    "type": "NonNegDollars",
@@ -441,7 +441,7 @@
      "model": "claude-opus-5-5",
      "cost": 0.033828,
      "date": "2026-11-10",
-     "response": ".transcription/questions/sales.route.7664e05bf808.1.response.txt"
+     "response": "reviews/raw/transcription/questions/sales.route.7664e05bf808.1.response.txt"
     }
    ],
    "type": "Enum(sales_route)",
@@ -497,7 +497,7 @@
      "model": "claude-opus-5-5",
      "cost": 0.135444,
      "date": "2026-11-10",
-     "response": ".transcription/questions/sales.wash_loss.ef58cf87ca09.1.response.txt"
+     "response": "reviews/raw/transcription/questions/sales.wash_loss.ef58cf87ca09.1.response.txt"
     }
    ],
    "type": "NonNegDollars",

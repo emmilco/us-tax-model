@@ -1,0 +1,46 @@
+lines:
+  - key: "2"
+    status: MISMATCH
+    reason: 'IRS line 2 includes "Schedule K-1 (Form 1065), box 14, code A" and other income per instructions; restatement uses only this person Schedule C results.'
+  - key: "8a"
+    status: MATCH
+    reason: 'Restatement takes W-2 boxes 3 and 7 and refuses railroad retirement compensation, an allowed narrowing of the IRS line.'
+  - key: "3"
+    status: MISMATCH
+    reason: 'IRS line 3 says "Combine lines 1a, 1b, and 2"; restatement enters only the amount from line 2.'
+  - key: "4a"
+    status: MATCH
+    reason: 'Matches the IRS conditional: if line 3 is more than zero multiply by 92.35%, otherwise enter line 3.'
+  - key: "4b"
+    status: MISMATCH
+    reason: 'IRS line 4b says "If you elect one or both of the optional methods, enter the total of lines 15 and 17 here"; restatement always enters zero.'
+  - key: "4c"
+    status: MATCH
+    reason: 'Matches combining lines 4a and 4b, entering the combined amount when $400 or more, otherwise zero for the stop and church-employee exception.'
+  - key: "5b"
+    status: MISMATCH
+    reason: 'IRS line 5b says "Multiply line 5a by 92.35% (0.9235). If less than $100, enter -0-"; restatement always enters zero.'
+  - key: "6"
+    status: MATCH
+    reason: 'Adds line 4c and line 5b as the IRS line says.'
+  - key: "7"
+    status: MATCH
+    reason: 'Enters the 2025 maximum of $176,100 as printed on the IRS line.'
+  - key: "8d"
+    status: MISMATCH
+    reason: 'IRS line 8d says "Add lines 8a, 8b, and 8c"; restatement enters only line 8a.'
+  - key: "9"
+    status: MATCH
+    reason: 'Subtracts line 8d from line 7 and floors at -0- as the IRS line says.'
+  - key: "10"
+    status: MATCH
+    reason: 'Multiplies the smaller of line 6 or line 9 by 12.4% as the IRS line says.'
+  - key: "11"
+    status: MATCH
+    reason: 'Multiplies line 6 by 2.9% as the IRS line says.'
+  - key: "12"
+    status: MATCH
+    reason: 'Adds lines 10 and 11 as the IRS line says.'
+  - key: "13"
+    status: MATCH
+    reason: 'Multiplies line 12 by 50% as the IRS line says.'

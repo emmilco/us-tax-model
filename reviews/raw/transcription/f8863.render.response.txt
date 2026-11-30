@@ -1,0 +1,78 @@
+```yaml
+lines:
+  - key: "1"
+    status: MATCH
+    reason: "Form line 1 says to 'enter the total of all amounts from all Parts III, line 30'. The restatement sums line 30 over you, your spouse and your claimed dependents. It enters zero when no credit can be claimed (married filing separately, claimed as a dependent, or no expenses paid)."
+  - key: "2"
+    status: MATCH
+    reason: "Gives $180,000 for married filing jointly and $90,000 for single, head of household and qualifying surviving spouse, as the form does. The extra $90,000 for married filing separately never applies, because the eligibility gate excludes that status."
+  - key: "3"
+    status: MATCH
+    reason: "Takes Form 1040 line 11b. The refusal excludes filers with Form 2555, Form 4563 or excluded Puerto Rico income, which is the case the form sends to Pub. 970."
+  - key: "4"
+    status: MATCH
+    reason: "Subtracts line 3 from line 2 with a floor of zero. Later lines are reported only when line 4 is more than zero, which matches the form's 'If zero or less, stop; you can't take any education credit.'"
+  - key: "5"
+    status: MATCH
+    reason: "Gives $20,000 for married filing jointly and $10,000 for the other allowed statuses, as the form does."
+  - key: "7"
+    status: MATCH
+    reason: "Folds in line 6: use 1.000 when line 4 is at least line 5, otherwise line 4 divided by line 5, rounded to three places (the form allows 'at least three places'). Then multiplies line 1 by that result. The Form 8862 and ban refusal covers the instruction cases it excludes."
+  - key: "7 (box)"
+    status: MATCH
+    reason: "Checked when line 7 is above zero, the return is not joint (condition 3), and the filer meets condition 1(a, b or c) and condition 2 (a parent alive at the end of 2025). This follows the instructions: 'If you meet these conditions, check the box next to line 7.'"
+  - key: "8"
+    status: MATCH
+    reason: "Zero when the box is checked (the form says 'skip line 8'); otherwise line 7 times 40%, as the form says."
+  - key: "9"
+    status: MATCH
+    reason: "Line 7 minus line 8, as the form says. When the box is checked, line 8 is zero, so line 9 equals line 7."
+  - key: "10"
+    status: MATCH
+    reason: "Total of all Parts III, line 31, as the form and the line 10 instructions say."
+  - key: "11"
+    status: MATCH
+    reason: "Smaller of line 10 or $10,000. Lines 11 to 17 are reported only when line 10 is above zero, matching 'If zero, skip lines 11 through 17.'"
+  - key: "12"
+    status: MATCH
+    reason: "Line 11 times 20%, as the form says."
+  - key: "13"
+    status: MATCH
+    reason: "Gives $180,000 for married filing jointly and $90,000 for the other allowed statuses, as the form does."
+  - key: "14"
+    status: MATCH
+    reason: "Takes Form 1040 line 11b. The refusal covers Form 2555, Form 4563 and excluded Puerto Rico income, which the line 14 instructions say to add back."
+  - key: "15"
+    status: MATCH
+    reason: "Line 13 minus line 14 with a floor of zero, as the form says."
+  - key: "16"
+    status: MATCH
+    reason: "Gives $20,000 for married filing jointly and $10,000 for the other allowed statuses, as the form does."
+  - key: "18"
+    status: MATCH
+    reason: "Folds in line 17: line 15 divided by line 16, rounded to three places and capped at 1, then multiplied by line 12. When line 10 is zero, line 12 is absent or zero, so line 18 is zero as the form directs."
+  - key: "(CLW 1)"
+    status: MATCH
+    reason: "Worksheet line 1: 'Enter the amount from Form 8863, line 18.'"
+  - key: "(CLW 2)"
+    status: MATCH
+    reason: "Worksheet line 2: 'Enter the amount from Form 8863, line 9.'"
+  - key: "(CLW 3)"
+    status: MATCH
+    reason: "Worksheet line 3: 'Add lines 1 and 2.'"
+  - key: "(CLW 4)"
+    status: MATCH
+    reason: "Worksheet line 4: 'Enter the amount from Form 1040 or 1040-SR, line 18.'"
+  - key: "(CLW 5)"
+    status: MATCH
+    reason: "The IRS line totals Schedule 3 lines 1, 2, 6d and 6l. The restatement adds lines 1 and 2, and its refusal names lines 6d and 6l (credits this tool does not prepare) as excluded."
+  - key: "(CLW 6)"
+    status: MATCH
+    reason: "Worksheet line 6: 'Subtract line 5 from line 4', with no floor, which the restatement also omits."
+  - key: "(CLW 7)"
+    status: MATCH
+    reason: "Worksheet line 7: 'Enter the smaller of line 3 or line 6.'"
+  - key: "19"
+    status: MATCH
+    reason: "Form line 19: 'Enter the amount from line 7 of the Credit Limit Worksheet.'"
+```

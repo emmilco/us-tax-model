@@ -1,0 +1,42 @@
+```yaml
+lines:
+  - key: "(Step 5, 1)"
+    status: MATCH
+    reason: "The IRS text says 'Enter the amount from Form 1040 or 1040-SR, line 1z', and the restatement does that. The refusal covers the clergy and church-employee cases, which the instructions handle with a different line 1 amount."
+  - key: "(Step 5, 2)"
+    status: MATCH
+    reason: "Line 2 asks for 'the Medicaid waiver payment amounts excluded from income on Schedule 1, line 8s, unless you choose to include these amounts in earned income, in which case enter -0-'. The restatement takes each person's line 8s amount, or zero when that person chose to include it, which allows the spousal per-person choice the TIP permits."
+  - key: "(Step 5, 3)"
+    status: MATCH
+    reason: "This is 'Subtract line 2 from line 1', as printed."
+  - key: "(Step 5, 4)"
+    status: MATCH
+    reason: "The line asks for nontaxable combat pay the filer elects to include. The program refuses whenever there is any nontaxable combat pay, so in every case it supports the amount is $0."
+  - key: "(Step 5, 5)"
+    status: MATCH
+    reason: "This is 'Add lines 3 and 4. This is your earned income', as printed."
+  - key: "4b"
+    status: MATCH
+    reason: "Line 4b says 'Combine lines 1e, 2c, 3, and 4a'. Line 4a is the Step 5 earned income. The helper gives Schedule SE line 3 less line 13 (1e) for a person filing Schedule SE, otherwise Schedule C line 31 (2b), combined for both spouses. Line 3 (statutory employees), optional methods and church income are excluded by refusals."
+  - key: "6 (eic.wsb_6)"
+    status: MATCH
+    reason: "Line 6 says 'Enter your total earned income from Part 4, line 4b'. Line 6 is reached only after line 4b passes the 'If line 4b is zero or less, STOP' test, so flooring at zero leaves the value equal to 4b."
+  - key: "1"
+    status: MATCH
+    reason: "For filers who answered No to Step 5 question 2, this is the Step 5 earned income, as Worksheet A line 1 directs. For self-employed filers it carries Worksheet B line 6 into rows that run the same lookups as Worksheet B lines 7–11, so the credit is the same."
+  - key: "2"
+    status: MATCH
+    reason: "It looks up line 1 in the EIC Table by filing status and the number of qualifying children with valid SSNs. An amount under $1, the first row of the table, gives no credit."
+  - key: "3"
+    status: MATCH
+    reason: "The IRS text says 'Enter the amount from Form 1040 or 1040-SR, line 11b', and the restatement does that."
+  - key: "4"
+    status: MATCH
+    reason: "This is 'Are the amounts on lines 3 and 1 the same?', expressed as a Yes/No value."
+  - key: "5"
+    status: MATCH
+    reason: "Line 5 is filled in only when line 3 is not less than $10,620/$17,730 (no children) or $23,350/$30,470 (one or more, married filing jointly in the second figure). It then looks up line 3 in the EIC Table column for filing status and the number of qualifying children with valid SSNs, as printed."
+  - key: "6 (eic.line6)"
+    status: MATCH
+    reason: "If line 4 is Yes, line 6 is line 2. If line 4 is No, it is line 2 when line 5 is left blank, otherwise 'the smaller amount' of lines 5 and 2, as printed."
+```

@@ -1,0 +1,208 @@
+lines:
+  - id: refund.line1
+    printed: "1"
+    label: "Enter the income tax refund from Form(s) 1099-G (or similar statement). But don’t enter more than the amount of your state and local income taxes shown on your 2024 Schedule A, line 5d"
+    type: NonNegDollars
+    expr: {op: smaller_of, of: [refund.received, refund.line5d_2024]}
+    refuses: [refund.box8, refund.not_2024, refund.exc_tax, refund.exc_who]
+  - id: refund.line2
+    printed: "2"
+    label: "Is the amount of state and local income taxes (or general sales taxes), real estate taxes, and personal property taxes paid in 2024 (generally, this is the amount reported on your 2024 Schedule A, line 5d) more than the amount on your 2024 Schedule A, line 5e? No. Enter the amount from line 1 on line 3 and go to line 4. Yes. Subtract the amount on your 2024 Schedule A, line 5e, from the amount of state and local income taxes (or general sales taxes), real estate taxes, and personal property taxes paid in 2024 (generally, this is the amount reported on your 2024 Schedule A, line 5d)."
+    type: NonNegDollars
+    expr: {op: subtract_floor0, from: refund.line5d_2024, take: refund.line5e_2024}
+  - id: refund.line3
+    printed: "3"
+    label: "Is the amount on line 1 more than the amount on line 2? No. STOP. None of your refund is taxable. Yes. Subtract line 2 from line 1."
+    type: NonNegDollars
+    expr:
+      op: choose
+      alternatives:
+        - guard: {op: test, le: [refund.line5d_2024, refund.line5e_2024]}
+          then: refund.line1
+        - guard:
+            op: test
+            all:
+              - {op: test, gt: [refund.line5d_2024, refund.line5e_2024]}
+              - {op: test, gt: [refund.line1, refund.line2]}
+          then: refund.h_line3_diff
+        - guard:
+            op: test
+            all:
+              - {op: test, gt: [refund.line5d_2024, refund.line5e_2024]}
+              - {op: test, le: [refund.line1, refund.line2]}
+          then: refund.h_zero
+  - id: refund.line4
+    printed: "4"
+    label: "Enter your total itemized deductions from your 2024 Schedule A, line 17."
+    type: NonNegDollars
+    expr: {op: copy, from: refund.line17_2024}
+  - id: refund.line5
+    printed: "5"
+    label: "Enter the amount shown below for the filing status claimed on your 2024 Form 1040 or 1040-SR. Single or married filing separately—$14,600. Married filing jointly or qualifying surviving spouse—$29,200. Head of household—$21,900."
+    type: NonNegDollars
+    expr:
+      op: choose
+      alternatives:
+        - guard: {op: test, eq: [refund.status, {const: "single"}]}
+          then: refund.h_std_single
+        - guard: {op: test, eq: [refund.status, {const: "mfs"}]}
+          then: refund.h_std_single
+        - guard: {op: test, eq: [refund.status, {const: "mfj"}]}
+          then: refund.h_std_joint
+        - guard: {op: test, eq: [refund.status, {const: "qss"}]}
+          then: refund.h_std_joint
+        - guard: {op: test, eq: [refund.status, {const: "hoh"}]}
+          then: refund.h_std_hoh
+  - id: refund.line6
+    printed: "6"
+    label: "Check any boxes that apply. You were born before January 2, 1960. You are blind. Spouse was born before January 2, 1960. Spouse is blind. No boxes checked. Enter -0-. Multiply the number of boxes checked by $1,550 ($1,950 if your 2024 filing status was single or head of household)."
+    type: NonNegDollars
+    expr:
+      op: sum
+      of:
+        - refund.h_box_you_born
+        - refund.h_box_you_blind
+        - refund.h_box_spouse_born
+        - refund.h_box_spouse_blind
+  - id: refund.line7
+    printed: "7"
+    label: "Add lines 5 and 6."
+    type: NonNegDollars
+    expr: {op: sum, of: [refund.line5, refund.line6]}
+  - id: refund.line8
+    printed: "8"
+    label: "Is the amount on line 7 less than the amount on line 4? No. STOP. None of your refund is taxable. Yes. Subtract line 7 from line 4."
+    type: NonNegDollars
+    expr: {op: subtract_floor0, from: refund.line4, take: refund.line7}
+  - id: refund.line9
+    printed: "9"
+    label: "Taxable part of your refund. Enter the smaller of line 3 or line 8 here and on Schedule 1, line 1."
+    type: NonNegDollars
+    expr:
+      op: choose
+      alternatives:
+        - guard: {op: test, eq: [refund.itemized, {const: false}]}
+          then: refund.h_zero
+        - guard:
+            op: test
+            all:
+              - {op: test, eq: [refund.itemized, {const: true}]}
+              - {op: test, eq: [refund.sales, {const: true}]}
+          then: refund.h_zero
+        - guard:
+            op: test
+            all:
+              - {op: test, eq: [refund.itemized, {const: true}]}
+              - {op: test, eq: [refund.sales, {const: false}]}
+          then: refund.h_line9_smaller
+  - id: refund.h_zero
+    printed: "(helper)"
+    label: "Zero helper"
+    type: NonNegDollars
+    expr: {op: param, ref: ss.zero}
+  - id: refund.h_std_single
+    printed: "(helper)"
+    label: "Standard deduction amount for single or married filing separately on the 2024 return"
+    type: NonNegDollars
+    expr: {op: param, ref: refund.std_single}
+  - id: refund.h_std_joint
+    printed: "(helper)"
+    label: "Standard deduction amount for married filing jointly or qualifying surviving spouse on the 2024 return"
+    type: NonNegDollars
+    expr: {op: param, ref: refund.std_joint}
+  - id: refund.h_std_hoh
+    printed: "(helper)"
+    label: "Standard deduction amount for head of household on the 2024 return"
+    type: NonNegDollars
+    expr: {op: param, ref: refund.std_hoh}
+  - id: refund.h_box_unmarried
+    printed: "(helper)"
+    label: "Amount per checked box for a 2024 filing status of single or head of household"
+    type: NonNegDollars
+    expr: {op: param, ref: refund.box_unmarried}
+  - id: refund.h_box_married
+    printed: "(helper)"
+    label: "Amount per checked box for a 2024 filing status other than single or head of household"
+    type: NonNegDollars
+    expr: {op: param, ref: refund.box_married}
+  - id: refund.h_box_value
+    printed: "(helper)"
+    label: "Amount per checked box for the 2024 filing status"
+    type: NonNegDollars
+    expr:
+      op: choose
+      alternatives:
+        - guard: {op: test, eq: [refund.status, {const: "single"}]}
+          then: refund.h_box_unmarried
+        - guard: {op: test, eq: [refund.status, {const: "mfs"}]}
+          then: refund.h_box_married
+        - guard: {op: test, eq: [refund.status, {const: "mfj"}]}
+          then: refund.h_box_married
+        - guard: {op: test, eq: [refund.status, {const: "qss"}]}
+          then: refund.h_box_married
+        - guard: {op: test, eq: [refund.status, {const: "hoh"}]}
+          then: refund.h_box_unmarried
+  - id: refund.h_box_you_born
+    printed: "(helper)"
+    label: "Amount for the taxpayer born before January 2, 1960 box"
+    type: NonNegDollars
+    expr:
+      op: choose
+      alternatives:
+        - guard: {op: test, eq: [refund.you_born, {const: true}]}
+          then: refund.h_box_value
+        - guard: {op: test, eq: [refund.you_born, {const: false}]}
+          then: refund.h_zero
+  - id: refund.h_box_you_blind
+    printed: "(helper)"
+    label: "Amount for the taxpayer blind box"
+    type: NonNegDollars
+    expr:
+      op: choose
+      alternatives:
+        - guard: {op: test, eq: [refund.you_blind, {const: true}]}
+          then: refund.h_box_value
+        - guard: {op: test, eq: [refund.you_blind, {const: false}]}
+          then: refund.h_zero
+  - id: refund.h_box_spouse_born
+    printed: "(helper)"
+    label: "Amount for the spouse born before January 2, 1960 box"
+    type: NonNegDollars
+    expr:
+      op: choose
+      alternatives:
+        - guard: {op: test, eq: [refund.spouse_born, {const: true}]}
+          then: refund.h_box_value
+        - guard: {op: test, eq: [refund.spouse_born, {const: false}]}
+          then: refund.h_zero
+  - id: refund.h_box_spouse_blind
+    printed: "(helper)"
+    label: "Amount for the spouse blind box"
+    type: NonNegDollars
+    expr:
+      op: choose
+      alternatives:
+        - guard: {op: test, eq: [refund.spouse_blind, {const: true}]}
+          then: refund.h_box_value
+        - guard: {op: test, eq: [refund.spouse_blind, {const: false}]}
+          then: refund.h_zero
+  - id: refund.h_line3_diff
+    printed: "(helper)"
+    label: "Line 1 minus line 2 when line 1 is larger"
+    type: NonNegDollars
+    expr: {op: subtract_floor0, from: refund.line1, take: refund.line2}
+  - id: refund.h_line9_smaller
+    printed: "(helper)"
+    label: "Smaller of line 3 and line 8"
+    type: NonNegDollars
+    expr: {op: smaller_of, of: [refund.line3, refund.line8]}
+  - id: refund.taxable
+    printed: "(helper)"
+    label: "Taxable part of the state and local income tax refund"
+    type: NonNegDollars
+    expr: {op: copy, from: refund.line9}
+  - id: refund.has
+    printed: "(helper)"
+    label: "Whether any part of the state and local income tax refund is taxable"
+    type: Bool
+    expr: {op: test, gt: [refund.taxable, {const: 0}]}

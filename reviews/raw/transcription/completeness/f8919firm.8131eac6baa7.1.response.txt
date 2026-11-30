@@ -1,0 +1,31 @@
+```yaml
+claims:
+  - item: "f8919firm.one"
+    sentences:
+      - quote: "Name of person who must file this form. If married, complete a separate Form 8919 for each spouse who must file this form."
+        page: "f8919 p. 1"
+    why_uncovered: "The firm row has no question or field linking it to the taxpayer or the spouse. Nothing in the encoding keeps each spouse's firms on that spouse's own Form 8919. Lines 7–10 apply the $176,100 social security wage base per person against that person's own W-2 social security wages on line 8. On a joint return, firms belonging to both spouses could be pooled into one line 6, which would misstate the social security tax on line 11."
+    effect: "amount"
+  - item: "f8919firm.one"
+    sentences:
+      - quote: "Column (a). Enter the name of the firm for which you worked. If you received a Form 1099-MISC and/or 1099-NEC from the firm, enter the firm’s name exactly as it is entered on Form 1099-MISC and/or 1099-NEC."
+        page: "f8919 p. 2"
+      - quote: "If you received a Form 1099-MISC and/or 1099-NEC from the firm, enter the firm’s federal identification number that is entered on Form 1099-MISC and/or 1099-NEC."
+        page: "f8919 p. 2"
+      - quote: "If you are unable to obtain the number, enter “unknown.”"
+        page: "f8919 p. 2"
+      - quote: "(e) Check if Form 1099-MISC and/or 1099-NEC was received."
+        page: "f8919 p. 1"
+      - quote: "If you worked as an employee for more than five firms in 2025, attach additional Form(s) 8919 with lines 1 through 5 completed. Complete lines 6 through 13 on only one Form 8919."
+        page: "f8919 p. 2"
+    why_uncovered: "The firm row asks only for the reason code and the wages. Nothing captures the firm's name (column a), its EIN/SSN or 'unknown' (column b), or the 1099 checkbox (column e). Nothing handles attaching extra forms when there are more than five firms."
+    effect: "presentation"
+  - item: "f8919firm.reason"
+    sentences:
+      - quote: "Column (d). Complete only if reason code A or C is entered in column (c)."
+        page: "f8919 p. 2"
+      - quote: "(d) Date of IRS determination or correspondence (MM/DD/YYYY) (see instructions)"
+        page: "f8919 p. 1"
+    why_uncovered: "The reason code is asked, but the encoding never asks for the date of the IRS determination letter or correspondence. Column (d) must be completed when code A or C is chosen."
+    effect: "presentation"
+```

@@ -1,0 +1,6 @@
+verdict: "NARROW"
+findings:
+  - kind: "NARROW"
+    situation: "A filer elected to transfer a clean vehicle credit to the dealer at sale and therefore is not claiming the credit on the return, but the IRS still requires Form 8936 and Schedule A with the return."
+    irs_text: "i8936 p. 1, Reminders: \"If you elect to transfer the credit, you must file Form 8936 and Schedule A (Form 8936) with your return for the tax year in which the vehicle was placed in service.\""
+    why: "The question asks whether the filer wants to claim the credit \"on this return,\" so this filer can truthfully answer No; the tool then computes line 7 as zero and does not stop for the required Form 8936."

@@ -1,0 +1,14 @@
+```yaml
+verdict: "WIDE"
+findings:
+  - kind: "WIDE"
+    situation: "A filer bought untaxed items for a business that is registered for sales tax, answers yes because the purchases were 'for a business', and the gate sends that tax to the Form ST-141 / line 59 path."
+    source_text: "ny_it201i p. 18: \"You owe sales or use tax for purchases related to a business not registered for sales tax purposes, rental real estate, or royalty activities.\" and \"You may not use this line to report: • any sales and use tax on business purchases if the business is registered for sales and use tax purposes. You must report this tax on the business's sales tax return.\""
+    why: "The question says 'purchases for a business' with no 'not registered for sales tax' qualifier. Use tax on a registered business's purchases must not go on line 59 at all, but a truthful yes brings it into the ST-141 gate."
+    bound: ""
+  - kind: "WIDE"
+    situation: "A filer owes unpaid use tax on an out-of-state car, boat, trailer, ATV or snowmobile costing $1,000 or more, answers yes, and that tax is routed to Form ST-141 for line 59."
+    source_text: "ny_it201i p. 18: \"You may not use this line to report: ... • any unpaid sales and use tax on motor vehicles, trailers, all-terrain vehicles, vessels, or snowmobiles. This tax is paid directly to the Department of Motor Vehicles (DMV).\""
+    why: "The question ('an item or service costing $1,000 or more') and its help do not exclude these items. A truthful yes therefore brings in use tax the instructions bar from line 59."
+    bound: ""
+```

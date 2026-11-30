@@ -1,0 +1,6 @@
+lines:
+  - id: oi8z.taxable
+    printed: "(helper)"
+    label: "Total other income reported on Schedule 1, line 8z"
+    type: NonNegDollars
+    expr: {op: sum_over, collection: oi8z, field: oi8z.amount}

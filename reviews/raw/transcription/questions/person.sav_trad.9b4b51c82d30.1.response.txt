@@ -1,0 +1,7 @@
+verdict: "WIDE"
+findings:
+  - kind: "WIDE"
+    situation: "A self-employed filer who made SEP contributions for themselves answers Yes, because the help says to include \"a SEP IRA you contribute to yourself\", so those contributions flow to IRA Deduction Worksheet line 11 and Form 8880 line 1."
+    source_text: "Question help: \"Contributions to a traditional IRA (including a SEP IRA you contribute to yourself, but not employer contributions to a SEP or SIMPLE IRA)\"; i1040gi p. 98 line 11: \"Enter traditional IRA contributions made ... for 2025 to your IRA on line 11a\"; f8880 p. 2: \"elective deferrals to a 401(k), 403(b), governmental 457(b), SEP, SIMPLE\" (line 2, not line 1)"
+    why: "A self-employed person's SEP contributions are employer contributions, deducted on Schedule 1 line 16, not the IRA deduction on line 20. They are not traditional IRA contributions for Form 8880 line 1, so the help brings in amounts that are counted elsewhere. Only regular traditional IRA contributions made to a SEP IRA belong on these lines."
+    bound: ""

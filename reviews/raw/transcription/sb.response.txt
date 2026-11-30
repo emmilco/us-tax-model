@@ -1,0 +1,43 @@
+```yaml
+lines:
+  - id: sb.line2
+    printed: "2"
+    label: "Add the amounts on line 1"
+    type: NonNegDollars
+    expr:
+      op: sum_over
+      collection: interest
+      field: interest.amount
+    refuses: [sb.unsupported]
+    cite: "i1040sb (TY2025) p. 1, Part I, Line 1 (including Nominees); p. 2, Accrued interest, Original issue discount (OID), Amortizable bond premium"
+    note: "The instructions for line 1 report all taxable interest by payer. They also allow a subtraction to be shown below the line 1 subtotal for nominee interest, accrued interest, an OID adjustment or an ABP adjustment, with the result entered on line 2. Those subtractions are outside this tool and are refused through sb.unsupported. Line 2 is therefore the total of the payer amounts. The early withdrawal penalty field of each interest entry is not part of line 2."
+  - id: sb.line3
+    printed: "3"
+    label: "Excludable interest on series EE and I U.S. savings bonds issued after 1989. Attach Form 8815"
+    type: NonNegDollars
+    expr:
+      op: param
+      ref: ss.zero
+    refuses: [sb.unsupported]
+    cite: "i1040sb (TY2025) p. 2, Line 3"
+    note: "The savings bond interest exclusion (Form 8815) is covered by the screening input sb.unsupported, and the tool refuses when it applies. In the computed case no exclusion is claimed, so the line is zero. It uses the zero-valued NonNegDollars parameter ss.zero because no Schedule B zero parameter is supplied."
+  - id: sb.line4
+    printed: "4"
+    label: "Subtract line 3 from line 2. Enter the result here and on Form 1040 or 1040-SR, line 2b"
+    type: Dollars
+    expr:
+      op: subtract
+      from: sb.line2
+      take: sb.line3
+    cite: "i1040sb (TY2025) p. 1-2, Part I, Lines 1-3"
+  - id: sb.line6
+    printed: "6"
+    label: "Add the amounts on line 5. Enter the total here and on Form 1040 or 1040-SR, line 3b"
+    type: NonNegDollars
+    expr:
+      op: copy
+      from: sb.ordinary_dividends
+    refuses: [sb.unsupported]
+    cite: "i1040sb (TY2025) p. 2, Part II, Line 5 (including Nominees)"
+    note: "Line 5 reports all ordinary dividends, which the instructions say should be shown in box 1a of Forms 1099-DIV. The supplied input sb.ordinary_dividends is the total of box 1a, so line 6 copies it. Subtracting nominee dividends to reach line 6 is refused through sb.unsupported."
+```

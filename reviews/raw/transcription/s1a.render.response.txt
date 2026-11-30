@@ -1,0 +1,132 @@
+```yaml
+lines:
+  - key: "1"
+    status: MATCH
+    reason: "Enters Form 1040 line 11b, as the form directs."
+  - key: "2a"
+    status: MATCH
+    reason: "Enters $0. The refusal excludes excluded Puerto Rico income and Form 2555/4563 filers, the only cases where lines 2a–2d would be nonzero."
+  - key: "2b"
+    status: MATCH
+    reason: "Enters $0. The refusal on line 2a, which covers lines 2a to 2d, excludes Form 2555 filers."
+  - key: "2c"
+    status: MATCH
+    reason: "Enters $0. The refusal on line 2a, which covers lines 2a to 2d, excludes Form 2555 filers."
+  - key: "2d"
+    status: MATCH
+    reason: "Enters $0. The refusal on line 2a, which covers lines 2a to 2d, excludes Form 4563 filers."
+  - key: "2e"
+    status: MATCH
+    reason: "Adds lines 2a through 2d, as printed."
+  - key: "3"
+    status: MATCH
+    reason: "Adds lines 1 and 2e, as printed."
+  - key: "4a"
+    status: MATCH
+    reason: "Enters $0 when there is more than one employer, as the form directs ('enter -0- on lines 4a and 4b'). Otherwise it enters the employer's W-2 box 7, Form 4070 or box 14 tip amount, matching methods 1–3. A refusal excludes mixed occupations and nonqualified tips."
+  - key: "4b"
+    status: MATCH
+    reason: "Enters $0. A refusal fires whenever Form 4137 tips exist, which leaves only the 'If Form 4137 is not filed, enter -0-' case."
+  - key: "4c"
+    status: MATCH
+    reason: "Enters the larger of line 4a or line 4b for one employer. For more than one employer it enters worksheet line 2 (lines 1A–1E, column (d)), per the instructions."
+  - key: "5"
+    status: MATCH
+    reason: "Enters $0. Refusals exclude trade or business income: Schedule C tips, and Schedule E/F through the Schedule 1 scope screen."
+  - key: "6"
+    status: MATCH
+    reason: "Adds lines 4c and 5, as printed."
+  - key: "7"
+    status: MATCH
+    reason: "Enters the smaller of line 6 or $25,000, as printed."
+  - key: "8"
+    status: MATCH
+    reason: "Enters the amount from line 3, as printed."
+  - key: "9"
+    status: MATCH
+    reason: "Enters $300,000 for married filing jointly and $150,000 otherwise, as printed."
+  - key: "10"
+    status: MATCH
+    reason: "Subtracts line 9 from line 8. The 'zero or less' redirect is carried out at line 13."
+  - key: "12"
+    status: MATCH
+    reason: "Line 11 is the positive part of line 10 rounded down to whole thousands. Multiplying it by 1/10 equals $100 per thousand, as the form directs."
+  - key: "13"
+    status: MATCH
+    reason: "Gives zero for married filing separately and zero unless the recipient has a valid SSN. Otherwise it enters line 7 when line 8 is not more than line 9, or line 7 minus line 12 floored at zero. This matches the line 13 text, the line 10 instruction and the Part II caution."
+  - key: "14a"
+    status: MATCH
+    reason: "Sums each employer's qualified overtime (FLSA premium by method 1–4 or the employer-reported amount), including overtime not in box 1, as the line 14a instructions direct. It counts only people with a valid SSN; refusals exclude reasonable-method estimates and special FLSA rules."
+  - key: "14b"
+    status: MATCH
+    reason: "Enters $0. Refusals exclude overtime reported on Form 1099-NEC or 1099-MISC."
+  - key: "14c"
+    status: MATCH
+    reason: "Adds lines 14a and 14b, as printed."
+  - key: "15"
+    status: MATCH
+    reason: "Enters the smaller of line 14c or $12,500 ($25,000 if married filing jointly), as printed."
+  - key: "16"
+    status: MATCH
+    reason: "Enters the amount from line 3, as printed."
+  - key: "17"
+    status: MATCH
+    reason: "Enters $300,000 for married filing jointly and $150,000 otherwise, as printed."
+  - key: "18"
+    status: MATCH
+    reason: "Subtracts line 17 from line 16. The 'zero or less' redirect is carried out at line 21."
+  - key: "20"
+    status: MATCH
+    reason: "Line 19 is the positive part of line 18 rounded down to whole thousands. Multiplying it by 1/10 equals $100 per thousand."
+  - key: "21"
+    status: MATCH
+    reason: "Gives zero for married filing separately or without a valid SSN. Otherwise it enters line 15 when line 16 is not more than line 17, or line 15 minus line 20 floored at zero, per the form and the line 18 instruction."
+  - key: "23"
+    status: MATCH
+    reason: "Sums column (iii) over all loans, including any beyond two on an attached statement. Each loan's column (iii) is its QPVLI minus column (ii), floored at zero, matching the line 22 instruction."
+  - key: "24"
+    status: MATCH
+    reason: "Enters the smaller of line 23 or $10,000, as printed."
+  - key: "25"
+    status: MATCH
+    reason: "Enters the amount from line 3, as printed."
+  - key: "26"
+    status: MATCH
+    reason: "Enters $200,000 for married filing jointly and $100,000 otherwise, as printed."
+  - key: "27"
+    status: MATCH
+    reason: "Subtracts line 26 from line 25. The 'zero or less' redirect is carried out at line 30."
+  - key: "29"
+    status: MATCH
+    reason: "Line 28 is the positive part of line 27 rounded up to whole thousands, as printed. Multiplying it by 1/5 equals $200 per thousand."
+  - key: "30"
+    status: MATCH
+    reason: "Enters line 24 when line 25 is not more than line 26. Otherwise it enters line 24 minus line 29, floored at zero, per the form and the line 27 instruction."
+  - key: "31"
+    status: MATCH
+    reason: "Enters line 3 when someone born before January 2, 1961 has a valid SSN and the return is not married filing separately, consistent with the Part V caution."
+  - key: "32"
+    status: MATCH
+    reason: "Enters $150,000 for married filing jointly and $75,000 otherwise, as printed."
+  - key: "33"
+    status: MATCH
+    reason: "Subtracts line 32 from line 31. The 'zero or less' redirect is carried out at line 35."
+  - key: "34"
+    status: MATCH
+    reason: "Multiplies the positive part of line 33 by 6%, as printed."
+  - key: "35"
+    status: MATCH
+    reason: "Enters $6,000 when line 31 is not more than line 32. Otherwise it enters $6,000 minus line 34, floored at zero, as printed."
+  - key: "36a"
+    status: MATCH
+    reason: "Enters line 35 when you were born before January 2, 1961 and have a valid SSN, and zero for married filing separately. A refusal excludes a person who died in 2025 before reaching age 65."
+  - key: "36b"
+    status: MISMATCH
+    reason: "The form says 'If you are married filing jointly, your spouse has a valid social security number..., and your spouse was born before January 2, 1961, enter the amount from line 35.' The restatement tests only the spouse's birth date and SSN, never the filing status. For a return that is neither joint nor married filing separately, any spouse entry would receive line 35."
+  - key: "37"
+    status: MATCH
+    reason: "Adds lines 36a and 36b, as printed."
+  - key: "38"
+    status: MATCH
+    reason: "Adds lines 13, 21, 30, and 37, as printed."
+```

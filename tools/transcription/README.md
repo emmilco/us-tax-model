@@ -179,7 +179,7 @@ back the same.
 
 `rulings.py`, `rule.py` (`--family deepseek`) and `check_logs.py` address a log
 by (kind, form, family); the Claude family is implied when none is named. The
-raw prompt and response under `.transcription/` and `.classm/` take the same
+raw prompt and response under `reviews/raw/transcription/` and `reviews/raw/classm/` take the same
 stem, so `--from-response --model deepseek-flash` re-reads that family's
 saved response. A second family's class M fixture cases carry the family as a
 suffix on the case id (`classm.qdcg.1.deepseek`) so no two families' cases
@@ -261,8 +261,8 @@ deliberately. `classm.py` rebuilds its document's jobs before every run, so it n
 works from jobs of older data; it rebuilds the data first only when `tools/build_fresh.py`
 finds the build stale, so runs side by side do not each rebuild an unchanged tree.
 
-Raw prompts and responses are kept under the git-ignored `.transcription/`;
-the committed artifact is the log. For transcription/render/class M, cached responses
+Raw prompts, responses and metadata are kept under the tracked `reviews/raw/` (`raw_evidence.py`; tools/README.md,
+"Raw review evidence and the scratch folders"); the log is the record that names them. For transcription/render/class M, cached responses
 are bound to the exact prompt, system prompt, model, policy and explicit
 reasoning effort. A changed request requires a fresh call; it cannot relabel
 an old response. `--dry-run` writes a separate `.preview.prompt.txt`.
@@ -369,7 +369,7 @@ subject, so a prompt change applies at each gate's next real change (`CLAUDE.md`
   medium or high finding. Logged per form in `reviews/<year>/false_no/<form>.json` (the form of the condition), ruled
   in `reviews/<year>/false_no/rulings.json` under `unruled:<gate>` with the review's `prompt_sha`, and checked in
   `check-all` by `check_false_no.py` (`stale`, `unruled`, `rerun`, `orphan`; report
-  `reports/<year>/false_no_currency.md`). Raw prompts and replies are under `.transcription/false_no/`.
+  `reports/<year>/false_no_currency.md`). The replies are under `reviews/raw/transcription/false_no/`, the prompts in the scratch `.transcription/false_no/`.
 
 ```
 python3 tools/transcription/screen_review.py --gates-only --dry-run      # prompts and estimated cost, no call
@@ -433,8 +433,7 @@ the reviewed document) and writes `.transcription/triage/<year>/<stem>.json` (gi
 demand; New York under `.transcription/triage/ny/<year>/`) with comparison counts, difference kinds and
 witnesses. A ruling written while a record of the reply it rules exists keeps a compact stamp of that line
 (`triage`: verdict, kind names, witness ids, policy) in the rulings file. `--explain` rebuilds one witness and
-prints both derivation trees. Every reply is read from the committed review log, so triage runs without the
-git-ignored review data. Each section is evaluated against the reply that judged it: a section marked
+prints both derivation trees. Every reply is read from the committed review log, so triage needs no raw file. Each section is evaluated against the reply that judged it: a section marked
 `Reviewed in: pass <id>` against that pass's recorded reply (its receipt, when this checkout holds it, must
 answer the block's prompt hash and equal the recorded reply; one it lacks is recorded as `receipt_verified:
 false`), with the project's other computed lines spliced beside it as

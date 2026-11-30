@@ -1,0 +1,46 @@
+lines:
+  - key: "12"
+    status: MATCH
+    reason: "Line 12 is the section 179 expense deduction, and the restatement takes the section 179 allowed amount for this business, consistent with the separate-business allocation instruction."
+  - key: "14"
+    status: MATCH
+    reason: "Line 14 is the special depreciation allowance for qualified property other than listed property placed in service during the tax year; the helper sums the non-listed 2025 special allowance."
+  - key: "17"
+    status: MATCH
+    reason: "Line 17 is MACRS deductions for assets placed in service before 2025; the helper sums prior-year MACRS for non-listed assets."
+  - key: "19a(g)"
+    status: MATCH
+    reason: "Line 19a is 3-year property, column (g), for 2025 GDS assets; the helper selects non-listed 2025 property with period y3."
+  - key: "19b(g)"
+    status: MATCH
+    reason: "Line 19b is 5-year property, column (g), for 2025 GDS assets; the helper selects non-listed 2025 property with period y5."
+  - key: "19c(g)"
+    status: MATCH
+    reason: "Line 19c is 7-year property, column (g), for 2025 GDS assets; the helper selects non-listed 2025 property with period y7."
+  - key: "19d(g)"
+    status: MATCH
+    reason: "Line 19d is 10-year property, column (g), for 2025 GDS assets; the helper selects non-listed 2025 property with period y10."
+  - key: "19f(g)"
+    status: MATCH
+    reason: "Line 19f is 20-year property, column (g), for 2025 GDS assets; the helper selects non-listed 2025 property with period y20."
+  - key: "19e(g)"
+    status: MATCH
+    reason: "Line 19e is 15-year property, column (g); the y15 and y15sl helpers are both 15-year non-listed 2025 MACRS components."
+  - key: "21"
+    status: MATCH
+    reason: "IRS line 21 directs the listed-property amount from line 28, which is exactly the helper referenced."
+  - key: "22"
+    status: MISMATCH
+    reason: "The restatement omits lines 15 and 16, lines 19g through 19j, and line 20. IRS line 22 says: 'Add amounts from line 12, lines 14 through 17, lines 19 and 20 in column (g), and line 21.'"
+  - key: "25"
+    status: MISMATCH
+    reason: "The helper sums asset.bonus_2025 for listed property, but that asset helper uses line 14, which is expressly for property '(other than listed property)'; line 25 is the special allowance for qualified listed property used more than 50% in a qualified business use."
+  - key: "26(h)"
+    status: MISMATCH
+    reason: "The helper uses asset.dep_listed, built from line 19(g) and line 17 MACRS; Part III says 'Don’t include listed property,' while line 26(h) is the Part V depreciation deduction for listed property used more than 50% in a qualified business use."
+  - key: "28"
+    status: MISMATCH
+    reason: "The helper adds only line 25 and line 26(h). IRS line 28 says: 'Add amounts in column (h), lines 25 through 27,' so line 27 is omitted."
+  - key: "29"
+    status: MISMATCH
+    reason: "The helper uses asset.s179_2025, which references line 6(c), but line 6 instructions say 'Do not include any listed property on line 6. Enter the elected section 179 cost of listed property in column (i) of line 26.' Line 29 is limited to column (i), line 26."

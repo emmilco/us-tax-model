@@ -1,0 +1,20 @@
+```yaml
+verdict: "NARROW"
+findings:
+  - kind: "NARROW"
+    situation: "A farmer who files federal Schedule F (not Schedule C) and owns no rental or royalty property claimed bonus depreciation in an earlier year on farm equipment still in use in 2025, so the computed condition is false and the question is never asked."
+    irs_text: "ny_it225i p. 21, S-213: \"If you claimed a depreciation deduction for such property; and no exception for resurgence zone or New York liberty zone property applies, then complete Part 1 of Form IT-398\""
+    why: "S-213 applies to anyone who claimed depreciation on IRC § 168(k) property, whatever the activity. The computed condition only checks for a Schedule C or rental/royalty property, so Schedule F farm depreciation is missed."
+  - kind: "NARROW"
+    situation: "A partner, S corporation shareholder or trust beneficiary has no Schedule C and no rental or royalty property, but the entity reports an S-213 New York depreciation amount for § 168(k) property, so the question is never reached."
+    irs_text: "ny_it225i p. 21, S-213: \"Partners, shareholders, and beneficiaries: Do not complete Form IT-398 to determine the amount to enter. Enter the amount provided to you by the entity of which you are a partner, shareholder, or beneficiary\""
+    why: "S-213 gives pass-through owners an amount from the entity. The computed condition does not consider K-1 income, and the scope question asks only about renting out property or receiving royalties."
+  - kind: "NARROW"
+    situation: "A filer who closed a sole proprietorship before 2025 (so files no Schedule C in 2025) disposed of earlier-year § 168(k) business property in 2025 on Form 4797, so the earlier-year § 168(k) question is not asked."
+    irs_text: "ny_it225i p. 21, S-214: \"If you disposed of IRC § 168(k) property placed in service inside or outside New York State on or after June 1, 2003 ... and your total federal depreciation deduction was more than the New York depreciation deduction for that property, then complete Part 2 of Form IT-398\""
+    why: "Earlier-year § 168(k) property still requires New York treatment when it is disposed of, even with no current Schedule C. The gate keys on a 2025 Schedule C, so this situation is dropped."
+  - kind: "NARROW"
+    situation: "A filer with no Schedule C or rental property who is still allowed federal employee business expenses (for example, an Armed Forces reservist, qualified performing artist or fee-basis official using Form 2106) took bonus depreciation in an earlier year on a vehicle still used in 2025."
+    irs_text: "ny_it225i p. 20–21, S-213: \"New York State does not follow the federal depreciation rules for IRC § 168(k) property placed in service inside or outside New York State on or after June 1, 2003.\""
+    why: "S-213 does not limit itself to Schedule C or rental activity. Depreciation claimed through Form 2106 falls outside the computed condition."
+```

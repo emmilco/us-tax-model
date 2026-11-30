@@ -1,0 +1,37 @@
+```yaml
+claims:
+  - item: "f4137row.col_c"
+    sentences:
+      - quote: "This should include any allocated tips shown on your Form(s) W-2, box 8, unless you have adequate records to show that your unreported tips are less than the amount in box 8."
+        page: "f4137 p. 2"
+      - quote: "Tips you didn’t report at all (include any allocated tips (see Allocated tips, earlier) shown on your Form(s) W-2, box 8, unless you can prove that your unreported tips are less than the amount in box 8)."
+        page: "f4137 p. 2"
+      - quote: "Don’t use Form 4137 to report tips received for work covered by the Railroad Retirement Tax Act."
+        page: "f4137 p. 2"
+    why_uncovered: "The col_c question asks for the total tips received, including unreported tips. It does not ask about allocated tips in Form W-2 box 8, so it does not apply the rule that box 8 allocated tips must be included unless the filer has records showing actual unreported tips were less. Nothing asks whether the tips came from work covered by the Railroad Retirement Tax Act. No refusal excludes those tips from Form 4137."
+    effect: "amount"
+  - item: "f4137row.col_d"
+    sentences:
+      - quote: "Tips reported timely are included in gross income of the employee for the month and year in which the report is made."
+        page: "f4137 p. 2"
+      - quote: "Tips reported late are included in gross income of the employee for the month and year earned and received."
+        page: "f4137 p. 2"
+      - quote: "You must report your tips to your employer by the 10th day of the month following the month you received them."
+        page: "f4137 p. 2"
+      - quote: "If the 10th day of the month falls on a Saturday, Sunday, or legal holiday, give your employer the report by the next business day."
+        page: "f4137 p. 2"
+    why_uncovered: "The col_d question asks only for tips 'reported to this employer for 2025'. It does not apply the timing rule that decides which year's Form 4137 the tips belong on. December 2025 tips reported on time in January 2026 go on the 2026 form. December 2024 tips reported on time in January 2025 go on the 2025 form. Late-reported tips go in the year they were earned. The same timing also decides the reported-tip part of the col_c total, and nothing in the encoding addresses it."
+    effect: "amount"
+  - item: "f4137row"
+    sentences:
+      - quote: "Enter your employer’s name exactly as shown on your Form W-2."
+        page: "f4137 p. 2"
+      - quote: "For each employer’s name you entered in column (a), enter the employer identification number (EIN) or the words “Applied For” exactly as shown on your Form W-2."
+        page: "f4137 p. 2"
+      - quote: "If you had more than five employers in 2025, attach a statement that contains all of the information (and in a similar format) as required on Form 4137, line 1, or complete and attach line 1 of additional Form(s) 4137."
+        page: "f4137 p. 2"
+      - quote: "Include your name, social security number, and calendar year (2025) on the top of any attachment."
+        page: "f4137 p. 2"
+    why_uncovered: "The row encodes only columns (c) and (d). Nothing asks for the employer name or the EIN for columns (a) and (b). Nothing handles the attachment or extra Form 4137 required when there are more than five employers."
+    effect: "presentation"
+```

@@ -1,0 +1,12 @@
+```yaml
+verdict: "UNCLEAR"
+findings:
+  - kind: "UNCLEAR"
+    situation: "A filer who chose single or head of household lives in a common-law marriage that their state recognizes and may answer No to the bare gate question 'Have you ever been married?'"
+    irs_text: "p501 p. 6, Considered married: \"You are living together in a common law marriage recognized in the state where you now live or in the state where the common law marriage began.\""
+    why: "The gate question has no help text saying a recognized common-law marriage counts, so such a filer could read it as asking only about a ceremonial marriage and answer No. That No would skip household.married_dec31, whose help covers this case, and the 2025 community-property and spouse-died questions."
+  - kind: "WIDE"
+    situation: "A single or head-of-household filer whose divorce became final years before 2025, and who has not remarried, answers Yes to 'Have you ever been married?'"
+    irs_text: "p501 p. 6, Divorced persons: \"If you are divorced under a final decree by the last day of the year, you are considered unmarried for the whole year.\""
+    why: "This filer reaches all three gated questions, but each one is no for them: not married at the end of 2025, no spouse who died in 2025, and no marriage during 2025 in a community property state."
+```

@@ -77,7 +77,7 @@ Findings: none. No line left open.
 
 ## Landing round (2026-11-14)
 
-Lane land3-adj6 (claude-opus-5-5, judgment; tax year 2025, us). Open lines of the Claude transcription log after the line-scoped pass 12f36e046fb1 of the interview redraft, rerun after the fix that keys two or more computed `(screen)` lines as `(screen) (<id>)` (`docs/provisional/lanes/land3-screen.md`). Evidence: the executable triage record of that pass (`.transcription/triage/2025/ira.json`, executable-triage-v2; 1,986 fixtures, 500 generated returns seed 20261026), `triage.py --explain` derivations where cited, the archived sources and `forms/2025/ira.yaml`. Triage applies the project's display condition only; the reply's own display conditions were ruled by reading its expressions. Full ruling text: the log and its sidecar; rulings file `/tmp/land3-adj6/ira.json`. The deepseek log is dormant and not ruled.
+Lane land3-adj6 (claude-opus-5-5, judgment; tax year 2025, us). Open lines of the Claude transcription log after the line-scoped pass 12f36e046fb1 of the interview redraft, rerun after the fix that keys two or more computed `(screen)` lines as `(screen) (<id>)` (`docs/provisional/lanes/land3-screen.md`). Evidence: the executable triage record of that pass (`reviews/raw/transcription/triage/2025/ira.json`, executable-triage-v2; 1,986 fixtures, 500 generated returns seed 20261026), `triage.py --explain` derivations where cited, the archived sources and `forms/2025/ira.yaml`. Triage applies the project's display condition only; the reply's own display conditions were ruled by reading its expressions. Full ruling text: the log and its sidecar; rulings file `/tmp/land3-adj6/ira.json`. The deepseek log is dormant and not ruled.
 
 | family | kind | line | class | evidence | deciding source | reason |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -103,7 +103,7 @@ Counts: claude classm representation 2. Findings: none. Left open: none.
 
 ## Goal-1 round (2026-11-15)
 
-Lane b1-adj-b (claude-opus-5-5, judgment; tax year 2025, us), B1 merge worktree nx-b1. Open lines of the Claude transcription log (b349202bae5e (line-scoped)), ruled against `.transcription/triage/2025/ira.json` (executable-triage-v2, log sha matches), the archived sources and `forms/2025/ira.yaml`. Rulings `/tmp/b1-adj-b/ira.json`, applied with `rule.py --kind transcription`; full text in the log and sidecar.
+Lane b1-adj-b (claude-opus-5-5, judgment; tax year 2025, us), B1 merge worktree nx-b1. Open lines of the Claude transcription log (b349202bae5e (line-scoped)), ruled against `reviews/raw/transcription/triage/2025/ira.json` (executable-triage-v2, log sha matches), the archived sources and `forms/2025/ira.yaml`. Rulings `/tmp/b1-adj-b/ira.json`, applied with `rule.py --kind transcription`; full text in the log and sidecar.
 
 | family | kind | line | class | evidence | deciding source | reason |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -113,7 +113,7 @@ Counts: claude transcription model error 1. Findings: none. Left open: none.
 
 ## Goal-1 coverage-expansion round (2026-11-15)
 
-Lane xadj-e (claude-opus-5-5, judgment; tax year 2025, us), coverage-expansion merge worktree xint. Open lines of the Claude transcription log after the line-scoped round-2 review (rerun_all ran triage and carry), ruled against `.transcription/triage/2025/ira.json` (fresh for this reply), the archived sources and `forms/2025/ira.yaml`. Rulings `/tmp/xadj/e/ira.transcription.json` (retirement.taxable and amount_a amended to verbatim quotes), applied with `rule.py --kind transcription`; full text in the log and sidecar.
+Lane xadj-e (claude-opus-5-5, judgment; tax year 2025, us), coverage-expansion merge worktree xint. Open lines of the Claude transcription log after the line-scoped round-2 review (rerun_all ran triage and carry), ruled against `reviews/raw/transcription/triage/2025/ira.json` (fresh for this reply), the archived sources and `forms/2025/ira.yaml`. Rulings `/tmp/xadj/e/ira.transcription.json` (retirement.taxable and amount_a amended to verbatim quotes), applied with `rule.py --kind transcription`; full text in the log and sidecar.
 
 | family | kind | line | class | evidence | deciding source | reason |
 | --- | --- | --- | --- | --- | --- | --- |

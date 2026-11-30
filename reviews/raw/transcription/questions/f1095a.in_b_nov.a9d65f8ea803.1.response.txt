@@ -1,0 +1,19 @@
+```yaml
+verdict: "NARROW"
+findings:
+  - kind: "NARROW"
+    situation: "November 2025 was the first month of a grace period: APTC was paid and the filer never paid that month's own premium, so it was still unpaid by the return due date."
+    source_text: "i1095a (2025) p. 3, Column B: \"In a month where premiums are not fully paid and advance credit payments are made, you must report the SLCSP premium that would apply as if the enrollment premiums had been paid in full for the following situations. • It is the first month of a grace period for the enrollees. • The monthly premium payment threshold has been met...\""
+    why: "The question tells the filer to enter zero whenever that month's premiums were not paid by the return due date. It does not carve out the first grace-period month, the payment-threshold month or the emergency-order month, where the SLCSP premium is still required."
+    bound: ""
+  - kind: "WIDE"
+    situation: "Everyone on the policy was enrolled after November 1 (and not from a birth, adoption, foster placement or court-order date), so column B correctly shows -0- even though column A shows a premium that was paid."
+    source_text: "i1095a (2025) p. 2, Column B: \"If all covered individuals enroll after the first of the month, and no individual's coverage is effective on the date of the individual's birth, adoption, placement in foster care, or on the effective date of a court order, enter -0- in column B for that month.\" Question: \"the correct applicable SLCSP premium if column B is ... zero for a month whose premiums were paid by the due date of your return (from the Marketplace's tool...)\""
+    why: "The question treats a zero in column B for a paid month as something to replace with a figure from the tool. A filer would then enter an SLCSP premium for a month the lines must carry as zero, and that amount also flows into the line 33B/11(b) annual total."
+    bound: ""
+  - kind: "UNCLEAR"
+    situation: "Column B shows a zero for November, and that month's premiums were paid on time."
+    source_text: "Question: \"the amount in column B, or the correct applicable SLCSP premium if column B is blank, wrong (...), or zero for a month whose premiums were paid by the due date of your return (from the Marketplace's tool...)\"; i8962 (2025) p. 14: \"the SLCSP premium reported in Part III, lines 21 through 32, column B, of Form 1095-A may be wrong, left blank, or reported as -0-.\""
+    why: "The clause \"or zero for a month whose premiums were paid\" can be read as a third answer (enter zero) rather than a third condition for looking up the correct SLCSP premium. Under the first reading the filer enters 0 instead of the SLCSP premium the line needs."
+    bound: ""
+```

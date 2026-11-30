@@ -1,0 +1,14 @@
+```yaml
+verdict: "NARROW"
+findings:
+  - kind: "NARROW"
+    situation: "A filer inherits a vehicle with the decedent's qualifying loan and then refinances it with a new loan of their own that includes cash-out proceeds."
+    source_text: "fr-2025-24154 p. 21, § 1.163-16(d)(5)(ii)(B)(3): \"Any refinancing of an SPVL in connection with a transfer by reason of death\"; (d)(4): \"The amount of the new loan that is an SPVL is limited to the outstanding balance of the refinanced loan as of the date of the refinancing.\""
+    why: "The 'refinanced' option covers only a loan that refinanced 'such a loan', meaning one 'you took out'. This filer did not take out the original loan, so a truthful answer is 'death'. The 'death' path computes the qualifying share of the whole loan, without the outstanding-balance cap the lines need for a refinancing."
+    bound: ""
+  - kind: "UNCLEAR"
+    situation: "A filer refinances a loan that was itself already a refinancing of their original qualifying purchase loan."
+    source_text: "fr-2025-24154 p. 21, § 1.163-16(d)(4): \"If a taxpayer refinances an SPVL (refinanced loan), the resulting indebtedness (new loan) is an SPVL ...\""
+    why: "'This loan refinanced such a loan' can be read as covering only a refinancing of the original purchase loan, which would leave a second refinancing with no option. Such a filer could pick 'original' and lose the cap tied to the balance at the latest refinancing, or pick 'refinanced'. The two choices give different QPVLI amounts."
+    bound: ""
+```

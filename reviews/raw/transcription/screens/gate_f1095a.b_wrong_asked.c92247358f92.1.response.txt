@@ -1,0 +1,8 @@
+```yaml
+verdict: "NARROW"
+findings:
+  - kind: "NARROW"
+    situation: "The filer had full-year coverage and column A is the same every month, but the printed column B varies from month to month and is wrong for a reason other than a blank/zero month or an unreported change. Examples: no APTC was paid and the Marketplace filled column B with incorrect varying amounts, or the filer otherwise has reason to believe the Marketplace reported the wrong SLCSP premium. The correct SLCSP premium turns out to be the same for all 12 months."
+    irs_text: "i8962 p. 14: \"If either of these two situations applies to you, or if you have reason to believe the Marketplace reported the wrong applicable SLCSP premium, you must determine the correct applicable SLCSP premium for every month. If the correct applicable SLCSP premium is not the same for every month of 2025, check 'No'\"; \"1. No APTC was paid for your coverage. ... column B, of Form 1095-A may be wrong, left blank, or reported as -0-.\""
+    why: "When the form is not printed the same every month, the computed condition counts only 'blank or zero in a covered month, or an unreported change'. It drops the 'no APTC paid' and 'reason to believe the Marketplace reported the wrong' grounds, so the gate is false and the line is forced to false. Under the text, a correction that yields the same premium every month lets the filer check 'Yes' on line 10 and use line 11."
+```

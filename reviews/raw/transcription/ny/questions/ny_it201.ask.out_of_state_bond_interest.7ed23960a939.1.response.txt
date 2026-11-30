@@ -1,0 +1,9 @@
+```yaml
+verdict: "NARROW"
+findings:
+  - kind: "NARROW"
+    situation: "A partner or S corporation shareholder whose only out-of-state municipal interest comes through the entity, reported to them as modification EA-113, may answer no because they did not hold the bonds or fund shares themselves."
+    source_text: "ny_it201i p. 7: \"If you have either of the addition or subtraction modifications in the chart below, relating to your partnership or S corporation income, include the amount on the corresponding line of Form IT-201. ... EA-113 Interest income on state and local bonds and obligations 20\""
+    why: "Line 20 must also take the EA-113 amounts the entity passes through. Neither the question nor its help mentions partnership or S corporation pass-through amounts, so the gate can miss these filers."
+    bound: ""
+```

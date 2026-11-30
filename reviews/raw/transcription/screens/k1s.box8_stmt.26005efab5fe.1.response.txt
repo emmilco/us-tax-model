@@ -1,0 +1,6 @@
+verdict: "NARROW"
+findings:
+  - kind: "NARROW"
+    situation: "The corporation reports unrecaptured section 1250 gain from a partnership interest, estate, trust, RIC, or REIT on an attached statement, but box 8c itself shows a dollar amount and does not say STMT or otherwise point to the statement."
+    irs_text: "If it reports the other two types of unrecaptured gain, it will provide an attached statement that shows the amount for each type of unrecaptured section 1250 gain" (i1120ssk p. 7, Box 8c).
+    why: "The question keys on box 8c saying STMT or pointing to the statement; the IRS text only requires the corporation to provide an attached statement for the other two types. A filer could truthfully answer NO because box 8c shows an amount, and the tool would then compute as if the other-two-types statement were absent."

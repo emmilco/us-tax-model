@@ -1,0 +1,73 @@
+lines:
+  - key: "1"
+    status: MISMATCH
+    reason: "The restatement omits the eligible category in the IRS instructions: 'Any person you could have claimed as a dependent except that you or your spouse if filing jointly can be claimed as a dependent on someone else's 2025 return.'"
+  - key: "5a"
+    status: MATCH
+    reason: "Restates the IRS line 5a income-tax items, exclusions, refund treatment, safe-harbor credit, and U.S. territory rules."
+  - key: "5b"
+    status: MATCH
+    reason: "Restates the IRS real estate tax rules, including uniform assessment, exclusions, mortgage-company payments, refunds, assessment timing, and U.S. territory taxes."
+  - key: "5c"
+    status: MATCH
+    reason: "Restates the IRS personal property tax rules: value-based and yearly, car registration allocation, timing, and U.S. territory taxes."
+  - key: "8a"
+    status: MATCH
+    reason: "Limits line 8a to eligible Form 1098 mortgage interest and points when the debt/use limits do not apply, matching the supported part of the IRS line."
+  - key: "11"
+    status: MATCH
+    reason: "Restates cash/check charitable gifts with benefit and substantiation reductions; the refusal covers income-limited and carryover charitable cases."
+  - key: "2"
+    status: MISMATCH
+    reason: "The IRS line says 'Enter amount from Form 1040 or 1040-SR, line 11b'; the restatement uses an AGI helper that is not less than zero, adding a floor not in the line."
+  - key: "3"
+    status: MATCH
+    reason: "Multiplies line 2 by 7.5% (0.075), equivalent to 75/1000."
+  - key: "4"
+    status: MATCH
+    reason: "Subtracts line 3 from line 1 and enters zero when the result is zero or less, matching the IRS line's zero floor."
+  - key: "5d"
+    status: MATCH
+    reason: "Adds lines 5a, 5b, and 5c as the IRS line directs."
+  - key: "5e"
+    status: MATCH
+    reason: "Uses the smaller of line 5d and the worksheet ceiling helper, whose formula follows the Schedule A line 5e/worksheet cap including the married-filing-separately half."
+  - key: "6"
+    status: MATCH
+    reason: "Enters zero; the refusal covers foreign tax/GST and other unsupported items, so zero is correct within supported cases for the other-taxes line."
+  - key: "8b"
+    status: MATCH
+    reason: "Enters zero; the refusal covers mortgage interest not on Form 1098, so zero is correct when no unsupported 8b amount exists."
+  - key: "8c"
+    status: MATCH
+    reason: "Enters zero; the refusal covers points not reported on Form 1098, so zero is correct when no unsupported 8c amount exists."
+  - key: "13"
+    status: MATCH
+    reason: "Enters zero; the refusal covers charitable carryovers and income limits, so zero is correct when no carryover exists."
+  - key: "15"
+    status: MATCH
+    reason: "Enters zero; the refusal covers casualty/theft losses and Form 4684, so zero is correct when no such loss exists."
+  - key: "16"
+    status: MATCH
+    reason: "Computes gambling losses limited to Schedule 1 line 8b when there are gambling winnings, and zero otherwise, with refusal for other line 16 items."
+  - key: "7"
+    status: MATCH
+    reason: "Adds lines 5e and 6 as the IRS line directs."
+  - key: "8e"
+    status: MATCH
+    reason: "Adds lines 8a, 8b, and 8c as the IRS line directs."
+  - key: "9"
+    status: MATCH
+    reason: "Takes the amount from Form 4952 line 8, which the provided IRS text identifies as the investment interest deduction."
+  - key: "10"
+    status: MATCH
+    reason: "Adds lines 8e and 9 as the IRS line directs."
+  - key: "12"
+    status: MATCH
+    reason: "Adds allowed noncash gift deductions after valuation/basis and substantiation reductions, with refusals for special property and Form 8283 Section B cases; matches line 12 for supported gifts."
+  - key: "14"
+    status: MATCH
+    reason: "Adds lines 11, 12, and 13 as the IRS line directs."
+  - key: "17"
+    status: MATCH
+    reason: "Adds lines 4, 7, 10, 14, 15, and 16, which are the Schedule A far-right amounts for lines 4 through 16."

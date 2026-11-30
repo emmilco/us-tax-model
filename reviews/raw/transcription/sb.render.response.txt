@@ -1,0 +1,21 @@
+```yaml
+lines:
+  - key: "7a"
+    status: MATCH
+    reason: "The instructions for Line 7a, Question 1 ask whether \"at any time during 2025 you had a financial interest in or signature authority over a financial account located in a foreign country,\" which the restatement asks with only wording differences."
+  - key: "8"
+    status: MATCH
+    reason: "The instructions cover receiving a distribution from a foreign trust, with a loan of cash or marketable securities \"generally considered to be a distribution,\" and being \"the grantor of, or transferor to, a foreign trust that existed during 2025.\" The restatement's \"counts\" and \"at any time\" are wording differences that do not change the question."
+  - key: "2"
+    status: MATCH
+    reason: "The form's own line 2 wording is not provided, but the instructions have line 1 report all taxable interest, exclude tax-exempt interest, and carry the line 1 subtotal to line 2 less any nominee-style subtraction. Summing taxable interest entries matches this within supported cases, and the refusal names the excluded nominee, accrued interest, OID, premium and similar adjustments."
+  - key: "3"
+    status: MATCH
+    reason: "The instructions tie line 3 to the exclusion of interest on series EE or I savings bonds under Form 8815. Entering $0 is right within supported cases because the sb.unsupported refusal names the savings bond exclusion and Form 8815."
+  - key: "4"
+    status: UNCLEAR
+    reason: "The provided text has no instruction for line 4 and does not include the form's own line wording, so the subtraction of line 3 from line 2 cannot be confirmed. The face of Schedule B showing line 4 is needed."
+  - key: "6"
+    status: MATCH
+    reason: "The instructions say to report all ordinary dividends on line 5, an amount that \"should be shown in box 1a of your Forms 1099-DIV or substitute statements,\" and to carry the subtotal to line 6 less any nominee distribution. The restatement's box 1a total matches within supported cases, and the refusal names nominee income as excluded."
+```

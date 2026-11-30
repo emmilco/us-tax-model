@@ -26,7 +26,7 @@
    "key": "f8863.ban_if_aoc",
    "record": "080c02ddedbf68926a8394854a29774cbf37950d64ed0a0fc045487bd4ff17b9",
    "status": "DISAGREE",
-   "ruling": "Ruling: model error; i8863 p. 3, American Opportunity Credit, Caution, and p. 1, Form 8862 may be required. The reply asks the ban only when Part I line 1 is more than zero; line 1 totals the students' lines 30, which are figured only for American opportunity credit students, and a student under a ban is not one (person.edu_aoc and dependent.edu_aoc read this gate), so the reply's gate reads itself: triage evaluates the reply's line 7 as 'cycle at f8863.ban_if_aoc'. The project asks it when line 4 is more than zero and some student passes lines 23 to 26 with the TINs and EIN (f8863.aoc_possible); the two differ only on a return whose AOC students have $0 of adjusted expenses, where line 1 is $0 either way. executable-triage-v2 (.transcription/triage/2025/f8863.json): 3,284 of 3,368 agree; completed: 7 candidate-unknown, no value differs.",
+   "ruling": "Ruling: model error; i8863 p. 3, American Opportunity Credit, Caution, and p. 1, Form 8862 may be required. The reply asks the ban only when Part I line 1 is more than zero; line 1 totals the students' lines 30, which are figured only for American opportunity credit students, and a student under a ban is not one (person.edu_aoc and dependent.edu_aoc read this gate), so the reply's gate reads itself: triage evaluates the reply's line 7 as 'cycle at f8863.ban_if_aoc'. The project asks it when line 4 is more than zero and some student passes lines 23 to 26 with the TINs and EIN (f8863.aoc_possible); the two differ only on a return whose AOC students have $0 of adjusted expenses, where line 1 is $0 either way. executable-triage-v2 (reviews/raw/transcription/triage/2025/f8863.json): 3,284 of 3,368 agree; completed: 7 candidate-unknown, no value differs.",
    "subject_key": "f59f6f25cd1dbc462a54d584bb71cd87876e4cd18e4998a292a2d83efebd3b83"
   },
   {
@@ -74,7 +74,7 @@
    "key": "7",
    "record": "080c02ddedbf68926a8394854a29774cbf37950d64ed0a0fc045487bd4ff17b9",
    "status": "DISAGREE",
-   "ruling": "Ruling: representation; the reply's shown_when names line 4 by its id (f8863.line4) where the project names the printed line ('4'); the same line. executable-triage-v2 (.transcription/triage/2025/f8863.json): 3,367 of 3,368 agree; the one difference is the reply's unknown through its own f8863.ban_if_aoc cycle.",
+   "ruling": "Ruling: representation; the reply's shown_when names line 4 by its id (f8863.line4) where the project names the printed line ('4'); the same line. executable-triage-v2 (reviews/raw/transcription/triage/2025/f8863.json): 3,367 of 3,368 agree; the one difference is the reply's unknown through its own f8863.ban_if_aoc cycle.",
    "subject_key": "f4fb978c7f45e9e352cc004c666d935c3415911a1ce553f40cace1eb110fa3ec"
   },
   {
@@ -130,7 +130,7 @@
    "key": "14",
    "record": "3dca6864700c3febd7bffa035e9df3d3dba558a2f1071068c5a67923ad06a6d0",
    "status": "DISAGREE",
-   "ruling": "Ruling: representation; i8863 p. 8, Line 14: \"Generally, your MAGI is the amount on your Form 1040 or 1040-SR, line 11b.\" All 3,130 comparisons agree (3,081 of 3,081 in scope); the model's disagreement is about how the amount is displayed, not what it is. Triage executable-triage-v2 (.transcription/triage/2025/f8863.json): no value difference. Project stands.",
+   "ruling": "Ruling: representation; i8863 p. 8, Line 14: \"Generally, your MAGI is the amount on your Form 1040 or 1040-SR, line 11b.\" All 3,130 comparisons agree (3,081 of 3,081 in scope); the model's disagreement is about how the amount is displayed, not what it is. Triage executable-triage-v2 (reviews/raw/transcription/triage/2025/f8863.json): no value difference. Project stands.",
    "subject_key": "14084792ee94649c27634f207e9ba911dd8f8f495465e6f0dadbe6cc75007dd6"
   },
   {

@@ -1,0 +1,8 @@
+```yaml
+lines:
+  - id: f8960.line16
+    printed: "16"
+    label: "Enter the smaller of line 12 or line 15"
+    type: NonNegDollars
+    expr: {op: smaller_of, of: [f8960.line12, f8960.line15]}
+```

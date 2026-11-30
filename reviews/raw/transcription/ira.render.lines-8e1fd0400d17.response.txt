@@ -1,0 +1,45 @@
+```yaml
+lines:
+  - key: "1a"
+    status: MATCH
+    reason: "Line 1a asks 'Were you covered by a retirement plan', and the instructions say a separate filer whose spouse was covered 'is considered covered by a plan unless you lived apart from your spouse for all of 2025'. The restatement includes this case. Limiting the line to returns with traditional IRA contributions is an allowed narrowing, since the worksheet is used only then."
+  - key: "1b"
+    status: MATCH
+    reason: "Line 1b asks 'If married filing jointly, was your spouse covered by a retirement plan?' On a separate return the program asks the spouse question through a separate input, which implies spouse roster entries exist only on joint returns. Under that reading, counting covered spouse entries matches 1b."
+  - key: "2a"
+    status: MATCH
+    reason: "The line 2 amounts match the worksheet: $89,000 for single, HOH, or MFS living apart all year; $146,000 for QSS and MFJ; $246,000 'for the person who wasn't covered' on MFJ; and $10,000 for MFS living together. The line is zero when lines 2 through 6 are skipped because no one is covered, as the 'Next' instruction directs."
+  - key: "2b"
+    status: MATCH
+    reason: "The spouse column uses the same line 2 amounts, including $246,000 on MFJ for a spouse who wasn't covered. It is zero when lines 2 through 6 are skipped."
+  - key: "6a"
+    status: MATCH
+    reason: "The restatement subtracts line 5 from line 2 and floors the result at zero. A zero result represents the 'No' branch, where 'None of your IRA contributions are deductible'. The line is zero when lines 2 through 6 are skipped."
+  - key: "6b"
+    status: MATCH
+    reason: "The spouse column follows the same 'Subtract line 5 from line 2 in each column' rule, with the same zero handling."
+  - key: "7a"
+    status: MATCH
+    reason: "When no one is covered, the line takes the applicable amount ($7,000, or $8,000 at age 50 or older), as the 'Next' instruction says. When someone is covered, the line takes the applicable amount if line 6 is at or above $10,000, or $20,000 for MFJ/QSS except $10,000 for a not-covered person's column. Otherwise it multiplies line 6 by 70%/80% or 35%/40% as directed, rounds up to the next $10, and enforces the $200 minimum. It is zero when line 6 is 'No'."
+  - key: "7b"
+    status: MATCH
+    reason: "The spouse column applies the same line 7 thresholds, percentages, rounding and $200 minimum, including the 70%/80% rule 'in the column for the IRA of the person who wasn't covered'."
+  - key: "(screen) (ira.special)"
+    status: MATCH
+    reason: "The screen collects four cases: deferred compensation income in box 1 (instruction item 5), non-tuition fellowship or stipend payments not on a Form W-2 (Pub. 590-A), repayments of qualified reservist distributions (item 9), and difficulty of care payments (i8606/Pub. 590-A). The program refuses these cases rather than computing them, and the refusal names what is excluded, so this is a permitted narrowing."
+  - key: "(screen) (ira.reservist_repaid)"
+    status: UNCLEAR
+    reason: "The provided text says only 'Don't include any repayments of qualified reservist distributions'. It gives no time window linking the repayment to the period of service. Nothing provided supports asking the question only when the filer served in 2022 or later."
+  - key: "11a"
+    status: MATCH
+    reason: "This sums your 'traditional IRA contributions made, or that will be made by the due date of your 2025 return not counting extensions ... for 2025 to your IRA'. The input excludes rollovers, reservist repayments, contributions deducted for 2024, and separately billed trustees' fees, as instruction items 4, 7, 8 and 9 direct."
+  - key: "11b"
+    status: MATCH
+    reason: "This sums the same traditional IRA contributions for entries marked as the spouse's, which corresponds to 'to your spouse's IRA on line 11b'."
+  - key: "12a"
+    status: MATCH
+    reason: "The per-person deduction is 'the smallest of line 7a, 10, or 11a', and it is zero when the person made no traditional IRA contributions. The refusals name the Form 8606 distribution cases that the program does not handle."
+  - key: "12b"
+    status: MATCH
+    reason: "The spouse's entry uses 'the smallest of line 7b, 10, or 11b' and is summed for the spouse's column."
+```

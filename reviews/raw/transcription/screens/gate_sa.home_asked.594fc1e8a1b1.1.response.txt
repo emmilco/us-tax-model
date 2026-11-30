@@ -1,0 +1,12 @@
+```yaml
+verdict: "UNCLEAR"
+findings:
+  - kind: "UNCLEAR"
+    situation: "On a joint return, the filer and spouse own no real estate, and only the spouse pays interest on a loan secured by a boat or mobile home used as a home (or on a mortgage on a home titled in another person's name). The second helper's wording, unlike the first, does not mention the spouse, so the filer could answer no."
+    irs_text: "i1040sca p. 8, Line 8: \"A home can be a house, condominium, cooperative, mobile home, boat, or similar property\"; Line 8a: \"Enter on line 8a mortgage interest and points reported to you on Form 1098\""
+    why: "The spouse's interest belongs on line 8a, 8b or 8c of the joint return. The second helper reads \"Paid interest on a loan secured by a boat, camper or mobile home...\" with no \"(or, on a joint return, your spouse)\", so the computed condition could be false and the mortgage interest and unreported-interest questions would be skipped."
+  - kind: "WIDE"
+    situation: "A filer whose only real estate in 2025 was used only for business and had no home mortgage still satisfies the condition, although none of the gated lines can have an amount."
+    irs_text: "i1040sca p. 6, Line 5b: \"Enter on line 5b the state and local taxes you paid on real estate you own that wasn't used for business\""
+    why: "Business-only real estate gives no amount on line 5b, 8a, 8b, 8c or Schedule 2 line 17b, yet the condition is true."
+```

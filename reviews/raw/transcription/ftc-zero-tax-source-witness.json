@@ -1,0 +1,59 @@
+[
+  {
+    "stem": "ftc",
+    "result": {
+      "state": "pass",
+      "errors": [],
+      "cases": [
+        {
+          "id": "zero-tax-no-election",
+          "pass": true,
+          "outputs": [
+            {
+              "target": "ftc.credit",
+              "expected": {
+                "kind": "money",
+                "cents": 0
+              },
+              "actual": {
+                "kind": "money",
+                "cents": 0
+              },
+              "pass": true
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "stem": "ftc.deepseek",
+    "result": {
+      "state": "fail",
+      "errors": [],
+      "cases": [
+        {
+          "id": "zero-tax-no-election",
+          "pass": false,
+          "outputs": [
+            {
+              "target": "ftc.credit",
+              "expected": {
+                "kind": "money",
+                "cents": 0
+              },
+              "actual": {
+                "kind": "refusal",
+                "gate": "ftc.election_unavailable",
+                "form": "model-declared refusal",
+                "remedy": "Outside candidate scope",
+                "cite": null
+              },
+              "pass": false
+            }
+          ]
+        }
+      ]
+    }
+  }
+]

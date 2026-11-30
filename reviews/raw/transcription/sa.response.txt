@@ -1,0 +1,327 @@
+```yaml
+lines:
+  - id: sa.line2
+    printed: "2"
+    label: "Enter amount from Form 1040 or 1040-SR, line 11b"
+    type: NonNegDollars
+    expr: {op: subtract_floor0, from: sa.agi, take: {param: ss.zero}}
+    note: "Open point: line 11b can be negative, but this line must be NonNegDollars. The schedule gives no rule for a negative amount. Chosen reading: a negative line 11b is entered as zero. As a result, line 3 is zero and line 4 equals line 1."
+  - id: sa.line3
+    printed: "3"
+    label: "Multiply line 2 by 7.5% (0.075)"
+    type: NonNegDollars
+    expr: {op: multiply_rate, amount: sa.line2, rate: {param: sa.medical_rate}}
+  - id: sa.line4
+    printed: "4"
+    label: "Subtract line 3 from line 1. If line 3 is more than line 1, enter -0-"
+    type: NonNegDollars
+    expr: {op: subtract_floor0, from: sa.line1, take: sa.line3}
+  - id: sa.line5d
+    printed: "5d"
+    label: "Add lines 5a through 5c"
+    type: NonNegDollars
+    expr: {op: sum, of: [sa.line5a, sa.line5b, sa.line5c]}
+  - id: sa.line5e
+    printed: "5e"
+    label: "Enter the smaller of line 5d or $40,000 ($20,000 if married filing separately). If Form 1040 or 1040-SR, line 11b is more than $500,000 ($250,000 if married filing separately), or if you completed Form 2555, Form 4563, or excluded income from Puerto Rico, see instructions (State and Local Tax Deduction Worksheet, line 10)"
+    type: NonNegDollars
+    expr: {op: smaller_of, of: [sa.h_ws10_cap, sa.line5d]}
+    refuses: [sa.excluded_income]
+    note: "The State and Local Tax Deduction Worksheet is always applied. This gives the same result as the line 5e instruction when line 11b is $500,000 ($250,000 MFS) or less: line 9 = $40,000, so line 10 is the smaller of $40,000 (half if MFS) or line 5d. It also gives the same result as the 'before you begin' STOP when line 5d is $10,000 ($5,000 MFS) or less, because line 9 is at least $10,000. Worksheet lines 3a-3d (excluded income) are outside scope and refused, so line 3e is zero and line 4 equals line 2."
+  - id: sa.line6
+    printed: "6"
+    label: "Other taxes. List type and amount"
+    type: NonNegDollars
+    expr: {op: param, ref: ss.zero}
+    refuses: [sa.unsupported]
+    note: "Foreign income taxes and generation-skipping tax deductions are refused (sa.unsupported). In the supported case the line is zero."
+  - id: sa.line8b
+    printed: "8b"
+    label: "Home mortgage interest not reported to you on Form 1098"
+    type: NonNegDollars
+    expr: {op: param, ref: ss.zero}
+    refuses: [sa.unsupported]
+  - id: sa.line8c
+    printed: "8c"
+    label: "Points not reported to you on Form 1098"
+    type: NonNegDollars
+    expr: {op: param, ref: ss.zero}
+    refuses: [sa.unsupported]
+  - id: sa.line13
+    printed: "13"
+    label: "Carryover from prior year"
+    type: NonNegDollars
+    expr: {op: param, ref: ss.zero}
+    refuses: [sa.charity_limited]
+  - id: sa.line15
+    printed: "15"
+    label: "Casualty and theft loss(es) from a federally declared disaster (other than net qualified disaster losses). Attach Form 4684 and enter the amount from line 18 of that form"
+    type: NonNegDollars
+    expr: {op: param, ref: ss.zero}
+    refuses: [sa.unsupported]
+  - id: sa.line16
+    printed: "16"
+    label: "Other—from list in instructions (gambling losses, but only to the extent of gambling winnings reported on Schedule 1 (Form 1040), line 8b)"
+    type: NonNegDollars
+    expr: {op: smaller_of, of: [sa.gambling_losses, s1.line8b]}
+    refuses: [sa.unsupported]
+  - id: sa.line7
+    printed: "7"
+    label: "Add lines 5e and 6"
+    type: NonNegDollars
+    expr: {op: sum, of: [sa.line5e, sa.line6]}
+  - id: sa.line8e
+    printed: "8e"
+    label: "Add lines 8a through 8c"
+    type: NonNegDollars
+    expr: {op: sum, of: [sa.line8a, sa.line8b, sa.line8c]}
+  - id: sa.line9
+    printed: "9"
+    label: "Investment interest. Attach Form 4952 if required"
+    type: NonNegDollars
+    expr: {op: copy, from: f4952.line8}
+    note: "Open point: the schedule names Form 4952 but not which of its lines to use. Chosen reading: the deductible investment interest is Form 4952 line 8."
+  - id: sa.line10
+    printed: "10"
+    label: "Add lines 8e and 9"
+    type: NonNegDollars
+    expr: {op: sum, of: [sa.line8e, sa.line9]}
+  - id: sa.line12
+    printed: "12"
+    label: "Other than by cash or check. If you made any gift of $250 or more, see instructions. You must attach Form 8283 if over $500"
+    type: NonNegDollars
+    expr: {op: sum_over, collection: gift, field: gift.allowed}
+    refuses: [sa.charity_limited]
+  - id: sa.line14
+    printed: "14"
+    label: "Add lines 11 through 13"
+    type: NonNegDollars
+    expr: {op: sum, of: [sa.line11, sa.line12, sa.line13]}
+    refuses: [sa.charity_limited]
+  - id: sa.line17
+    printed: "17"
+    label: "Add the amounts in the far right column for lines 4 through 16. Also, enter this amount on Form 1040 or 1040-SR, line 12e"
+    type: NonNegDollars
+    expr: {op: sum, of: [sa.line4, sa.line7, sa.line10, sa.line14, sa.line15, sa.line16]}
+
+  - id: sa.agi
+    printed: "(helper)"
+    label: "Form 1040 or 1040-SR, line 11b (adjusted gross income)"
+    type: Dollars
+    expr: {op: copy, from: f1040.line11b}
+
+  - id: sa.h_salt_base
+    printed: "(helper)"
+    label: "SALT worksheet line 1: $40,000"
+    type: NonNegDollars
+    expr: {op: param, ref: sa.salt_base}
+  - id: sa.h_salt_threshold
+    printed: "(helper)"
+    label: "SALT worksheet line 5: $500,000 ($250,000 if married filing separately)"
+    type: NonNegDollars
+    expr: {op: param, ref: sa.salt_threshold}
+  - id: sa.h_salt_floor
+    printed: "(helper)"
+    label: "SALT worksheet line 9 floor: $10,000"
+    type: NonNegDollars
+    expr: {op: param, ref: sa.salt_floor}
+  - id: sa.h_ws6
+    printed: "(helper)"
+    label: "SALT worksheet line 6: if line 4 is more than line 5, subtract line 5 from line 4 (otherwise lines 7 and 8 are skipped)"
+    type: NonNegDollars
+    expr: {op: subtract_floor0, from: sa.agi, take: sa.h_salt_threshold}
+    note: "Line 4 = line 2 (Form 1040 line 11b) + line 3e. Line 3e is zero because excluded income is refused. When line 4 is not more than line 5, this is zero, so line 8 = line 1 and line 9 = line 1, as the skip instruction directs."
+  - id: sa.h_ws7
+    printed: "(helper)"
+    label: "SALT worksheet line 7: Multiply line 6 by 30% (0.30)"
+    type: NonNegDollars
+    expr: {op: multiply_rate, amount: sa.h_ws6, rate: {param: sa.salt_rate}}
+  - id: sa.h_ws8
+    printed: "(helper)"
+    label: "SALT worksheet line 8: Subtract line 7 from line 1"
+    type: NonNegDollars
+    expr: {op: subtract_floor0, from: sa.h_salt_base, take: sa.h_ws7}
+    note: "Floored at zero to keep the type nonnegative. This does not change line 9, which takes the larger of line 8 or $10,000."
+  - id: sa.h_ws9
+    printed: "(helper)"
+    label: "SALT worksheet line 9: Enter the larger of the amount on line 8 or $10,000"
+    type: NonNegDollars
+    expr: {op: larger_of, of: [sa.h_ws8, sa.h_salt_floor]}
+  - id: sa.h_ws9_half
+    printed: "(helper)"
+    label: "SALT worksheet line 10: half the amount on line 9 (married filing separately)"
+    type: NonNegDollars
+    expr: {op: multiply_rate, amount: sa.h_ws9, rate: {param: sa.half}}
+  - id: sa.h_ws10_cap
+    printed: "(helper)"
+    label: "SALT worksheet line 10: the amount on line 9 (half the amount on line 9 if married filing separately)"
+    type: NonNegDollars
+    expr:
+      op: choose
+      alternatives:
+        - guard: {op: test, eq: [f1040.status, {const: "mfs"}]}
+          then: sa.h_ws9_half
+        - guard: {op: test, ne: [f1040.status, {const: "mfs"}]}
+          then: sa.h_ws9
+
+  - id: sa.h_you_age
+    printed: "(helper)"
+    label: "Line 12d box: You were born before January 2, 1961 (not checked for a person who died in 2025 before reaching age 65)"
+    type: Count
+    expr:
+      op: sum_over
+      collection: person
+      field: person.one
+      where:
+        op: test
+        all:
+          - {op: test, eq: [person.role, {const: "taxpayer"}]}
+          - {op: test, eq: [person.age65, {const: true}]}
+          - {op: test, eq: [person.died_before_65, {const: false}]}
+    note: "The instructions state the died-before-65 rule for the spouse and refer the taxpayer's own final return to Pub. 501. The same rule is applied to the taxpayer."
+  - id: sa.h_you_blind
+    printed: "(helper)"
+    label: "Line 12d box: You are blind"
+    type: Count
+    expr:
+      op: sum_over
+      collection: person
+      field: person.one
+      where:
+        op: test
+        all:
+          - {op: test, eq: [person.role, {const: "taxpayer"}]}
+          - {op: test, eq: [person.blind, {const: true}]}
+  - id: sa.h_sp_age
+    printed: "(helper)"
+    label: "Line 12d box: Spouse was born before January 2, 1961 (not checked if the spouse died in 2025 before reaching age 65)"
+    type: Count
+    expr:
+      op: sum_over
+      collection: person
+      field: person.one
+      where:
+        op: test
+        all:
+          - {op: test, eq: [person.role, {const: "spouse"}]}
+          - {op: test, eq: [person.age65, {const: true}]}
+          - {op: test, eq: [person.died_before_65, {const: false}]}
+  - id: sa.h_sp_blind
+    printed: "(helper)"
+    label: "Line 12d box: Spouse is blind"
+    type: Count
+    expr:
+      op: sum_over
+      collection: person
+      field: person.one
+      where:
+        op: test
+        all:
+          - {op: test, eq: [person.role, {const: "spouse"}]}
+          - {op: test, eq: [person.blind, {const: true}]}
+  - id: sa.h_per_box
+    printed: "(helper)"
+    label: "Standard deduction chart: additional amount per box checked ($2,000 single or head of household; $1,600 otherwise)"
+    type: NonNegDollars
+    expr: {op: param, ref: sa.standard_extra}
+  - id: sa.h_you_age_amt
+    printed: "(helper)"
+    label: "Additional standard deduction for your age box"
+    type: NonNegDollars
+    expr: {op: multiply_count, amount: sa.h_per_box, count: sa.h_you_age}
+  - id: sa.h_you_blind_amt
+    printed: "(helper)"
+    label: "Additional standard deduction for your blindness box"
+    type: NonNegDollars
+    expr: {op: multiply_count, amount: sa.h_per_box, count: sa.h_you_blind}
+  - id: sa.h_sp_age_amt
+    printed: "(helper)"
+    label: "Additional standard deduction for spouse's age box"
+    type: NonNegDollars
+    expr: {op: multiply_count, amount: sa.h_per_box, count: sa.h_sp_age}
+  - id: sa.h_sp_blind_amt
+    printed: "(helper)"
+    label: "Additional standard deduction for spouse's blindness box"
+    type: NonNegDollars
+    expr: {op: multiply_count, amount: sa.h_per_box, count: sa.h_sp_blind}
+  - id: sa.h_sp_sum
+    printed: "(helper)"
+    label: "Additional standard deduction for spouse's boxes"
+    type: NonNegDollars
+    expr: {op: sum, of: [sa.h_sp_age_amt, sa.h_sp_blind_amt]}
+  - id: sa.h_sp_counted
+    printed: "(helper)"
+    label: "Spouse boxes counted only on a joint return (not for head of household; married filing separately spouse boxes are refused)"
+    type: NonNegDollars
+    expr:
+      op: choose
+      alternatives:
+        - guard: {op: test, eq: [f1040.status, {const: "mfj"}]}
+          then: sa.h_sp_sum
+        - guard: {op: test, ne: [f1040.status, {const: "mfj"}]}
+          then: sa.h_zero
+  - id: sa.h_zero
+    printed: "(helper)"
+    label: "Zero"
+    type: NonNegDollars
+    expr: {op: param, ref: ss.zero}
+  - id: sa.h_std_base
+    printed: "(helper)"
+    label: "Standard deduction for your filing status ($15,750 single or MFS; $31,500 MFJ or QSS; $23,625 HOH)"
+    type: NonNegDollars
+    expr: {op: param, ref: sa.standard_base}
+  - id: sa.h_standard
+    printed: "(helper)"
+    label: "Standard deduction (amounts to the left of Form 1040 line 12e, or the Standard Deduction Chart for People Who Were Born Before January 2, 1961, or Were Blind)"
+    type: NonNegDollars
+    expr: {op: sum, of: [sa.h_std_base, sa.h_you_age_amt, sa.h_you_blind_amt, sa.h_sp_counted]}
+    refuses: [sa.dependent, sa.spouse_extra, sa.unsupported]
+    note: "The chart amounts equal the base plus the per-box amount times the number of boxes checked. The following are refused: the dependent worksheet and dual-status alien case (sa.dependent), MFS spouse boxes (sa.spouse_extra), and the increased standard deduction for a net qualified disaster loss (sa.unsupported). A taxpayer who died in 2025 is directed to Pub. 501, which is not provided; this case is not encoded."
+  - id: sa.h_standard_allowed
+    printed: "(helper)"
+    label: "Standard deduction, zero if married filing separately and spouse itemizes (Exception 2)"
+    type: NonNegDollars
+    expr:
+      op: choose
+      alternatives:
+        - guard: {op: test, eq: [sa.spouse_itemizes, {const: true}]}
+          then: sa.h_zero
+        - guard: {op: test, eq: [sa.spouse_itemizes, {const: false}]}
+          then: sa.h_standard
+
+  - id: sa.age65
+    printed: "(helper)"
+    label: "A line 12d 'born before January 2, 1961' box is checked (for you, or for your spouse on a joint return)"
+    type: Bool
+    expr:
+      op: test
+      any:
+        - {op: test, ge: [sa.h_you_age, {const: 1, type: Count}]}
+        - op: test
+          all:
+            - {op: test, eq: [f1040.status, {const: "mfj"}]}
+            - {op: test, ge: [sa.h_sp_age, {const: 1, type: Count}]}
+    note: "The pages do not define this interface. Chosen reading: true when any age box on Form 1040 line 12d is checked. Spouse age boxes count only on a joint return, because MFS spouse boxes are refused and HOH spouse boxes are not checked."
+  - id: sa.itemizes
+    printed: "(helper)"
+    label: "Itemize deductions on Schedule A (itemized deductions larger than the standard deduction, spouse itemizes on a separate return, or line 18 election)"
+    type: Bool
+    expr:
+      op: test
+      any:
+        - {op: test, eq: [sa.elect_itemize, {const: true}]}
+        - {op: test, eq: [sa.spouse_itemizes, {const: true}]}
+        - {op: test, gt: [sa.line17, sa.h_standard_allowed]}
+    note: "If itemized deductions equal the standard deduction, the standard deduction is taken. The amount is the same either way."
+  - id: sa.deduction
+    printed: "(helper)"
+    label: "Standard deduction or itemized deductions (Form 1040 or 1040-SR, line 12e)"
+    type: NonNegDollars
+    expr:
+      op: choose
+      alternatives:
+        - guard: {op: test, eq: [sa.itemizes, {const: true}]}
+          then: sa.line17
+        - guard: {op: test, eq: [sa.itemizes, {const: false}]}
+          then: sa.h_standard_allowed
+```

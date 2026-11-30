@@ -1,0 +1,6 @@
+verdict: "NARROW"
+findings:
+  - kind: "NARROW"
+    situation: "The S corporation repaid a loan the filer (or, on a joint return, the spouse) made to it, but the Schedule K-1 does not show the repayment under box 16 code E, so the filer truthfully answers NO and the tool skips Form 7203 Part II and the gain on repayment."
+    irs_text: "i7203 p. 1, Who Must File: 'Form 7203 is filed by S corporation shareholders who: ... Received a loan repayment from an S corporation'; i7203 p. 3, Part II: 'You must complete this section if you have personally loaned money to the corporation.'"
+    why: "Form 7203 must be filed because the loan was repaid, whatever the K-1 shows. The question asks only what codes box 16 shows, so a repayment that is not coded E gets a NO and is never screened. One example is an open-account net repayment the filer has to work out from their own records."

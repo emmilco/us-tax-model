@@ -43,11 +43,49 @@ working tree to its tier's marker and list of green trees (the last 50 of the cl
 `.git/check-all-green` and `.git/check-all-green-trees` for the full tier,
 `check-all-green-light` and `check-all-green-light-trees` for light, and the same with
 `docs`. The run counts as green only if nothing outside the suite's own outputs
-(`reports/`, `rendered/`, and the figure blocks of the last wave, below) changed while it ran. It refuses to start when a git-ignored
-raw review file the review logs reference (`.transcription/`, `.classm/`) is missing
-(`python3 tools/worktree_data.py check`; `check --list` prints every reference): a
-linked worktree has none of them, and the review checks would otherwise pass on what
-little it has.
+(`reports/`, `rendered/`, and the figure blocks of the last wave, below) changed while it ran.
+
+### Raw review evidence and the scratch folders
+
+The raw model requests, replies and metadata the review records name are tracked under `reviews/raw/`, at the
+path each had below its scratch folder: `.transcription/<p>` is `reviews/raw/transcription/<p>` and `.classm/<p>`
+is `reviews/raw/classm/<p>` (`tools/transcription/raw_evidence.py`). The review records are the `.md` and `.json`
+files under `reviews/` but `reviews/raw/`, the adjudication notes and the findings files (prose). A record names a
+raw file by path, or, for a transcription or render index, its whole-form receipt by its stem
+(`reviews/raw/transcription/<stem>[.render]`: `.prompt.txt`, `.response.txt`, `.meta.json`). The review tools write
+there: `transcribe.py`, `render_compare.py` and `classm.py` their receipts (`RAW`); `question_review.py`,
+`false_no_review.py`, `screen_review.py` and `completeness_review.py` the replies their records name; a fresh clone
+therefore holds every file a review record rests on. The light-tier step `raw_evidence` fails when a record names a
+raw file that is not in the tree a commit would hold (tracked, or untracked and not ignored), or names one by a
+scratch path; `raw_evidence.py --list` prints every reference and its state.
+
+`python3 tools/transcription/raw_move.py` (`--check` first; `--self-test`) moves what a record still names by a
+scratch path, as reviews written by a tool that predates this layout do: it copies each named file into
+`reviews/raw/` (the scratch copy stays) and rewrites the scratch-path names in the files under `reviews/` (records,
+adjudication notes, findings), never in the raw files themselves; the bookkeeping and the dated records outside
+`reviews/` keep the paths they were written with. It is idempotent and safe on a partial tree
+(a file in neither place is reported as lost). Where both copies of a receipt exist and differ, it takes the one
+whose prompt hash the naming records hold; a single file that differs is a conflict, settled with
+`--prefer-scratch` or `--prefer-evidence PATH...`. Run it after integrating a branch whose reviews were written to
+scratch, then commit `reviews/raw/` with the records.
+
+`.transcription/` and `.classm/` are scratch: no check reads them, and any of it may be deleted at any time except
+the cost ledger. What remains there:
+
+- `.transcription/costs.jsonl`: the paid-call cost ledger (`transcribe.ledger_path()`), a local record that
+  `costs.py`, `spend.py`, `review_yield.py` and the rerun estimates read (no check does); keep it, and carry a
+  worktree's rows back with `worktree_data.py carry-back`;
+- `.transcription/logs/`: the generated views of the review store (`review_store.py render`);
+- `.transcription/triage/`: the executable triage records (`triage.py`), regenerated on demand;
+- `.transcription/archive/` and `.classm/archive/`: archives of earlier reviews and raw replies, the only copy of
+  the replies older reviews returned (kept by the owner's choice; not needed to verify);
+- `.transcription/adjudication/`: rubrics and batch working files of adjudication agents;
+- `.classm/jobs.json`: the class M jobs (`classm-jobs`), read by `classm.py` and `rule.py`;
+- the prompts of the sampled reviews (`.transcription/{questions,false_no,screens,completeness}/`, New York under
+  `.transcription/ny/`), dry-run previews (`*.preview.prompt.txt`), `.transcription/tables/`, `proposed/` and the
+  copies `raw_move.py` left behind.
+
+`.extraction-review/` and `.direct-file/` are scratch as well.
 
 The agent-run ledger, `research/costs/agent_runs.jsonl`, is tracked, but no hook writes it: the Claude Code hook
 (`tools/claude_hooks/agents.py`, under "Process hooks") writes each agent run's row to the untracked pending file
@@ -62,21 +100,21 @@ leave the working tree as it is. The `check_agent_runs` step checks the ledger a
 pending file holds finished rows dated before yesterday. `--self-test` runs in check-all.
 
 A linked worktree (an agent's) gets its git-ignored data from the main worktree with
-`python3 tools/worktree_data.py clone <worktree>`: complete copy-on-write clones
-(`cp -cR`, never links) of the review data (`.transcription/`, `.classm/`,
-`.extraction-review/`, `.direct-file/`) and the installs
-(`node_modules/`, `.engines/`, `lean/.lake/`), and a record of the clone's base (the
-hash of every untracked review file, each ledger's length and hash, and the hash of each
-row of main's ledger) in the worktree's
-git directory. Reviews run there write their raw files and cost rows into the
-worktree's copies; `python3 tools/worktree_data.py carry-back <worktree>` (`--dry-run`
-first) brings them back: it appends to the main `costs.jsonl` the rows the
+`python3 tools/worktree_data.py clone <worktree>`: copy-on-write clones (`cp -cR`, never links) of the installs
+(`node_modules/`, `.engines/` but `.engines/work`, `lean/.lake/`), the cost ledger and the small working files the
+review tools read (`.classm/jobs.json`, `.transcription/adjudication/`), and a record of the clone's base (the
+hash of every untracked scratch file cloned, each ledger's length and hash, and the hash of each row of main's
+ledger) in the worktree's git directory. `--scratch` clones the scratch folders (`.transcription/`, `.classm/`,
+`.extraction-review/`, `.direct-file/`) whole instead. Reviews run there write their raw evidence under the
+worktree's `reviews/raw/`, which travels with its commits, and their cost rows and scratch into the worktree's
+copies; `python3 tools/worktree_data.py carry-back <worktree>` (`--dry-run` first) brings those back: it appends to the main `costs.jsonl` the rows the
 worktree appended since the clone, less any row main already holds as the same line (one
 carried back first through another worktree). It refuses if the worktree's ledger no longer
 begins with the ledger as cloned or last carried, or if main's ledger has lost or reordered
 any row it held then; rows other worktrees added between those rows are accepted, and
-nothing in main's ledger is rewritten or dropped. It copies each raw file the worktree changed since the base where the
-main copy is unchanged, refusing everything if any file changed on both sides. Naming
+nothing in main's ledger is rewritten or dropped. It copies each scratch file the worktree changed since the base where the
+main copy is unchanged, refusing everything if any file changed on both sides; after a default clone, a file the
+clone did not bring that main holds differently keeps main's copy and is reported, not refused. Naming
 such a non-ledger file after `--prefer-worktree PATH...` (repo-relative; shell globs are fine)
 copies the worktree's version over main's instead, with one report line per file; a ledger
 name is an error, a named file not in conflict is reported and handled as usual, every other
@@ -110,7 +148,9 @@ tested (`check_all_bg.sh` before it takes its snapshot, so what it writes is in 
 (`CHECK_ALL_PREFLIGHT=done` skips it). It rebuilds when the build is stale (`tools/build_fresh.py`), regenerates the
 derived files the steps compare with what they would write (`reports/bug_status.md`, `docs/COVERAGE.md` and the
 README's coverage table, `reports/<year>/gate_frequencies.md`, `reports/<year>/person_wording.md`, the interview
-coverage report when the run will compare it, and last the figure blocks of `tools/doc_figures.py`), then runs the
+coverage report when the run will compare it, the filer coverage estimate when `estimate.py --check` fails (outside
+the docs tier; under the engines interpreter where one exists), and last the figure blocks of `tools/doc_figures.py`),
+then runs the
 bookkeeping checks that fail in seconds (`check_bug_inventory`, `check_agent_runs`, `check_docs_conventions`,
 `bug_status --check`, `doc_figures --check`), stopping at the first failure. A run therefore never fails because a
 generated file was not regenerated.
@@ -128,10 +168,11 @@ The suite has three tiers, chosen with `--tier` (`tools/check_all.sh --tier full
 - **light** (the default; what a commit on `next` or a lane branch needs): compile, build and render, the engine
   self-check, the federal and New York fixtures, the bookkeeping checks (`check_bug_inventory`, `bug_status`,
   `check_agent_runs`, `check_docs_conventions`, `siblings_check`, `bookkeeping_self_tests`), the checks of generated
-  reports (`gate_frequencies`, `person_wording`, `coverage_tree`, `doc_figures`), the year-label lint
+  reports (`gate_frequencies`, `person_wording`, `coverage_tree`, `filer_coverage`, `doc_figures`), the year-label lint
   (`label_year`, "Year-label lint" below), four checks of seconds that would otherwise fail only at a release
   (`hermetic_env`, `twins`, `refusal_reach`, and `engine_cases`: a sample of the engine differential's generated
-  returns evaluated by the build, `generate_cases.py --check-project`), the static guards below, and the interview
+  returns evaluated by the build, `generate_cases.py --check-project`), the raw review evidence (`raw_evidence`,
+  "Raw review evidence and the scratch folders" above), the static guards below, and the interview
   checks `interview_rules`, `interview_coverage`, `tick_groups` and `spouse_phrase` scoped to the forms the change
   touches.
   The static guards read the tree and the build and evaluate no return: `year_changes` and `ny_year_changes` (the next
@@ -251,12 +292,13 @@ kept); `.git/check-all-bg/last` is a copy of the latest finished run's status an
 `.git/check-all-bg/log` a link to the latest started run's log, so a run that finishes just
 before another starts loses nothing. The snapshot is the tree
 `git add -A` would commit; the worktree is the script's own and is reset before each
-run; ignored data the suite reads is copied in as copy-on-write clones, and the build
-outputs are rebuilt from the snapshot. One background run at a time per clone. It runs from the
-main worktree or a linked one: the snapshot and the review data come from the worktree
-it is run in (which must hold the review data in full), and the installs
+run; the installs the suite reads are copied in as copy-on-write clones (the scratch folders are not: no check
+reads them), and the build outputs are rebuilt from the snapshot. One background run at a time per clone. It runs
+from the main worktree or a linked one: the snapshot comes from the worktree it is run in, and the installs
 (`node_modules`, `.engines`, `lean/.lake`) from the main worktree when that one has
-none. When it is green,
+none. `tools/engines/run.sh` removes the engine differential's intermediates in `.engines/work` (cases, results,
+the OpenTaxSolver and UsTaxes working folders) once the comparison has run, keeping `coverage_flags.npz`, the cache
+of `tools/coverage/estimate.py`; a failed run leaves them for inspection. When it is green,
 `tools/commit_tested.sh -F <file>` commits exactly that tree, leaving edits made since
 the snapshot uncommitted (it reads `last`; `COMMIT_TESTED_TREE=<tree>` names another run's
 snapshot tree instead); it refuses if another worktree started the run, if the run's
@@ -503,9 +545,15 @@ enforces these rules (self-tests: `tools/transcription/test_rerun_all.py`):
   partial-input cases), when `--whole` is given, or for a forced rerun of a current log
   without `--lines`. Class M has no line scope. `--lines L` names the lines explicitly.
 - **Cost estimate.** Each job is first run with its tool's `--dry-run`, which builds the
-  request it would send; its prompt size is priced at the average cost per prompt character
-  of the last `PRICE_SAMPLE` (30) successful priced calls of the same tool and model family in
-  the ledger. The estimate is printed per job and in total before anything is called. A
+  requests it would send and prints a prompt line for each call (class M: one per case). Each
+  call is priced at a fixed cost per call plus a cost per prompt character, fitted (least
+  squares) to the last `PRICE_SAMPLE` (30) successful priced calls of the same tool and model
+  family in the ledger, so a class M job of six cases carries six fixed parts. The fit is then
+  checked against the ledger's latest run of that tool and family (its most recent calls no
+  more than `RUN_GAP_S`, 30 minutes, apart; at least $0.05, with ten calls before it): where
+  that run cost more than a fit over the calls before it predicted, the price is raised by
+  that factor, and the report names it; a run that cost less never lowers it (`spend.py`).
+  The estimate is printed per job, with its calls, and in total before anything is called. A
   saved response that `--resume` would reuse is still counted. `--dry-run` prints the plan
   and estimate and stops.
 - **Owner gate.** A run whose estimate exceeds `COST_GATE_USD` ($3.00), or which includes
@@ -556,7 +604,9 @@ name a directory holding the tree before the rename. Without `--write` it only r
 - **What it writes.** Index lines get the current subject and a `carried` marker (`by: rename`, the map
   entries the subject names, `from`, the subject it was proven against); a line whose log key is a
   renamed id is shown from its record's old section under the new key (`section`), and its rulings
-  sidecar is re-keyed; class M (and a log without line subjects) gets `subject_carried`; sampled
+  sidecar is re-keyed; class M (and a log without line subjects) gets `subject_carried`. Every family's
+  log is carried the same way (each family `families.json` lists for the kind, qualified or advisory, each
+  proven against its own recorded subject; a non-default family's units are reported as `<form>.<family>`); sampled
   records, their per-sample rulings and baseline entries are re-keyed to the new id with the current
   `subject_sha` and a `carried` marker; a completeness ruling's `line` and `gate` are renamed; a
   `consumers.json` ruling or baseline entry of a renamed input is re-keyed when the input's question is
@@ -567,10 +617,10 @@ name a directory holding the tree before the rename. Without `--write` it only r
   line's verdict comes from a new record.
 - **A renamed document.** The `document` entries of `tools/year_free_names.json` (`--documents FILE`, `none` to skip)
   also move the document's review files to its new name: logs, rulings sidecars and second-family variants,
-  adjudication, the per-form questions and false-no files, the top-level raw replies in `.transcription/` and
-  `.classm/`, and the class M case ids (`classm.<old>.<n>`) of the fixtures and logs (shown from their old
-  sections, with a rename marker; sidecar contexts re-stamped where they were current). Records keep the old
-  document name; `review_store.py check` accepts it for a renamed document. Lines whose proof holds are carried;
+  adjudication, the per-form questions and false-no files, and the class M case ids (`classm.<old>.<n>`) of the fixtures and logs (shown from their old
+  sections, with a rename marker; sidecar contexts re-stamped where they were current). The top-level raw replies in
+  `reviews/raw/transcription/` and `reviews/raw/classm/` are copied to the new name, the old kept for the records
+  that name them. Records keep the old document name; `review_store.py check` accepts it for a renamed document. Lines whose proof holds are carried;
   the rest stay stale.
 - **Not covered.** A second family's transcription and render logs (line carries load the Claude index only;
   class M rulings and a renamed document's variants do move), definition lines' local ids, and the seeded
@@ -954,12 +1004,22 @@ the to-year less the year placed in service, plus 1, after checking every from-y
   and `engine/src/`, not under a year directory) that name such an id: the id itself (also inside a key such as a
   mutation pin's), an instance id (`dependent[{k}].x`), the local name as a quoted string in a file that builds the
   form's ids from names (`f"f5695.{k}"`: a weaker match), and a coverage-tree `"gate"` placement of a retired gate.
-  It changes nothing: each shared file serves the old year too, so whether it branches by year, skips or drops the
-  id is the adoption lane's judgment. `--adopt` writes the list to `reports/<to>/shared_refs_from_<from>.{json,md}`.
-  `--self-test` (in check-all) plants each kind of reference and each non-reference.
+  It changes nothing: each shared file serves the old year too. A reference is guarded when its file keeps it out
+  of a year that lacks the id: the file is listed in the tool's `GUARDED` with how (the generators drop answers to
+  inputs the year does not declare, `dropUndeclared` and `fit_to_year`; `mutate.ts` skips a keyed argument about
+  lines the year lacks, `notOfYear`; `compare.py` drops the lines the year does not build, `year_lines`, for its
+  own sets and the adapters' maps; test data), each in a year other than the one the file is written for, or the
+  reference is a coverage-tree placement limited to earlier years (`"until": <year>`; `tools/coverage/tree.py`
+  checks and writes a year's placements only, `"from"` and `"until"` bounding a placement). Any other reference is
+  unguarded: `year_changes.py --check` counts them in its note and `year_diff.py --adopt` refuses, before it writes
+  anything, while one is left (`--allow-unguarded`, which `year_rehearse.sh` passes, lists them instead). `--adopt`
+  writes the list, each reference with its guard, to `reports/<to>/shared_refs_from_<from>.{json,md}`.
+  `--self-test` (in check-all) plants each kind of reference and each non-reference, and a guarded and an
+  unguarded reference of each kind.
 - `year_changes.py --record EDITED.yaml` prints the operations that turn the year's form into an edited copy of it,
   as an entry to complete with its change and evidence.
-- `year_diff.py --adopt` refuses to adopt when an operation does not apply or an awaited line is missing, then
+- `year_diff.py --adopt` refuses to adopt when an operation does not apply, an awaited line is missing or a
+  year-shared reference to a removed id is unguarded (above), then
   applies the operations to the relocated copy, block by block: every line, bank entry and profile line no operation
   touches keeps the copy's text. It lists, in `reports/<to>/year_literals_from_<from>.json` (and in the year-diff
   report), every line of the copy that names a year outside a citation (a `locator:` or `quote:` scalar, its
@@ -1037,7 +1097,7 @@ note and checked once a value is staged, so the relabel goes in with the staging
   choose the same file) and prints the placeholder, `BUG-NEW-<PREFIX>-<NN>`, which the branch cites
   wherever it would cite an id: other entries, commit messages, docs, code. A committed pending entry is
   never changed or deleted on the branch (a correction is another pending entry that cites it). Ids are
-  given in the merge that brings the entries onto main, by whoever merges: `git merge --no-ff --no-commit
+  given in the merge that brings the entries onto `next`, by whoever merges: `git merge --no-ff --no-commit
   <branch>`, then `python3 tools/new_bug.py --assign`, which appends every pending entry in the tree to the
   inventory in name order (numbers compared as numbers) with the next ids, rewrites each placeholder to its
   id in every file of the tree (tracked or untracked, not ignored), deletes the pending files and prints `BUG-NEW-<name> -> BUG-NNNN` per entry for
@@ -1045,7 +1105,7 @@ note and checked once a value is staged, so the relabel goes in with the staging
   refuses a tree no green run tested, and runs the merge check; `tools/commit_tested.sh` refuses a staged
   index, so it does not conclude a merge). Many findings at one landing go
   the same way: written as pending entries on the branch (one `--pending` call each, in the order they are
-  to be numbered), numbered together by one `--assign`. A single session on main may still append directly
+  to be numbered), numbered together by one `--assign`. A single session on `next` may still append directly
   with `new_bug.py` (no `--pending`).
   Placeholders in `docs/records/` (records kept verbatim) are neither checked nor rewritten by `--assign`.
   A fix proposed and not made (owner decision 2026-11-15) is labelled `- **Proposed fix:**`, with
@@ -1082,8 +1142,10 @@ note and checked once a value is staged, so the relabel goes in with the staging
 - **Docs conventions** (`tools/check_docs_conventions.py`, docs tier): docs/ files are dated unless living, and
   HANDOFF-NEXT-SESSION.md keeps two entries.
 - **Generated figures** (`tools/doc_figures.py`, step `doc_figures`, docs tier, in the last wave): the State figures of
-  HANDOFF-NEXT-SESSION.md and the headline figures of README.md and docs/TRUST.md (bug inventory, task register,
-  scoreboard, filer coverage, citations, `opaque` count, ambiguity register) are written between
+  HANDOFF-NEXT-SESSION.md and every figure of README.md and docs/TRUST.md that a report or register holds (bug
+  inventory, task register, scoreboard, filer coverage and the refusal gates, citations, `opaque` count, ambiguity
+  register, mutation testing, evaluator agreement, engine differential, properties, interview walks, the
+  second-family comparison, the completeness review records) are written between
   `<!-- figures:NAME -->` and `<!-- /figures:NAME -->` from the registers and reports that hold them; prose stays
   outside the markers. `--check` names each stale block; run the tool to rewrite them. The last release is the newest
   `r*` tag reachable from HEAD, so the first commit after a release refreshes the block. `--self-test`
@@ -1101,10 +1163,16 @@ note and checked once a value is staged, so the relabel goes in with the staging
   only shrinks. A tax year with no list refuses every such id. An id the rules take for a year whose number is not
   one is recorded under `look_alikes` with what the number is. The list holds no replacement names. `--self-test`
   (`year_ids_self_test`) plants ids of each shape and the look-alikes.
-- **Form claims** (`tools/claims.py`): two lanes never edit the same form at once. `tools/hooks/pre-commit` refuses a
-  commit that changes a form another branch holds, or adds an input id while another branch holds `inputs`; a commit on
-  a lane's branch claims what it changes, and `tools/hooks/post-commit` releases a branch's claims when it is merged.
-  `tools/claims.py claim <form> --reason TEXT` claims before work starts; `list` shows the claims.
+- **Form claims** (`tools/claims.py`): two lanes never edit the same form at once, and lanes commit as they go on
+  their own branches. `tools/hooks/pre-commit` refuses a commit that changes a form another branch holds; a commit on
+  a lane's branch claims the forms it changes, and `tools/hooks/post-commit` releases a branch's claims when it is
+  merged. A lane may add input ids and commit without any `inputs` claim: its commit is refused only when an input id it
+  adds is also added by another live branch (since that branch left the lane's history), in a form file of the same
+  directory (tax year, jurisdiction), with a different line definition. The `inputs` claim lives on the integration
+  path: a commit on an `integrate*` or `integration*` branch that adds input ids claims it and is refused while another
+  branch holds it, and a commit on `next` that adds input ids is refused while an integration branch holds it. Commits
+  on `main` and `next` claim nothing (no merge or deletion would ever release their claims). `tools/claims.py claim
+  <form> --reason TEXT` claims before work starts (`inputs` only on an integration branch); `list` shows the claims.
 - **Twin lines** (`tools/check_twins.py`, check-all step `twins`, full tier: a release runs it, a commit does not): Form 8863 Part III is stated twice
   in the form data, for a person on the return (`person.edu*` in `person.yaml`) and for a dependent (`dependent.edu*` in
   `dependent.yaml`), because no line can range over both collections. The check pairs the two blocks by local id and
@@ -1158,7 +1226,7 @@ that year's table from its archived source, and the check-all step named beside 
 | `merge_classm.py BASE THEIRS OURS OUT` | Three-way merge of `fixtures/<year>/classm.json` by case id when integrating lanes (coverage expansion protocol 8.4); `--self-test` runs in the bookkeeping group |
 | `propose_params.py` | A year's parameter values read from its archived documents at the places the prior year's citations name (section "Proposing a year's parameters") |
 | `engines/ny_policyengine.py` | The New York differential against PolicyEngine-US, under the engines interpreter (`engines/setup.sh`) |
-| `coverage/estimate.py` | The coverage estimate (spec 2.4), under the engines interpreter with the microdata `coverage/fetch_microdata.sh` downloads once |
+| `coverage/estimate.py` | The coverage estimate (spec 2.4), under the engines interpreter with the microdata `coverage/fetch_microdata.sh` downloads once; `--check` (light tier, step `filer_coverage`; any interpreter with PyYAML) fails when the report's refusal gates are not the forms', `categories.json` changed since the estimate (its hash, recorded in the JSON), or the Markdown is not the JSON's rendering; the preflight reruns the estimate when it fails |
 | `coverage/roadmap.py` | `reports/roadmap.html` from the coverage estimate and the open rows of `TASKS.md` |
 | `ny_fixtures.py` | Writes the New York fixtures from `ny_predict.py`'s predictions, for the year the predictor was transcribed for (section "New York years") |
 | `new_bug.py`, `task_row.py` | Append a `BUG_INVENTORY.md` entry, record a pending one (`--pending`) or number the pending ones at a merge (`--assign`); add or update a `TASKS.md` row (tested by `test_bookkeeping_tools.py`) |

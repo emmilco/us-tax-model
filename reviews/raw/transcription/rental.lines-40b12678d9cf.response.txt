@@ -1,0 +1,174 @@
+```yaml
+lines:
+  - id: rental.h_zero
+    printed: "(helper)"
+    label: "Zero amount"
+    type: NonNegDollars
+    expr: {op: param, ref: ss.zero}
+
+  - id: rental.part4
+    printed: "(helper)"
+    label: "Rental real estate activity with active participation, reported in Part IV of Form 8582 (not Part V)"
+    type: Bool
+    expr:
+      op: test
+      all:
+        - {op: test, eq: [rental.active, {const: true}]}
+        - {op: test, eq: [rental.under_tenth, {const: false}]}
+        - {op: test, eq: [f8582.mfs_together, {const: false}]}
+    note: >-
+      i8582 Part IV includes individuals who actively participated in rental real estate. Active
+      participation requires involvement in management decisions (rental.active). It also requires an
+      interest of at least 10% by value all year (i1040se, Active participation; rental.under_tenth).
+      Married individuals who file separately and lived with their spouses at any time in the year must
+      use Part V (f8582.mfs_together). Open point: the text says a prior-year unallowed loss from a year
+      without active participation goes in Part V column (c), while the current-year amounts stay in Part
+      IV. That split cannot be expressed with one part4 flag. This line classifies the activity by the
+      current-year test only, and rental.prior_not_active is left to the column (c) interfaces.
+
+  - id: rental.h_p6_shown
+    printed: "(helper)"
+    label: "Part VI is completed for this activity (line 9 is an amount other than zero and the activity has an overall loss in Part IV, column (e))"
+    type: Bool
+    expr:
+      op: test
+      all:
+        - {op: test, eq: [rental.part4, {const: true}]}
+        - {op: test, gt: [rental.overall_loss, {const: 0}]}
+        - {op: test, gt: [f8582.line9, {const: 0}]}
+
+  - id: rental.p6_loss
+    printed: "VI (a)"
+    label: "Enter the overall loss from column (e) of Part IV for each activity."
+    type: NonNegDollars
+    expr:
+      op: choose
+      alternatives:
+        - guard: {op: test, eq: [rental.part4, {const: true}]}
+          then: rental.overall_loss
+        - guard: {op: test, eq: [rental.part4, {const: false}]}
+          then: rental.h_zero
+    shown_when: rental.h_p6_shown
+    note: >-
+      Part VI is completed only if Part II line 9 is an amount other than zero. It lists all activities
+      with an overall loss in Part IV column (e). The amount is computed either way and is displayed only
+      under h_p6_shown.
+
+  - id: rental.h_p8a
+    printed: "(helper)"
+    label: "Part VIII column (a): net loss plus the prior-year unallowed loss for the activity (columns (b) and (c) of Parts IV and V)"
+    type: NonNegDollars
+    expr: {op: sum, of: [rental.net_loss, rental.prior_loss]}
+
+  - id: rental.h_p8_shown
+    printed: "(helper)"
+    label: "Activity is listed in Part VII (and so in Part VIII)"
+    type: Bool
+    expr: {op: test, gt: [rental.p7a, {const: 0}]}
+
+  - id: rental.allowed
+    printed: "VIII (c)"
+    label: "Subtract column (b) from column (a). These amounts are the losses allowed for 2025 under the passive loss rules."
+    type: NonNegDollars
+    expr: {op: subtract_floor0, from: rental.h_p8a, take: rental.carryforward}
+    shown_when: rental.h_p8_shown
+    note: >-
+      Column (a) is the net loss plus the prior-year unallowed loss, and column (b) is the unallowed loss
+      from Part VII column (c). Column (b) cannot exceed column (a), so the zero floor only establishes
+      that the result is not negative. When the activity is not in Part VII (an overall gain, or a loss
+      fully allowed in Part VI), column (b) is zero. The value is then the full loss, as the instructions
+      direct: report all amounts in columns (a), (b) and (c).
+
+  - id: rental.h_day
+    printed: "(helper)"
+    label: "One day, counted as one cent"
+    type: NonNegDollars
+    expr: {op: param, ref: rental.day_cents}
+
+  - id: rental.h_tenth
+    printed: "(helper)"
+    label: "Ten cents per day (for the 10% test)"
+    type: NonNegDollars
+    expr: {op: param, ref: rental.tenth_cents}
+
+  - id: rental.h_pers_c
+    printed: "(helper)"
+    label: "Personal-use days, as cents"
+    type: NonNegDollars
+    expr: {op: multiply_count, amount: rental.h_day, count: rental.days_personal}
+
+  - id: rental.h_pers_10
+    printed: "(helper)"
+    label: "Ten times the personal-use days, as cents"
+    type: NonNegDollars
+    expr: {op: multiply_count, amount: rental.h_tenth, count: rental.days_personal}
+
+  - id: rental.h_fair_c
+    printed: "(helper)"
+    label: "Fair-rental days, as cents"
+    type: NonNegDollars
+    expr: {op: multiply_count, amount: rental.h_day, count: rental.days_fair}
+
+  - id: rental.h_home
+    printed: "(helper)"
+    label: "Dwelling unit used as a home (personal use more than the greater of 14 days or 10% of the days rented at a fair rental)"
+    type: Bool
+    expr:
+      op: test
+      all:
+        - {op: test, eq: [rental.personal_any, {const: true}]}
+        - {op: test, gt: [rental.h_pers_c, {param: rental.home_days}]}
+        - {op: test, gt: [rental.h_pers_10, rental.h_fair_c]}
+    note: >-
+      The supplied text says that the rental of a dwelling unit used as a home is not subject to the
+      passive loss limitation rules ("See Line 2"). The text of Line 2 is not supplied. This line uses the
+      personal-use test implied by the provided day-count parameters: more than 14 days and more than 10%
+      of fair-rental days.
+
+  - id: rental.h_l21_loss
+    printed: "(helper)"
+    label: "Loss on line 21, as a positive amount (zero if line 21 is not a loss)"
+    type: NonNegDollars
+    expr: {op: subtract_floor0, from: rental.h_zero, take: rental.line21}
+
+  - id: rental.h_neg_l21
+    printed: "(helper)"
+    label: "The (loss) from line 21"
+    type: Dollars
+    expr: {op: subtract, from: rental.h_zero, take: rental.h_l21_loss}
+
+  - id: rental.h_neg_allowed
+    printed: "(helper)"
+    label: "Loss allowed on Form 8582 (Part VIII, column (c)), as a loss"
+    type: Dollars
+    expr: {op: subtract, from: rental.h_zero, take: rental.allowed}
+
+  - id: rental.h_l22_shown
+    printed: "(helper)"
+    label: "Line 22 shows a loss"
+    type: Bool
+    expr: {op: test, lt: [rental.line22, {const: 0}]}
+
+  - id: rental.line22
+    printed: "22"
+    label: "Deductible rental real estate loss after limitation, if any, on Form 8582 (see instructions)"
+    type: Dollars
+    expr:
+      op: choose
+      alternatives:
+        - guard: {op: test, eq: [rental.h_home, {const: true}]}
+          then: rental.h_neg_l21
+        - guard: {op: test, eq: [rental.h_home, {const: false}]}
+          then: rental.h_neg_allowed
+    shown_when: rental.h_l22_shown
+    note: >-
+      Line 22 is a loss and is entered as a negative amount.
+
+      When the loss is not from a passive activity (the dwelling is used as a home), the (loss) from line
+      21 is entered. Otherwise the loss is the amount allowed on Form 8582 Part VIII column (c), which
+      includes any prior-year unallowed loss allowed this year, as the line 22 instructions require.
+
+      When the exception for certain rental real estate activities is met, Form 8582 allows the whole
+      loss. This reading assumes Form 8582 gives the same result as entering line 21 directly in that
+      case. The real-estate-professional case is screened elsewhere (sche.re_pro).
+```

@@ -1,0 +1,171 @@
+```yaml
+lines:
+  - id: f8960.line1
+    printed: "1"
+    label: "Taxable interest (see instructions)"
+    type: Dollars
+    expr: {op: copy, from: f1040.line2b}
+    refuses: [f8960.unsupported]
+    note: "The instructions say to enter Form 1040 line 2b. If any of that interest was earned in the ordinary course of a non-section 1411 trade or business, or is self-charged interest, the line 7 adjustment is needed. Those cases come under f8960.unsupported, so the tool refuses them."
+  - id: f8960.line2
+    printed: "2"
+    label: "Ordinary dividends (see instructions)"
+    type: NonNegDollars
+    expr: {op: copy, from: f1040.line3b}
+    refuses: [f8960.unsupported]
+    note: "The instructions say to enter Form 1040 line 3b. Section 404(k) ESOP dividends need a negative modification on line 7. They come under f8960.unsupported, so the tool refuses them."
+  - id: f8960.line3
+    printed: "3"
+    label: "Annuities (see instructions)"
+    type: NonNegDollars
+    expr: {op: param, ref: ss.zero}
+    refuses: [f8960.unsupported]
+    note: "Annuities subject to NIIT are outside the tool's scope (f8960.unsupported), so this line is always zero when the tool computes it. Distributions from qualified plans and IRAs are excluded from line 3."
+  - id: f8960.line4a
+    printed: "4a"
+    label: "Rental real estate, royalties, partnerships, S corporations, trusts, trades or businesses, etc. (see instructions)"
+    type: NonNegDollars
+    expr: {op: param, ref: ss.zero}
+    refuses: [f8960.unsupported]
+    note: "Rental, royalty, business and pass-through income is outside the tool's scope (f8960.unsupported), so this line is always zero when the tool computes it."
+  - id: f8960.line4b
+    printed: "4b"
+    label: "Adjustment for net income or loss derived in the ordinary course of a non-section 1411 trade or business (see instructions)"
+    type: NonNegDollars
+    expr: {op: param, ref: ss.zero}
+    refuses: [f8960.unsupported]
+  - id: f8960.line5b
+    printed: "5b"
+    label: "Net gain or loss from disposition of property that is not subject to net investment income tax (see instructions)"
+    type: NonNegDollars
+    expr: {op: param, ref: ss.zero}
+    refuses: [f8960.unsupported, f8960.prior_2i]
+    note: "Net Gains and Losses Worksheet lines 2(a) to 2(g) are dispositions outside the tool's scope (f8960.unsupported). Line 2(h), the prior year's line 2(i), is refused through f8960.prior_2i. With lines 2(a) to 2(h) zero and no line 5c amount, line 2(i)(1) is not greater than zero, so line 2(i) is -0-. Line 2(j), and therefore line 5b, is zero."
+  - id: f8960.line5c
+    printed: "5c"
+    label: "Adjustment from disposition of partnership interest or S corporation stock (see instructions)"
+    type: NonNegDollars
+    expr: {op: param, ref: ss.zero}
+    refuses: [f8960.unsupported]
+  - id: f8960.line6
+    printed: "6"
+    label: "Adjustments to investment income for certain CFCs and PFICs (see instructions)"
+    type: NonNegDollars
+    expr: {op: param, ref: ss.zero}
+    refuses: [f8960.unsupported]
+  - id: f8960.line7
+    printed: "7"
+    label: "Other modifications to investment income (see instructions)"
+    type: NonNegDollars
+    expr: {op: param, ref: ss.zero}
+    refuses: [f8960.unsupported, f8960.refund]
+    note: "The line 7 items are section 1411 NOLs, section 62(a)(1) deductions, estate and trust distributions, section 404(k) dividends, self-charged interest and other NII adjustments. These are screened by f8960.unsupported. Deduction recoveries are screened by f8960.refund. With neither screen answered yes, the line is zero."
+  - id: f8960.line9c
+    printed: "9c"
+    label: "Miscellaneous investment expenses (see instructions)"
+    type: NonNegDollars
+    expr: {op: param, ref: ss.zero}
+    refuses: [f8960.unsupported]
+    note: "The instructions say miscellaneous itemized deductions are disallowed. Any other deductible investment expense (for example section 62(a)(4) rent or royalty expenses) is screened by f8960.unsupported."
+  - id: f8960.line10
+    printed: "10"
+    label: "Additional modifications (see instructions)"
+    type: NonNegDollars
+    expr: {op: copy, from: s1.line18}
+    refuses: [f8960.unsupported]
+    note: "The instructions say: 'Early withdrawal penalty (Schedule 1 (Form 1040), line 18) is reported on Form 8960, line 10.' Other properly allocable deductions and trader expenses are screened by f8960.unsupported."
+  - id: f8960.line4c
+    printed: "4c"
+    label: "Combine lines 4a and 4b"
+    type: NonNegDollars
+    expr: {op: sum, of: [f8960.line4a, f8960.line4b]}
+  - id: f8960.line5a
+    printed: "5a"
+    label: "Net gain or loss from disposition of property (see instructions)"
+    type: Dollars
+    expr: {op: copy, from: f1040.line7a}
+    refuses: [f8960.unsupported]
+    note: "The instructions combine Form 1040 line 7a with Schedule 1 line 4. The catalog has no Schedule 1 line 4: Form 4797 sales of business property are outside the tool's scope (scope.schedule1, sd.other_forms), so that term is zero. This line therefore copies Form 1040 line 7a alone."
+  - id: f8960.line5d
+    printed: "5d"
+    label: "Combine lines 5a through 5c"
+    type: Dollars
+    expr: {op: sum, of: [f8960.line5a, f8960.line5b, f8960.line5c]}
+  - id: f8960.line8
+    printed: "8"
+    label: "Total investment income. Combine lines 1, 2, 3, 4c, 5d, 6, and 7"
+    type: Dollars
+    expr: {op: sum, of: [f8960.line1, f8960.line2, f8960.line3, f8960.line4c, f8960.line5d, f8960.line6, f8960.line7]}
+  - id: f8960.h_zero
+    printed: "(helper)"
+    label: "Zero"
+    type: NonNegDollars
+    expr: {op: param, ref: ss.zero}
+  - id: f8960.line9a
+    printed: "9a"
+    label: "Investment interest expenses (see instructions)"
+    type: NonNegDollars
+    expr:
+      op: choose
+      alternatives:
+        - guard: {op: test, eq: [sa.itemizes, {const: true}]}
+          then: sa.line9
+        - guard: {op: test, eq: [sa.itemizes, {const: false}]}
+          then: f8960.h_zero
+    refuses: [f8960.unsupported]
+    note: "The instructions say: 'Enter ... interest expense you paid or accrued during the tax year deducted on Schedule A (Form 1040), line 9.' When the filer does not itemize, nothing is deducted on Schedule A line 9, so the line is zero."
+  - id: f8960.line9b
+    printed: "9b"
+    label: "State, local, and foreign income tax (see instructions)"
+    type: NonNegDollars
+    expr:
+      op: choose
+      alternatives:
+        - guard: {op: test, eq: [sa.itemizes, {const: true}]}
+          then: f8960.allocated_taxes
+        - guard: {op: test, eq: [sa.itemizes, {const: false}]}
+          then: f8960.h_zero
+    note: "It was open whether the allocated taxes count when the filer takes the standard deduction. Line 9c says an NII deduction must be allowable in computing taxable income, and these taxes are allowable only as itemized deductions. Chosen reading: the supplied allocated amount applies only when itemizing, otherwise zero."
+  - id: f8960.line9d
+    printed: "9d"
+    label: "Add lines 9a, 9b, and 9c"
+    type: NonNegDollars
+    expr: {op: sum, of: [f8960.line9a, f8960.line9b, f8960.line9c]}
+  - id: f8960.line11
+    printed: "11"
+    label: "Total deductions and modifications. Add lines 9d and 10"
+    type: NonNegDollars
+    expr: {op: sum, of: [f8960.line9d, f8960.line10]}
+  - id: f8960.line12
+    printed: "12"
+    label: "Net investment income. Subtract Part II, line 11, from Part I, line 8. If zero or less, enter -0-"
+    type: NonNegDollars
+    expr: {op: subtract_floor0, from: f8960.line8, take: f8960.line11}
+  - id: f8960.line13
+    printed: "13"
+    label: "Modified adjusted gross income (see instructions)"
+    type: Dollars
+    expr: {op: copy, from: f1040.line11a}
+    refuses: [f8960.unsupported]
+    note: "The instructions say that with no section 911 exclusion and no CFC or PFIC interest, MAGI is the AGI on Form 1040. Section 911, CFC/PFIC and Schedule K-1 code H adjustments are screened by f8960.unsupported."
+  - id: f8960.line14
+    printed: "14"
+    label: "Threshold based on filing status (see instructions)"
+    type: NonNegDollars
+    expr: {op: param, ref: niit.threshold}
+  - id: f8960.line15
+    printed: "15"
+    label: "Subtract line 14 from line 13. If zero or less, enter -0-"
+    type: NonNegDollars
+    expr: {op: subtract_floor0, from: f8960.line13, take: f8960.line14}
+  - id: f8960.line16
+    printed: "16"
+    label: "Enter the smaller of line 12 or line 15"
+    type: NonNegDollars
+    expr: {op: smaller_of, of: [f8960.line12, f8960.line15]}
+  - id: f8960.line17
+    printed: "17"
+    label: "Net investment income tax for individuals. Multiply line 16 by 3.8% (0.038). Enter here and include on your tax return"
+    type: NonNegDollars
+    expr: {op: multiply_rate, amount: f8960.line16, rate: {param: niit.rate}}
+```

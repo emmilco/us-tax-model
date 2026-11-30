@@ -1,0 +1,19 @@
+```yaml
+verdict: "NARROW"
+findings:
+  - kind: "NARROW"
+    situation: "A servicemember on active duty whose domicile is New York and who meets neither Group A nor Group B is a full-year resident, but the refusal list tells them to answer No."
+    source_text: "ny_it201i p. 30: \"spend 184 days or more in New York State during the tax year*; whether or not you were domiciled in New York State (unless you were in active service in the military)\" ... \"Your domicile is New York State.\""
+    why: "The active-service exception applies only to the 184-day permanent-place-of-abode test, not to the domicile test. A New York-domiciled servicemember is still a resident who should file IT-201, yet the question's blanket instruction sends them to No and out through the part-year gate."
+    bound: ""
+  - kind: "NARROW"
+    situation: "A full-time undergraduate whose domicile is New York and whose only New York residence is a dorm is a full-year resident, but the refusal list tells them to answer No."
+    source_text: "ny_it201i p. 30: \"a residence maintained by a full-time student ... is not a permanent place of abode with respect to that student\"; \"Your domicile is New York State.\""
+    why: "The student-housing rule only stops the dorm from counting as a permanent place of abode. It does not undo residency by domicile, and a domiciled student who spends more than 30 days in New York cannot meet Group A, so they remain a resident."
+    bound: ""
+  - kind: "NARROW"
+    situation: "On a joint return where one spouse was a full-year resident and the other was a nonresident or part-year resident, the couple may choose to file jointly on IT-201, but the wording requires both spouses to be residents, so they answer No."
+    source_text: "ny_it201i p. 3: \"However, if you both choose to file a joint New York State return, use Form IT-201 and both spouses' income will be taxed as full-year residents of New York State.\""
+    why: "The text allows this mixed-residency couple to file IT-201 jointly. Because the question asks whether you and your spouse were both residents for all of 2025, these couples are gated out of a return the text allows."
+    bound: ""
+```

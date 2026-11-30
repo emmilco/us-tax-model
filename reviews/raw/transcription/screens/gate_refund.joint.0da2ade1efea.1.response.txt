@@ -1,0 +1,6 @@
+verdict: "COVERS"
+findings:
+  - kind: "WIDE"
+    situation: "Spouses who filed a joint 2024 Form 1040 and file jointly again for 2025 are still asked whether their refunds came from two separate 2024 returns, even though their refund is tested against a single 2024 return."
+    irs_text: "i1040gi p. 90, line 4: \"Enter your total itemized deductions from your 2024 Schedule A, line 17\"; line 5: \"Enter the amount shown below for the filing status claimed on your 2024 Form 1040 or 1040-SR\""
+    why: "The two-returns question only matters when a 2025 joint return combines refunds from two separate 2024 returns. Asking every joint filer costs one extra question, and a filer who answers no on a non-joint return loses nothing, because a non-joint 2025 return carries only the filer's own refund from the filer's own 2024 return."

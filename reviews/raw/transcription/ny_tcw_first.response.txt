@@ -1,0 +1,89 @@
+```yaml
+lines:
+  - id: line3
+    printed: "3"
+    label: "Multiply line 2 by 5.5% (0.055) [worksheet 1] or 6% (0.06) [worksheets 7 and 12]"
+    type: NonNegDollars
+    expr: {op: multiply_rate, amount: ti, rate: rate}
+    note: "The text does not say how to round the product. Chosen: half-up to the cent, the atom's default. The rate is bound by the calling line: 5.5% for worksheet 1, 6% for worksheets 7 and 12."
+  - id: stop
+    printed: "(3, Stop)"
+    label: "Stop: If the line 1 amount is $157,650 or more, skip lines 4 through 8 and enter the line 3 amount on line 9"
+    type: Bool
+    expr: {op: test, ge: [agi, {param: ny.tcw.first.stop}]}
+  - id: ny_tcw_first.h_go
+    printed: "(helper)"
+    label: "Lines 4 through 8 are completed (the line 1 amount is less than $157,650)"
+    type: Bool
+    expr: {op: test, not: {op: test, eq: [stop, {const: true}]}}
+  - id: line4
+    printed: "4"
+    label: "Enter your New York State tax on the line 2 amount from the New York State tax rate schedule"
+    type: NonNegDollars
+    expr:
+      op: choose
+      alternatives:
+        - guard: {op: test, any: [{op: test, eq: [status, {const: "mfj"}]}, {op: test, eq: [status, {const: "qss"}]}]}
+          then: {def: ny_rs, bind: {amount: ti}, line: mfj.result}
+        - guard: {op: test, any: [{op: test, eq: [status, {const: "single"}]}, {op: test, eq: [status, {const: "mfs"}]}]}
+          then: {def: ny_rs, bind: {amount: ti}, line: single.result}
+        - guard: {op: test, eq: [status, {const: "hoh"}]}
+          then: {def: ny_rs, bind: {amount: ti}, line: hoh.result}
+    shown_when: ny_tcw_first.h_go
+    note: "The filing status picks the rate schedule. Married filing jointly and qualifying surviving spouse use worksheet 1. Single and married filing separately use worksheet 7. Head of household uses worksheet 12."
+  - id: line5
+    printed: "5"
+    label: "Subtract line 4 from line 3"
+    type: NonNegDollars
+    expr: {op: subtract_floor0, from: line3, take: line4}
+    shown_when: ny_tcw_first.h_go
+    note: "The text shows no zero floor. Within each worksheet's taxable-income range, the flat rate on line 3 is the schedule's top marginal rate, so line 3 is not less than line 4. The floor is used only to establish that the result is not negative."
+  - id: line6
+    printed: "6"
+    label: "Enter the excess of line 1 over $107,650"
+    type: NonNegDollars
+    expr: {op: subtract_floor0, from: agi, take: {param: ny.tcw.first.start}}
+    shown_when: ny_tcw_first.h_go
+  - id: hundred
+    printed: "(scale) (hundred)"
+    label: "Scale factor 100"
+    type: Count
+    expr: {op: param, ref: ny.hundred}
+    shown_when: ny_tcw_first.h_go
+  - id: line8_scaled
+    printed: "(scale) (line8_scaled)"
+    label: "Line 5 multiplied by 100"
+    type: NonNegDollars
+    expr: {op: multiply_count, amount: line5, count: hundred}
+    shown_when: ny_tcw_first.h_go
+  - id: line8_exact
+    printed: "7, 8"
+    label: "Divide line 6 by $50,000 and round the result to the fourth decimal place; multiply line 5 by line 7"
+    type: NonNegDollars
+    expr: {op: prorate, amount: line8_scaled, part: line6, whole: {param: ny.tcw.phase}, places: 4}
+    shown_when: ny_tcw_first.h_go
+    note: "Line 7 (line 6 divided by $50,000) is rounded to four decimal places, as printed. This line holds 100 times the line 8 product, rounded to the cent, which keeps the product exact to 1/100 of a cent before the final rounding to the cent. The text gives no rounding rule for line 8; this is the chosen reading."
+  - id: line8
+    printed: "8"
+    label: "Multiply line 5 by line 7"
+    type: NonNegDollars
+    expr: {op: multiply_rate, amount: line8_exact, rate: {param: ny.hundredth}}
+    shown_when: ny_tcw_first.h_go
+  - id: line9_phased
+    printed: "9 (line9_phased)"
+    label: "Add lines 4 and 8"
+    type: NonNegDollars
+    expr: {op: sum, of: [line4, line8]}
+    shown_when: ny_tcw_first.h_go
+  - id: tax
+    printed: "9 (tax)"
+    label: "Add lines 4 and 8. Enter here and on line 39. (If the Stop on line 3 applies, enter the line 3 amount on line 9.)"
+    type: NonNegDollars
+    expr:
+      op: choose
+      alternatives:
+        - guard: {op: test, eq: [stop, {const: true}]}
+          then: line3
+        - guard: {op: test, eq: [stop, {const: false}]}
+          then: line9_phased
+```

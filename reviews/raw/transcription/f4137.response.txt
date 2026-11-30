@@ -1,0 +1,95 @@
+```yaml
+lines:
+  - id: f4137.line2
+    printed: "2"
+    label: "Total cash and charge tips you received in 2025. Add the amounts from line 1, column (c)"
+    type: NonNegDollars
+    expr: {op: sum_over, collection: f4137row, field: f4137row.col_c}
+    note: "Line 1 rows are this person's f4137row entries, a sibling collection of this person's Form 4137. The text does not say whether this document can read them directly. Chosen: sum column (c) over this person's f4137row entries, as the line text says."
+  - id: f4137.line3
+    printed: "3"
+    label: "Total cash and charge tips you reported to your employer(s) in 2025. Add the amounts from line 1, column (d)"
+    type: NonNegDollars
+    expr: {op: sum_over, collection: f4137row, field: f4137row.col_d}
+  - id: f4137.h_line3_over
+    printed: "(helper)"
+    label: "Consistency check: tips reported (line 3) are more than tips received (line 2)"
+    type: Bool
+    expr: {op: test, gt: [f4137.line3, f4137.line2]}
+  - id: f4137.line4
+    printed: "4"
+    label: "Subtract line 3 from line 2. Include as income on Form 1040, 1040-SR, or 1040-NR, line 1c. (See Allocated tips in the instructions.)"
+    type: NonNegDollars
+    expr: {op: subtract_floor0, from: f4137.line2, take: f4137.line3}
+    refuses:
+      - {when: f4137.h_line3_over, when_known: true}
+    note: "The IRS text says only 'Subtract line 3 from line 2'. Column (c) includes the reported tips, so line 3 cannot properly exceed line 2. Chosen: a zero floor so the line is provably nonnegative, with a consistency refusal when line 3 > line 2. Allocated tips (W-2 box 8) are included through column (c) per the line 1 instructions. No separate input is provided for them."
+  - id: f4137.line5
+    printed: "5"
+    label: "Cash and charge tips you received but didn't report to your employer because the total was less than $20 in a calendar month (see instructions)"
+    type: NonNegDollars
+    expr: {op: copy, from: person.f4137_under20_if_rows}
+    note: "Uses the person-level answer gated on having line 1 rows (the catalog's person.f4137_under20_if_rows), not the raw question."
+  - id: f4137.h_line5_over
+    printed: "(helper)"
+    label: "Consistency check: line 5 is more than line 4"
+    type: Bool
+    expr: {op: test, gt: [f4137.line5, f4137.line4]}
+  - id: f4137.line6
+    printed: "6"
+    label: "Unreported tips subject to Medicare tax. Subtract line 5 from line 4"
+    type: NonNegDollars
+    expr: {op: subtract_floor0, from: f4137.line4, take: f4137.line5}
+    refuses:
+      - {when: f4137.h_line5_over, when_known: true}
+    note: "Line 5 tips are a part of the unreported tips on line 4, so line 5 > line 4 is inconsistent. Chosen: a zero floor with a consistency refusal."
+  - id: f4137.line7
+    printed: "7"
+    label: "Maximum amount of wages (including tips) subject to social security tax"
+    type: NonNegDollars
+    expr: {op: param, ref: ss.base}
+  - id: f4137.h_w2_box3
+    printed: "(helper)"
+    label: "Total of this person's Forms W-2, box 3"
+    type: NonNegDollars
+    expr: {op: sum_over, collection: w2, field: w2.box3}
+  - id: f4137.h_w2_box7
+    printed: "(helper)"
+    label: "Total of this person's Forms W-2, box 7"
+    type: NonNegDollars
+    expr: {op: sum_over, collection: w2, field: w2.box7}
+  - id: f4137.line8
+    printed: "8"
+    label: "Total social security wages and social security tips (total of your Form(s) W-2, boxes 3 and 7) and railroad retirement (RRTA) compensation (subject to 6.2% rate) (see instructions)"
+    type: NonNegDollars
+    expr: {op: sum, of: [f4137.h_w2_box3, f4137.h_w2_box7]}
+    refuses: [person.rrta]
+    note: "RRTA compensation is not computed. The tool refuses when person.rrta is true. Otherwise line 8 is W-2 boxes 3 and 7 only."
+  - id: f4137.line9
+    printed: "9"
+    label: "Subtract line 8 from line 7. If line 8 is more than line 7, enter -0-"
+    type: NonNegDollars
+    expr: {op: subtract_floor0, from: f4137.line7, take: f4137.line8}
+  - id: f4137.line10
+    printed: "10"
+    label: "Unreported tips subject to social security tax. Enter the smaller of line 6 or line 9. If you received tips as a federal, state, or local government employee, see instructions"
+    type: NonNegDollars
+    expr: {op: smaller_of, of: [f4137.line6, f4137.line9]}
+    refuses: [person.tips_gov_if_rows]
+    note: "The government-employee adjustment (subtract 1.45%-only tips from line 6 for the comparison) needs an amount the closed interface does not provide. Only the case with no such tips is computed. The tool refuses when person.tips_gov_if_rows is true."
+  - id: f4137.line11
+    printed: "11"
+    label: "Multiply line 10 by 0.062 (social security tax rate)"
+    type: NonNegDollars
+    expr: {op: multiply_rate, amount: f4137.line10, rate: {param: f4137.rate_062}}
+  - id: f4137.line12
+    printed: "12"
+    label: "Multiply line 6 by 0.0145 (Medicare tax rate)"
+    type: NonNegDollars
+    expr: {op: multiply_rate, amount: f4137.line6, rate: {param: f4137.rate_0145}}
+  - id: f4137.line13
+    printed: "13"
+    label: "Add lines 11 and 12. Include as tax on Schedule 2 (Form 1040), line 5, or Form 1040-SS, Part I, line 6a. (See instructions there.)"
+    type: NonNegDollars
+    expr: {op: sum, of: [f4137.line11, f4137.line12]}
+```

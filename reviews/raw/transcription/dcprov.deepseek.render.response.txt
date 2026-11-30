@@ -1,0 +1,10 @@
+lines:
+  - key: "1(c)"
+    status: MATCH
+    reason: The IRS text says to enter the provider's SSN/ITIN if an individual or EIN otherwise, “Tax-Exempt” for a tax-exempt organization, “LAFCP” for a qualifying foreign provider, “See Attached Statement” when information is missing, and to leave column (c) blank for employer-furnished care.
+  - key: "1(d)"
+    status: MATCH
+    reason: The IRS text says to check Yes or No for whether the provider was a household employee during the year and gives the same control-based/nanny/daycare guidance.
+  - key: "1(e)"
+    status: MATCH
+    reason: The IRS text says to enter the total actually paid in 2025 to the provider, include amounts the employer paid to a third party on the filer's behalf, not reduce by reimbursements, and enter -0- when the employer furnished the care.

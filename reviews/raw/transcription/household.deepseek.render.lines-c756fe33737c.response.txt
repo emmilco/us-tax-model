@@ -1,0 +1,37 @@
+lines:
+  - key: "hsa_step1_sum"
+    status: MISMATCH
+    reason: "IRS line 6 Step 2 says 'Divide the refigured contribution limit from Step 1 equally between you and your spouse' and Step 3 subtracts the spouse's part; no step adds both spouses' Step 1 limits together."
+  - key: "hsa_share_sum"
+    status: MISMATCH
+    reason: "IRS line 6 Step 3 says 'Subtract the part of the contribution limit allocated to your spouse in Step 2 from the amount determined in Step 1'; line 6 is one spouse's share, not the sum of both spouses' shares."
+  - key: "unmarried"
+    status: MATCH
+    reason: "The restatement tracks the head of household considered-unmarried rules in the Form 1040 instructions and Pub. 501, including legal separation, living apart, nonresident alien spouse, and temporary absences."
+  - key: "married"
+    status: MATCH
+    reason: "The restatement matches Pub. 501 marital status rules: state or territory recognition, common law marriage, final divorce, legal separation, annulment, interlocutory decrees, and domestic partnerships not being marriages."
+  - key: "hoh_community_property"
+    status: MATCH
+    reason: "Pub. 501 says special community-property rules may apply if you were considered married for part of the year and lived in a community property state; the helper captures a married HOH filer in such a state."
+  - key: "eic_disallowed_claim"
+    status: MATCH
+    reason: "The Form 8862 who-must-file rules use an earlier EIC reduction or disallowance other than math or clerical error, or a 2- or 10-year period, plus a current credit; the helper matches that condition with a positive Worksheet A line 6."
+  - key: "hoh_absence"
+    status: MATCH
+    reason: "Pub. 501 temporary absences count as time lived in the home only if it was reasonable to assume the absent person would return and the home was kept up; the helper flags HOH qualification depending on an absence HOH does not count."
+  - key: "hoh_eligible"
+    status: MATCH
+    reason: "The Form 1040 HOH instructions say check HOH only if unmarried or considered unmarried and either Test 1 or Test 2 applies; the refusal gates name the excluded temporary-absence and community-property cases."
+  - key: "qss_eligible"
+    status: MATCH
+    reason: "The five tests match the qualifying surviving spouse rules in Pub. 501 and the Form 1040 instructions; the kidnapped-child exception is expressly noted as outside the tool."
+  - key: "qss_fails"
+    status: MATCH
+    reason: "Pub. 501 and the Form 1040 instructions allow QSS only if all five tests apply, so checking QSS when qss_eligible is false is a conflict."
+  - key: "cp_marriage_ended"
+    status: MATCH
+    reason: "Pub. 501 says special community-property rules may apply when you were considered married for part of the year and lived in a community property state; the helper captures not-MFJ, CP, not married at year end, but married during 2025."
+  - key: "filing_status_conflict"
+    status: MISMATCH
+    reason: "The helper omits a married-filing-separately return when the filer was not married at year end, although the IRS says 'Check the Married filing separately box ... if you are married at the end of 2025'; it also does not flag single when the spouse died in 2025, whom the IRS treats as married for the whole year."

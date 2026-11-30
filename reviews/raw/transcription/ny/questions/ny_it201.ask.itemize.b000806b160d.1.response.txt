@@ -1,0 +1,7 @@
+verdict: "WIDE"
+findings:
+  - kind: "WIDE"
+    situation: "A married-filing-separately filer whose IT-196 itemized deduction is larger than the $8,000 standard deduction, but whose spouse takes the standard deduction on their own New York return, truthfully answers yes, so the gate marks them as itemizing even though they must take the standard deduction."
+    source_text: "ny_it201i p. 11, Line 34 Notes: \"If you are married and filing separate returns (filing status ), both of you must take the standard deduction unless both of you choose to itemize deductions on your New York returns.\""
+    why: "The question's first condition ('Is your New York itemized deduction (Form IT-196) larger than your New York standard deduction') is not limited to filers whose separately filing spouse also itemizes. A married-filing-separately filer whose spouse takes the standard deduction cannot itemize, yet answers yes."
+    bound: ""

@@ -1,0 +1,47 @@
+```yaml
+lines:
+  - id: sales.h_agg_box
+    printed: "(helper)"
+    label: "Exception 1 applies only to transactions reported on a Form 1099-B or Form 1099-DA (or substitute statement) that shows basis was reported to the IRS (box A or G short-term, box D or J long-term), aggregated on Schedule D line 1a or 8a"
+    type: Bool
+    expr:
+      op: test
+      any:
+        - {op: test, eq: [sales.box, {const: "A"}]}
+        - {op: test, eq: [sales.box, {const: "D"}]}
+        - {op: test, eq: [sales.box, {const: "G"}]}
+        - {op: test, eq: [sales.box, {const: "J"}]}
+
+  - id: sales.h_aggregate_bad
+    printed: "(helper)"
+    label: "Aggregate reporting chosen for a transaction that does not meet Exception 1 (collectibles, adjustments or codes required, QOF deferral or disposition, basis not reported to the IRS), or when sales are not being routed one by one"
+    type: Bool
+    expr:
+      op: test
+      all:
+        - {op: test, eq: [sales.route, {const: "aggregate"}]}
+        - op: test
+          any:
+            - {op: test, eq: [sales.aggregate_eligible, {const: false}]}
+            - {op: test, eq: [sales.special, {const: true}]}
+            - {op: test, ne: [sales.code, {const: "none"}]}
+            - {op: test, eq: [sales.h_agg_box, {const: false}]}
+            - {op: test, eq: [sd.route_each, {const: false}]}
+    note: "Exception 1 (i8949 p. 4; i1040sd p. 10) excludes sales of collectibles. It also requires all of these: basis reported to the IRS, no adjustments in box 1f/1g (1h/1i), the Ordinary box not checked, no adjustments or codes needed, and no QOF deferral or termination. A code other than none, or a special sale (collectibles or QOF), therefore rules out aggregation. Under sd.route_each, a No means every sale is listed in detail, so an aggregate route is then inconsistent."
+
+  - id: sales.route_if_chosen
+    printed: "(helper)"
+    label: "Report this transaction on Form 8949 (detail) or as an aggregate total directly on Schedule D line 1a or 8a (Exception 1)"
+    type: Enum(sales_route)
+    expr: {op: copy, from: sales.route}
+    refuses:
+      - {when: sales.h_aggregate_bad, when_known: true}
+    note: "The IRS text says a transaction may be aggregated on Schedule D only under Exception 1, and that otherwise it is listed on Form 8949. Under the supplied grammar, choose cannot select an enum value. The transcription therefore cannot substitute 'detail' (param sales.detail) when aggregation is unavailable or sd.route_each is No. Instead it copies the filer's route and treats an aggregate route that fails Exception 1, or one entered while sd.route_each is No, as a known-true consistency refusal. The open point is whether route_if_chosen should default to detail in those cases; that would require an enum-valued choose."
+
+  - id: sales.one
+    printed: "(helper)"
+    label: "One (each Form 8949 row reports one transaction, unless Exception 2 applies)"
+    type: Count
+    expr: {op: param, ref: sales.one}
+    note: "The IRS pages do not determine what this interface means beyond a count of one per transaction entry. The reading chosen is a per-entry count of 1, presumably summed by other forms to count transactions; it comes from the year parameter sales.one."
+```

@@ -1,0 +1,153 @@
+```yaml
+lines:
+  - key: "1"
+    status: MATCH
+    reason: "The form says 'Enter the amount from line 11a of your Form 1040', and the restatement does exactly that."
+  - key: "2a"
+    status: MATCH
+    reason: "The line is set to zero, and a refusal covers excluded Puerto Rico income and Forms 2555/4563. That narrows the line to the case where nothing was excluded, where zero is correct."
+  - key: "2b"
+    status: MATCH
+    reason: "The line is set to zero, and a refusal covers Form 2555 filers. Within the supported cases, Form 2555 lines 45 and 50 are zero."
+  - key: "2c"
+    status: MATCH
+    reason: "The line is set to zero, and a refusal covers Form 4563 filers. Within the supported cases, Form 4563 line 15 is zero."
+  - key: "2d"
+    status: MATCH
+    reason: "Adds lines 2a through 2c, as the form says."
+  - key: "3"
+    status: MATCH
+    reason: "Adds lines 1 and 2d, as the form says."
+  - key: "4"
+    status: MATCH
+    reason: "Counts the dependents who meet the Step 3 child tax credit tests. This matches the form's 'Number of qualifying children under age 17 with the required social security number' and the instruction to count the checked 'Child tax credit' boxes."
+  - key: "5"
+    status: MATCH
+    reason: "Gives $2,200 for each child counted on line 4. That equals 'Multiply line 4 by $2,200'."
+  - key: "6"
+    status: MATCH
+    reason: "Counts the dependents who pass the Steps 3/5 credit-for-other-dependents tests. Those tests include the citizenship and number requirements and exclude anyone counted on line 4, as the line 6 caution requires."
+  - key: "7"
+    status: MATCH
+    reason: "Gives $500 for each dependent counted on line 6. That equals 'Multiply line 6 by $500'."
+  - key: "8"
+    status: MATCH
+    reason: "Adds lines 5 and 7, as the form says."
+  - key: "9"
+    status: MATCH
+    reason: "Uses $400,000 for married filing jointly and $200,000 for all other filing statuses, matching the form."
+  - key: "10"
+    status: MATCH
+    reason: "Takes line 3 minus line 9, enters zero if the result is zero or less, and otherwise rounds up to the next multiple of $1,000, as the form says."
+  - key: "11"
+    status: MATCH
+    reason: "Multiplies line 10 by 5%, as the form says."
+  - key: "12"
+    status: MATCH
+    reason: "Takes line 8 minus line 11 and enters zero when line 8 is not more than line 11, which is the form's 'stop' case. A refusal covers the Form 8862 disallowance case described in the instructions."
+  - key: "(CLW A 1)"
+    status: MATCH
+    reason: "Enters Form 1040 line 18, as Credit Limit Worksheet A line 1 says."
+  - key: "(CLW A 2)"
+    status: MATCH
+    reason: "Adds Schedule 3 lines 1, 2, 3, 4 and 5b. A refusal covers the worksheet's other operands: lines 6d, 6f, 6l and 6m."
+  - key: "(CLW A 3)"
+    status: MATCH
+    reason: "Subtracts line 2 from line 1. The worksheet gives no zero floor, and the restatement adds none."
+  - key: "(CLW A 4)"
+    status: MATCH
+    reason: "Uses Worksheet B line 15 when Worksheet B applies, and zero otherwise. The other trigger credits (Forms 8396, 8839, 8859) and Form 2555 are refused, so only the residential clean energy credit together with line 4 > 0 is left to trigger Worksheet B."
+  - key: "(CLW A 5)"
+    status: MATCH
+    reason: "Subtracts line 4 from line 3, as the worksheet says."
+  - key: "13"
+    status: MATCH
+    reason: "Enters Credit Limit Worksheet A line 5, as the form says."
+  - key: "14"
+    status: MATCH
+    reason: "Enters the smaller of line 12 or line 13, as the form says."
+  - key: "16a"
+    status: MATCH
+    reason: "Subtracts line 14 from line 12. The result cannot be negative because line 14 is never more than line 12, so it matches the form."
+  - key: "16b"
+    status: MATCH
+    reason: "Gives $1,700 for each qualifying child counted on line 4. That equals the form's 'number of qualifying children ... x $1,700'."
+  - key: "17"
+    status: MATCH
+    reason: "Enters the smaller of line 16a or line 16b, as the form says."
+  - key: "18a"
+    status: MATCH
+    reason: "Follows the Earned Income Chart. If the EIC is taken, it uses Worksheet B line 4b or the Step 5 earned income; if not, it uses Earned Income Worksheet line 7. Combat pay, clergy income, the optional methods and statutory employee income are refused or zero elsewhere."
+  - key: "18b"
+    status: MATCH
+    reason: "Sets nontaxable combat pay to zero, and a refusal covers any combat pay. That is correct within the supported cases."
+  - key: "19"
+    status: MATCH
+    reason: "Subtracts $2,500 from line 18a and enters zero if the result is not positive, which matches the form's Yes/No instruction."
+  - key: "20"
+    status: MATCH
+    reason: "Multiplies line 19 by 15%, as the form says."
+  - key: "21"
+    status: MATCH
+    reason: "Uses Additional Medicare Tax and RRTA Tax Worksheet lines 6 plus 7. Without Additional Medicare Tax this reduces to W-2 boxes 4 and 6. The RRTA lines (11, 15) and Puerto Rico are refused elsewhere."
+  - key: "22"
+    status: MISMATCH
+    reason: "The form says 'Enter the total of the amounts from Schedule 1 (Form 1040), line 15; Schedule 2 (Form 1040), line 5; Schedule 2 (Form 1040), line 6; and Schedule 2 (Form 1040), line 13'. The restatement enters only Schedule 1 line 15. Its s2.other refusal does not catch unreported tips (Form 4137, Schedule 2 line 5) or Form 8919 wages (Schedule 2 line 6), and the tool otherwise computes both of those forms."
+  - key: "23"
+    status: MATCH
+    reason: "Adds lines 21 and 22, as the form says."
+  - key: "24"
+    status: MATCH
+    reason: "Adds Form 1040 line 27a and Schedule 3 line 11, as the form says for 1040 filers."
+  - key: "25"
+    status: MATCH
+    reason: "Subtracts line 24 from line 23 and enters zero if the result is zero or less, as the form says."
+  - key: "26"
+    status: MATCH
+    reason: "Enters the larger of line 20 or line 25, as the form says."
+  - key: "27"
+    status: MATCH
+    reason: "Follows the form's routing. If line 16b is under $5,100, it enters the smaller of lines 17 and 20. Otherwise it enters line 17 when line 20 is at least line 17, or else the smaller of lines 17 and 26. The Puerto Rico path is refused."
+  - key: "(CLW B 1)"
+    status: MATCH
+    reason: "Enters Schedule 8812 line 12, as the worksheet says."
+  - key: "(CLW B 2)"
+    status: MATCH
+    reason: "Gives qualifying children × $1,700, the same value as line 16b, as the worksheet says."
+  - key: "(CLW B 3)"
+    status: MATCH
+    reason: "Enters Earned Income Worksheet line 7, as the worksheet says."
+  - key: "(CLW B 4)"
+    status: MATCH
+    reason: "Subtracts $2,500 from line 3 and enters zero if the result is not positive, as the worksheet says."
+  - key: "(CLW B 5)"
+    status: MATCH
+    reason: "Multiplies line 4 by 15%, as the worksheet says."
+  - key: "(CLW B 7)"
+    status: MATCH
+    reason: "Uses the same withholding and Additional Medicare Tax worksheet amount as line 21, which the worksheet's line 7 calls for."
+  - key: "(CLW B 8)"
+    status: MISMATCH
+    reason: "The worksheet says 'Enter the total of any amounts from — Schedule 1, line 15; Schedule 2, line 5; Schedule 2, line 6; and Schedule 2, line 13'. The restatement copies line 22, which carries only Schedule 1 line 15. The Schedule 2 line 5 and line 6 amounts from Forms 4137 and 8919 are neither included nor refused."
+  - key: "(CLW B 9)"
+    status: MATCH
+    reason: "Adds lines 7 and 8, as the worksheet says."
+  - key: "(CLW B 10)"
+    status: MATCH
+    reason: "Adds Form 1040 line 27a and Schedule 3 line 11, as the worksheet says."
+  - key: "(CLW B 11)"
+    status: MATCH
+    reason: "Follows the line 6 routing. If line 2 is $5,100 or more, it enters zero when line 5 is at least line 1, and otherwise line 9 minus line 10 floored at zero. If line 2 is under $5,100, it enters zero, with the Puerto Rico path refused."
+  - key: "(CLW B 12)"
+    status: MATCH
+    reason: "Enters the larger of line 5 or line 11, as the worksheet says."
+  - key: "(CLW B 13)"
+    status: MATCH
+    reason: "Enters the smaller of line 2 or line 12, as the worksheet says."
+  - key: "(CLW B 14)"
+    status: MATCH
+    reason: "Subtracts line 13 from line 1 and enters zero if line 13 is more than line 1, as the worksheet says."
+  - key: "(CLW B 15)"
+    status: MATCH
+    reason: "Enters Schedule 3 line 5a. The worksheet's other operands (lines 6c, 6g, 6h: adoption, mortgage interest and DC homebuyer credits) are refused by s3.other_credit."
+```

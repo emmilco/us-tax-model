@@ -1,0 +1,338 @@
+You are checking whether a program's plain-English restatement of each printed line of an IRS form
+or worksheet says what the IRS text says. Work ONLY from the IRS text provided below. Do not rely on
+memory of the tax law or of any software; if the text does not say it, it is not evidence.
+
+# The form
+
+Form id: gift
+Title: Form 8283 — groups of similar noncash property
+Tax year: 2025
+
+# Restated lines
+
+Each line as the program restates it, with its value type and any refusal rule (a case the program
+declines to compute, naming the form the filer must use instead). Amounts are dollars; a "line N" is
+a line of this form unless another form's id precedes it. A value in quotes after the word helper is
+one of the program's intermediate values; helpers are not printed on the IRS form. Where a line to
+judge is itself a helper (keyed h1, h2, ...), its label states what the program means it to be and
+the restatement is how it is computed; judge both against the text. Other helpers are defined in
+the glossary. "Input" means the filer supplies the amount from the named record.
+
+- deduction helper "Deduction before income limits for this item or group of similar items across all donees, after required valuation/basis reductions" (NonNegDollars): Input — Deduction before income limits for this item or group of similar items (items of the same general category or type, such as coin collections, paintings, books, clothing, jewelry, nonpublicly traded stock, land or buildings) across all donees, after required valuation/basis reductions. Leave out clothing and household items not in good used condition or better, and any single gift of $250 or more for which you do not have a contemporaneous written acknowledgment from the organization
+- public_securities helper "Is this group publicly traded securities (listed on a recognized stock exchange whose quotations are published daily, regularly traded on a national or regional over-the-counter market, or mutual fund shares quoted daily in a national newspaper of general circulation)?" (Bool): Input — Is this group publicly traded securities? A security is generally publicly traded if it is (a) listed on a recognized stock exchange whose quotations are published daily, (b) regularly traded on a national or regional over-the-counter market, or (c) mutual fund shares quoted daily in a national newspaper of general circulation. Answer No for privately held stock, LLC or partnership interests, and for stock that is neither listed on a recognized stock exchange nor regularly traded over the counter, even if it has a ticker symbol.
+- special helper "Does this group need an appraisal or other special treatment: a deduction over $5,000 (before any income limit), or property worth more than $5,000, for one item or for similar items (items of the same general category or type, such as coin collections, paintings, books, clothing, jewelry, nonpublicly traded stock, land or buildings) given to all donees together (other than publicly traded securities: listed on a recognized stock exchange whose quotations are published daily, regularly traded on a national or regional over-the-counter market, or mutual fund shares quoted daily in a national newspaper), a noncash contribution reaching you through a Schedule K-1, vehicles, pass-through entity interests, intellectual property, inventory, conservation or partial interests, property with restrictions on its use, or a clothing or household item over $500 not in good used condition?" (Bool): Input — Does this group need an appraisal or other special treatment: a deduction over $5,000 (before any income limit), or property worth more than $5,000, for one item or for similar items (items of the same general category or type, such as coin collections, paintings, books, clothing, jewelry, nonpublicly traded stock, land or buildings) given to all donees together (other than publicly traded securities: listed on a recognized stock exchange whose quotations are published daily, regularly traded on a national or regional over-the-counter market, or mutual fund shares quoted daily in a national newspaper), a noncash contribution reaching you through a Schedule K-1, vehicles, pass-through entity interests, intellectual property, inventory, conservation or partial interests, property with restrictions on its use, or a clothing or household item over $500 not in good used condition?
+- section_b helper "Appraisal threshold: non-publicly-traded group over $5,000" (Bool): helper "Is this group publicly traded securities (listed on a recognized stock exchange whose quotations are published daily, regularly traded on a national or regional over-the-counter market, or mutual fund shares quoted daily in a national newspaper of general circulation)?" = false and helper "Deduction before income limits for this item or group of similar items across all donees, after required valuation/basis reductions" > $5,000
+- allowed helper "Amount from gift.deduction" (NonNegDollars): Enter the amount from helper "Deduction before income limits for this item or group of similar items across all donees, after required valuation/basis reductions".
+    refusal: when gift.special is true, cannot complete Form 8283 special treatment. This contribution requires unsupported appraisal or special-property treatment.
+    refusal: when gift.section_b is true, cannot complete Form 8283 Section B. A group of similar items over $5,000 requires Section B and a qualified appraisal; publicly traded securities are excepted.
+
+# Glossary of helper values and gates
+
+A gate named in a refusal ("when X is true") is listed by its id with its label and restatement.
+Within a glossary entry, an unqualified line name belongs to the form named on that entry.
+
+(none)
+
+# What to decide
+
+For each printed line, compare the restatement with what the IRS text says for that line: the line's
+own words on the form or worksheet, and any instruction text for it in the pages given. Decide:
+
+- MATCH: the restatement computes what the IRS line says, allowing for wording. A refusal or a
+  helper may narrow a line to the cases the program supports; that is still a MATCH when the
+  restatement is right within those cases and the refusal names what is excluded.
+- MISMATCH: the restatement computes something different from the IRS line: a different operand,
+  direction, rate, threshold, condition, rounding or omission that would change the value. Quote
+  the IRS words that differ.
+- UNCLEAR: the restatement cannot be judged from the IRS text given. Say what is missing.
+
+Judge every line listed above, in order, exactly once, keyed exactly as shown in quotes after
+"printed" (a printed number, or a marker qualified by a line id when rows share it) or by its helper name.
+
+# Output
+
+Return ONLY a YAML document of the form
+
+lines:
+  - key: "<printed number or helper name>"
+    status: MATCH | MISMATCH | UNCLEAR
+    reason: "<one or two sentences; for MISMATCH quote the IRS text that differs>"
+
+No prose before or after the YAML.
+
+# IRS text (archived snapshots; page markers show document, revision and page)
+
+===== i8283 (December 2025; printed date 2026-01-30) page 1 of 12, in reading order =====
+Instructions for Form 8283
+(Rev. December 2025)
+Noncash Charitable Contributions
+Section references are to the Internal Revenue Code unless otherwise noted.
+Future Developments
+Information about any future developments affecting Form 8283 (such as legislation enacted after we release it) will be posted at IRS.gov/Form8283.
+Reminders
+Disallowance of deduction for certain conservation contributions by partnerships and S corporations. Subject to one of three exceptions, if the amount of the partnership’s or S corporation’s qualified conservation contribution exceeds 2.5 times the sum of each ultimate member’s relevant basis, the contribution is not treated as a qualified conservation contribution and no one may claim a deduction for the contribution. See Disallowance of deduction for certain qualified conservation contributions by partnerships and S corporations, later.
+Requirement to fully complete Sections A and B. Filers must fully complete Section A if they are reporting a noncash charitable contribution of more than $500 but not more than $5,000. Filers reporting a noncash charitable contribution of over $5,000 must fully complete Section B. The failure to fully complete either of these two sections may result in an incomplete filing of Form 8283. See How To Complete, later.
+General Instructions
+Purpose of Form
+Use Form 8283 to report information about noncash charitable contributions.
+Do not use Form 8283 to report out-of-pocket expenses for volunteer work or amounts you gave by check or credit card. Treat these items as cash contributions. Also, do not use Form 8283 to figure your charitable contribution deduction. For details on how to figure the amount of the deduction, see your tax return instructions and Pub. 526, Charitable Contributions.
+Who Must File
+You must file one or more Forms 8283 if the amount of your deduction for each noncash contribution is more than $500. You must also file Form 8283 if you have a group of similar items for which a total deduction of over $500 is claimed. See Similar Items of Property, later. For this purpose, “amount of your deduction” means your deduction before applying any income limits that could result in a carryover. The carryover rules are explained in Pub. 526. Make any required reductions to the amount of the contributions before you determine if you must file Form 8283. See Fair Market Value (FMV), later.
+Form 8283 is filed by individuals, partnerships, and corporations.
+Business Entities
+C corporations. C corporations, other than personal service corporations and closely held corporations, must file Form 8283 only if the amount claimed as a deduction is more than $5,000 per item or group of similar items. A personal service corporation or closely held corporation that claims a deduction for noncash gifts of more than $500 must file Form 8283 with Form 1120 or applicable special return.
+Partnerships and S corporations (pass-through entities). A partnership or S corporation that claims a charitable contribution for noncash gifts of more than $500 must file Form 8283 (Section A or Section B) with its Form 1065 or 1120-S. If the total contribution for any item or group of similar items is more than $5,000, the partnership or S corporation must complete Section B of Form 8283 even if the amount allocated to each member (that is, each partner or shareholder) is $5,000 or less. The partnership or S corporation must give a completed copy of Form 8283 (Section A or Section B) to each member receiving an allocation of the contribution shown in Section A or Section B of the partnership’s or S corporation’s Form 8283.
+Members of pass-through entities. If you are a member of a pass-through entity (such as a partner in a partnership or a shareholder in an S corporation) that made a noncash charitable contribution in excess of $500, you must attach multiple Forms 8283 to your return. Specifically, you must attach the following: • A copy of the Form(s) 8283 from the donating entity where the contribution was originally reported, • A copy (or copies) of the Form 8283 from any other pass-through entities between you and the donating entity (such as an upper-tier partnership), and • Your own separate Form 8283 with respect to the contribution made by the donating pass-through entity. For your own Form 8283, the entity in which you hold a direct interest will provide information about your share of the contribution on your Schedule K-1 (Form 1065 or 1120-S). Use the amounts shown on your Schedule K-1 and other supplemental information you have been provided by the entity—not the amounts shown on the entity’s Form 8283 (except for Section B, Part I, line 3, Column(c))—to figure the amount of your contribution. If you are a member in multiple entities that made noncash charitable contributions, submit separate Forms 8283 for each entity’s contribution. These rules apply to any member of a pass-through entity, including members that are individuals, C corporations, S corporations,
+Instructions for Form 8283 (Rev. 12-2025) Catalog Number 62730R
+Jan 30, 2026
+Department of the Treasury Internal Revenue Service www.irs.gov
+
+
+===== i8283 (December 2025; printed date 2026-01-30) page 2 of 12, in reading order =====
+partnerships, or trusts. See instructions for Section B, Part I, line 3, Column (i). If the pass-through entity donated a qualified conservation contribution, see instructions for Section B, Part I, line 3, Column (h).
+Example. Partnership A has two partners, Partnership B and Individual C. Partnership B has two partners— individuals D and E. Partnership A makes a non-cash charitable contribution in excess of $500 and attaches a Form 8283 to its Form 1065. Partnership A allocates the charitable contribution to Partnership B and Individual C. Partnership B must complete its own Form 8283, and attach it, along with Partnership A’s Form 8283, to Partnership B’s Form 1065. C must complete their own Form 8283, and attach it, along with a copy of Partnership A’s Form 8283, to C’s Form 1040. D and E must complete their own Forms 8283, and attach them, along with copies of the Forms 8283 for both Partnership A and Partnership B, to their Form 1040.
+When To File
+File Form 8283 with your tax return for the year you contribute the property and first claim a deduction. Also file Form 8283 for any carryover year described in section 170(d).
+How To Complete
+Provide all information required by the Form 8283 and its instructions. Enter all information required to be included on a line of the Form 8283 on the relevant line. If all required information does not fit on the relevant line, include an attachment with the information that did not fit. If a box is provided for entry of a number, Form 8283 will not be considered complete unless a number is entered in the box. You may attach a statement to the Form 8283 explaining why a number cannot be inserted or you may insert the number in the appropriate box and include an attached statement explaining any additional information regarding the number. You may not indicate that the information is “available upon request.” Such a statement will cause the filing of your Form 8283 to be treated as incomplete or non-responsive. For consequences of failure to complete the Form 8283 as instructed, see Failure To File Form 8283, later.
+If you are electronically filing your tax return, you must include the Form 8283 data in the electronic submission. Enter all information requested by a line of the Form 8283 on the electronic Form 8283, except for the required signatures.
+Caution: You must attach the completed Form 8283 with all the required signatures to your tax return, either as a PDF attachment when electronically filed, or mailed to the IRS with Form 8453.
+If you are a member of a pass-through entity and are filing your tax return electronically, you must file your own Form 8283 electronically while attaching the pass-through’s Form 8283 as a PDF attachment to your return. A member’s Form 8283 is not required to have signatures in Part III, Part IV, and Part V of the Form.
+Which Sections To Complete
+Form 8283 has two sections. If you must file Form 8283, you must complete either Section A or Section B depending on the type of property donated and the amount claimed as a deduction.
+Members in a pass-through entity completing their own Form 8283 should complete the same section of the form (Section A or B) completed on the pass-through entity’s Form 8283.
+Use Section A to report donations of property for which you claimed a deduction of $5,000 or less per item or group of similar items (defined later). Also, use Section A to report donations of publicly traded securities; certain intellectual property described in section 170(e)(1)(B)(iii); a qualified vehicle described in section 170(f)(12)(A)(ii) for which an acknowledgement under section 170(f)(12)(B) (iii) is provided; and inventory and other similar property described in section 1221(a)(1). Use Section B to report donations of property for which you claimed a deduction of more than $5,000 per item or group of similar items.
+In figuring whether your deduction for a group of similar items was more than $5,000, consider all items in the group, even if items in the group were donated to more than one donee organization. However, you must file a separate Form 8283, Section B, for each donee organization.
+Example. You claimed a deduction of $2,000 for books you gave to your local city college, $2,500 for books you gave to your local state university, and $900 for books you gave to an out-of-state university. You must report these donations in Section B because the total deduction was more than $5,000. You must file a separate Form 8283, Section B, for the donation to each of the three different colleges.
+Identifying number. Individuals must enter their social security number (SSN) or individual tax identification number (ITIN), as applicable. All other filers should enter their employer identification number (EIN). If you are a member of a pass-through entity that has claimed a charitable contribution based on a donation made by a separate pass-through entity, enter the name and EIN of the donating pass-through entity that originally reported the noncash charitable contribution on the line below where you entered your name and identifying number.
+Example. You are an individual partner in Partnership 1, and Partnership 1 is a partner in Partnership 2. Partnership 2 donates a noncash charitable contribution, and you are eligible to claim your share of such contribution. Enter your name and your SSN on the “name(s) shown on your income tax return” and “identifying number” line, then enter the name and EIN of Partnership 2 on the “name” and “identifying number” line for the tax return where the noncash charitable contribution was originally reported.
+Family pass-through entity. If the noncash charitable contribution is a qualified conservation contribution and the contribution was made by a family pass-through entity, check the box underneath the space for the identifying
+2
+
+
+===== i8283 (December 2025; printed date 2026-01-30) page 3 of 12, in reading order =====
+number of the donating pass-through entity. See Family pass-through entity exception under Exceptions, later.
+Section A. Include in Section A only the following items. 1. Items (or groups of similar items as defined later) for which you claimed a deduction of more than $500 but not more than $5,000 per item (or group of similar items). 2. The following items even if the claimed value was more than $5,000 per item (or group of similar items): a. Securities listed on an exchange in which quotations are published daily, b. Securities regularly traded in national or regional over-the-counter markets for which published quotations are available, c. Securities that are shares of a mutual fund for which quotations are published on a daily basis in a newspaper of general circulation throughout the United States, d. Certain other securities even though the securities do not meet any of the criteria described in paragraphs 2.a through 2.c above (for more information, see Regulations section 1.170A-13(c)(7)(xi)(B)), e. A vehicle (including a car, boat, or airplane) if your deduction for the vehicle is limited to the gross proceeds from its sale and you obtained a contemporaneous written acknowledgment, f. Intellectual property (as defined later), or g. Inventory or property held primarily for sale to customers in the ordinary course of your trade or business.
+Section B. Include in Section B only items (or groups of similar items) for which you claimed a deduction of more than $5,000. Do not include items reportable in Section A. Items reportable in Section B require a written qualified appraisal by a qualified appraiser. Form 8283 is an appraisal summary. It is not an appraisal. A separate, qualified appraisal is required for any gift of property valued in excess of $5,000. You must file a separate Form 8283, Section B, for each donee organization and each item of property (or group of similar items). You must file Form 8283, Section B, if you are contributing a single article of clothing or household item that is not in good used condition or better and for which you are claiming a deduction of over $500. You must also file Form 8283, Section B, if conditions were placed on the use of the property or you gave less than an entire interest in a property and the contribution was for more than $5,000. Examples of such contributions are a qualified conservation contribution, a contribution of a remainder interest in a personal residence or farm, a contribution of an undivided portion of your entire interest in property, or a contribution of a fractional gift in tangible personal property. For a qualified conservation contribution of more than $5,000, fill out only Part I of Section B; for other contributions of partial interests and restricted use property of more than $5,000, fill out both Parts I and II of Section B. See Pub. 526, Partial Interest in Property, for additional information on what is a deductible partial interest in a property and the requirements for each partial interest. Use Section B even if the entire property
+on which a partial interest granted was held primarily for sale to customers in the ordinary course of business.
+Similar Items of Property
+Similar items of property are items of the same general category or type, such as coin collections, paintings, books, clothing, jewelry, nonpublicly traded stock, land, or buildings.
+If you contributed similar items of property to the same donee, you may attach a single Form 8283 with respect to all similar items of property contributed to the same donee. You are required to provide all the information required under Section B for each item of property, except for any items whose aggregate value is appraised at $100 or less and the appraiser provided a group description for such items.
+Example. You claimed a deduction of $6,000 for a collection of six rare books ($1,000 each). Report each of the six books separately in Section B because each book is valued more than $100.
+Fair Market Value (FMV)
+Although the amount of your deduction determines if you have to file Form 8283, you also need to have information about the FMV of your contribution to complete the form.
+FMV is the price a willing, knowledgeable buyer would pay a willing, knowledgeable seller when neither has to buy or sell.
+You may not always be able to deduct the FMV of your contribution. Depending on the type of property donated, you may have to reduce the amount of the contribution to figure the deductible amount, as explained next.
+Reductions to contribution. The amount of the reduction (if any) depends on whether the property is ordinary income property or capital gain property. Attach a statement to your tax return showing how you figured the reduction. Ordinary income property. Ordinary income property is property that would result in ordinary income or short-term capital gain if it were sold at its FMV on the date it was contributed. Examples of ordinary income property are inventory, works of art created by the donor or gifted by the artist to the donor, and capital assets held for 1 year or less. The deduction for a gift of ordinary income property is limited to the FMV minus the amount that would be ordinary income or short-term capital gain if the property were sold. Capital gain property. Capital gain property is property that would result in long-term capital gain if it were sold at its FMV on the date it was contributed. For purposes of figuring your charitable contribution, capital gain property also includes certain real property and depreciable property used in your trade or business and, generally, held more than 1 year. However, to the extent of any gain from the property that must be recaptured as ordinary income under section 1245, section 1250, or any other code provision, the property is treated as ordinary income property. You usually may deduct gifts of capital gain property at their FMV. However, you must reduce your deduction
+3
+
+
+===== i8283 (December 2025; printed date 2026-01-30) page 9 of 12, in reading order =====
+sufficient quality and size (preferably an 8 x 10 inch color photograph) or a high-resolution digital image to fully show the object.
+Clothing and household items not in good used condition. You must include with your return a qualified appraisal of any single item of clothing or any household item that is not in good used condition or better for which you are claiming a deduction of more than $500. Attach the appraisal and Section B to your return. See Clothing and household items, earlier.
+Easements on certified historic structures. If you are claiming a deduction for a qualified conservation contribution of an easement on the exterior of a historic district building, you must include the qualified appraisal, photographs, and certain other information with your return. See Easements on certified historic structures, under Fair Market Value (FMV), earlier.
+Deduction of more than $500,000. If you are claiming a deduction of more than $500,000 for an item (or group of similar items) donated to one or more donees, you must attach the qualified appraisal of the property to your return unless an exception applies.
+Appraisal Requirements
+The appraisal must be prepared by a qualified appraiser (defined later) in accordance with the substance and principles of the Uniform Standards of Professional Appraisal Practice, as developed by the Appraisal Standards Board of the Appraisal Foundation. It also must meet the relevant requirements of Regulations section 1.170A-17(a) and (b).
+An appraisal is not a qualified appraisal if you fail to disclose or misrepresent facts to your appraiser and a reasonable person would expect this failure or misrepresentation to cause the appraiser to misstate the value of the property you contributed.
+The appraisal must be signed and dated by a qualified appraiser not earlier than 60 days before the date you contribute the property. You must receive the appraisal before the due date (including extensions) of the return on which you first claim a deduction for the property. For a deduction you first claim on an amended return, you must obtain the appraisal before the date you file the amended return. See Regulations section 1.170A-17(a)(4), (a)(8).
+A separate qualified appraisal and a separate Form 8283 are required for each item of property except for an item that is part of a group of similar items. Only one appraisal is required for a group of similar items contributed in the same tax year if it includes all the required information for each item. However, for a group of similar items with aggregate value appraised at $100 or less, the appraiser may select such items and provide a group description of such items.
+If you gave similar items to more than one donee for which you claimed a total deduction of more than $5,000, you must attach a separate form for each donee.
+Example. You claimed a deduction of $2,000 for books given to your local city college, $2,500 for books given to your local state university, and $900 for books given to your local public library. You must attach a separate Form 8283 for each donee.
+Line 2
+Check only one box on Section B, Part I, line 2 of each Form 8283 unless your contribution was for a qualified conservation contribution of a certified historic structure. Complete as many separate Forms 8283 as necessary so that only one box has to be checked on line 2 of each Form 8283.
+Art. Art includes paintings, sculptures, watercolors, prints, drawings, ceramics, antiques, decorative arts, textiles, carpets, silver, rare manuscripts, historical memorabilia, and other similar objects.
+Collectibles. Collectibles include coins, stamps, books, gems, jewelry, sports memorabilia, dolls, etc., but not art as defined above.
+Digital assets. A digital asset is any digital representation of value that is recorded on a cryptographically secured, distributed ledger (or any similar technology), without regard to whether each individual transaction involving that digital asset is actually recorded on that ledger. Common digital assets include convertible virtual currency and cryptocurrency, stable coins, and non-fungible tokens (NFTs).
+Other real estate. Other real estate does not include qualified conservation contributions.
+Securities. For donations of publicly traded securities in any amount, you should only use Section A. A security is generally considered to be publicly traded if the security is (a) listed on a recognized stock exchange whose quotations are published daily; (b) regularly traded on a national or regional over-the-counter market; or (c) quoted daily in a national newspaper of general circulation in the case of mutual fund shares. Section B, Part I, line 2, box “f” should only be checked for donations of nonpublicly traded securities over $5,000. Nonpublicly traded securities may include, but are not limited to, privately held stock or shares in an entity such as an S corporation or a C corporation, privately held Limited Liability Company (LLC) membership, or privately held partnership interest.
+Vehicles. If you check box “i” to indicate the donated property is a vehicle and the claimed value for your donated vehicle (a) is more than $5,000, and (b) not limited to the gross proceeds from its sale, you must also attach to your return a copy of Form 1098-C (or other contemporaneous written acknowledgment) you received from the donee organization. See Which Sections To Complete for instructions on whether to include your donated vehicle in Section A or Section B. Do not include donated vehicles reportable in Section A in Section B. Members of a pass-through entity should check the same box as indicated on the Form 8283 received from the contributing entity.
+9
+
+
+===== i1040sca (2025; printed date 2025-12-08) page 11 of 18, in reading order =====
+have to get appraisals of the values of the donated property. See Form 8283 and its instructions for details.
+Contributions of clothing and household items. A deduction for these contributions will be allowed only if the items are in good used condition or better. However, this rule doesn't apply to a contribution of any single item for which a deduction of more than $500 is claimed and for which you include a qualified appraisal and Form 8283 with your tax return.
+Recordkeeping. If you gave property, you should keep a receipt or written statement from the organization you gave the property to or a reliable written record that shows the organization's name and address, the date and location of the gift, and a description of the property. For each gift of property, you should also keep reliable written records that include: • How you figured the property's value at the time you gave it. If the value was determined by an appraisal, keep a signed copy of the appraisal; • The cost or other basis of the property if you must reduce it by any ordinary income or capital gain that would have resulted if the property had been sold at its fair market value; • How you figured your deduction if you chose to reduce your deduction for gifts of capital gain property; and • Any conditions attached to the gift. If the gift of property is $250 or more, you must also have a contemporaneous written acknowledgment from the charity. See Gifts of $250 or more, earlier, for more information. Form 8283 doesn't satisfy the contemporaneous written acknowledgment requirement, and a contemporaneous written acknowledgment isn't a substitute for the other records you may need to keep if you gave property.
+If your total deduction for gifts of property is over $500, you gave less than your entire interest in the property, or you made a qualified conservation contribution, your records should contain additional information. See Pub. 526 for details.
+!
+CAUTION
+Line 13
+Carryover From Prior Year
+You may have contributions that you couldn't deduct in an earlier year because they exceeded the limits on the amount you could deduct. In most cases, you have 5 years to use contributions that were limited in an earlier year. Generally, the same limits apply this year to your carryover amounts as applied to those amounts in the earlier year. However, carryover amounts from contributions made in 2021 are subject to a 60% limitation if you deduct those amounts in 2025. After applying those limits, enter the amount of your carryover that you are allowed to deduct this year. See Pub. 526 for details.
+Casualty and Theft Losses
+Line 15
+Complete and attach Form 4684 to figure the amount of your loss. Only enter the amount from Form 4684, line 18, on line 15.
+Don't enter a net qualified disaster loss from Form 4684, line 15, on line 15. Instead, enter that amount, if any, on line 16. See Line 16, later, for information about reporting a net qualified disaster loss.
+!
+CAUTION
+You can only deduct personal casualty and theft losses attributable to a federally declared disaster to the extent that: 1. The amount of each separate casualty or theft loss is more than $100, and
+2. The total amount of all losses during the year (reduced by the $100 limit discussed in (1)) is more than 10% of the amount on Form 1040 or 1040-SR, line 11b.
+See the Instructions for Form 4684 and Pub. 547 for more information.
+Other Itemized Deductions
+Line 16 Increased Standard Deduction Reporting
+If you have a net qualified disaster loss on Form 4684, line 15, and you aren’t itemizing your deductions, you can claim an increased standard deduction using Schedule A by doing the following. 1. List the amount from Form 4684, line 15, on the dotted line next to line 16 as “Net Qualified Disaster Loss” and attach Form 4684. 2. List your standard deduction amount on the dotted line next to line 16 as "Standard Deduction Claimed With Qualified Disaster Loss." 3. Combine the two amounts on line 16 and enter on Form 1040 or 1040-SR, line 12e.
+Do not enter an amount on any other line of Schedule A. For more information on how to determine your increased standard deduction, see Pub. 976.
+Net Qualified Disaster Loss Reporting
+If you have a net qualified disaster loss on Form 4684, line 15, and you are itemizing your deductions, list the amount from Form 4684, line 15, on the dotted line next to line 16 as "Net Qualified Disaster Loss" and include with your other miscellaneous deductions on line 16. Also be sure to attach Form 4684.
+Don't include your net qualified disaster loss on line 15.
+!
+CAUTION
+Other Itemized Deductions
+List the type and amount of each expense from the following list next to line 16 and enter the total of these expenses on line 16. If you are filing a paper return and you can't fit all your expenses on the dotted lines next to line 16, attach a statement instead showing the type and amount of each expense.
+Only the expenses listed next can be deducted on line 16. For more information about each of these expenses, see Pub. 529.
+!
+CAUTION
+• Gambling losses (gambling losses include, but aren't limited to, the cost of nonwinning bingo, lottery, and raffle tickets) but only to the extent of gambling winnings reported on Schedule 1 (Form 1040), line 8b. • Casualty and theft losses of income-producing property (including losses from financial scams) from Form 4684, lines 32 and 38b, or Form 4797, line 18a. • Federal estate tax on income in respect of a decedent. • A deduction for amortizable bond premium (for example, a deduction allowed for a bond premium carryforward or a deduction for amortizable bond premium on bonds acquired before October 23, 1986). • An ordinary loss attributable to a contingent payment debt instrument or an inflation-indexed debt instrument (for example, a Treasury Inflation-Protected Security).
+11
+
+
+===== f8283 (December 2025; created 2025-07-01) page 1 of 2, as laid out =====
+Form   8283
+(Rev. December 2025)
+                                                    Noncash Charitable Contributions
+                                     Attach one or more Forms 8283 to your tax return if you claimed a total deduction
+                                                                                                                                                             OMB No. 1545-0074
+
+                                                         of over $500 for all contributed property.                                                             Attachment
+Department of the Treasury
+Internal Revenue Service                  Go to www.irs.gov/Form8283 for instructions and the latest information.                                               Sequence No. 36
+Name(s) shown on your income tax return                                                                                                         Identifying number
+
+
+Enter the entity name and identifying number from the tax return where the noncash charitable contribution was originally reported, if
+different from above.
+Name:                                                                             Identifying number:
+Check this box if a family pass-through entity made the non-cash charitable contribution. See instructions . . . .                                                 .   .   .    .
+Note: Figure the amount of your contribution deduction before completing this form. See your tax return instructions.
+Section A. Donated Property of $5,000 or Less and Publicly Traded Securities—List in this section only an item
+           (or a group of similar items) for which you claimed a deduction of $5,000 or less. Also list publicly traded
+           securities and certain other property even if the deduction is more than $5,000. If you need more space,
+           attach a statement. See instructions.
+  1                (a) Name and address of the                    (b) If donated property is a vehicle (see instructions),    (c) Description and condition of donated property
+                        donee organization                         check the box. Also enter the vehicle identification        (For a vehicle, enter the year, make, model, and
+                                                                         number (unless Form 1098-C is attached).                 mileage. For securities and other property,
+                                                                                                                                                see instructions.)
+
+
+  A
+
+  B
+
+  C
+
+  D
+Note: If the amount you claimed as a deduction for an item is $500 or less, you do not have to complete columns (e), (f), and (g).
+         (d) Date of the     (e) Date acquired         (f) How acquired             (g) Donor’s cost        (h) Fair market value            (i) Method used to determine
+          contribution       by donor (mo., yr.)            by donor                or adjusted basis         (see instructions)                  the fair market value
+
+  A
+  B
+  C
+  D
+Section B. Donated Property Over $5,000 (Except Publicly Traded Securities, Vehicles, Intellectual Property or
+           Inventory Reportable in Section A)—Complete this section for one item (or a group of similar items) for which
+           you claimed a deduction of more than $5,000 per item or group (except contributions reportable in Section A).
+           Provide a separate form for each item donated unless it is part of a group of similar items. A qualified appraisal
+           is required for items reportable in Section B and in certain cases must be attached. See instructions.
+ Part I   Information on Donated Property
+  2     Check the box that describes the type of property donated. See instructions for definitions.
+        a      Art (contribution of $20,000 or more)      d    Other real estate                i                                      Vehicles
+        b      Qualified conservation contribution        e    Equipment                        j                                      Clothing and household items
+          b(1)     Certified historic structure           f    Securities                      k                                       Digital assets
+               NPS #                                      g    Collectibles                     l                                      Other
+        c      Art (contribution of less than $20,000)    h    Intellectual property
+
+  3            (a) Description of donated property (if you need             (b) If any tangible personal property or real property was donated, give a brief       (c) Appraised fair
+                  more space, attach a separate statement)                 summary of the overall physical condition of the property at the time of the gift.        market value
+
+  A
+  B
+  C
+         (d) Date acquired                (e) How acquired by donor                   (f) Donor’s cost or     (g) For bargain sales,       (h) Qualified          (i) Amount claimed
+              by donor                                                                   adjusted basis           enter amount             conservation              as a deduction
+              (mo., yr.)                                                                                             received              contribution             (see instructions)
+                                                                                                                                          relevant basis
+                                                                                                                                        (see instructions)
+
+  A
+  B
+  C
+For Paperwork Reduction Act Notice, see separate instructions.                                    Cat. No. 62299J                      Form 8283 (Rev. 12-2025) Created 7/1/25
+
+
+===== f8283 (December 2025; created 2025-07-01) page 2 of 2, as laid out =====
+Form 8283 (Rev. 12-2025)                                                                                                                                                 Page 2
+Name(s) shown on your income tax return                                                                                                      Identifying number
+
+
+ Part II        Partial Interests and Restricted Use Property (Other Than Qualified Conservation Contributions)—
+                Complete lines 4a through 4e if you gave less than an entire interest in a property listed in Section B, Part I.
+                Complete lines 5a through 5c if conditions were placed on a contribution listed in Section B, Part I; also
+                attach the required statement. See instructions.
+   4a Enter the letter from Section B, Part I that identifies the property for which you gave less than an entire interest
+      If Section B, Part II applies to more than one property, attach a separate statement.
+    b Total amount claimed as a deduction for the property listed in Section B, Part I: (1) For this tax year . .
+                                                                                           (2) For any prior tax years
+    c Name and address of each organization to which any such contribution was made in a prior year (complete only if different
+      from the donee organization in Section B, Part V, below):
+         Name of charitable organization (donee)
+
+         Address (number, street, and room or suite no.)                                          City or town, state, and ZIP code
+
+    d For tangible property, enter the place where the property is located or kept
+    e Name of any person, other than the donee organization, having actual possession of the property
+
+                                                                                                                                                                    Yes No
+   5a Is there a restriction, either temporary or permanent, on the donee’s right to use or dispose of the donated property?
+    b Did you give to anyone (other than the donee organization or another organization participating with the donee
+      organization in cooperative fundraising) the right to the income from the donated property or to the possession of
+      the property, including the right to vote donated securities, to acquire the property by purchase or otherwise, or to
+      designate the person having such income, possession, or right to acquire? . . . . . . . . . . . . .
+    c Is there a restriction limiting the donated property for a particular use?   . . . . . . . . . . . . . .
+Part III        Taxpayer (Donor) Statement—List each item included in Section B, Part I above that the appraisal identifies
+                as having a value of $500 or less. See instructions.
+I declare that the following item(s) included in Section B, Part I above has to the best of my knowledge and belief an appraised value
+of not more than $500 (per item). Enter identifying letter from Section B, Part I and describe the specific item. See instructions.
+
+
+Signature of
+taxpayer (donor)                                                                                                                           Date
+Part IV         Declaration of Appraiser—See instructions.
+I declare that I am not the donor, the donee, a party to the transaction in which the donor acquired the property, employed by, or related to any of the foregoing persons, or
+married to any person who is related to any of the foregoing persons. And, if regularly used by the donor, donee, or party to the transaction, I performed the majority of my
+appraisals during my tax year for other persons.
+Also, I declare that I perform appraisals on a regular basis; and that because of my qualifications as described in the appraisal, I am qualified to make appraisals of the type
+of property being valued. I certify that the appraisal fees were not based on a percentage of the appraised property value. Furthermore, I understand that a false or
+fraudulent overstatement of the property value as described in the qualified appraisal or this Form 8283 may subject me to the penalty under section 6701(a) (aiding and
+abetting the understatement of tax liability). I understand that my appraisal will be used in connection with a return or claim for refund. I also understand that, if there is a
+substantial or gross valuation misstatement of the value of the property claimed on the return or claim for refund that is based on my appraisal, I may be subject to a penalty
+under section 6695A of the Internal Revenue Code, as well as other applicable penalties. I affirm that I have not been at any time in the three-year period ending on the date
+of the appraisal barred from presenting evidence or testimony before the Department of the Treasury or the Internal Revenue Service pursuant to 31 U.S.C. 330(c).
+
+Sign       Appraiser signature                                                                                                             Date
+Here    Appraiser name                                                                                   Title
+Business address (including room or suite no.)                                                                                               Identifying number
+
+
+City or town, state, and ZIP code
+
+
+ Part V         Donee Acknowledgment—See instructions.
+This charitable organization acknowledges that it is a qualified organization under section 170(c) and that it received the donated
+property as described in Section B, Part I, above on the following date
+Furthermore, this organization affirms that in the event it sells, exchanges, or otherwise disposes of the property described in Section
+B, Part I (or any portion thereof) within 3 years after the date of receipt, it will file Form 8282, Donee Information Return, with the IRS
+and give the donor a copy of that form. This acknowledgment does not represent agreement with the claimed fair market value.
+Does the organization intend to use the property for an unrelated use? . . . . . . . . . . . . . . .                            Yes       No
+Name of charitable organization (donee)                                                      Employer identification number
+
+
+Address (number, street, and room or suite no.)                                              City or town, state, and ZIP code
+
+
+Authorized signature                                                                         Title                                           Date
+
+
+                                                                                                                                                    Form 8283 (Rev. 12-2025)
+

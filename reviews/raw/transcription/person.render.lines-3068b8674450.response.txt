@@ -1,0 +1,21 @@
+```yaml
+lines:
+  - key: "Step 1"
+    status: MATCH
+    reason: "Pub. 560 Step 1 is 'your net profit from Schedule C (Form 1040), line 31; Schedule F ... or Schedule K-1 (Form 1065), box 14, code A'. The restatement uses this person's Schedule C line 31 results. Two refusals narrow it to supported cases: Schedule F, K-1 and other SE items are refused, and a plan with more than one Schedule C is refused through person.plan_screened. Within those cases it matches, consistent with Pub. 560's rule that only the earned income from the business with the plan counts."
+  - key: "Step 2"
+    status: MATCH
+    reason: "Step 2 is 'your deduction for self-employment tax from Schedule 1 (Form 1040), line 15'. Schedule SE line 13 is 'Deduction for one-half of self-employment tax ... Enter here and on Schedule 1 (Form 1040), line 15'. Using this person's own Schedule SE line 13 gives the worksheet filer's ('your') deduction, as the per-person worksheet intends."
+  - key: "(screen) (person.sav_excess)"
+    status: MATCH
+    reason: "This is a scope screen for excess elective deferrals. Form 1040 line 1h instructions describe deferrals 'more than $23,500' under all plans and say the amount 'should be shown in box 12 of your Form W-2'. Asking the question only when a Form W-2 is listed is therefore consistent with the text."
+  - key: "(screen) (person.ira_excess)"
+    status: MATCH
+    reason: "The screen trips on an unwithdrawn excess IRA contribution or on a recharacterization. Pub. 590-A treats both as separate special situations: excess contributions not withdrawn 'by the date your return for the year is due (including extensions)' incur the 6% tax, and recharacterizations have their own rules. Screening either case out is consistent with the text."
+  - key: "(screen) (person.ira_extra_left)"
+    status: MATCH
+    reason: "The question tracks Pub. 590-A's definition of an excess contribution: more than the smaller of '$7,000 ($8,000 if you are age 50 or older)' or 'your taxable compensation'. It also tracks the 6% tax that applies unless the excess and its income are withdrawn by the due date including extensions. The Roth income-limit wording is broader than the text given, which is acceptable for a screen."
+  - key: "(screen) (person.ira_recharacterized)"
+    status: MATCH
+    reason: "Pub. 590-A describes recharacterization as electing to treat a contribution to one IRA as 'having been made to the second IRA rather than the first'. The question about moving a 2025 contribution between a traditional and a Roth IRA matches that concept."
+```

@@ -1,0 +1,20 @@
+```yaml
+verdict: "UNCLEAR"
+findings:
+  - kind: "UNCLEAR"
+    situation: "A filer or spouse holds less than 10% of a foreign corporation's value but 10% or more of its voting power (for example, through voting preferred shares), and reads the helper's 'owner ... of 10% or more' as an equity or value share only."
+    irs_text: "i1040sb p. 2: 'You may also have to file Form 5471 if, in 2025, you owned 10% or more of the total (a) value of a foreign corporation's stock, or (b) combined voting power of all classes of a foreign corporation's stock with voting rights.'"
+    why: "The gate's '10% or more of one' does not say value or votes. A filer could reasonably read it as an ownership share by value and answer no, while the IRS text also counts the voting-power test."
+  - kind: "UNCLEAR"
+    situation: "A filer's 10% of a foreign corporation is held through a partnership, corporation, trust or estate they have an interest in, or through options or warrants, rather than directly or by family members."
+    irs_text: "i1040sb p. 2: 'you owned 10% or more of the total (a) value of a foreign corporation's stock'"
+    why: "The gate counts only ownership 'alone or with your family.' The gated question and its help count shares held by entities and option shares, so a filer whose stake is indirect could truthfully answer the gate no and never reach the gated question."
+  - kind: "WIDE"
+    situation: "A filer whose only connection is a bank account, investment or trust in Puerto Rico, Guam or another U.S. territory, with no role in or 10% of a foreign corporation."
+    irs_text: "i1040sb p. 2: 'You may have to file Form 5471 if, in 2025, you were an officer or director of a foreign corporation.'"
+    why: "The second helper makes the condition true for territory accounts and investments that have no bearing on Form 5471. This only adds questions."
+  - kind: "WIDE"
+    situation: "A filer who is a manager of, or 10% owner of, a foreign entity that is not a corporation, such as a foreign partnership."
+    irs_text: "i1040sb p. 2: 'officer or director of a foreign corporation'"
+    why: "The gate asks about any 'company set up outside the United States,' which is broader than the foreign-corporation scope of Form 5471."
+```

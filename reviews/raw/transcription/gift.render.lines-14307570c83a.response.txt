@@ -1,0 +1,18 @@
+```yaml
+lines:
+  - key: "over_5000"
+    status: MATCH
+    reason: "The instructions use \"a deduction of more than $5,000 per item or group of similar items\" as the Section B threshold. In figuring this, you \"consider all items in the group, even if items in the group were donated to more than one donee organization.\" The helper tests the cross-donee deduction, after reductions, with a strict greater-than $5,000."
+  - key: "not_public"
+    status: MATCH
+    reason: "This is the negation of the publicly-traded-securities input. Its definition matches the Line 2 instructions: listed on a recognized stock exchange whose quotations are published daily, regularly traded over the counter, or mutual fund shares quoted daily. Those securities are reported in Section A in any amount."
+  - key: "no"
+    status: MATCH
+    reason: "This is a constant false used as the default branch of the section_b choice. Nothing in the IRS text bears on it beyond that use."
+  - key: "section_b"
+    status: MATCH
+    reason: "The helper is true only when the group's deduction exceeds $5,000 and it is not publicly traded securities. That matches its label and the core Section B rule (\"more than $5,000\", except publicly traded securities). The other Section A exceptions (vehicles, intellectual property, inventory) and the other Section B triggers fall under the separate gift.special refusal, so the narrowing is still correct."
+  - key: "allowed"
+    status: MATCH
+    reason: "The helper passes through the deduction before income limits, after required reductions, as \"amount of your deduction\" is defined in Who Must File. The refusals exclude Section B items over $5,000 and the special-property cases. Within the remaining Section A cases the value is correct."
+```

@@ -1,0 +1,36 @@
+```yaml
+lines:
+  - key: "2(d)"
+    status: MISMATCH
+    reason: "The helper tells the filer to include expenses paid with dependent care benefits and leaves Form 2441 to subtract them. The IRS text says not to: 'If you completed Part III, don't include in column (d) any benefits shown on line 28.' Line 30 repeats this ('Don't include in column (d) any benefits shown on line 28 above'), so the column (d) amount, and the line 30 total, would be overstated."
+  - key: "2(c)"
+    status: MATCH
+    reason: "The IRS says to check the box if the person 'was over age 12 at the time the care was provided and was disabled.' Anyone 14 or older at year end was over 12 all year. For someone who turned 13, the program asks whether care was given at 13 or older while disabled. This captures the test."
+  - key: "23"
+    status: MATCH
+    reason: "This restates line 23, 'Has the American opportunity credit been claimed for this student for any 4 prior tax years?', matching the instruction wording '(by you or anyone else)'."
+  - key: "24"
+    status: MATCH
+    reason: "This matches line 24 and its instruction, including treating an academic period that begins in the first 3 months of 2026 as beginning in 2025 when its expenses were paid in 2025. It also requires a program leading to a postsecondary credential."
+  - key: "25"
+    status: MATCH
+    reason: "This matches the line 25 instruction: 4 years of academic credit awarded by the institution, disregarding credit 'awarded solely on the basis of the student's performance on proficiency examinations.'"
+  - key: "26"
+    status: MATCH
+    reason: "This matches line 26 and the instruction wording 'a federal or state felony for possession or distribution of a controlled substance.'"
+  - key: "27"
+    status: MATCH
+    reason: "This is worksheet line 4: AOC qualified expenses (institution expenses plus course materials 'whether or not the materials are purchased from the educational institution') minus total adjustments. The result is capped as 'Don't enter more than $4,000.' The refusal covers period-by-period netting, which the program does not do."
+  - key: "28"
+    status: MATCH
+    reason: "This computes 'Subtract $2,000 from line 27. If zero or less, enter -0-.'"
+  - key: "29"
+    status: MATCH
+    reason: "This computes 'Multiply line 28 by 25% (0.25).'"
+  - key: "30"
+    status: MATCH
+    reason: "This computes 'If line 28 is zero, enter the amount from line 27. Otherwise, add $2,000 to the amount on line 29.'"
+  - key: "31"
+    status: MATCH
+    reason: "For a student not taking the AOC, this uses LLC qualified expenses (tuition, required fees, and materials 'only if required to be paid to the institution') minus worksheet line 3, floored at zero. The refusals name the excluded cases: TINs only applied for, and period-by-period netting."
+```

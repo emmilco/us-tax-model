@@ -1,0 +1,14 @@
+```yaml
+verdict: "WIDE"
+findings:
+  - kind: "WIDE"
+    situation: "A filer installed a second biomass stove in 2025 with a thermal efficiency rating below 75% and includes its cost because the question never states the efficiency requirement."
+    source_text: "i5695 (2025) p. 7, Line 29f: \"Enter the amounts you paid for all other biomass stoves and biomass boilers that have a thermal efficiency rating of at least 75% (measured by the higher heating value of the fuel).\""
+    why: "The question says \"all other such biomass stoves and biomass boilers,\" but neither it nor its help says what \"such\" refers to or states the 75% thermal efficiency threshold. A truthful answer can therefore include non-qualifying units that line 29g must not add."
+    bound: ""
+  - kind: "WIDE"
+    situation: "A filer with two qualifying biomass stoves enters the cost of both, including the most expensive one already reported on line 29e, because the question does not say \"other\" than what."
+    source_text: "Question: \"The cost of all other such biomass stoves and biomass boilers\"; i5695 (2025) p. 7: \"Line 29e. Enter the QMID and amount you paid for the most expensive biomass stove or biomass boiler... Line 29f. Enter the amounts you paid for all other biomass stoves and biomass boilers\"; f5695 line 29g: \"Add lines 29a through 29f\""
+    why: "The question and help never say to exclude the most expensive stove or boiler entered on line 29e. Its cost can then be counted twice in the line 29g sum."
+    bound: ""
+```

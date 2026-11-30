@@ -1,0 +1,14 @@
+```yaml
+verdict: "WIDE"
+findings:
+  - kind: "WIDE"
+    situation: "A filer owns an interest in a partnership or S corporation that placed 5-year property in service in 2025 and made a different election than the filer made for the vehicle, so the filer answers 'no' even though the filer's own 5-year property is treated consistently."
+    source_text: "i4562 p. 7: \"The election must be made separately by each person owning qualified property (for example, by the partnership, by the S corporation, ...)\""
+    why: "The election out covers only property owned by the person making it. The phrase \"all 5-year property ... that you ... placed in service\" does not exclude property placed in service by a pass-through entity, whose separate election cannot make the filer's own class inconsistent."
+    bound: ""
+  - kind: "UNCLEAR"
+    situation: "Some of the filer's 2025 5-year property cannot take the special allowance at all, such as a vehicle used 50% or less for business or property that must use ADS, and the filer answers 'no' because that property got no allowance."
+    source_text: "i4562 p. 7: \"Qualified property does not include: • Listed property used 50% or less in a qualified business use ...; • Any property required to be depreciated under the Alternative Depreciation System\"; \"You can elect, for any class of property, to not deduct any special depreciation allowance for all such property in such class\""
+    why: "A filer can read \"that choice\" as either the election out or simply whether the allowance was taken on each item. On the second reading, ineligible property makes the answer 'no' and wrongly sets the 'choice differs' gate, because the class-wide election applies only to qualified property."
+    bound: ""
+```

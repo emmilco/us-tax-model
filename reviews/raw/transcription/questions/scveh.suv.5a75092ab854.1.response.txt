@@ -1,0 +1,9 @@
+```yaml
+verdict: "NARROW"
+findings:
+  - kind: "NARROW"
+    situation: "A 6,000–14,000 lb passenger-carrying vehicle has no seating behind the driver and no body section more than 30 inches ahead of the windshield, but has no integral enclosure fully enclosing the driver compartment and load carrying device; the $31,300 limit still applies, yet a truthful filer would answer no."
+    source_text: "i4562 p. 16: \"That has an integral enclosure fully enclosing the driver compartment and load carrying device, does not have seating rearward of the driver's seat, and has no body section protruding more than 30 inches ahead of the leading edge of the windshield.\""
+    why: "The question's third exception drops the integral-enclosure requirement. That makes the exception broader, so vehicles that remain subject to the SUV limit are answered no and escape the s179_bad check."
+    bound: ""
+```

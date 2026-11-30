@@ -1,0 +1,13 @@
+```yaml
+claims:
+  - item: "clcw26.carries"
+    sentences:
+      - quote: "However, if you and your spouse once filed a joint return and are now filing separate returns, any capital loss carryover from the joint return can be deducted only on the return of the spouse who actually had the loss."
+        page: "p550 p. 103"
+      - quote: "If you and your spouse once filed a joint return and are filing separate returns for 2025, any capital loss carryover from the joint return can be deducted only on the return of the spouse who actually had the loss."
+        page: "i1040sd p. 10"
+      - quote: "If you excluded canceled debt from income in 2025, see Pub. 4681."
+        page: "i1040sd p. 10"
+    why_uncovered: "On a joint return, the encoding computes one combined short-term and long-term carryover to 2026. It does not split that carryover by the spouse who actually had the loss, and it does not ask which spouse had it. The only spouse-attribution it handles is the decedent notice. No HANDLED ELSEWHERE refusal covers attributing a joint-return carryover to the spouse who had the loss. The worksheet also never asks whether canceled debt was excluded from income in 2025. That exclusion can reduce the capital loss carryover under the Pub. 4681 attribute-reduction rules, and nothing refuses that case."
+    effect: "amount"
+```

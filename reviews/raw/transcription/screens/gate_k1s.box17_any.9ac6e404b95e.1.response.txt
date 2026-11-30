@@ -1,0 +1,16 @@
+```yaml
+verdict: "NARROW"
+findings:
+  - kind: "NARROW"
+    situation: "Box 17 shows code V with an asterisk or \"STMT\" and no dollar figure, because the section 199A information (QBI, W-2 wages, UBIA, section 199A dividends) is on an attached statement; a filer could truthfully say box 17 shows no amount, which skips the code V question and drops the QBI deduction inputs."
+    irs_text: "f1120ssk p. 1: \"17 Other information\"; i1120ssk p. 17, Code V: \"The S corporation will provide the information you need to figure your deduction.\""
+    why: "Box 17 holds information, not only amounts, and code V is usually reported by statement rather than as a single figure in the box. Asking whether the box \"shows an amount\" lets a truthful no skip a code that is present."
+  - kind: "NARROW"
+    situation: "Box 17 shows only statement-type codes with no dollar figure, such as code D (basis of energy property), AJ (excess business loss statement) or AW (reportable transactions); a filer could truthfully say no amount is shown, so the other-codes question that should stop the interview is never asked."
+    irs_text: "i1120ssk p. 15, Code D: \"If the corporation provides an attached statement for code D, use the information on the statement...\"; p. 18, Code AW: \"Any information you need to complete a disclosure statement for reportable transactions...\""
+    why: "These codes appear in box 17 as information or statement references rather than amounts. A truthful no on \"shows an amount\" skips the refusal for out-of-scope codes."
+  - kind: "UNCLEAR"
+    situation: "A filer sees a code letter in box 17 with \"STMT\" or \"*\" where a number would go and must decide whether that counts as box 17 \"show[ing] an amount\"."
+    irs_text: "f1120ssk p. 1: \"17 Other information\"; footnote \"* See attached statement for additional information.\""
+    why: "\"Amount\" can reasonably be read as a dollar figure only, or as any entry in the box. The gate should ask whether box 17 shows any code or entry at all."
+```

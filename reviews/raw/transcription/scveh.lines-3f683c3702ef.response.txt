@@ -1,0 +1,76 @@
+```yaml
+lines:
+  - id: scveh.h_cent
+    printed: "(helper)"
+    label: "One cent, used to carry a mile count as a money amount for the business-use ratio"
+    type: NonNegDollars
+    expr: {op: param, ref: sc.one_cent}
+  - id: scveh.h_miles_bus_m
+    printed: "(helper)"
+    label: "Business miles (line 44a), carried as cents"
+    type: NonNegDollars
+    expr: {op: multiply_count, amount: scveh.h_cent, count: scveh.miles_business}
+  - id: scveh.h_miles_comm_m
+    printed: "(helper)"
+    label: "Commuting miles (line 44b), carried as cents"
+    type: NonNegDollars
+    expr: {op: multiply_count, amount: scveh.h_cent, count: scveh.miles_commuting}
+  - id: scveh.h_miles_other_m
+    printed: "(helper)"
+    label: "Other miles (line 44c), carried as cents"
+    type: NonNegDollars
+    expr: {op: multiply_count, amount: scveh.h_cent, count: scveh.miles_other}
+  - id: scveh.h_miles_total_m
+    printed: "(helper)"
+    label: "Total number of miles the vehicle is driven for all purposes, carried as cents"
+    type: NonNegDollars
+    expr: {op: sum, of: [scveh.h_miles_bus_m, scveh.h_miles_comm_m, scveh.h_miles_other_m]}
+  - id: scveh.h_is_actual_owned
+    printed: "(helper)"
+    label: "Owned vehicle for which actual expenses (including depreciation) are deducted"
+    type: Bool
+    expr:
+      op: test
+      all:
+        - {op: test, eq: [scveh.method, {const: "actual"}]}
+        - {op: test, eq: [scveh.owned, {const: true}]}
+  - id: scveh.h_part2_shown
+    printed: "(helper)"
+    label: "If line 10 is less than line 9, complete Part II"
+    type: Bool
+    expr:
+      op: test
+      all:
+        - {op: test, eq: [scveh.h_is_actual_owned, {const: true}]}
+        - {op: test, lt: [scveh.line10, scveh.line9w]}
+  - id: scveh.bus_cost
+    printed: "13"
+    label: "Multiply line 12 by line 8. This is your business/investment cost"
+    type: NonNegDollars
+    expr:
+      op: prorate
+      amount: scveh.cost
+      part: scveh.h_miles_bus_m
+      whole: scveh.h_miles_total_m
+      places: 4
+    refuses: [scveh.employee_use, scveh.screen]
+    shown_when: scveh.h_part2_shown
+    note: "Line 8 (business/investment-use percentage) is figured per i4562 column (c): miles driven for business (not commuting) divided by total miles driven for all purposes. The IRS text states no rounding for this percentage; chose to round the ratio half-up to 4 decimal places (a percentage to hundredths). Line 12 is the cost or other basis reduced by vehicle credits; such credits are excluded by scveh.screen, so line 12 is the supplied cost (not reduced by section 179, per footnote 1). Employee personal use (treated as 100% business use in some cases) is refused rather than computed. Part II is shown only when line 10 is less than line 9; the value is computed either way."
+  - id: scveh.h_zero
+    printed: "(helper)"
+    label: "Zero"
+    type: NonNegDollars
+    expr: {op: param, ref: ss.zero}
+  - id: scveh.macrs
+    printed: "(helper)"
+    label: "MACRS depreciation deduction for this vehicle (Depreciation Worksheet for Passenger Automobiles, line 20), for an owned vehicle whose actual expenses are deducted; zero otherwise"
+    type: NonNegDollars
+    expr:
+      op: choose
+      alternatives:
+        - guard: {op: test, eq: [scveh.h_is_actual_owned, {const: true}]}
+          then: scveh.line20
+        - guard: {op: test, eq: [scveh.h_is_actual_owned, {const: false}]}
+          then: scveh.h_zero
+    note: "The pages do not name this interface. Read as the regular MACRS depreciation for the vehicle (worksheet line 20, 'This is your MACRS depreciation deduction'), excluding the section 179 deduction (line 10/column (i)) and the special allowance (line 16/line 25). Under the standard mileage rate or for a leased vehicle the instructions say not to deduct depreciation, so zero is used there. Deductions of unrecovered basis after the recovery period are assumed to be reflected in line 20 as transcribed separately."
+```

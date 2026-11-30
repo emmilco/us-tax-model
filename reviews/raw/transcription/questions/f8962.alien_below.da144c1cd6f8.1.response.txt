@@ -1,0 +1,7 @@
+verdict: "WIDE"
+findings:
+  - kind: "WIDE"
+    situation: "A filer whom someone else can claim as a dependent, with an enrolled lawfully present family member barred from Medicaid by immigration status, truthfully answers yes. The gate would then let them take the PTC under the alien exception, even though the exception requires that no one can claim them."
+    source_text: "i8962 p. 9: \"You may qualify for the PTC if your household income is less than 100% of the federal poverty line if you meet all of the following requirements. • No one can claim you as a dependent for the year.\""
+    why: "The question 'Was someone in your tax family who enrolled ... lawfully present ... but not eligible for Medicaid because of their immigration status?' asks only about immigration status. Yet f8962.alien_branch uses the answer as if every requirement of the exception were met. Neither the question nor the gate checks the dependent requirement or the other listed requirements."
+    bound: ""

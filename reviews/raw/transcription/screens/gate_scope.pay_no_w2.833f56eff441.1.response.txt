@@ -1,0 +1,6 @@
+verdict: "COVERS"
+findings:
+  - kind: "WIDE"
+    situation: "A filer whose only pay not on a W-2 is a bona fide gift of strike or lockout benefits answers yes to the gate, but no gated line gets an amount."
+    irs_text: "i1040gi p. 24, Line 1h: \"Strike or lockout benefits (other than bona fide gifts)\""
+    why: "The gate's wording says \"strike or lockout benefits\" without the bona fide gift exclusion, so it holds where line 1h has no amount. This costs only extra questions, since the gated strike question carries the exclusion."

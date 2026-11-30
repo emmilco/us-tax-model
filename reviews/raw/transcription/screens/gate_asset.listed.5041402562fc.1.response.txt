@@ -1,0 +1,20 @@
+```yaml
+verdict: "NARROW"
+findings:
+  - kind: "NARROW"
+    situation: "A filer depreciates a passenger car weighing 6,000 pounds or less, used 40% for business, so it is listed property with qualified business use of 50% or less, but the gate question asks only about photographic, communication, video, entertainment or recreation property and pre-2018 computers."
+    irs_text: "i4562 p. 3, Listed Property: \"Passenger automobiles weighing 6,000 pounds or less.\"; p. 14: \"Use line 27 to figure the depreciation for property used 50% or less in a qualified business use.\""
+    why: "A car owner truthfully answers no, so the 50%-or-less question is never asked. The line is treated as false, and the car keeps the section 179 deduction, special allowance and GDS method that the IRS text denies it."
+  - kind: "NARROW"
+    situation: "A filer depreciates a motorcycle, pickup truck, SUV or business aircraft that is not a qualified nonpersonal use vehicle and has partly personal use, so its qualified business use is 50% or less."
+    irs_text: "i4562 p. 3: \"Any other property used for transportation if the nature of the property lends itself to personal use, such as motorcycles, pickup trucks, SUVs, aircraft, etc.\""
+    why: "The gate question leaves out transportation property entirely. These filers answer no and skip the qualified-business-use test that sends the property to line 27."
+  - kind: "SOURCE"
+    situation: "The cited text defines listed property to include vehicles and other transportation property, but the gate condition covers only the entertainment and recreation category and pre-2018 computers."
+    irs_text: "i4562 p. 3: \"Listed property generally includes the following. • Passenger automobiles weighing 6,000 pounds or less. ... • Any other property used for transportation ... • Any property used for entertainment or recreational purposes\"; gate: \"Is it photographic, sound, communication or video equipment ...; other property of a kind used for entertainment or recreation; or a computer or computer accessory first used in the business before 2018\""
+    why: "The gate is meant to be the cited listed-property condition, but it drops two of the three categories the IRS text names."
+  - kind: "WIDE"
+    situation: "An employee's camera used only at the employer's regular business establishment might be reported as listed if the employee does not see the employer's premises as \"your regular place of business\"."
+    irs_text: "i4562 p. 3: \"for any property listed in (1) above, the regular business establishment of an employee is their employer’s regular business establishment.\""
+    why: "Neither the question nor its help says that an employee's place of business is the employer's establishment, so some employees will answer yes for property that is not listed. That error only adds questions."
+```

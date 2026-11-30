@@ -1,0 +1,9 @@
+```yaml
+claims:
+  - item: "f8995.line6"
+    sentences:
+      - quote: "Qualified REIT dividends include any dividends you received from a REIT held for more than 45 days and for which the payment isn't obligated to someone else and that isn't a capital gain dividend or qualified dividend, plus your qualified REIT dividends received from a regulated investment company (RIC)."
+        page: "i8995 p. 3"
+    why_uncovered: "Line 6 has no question that tests the qualifications the filer must apply. It does not ask whether the REIT or RIC shares were held for more than 45 days. It does not ask whether the filer is obligated to make related payments, such as under a short sale or similar position. The payer reports the Form 1099-DIV box 5 amount without knowing the filer's holding period or related positions. So taking box 5 as reported can include dividends that are not qualified. The qbi refusal elsewhere covers only the business/PTP path and loss carryovers. It does not cover the section 199A dividend path this tool supports."
+    effect: "amount"
+```

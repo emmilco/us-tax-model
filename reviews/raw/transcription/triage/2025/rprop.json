@@ -1,0 +1,1126 @@
+{
+ "bank": null,
+ "errors": [],
+ "failures": [],
+ "family": "claude",
+ "form": "rprop",
+ "invalid_lines": [],
+ "lines": [
+  {
+   "absent": 0,
+   "agree": 104,
+   "candidate": "rprop.dep",
+   "candidate_shown_when": null,
+   "compared": 126,
+   "completed_witnesses": [
+    {
+     "candidate": {
+      "input": "rental[a].rprop[b].short_class",
+      "kind": "unknown",
+      "reason": "no input supplied for rental[a].rprop[b].short_class"
+     },
+     "candidate_operands": [
+      {
+       "ref": "rental[a].rprop[b].h_personal",
+       "value": {
+        "kind": "bool",
+        "value": false
+       }
+      },
+      {
+       "ref": "rental[a].rprop[b].h_pre1987",
+       "value": {
+        "kind": "bool",
+        "value": false
+       }
+      },
+      {
+       "ref": "rental[a].rprop[b].h_old_nonres",
+       "value": {
+        "kind": "bool",
+        "value": false
+       }
+      },
+      {
+       "ref": "rental[a].rprop[b].short_class",
+       "value": {
+        "input": "rental[a].rprop[b].short_class",
+        "kind": "unknown",
+        "reason": "no input supplied for rental[a].rprop[b].short_class"
+       }
+      }
+     ],
+     "instance": "rental[a].rprop[b]",
+     "kind": "candidate-unknown",
+     "project": {
+      "cents": 581760,
+      "kind": "money"
+     },
+     "project_operands": [
+      {
+       "ref": "rental[a].rprop[b].personal",
+       "value": {
+        "kind": "bool",
+        "value": false
+       }
+      },
+      {
+       "ref": "rental[a].rprop[b].screen",
+       "value": {
+        "kind": "bool",
+        "value": false
+       }
+      },
+      {
+       "ref": "rental[a].rprop[b].early_nonres",
+       "value": {
+        "kind": "bool",
+        "value": false
+       }
+      },
+      {
+       "ref": "rental[a].rprop[b].basis",
+       "value": {
+        "cents": 16000000,
+        "kind": "money"
+       }
+      },
+      {
+       "ref": "rental[a].rprop[b].rate",
+       "value": {
+        "den": 100000,
+        "kind": "rate",
+        "num": 3636
+       }
+      }
+     ],
+     "project_return": "completed",
+     "source": {
+      "id": "classm.rprop.1.deepseek",
+      "kind": "fixture"
+     }
+    },
+    {
+     "candidate": {
+      "input": "rental[a].rprop[c].short_class",
+      "kind": "unknown",
+      "reason": "no input supplied for rental[a].rprop[c].short_class"
+     },
+     "candidate_operands": [
+      {
+       "ref": "rental[a].rprop[c].h_personal",
+       "value": {
+        "kind": "bool",
+        "value": false
+       }
+      },
+      {
+       "ref": "rental[a].rprop[c].h_pre1987",
+       "value": {
+        "kind": "bool",
+        "value": false
+       }
+      },
+      {
+       "ref": "rental[a].rprop[c].h_old_nonres",
+       "value": {
+        "kind": "bool",
+        "value": false
+       }
+      },
+      {
+       "ref": "rental[a].rprop[c].short_class",
+       "value": {
+        "input": "rental[a].rprop[c].short_class",
+        "kind": "unknown",
+        "reason": "no input supplied for rental[a].rprop[c].short_class"
+       }
+      }
+     ],
+     "instance": "rental[a].rprop[c]",
+     "kind": "candidate-unknown",
+     "project": {
+      "cents": 39400,
+      "kind": "money"
+     },
+     "project_operands": [
+      {
+       "ref": "rental[a].rprop[c].personal",
+       "value": {
+        "kind": "bool",
+        "value": false
+       }
+      },
+      {
+       "ref": "rental[a].rprop[c].screen",
+       "value": {
+        "kind": "bool",
+        "value": false
+       }
+      },
+      {
+       "ref": "rental[a].rprop[c].early_nonres",
+       "value": {
+        "kind": "bool",
+        "value": false
+       }
+      },
+      {
+       "ref": "rental[a].rprop[c].basis",
+       "value": {
+        "cents": 2000000,
+        "kind": "money"
+       }
+      },
+      {
+       "ref": "rental[a].rprop[c].rate",
+       "value": {
+        "den": 100000,
+        "kind": "rate",
+        "num": 1970
+       }
+      }
+     ],
+     "project_return": "completed",
+     "source": {
+      "id": "classm.rprop.1.deepseek",
+      "kind": "fixture"
+     }
+    },
+    {
+     "candidate": {
+      "input": "rental[a].rprop[b].short_class",
+      "kind": "unknown",
+      "reason": "no input supplied for rental[a].rprop[b].short_class"
+     },
+     "candidate_operands": [
+      {
+       "ref": "rental[a].rprop[b].h_personal",
+       "value": {
+        "kind": "bool",
+        "value": false
+       }
+      },
+      {
+       "ref": "rental[a].rprop[b].h_pre1987",
+       "value": {
+        "kind": "bool",
+        "value": false
+       }
+      },
+      {
+       "ref": "rental[a].rprop[b].h_old_nonres",
+       "value": {
+        "kind": "bool",
+        "value": false
+       }
+      },
+      {
+       "ref": "rental[a].rprop[b].short_class",
+       "value": {
+        "input": "rental[a].rprop[b].short_class",
+        "kind": "unknown",
+        "reason": "no input supplied for rental[a].rprop[b].short_class"
+       }
+      }
+     ],
+     "instance": "rental[a].rprop[b]",
+     "kind": "candidate-unknown",
+     "project": {
+      "cents": 581760,
+      "kind": "money"
+     },
+     "project_operands": [
+      {
+       "ref": "rental[a].rprop[b].personal",
+       "value": {
+        "kind": "bool",
+        "value": false
+       }
+      },
+      {
+       "ref": "rental[a].rprop[b].screen",
+       "value": {
+        "kind": "bool",
+        "value": false
+       }
+      },
+      {
+       "ref": "rental[a].rprop[b].early_nonres",
+       "value": {
+        "kind": "bool",
+        "value": false
+       }
+      },
+      {
+       "ref": "rental[a].rprop[b].basis",
+       "value": {
+        "cents": 16000000,
+        "kind": "money"
+       }
+      },
+      {
+       "ref": "rental[a].rprop[b].rate",
+       "value": {
+        "den": 100000,
+        "kind": "rate",
+        "num": 3636
+       }
+      }
+     ],
+     "project_return": "completed",
+     "source": {
+      "id": "classm.s1.14.deepseek",
+      "kind": "fixture"
+     }
+    },
+    {
+     "candidate": {
+      "input": "rental[a].rprop[b].short_class",
+      "kind": "unknown",
+      "reason": "no input supplied for rental[a].rprop[b].short_class"
+     },
+     "candidate_operands": [
+      {
+       "ref": "rental[a].rprop[b].h_personal",
+       "value": {
+        "kind": "bool",
+        "value": false
+       }
+      },
+      {
+       "ref": "rental[a].rprop[b].h_pre1987",
+       "value": {
+        "kind": "bool",
+        "value": false
+       }
+      },
+      {
+       "ref": "rental[a].rprop[b].h_old_nonres",
+       "value": {
+        "kind": "bool",
+        "value": false
+       }
+      },
+      {
+       "ref": "rental[a].rprop[b].short_class",
+       "value": {
+        "input": "rental[a].rprop[b].short_class",
+        "kind": "unknown",
+        "reason": "no input supplied for rental[a].rprop[b].short_class"
+       }
+      }
+     ],
+     "instance": "rental[a].rprop[b]",
+     "kind": "candidate-unknown",
+     "project": {
+      "cents": 581760,
+      "kind": "money"
+     },
+     "project_operands": [
+      {
+       "ref": "rental[a].rprop[b].personal",
+       "value": {
+        "kind": "bool",
+        "value": false
+       }
+      },
+      {
+       "ref": "rental[a].rprop[b].screen",
+       "value": {
+        "kind": "bool",
+        "value": false
+       }
+      },
+      {
+       "ref": "rental[a].rprop[b].early_nonres",
+       "value": {
+        "kind": "bool",
+        "value": false
+       }
+      },
+      {
+       "ref": "rental[a].rprop[b].basis",
+       "value": {
+        "cents": 16000000,
+        "kind": "money"
+       }
+      },
+      {
+       "ref": "rental[a].rprop[b].rate",
+       "value": {
+        "den": 100000,
+        "kind": "rate",
+        "num": 3636
+       }
+      }
+     ],
+     "project_return": "completed",
+     "source": {
+      "id": "classm.s1.14",
+      "kind": "fixture"
+     }
+    },
+    {
+     "candidate": {
+      "input": "rental[a].rprop[b].short_class",
+      "kind": "unknown",
+      "reason": "no input supplied for rental[a].rprop[b].short_class"
+     },
+     "candidate_operands": [
+      {
+       "ref": "rental[a].rprop[b].h_personal",
+       "value": {
+        "kind": "bool",
+        "value": false
+       }
+      },
+      {
+       "ref": "rental[a].rprop[b].h_pre1987",
+       "value": {
+        "kind": "bool",
+        "value": false
+       }
+      },
+      {
+       "ref": "rental[a].rprop[b].h_old_nonres",
+       "value": {
+        "kind": "bool",
+        "value": false
+       }
+      },
+      {
+       "ref": "rental[a].rprop[b].short_class",
+       "value": {
+        "input": "rental[a].rprop[b].short_class",
+        "kind": "unknown",
+        "reason": "no input supplied for rental[a].rprop[b].short_class"
+       }
+      }
+     ],
+     "instance": "rental[a].rprop[b]",
+     "kind": "candidate-unknown",
+     "project": {
+      "cents": 581760,
+      "kind": "money"
+     },
+     "project_operands": [
+      {
+       "ref": "rental[a].rprop[b].personal",
+       "value": {
+        "kind": "bool",
+        "value": false
+       }
+      },
+      {
+       "ref": "rental[a].rprop[b].screen",
+       "value": {
+        "kind": "bool",
+        "value": false
+       }
+      },
+      {
+       "ref": "rental[a].rprop[b].early_nonres",
+       "value": {
+        "kind": "bool",
+        "value": false
+       }
+      },
+      {
+       "ref": "rental[a].rprop[b].basis",
+       "value": {
+        "cents": 16000000,
+        "kind": "money"
+       }
+      },
+      {
+       "ref": "rental[a].rprop[b].rate",
+       "value": {
+        "den": 100000,
+        "kind": "rate",
+        "num": 3636
+       }
+      }
+     ],
+     "project_return": "completed",
+     "source": {
+      "id": "classm.f8582.1",
+      "kind": "fixture"
+     }
+    },
+    {
+     "candidate": {
+      "input": "rental[a].rprop[b].short_class",
+      "kind": "unknown",
+      "reason": "no input supplied for rental[a].rprop[b].short_class"
+     },
+     "candidate_operands": [
+      {
+       "ref": "rental[a].rprop[b].h_personal",
+       "value": {
+        "kind": "bool",
+        "value": false
+       }
+      },
+      {
+       "ref": "rental[a].rprop[b].h_pre1987",
+       "value": {
+        "kind": "bool",
+        "value": false
+       }
+      },
+      {
+       "ref": "rental[a].rprop[b].h_old_nonres",
+       "value": {
+        "kind": "bool",
+        "value": false
+       }
+      },
+      {
+       "ref": "rental[a].rprop[b].short_class",
+       "value": {
+        "input": "rental[a].rprop[b].short_class",
+        "kind": "unknown",
+        "reason": "no input supplied for rental[a].rprop[b].short_class"
+       }
+      }
+     ],
+     "instance": "rental[a].rprop[b]",
+     "kind": "candidate-unknown",
+     "project": {
+      "cents": 581760,
+      "kind": "money"
+     },
+     "project_operands": [
+      {
+       "ref": "rental[a].rprop[b].personal",
+       "value": {
+        "kind": "bool",
+        "value": false
+       }
+      },
+      {
+       "ref": "rental[a].rprop[b].screen",
+       "value": {
+        "kind": "bool",
+        "value": false
+       }
+      },
+      {
+       "ref": "rental[a].rprop[b].early_nonres",
+       "value": {
+        "kind": "bool",
+        "value": false
+       }
+      },
+      {
+       "ref": "rental[a].rprop[b].basis",
+       "value": {
+        "cents": 16000000,
+        "kind": "money"
+       }
+      },
+      {
+       "ref": "rental[a].rprop[b].rate",
+       "value": {
+        "den": 100000,
+        "kind": "rate",
+        "num": 3636
+       }
+      }
+     ],
+     "project_return": "completed",
+     "source": {
+      "id": "classm.sche.1",
+      "kind": "fixture"
+     }
+    }
+   ],
+   "differ": 22,
+   "handle": "(g)",
+   "in_scope": 122,
+   "in_scope_agree": 100,
+   "invalid": 0,
+   "kinds": {
+    "candidate-unknown": 22
+   },
+   "kinds_by_return": {
+    "completed": {
+     "candidate-unknown": 17
+    },
+    "incomplete": {
+     "candidate-unknown": 3
+    },
+    "refused": {
+     "candidate-unknown": 2
+    }
+   },
+   "open_at_triage": true,
+   "pass": "7baa1c9d8beb",
+   "project": "rprop.dep",
+   "shown_when": null,
+   "sources": {
+    "fixture": 41,
+    "partial": 85
+   },
+   "status": "DISAGREE",
+   "triage": "differs",
+   "witnesses": [
+    {
+     "candidate": {
+      "input": "rental[a].rprop[b].short_class",
+      "kind": "unknown",
+      "reason": "no input supplied for rental[a].rprop[b].short_class"
+     },
+     "candidate_operands": [
+      {
+       "ref": "rental[a].rprop[b].h_personal",
+       "value": {
+        "kind": "bool",
+        "value": false
+       }
+      },
+      {
+       "ref": "rental[a].rprop[b].h_pre1987",
+       "value": {
+        "kind": "bool",
+        "value": false
+       }
+      },
+      {
+       "ref": "rental[a].rprop[b].h_old_nonres",
+       "value": {
+        "kind": "bool",
+        "value": false
+       }
+      },
+      {
+       "ref": "rental[a].rprop[b].short_class",
+       "value": {
+        "input": "rental[a].rprop[b].short_class",
+        "kind": "unknown",
+        "reason": "no input supplied for rental[a].rprop[b].short_class"
+       }
+      }
+     ],
+     "instance": "rental[a].rprop[b]",
+     "kind": "candidate-unknown",
+     "project": {
+      "cents": 581760,
+      "kind": "money"
+     },
+     "project_operands": [
+      {
+       "ref": "rental[a].rprop[b].personal",
+       "value": {
+        "kind": "bool",
+        "value": false
+       }
+      },
+      {
+       "ref": "rental[a].rprop[b].screen",
+       "value": {
+        "kind": "bool",
+        "value": false
+       }
+      },
+      {
+       "ref": "rental[a].rprop[b].early_nonres",
+       "value": {
+        "kind": "bool",
+        "value": false
+       }
+      },
+      {
+       "ref": "rental[a].rprop[b].basis",
+       "value": {
+        "cents": 16000000,
+        "kind": "money"
+       }
+      },
+      {
+       "ref": "rental[a].rprop[b].rate",
+       "value": {
+        "den": 100000,
+        "kind": "rate",
+        "num": 3636
+       }
+      }
+     ],
+     "project_return": "incomplete",
+     "source": {
+      "id": "classm.f8582.2.deepseek",
+      "kind": "fixture"
+     }
+    },
+    {
+     "candidate": {
+      "input": "rental[a].rprop[b].short_class",
+      "kind": "unknown",
+      "reason": "no input supplied for rental[a].rprop[b].short_class"
+     },
+     "candidate_operands": [
+      {
+       "ref": "rental[a].rprop[b].h_personal",
+       "value": {
+        "kind": "bool",
+        "value": false
+       }
+      },
+      {
+       "ref": "rental[a].rprop[b].h_pre1987",
+       "value": {
+        "kind": "bool",
+        "value": false
+       }
+      },
+      {
+       "ref": "rental[a].rprop[b].h_old_nonres",
+       "value": {
+        "kind": "bool",
+        "value": false
+       }
+      },
+      {
+       "ref": "rental[a].rprop[b].short_class",
+       "value": {
+        "input": "rental[a].rprop[b].short_class",
+        "kind": "unknown",
+        "reason": "no input supplied for rental[a].rprop[b].short_class"
+       }
+      }
+     ],
+     "instance": "rental[a].rprop[b]",
+     "kind": "candidate-unknown",
+     "project": {
+      "cents": 436320,
+      "kind": "money"
+     },
+     "project_operands": [
+      {
+       "ref": "rental[a].rprop[b].personal",
+       "value": {
+        "kind": "bool",
+        "value": false
+       }
+      },
+      {
+       "ref": "rental[a].rprop[b].screen",
+       "value": {
+        "kind": "bool",
+        "value": false
+       }
+      },
+      {
+       "ref": "rental[a].rprop[b].early_nonres",
+       "value": {
+        "kind": "bool",
+        "value": false
+       }
+      },
+      {
+       "ref": "rental[a].rprop[b].basis",
+       "value": {
+        "cents": 12000000,
+        "kind": "money"
+       }
+      },
+      {
+       "ref": "rental[a].rprop[b].rate",
+       "value": {
+        "den": 100000,
+        "kind": "rate",
+        "num": 3636
+       }
+      }
+     ],
+     "project_return": "incomplete",
+     "source": {
+      "id": "classm.f8582.4.deepseek",
+      "kind": "fixture"
+     }
+    },
+    {
+     "candidate": {
+      "input": "rental[a].rprop[b].short_class",
+      "kind": "unknown",
+      "reason": "no input supplied for rental[a].rprop[b].short_class"
+     },
+     "candidate_operands": [
+      {
+       "ref": "rental[a].rprop[b].h_personal",
+       "value": {
+        "kind": "bool",
+        "value": false
+       }
+      },
+      {
+       "ref": "rental[a].rprop[b].h_pre1987",
+       "value": {
+        "kind": "bool",
+        "value": false
+       }
+      },
+      {
+       "ref": "rental[a].rprop[b].h_old_nonres",
+       "value": {
+        "kind": "bool",
+        "value": false
+       }
+      },
+      {
+       "ref": "rental[a].rprop[b].short_class",
+       "value": {
+        "input": "rental[a].rprop[b].short_class",
+        "kind": "unknown",
+        "reason": "no input supplied for rental[a].rprop[b].short_class"
+       }
+      }
+     ],
+     "instance": "rental[a].rprop[b]",
+     "kind": "candidate-unknown",
+     "project": {
+      "cents": 436320,
+      "kind": "money"
+     },
+     "project_operands": [
+      {
+       "ref": "rental[a].rprop[b].personal",
+       "value": {
+        "kind": "bool",
+        "value": false
+       }
+      },
+      {
+       "ref": "rental[a].rprop[b].screen",
+       "value": {
+        "kind": "bool",
+        "value": false
+       }
+      },
+      {
+       "ref": "rental[a].rprop[b].early_nonres",
+       "value": {
+        "kind": "bool",
+        "value": false
+       }
+      },
+      {
+       "ref": "rental[a].rprop[b].basis",
+       "value": {
+        "cents": 12000000,
+        "kind": "money"
+       }
+      },
+      {
+       "ref": "rental[a].rprop[b].rate",
+       "value": {
+        "den": 100000,
+        "kind": "rate",
+        "num": 3636
+       }
+      }
+     ],
+     "project_return": "incomplete",
+     "source": {
+      "id": "classm.rental.2.deepseek",
+      "kind": "fixture"
+     }
+    },
+    {
+     "candidate": {
+      "input": "rental[a].rprop[b].short_class",
+      "kind": "unknown",
+      "reason": "no input supplied for rental[a].rprop[b].short_class"
+     },
+     "candidate_operands": [
+      {
+       "ref": "rental[a].rprop[b].h_personal",
+       "value": {
+        "kind": "bool",
+        "value": false
+       }
+      },
+      {
+       "ref": "rental[a].rprop[b].h_pre1987",
+       "value": {
+        "kind": "bool",
+        "value": false
+       }
+      },
+      {
+       "ref": "rental[a].rprop[b].h_old_nonres",
+       "value": {
+        "kind": "bool",
+        "value": false
+       }
+      },
+      {
+       "ref": "rental[a].rprop[b].short_class",
+       "value": {
+        "input": "rental[a].rprop[b].short_class",
+        "kind": "unknown",
+        "reason": "no input supplied for rental[a].rprop[b].short_class"
+       }
+      }
+     ],
+     "instance": "rental[a].rprop[b]",
+     "kind": "candidate-unknown",
+     "project": {
+      "cents": 581760,
+      "kind": "money"
+     },
+     "project_operands": [
+      {
+       "ref": "rental[a].rprop[b].personal",
+       "value": {
+        "kind": "bool",
+        "value": false
+       }
+      },
+      {
+       "ref": "rental[a].rprop[b].screen",
+       "value": {
+        "kind": "bool",
+        "value": false
+       }
+      },
+      {
+       "ref": "rental[a].rprop[b].early_nonres",
+       "value": {
+        "kind": "bool",
+        "value": false
+       }
+      },
+      {
+       "ref": "rental[a].rprop[b].basis",
+       "value": {
+        "cents": 16000000,
+        "kind": "money"
+       }
+      },
+      {
+       "ref": "rental[a].rprop[b].rate",
+       "value": {
+        "den": 100000,
+        "kind": "rate",
+        "num": 3636
+       }
+      }
+     ],
+     "project_return": "completed",
+     "source": {
+      "id": "classm.rprop.1.deepseek",
+      "kind": "fixture"
+     }
+    },
+    {
+     "candidate": {
+      "input": "rental[a].rprop[c].short_class",
+      "kind": "unknown",
+      "reason": "no input supplied for rental[a].rprop[c].short_class"
+     },
+     "candidate_operands": [
+      {
+       "ref": "rental[a].rprop[c].h_personal",
+       "value": {
+        "kind": "bool",
+        "value": false
+       }
+      },
+      {
+       "ref": "rental[a].rprop[c].h_pre1987",
+       "value": {
+        "kind": "bool",
+        "value": false
+       }
+      },
+      {
+       "ref": "rental[a].rprop[c].h_old_nonres",
+       "value": {
+        "kind": "bool",
+        "value": false
+       }
+      },
+      {
+       "ref": "rental[a].rprop[c].short_class",
+       "value": {
+        "input": "rental[a].rprop[c].short_class",
+        "kind": "unknown",
+        "reason": "no input supplied for rental[a].rprop[c].short_class"
+       }
+      }
+     ],
+     "instance": "rental[a].rprop[c]",
+     "kind": "candidate-unknown",
+     "project": {
+      "cents": 39400,
+      "kind": "money"
+     },
+     "project_operands": [
+      {
+       "ref": "rental[a].rprop[c].personal",
+       "value": {
+        "kind": "bool",
+        "value": false
+       }
+      },
+      {
+       "ref": "rental[a].rprop[c].screen",
+       "value": {
+        "kind": "bool",
+        "value": false
+       }
+      },
+      {
+       "ref": "rental[a].rprop[c].early_nonres",
+       "value": {
+        "kind": "bool",
+        "value": false
+       }
+      },
+      {
+       "ref": "rental[a].rprop[c].basis",
+       "value": {
+        "cents": 2000000,
+        "kind": "money"
+       }
+      },
+      {
+       "ref": "rental[a].rprop[c].rate",
+       "value": {
+        "den": 100000,
+        "kind": "rate",
+        "num": 1970
+       }
+      }
+     ],
+     "project_return": "completed",
+     "source": {
+      "id": "classm.rprop.1.deepseek",
+      "kind": "fixture"
+     }
+    },
+    {
+     "candidate": {
+      "input": "rental[a].rprop[b].short_class",
+      "kind": "unknown",
+      "reason": "no input supplied for rental[a].rprop[b].short_class"
+     },
+     "candidate_operands": [
+      {
+       "ref": "rental[a].rprop[b].h_personal",
+       "value": {
+        "kind": "bool",
+        "value": false
+       }
+      },
+      {
+       "ref": "rental[a].rprop[b].h_pre1987",
+       "value": {
+        "kind": "bool",
+        "value": false
+       }
+      },
+      {
+       "ref": "rental[a].rprop[b].h_old_nonres",
+       "value": {
+        "kind": "bool",
+        "value": false
+       }
+      },
+      {
+       "ref": "rental[a].rprop[b].short_class",
+       "value": {
+        "input": "rental[a].rprop[b].short_class",
+        "kind": "unknown",
+        "reason": "no input supplied for rental[a].rprop[b].short_class"
+       }
+      }
+     ],
+     "instance": "rental[a].rprop[b]",
+     "kind": "candidate-unknown",
+     "project": {
+      "cents": 581760,
+      "kind": "money"
+     },
+     "project_operands": [
+      {
+       "ref": "rental[a].rprop[b].personal",
+       "value": {
+        "kind": "bool",
+        "value": false
+       }
+      },
+      {
+       "ref": "rental[a].rprop[b].screen",
+       "value": {
+        "kind": "bool",
+        "value": false
+       }
+      },
+      {
+       "ref": "rental[a].rprop[b].early_nonres",
+       "value": {
+        "kind": "bool",
+        "value": false
+       }
+      },
+      {
+       "ref": "rental[a].rprop[b].basis",
+       "value": {
+        "cents": 16000000,
+        "kind": "money"
+       }
+      },
+      {
+       "ref": "rental[a].rprop[b].rate",
+       "value": {
+        "den": 100000,
+        "kind": "rate",
+        "num": 3636
+       }
+      }
+     ],
+     "project_return": "completed",
+     "source": {
+      "id": "classm.s1.14.deepseek",
+      "kind": "fixture"
+     }
+    }
+   ]
+  }
+ ],
+ "log_sha256_at_triage": "01b70b5ca5d1047559237ed2718bd688d3ccd47ed318953f92917f16cdc8a9ac",
+ "passes": {
+  "7baa1c9d8beb": {
+   "bank": {
+    "evaluation_failures": 0,
+    "fixtures": 2645,
+    "generated": 500,
+    "partial_bases": 40,
+    "partial_records": 85,
+    "return_states": {
+     "completed": 1566,
+     "incomplete": 439,
+     "refused": 1225
+    },
+    "seed": 20261026
+   },
+   "errors": [],
+   "failures": [],
+   "invalid_lines": [],
+   "receipt": ".transcription/rprop.lines-d3cb462d0950",
+   "response_sha256": "daa434dc4a48126ff3165fedb081133634e64c1183b68375afd26126d1a89a62",
+   "review_scope": [
+    "(g)"
+   ],
+   "state": "evaluated"
+  }
+ },
+ "policy": "executable-triage-v2",
+ "response_sha256": null,
+ "scope": "host-only executable triage; evidence for adjudication, no qualification or scoreboard credit",
+ "state": "no whole-form sections",
+ "subject_sha256": "b7aa83764a1bfd8ef03aface8b54fb05453faf33af7274b2f308ff869b202780"
+}

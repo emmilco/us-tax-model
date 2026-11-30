@@ -1,0 +1,20 @@
+```yaml
+verdict: "NARROW"
+findings:
+  - kind: "NARROW"
+    situation: "A never-married filer in a registered domestic partnership in California, Nevada or Washington files as single or head of household. The computed condition is false, so the tool never asks about community income or a pension earned during the partnership."
+    irs_text: "p555 p. 2: \"This publication is also for RDPs who are domiciled in Nevada, Washington, or California. RDPs ... must generally follow state community property laws and report half the combined community income ... RDPs aren't married for federal tax purposes. They can use the single filing status or, if they qualify, the head of household filing status.\""
+    why: "The helper looks only for a marriage (a stated filing status, or a single or head-of-household filer who was once married). A never-married RDP fails it, yet the text gives that RDP community income."
+  - kind: "NARROW"
+    situation: "A never-married RDP receives a civil service annuity, pension or military retirement pay earned during the partnership while domiciled in a community property state. The gate is false, and the gated question would not cover this case even if it were asked."
+    irs_text: "p555 p. 6: \"it may be community income if it is based on services you performed while married (or during the registered domestic partnership) and domiciled in a community property state\"; p. 5: \"participation in the pension while married (or during the registered domestic partnership)\""
+    why: "The text treats retirement pay earned during a registered domestic partnership like pay earned during a marriage. The gate requires a marriage, and the question asks only about a 'husband or wife'."
+  - kind: "NARROW"
+    situation: "An RDP and their partner have different domiciles, and the partner is domiciled in California, Nevada or Washington. The gate is false, so the spouse-domicile question is never asked."
+    irs_text: "p555 p. 2, Domicile: \"If you and your spouse (or your RDP) have different domiciles, check the laws of each to see if you have community property, community income, or both.\""
+    why: "The cited text applies the domicile rule to an RDP as well as a spouse. The gate covers only a marriage, and the question asks only about a 'husband or wife'."
+  - kind: "WIDE"
+    situation: "A single filer who divorced years ago, and who neither lives in a community property state nor receives retirement pay earned there, is still asked both questions."
+    irs_text: "p555 p. 2: \"This publication is for married taxpayers who are domiciled in one of the following community property states.\""
+    why: "Being married at some time in the past makes the gate true, even when the text gives these lines no effect. This is an acceptable lean toward yes."
+```

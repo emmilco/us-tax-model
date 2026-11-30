@@ -1,0 +1,1217 @@
+You are checking whether a program's plain-English restatement of each printed line of an IRS form
+or worksheet says what the IRS text says. Work ONLY from the IRS text provided below. Do not rely on
+memory of the tax law or of any software; if the text does not say it, it is not evidence.
+
+# The form
+
+Form id: s8812
+Title: Schedule 8812 — Credits for Qualifying Children and Other Dependents
+Tax year: 2025
+
+# Restated lines
+
+Each line as the program restates it, with its value type and any refusal rule (a case the program
+declines to compute, naming the form the filer must use instead). Amounts are dollars; a "line N" is
+a line of this form unless another form's id precedes it. A value in quotes after the word helper is
+one of the program's intermediate values; helpers are not printed on the IRS form. Where a line to
+judge is itself a helper (keyed h1, h2, ...), its label states what the program means it to be and
+the restatement is how it is computed; judge both against the text. Other helpers are defined in
+the glossary. "Input" means the filer supplies the amount from the named record.
+
+This is a line-scoped review: only the lines listed here are judged in it; the form's other lines are judged separately.
+
+- printed "21" (Dollars): Add helper "Additional Medicare Tax and RRTA Tax Worksheet, line 6. Subtract line 5 (the Additional Medicare Tax withheld, Form 8959, line 22) from line 4" and helper "Additional Medicare Tax and RRTA Tax Worksheet, line 7. One-half of the Additional Medicare Tax on self-employment income (one-half of Form 8959, line 13)".
+    reported on this line only for an entry where: Part II-B is completed (line 16b is $5,100 or more and line 20 is less than line 17) (otherwise the line is left out for that entry)
+- printed "22" (NonNegDollars): Add s1 line 15, s2 line 5, and s2 line 6.
+    reported on this line only for an entry where: Part II-B is completed (line 16b is $5,100 or more and line 20 is less than line 17) (otherwise the line is left out for that entry)
+    refusal: when s2.other is true, cannot complete Schedule 8812 line 22 (Schedule 2, lines 5, 6 and 13). Other Schedule 2 taxes are outside this tool.
+- printed "23" (Dollars): Add line 21 and line 22.
+    reported on this line only for an entry where: Part II-B is completed (line 16b is $5,100 or more and line 20 is less than line 17) (otherwise the line is left out for that entry)
+- printed "(CLW B 8)" (NonNegDollars): Enter the amount from line 22.
+    reported on this line only for an entry where: Credit Limit Worksheet B, lines 7 through 10 are completed (line 6 sends you to line 7) (otherwise the line is left out for that entry)
+
+# Glossary of helper values and gates
+
+A gate named in a refusal ("when X is true") is listed by its id with its label and restatement.
+Within a glossary entry, an unqualified line name belongs to the form named on that entry.
+
+- s8812.amt_ws6 "Additional Medicare Tax and RRTA Tax Worksheet, line 6. Subtract line 5 (the Additional Medicare Tax withheld, Form 8959, line 22) from line 4" (Dollars): Subtract f8959 line 22 from helper "Additional Medicare Tax and RRTA Tax Worksheet, line 4. Add social security tax withheld, Medicare tax withheld (Form 8959, line 19) and Form 8959, line 7".
+- s8812.amt_ws7 "Additional Medicare Tax and RRTA Tax Worksheet, line 7. One-half of the Additional Medicare Tax on self-employment income (one-half of Form 8959, line 13)" (NonNegDollars): Multiply f8959 line 13 by 50% (0.50) (se.rate_50).
+- line 4 "Number of qualifying children under age 17 with the required social security number" (a line of this form judged separately) (Count): Add dependent.one over every confirmed dependent entry for which helper "Qualifying child for the child tax credit (Step 3)" = true, within the current person when parent-bound. An unanswered roster is unknown.
+- line 5 "Multiply line 4 by $2,200" (a line of this form judged separately) (NonNegDollars): Add dependent.ctc_amount over every confirmed dependent entry, within the current person when parent-bound. An unanswered roster is unknown.
+- line 6 "Number of other dependents, including any qualifying children who are not under age 17 or who do not have the required social security number" (a line of this form judged separately) (Count): Add dependent.one over every confirmed dependent entry for which helper "Dependent for the credit for other dependents (Steps 3 and 5)" = true, within the current person when parent-bound. An unanswered roster is unknown.
+- line 7 "Multiply line 6 by $500" (a line of this form judged separately) (NonNegDollars): Add dependent.odc_amount over every confirmed dependent entry, within the current person when parent-bound. An unanswered roster is unknown.
+- line 13 "Enter the amount from Credit Limit Worksheet A" (a line of this form judged separately) (Dollars): Enter the amount from column (CLW A 5).
+- s2.other "Any amount on Schedule 2 other than the following?
+
+    - self-employment tax from Schedule SE
+    - Additional Medicare Tax
+    - Net Investment Income Tax
+    - the additional 20% tax on taxable HSA distributions (Form 8889 line 17b, which this tool figures)
+
+    Other amounts, for example:
+    - the alternative minimum tax
+    - repayment of a clean vehicle credit
+    - household employment taxes
+    - the additional tax on an HSA you did not keep as an eligible individual (Form 8889 Part III)
+    - uncollected social security or Medicare tax on tips or group-term life insurance (W-2 box 12 codes A, B, M or N)
+    - interest on deferred tax
+
+    Form 5329 Part I, early distributions, and the 2025 HSA excess are figured by this tool and are not other amounts." (on s2) (Bool): (helper "The answer to s2.w2_marks, asked only when a Form W-2 is listed (false otherwise)" = true or helper "Household employment taxes owed, asked only when someone was paid to work in the home (false otherwise)" = true or helper "A home with a federally subsidized mortgage sold in 2025, asked only of a person who owned a home or other real estate in 2025 or paid interest on a loan secured by a home (false otherwise)" = true or helper "Did you (or, on a joint return, your spouse) put money into a health savings account for 2024 under the last-month rule, or move money into one from an IRA in 2024, and then stop being eligible for a health savings account before the end of the testing period, without having a health savings account in 2025 (Form 8889, Part III)?" = true or helper "Must you (or, on a joint return, your spouse) pay back in 2025 a tax credit claimed in an earlier year (a recapture or repayment of a business, investment, energy, low-income housing or vehicle refueling credit, or a penalty tied to one)?" = true or helper "Look-back interest, asked only when the return has a Schedule C (false otherwise)" = true or helper "Do you (or, on a joint return, your spouse) owe any other additional tax for Schedule 2 that has not been asked about: the additional tax on deferred compensation that failed section 409A or 457A, the tax on an excess parachute payment, the section 72(m)(5) excess benefits tax, the excise tax on insider stock compensation, or any other tax to be written in on line 1y or line 17z?" = true)
+- s8812.amt_ws4 "Additional Medicare Tax and RRTA Tax Worksheet, line 4. Add social security tax withheld, Medicare tax withheld (Form 8959, line 19) and Form 8959, line 7" (NonNegDollars): Add helper "Social security tax withheld, Form(s) W-2 box 4, all persons", f8959 line 19, and f8959 line 7.
+- line 19 "Is the amount on line 18a more than $2,500? No. Leave line 19 blank and enter -0- on line 20. Yes. Subtract $2,500 from the amount on line 18a" (a line of this form judged separately) (NonNegDollars): Subtract $2,500 (actc.earned_floor) from line 18a. If zero or less, enter -0-.
+- s2.w2_marks_if_w2 "The answer to s2.w2_marks, asked only when a Form W-2 is listed (false otherwise)" (on s2) (Bool): Choose — [scope helper "The return has a Form W-2" = true → helper "Does any Form W-2 you (or, on a joint return, your spouse) received for 2025 show an amount in box 8 (allocated tips), or code A, B, K, M, N or Z in box 12?"] [scope helper "The return has a Form W-2" = false → helper "Year parameter household.no (false)"]
+- s2.household_employee_if_help "Household employment taxes owed, asked only when someone was paid to work in the home (false otherwise)" (on s2) (Bool): Choose — [helper "Did you (or, on a joint return, your spouse) pay anyone in 2025 for household work done in or around your home (for example a babysitter, a nanny, a health aide, a housekeeper or a yard worker)?" = true → helper "Do you (or, on a joint return, your spouse) owe household employment taxes (Schedule H): cash wages of $2,800 or more paid in 2025 to any one household employee, total cash wages of $1,000 or more paid to household employees in any calendar quarter of 2024 or 2025, or federal income tax withheld for a household employee?"] [helper "Did you (or, on a joint return, your spouse) pay anyone in 2025 for household work done in or around your home (for example a babysitter, a nanny, a health aide, a housekeeper or a yard worker)?" = false → helper "Year parameter household.no (false)"]
+- s2.mortgage_subsidy_if_interest "A home with a federally subsidized mortgage sold in 2025, asked only of a person who owned a home or other real estate in 2025 or paid interest on a loan secured by a home (false otherwise)" (on s2) (Bool): Choose — [sa helper "You owned a home or other real estate, or paid interest on a loan secured by a home" = true → helper "Did you (or, on a joint return, your spouse) sell or give away in 2025 a home bought with a federally subsidized mortgage (a loan from tax-exempt mortgage bonds, or one with a mortgage credit certificate), so that the subsidy may have to be repaid (Form 8828)?"] [sa helper "You owned a home or other real estate, or paid interest on a loan secured by a home" = false → helper "Year parameter household.no (false)"]
+- s2.hsa_testing "Did you (or, on a joint return, your spouse) put money into a health savings account for 2024 under the last-month rule, or move money into one from an IRA in 2024, and then stop being eligible for a health savings account before the end of the testing period, without having a health savings account in 2025 (Form 8889, Part III)?" (on s2) (Bool): Input — Did you (or, on a joint return, your spouse) put money into a health savings account for 2024 under the last-month rule, or move money into one from an IRA in 2024, and then stop being eligible for a health savings account before the end of the testing period, without having a health savings account in 2025 (Form 8889, Part III)?
+- s2.credit_recapture "Must you (or, on a joint return, your spouse) pay back in 2025 a tax credit claimed in an earlier year (a recapture or repayment of a business, investment, energy, low-income housing or vehicle refueling credit, or a penalty tied to one)?" (on s2) (Bool): Input — Must you (or, on a joint return, your spouse) pay back in 2025 a tax credit claimed in an earlier year (a recapture or repayment of a business, investment, energy, low-income housing or vehicle refueling credit, or a penalty tied to one)?
+- s2.lookback_if_business "Look-back interest, asked only when the return has a Schedule C (false otherwise)" (on s2) (Bool): Choose — [s1 helper "The return has a Schedule C" = true → helper "Do you (or, on a joint return, your spouse) owe or claim look-back interest for a long-term contract finished in 2025, or whose price or costs were adjusted in 2025 after it was finished, or for property depreciated under the income forecast method (Form 8697 or Form 8866)?"] [s1 helper "The return has a Schedule C" = false → helper "Year parameter household.no (false)"]
+- s2.other_tax "Do you (or, on a joint return, your spouse) owe any other additional tax for Schedule 2 that has not been asked about: the additional tax on deferred compensation that failed section 409A or 457A, the tax on an excess parachute payment, the section 72(m)(5) excess benefits tax, the excise tax on insider stock compensation, or any other tax to be written in on line 1y or line 17z?" (on s2) (Bool): Input — Do you (or, on a joint return, your spouse) owe any other additional tax for Schedule 2 that has not been asked about: the additional tax on deferred compensation that failed section 409A or 457A, the tax on an excess parachute payment, the section 72(m)(5) excess benefits tax, the excise tax on insider stock compensation, or any other tax to be written in on line 1y or line 17z?
+- s8812.ss_withheld "Social security tax withheld, Form(s) W-2 box 4, all persons" (NonNegDollars): Add person.withheld over every confirmed person entry, within the current person when parent-bound. An unanswered roster is unknown.
+- scope.has_w2 "The return has a Form W-2" (on scope) (Bool): helper "Number of Forms W-2 on the return" > 0 (a count)
+- s2.w2_marks "Does any Form W-2 you (or, on a joint return, your spouse) received for 2025 show an amount in box 8 (allocated tips), or code A, B, K, M, N or Z in box 12?" (on s2) (Bool): Input — Does any Form W-2 you (or, on a joint return, your spouse) received for 2025 show an amount in box 8 (allocated tips), or code A, B, K, M, N or Z in box 12?
+- s2.no "Year parameter household.no (false)" (on s2) (Bool): Enter false (household.no).
+- s2.household_help "Did you (or, on a joint return, your spouse) pay anyone in 2025 for household work done in or around your home (for example a babysitter, a nanny, a health aide, a housekeeper or a yard worker)?" (on s2) (Bool): Input — Did you (or, on a joint return, your spouse) pay anyone in 2025 for household work done in or around your home (for example a babysitter, a nanny, a health aide, a housekeeper or a yard worker)?
+- s2.household_employee "Do you (or, on a joint return, your spouse) owe household employment taxes (Schedule H): cash wages of $2,800 or more paid in 2025 to any one household employee, total cash wages of $1,000 or more paid to household employees in any calendar quarter of 2024 or 2025, or federal income tax withheld for a household employee?" (on s2) (Bool): Input — Do you (or, on a joint return, your spouse) owe household employment taxes (Schedule H): cash wages of $2,800 or more paid in 2025 to any one household employee, total cash wages of $1,000 or more paid to household employees in any calendar quarter of 2024 or 2025, or federal income tax withheld for a household employee?
+- sa.home_asked "You owned a home or other real estate, or paid interest on a loan secured by a home" (on sa) (Bool): (helper "At any time in 2025, did you (or, on a joint return, your spouse) own a home or other real estate?" = true or helper "Paid interest on a loan secured by a boat, camper or mobile home, or on a mortgage on a home in the name of another person (asked only when you owned no home or other real estate)" = true)
+- s2.mortgage_subsidy "Did you (or, on a joint return, your spouse) sell or give away in 2025 a home bought with a federally subsidized mortgage (a loan from tax-exempt mortgage bonds, or one with a mortgage credit certificate), so that the subsidy may have to be repaid (Form 8828)?" (on s2) (Bool): Input — Did you (or, on a joint return, your spouse) sell or give away in 2025 a home bought with a federally subsidized mortgage (a loan from tax-exempt mortgage bonds, or one with a mortgage credit certificate), so that the subsidy may have to be repaid (Form 8828)?
+- s1.has_sc "The return has a Schedule C" (on s1) (Bool): helper "Number of Schedules C on the return" > 0 (a count)
+- s2.lookback "Do you (or, on a joint return, your spouse) owe or claim look-back interest for a long-term contract finished in 2025, or whose price or costs were adjusted in 2025 after it was finished, or for property depreciated under the income forecast method (Form 8697 or Form 8866)?" (on s2) (Bool): Input — Do you (or, on a joint return, your spouse) owe or claim look-back interest for a long-term contract finished in 2025, or whose price or costs were adjusted in 2025 after it was finished, or for property depreciated under the income forecast method (Form 8697 or Form 8866)?
+- person line withheld "Total w2.box4 for this person" (on person) (NonNegDollars): Add w2.box4 over every confirmed w2 entry, within the current person when parent-bound. An unanswered roster is unknown.
+- scope.w2_count "Number of Forms W-2 on the return" (on scope) (Count): Add person.employers over every confirmed person entry, within the current person when parent-bound. An unanswered roster is unknown.
+- sa.home_owner "At any time in 2025, did you (or, on a joint return, your spouse) own a home or other real estate?" (on sa) (Bool): Input — At any time in 2025, did you (or, on a joint return, your spouse) own a home or other real estate?
+- sa.home_other_if_not_owner "Paid interest on a loan secured by a boat, camper or mobile home, or on a mortgage on a home in the name of another person (asked only when you owned no home or other real estate)" (on sa) (Bool): Choose — [helper "At any time in 2025, did you (or, on a joint return, your spouse) own a home or other real estate?" = false → helper "In 2025, did you (or, on a joint return, your spouse) pay interest on a loan secured by a boat, a camper or a mobile home that has sleeping, cooking and toilet facilities, or on a mortgage on a home that is in another person's name?"] [helper "At any time in 2025, did you (or, on a joint return, your spouse) own a home or other real estate?" = true → helper "Year parameter sa.no (no)"]
+- s1.sc_count "Number of Schedules C on the return" (on s1) (Count): Add person.sc_count over every confirmed person entry, within the current person when parent-bound. An unanswered roster is unknown.
+- w2 line 4 "Social security tax withheld" (on w2) (NonNegDollars): Input — Social security tax withheld
+- person line employers "Total w2.one for this person" (on person) (Count): Add w2.one over every confirmed w2 entry, within the current person when parent-bound. An unanswered roster is unknown.
+- sa.home_other "In 2025, did you (or, on a joint return, your spouse) pay interest on a loan secured by a boat, a camper or a mobile home that has sleeping, cooking and toilet facilities, or on a mortgage on a home that is in another person's name?" (on sa) (Bool): Input — In 2025, did you (or, on a joint return, your spouse) pay interest on a loan secured by a boat, a camper or a mobile home that has sleeping, cooking and toilet facilities, or on a mortgage on a home that is in another person's name?
+- sa.no "Year parameter sa.no (no)" (on sa) (Bool): Enter false (sa.no).
+- person.sc_count "Number of Schedules C for this person" (on person) (Count): Add sc.one over every confirmed sc entry, within the current person when parent-bound. An unanswered roster is unknown.
+- w2.one "One employer entry" (on w2) (Count): Enter 1 (ss.one).
+- sc.one "One business" (on sc) (Count): Enter 1 (sc.one).
+
+Lines of other forms named above, with the IRS wording of each:
+- f8959 line 1: "Total W-2 box 5 across people and employers"
+- f8959 line 2: "Unreported tips from Form 4137, line 6"
+- f8959 line 7: "Multiply f8959.line6 by medicare.additional_rate"
+- f8959 line 13: "Multiply f8959.line12 by medicare.additional_rate"
+- f8959 line 19: "Total W-2 box 6"
+- f8959 line 22: "Subtract f8959.line21 from f8959.line19; if zero or less, enter zero"
+- s1 line 1: "Taxable refunds, credits, or offsets of state and local income taxes"
+- s1 line 15: "Deductible part of self-employment tax. Attach Schedule SE"
+- s2 line 5: "Social security and Medicare tax on unreported tip income. Attach Form 4137"
+- s2 line 6: "Uncollected social security and Medicare tax on wages. Attach Form 8919"
+
+# What to decide
+
+For each printed line, compare the restatement with what the IRS text says for that line: the line's
+own words on the form or worksheet, and any instruction text for it in the pages given. Decide:
+
+- MATCH: the restatement computes what the IRS line says, allowing for wording. A refusal or a
+  helper may narrow a line to the cases the program supports; that is still a MATCH when the
+  restatement is right within those cases and the refusal names what is excluded.
+- MISMATCH: the restatement computes something different from the IRS line: a different operand,
+  direction, rate, threshold, condition, rounding or omission that would change the value. Quote
+  the IRS words that differ.
+- UNCLEAR: the restatement cannot be judged from the IRS text given. Say what is missing.
+
+Judge every line listed above, in order, exactly once, keyed exactly as shown in quotes after
+"printed" (a printed number, or a marker qualified by a line id when rows share it) or by its helper name.
+
+# Output
+
+Return ONLY a YAML document of the form
+
+lines:
+  - key: "<printed number or helper name>"
+    status: MATCH | MISMATCH | UNCLEAR
+    reason: "<one or two sentences; for MISMATCH quote the IRS text that differs>"
+
+No prose before or after the YAML.
+
+# IRS text (archived snapshots; page markers show document, revision and page)
+
+===== f1040s8812 (2025; created 2025-07-30) page 1 of 2, as laid out =====
+SCHEDULE 8812                                       Credits for Qualifying Children                                                    OMB No. 1545-0074
+(Form 1040)                                            and Other Dependents
+                                                       Attach to Form 1040, 1040-SR, or 1040-NR.
+                                                                                                                                        2025
+Department of the Treasury                                                                                                             Attachment
+Internal Revenue Service            Go to www.irs.gov/Schedule8812 for instructions and the latest information.                        Sequence No. 47
+Name(s) shown on return                                                                                                     Your social security number
+
+
+  Part I       Child Tax Credit and Credit for Other Dependents
+   1     Enter the amount from line 11a of your Form 1040, 1040-SR, or 1040-NR . . . . . . . . . . . .                             1
+   2a    Enter income from Puerto Rico that you excluded . . . . . . . . . . .                          2a
+     b   Enter the amounts from lines 45 and 50 of your Form 2555 . . . . . . . .                       2b
+     c   Enter the amount from line 15 of your Form 4563 . . . . . . . . . . .                          2c
+     d   Add lines 2a through 2c . . . . . . . . . . . . . . . . . . . . . . . . . . .                                            2d
+   3     Add lines 1 and 2d . . . . . . . . . . . . . . . . . . . . . . . . . . . .                                                3
+   4     Number of qualifying children under age 17 with the required social security number              4
+   5     Multiply line 4 by $2,200 . . . . . . . . . . . . . . . . . . . . . . . . . .                                             5
+   6     Number of other dependents, including any qualifying children who are not under age
+         17 or who do not have the required social security number . . . . . . . .                        6
+         Caution: Do not include yourself, your spouse, or anyone who is not a U.S. citizen, U.S. national, or U.S. resident
+         alien. Also, do not include anyone you included on line 4.
+   7     Multiply line 6 by $500 . . . . . . . . . . . . . . . . . . . . . . . . . . .                                             7
+   8     Add lines 5 and 7 . . . . . . . . . . . . . . . . . . . . . . . . . . . . .                                               8
+   9     Enter the amount shown below for your filing status.
+         • Married filing jointly—$400,000
+         • All other filing statuses—$200,000   }    . . . . . . . . . . . . . . . . . . . . . .                                   9
+ 10      Subtract line 9 from line 3.
+
+
+                                                                                                    }
+         • If zero or less, enter -0-.
+         • If more than zero and not a multiple of $1,000, enter the next multiple of $1,000. For
+         example, if the result is $425, enter $1,000; if the result is $1,025, enter $2,000, etc.       . . . . . . .            10
+ 11      Multiply line 10 by 5% (0.05) . . . . . . . . . . . . . . . . . . . . . . . . .                                          11
+ 12      Is the amount on line 8 more than the amount on line 11? . . . . . . . . . . . . . . . . .                               12
+              No. Stop here. You cannot take the child tax credit, credit for other dependents, or additional child tax credit.
+              Yes. Subtract line 11 from line 8. Enter the result.
+ 13      Enter the amount from Credit Limit Worksheet A . . . . . . . . . . . . . . . . . .                                       13
+ 14      Enter the smaller of line 12 or line 13. This is your child tax credit and credit for other dependents . . .             14
+         Enter this amount on Form 1040, 1040-SR, or 1040-NR, line 19.
+ If the amount on line 12 is more than the amount on line 14, you may be able to take the additional child tax credit on Form 1040,
+  1040-SR, or 1040-NR, line 28. Complete your Form 1040 or Form 1040-SR through line 27a (or Form 1040-NR through line 26)
+                             (also complete Schedule 3 (Form 1040), line 11) before completing Part II-A.
+For Paperwork Reduction Act Notice, see your tax return instructions.                Cat. No. 59761M          Schedule 8812 (Form 1040) 2025 Created 7/30/25
+
+
+===== f1040s8812 (2025; created 2025-07-30) page 2 of 2, as laid out =====
+Schedule 8812 (Form 1040) 2025                                                                                                                   Page 2
+Part II-A Additional Child Tax Credit for All Filers
+Caution: If you file Form 2555, you cannot claim the additional child tax credit.
+ 15    Reserved for future use . . . . . . . . . . . . . . . . . . . . . . . . . . .                                           15
+ 16a Subtract line 14 from line 12. If zero, stop here; you cannot take the additional child tax credit   . . . . .           16a
+    b Number of qualifying children under age 17 with the required social security number:                       x $1,700.
+       Enter the result. If zero, stop here; you cannot claim the additional child tax credit . . . . . . . . .               16b
+       TIP: The number of children you use for this line is the same as the number of children you used for line 4.
+ 17    Enter the smaller of line 16a or line 16b . . . . . . . . . . . . . . . . . . . . . .                                   17
+ 18a Earned income (see instructions) . . . . . . . . . . . . . . . .                              18a
+    b Nontaxable combat pay (see instructions) . . . . . .                 18b
+ 19    Is the amount on line 18a more than $2,500?
+            No. Leave line 19 blank and enter -0- on line 20.
+            Yes. Subtract $2,500 from the amount on line 18a. Enter the result       . . . .        19
+ 20    Multiply the amount on line 19 by 15% (0.15) and enter the result . . . . . . . . . . . . . .                           20
+       Next. On line 16b, is the amount $5,100 or more?
+            No. If you are a bona fide resident of Puerto Rico, go to line 21. Otherwise, skip Part II-B and enter the
+                  smaller of line 17 or line 20 on line 27.
+            Yes. If line 20 is equal to or more than line 17, skip Part II-B and enter the amount from line 17 on line 27.
+                  Otherwise, go to line 21.
+Part II-B Certain Filers Who Have Three or More Qualifying Children and Bona Fide Residents of Puerto Rico
+ 21     Withheld social security, Medicare, and Additional Medicare taxes from Form(s) W-2,
+        boxes 4 and 6. If married filing jointly, include your spouse’s amounts with yours. If
+        your employer withheld or you paid Additional Medicare Tax or tier 1 RRTA taxes, or
+        if you are a bona fide resident of Puerto Rico, see instructions . . . . . . .        21
+ 22     Enter the total of the amounts from Schedule 1 (Form 1040), line 15; Schedule 2 (Form
+        1040), line 5; Schedule 2 (Form 1040), line 6; and Schedule 2 (Form 1040), line 13 .  22
+ 23     Add lines 21 and 22 . . . . . . . . . . . . . . . . . . . .                           23
+ 24     1040 and
+
+
+                                                                                              }
+        1040-SR filers: Enter the total of the amounts from Form 1040 or 1040-SR, line 27a,
+                            and Schedule 3 (Form 1040), line 11.
+        1040-NR filers: Enter the amount from Schedule 3 (Form 1040), line 11.                24
+ 25     Subtract line 24 from line 23. If zero or less, enter -0- . . . . . . . . . . . . .               .   .   .   .   .    25
+ 26     Enter the larger of line 20 or line 25 . . . . . . . . . . . . . . . . . .                        .   .   .   .   .    26
+        Next, enter the smaller of line 17 or line 26 on line 27.
+Part II-C Additional Child Tax Credit
+ 27     This is your additional child tax credit. Enter this amount on Form 1040, 1040-SR, or 1040-NR, line 28 .          .    27
+                                                                                                                          Schedule 8812 (Form 1040) 2025
+
+
+===== i1040s8812 (2025; printed date 2026-01-23) page 4 of 9, as laid out =====
+Credit Limit Worksheet A                                                                                                                    Keep for Your Records
+    1.   Enter the amount from line 18 of your Form 1040, 1040–SR, or 1040–NR.                                          ..............              1.
+    2.   Add the following amounts (if applicable) from:
+         Schedule 3, line 1 . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .           +
+         Schedule 3, line 2 . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .           +
+         Schedule 3, line 3 . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .           +
+         Schedule 3, line 4 . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .           +
+         Schedule 3, line 5b . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .            +
+         Schedule 3, line 6d . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .            +
+         Schedule 3, line 6f . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .            +
+         Schedule 3, line 6l . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .          +
+         Schedule 3, line 6m . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .              +
+                                                                                 Enter the total.           2.
+    3.   Subtract line 2 from line 1. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .   3.
+         Complete Credit Limit Worksheet B only if you meet all the following.
+         1. You are claiming one or more of the following credits.
+              a. Mortgage interest credit, Form 8396.
+              b. Adoption credit, Form 8839.
+              c. Residential clean energy credit, Form 5695, Part I.
+              d. District of Columbia first-time homebuyer credit, Form
+              8859.
+         2. You are not filing Form 2555.
+         3. Line 4 of Schedule 8812 is more than zero.
+    4.   If you are not completing Credit Limit Worksheet B, enter -0-; otherwise, enter the amount                                                 4.
+         from Credit Limit Worksheet B. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .
+    5.   Subtract line 4 from line 3. Enter here and on Schedule 8812, line 13. . . . . . . . . . . . . . . . . . .                                 5.
+
+
+
+
+4
+
+
+===== i1040s8812 (2025; printed date 2026-01-23) page 5 of 9, as laid out =====
+Credit Limit Worksheet B                                                                                                                      Keep for Your Records
+ Before you begin:                   Complete the Earned Income Worksheet, later, in these instructions.
+                                     1040 and 1040-SR filers. Complete line 27a; Schedule 2, lines 5, 6, and 13; and Schedule 3,
+                                     line 11 of your return if they apply to you.
+                                     1040-NR filers. Complete Schedule 2, lines 5, 6, and 13; and Schedule 3, line 11 of your return if
+                                     they apply to you.
+                               Caution. Use this worksheet only if you meet each of the items discussed under line 3 of Credit Limit
+                               Worksheet A, including that you are not filing Form 2555.
+ 1.   Enter the amount from Schedule 8812, line 12 . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 1.
+ 2.   Number of qualifying children under age 17 with the required social security number: ____ ×
+                                                                                                                                                                 2.
+      $1,700. Enter the result . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .
+      TIP: The number of children you use for this line is the same as the
+      number of children you used for line 4 of Schedule 8812.
+ 3.   Enter your earned income from line 7 of the Earned Income
+      Worksheet . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 3.
+ 4.   Is the amount on line 3 more than $2,500? . . . . . . . . . . . . . . . . . . . . . . . . . 4.
+        No. Leave line 4 blank, enter -0- on line 5, and
+      go to line 6.
+        Yes. Subtract $2,500 from the amount on line 3.
+      Enter the result.
+ 5.   Multiply the amount on line 4 by 15% (0.15) and enter the result . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 5.
+ 6.   On line 2 of this worksheet, is the amount $5,100 or more?
+        No. If you are a bona fide resident of Puerto Rico and line 5 above is
+      less than line 1 above, go to line 7. Otherwise, leave lines 7 through 10
+      blank, enter -0- on line 11, and go to line 12.
+         Yes. If line 5 above is equal to or more than line 1 above, leave lines 7
+      through 10 blank, enter -0- on line 11, and go to line 12. Otherwise, go
+      to line 7.
+ 7.   *If your employer withheld or you paid Additional Medicare Tax or Tier 1
+      RRTA taxes, use the Additional Medicare Tax and RRTA Tax Worksheet
+      to figure the amount to enter; otherwise enter the following
+      amounts. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 7.
+      • Social security tax withheld from Form(s) W-2, box 4,
+            and Puerto Rico Form(s) 499R-2/W-2PR, box 21, and
+      • Medicare tax withheld from Form(s) W-2, box 6, and
+         Puerto Rico Form(s) 499R-2/W-2PR, box 23.
+ 8.   *Enter the total of any amounts from —
+      • Schedule 1, line 15;
+      • Schedule 2, line 5;                                                         . . . . . . . . . . . 8.
+      • Schedule 2, line 6; and
+      • Schedule 2, line 13.
+ 9.   Add lines 7 and 8. Enter the total . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 9.
+
+
+
+
+                                                                                                                                                                      5
+
+
+===== i1040s8812 (2025; printed date 2026-01-23) page 9 of 9, as laid out =====
+Additional Medicare Tax and RRTA Tax Worksheet                                                                                                                    Keep for Your Records
+ If your employer withheld or you paid Additional Medicare Tax or Tier 1 RRTA taxes, use this worksheet to figure the amount to enter on line 21 of Schedule 8812 and
+line 7 of Credit Limit Worksheet B.
+
+Social security tax, Medicare tax, and Additional Medicare Tax on Wages.
+   1. Enter the social security tax withheld (Form(s) W-2, box 4, and Puerto Rico Form(s) 499R-2/W-2PR, box 21) . . . . . . . . . . . . . . . 1.
+
+   2. Enter the Medicare tax withheld (Form(s) W-2, box 6, and Puerto Rico Form(s) 499R-2/W-2PR, box 23). These boxes include any
+      Additional Medicare Tax withheld . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 2.
+   3. Enter any amount from Form 8959, line 7 . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 3.
+
+   4. Add lines 1, 2, and 3         . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 4.
+
+   5. Enter the Additional Medicare Tax withheld (Form 8959, line 22)                      . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 5.
+
+   6. Subtract line 5 from line 4 . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 6.
+
+Additional Medicare Tax on Self-Employment Income.
+
+   7. Enter one-half of the Additional Medicare Tax, if any, on self-employment income (one-half of Form 8959, line 13) . . . . . . . . . . . . 7.
+
+Tier 1 RRTA taxes as an employee of a railroad (enter amounts on lines 8, 9, 10, and 11) or employee representative (enter amounts on lines 12, 13, 14, and 15).
+Do not include amounts in Form W-2, box 14, that are identified as Additional Medicare Tax or Tier 2 tax. Do not include amounts shown on Form CT-2 on line 3 for
+Additional Medicare Tax or line 4 for Tier 2 tax.
+
+   8. Enter the Tier 1 tax (Form(s) W-2, box 14) . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 8.
+
+   9. Enter the Medicare tax (Form(s) W-2, box 14) . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 9.
+
+  10. Enter the Additional Medicare Tax, if any, on RRTA compensation as an employee (Form 8959, line 17). Do not use the same
+      amount from Form 8959, line 17, for both this line 10 and line 14 . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 10.
+  11. Add lines 8, 9, and 10          . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 11.
+
+  12. Enter one-half of Tier 1 tax (one-half of Forms CT-2, line 1, for all 4 quarters of 2025) . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 12.
+
+  13. Enter one-half of Tier 1 Medicare tax (one-half of Forms CT-2, line 2, for all 4 quarters of 2025) . . . . . . . . . . . . . . . . . . . . . . . . 13.
+
+  14. Enter one-half of the Additional Medicare Tax, if any, on RRTA compensation as an employee representative (one-half of Form
+      8959, line 17). Do not use the same amount from Form 8959, line 17, for both this line 14 and line 10 . . . . . . . . . . . . . . . . . . . . 14.
+  15. Add lines 12, 13, and 14 . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 15.
+
+Line 21 Amount.
+  16. Add lines 6, 7, 11, and 15. Enter here and on line 21 of Schedule 8812 and, if applicable, line 7 of Credit Limit Worksheet
+      B . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 16.
+
+
+
+
+                                                                                                                                                                                          9
+
+
+===== i1040gi (2025; printed date 2026-02-25) page 23 of 126, in reading order =====
+Income
+Generally, you must report all income except income that is exempt from tax by law. For details, see the following instructions and the Schedule 1 instructions, especially the instructions for lines 1 through 7 and Schedule 1, lines 1 through 8z. Also see Pub. 525.
+Forgiveness of Paycheck Protection Program (PPP) Loans
+You don’t need to include the amount of a forgiven PPP Loan in your income. Although you don’t need to report the income from the forgiveness of your PPP Loan on Form 1040 or 1040-SR, you do need to report certain information related to your PPP Loan as an attachment to your tax return. For more information, see Pub. 525.
+Foreign-Source Income
+You must report unearned income, such as interest, dividends, and pensions, from sources outside the United States unless exempt by law or a tax treaty. You must also report earned income, such as wages and tips, from sources outside the United States.
+If you worked abroad, you may be able to exclude part or all of your foreign earned income. For details, see Pub. 54 and Form 2555. Foreign retirement plans. If you were a beneficiary of a foreign retirement plan, you may have to report the undistributed income earned in your plan. However, if you were the beneficiary of a Canadian registered retirement plan, see Rev. Proc. 2014-55, 2014-44 I.R.B. 753, available at IRS.gov/irb/ 2014-44_IRB#RP-2014-55, to find out if you can elect to defer tax on the undistributed income. Report distributions from foreign pension plans on lines 5a and 5b.
+Foreign accounts and trusts. You must complete Part III of Schedule B if you: • Had a foreign account; or • Received a distribution from, or were a grantor of, or a transferor to, a foreign trust. You may also have to file Form 3520.
+Foreign financial assets. If you had foreign financial assets in 2025, you may have to file Form 8938. See Form 8938 and its instructions.
+Chapter 11 Bankruptcy Cases
+If you are a debtor in a chapter 11 bankruptcy case, income taxable to the bankruptcy estate and reported on the estate’s income tax return includes: • Earnings from services you performed after the beginning of the case (both wages and self-employment income); and • Income from property described in section 541 of title 11 of the U.S. Code that you either owned when the case began or that you acquired after the case began and before the case was closed, dismissed, or converted to a case under a different chapter.
+Because this income is taxable to the estate, don’t include this income on your own individual income tax return. The only exception is for purposes of figuring your self-employment tax. For that purpose, you must take into account all your self-employment income for the year from services performed both before and after the beginning of the case. Also, you (or the trustee if one is appointed) must allocate between you and the bankruptcy estate the wages, salary, or other compensation and withheld income tax reported to you on Form W-2. A similar allocation is required for income and withheld income tax reported to you on Forms 1099. You must also include a statement that indicates you filed a chapter 11 case and that explains how income and withheld income tax reported to you on Forms W-2 and 1099 are allocated between you and the estate. For more details, including acceptable allocation methods, see Notice 2006-83, 2006-40 I.R.B. 596, available at IRS.gov/irb/ 2006-40_IRB#NOT-2006-83.
+Community Property States
+Community property states include Arizona, California, Idaho, Louisiana, Nevada, New Mexico, Texas, Washington, and Wisconsin. If you and your spouse lived in a community property state, you must usually follow state law to determine what is community income and
+what is separate income. For details, see Form 8958 and Pub. 555. Nevada, Washington, and California domestic partners. A registered domestic partner in Nevada, Washington, or California must generally report half the combined community income of the individual and their domestic partner. See Form 8958 and Pub. 555.
+Rounding Off to Whole Dollars
+You can round off cents to whole dollars on your return and schedules. If you do round to whole dollars, you must round all amounts. To round, drop amounts under 50 cents and increase amounts from 50 to 99 cents to the next dollar. For example, $1.39 becomes $1 and $2.50 becomes $3.
+If you have to add two or more amounts to figure the amount to enter on a line, include cents when adding the amounts and round off only the total.
+If you are entering amounts that include cents, make sure to include the decimal point. There is no cents column on the form.
+The lines on Forms 1040 and 1040-SR are the same. References to lines in the following instructions refer to the line on either form.
+!
+CAUTION
+Line 1a
+Total Amount From Form(s) W-2, Box 1
+Enter the total amount from Form(s) W-2, box 1. If a joint return, also include your spouse’s income from Form(s) W-2, box 1.
+If you earned wages while you were an inmate in a penal institution, report these amounts on Schedule 1, line 8u. Do not report these wages on line 1a. See the instructions for Schedule 1, line 8u.
+!
+CAUTION
+23
+Need more information or forms? Visit IRS.gov.
+
+
+===== i1040gi (2025; printed date 2026-02-25) page 24 of 126, in reading order =====
+If you received a pension or annuity from a nonqualified deferred compensation plan or a nongovernmental section 457 plan and it was reported in box 1 of Form W-2, do not include this amount on Form 1040, line 1a. This amount is reported on Schedule 1, line 8t.
+!
+CAUTION
+Line 1b
+Household Employee Wages Not Reported on Form(s) W-2
+Enter the total of your wages received as a household employee that was not reported on Form(s) W-2. An employer isn’t required to provide a Form W-2 to you if they paid you wages of less than $2,800 in 2025. For information on employment taxes for household employees, see Tax Topic 756.
+Line 1c
+Tip Income Not Reported on Line 1a
+Enter the total of your tip income that was not reported on Form 1040, line 1a. This should include any tip income you didn’t report to your employer and any allocated tips shown in box 8 on your Form(s) W-2 unless you can prove that your unreported tips are less than the amount in box 8. Allocated tips aren’t included as income in box 1. See Pub. 531 for more details. Also, include the value of any noncash tips you received, such as tickets, passes, or other items of value. Although you don’t report these noncash tips to your employer, you must report them on line 1c.
+You may owe social security and Medicare or railroad retirement (RRTA) tax on unreported tips. See the instructions for Schedule 2, line 5.
+!
+CAUTION
+Line 1d
+Medicaid Waiver Payments Not Reported on Form(s) W-2, Box 1
+Enter your taxable Medicaid waiver payments that were not reported on
+Form(s) W-2. Also enter the total of your taxable and nontaxable Medicaid waiver payments that were not reported on Form(s) W-2, or not reported in box 1 of Form(s) W-2, if you choose to include nontaxable payments in earned income for purposes of claiming a credit or other tax benefit. If you and your spouse both received nontaxable Medicaid waiver payments during the year, you and your spouse can make different choices about including payments in earned income. See the instructions for Schedule 1, line 8s.
+If you are a sole proprietor in a business of providing home care services, see the Schedule C instructions for how to report these amounts. If you do not have a separate trade or business of providing these services, enter on Form 1040, line 1d, your Medicaid waiver payments reported on Form 1099-MISC or Form 1099-NEC. Also, enter your nontaxable Medicaid waiver payments on Schedule 1, line 8s.
+Your
+nontaxable
+Medicaid
+waiver payments may have
+TIP
+been reported to you Form(s) W-2, box 12, with Code II.
+on
+If you received nontaxable Medicaid waiver payments, and box 1 of your Form(s) W-2 is blank or has zeros, and you are choosing not to include nontaxable payments in earned income for purposes of claiming a credit, do not attach any of these Form(s) W-2 to your return.
+!
+CAUTION
+Line 1e
+Taxable Dependent Care Benefits From Form 2441, Line 26
+Enter the total of your taxable dependent care benefits from Form 2441, line 26. Dependent care benefits should be shown in box 10 of your Form(s) W-2. But first complete Form 2441 to see if you can exclude part or all of the benefits.
+Line 1f
+Employer-Provided Adoption Benefits From Form 8839, Line 31
+Enter the total of your employer-provided adoption benefits from Form 8839, line 31. Employer-provided adoption benefits should be shown in box 12 of your Form(s) W-2 with code T. But see the Instructions for Form 8839 to find out if you can exclude part or all of the benefits. You may also be able to exclude amounts if you adopted a child with special needs and the adoption became final in 2025.
+Line 1g
+Wages From Form 8919, Line 6
+Enter the total of your wages from Form 8919, line 6.
+Line 1h
+Other Earned Income
+If you received scholarship or
+fellowship grants that were not
+TIP
+reported to you on Form W-2, report these amounts on Schedule 1, line 8r. See the instructions for Schedule 1, line 8r.
+The following types of income must be included in the total on line 1h. • Strike or lockout benefits (other than bona fide gifts). • Excess elective deferrals. The amount deferred should be shown in box 12 of your Form W-2, and the “Retirement plan” box in box 13 should be checked. If the total amount you (or your spouse if filing jointly) deferred for 2025 under all plans was more than $23,500 (excluding catch-up contributions, as explained later), include the excess on line 1h. This limit is generally (a) $16,500 if you have only SIMPLE plans, and (b) $26,500 for section 403(b) plans if you qualify for the 15-year rule in Pub. 571. Although designated Roth contributions are subject to this limit, don’t include the excess attributable to such contributions on line 1h. They are already included as income in box 1 of your Form W-2.
+24
+Need more information or forms? Visit IRS.gov.
+
+
+===== i1040gi (2025; printed date 2026-02-25) page 111 of 126, in reading order =====
+Instructions for Schedule 2 Additional Taxes
+General Instructions
+Use Schedule 2 if you have additional taxes that can’t be entered directly on Form 1040, 1040-SR, or 1040-NR.
+Include the amount on Schedule 2, line 3, in the total on Form 1040, 1040-SR, or 1040-NR, line 17.
+Enter the amount on Schedule 2, line 21, on Form 1040 or 1040-SR, line 23; or 1040-NR, line 23b.
+Specific Instructions
+Lines 1a Through 1z
+Additions to Tax
+Line 1a. Excess advance premium tax credit repayment. The premium tax credit helps pay premiums for health insurance purchased from the Marketplace. Eligible individuals may have advance payments of the premium tax credit paid on their behalf directly to the insurance company. If you, your spouse with whom you are filing a joint return, or your dependent was enrolled in coverage purchased from the Marketplace and advance payments of the premium tax credit were made for the coverage, complete Form 8962 to reconcile (compare) the advance payments with your premium tax credit. You (or whoever enrolled you) should have received Form 1095-A from the Marketplace with information about your coverage and any advance credit payments. If the advance credit payments were more than the premium tax credit you can claim, the amount you must repay will be shown on Form 8962, line 29. Enter that amount, if any, on line 1a. You may have to repay excess advance payments of the premium tax credit even if someone else enrolled you, your spouse, or your dependent in Marketplace coverage. In that case, another individual may have received the
+Form 1095-A for the coverage. You may also have to repay excess advance payments of the premium tax credit if you enrolled an individual in coverage through the Marketplace, you don’t claim the individual as a dependent on your return, and no one else claims that individual as a dependent. For more information, see the Instructions for Form 8962. Line 1b. Repayment of new clean vehicle credit(s) from Schedule A (Form 8936), Part II. If you purchased a new clean vehicle from a registered dealer and reduced the amount you paid at the time of sale by transferring the credit to the dealer, you may have to repay the amount of the credit you transferred if you no longer qualify. If you completed Schedule A (Form 8936), Part II, and you: • Checked the “Yes” box on Part II, line 8a or 8d; and • Checked the “Yes” box on Part I, line 4a; then, enter the amount from Part I, line 4a, on Schedule 2, line 1b. If you completed more than one Schedule A (Form 8936), Part II, and you need to report an amount from more than one Schedule A (Form 8936), Part II, enter the total of those amounts on line 1b. Line 1c. Repayment of previously owned clean vehicle credit(s) from Schedule A (Form 8936), Part IV. If you purchased a previously owned clean vehicle from a registered dealer and reduced the amount you paid at the time of sale by transferring the credit to the dealer, you may have to repay the amount of the credit you transferred if you no longer qualify. If you completed Schedule A (Form 8936), Part IV, and you: • Checked the “Yes” box on Part IV, line 13a or 13c; and • Checked the “Yes” box on Part I, line 4a; then, enter the amount from Part I, line 4a, on Schedule 2, line 1c.
+If you completed more than one Schedule A (Form 8936), Part IV, and you need to report an amount from more than one Schedule A (Form 8936), Part IV, enter the total of those amounts on line 1c. Line 1d. Recapture of net EPE. Enter any amount of net elective payment election (EPE) recapture from Form 4255, line 2a, column (l). Line 1e. Excessive payments (EPs) on gross EPE from Form 4255. If you reported an amount on Form 4255, column (n)(1), on line 1a, 1c, 1d, and/or 2a, check the applicable box and enter the amount on line 1e. If you checked more than one box, enter the total amount on line 1e. Line 1f. 20% EP from Form 4255. If you reported an amount on Form 4255, column (n)(3), line 1a, 1c, 1d, and/or 2a, check the applicable box and enter the amount on line 1f. If you checked more than one box, enter the total on line 1f. Line 1y. Other additions to tax. Enter the following additions to tax. 1. Recapture of the alternative fuel vehicle refueling property credit (see Form 8911). Identify as “ARPCR.” 2. Any EPE related to the credit applied against tax from Form 8933 reported on Form 4255, line 2a, column (k). Identify as “EPE8933.” 3. Recapture of any non-EPE credit from Form 8933 reported on Form 4255, line 2a, column (j). Also, any section 6418(g)(3) amounts attributable to recapture from Form 8933 reported on Form 4255, line 2a, column (m)(3). Identify as “NEPE8933.” 4. Any amount that was reported on Form 4255, column (n)(2), line 1a, 1c, 1d, and/or 2a. Identify as “EPGEPE.” 5. Any section 6418(g)(2) excessive credit transfer amount reported on Form 4255, column (m)(1) and (m)(2). Identify as “6418(g)(2).”
+111
+
+
+===== i1040gi (2025; printed date 2026-02-25) page 112 of 126, in reading order =====
+For more information about
+elective pay and credit transfer-
+TIP
+ability, go to IRS.gov/Credits-Deductions/Elective-Pay-and- Transferability-Frequently-Asked- Questions-Transferability.
+Line 2
+Alternative Minimum Tax (AMT)
+The AMT exemption amount is increased to $88,100 ($137,000 if married filing jointly or qualifying surviving spouse; $68,500 if married filing separately). The income levels at which the AMT exemption begins to phase out has increased to $626,350 ($1,252,700 if married filing jointly or qualifying surviving spouse). See the Instructions for Form 6251 to see if you must file the form and then use Form 6251 to figure the amount, if any, of your AMT. Enter the amount from Form 6251, line 11, on line 2. For help with the alternative minimum tax, go to IRS.gov/AMT.
+Line 4
+Self-employment Tax
+On line 4, enter the amount of the tax due on net earning from self-employment from Schedule SE, line 12. If you filed Form 4361, received IRS approval, and had no other income subject to self-employment tax, check box 1 on line 4. If you filed Form 4029 and received IRS approval, check box 2 on line 4. See Pub. 517 for details. If you are a U.S. citizen or resident alien living outside the United States and your self-employment income is exempt from self-employment tax, you should get a statement from the appropriate agency of the foreign country verifying that your self-employment income is subject to social security in that country. Attach a copy of the statement, check box 3, and enter “EAS” on the entry space next to box 3. If you have income from a business (including farming) and the income is community income, but you aren’t the spouse who carried on the business and you had no other income subject to self-employment tax, check box 3 and
+enter “ECI” on the entry space next to box 3. If you received fees for services performed as a notary public and you had no other income subject to self-employment tax, check box 3 and enter “EN” on the entry space next to box 3. If you did have other earnings of $400 or more subject to self-employment tax, check box 3 and enter “EN” and the amount of your net profit as a notary public from Schedule C on the entry space next to box 3. For more information, see the Instructions for Schedule SE.
+Line 5
+Unreported Social Security and Medicare Tax From Form 4137
+Enter the total of any taxes from Form 4137. If you received tips of $20 or more in any month and you didn’t report the full amount to your employer, you must pay the social security and Medicare or railroad retirement (RRTA) tax on the unreported tips. Don’t include the value of any noncash tips, such as tickets or passes. You don’t pay social security and Medicare taxes or RRTA tax on these noncash tips. To figure the social security and Medicare tax, use Form 4137. If you owe RRTA tax, contact your employer. Your employer will figure and collect the RRTA tax.
+You may be charged a penalty equal to 50% of the social security and Medicare or RRTA tax due on tips you received but didn’t report to your employer.
+!
+CAUTION
+Line 6
+Uncollected Social Security and Medicare Tax From Form 8919
+Enter the total of any taxes from Form 8919. If you are an employee who received wages from an employer who didn’t withhold social security and Medicare tax from your wages, use Form 8919 to figure your share of the unreported tax. Include on line 6 the amount from line 13 of Form 8919. Include the
+amount from line 6 of Form 8919 on Form 1040 or 1040-SR, line 1g.
+Line 8
+Additional Tax on IRAs, Other Qualified Retirement Plans, etc.
+If any of the following apply, see Form 5329 and its instructions to find out if you owe this tax and if you must file Form 5329. Also see Form 5329 and its instructions for definitions of the terms used here. 1. You received an early distribution from (a) an IRA or other qualified retirement plan, (b) an annuity, or (c) a modified endowment contract entered into after June 20, 1988, and the total distribution wasn’t rolled over. 2. Excess contributions were made to your IRA, Coverdell education savings account (ESA), Archer MSA, health savings account (HSA), or ABLE account. 3. You received a taxable distribution from a Coverdell ESA, qualified tuition program, or ABLE account. 4. You didn’t take the minimum required distribution from your IRA or other qualified retirement plan by April 1 of the year following the year you reached age 73.
+Exception. If only item (1) applies and distribution code 1 is correctly shown in box 7 of all your Forms 1099-R, you don’t have to file Form 5329. Instead, multiply the taxable amount of the distribution by 10% (0.10) and enter the result on line 8. The taxable amount of the distribution is the part of the distribution you reported on Form 1040, 1040-SR, or 1040-NR, line 4b or 5b, or on Form 4972. Also check the box on line 8 to indicate that you don’t have to file Form 5329. But you must file Form 5329 if distribution code 1 is incorrectly shown in box 7 of Form 1099-R or you qualify for an exception, such as the exceptions for qualified medical expenses, qualified higher education expenses, qualified first-time homebuyer distributions, or a qualified reservist distribution.
+112
+
+
+===== i1040gi (2025; printed date 2026-02-25) page 113 of 126, in reading order =====
+Line 9
+Household Employment Taxes
+Enter the household employment taxes you owe for having a household employee. If any of the following apply, see Schedule H and its instructions to find out if you owe these taxes. 1. You paid any one household employee (defined below) cash wages of $2,800 or more in 2025. Cash wages include wages paid by check, money order, etc. But don’t count amounts paid to an employee who was under age 18 at any time in 2025 and was a student. 2. You withheld federal income tax during 2025 at the request of any household employee. 3. You paid total cash wages of $1,000 or more in any calendar quarter of 2024 or 2025 to household employees.
+Any person who does household work is a household employee if you can control what will be done and how it will be done. Household work includes work done in or around your home by babysitters, nannies, health aides, housekeepers, yard workers, and similar domestic workers.
+Line 10
+Reserved for Future Use
+Line 10 has been reserved for future use.
+Line 11
+Additional Medicare Tax
+See Form 8959 and its instructions if the total of your 2025 wages and any self-employment income was more than: • $125,000 if married filing separately; • $250,000 if married filing jointly; or • $200,000 if single, head of household, or qualifying surviving spouse. Also see Form 8959 if you had railroad retirement (RRTA) compensation that was more than the amount just listed that applies to you. If you are married filing jointly and either you or your spouse had wages or RRTA compensation of more than $200,000, your employer may have withheld Additional Medicare Tax even
+if you don’t owe the tax. In that case, you may be able to get a refund of the tax withheld. See the Instructions for Form 8959 to find out how to report the withheld tax on Form 8959.
+Line 12
+Net Investment Income Tax
+See Form 8960 and its instructions if the amount on Form 1040, 1040-SR, or 1040-NR, line 11b, is more than: • $125,000 if married filing separately, • $250,000 if married filing jointly or qualifying surviving spouse, or • $200,000 if single or head of household. If you file Form 2555, see Form 8960 and its instructions if the amount on Form 1040, 1040-SR, or 1040-NR, line 11b, is more than: • $0 if married filing separately, • $120,000 if married filing jointly or qualifying surviving spouse, or • $70,000 if single or head of household.
+Line 13
+Uncollected social security and Medicare or RRTA tax on tips or group-term life insurance. This tax should be shown in box 12 of Form W-2 with codes A and B or M and N.
+Line 14
+Interest on Tax Due on Installment Income From the Sale of Certain Residential Lots and Timeshares
+Enter interest on tax due on installment income from the sale of certain residential lots and timeshares under section 453(l)(3).
+Line 15
+Interest on the Deferred Tax on Gain From Certain Installment Sales With a Sales Price Over $150,000
+Enter interest on the deferred tax on gain from certain installment sales with a sales price over $150,000 under section 453A(c).
+Line 16
+Recapture of Low-Income Housing Credit
+Enter the amount from Form 8611, line 14.
+Lines 17a Through 17z
+Other Additional Taxes
+Line 17a. Recapture of the following credits. 1. Amounts from Form 4255, column (j), lines 1b, 1j, 1l, and 1m. Identify as “3468.” 2. Non-EPE recapture applied against tax from Form 3468, Part IV, reported on Form 4255, line 1d, column (j). Identify as “NEPE3468.” 3. New markets credit (see Form 8874). Identify as “NMCR.” 4. Credit for employer-provided childcare facilities (see Form 8882). Identify as “ECCFR.” 5. Any section 6418(g)(3) amounts attributable to recapture from Form 4255, column (m)(3). Identify as “6418(g)(3).”
+Line 17b. If you sold your home in 2025 and it was financed (in whole or in part) from the proceeds of any tax-exempt qualified mortgage bond or you claimed the mortgage interest credit, you may owe a recapture tax on the mortgage subsidy. See Form 8828.
+Line 17c. Enter any additional tax on health savings account (HSA) distributions you received from Form 8889, line 17b. See Form 8889, Part II. Line 17d. Enter any additional tax for failure to remain an eligible individual during the testing period from Form 8889, line 21. See Form 8889, Part III.
+Line 17e. Enter any additional tax on Archer MSA distributions from Form 8853, line 9b. See Form 8853. Line 17f. Enter any additional tax on Medicare Advantage MSA distributions from Form 8853, line 13b. See Form 8853. Line 17g. Enter any additional tax on recapture of a charitable contribution deduction relating to a fractional interest in
+113
+
+
+===== i1040gi (2025; printed date 2026-02-25) page 114 of 126, as laid out =====
+tangible personal property. See Pub. 526                      Line 17l. Enter any tax on accumula-                              2. Form 8933/Form 4255, line 2a,
+for more information.                                         tion distribution of trusts. See Form                          columns (o)(1), (o)(2), (p)(1), and/or (p)
+Line 17h. Enter any additional tax on                         4970 for more information.                                     (2). If you entered an amount in more
+income you received from a nonquali-                                                                                         than one column, enter the total on
+                                                              Line 17m. Enter any excise tax on in-
+fied deferred compensation plan that                                                                                         line 17z. Identify as “PWA8933.”
+                                                              sider stock compensation from an expa-
+fails to meet the requirements of section                     triated corporation. See section 4985.                            3. Any amount from Form 4255,
+409A. This income should be shown in                                                                                         columns (o)(1), (o)(2), (p)(1), and/or (p)
+                                                              Line 17n. Enter any look-back interest
+box 12 of Form W-2 with code Z, or in                                                                                        (2) not reported elsewhere. If you en-
+                                                              under section 167(g) or 460(b). See
+box 15 of Form 1099-MISC. The tax is                                                                                         tered an amount in more than one col-
+                                                              Form 8697 or 8866 for more informa-
+20% of the amount required to be inclu-                                                                                      umn, enter the total on line 17z. Identify
+                                                              tion.
+ded in income plus an interest amount                                                                                        as “NPWA.”
+determined under section 409A(a)(1)(B)                        Line 17o. Enter any tax on non-effec-
+(ii). See section 409A(a)(1)(B) for de-                       tively connected income for any part of                           • Form 8978 adjustment. Complete
+                                                              the year you were a nonresident alien.                         the Negative Form 8978 Adjustment
+tails.
+                                                              See the Instructions for Form 1040-NR                          Worksheet—Schedule 2 (Line 17z) if
+Line 17i. Enter any additional tax on                                                                                        you are filing Form 8978 and completed
+                                                              for more information.
+compensation you received from a non-                                                                                        the worksheet in the Schedule 3, line 6l,
+qualified deferred compensation plan                          Line 17p. Enter any interest amount
+                                                                                                                             instructions and the amount on line 3 of
+described in section 457A if the com-                         from Form 8621, line 16f, relating to
+                                                                                                                             that worksheet is negative.
+pensation would have been includible in                       distributions from, and dispositions of,
+your income in an earlier year except                         stock of a section 1291 fund.                                            If you file Form 8621, don’t en-
+that the amount wasn’t determinable un-                       Line 17q. Enter any interest amount                                !     ter the amount from line 9c on
+                                                                                                                             CAUTION line 17z. Instead, see the In-
+til 2025. The tax is 20% of the amount                        from Form 8621, line 24.
+required to be included in income plus                                                                                       structions for Form 8621 for how to re-
+                                                              Line 17z. Use line 17z to report any                           port this amount.
+an interest amount determined under                           taxes not reported elsewhere on your re-
+section 457A(c)(2). See section 457A                          turn or other schedules. List the type and
+for details.                                                  amount of tax.                                                 Line 19
+Line 17j. Enter any section 72(m)(5)                              Other taxes to be listed include the                       Recapture of Net EPE From Form
+excess benefits tax. See Pub. 560 for                         following.                                                     4255
+more information.                                                 • The prevailing wage and appren-
+                                                              ticeship penalties (PWA) from Form                             Enter the recapture amount of the net
+Line 17k. If you received an excess                                                                                          EPE claimed on Form 4255, line 1d,
+parachute payment (EPP), you must pay                         4255 for the following:
+                                                                                                                             column (l), related to the credit from
+a 20% tax on it. This tax should be                               1. Form 7210/Form 4255, line 1c,                           Form 3468, Part IV.
+shown in box 12 of Form W-2 with code                         columns (o)(1), (o)(2), (p)(1), and/or (p)
+K. If you received a Form 1099-NEC,                           (2). If you entered an amount in more
+the tax is 20% of the EPP shown in                            than one column, enter the total on
+box 3. Enter this amount on line 17k.                         line 17z. Identify as “PWA7210.”
+
+ Negative Form 8978 Adjustment Worksheet—Schedule 2 (Line 17z)
+ Complete this worksheet if you completed line 3 on the Negative Form 8978 Adjustment Worksheet in the Schedule 3,
+ line 6l, instructions.
+ 1. Enter the sum of any chapter 1 taxes* (other than your negative Form 8978 adjustment) reported in Part II of
+     Schedule 2 . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .   1.
+ 2. Enter as a positive number the negative amount from line 3 of the Negative Form 8978 Adjustment Worksheet in
+     the Schedule 3, line 6l, instructions . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .          2.
+ 3. Is the amount on line 1 more than the amount on line 2?
+          Yes.      List the type (Form 8978 ADJ) and the amount from line 2 as a negative number (in parentheses) on line 17z.
+      No.      List the type (Form 8978 ADJ) and the amount from line 1 as a negative number (in parentheses) on line 17z.
+ Combine this amount with any other amounts reported on line 17z to complete the line 17z entry space.
+ * Chapter 1 taxes include taxes from sections 1 through 1400Z-2 of the Code, as well as certain amounts the Code treats as chapter 1 taxes. Generally,
+ this does not include amounts reported on Schedule 2, lines 4, 7, 9, 11–13, 17k–17m, or 17z (other than chapter 1 taxes).
+
+
+
+
+114
+
+
+===== i1040gi (2025; printed date 2026-02-25) page 117 of 126, in reading order =====
+your spouse, or a dependent enrolled in health insurance through the Marketplace. Eligible individuals may have advance payments of the premium tax credit made on their behalf directly to the insurance company. You (or whoever enrolled you) should have received Form 1095-A from the Marketplace with information about your coverage and any advance credit payments. Complete Form 8962 to determine the amount of your premium tax credit, if any. If the premium tax credit you can claim exceeds your advance credit payments, your net premium tax credit will be shown on Form 8962, line 26. Enter that amount, if any, on line 9. For more information, see the Instructions for Form 8962.
+Line 10
+Amount Paid With Request for Extension To File
+If you got an automatic extension of time to file Form 1040, 1040-SR, or 1040-NR by filing Form 4868 or by making a payment, enter the amount of the payment or any amount you paid with Form 4868. If you paid a fee when making your payment, don’t include on line 10 the fee you were charged. Also, include any amounts paid with Form 2350.
+Line 11
+Excess Social Security and Tier 1 RRTA Tax Withheld
+If you, or your spouse if filing a joint return, had more than one employer for 2025 and total wages of more than $176,100, too much social security or
+tier 1 railroad retirement (RRTA) tax may have been withheld. You can take a credit on this line for the amount withheld in excess of $10,918.20. But if any one employer withheld more than $10,918.20, you can’t claim the excess on your return. The employer should adjust the tax for you. If the employer doesn’t adjust the overcollection, you can file a claim for refund using Form 843. Figure this amount separately for you and your spouse. You can’t claim a refund for excess tier 2 RRTA tax on Form 1040, 1040-SR, or 1040-NR. Instead, use Form 843.
+Line 12
+Credit for Federal Tax on Fuels
+Enter any credit for federal excise taxes paid on fuels that are ultimately used for a nontaxable purpose (for example, an off-highway business use). Attach Form 4136.
+Lines 13a Through 13z Other Payments or Refundable Credits
+Line 13b
+If you are claiming a credit for repayment of amounts you included in your income in an earlier year because it appeared you had a right to the income, enter the amount on line 13b. See Pub. 525 for details about this credit.
+Line 13c
+Enter any net elective payment election amount from Form 3800, Part III, line 6, column (j).
+Line 13d
+If you elected to pay your net 965 tax liability in installments, report the deferred amount on line 13d. Enter the amount of net 965 tax liability remaining to be paid in future years.
+Line 13z
+Other refundable credits. Use line 13z to report the credit under section 960(c) with respect to an excess limitation account. If an increase in the limitation under section 960(c) is more than your U.S. income tax reported on Form 1116, Part III, line 20, the amount of the excess is deemed an overpayment of tax and can be claimed on line 13z as a refundable credit. See section 960(c)(5). Enter “960(c)” and the amount of the credit. See section 960(c) for more information about the circumstances under which an excess in limitation arises. Also, see the instructions for Form 1116, Part III, line 22, for your increase in limitation. Also use line 13z to report the amount of U.S. tax allocable to the U.S. Virgin Islands. Enter “Form 8689” and the amount paid. If you made the election to defer net income tax attributable to the gain on the sale or exchange of qualified farmland property, use Form 1062 to figure the amount of your applicable net tax liability. On line 13z, enter 75% of your applicable net tax liability from Form 1062, line 14. Identify as “1062NL.”
+117
+
+
+===== f1040s2 (2025; created 2025-05-08) page 1 of 2, as laid out =====
+SCHEDULE 2                                                                                                                                          OMB No. 1545-0074
+                                                               Additional Taxes
+(Form 1040)
+Department of the Treasury
+                                                Attach to Form 1040, 1040-SR, or 1040-NR.                                                            2025
+                                                                                                                                                    Attachment
+Internal Revenue Service           Go to www.irs.gov/Form1040 for instructions and the latest information.                                          Sequence No. 02
+Name(s) shown on Form 1040, 1040-SR, or 1040-NR                                                                                       Your social security number
+
+
+  Part I       Tax
+  1     Additions to tax:
+
+    a   Excess advance premium tax credit repayment. Attach Form 8962 .                          .   .   .       1a
+
+    b Repayment of new clean vehicle credit(s) transferred to a registered dealer
+      from Schedule A (Form 8936), Part II. Attach Form 8936 and Schedule A (Form
+      8936) . . . . . . . . . . . . . . . . . . . . . . . .                                                      1b
+
+    c   Repayment of previously owned clean vehicle credit(s) transferred to a
+        registered dealer from Schedule A (Form 8936), Part IV. Attach Form 8936 and
+        Schedule A (Form 8936) . . . . . . . . . . . . . . . . . .                                               1c
+
+    d Recapture of net EPE from Form 4255, line 2a, column (l) .                   .   .   .    .    .   .       1d
+
+    e   Excessive payments (EPs) on gross EPE from Form 4255. Check applicable
+        box and enter amount. See instructions.
+        (i)     Line 1a            (ii)     Line 1c
+        (iii)   Line 1d            (iv)     Line 2a . . . . . . . . . . .                                        1e
+
+    f   20% EP from Form 4255. Check applicable box and enter amount. See
+        instructions.
+        (i)       Line 1a     (ii)   Line 1c
+        (iii)     Line 1d     (iv)   Line 2a . . . . . . . . . . .                                               1f
+
+    y   Other additions to tax (see instructions):                                                               1y
+    z   Add lines 1a through 1y .      .   .   .   .   .   .   .   .   .   .   .   .   .   .    .    .   .   .   .    .   .   .   .    .   .   1z
+
+  2     Alternative minimum tax. Attach Form 6251              .   .   .   .   .   .   .   .    .    .   .   .   .    .   .   .   .    .   .    2
+  3     Add lines 1z and 2. Enter here and on Form 1040, 1040-SR, or 1040-NR, line 17                            .    .   .   .   .    .   .    3
+  Part II      Other Taxes
+  4     Self-employment tax. Attach Schedule SE. Check if any exemption from (see instructions):
+        1      4361        2      4029        3                         . . . . . . . . .                                         .    .   .    4
+
+  5     Social security and Medicare tax on unreported tip income. Attach Form 4137                              5
+  6     Uncollected social security and Medicare tax on wages. Attach Form 8919 .                                6
+
+  7     Total additional social security and Medicare tax. Add lines 5 and 6                     .   .   .   .   .    .   .   .   .    .   .    7
+
+  8     Additional tax on IRAs or other tax-favored accounts. Attach Form 5329 if required.
+        If not required, check here . . . . . . . . . . . . . . . . . . .                                             .   .   .   .    .        8
+
+  9     Household employment taxes. Attach Schedule H                  .   .   .   .   .   .    .    .   .   .   .    .   .   .   .    .   .    9
+
+ 10     Reserved for future use    .   .   .   .   .   .   .   .   .   .   .   .   .   .   .    .    .   .   .   .    .   .   .   .    .   .   10
+
+ 11     Additional Medicare Tax. Attach Form 8959              .   .   .   .   .   .   .   .    .    .   .   .   .    .   .   .   .    .   .   11
+
+ 12     Net investment income tax. Attach Form 8960                .   .   .   .   .   .   .    .    .   .   .   .    .   .   .   .    .   .   12
+
+ 13     Uncollected social security and Medicare or RRTA tax on tips or group-term life insurance from Form
+        W-2, box 12 . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .                                                                13
+
+ 14     Interest on tax due on installment income from the sale of certain residential lots and timeshares .                               .   14
+
+ 15     Interest on the deferred tax on gain from certain installment sales with a sales price over $150,000                               .   15
+ 16     Recapture of low-income housing credit. Attach Form 8611 .                     .   .     .   .   .   .   .    .   .   .   .    .   .   16
+                                                                                                                                               (continued on page 2)
+For Paperwork Reduction Act Notice, see your tax return instructions.                          Cat. No. 71478U                Schedule 2 (Form 1040) 2025 Created 5/8/25
+
+
+===== f1040s2 (2025; created 2025-05-08) page 2 of 2, as laid out =====
+Schedule 2 (Form 1040) 2025                                                                                                                                   Page 2
+  Part II     Other Taxes (continued)
+ 17     Other additional taxes:
+
+    a   Recapture of other credits. List type, form number, and amount:
+                                                                                                            17a
+
+    b Recapture of federal mortgage subsidy. If you sold your home, see instructions                        17b
+
+    c   Additional tax on HSA distributions. Attach Form 8889 .             .   .   .   .   .   .   .       17c
+
+    d Additional tax on an HSA because you didn’t remain an eligible individual.
+      Attach Form 8889 . . . . . . . . . . . . . . . . . . . .                                              17d
+
+    e   Additional tax on Archer MSA distributions. Attach Form 8853                .   .   .   .   .       17e
+
+    f   Additional tax on Medicare Advantage MSA distributions. Attach Form 8853                            17f
+
+    g Recapture of a charitable contribution deduction related to a fractional interest
+      in tangible personal property . . . . . . . . . . . . . . . .                                         17g
+
+    h   Income you received from a nonqualified deferred compensation plan that fails
+        to meet the requirements of section 409A . . . . . . . . . . . .                                    17h
+
+    i   Compensation you received from a nonqualified deferred compensation plan
+        described in section 457A . . . . . . . . . . . . . . . . .                                         17i
+
+    j   Section 72(m)(5) excess benefits tax .      .   .   .   .   .   .   .   .   .   .   .   .   .       17j
+
+    k   Golden parachute payments       .   .   .   .   .   .   .   .   .   .   .   .   .   .   .   .       17k
+
+    l   Tax on accumulation distribution of trusts .        .   .   .   .   .   .   .   .   .   .   .       17l
+
+    m Excise tax on insider stock compensation from an expatriated corporation                      .       17m
+
+    n   Look-back interest under section 167(g) or 460(b) from Form 8697 or 8866 .                          17n
+
+    o Tax on non-effectively connected income for any part of the year you were a
+      nonresident alien from Form 1040-NR . . . . . . . . . . . . .                                         17o
+
+    p Any interest from Form 8621, line 16f, relating to distributions from, and
+      dispositions of, stock of a section 1291 fund . . . . . . . . . . .                                   17p
+
+    q Any interest from Form 8621, line 24 .        .   .   .   .   .   .   .   .   .   .   .   .   .       17q
+
+    z   Any other taxes. List type and amount:
+
+                                                                                                            17z
+ 18     Total additional taxes. Add lines 17a through 17z .         .   .   .   .   .   .   .   .   .   .   .     .   .   .   .   .   .     18
+
+ 19     Recapture of net EPE from Form 4255, line 1d, column (l) .              .   .   .   .   .   .   .   .     .   .   .   .   .   .     19
+ 20     Section 965 net tax liability installment from Form 965-A           .   .   .   .   .   .   .       20
+
+ 21     Add lines 4, 7 through 16, 18, and 19. These are your total other taxes. Enter here and on Form 1040
+        or 1040-SR, line 23; or Form 1040-NR, line 23b . . . . . . . . . . . . . . . . . .                                                  21
+                                                                                                                                          Schedule 2 (Form 1040) 2025
+
+
+===== i1040sca (2025; printed date 2025-12-08) page 6 of 18, in reading order =====
+one locality in the same state during 2025 and each locality didn't have the same local general sales tax rate. To figure the amount to enter on line 3 of the worksheet for each locality in which you lived (except a locality for which you used the 2025 Optional Local Sales Tax Tables to figure your local general sales tax deduction), multiply the local general sales tax rate by a fraction. The numerator of the fraction is the number of days you lived in the locality during 2025 and the denominator is the total number of days in the year (365).
+Example. You lived in Locality 1 from January 1 through August 31, 2025 (243 days), and in Locality 2 from September 1 through December 31, 2025 (122 days). The local general sales tax rate for Locality 1 is 1%. The rate for Locality 2 is 1.75%. You would enter “0.666” on line 3 for the Locality 1 worksheet and “0.585” for the Locality 2 worksheet, figured as follows.
+Locality 1: Locality 2:
+1.00 x 243/365 = 1.75 x 122/365 =
+0.666 0.585
+Line 6. If you lived in more than one locality in the same state during 2025, you should have completed line 1 only on the first worksheet for that state and separate worksheets for lines 2 through 6 for any other locality within that state in which you lived during 2025. If you checked the “Yes” box on line 6 of any of those worksheets, multiply line 5 of that worksheet by the amount that you entered on line 1 for that state on the first worksheet.
+Line 7. Enter on line 7 any state and local general sales taxes paid on the following specified items. If you are completing more than one worksheet, include the total for line 7 on only one of the worksheets. 1. A motor vehicle (including a car, motorcycle, motor home, recreational vehicle, sport utility vehicle, truck, van, and off-road vehicle). Also include any state and local general sales taxes paid for a leased motor vehicle. If the state sales tax rate on these items is higher than the general sales tax rate, only include the amount of tax you would have paid at the general sales tax rate. 2. An aircraft or boat but only if the tax rate was the same as the general sales tax rate. 3. A home (including a mobile home or prefabricated home) or substantial addition to or major renovation of a home, but only if the tax rate was the same as the general sales tax rate and any of the following applies. a. Your state or locality imposes a general sales tax directly on the sale of a home or on the cost of a substantial addition or major renovation. b. You purchased the materials to build a home or substantial addition or to perform a major renovation and paid the sales tax directly. c. Under your state law, your contractor is considered your agent in the construction of the home or substantial addition or the performance of a major renovation. The contract must state that the contractor is authorized to act in your name and must follow your directions on construction decisions. In this case, you will be considered to have purchased any items subject to a sales tax and to have paid the sales tax directly.
+Don't include sales taxes paid on items used in your trade or business. If you received a refund of state or local general sales taxes in 2025, see Refund of general sales taxes, earlier.
+Line 5b
+State and Local Real Estate Taxes
+Enter on line 5b the state and local taxes you paid on real estate you own that wasn't used for business, but only if the taxes are assessed uniformly at a like rate on all real property throughout the community, and the proceeds are used for general community or governmental purposes. Pub. 530 explains the deductions homeowners can take.
+Don't include the following amounts on line 5b.
+• Foreign taxes you paid on real estate. • Itemized charges for services to specific property or persons
+(for example, a $20 monthly charge per house for trash collection, a $5 charge for every 1,000 gallons of water consumed, or a flat charge for mowing a lawn that had grown higher than permitted under a local ordinance). • Charges for improvements that tend to increase the value of your property (for example, an assessment to build a new sidewalk). The cost of a property improvement is added to the basis of the property. However, a charge is deductible if it is used only to maintain an existing public facility in service (for example, a charge to repair an existing sidewalk and any interest included in that charge).
+If your mortgage payments include your real estate taxes, you can include only the amount the mortgage company actually paid to the taxing authority in 2025.
+If you sold your home in 2025, any real estate tax charged to the buyer should be shown on your settlement statement and in box 6 of any Form 1099-S you received. This amount is considered a refund of real estate taxes. See Refunds and rebates, later. Any real estate taxes you paid at closing should be shown on your settlement statement.
+You must look at your real estate tax bill to decide if any nondeductible itemized charges, such as those listed earlier, are included in the bill. If your taxing authority (or lender) doesn't furnish you a copy of your real estate tax bill, ask for it.
+!
+CAUTION
+Prepayment of next year's property taxes. Only taxes paid in 2025 and assessed prior to 2026 can be deducted for 2025. State or local law determines whether and when a property tax is assessed, which is generally when the taxpayer becomes liable for the property tax imposed.
+Refunds and rebates. If you received a refund or rebate in 2025 of real estate taxes you paid in 2025, reduce your deduction by the amount of the refund or rebate. If you received a refund or rebate in 2025 of real estate taxes you paid in an earlier year, don't reduce your deduction by this amount. Instead, you must include the refund or rebate in income on Schedule 1 (Form 1040), line 8z, if you deducted the real estate taxes in the earlier year and the deduction reduced your tax. See Recoveries in Pub. 525 for details on how to figure the amount to include in income.
+Line 5c
+State and Local Personal Property Taxes
+Enter on line 5c the state and local personal property taxes you paid, but only if the taxes were based on value alone and were imposed on a yearly basis.
+Example. You paid a yearly fee for the registration of your car. Part of the fee was based on the car's value and part was based on its weight. You can deduct only the part of the fee that was based on the car's value.
+6
+
+
+===== i1040sca (2025; printed date 2025-12-08) page 8 of 18, in reading order =====
+In general, if you paid interest in 2025 that applies to any period after 2025, you can deduct only amounts that apply for 2025.
+Use Schedule A to deduct qualified home mortgage interest and investment interest.
+Line 8
+Home Mortgage Interest
+A home mortgage is any loan that is secured by your main home or second home, regardless of how the loan is labeled. It includes first and second mortgages, home equity loans, and refinanced mortgages.
+A home can be a house, condominium, cooperative, mobile home, boat, or similar property. It must provide basic living accommodations including sleeping space, toilet, and cooking facilities.
+A surviving spouse may deduct mortgage interest they pay after the decedent’s death. To deduct mortgage interest paid by a decedent, see Form 1041 and Form 706 and their instructions.
+Check the box on line 8 if you had one or more home mortgages in 2025 with an outstanding balance and you didn't use all of your home mortgage proceeds from those loans to buy, build, or substantially improve your home. Interest paid on home mortgage proceeds used for other purposes isn’t deductible on lines 8a or 8b.
+See Limits on home mortgage interest, later, for more information about what interest you can include on lines 8a and 8b.
+If you used any home mortgage proceeds for a business
+or investment purpose, interest you paid that is allocable
+TIP
+to those proceeds may still be deductible as a business or investment expense elsewhere on your return.
+Limits on home mortgage interest. Your deduction for home mortgage interest is subject to a number of limits. If one or more of the following limits applies, see Pub. 936 to figure your deduction. Limit for loan proceeds not used to buy, build, or substantially improve your home. You can only deduct home mortgage interest to the extent that the loan proceeds from your home mortgage are used to buy, build, or substantially improve the home securing the loan ("qualifying debt"). Make sure to check the box on line 8 if you had one or more home mortgages in 2025 with an outstanding balance and you didn't use all of the loan proceeds to buy, build, or substantially improve the home. The only exception to this limit is for loans taken out on or before October 13, 1987; the loan proceeds for these loans are treated as having been used to buy, build, or substantially improve the home. See Pub. 936 for more information about loans taken out on or before October 13, 1987. See Pub. 936 to figure your deduction if you must check the box on line 8. Limit on loans taken out on or before December 15, 2017. For qualifying debt taken out on or before December 15, 2017, you can only deduct home mortgage interest on up to $1,000,000 ($500,000 if you are married filing separately) of that debt. The only exception is for loans taken out on or before October 13, 1987; see Pub. 936 for more information about loans taken out on or before October 13, 1987. See Pub. 936 to figure your deduction if you have loans taken out on or before December 15, 2017, that exceed $1,000,000 ($500,000 if you are married filing separately). Limit on loans taken out after December 15, 2017. For qualifying debt taken out after December 15, 2017, you can only
+deduct home mortgage interest on up to $750,000 ($375,000 if you are married filing separately) of that debt. If you also have qualifying debt subject to the $1,000,000 limitation discussed under Limit on loans taken out on or before December 15, 2017, earlier, the $750,000 limit for debt taken out after December 15, 2017, is reduced by the amount of your qualifying debt subject to the $1,000,000 limit. An exception exists for certain loans taken out after December 15, 2017, but before April 1, 2018. If the exception applies, your loan may be treated in the same manner as a loan taken out on or before December 15, 2017; see Pub. 936 for more information about this exception. See Pub. 936 to figure your deduction if you have loans taken out after October 13, 1987, that exceed $750,000 ($375,000 if you are married filing separately). Limit when loans exceed the fair market value of the home. If the total amount of all mortgages is more than the fair market value of the home, see Pub. 936 to figure your deduction.
+Line 8a
+Enter on line 8a mortgage interest and points reported to you on Form 1098 unless one or more of the limits on home mortgage interest apply to you. For more information about these limits, see Limits on home mortgage interest, earlier.
+Home mortgage interest limited. If your home mortgage interest deduction is limited, see Pub. 936 to figure the amount of mortgage interest and points reported to you on Form 1098 that are deductible. Only enter on line 8a the deductible mortgage interest and points that were reported to you on Form 1098.
+Refund of overpaid interest. If your Form 1098 shows any refund of overpaid interest, don't reduce your deduction by the refund. Instead, see the instructions for Schedule 1 (Form 1040), line 8z.
+More than one borrower. If you and at least one other person (other than your spouse if you file a joint return) were liable for and paid interest on a mortgage that was your home, you can only deduct your share of the interest. Shared interest reported on your Form 1098. If the shared interest was reported on the Form 1098 you received, deduct only your share of the interest on line 8a. Let each of the other borrowers know what their share is. Shared interest reported on someone else's Form 1098. If the shared interest was reported on the other person's Form 1098, report your share of the interest on line 8b (as explained in Line 8b, later).
+Form 1098 doesn’t show all interest paid. If you paid more interest to the recipient than is shown on Form 1098, include the larger deductible amount on line 8a and explain the difference. If you are filing a paper return, explain the difference by attaching a statement to your paper return and printing “See attached” to the right of line 8a.
+If you are claiming the mortgage interest credit (for holders of qualified mortgage credit certificates issued by state or local governmental units or agencies), subtract the amount shown on Form 8396, line 3, from the total deductible interest you paid on your home mortgage. Enter the result on line 8a.
+!
+CAUTION
+Line 8b
+If you paid home mortgage interest to a recipient who didn’t provide you a Form 1098, report your deductible mortgage interest on line 8b. Your deductible mortgage interest may be less than what you paid if one or more of the limits on home mortgage interest apply to you. For more information about these limits, see Limits on home mortgage interest, earlier.
+8
+
+
+===== f1040s1 (2025; created 2025-07-25) page 1 of 2, as laid out =====
+SCHEDULE 1                                                                                                                    OMB No. 1545-0074
+                                Additional Income and Adjustments to Income
+(Form 1040)
+Department of the Treasury
+                                               Attach to Form 1040, 1040-SR, or 1040-NR.                                       2025
+                                                                                                                              Attachment
+Internal Revenue Service          Go to www.irs.gov/Form1040 for instructions and the latest information.                     Sequence No. 01
+Name(s) shown on Form 1040, 1040-SR, or 1040-NR                                                             Your social security number
+
+
+For 2025, enter the amount reported to you on Form(s) 1099-K that was included in error or for personal items
+sold at a loss . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .
+Note: The remaining amounts reported to you on Form(s) 1099-K should be reported elsewhere on your return depending on the
+nature of the transaction. See www.irs.gov/1099k.
+  Part I       Additional Income
+  1   Taxable refunds, credits, or offsets of state and local income taxes . . . . . . . . . .               .   .        1
+  2a  Alimony received . . . . . . . . . . . . . . . . . . . . . . . . . .                                   .   .       2a
+    b Date of original divorce or separation agreement (see instructions):
+  3   Business income or (loss). Attach Schedule C . . . . . . . . . . . . . . . . .                         . .         3
+  4   Other gains or (losses). Check if any from Form(s):       4797          4684     . . . . . . .         . .         4
+  5   Rental real estate, royalties, partnerships, S corporations, trusts, etc. Attach Schedule E . . .      .  .        5
+  6   Farm income or (loss). Attach Schedule F . . . . . . . . . . . . . . . . . .                           . .         6
+  7   Unemployment compensation. If you repaid a 2025 overpayment (see instructions), check here              and
+      enter amount repaid:                          . . . . . . . . . . . . . . . . . .                      . .         7
+  8   Other income:
+    a Net operating loss . . . . . . . . . . . . . . . . . . . .                           8a (                      )
+    b Gambling . . . . . . . . . . . . . . . . . . . . . . .                               8b
+    c Cancellation of debt . . . . . . . . . . . . . . . . . . .                           8c
+    d Foreign earned income exclusion from Form 2555 . . . . . . . . .                     8d (                      )
+    e Income from Form 8853 . . . . . . . . . . . . . . . . . .                            8e
+    f Income from Form 8889 . . . . . . . . . . . . . . . . . .                             8f
+    g Alaska Permanent Fund dividends         . . . . . . . . . . . . . .                  8g
+    h Jury duty pay . . . . . . . . . . . . . . . . . . . . .                              8h
+    i Prizes and awards . . . . . . . . . . . . . . . . . . . .                             8i
+    j Activity not engaged in for profit income     . . . . . . . . . . . .                 8j
+    k Stock options . . . . . . . . . . . . . . . . . . . . .                              8k
+    l Income from the rental of personal property if you engaged in the rental for
+      profit but were not in the business of renting such property . . . . . .              8l
+    m Olympic and Paralympic medals and USOC prize money (see instructions) .              8m
+    n Section 951(a) inclusion (see instructions) . . . . . . . . . . . .                  8n
+    o Section 951A(a) inclusion (see instructions) . . . . . . . . . . . .                 8o
+    p Section 461(l) excess business loss adjustment . . . . . . . . . .                   8p
+    q Taxable distributions from an ABLE account (see instructions) . . . . .              8q
+    r Scholarship and fellowship grants not reported on Form W-2 . . . . . .                8r
+    s Nontaxable amount of Medicaid waiver payments included on Form 1040, line
+      1a or 1d . . . . . . . . . . . . . . . . . . . . . . .                               8s (                      )
+    t Pension or annuity from a nonqualifed deferred compensation plan or a
+      nongovernmental section 457 plan . . . . . . . . . . . . . .                          8t
+    u Wages earned while incarcerated . . . . . . . . . . . . . . .                        8u
+    v Digital assets received as ordinary income not reported elsewhere. See
+      instructions . . . . . . . . . . . . . . . . . . . . . .                             8v
+    z Other income. List type and amount:
+
+                                                                                    8z
+  9     Total other income. Add lines 8a through 8z . . . . . . . . . . . . . . . . . . .                                9
+ 10     Combine lines 1 through 7 and 9. This is your additional income. Enter here and on Form 1040,
+        1040-SR, or 1040-NR, line 8 . . . . . . . . . . . . . . . . . . . . . . . .                                      10
+For Paperwork Reduction Act Notice, see your tax return instructions.        Cat. No. 71479F         Schedule 1 (Form 1040) 2025 Created 7/25/25
+
+
+===== f1040s1 (2025; created 2025-07-25) page 2 of 2, as laid out =====
+Schedule 1 (Form 1040) 2025                                                                                                            Page 2
+  Part II     Adjustments to Income
+ 11     Educator expenses       . . . . . . . . . . . . . . . . . . . . . . . . . . .                                11
+ 12     Certain business expenses of reservists, performing artists, and fee-basis government officials. Attach
+        Form 2106 . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .                                        12
+ 13     Health savings account deduction. Attach Form 8889 . . . . . . . . . . . . . . . .                           13
+ 14     Moving expenses for members of the Armed Forces. Attach Form 3903. If claiming only storage fees
+        (see instructions), check here      . . . . . . . . . . . . . . . . . . . . . . .                            14
+ 15     Deductible part of self-employment tax. Attach Schedule SE . . . . . . . . . . . . . .                       15
+ 16     Self-employed SEP, SIMPLE, and qualified plans . . . . . . . . . . . . . . . . . .                           16
+ 17     Self-employed health insurance deduction . . . . . . . . . . . . . . . . . . . .                             17
+ 18     Penalty on early withdrawal of savings . . . . . . . . . . . . . . . . . . . . .                             18
+ 19a    Alimony paid . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .                                    19a
+    b   Recipient’s SSN      . . . . . . . . . . . . . . . . . . . . . .
+    c   Date of original divorce or separation agreement (see instructions):
+ 20     IRA deduction. If you are married filing separately and lived apart from your spouse for the entire year
+        (see instructions), check here      . . . . . . . . . . . . . . . . . . . . . . .                            20
+ 21     Student loan interest deduction . . . . . . . . . . . . . . . . . . . . . . .                                21
+ 22     Reserved for future use . . . . . . . . . . . . . . . . . . . . . . . . . .                                  22
+ 23     Archer MSA deduction . . . . . . . . . . . . . . . . . . . . . . . . . .                                     23
+ 24     Other adjustments:
+    a   Jury duty pay (see instructions)    . . . . . . . . . . . . . . .                 24a
+    b   Deductible expenses related to income reported on line 8l from the rental of
+        personal property engaged in for profit . . . . . . . . . . . . .                 24b
+    c   Nontaxable amount of the value of Olympic and Paralympic medals and USOC
+        prize money reported on line 8m . . . . . . . . . . . . . . .                     24c
+    d   Reforestation amortization and expenses . . . . . . . . . . . .                   24d
+    e   Repayment of supplemental unemployment benefits under the Trade Act of
+        1974 . . . . . . . . . . . . . . . . . . . . . . . .                              24e
+    f   Contributions to section 501(c)(18)(D) pension plans . . . . . . . . .            24f
+    g   Contributions by certain chaplains to section 403(b) plans . . . . . . .          24g
+    h   Attorney fees and court costs for actions involving certain unlawful
+        discrimination claims (see instructions) . . . . . . . . . . . . .                24h
+    i   Attorney fees and court costs you paid in connection with an award from the
+        IRS for information you provided that helped the IRS detect tax law violations 24i
+    j   Housing deduction from Form 2555 . . . . . . . . . . . . . .                      24j
+    k   Excess deductions of section 67(e) expenses from Schedule K-1 (Form 1041)         24k
+    z   Other adjustments. List type and amount:
+
+                                                                                  24z
+ 25     Total other adjustments. Add lines 24a through 24z . . . . . . . . . . . . . . . . .                         25
+ 26     Add lines 11 through 23 and 25. These are your adjustments to income. Enter here and on Form
+        1040, 1040-SR, or 1040-NR, line 10 . . . . . . . . . . . . . . . . . . . . . .                               26
+                                                                                                                   Schedule 1 (Form 1040) 2025
+
+
+===== f1040sa (2025; created 2025-11-20) page 1 of 1, as laid out =====
+SCHEDULE A                                                       Itemized Deductions                                                                      OMB No. 1545-0074
+(Form 1040)
+Department of the Treasury
+                                                             Attach to Form 1040 or 1040-SR.
+                                          Go to www.irs.gov/ScheduleA for instructions and the latest information.                                         2025
+                                                                                                                                                          Attachment
+Internal Revenue Service       Caution: If you are claiming a net qualified disaster loss on Form 4684, see the instructions for line 16.                 Sequence No. 07
+Name(s) shown on Form 1040 or 1040-SR                                                                                                              Your social security number
+
+
+Medical                     Caution: Do not include expenses reimbursed or paid by others.
+and                      1  Medical and dental expenses (see instructions) . . . . .                                   1
+Dental                   2  Enter amount from Form 1040 or 1040-SR,
+Expenses                    line 11b . . . . . . . . . . .                   2
+                         3  Multiply line 2 by 7.5% (0.075) . . . . . . . . . . .                                      3
+                         4  Subtract line 3 from line 1. If line 3 is more than line 1, enter -0- .                    . .   .     .   .   .   .      4
+Taxes You                5  State and local taxes (SALT).
+Paid                      a State and local income taxes or general sales taxes. You may
+                            include either income taxes or general sales taxes on line 5a,
+                            but not both. If you elect to include general sales taxes instead
+                            of income taxes, check this box         . . . . . . . . .                                  5a
+                          b State and local real estate taxes (see instructions)      . . . .                          5b
+                          c State and local personal property taxes . . . . . . . .                                    5c
+                          d Add lines 5a through 5c . . . . . . . . . . . . .                                          5d
+                          e   Enter the smaller of line 5d or $40,000 ($20,000 if married filing
+                              separately). If Form 1040 or 1040-SR, line 11b is more than $500,000
+                              ($250,000 if married filing separately), or if you completed Form 2555,
+                              Form 4563, or excluded income from Puerto Rico, see instructions .                       5e
+                         6    Other taxes. List type and amount:
+
+                                                                                                                       6
+                         7     Add lines 5e and 6        .   .   .   .   .   .   .   .   .   .   .    .   .   .   .    . .   .     .   .   .   .      7
+Interest                 8  Home mortgage interest and points. If you didn’t use all of your
+You Paid                    home mortgage loan(s) to buy, build, or improve your home, see
+Caution: Your               instructions and check this box . . . . . . . . . .
+mortgage interest
+deduction may be          a Home mortgage interest and points reported to you on Form
+limited. See                1098. See instructions if limited . . . . . . . . . . .                                    8a
+instructions.
+                          b Home mortgage interest not reported to you on Form 1098. See
+                            instructions if limited. If paid to the person from whom you
+                            bought the home, see instructions and show that person’s
+                            name, identifying no., and address . . . . . . . . . .                                     8b
+
+
+
+                          c Points not reported to you on Form 1098. See instructions for
+                            special rules . . . . . . . . . . . . . . . . .                     8c
+                          d Reserved for future use . . . . . . . . . . . . .                   8d
+                          e Add lines 8a through 8c . . . . . . . . . . . . .                   8e
+                         9  Investment interest. Attach Form 4952 if required. See instructions  9
+                        10  Add lines 8e and 9 . . . . . . . . . . . . . . . . . .                                           .     .   .   .   .     10
+Gifts to                11    Gifts by cash or check. If you made any gift of $250 or more,
+Charity                       see instructions . . . . . . . . . . . . . . . .               11
+Caution: If you         12    Other than by cash or check. If you made any gift of $250 or
+made a gift and
+got a benefit for it,         more, see instructions. You must attach Form 8283 if over $500 12
+see instructions.       13    Carryover from prior year . . . . . . . . . . . . .            13
+                        14    Add lines 11 through 13 . . . . . . . . . . . . . . . .                                        .     .   .   .   .     14
+Casualty                15    Casualty and theft loss(es) from a federally declared disaster (other than net qualified
+and Theft                     disaster losses). Attach Form 4684 and enter the amount from line 18 of that form. See
+Losses                        instructions . . . . . . . . . . . . . . . . . . . . . . . . .                                                         15
+Other                   16    Other—from list in instructions. List type and amount:
+Itemized
+Deductions                                                                                                                                           16
+Total                   17    Add the amounts in the far right column for lines 4 through 16. Also, enter this amount
+Itemized                      on Form 1040 or 1040-SR, line 12e . . . . . . . . . . . . . . . . .                                                    17
+Deductions              18    If you elect to itemize deductions even though they are less than your standard
+                              deduction, check this box    . . . . . . . . . . . . . . . . . . .
+For Paperwork Reduction Act Notice, see the Instructions for Form 1040.                              Cat. No. 17145C             Schedule A (Form 1040) 2025 Created 11/20/25
+
+
+===== iw2w3 (2025; printed date 2025-02-19) page 18 of 35, in reading order =====
+Box 3—Social security wages. Show the total wages paid (before payroll deductions) subject to employee social security tax but not including social security tips and allocated tips. If reporting these amounts in a subsequent year (due to lapse of risk of forfeiture), the amount must be adjusted by any gain or loss. See Box 7—Social security tips and Box 8—Allocated tips. Generally, noncash payments are considered to be wages. Include employee business expense reimbursements and moving expenses reported in box 1. If you paid the employee's share of social security and Medicare taxes rather than deducting them from wages, see Employee's social security and Medicare taxes (or railroad retirement taxes, if applicable) paid by employer. The total of boxes 3 and 7 cannot exceed $176,100 (2025 maximum social security wage base). Report in box 3 elective deferrals to certain qualified cash or deferred compensation arrangements and to retirement plans described in box 12 (codes D, E, F, G, and S) even though the deferrals are not includible in box 1. Also report in box 3 designated Roth contributions made under a section 401(k) plan, under a section 403(b) salary reduction agreement, or under a governmental section 457(b) plan described in box 12 (codes AA, BB, and EE). Amounts deferred (plus earnings or less losses) under a section 457(f) or nonqualified plan or nongovernmental section 457(b) plan must be included in boxes 3 and/or 5 as social security and/or Medicare wages as of the later of when the services giving rise to the deferral are performed or when there is no substantial forfeiture risk of the rights to the deferred amount. Include both elective and nonelective deferrals for purposes of nongovernmental section 457(b) plans. Wages reported in box 3 also include: • Signing bonuses an employer pays for signing or ratifying an employment contract. See Rev. Rul. 2004-109, 2004-50 I.R.B. 958, available at IRS.gov/irb/ 2004-50_IRB#RR-2004-109. • Taxable cost of group-term life insurance over $50,000 included in box 1. See Group-term life insurance. • Cost of accident and health insurance premiums for 2%-or-more shareholder-employees paid by an S corporation, but only if not excludable under section 3121(a)(2)(B). • Employee and nonexcludable employer contributions to an MSA or HSA. However, do not include employee contributions to an HSA that were made through a cafeteria plan. See Archer MSA and Health savings account (HSA). • Salary reduction contributions under a SEP arrangement or SIMPLE IRA plan. See SEP arrangements and SIMPLE IRA plans. • Adoption benefits. See Adoption benefits.
+Box 4—Social security tax withheld. Show the total employee social security tax (not your share) withheld, including social security tax on tips. For 2025, the amount should not exceed $10,918.20 ($176,100 × 6.2%). Include only taxes withheld (or paid by you for the employee) for 2025 wages and tips. If you paid your employee's share, see Employee's social security and Medicare taxes (or railroad retirement taxes, if applicable) paid by employer.
+Box 5—Medicare wages and tips. The wages and tips subject to Medicare tax are the same as those subject to social security tax (boxes 3 and 7) except that there is no wage base limit for Medicare tax. Enter the total Medicare wages and tips in box 5. Be sure to enter tips that the employee reported even if you did not have enough employee funds to collect the Medicare tax for those tips. See Box 3—Social security wages for payments to report in this box. If you paid your employee's share of taxes, see Employee's social security and Medicare taxes (or railroad retirement taxes, if applicable) paid by employer. If you are a federal, state, or local governmental agency with employees paying only Medicare tax, enter the Medicare wages in this box. See Government employers. Example of how to report social security and Medicare wages. You paid your employee $199,750 in wages. Enter in box 3 (social security wages) 176100.00, but enter in box 5 (Medicare wages and tips) 199750.00. There is no limit on the amount reported in box 5. If the amount of wages paid was $176,100 or less, the amounts entered in boxes 3 and 5 will be the same.
+Box 6—Medicare tax withheld. Enter the total employee Medicare tax (including any Additional Medicare Tax) withheld. Do not include your share. Include only tax withheld for 2025 wages and tips. If you paid your employee's share of the taxes, see Employee's social security and Medicare taxes (or railroad retirement taxes, if applicable) paid by employer. For more information on Additional Medicare Tax, go to IRS.gov/ADMTfaqs.
+Box 7—Social security tips. Show the tips that the employee reported to you even if you did not have enough employee funds to collect the social security tax for the tips. The total of boxes 3 and 7 should not be more than $176,100 (the maximum social security wage base for 2025). Report all tips in box 1 along with wages and other compensation. Also include any tips reported in box 7 in box 5.
+Box 8—Allocated tips (not applicable to Forms W-2AS, W-2CM, W-2GU, or W-2VI). If you operate a large food or beverage establishment, show the tips allocated to the employee. See the Instructions for Form 8027, Employer's Annual Information Return of Tip Income and Allocated Tips. Do not include this amount in box 1, 3, 5, or 7.
+Box 10—Dependent care benefits (not applicable to Forms W-2AS, W-2CM, W-2GU, or W-2VI). Show the total dependent care benefits under a dependent care assistance program (section 129) paid or incurred by you for your employee. Include the fair market value (FMV) of care in a daycare facility provided or sponsored by you for your employee and amounts paid or incurred for dependent care assistance in a section 125 (cafeteria) plan. Report all amounts paid or incurred (regardless of any employee forfeitures), including those in excess of the $5,000 exclusion. This may include (a) the FMV of benefits provided in kind by the employer, (b) an amount paid directly to a daycare facility by the employer or reimbursed to the employee to subsidize the benefit, or (c) benefits from the pre-tax contributions made by the employee under a section 125 dependent care flexible
+18
+General Instructions for Forms W-2 and W-3 (2025)
+
+
+===== i1040sc (2025) page 3 of 19, in reading order =====
+In most cases, this election will not increase the total tax owed on the joint return. Jointly owned property. You and your spouse must operate a business to make this election. Do not make the election for jointly owned property that is not a trade or business.
+Only businesses that are owned and operated by spouses as co-owners (and not in the name of a state law entity) qualify for the election. Thus, a business owned and operated by spouses through an LLC does not qualify for the election of a qualified joint venture.
+!
+CAUTION
+Making the election. To make this election, divide all items of income, gain, loss, deduction, and credit attributable to the business between you and your spouse based on your respective interests in the business. Each of you must file a separate Schedule C or F (Form 1040). Enter your share of the applicable income, deduction, or (loss) on the appropriate lines of your separate Schedule C or F (Form 1040). Each of you may also need to file a separate Schedule SE (Form 1040) to pay self-employment tax. If the business was taxed as a partnership before you made the election, the partnership will be treated as terminating at the end of the preceding tax year. For information on how to report the termination of the partnership, see Pub. 541.
+Revoking the election. The election can be revoked only with the permission of the IRS. However, the election remains in effect only for as long as you and your spouse continue to meet the requirements to make the election. If you and your spouse fail to meet the requirements for any year, you will need to make a new election to be treated as a qualified joint venture in any future year.
+Employer identification number (EIN). You and your spouse do not need to obtain an EIN to make the election. But you may need an EIN to file other returns, such as employment or excise tax returns. To apply for an EIN, see the Instructions for Form SS-4 or go to IRS.gov/EIN.
+Rental real estate business. If you and your spouse make the election for your rental real estate business, you must each report your share of income and deductions on Schedule E (Form 1040). Rental real estate income is not generally included in net earnings from self-employment subject to self-employment tax and is generally subject to the passive loss limitation rules. Electing qualified joint venture status does not alter the application of the self-employment tax or the passive loss limitation rules.
+More information. For more information on qualified joint ventures, go to IRS.gov/QJV.
+Community Income
+If you and your spouse wholly own an unincorporated business as community property under the community property laws of a state, foreign country, or U.S. territory, you can treat your wholly owned, unincorporated business as a sole proprietorship instead of a partnership. Any change in your reporting position will be treated as a conversion of the entity.
+Report your income and deductions as follows.
+• If you choose to treat the business as a sole proprietorship,
+report all the income and other items from the business on the Schedule C of one spouse. • If you choose to treat the business as a partnership, see Pub. 541. • If both spouses elected to treat the business as a qualifying joint venture, see Qualified Joint Venture, earlier. States with community property laws include Arizona, California, Idaho, Louisiana, Nevada, New Mexico, Texas,
+Washington, and Wisconsin. See Pub. 555 for more information about community property laws.
+Reportable Transaction Disclosure Statement
+Use Form 8886 to disclose information for each reportable transaction in which you participated. Form 8886 must be filed for each tax year that your federal income tax liability is affected by your participation in the transaction. You may have to pay a penalty if you are required to file Form 8886 but don’t do so. You may also have to pay interest and penalties on any reportable transaction understatements. The following are reportable transactions. • Any listed transaction that is the same as or substantially similar to tax avoidance transactions identified by the IRS in published guidance. • Any transaction offered to you or a related party under conditions of confidentiality for which you paid an advisor a fee of at least $50,000. • Certain transactions for which you or a related party have contractual protection against disallowance of the tax benefits. • Certain transactions resulting in a loss of at least $2 million in any single tax year or $4 million in any combination of tax years. (At least $50,000 for a single tax year if the loss arose from a foreign currency transaction defined in section 988(c)(1), whether or not the loss flows through from an S corporation or partnership.) • Certain transactions of interest entered into that are the same or substantially similar to one of the types of transactions that the IRS has identified by published guidance as a transaction of interest.
+See the Instructions for Form 8886 for more details. See also chapter 2 of Pub. 550.
+Capital Construction Fund
+Do not claim on Schedule C the deduction for amounts contributed to a capital construction fund set up under chapter 535 of title 46 of the United States Code. Instead, reduce the amount you would otherwise enter on Form 1040 or 1040-SR, line 15, by the amount of the deduction. Next to line 15, enter “CCF” and the amount of the deduction. For details, see Pub. 595.
+Additional Information
+See Pub. 334 for more information for small businesses.
+Specific Instructions
+Filers of Form 1041. Do not complete the block labeled “Social security number (SSN).” Instead, enter the EIN issued to the estate or trust on line D.
+Line A
+Describe the business or professional activity that provided your principal source of income reported on line 1. If you owned more than one business, complete a separate Schedule C for each business. Give the general field or activity and the type of product or service. If your general field or activity is wholesale trade, retail trade, or services connected with production services (mining, construction, or manufacturing), also give the type of customer or client; for example, “wholesale sale of hardware to retailers” or “appraisal of real estate for lending institutions.”
+Line B
+Enter on line B the six-digit code from the Principal Business or Professional Activity Codes chart at the end of these
+3
+
+
+===== i1040sc (2025) page 14 of 19, in reading order =====
+Once you have determined your allowable square footage, enter the result on line 2 of the Simplified Method Worksheet.
+If you moved during the year, your average allowable square footage will generally be less than 300.
+!
+CAUTION
+You can use the Area Adjustment Worksheet in Pub. 587
+to help you determine the allowable square footage to
+TIP
+enter on line 2 of the Simplified Method Worksheet.
+Reporting your expenses for business use of the home. If you didn’t use the simplified method, include the amount from line 36 of Form 8829 on line 30 of the Schedule C you are filing for that business. If you used the simplified method. If you elect to use the simplified method for the business use of a home, complete the additional entry spaces on line 30 for that home only. Include the amount from line 5 of the Simplified Method Worksheet on line 30. If you itemize your deductions on Schedule A (Form 1040), you may deduct your mortgage interest, real estate taxes, and casualty losses on Schedule A (Form 1040) as if you didn’t use your home for business. You can’t deduct any excess mortgage interest, excess real estate taxes, or excess casualty losses on Schedule C for this home. Use Part II of Schedule C to deduct business expenses that are unrelated to the qualified business use of the home (for example, expenses for advertising, wages, or supplies, or depreciation of equipment or furniture). Deduction figured on multiple forms. If you used more than one home for a business during the year, use a Form 8829 for each home or use the simplified method for one home and Form 8829 for any other home. Combine the amount you figured using the simplified method and the amounts you figured on your Forms 8829, and then enter the total on line 30 of the Schedule C for that business.
+Line 31
+Figuring your net profit or loss. If your expenses (including the expenses you report on line 30) are more than your gross income, don’t enter your loss on line 31 until you have applied the at-risk rules and the passive activity loss rules. To apply these rules, follow the instructions under Line 32, later, and the Instructions for Form 8582. After applying those rules, the amount on line 31 will be your loss, and it may be smaller than the amount you figured by subtracting line 30 from line 29. If your gross income is more than your expenses (including the expenses you report on line 30) and you don’t have prior year unallowed passive activity losses, subtract line 30 from line 29. The result is your net profit. If your gross income is more than your expenses (including the expenses you report on line 30) and you have prior year unallowed passive activity losses, don’t enter your net profit on line 31 until you have figured the amount of prior year unallowed passive activity losses you may claim this year for this activity. Use Form 8582 to figure the amount of prior year unallowed passive activity losses you may include on line 31. Be sure to indicate that you are including prior year passive activity losses by entering “PAL” to the left of the entry space. If you checked the “No” box on line G, see the Instructions for Form 8582. You may need to include information from this schedule on Form 8582 even if you have a net profit. Rental real estate activity. Unless you are a qualifying real estate professional, a rental real estate activity is a passive activity even if you materially participated in the activity. If you have a loss, you may need to file Form 8582 to apply a limitation that may reduce your loss. See the Instructions for Form 8582.
+Reporting your net profit or loss. Once you have figured your net profit or loss, report it as follows.
+If you enter a loss on line 31, you may have an excess business loss. Use Form 461 to figure your excess business loss.
+!
+CAUTION
+Individuals. Enter your net profit or loss on line 31 and include it on Schedule 1 (Form 1040), line 3. Also, include your net profit or loss on Schedule SE (Form 1040), line 2. However, if you are a statutory employee or notary public, see Statutory employees or Notary public, later. Nonresident aliens. Enter your net profit or loss on line 31 and include it on Schedule 1 (Form 1040), line 3. You should also include this amount on Schedule SE (Form 1040), line 2, if you are covered under the U.S. social security system due to an international social security agreement currently in effect. See the Instructions for Schedule SE (Form 1040) for information on international social security agreements. However, if you are a statutory employee or notary public, see Statutory employees or Notary public, later. Trusts and estates. Enter the net profit or loss on line 31 and include it on Form 1041, line 3. Statutory employees. Enter your net profit or loss on line 31 and include it on Schedule 1 (Form 1040), line 3. However, do not report this amount on Schedule SE (Form 1040), line 2. If you were a statutory employee and you are required to file Schedule SE (Form 1040) because of other self-employment income, see the Instructions for Schedule SE (Form 1040). Notary public. Do not enter your net profit from line 31 on Schedule SE (Form 1040), line 2, unless you are required to file Schedule SE (Form 1040) because you have other self-employment income. See the Instructions for Schedule SE (Form 1040).
+You can deduct one-half of your self-employment tax on
+Schedule 1 (Form 1040), line 15. See the Instructions for
+TIP
+Schedule SE (Form 1040) for details.
+Community income. If you and your spouse had community income and are filing separate returns, see the Instructions for Schedule SE (Form 1040) before figuring self-employment tax.
+Earned income credit (EIC). If you have a net profit on line 31, this amount is earned income and may qualify you for the EIC.
+To figure your EIC, use the Instructions for Form 1040, line 27a. Complete all applicable steps plus Worksheet B. If you are required to file Schedule SE (Form 1040), remember to enter one-half of your self-employment tax on Part 1, line 1d, of Worksheet B.
+!
+CAUTION
+Line 32
+You don’t need to complete line 32 if line 7 is more than
+the total of lines 28 and 30.
+TIP
+At-risk rules. In most cases, if you have a business loss and amounts invested in the business for which you are not at risk, complete Form 6198 to apply a limitation that may reduce your loss. The at-risk rules generally limit the amount of loss (including loss on the disposition of assets) you can claim to the amount you could actually lose in the business. Check box 32b if you have amounts invested in this business for which you are not at risk, such as the following. • Nonrecourse loans used to finance the business, to acquire property used in the business, or to acquire the business that are not secured by your own property (other than property used in the business) and which you are not personally responsible to repay. However, there is an exception for certain nonrecourse
+14
+
+
+===== f1040sse (2025; created 2025-05-07) page 1 of 2, as laid out =====
+SCHEDULE SE                                                                                                                                OMB No. 1545-0074
+(Form 1040)                                                 Self-Employment Tax
+Department of the Treasury                     Attach to Form 1040, 1040-SR, 1040-SS, or 1040-NR.
+                                                                                                                                            2025
+                                                                                                                                           Attachment
+Internal Revenue Service              Go to www.irs.gov/ScheduleSE for instructions and the latest information.                            Sequence No. 17
+Name of person with self-employment income (as shown on Form 1040, 1040-SR, 1040-SS, or 1040-NR)   Social security number of person
+                                                                                                   with self-employment income
+ Part I        Self-Employment Tax
+Note: If your only income subject to self-employment tax is church employee income, see instructions for how to report your income
+and the definition of church employee income.
+A       If you are a minister, member of a religious order, or Christian Science practitioner and you filed Form 4361, but you had
+        $400 or more of other net earnings from self-employment, check here and continue with Part I . . . . . . . . .
+Skip lines 1a and 1b if you use the farm optional method in Part II. See instructions.
+  1a Net farm profit or (loss) from Schedule F, line 34, and farm partnerships, Schedule K-1 (Form 1065),
+        box 14, code A . . . . . . . . . . . . . . . . . . . . . . . . . . . . .                                      1a
+    b If you received social security retirement or disability benefits, enter the amount of Conservation Reserve
+        Program payments included on Schedule F, line 4b, or listed on Schedule K-1 (Form 1065), box 20, code AQ 1b (              )
+Skip line 2 if you use the nonfarm optional method in Part II. See instructions.
+  2     Net profit or (loss) from Schedule C, line 31; and Schedule K-1 (Form 1065), box 14, code A (other than
+        farming). See instructions for other income to report or if you are a minister or member of a religious order  2
+  3     Combine lines 1a, 1b, and 2 . . . . . . . . . . . . . . . . . . . . . . . . .                                  3
+  4a If line 3 is more than zero, multiply line 3 by 92.35% (0.9235). Otherwise, enter amount from line 3 .           4a
+        Note: If line 4a is less than $400 due to Conservation Reserve Program payments on line 1b, see instructions.
+    b If you elect one or both of the optional methods, enter the total of lines 15 and 17 here . . . . .             4b
+    c Combine lines 4a and 4b. If less than $400, stop; you don’t owe self-employment tax. Exception: If
+        less than $400 and you had church employee income, enter -0- and continue . . . . . . . .                     4c
+  5a Enter your church employee income from Form W-2. See instructions for
+        definition of church employee income . . . . . . . . . . . . .                         5a
+    b Multiply line 5a by 92.35% (0.9235). If less than $100, enter -0- . . . . . . . . . . . . .                     5b
+  6     Add lines 4c and 5b . . . . . . . . . . . . . . . . . . . . . . . . . . .                                      6
+  7     Maximum amount of combined wages and self-employment earnings subject to social security tax or
+        the 6.2% portion of the 7.65% railroad retirement (tier 1) tax for 2025 . . . . . . . . . . .                  7   $176,100
+  8a  Total social security wages and tips (total of boxes 3 and 7 on Form(s) W-2)
+      and railroad retirement (tier 1) compensation. If $176,100 or more, skip lines
+      8b through 10, and go to line 11 . . . . . . . . . . . . . . .                         8a
+    b Unreported tips subject to social security tax from Form 4137, line 10 . . .           8b
+    c Wages subject to social security tax from Form 8919, line 10 . . . . . .               8c
+    d Add lines 8a, 8b, and 8c . . . . . . . . . . . . . . . . . . . . . . . . . .                                                    8d
+  9   Subtract line 8d from line 7. If zero or less, enter -0- here and on line 10 and go to line 11 . . . .                           9
+ 10   Multiply the smaller of line 6 or line 9 by 12.4% (0.124) . . . . . . . . . . . . . . . .                                       10
+ 11   Multiply line 6 by 2.9% (0.029) . . . . . . . . . . . . . . . . . . . . . . . .                                                 11
+ 12   Self-employment tax. Add lines 10 and 11. Enter here and on Schedule 2 (Form 1040), line 4, or
+      Form 1040-SS, Part I, line 3 . . . . . . . . . . . . . . . . . . . . . . . .                                                    12
+ 13   Deduction for one-half of self-employment tax.
+      Multiply line 12 by 50% (0.50). Enter here and on Schedule 1 (Form 1040),
+      line 15 . . . . . . . . . . . . . . . . . . . . . . . .                                13
+For Paperwork Reduction Act Notice, see your tax return instructions.                     Cat. No. 11358Z          Schedule SE (Form 1040) 2025 Created 5/7/25
+
+
+===== f1040sse (2025; created 2025-05-07) page 2 of 2, as laid out =====
+Schedule SE (Form 1040) 2025                                                                                                                            Page 2
+    Part II   Optional Methods To Figure Net Earnings (see instructions)
+Farm Optional Method. You may use this method only if (a) your gross farm income1 wasn’t more than
+$10,860, or (b) your net farm profits2 were less than $7,840.
+ 14   Maximum income for optional methods . . . . . . . . . . . . . . . . . . . . .                                               14              $7,240
+ 15   Enter the smaller of: two-thirds (2/3) of gross farm income1 (not less than zero) or $7,240. Also, include
+      this amount on line 4b above . . . . . . . . . . . . . . . . . . . . . . . .                                                15
+Nonfarm Optional Method. You may use this method only if (a) your net nonfarm profits3 were less than $7,840
+and also less than 72.189% of your gross nonfarm income,4 and (b) you had net earnings from self-employment
+of at least $400 in 2 of the prior 3 years. Caution: You may use this method no more than five times.
+ 16     Subtract line 15 from line 14 . . . . . . . . . . . . . . . . . . . . . . . . .                                           16
+ 17     Enter the smaller of: two-thirds (2/3) of gross nonfarm income4 (not less than zero) or the amount on
+        line 16. Also, include this amount on line 4b above . . . . . . . . . . . . . . . . .                                     17
+1                                                                                   3
+  From Sch. F, line 9; and Sch. K-1 (Form 1065), box 14, code B.                      From Sch. C, line 31; and Sch. K-1 (Form 1065), box 14, code A.
+2                                                                                   4
+  From Sch. F, line 34; and Sch. K-1 (Form 1065), box 14, code A—minus the amount     From Sch. C, line 7; and Sch. K-1 (Form 1065), box 14, code C.
+  you would have entered on line 1b had you not used the optional method.
+                                                                                                                               Schedule SE (Form 1040) 2025
+
+
+===== i4562 (2025) page 4 of 24, as laid out =====
+Worksheet 1. Worksheet for Lines 1, 2, and 3                                                                                                                  Keep for Your Records
+
+ Maximum section 179 limitation calculation.
+
+      1.* Enter total cost of section 179 property (including qualified section 179 real property) placed in service during the tax year
+          beginning in 2025 . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .
+
+       2. The maximum section 179 deduction limitation for 2025                          ..............................................                                            $2,500,000
+
+       3. Enter the smaller of line 1 or line 2 here . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .
+
+       4. Enter the amount from line 3 here and on Form 4562, line 1 . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .
+
+ Maximum threshold cost of section 179 property before reduction in limitation calculation.
+
+       5. Enter the amount from line 1 here and on Form 4562, line 2 . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .
+
+       6. Base maximum threshold cost of section 179 property before reduction in limitation for 2025. Enter this amount on Form                                                   $4,000,000
+          4562, line 3 . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .
+
+ Maximum elected cost for Form 4562, lines 6 and 7, column (c).
+
+       7. Enter the smaller of line 1 or line 4. The total amount you enter on Form 4562, lines 6 and 7, column (c), cannot
+          exceed this amount . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .
+
+ * For line 1 of this worksheet, include the total amount of eligible section 179 property (including qualified section 179 real property), not just the amount for which you are
+ making the election. See the instructions for line 2.
+
+
+
+
+• An amended return filed within the time prescribed by law                                                 benefit of the section 179 expense deduction must be
+for the applicable tax year. The election made on an                                                        reported as “other income” on your return.
+amended return must specify the item of section 179                                                             If any qualified section 179 disaster assistance property
+property to which the election applies and the part of the cost                                             ceases to be used in the applicable federally declared
+of each such item to be taken into account. The amended                                                     disaster area in any year after you claim the increased
+return must also include any resulting adjustments to taxable                                               section 179 expense deduction for that property, the benefit
+income.                                                                                                     of the increased section 179 expense deduction must be
+   Election for certain qualified section 179 real                                                          reported as “other income” on your return. Similar rules apply
+property. You can elect to expense certain qualified real                                                   if qualified Liberty Zone property ceases to be used in the
+property that you first placed in service as section 179                                                    Liberty Zone, if qualified section 179 GO Zone property
+property for tax years beginning in 2025. For more                                                          ceases to be used in the GO Zone, if qualified section 179
+information, see Election, earlier.                                                                         Recovery Assistance property ceases to be used in the
+Revocation. The election (or any specification made in the                                                  Recovery Assistance area, if qualified empowerment zone
+election) can be revoked without obtaining IRS approval by                                                  property ceases to be used in an empowerment zone by an
+filing an amended return. The amended return must be filed                                                  enterprise zone business, or if qualified renewal property
+within the time prescribed by law for the applicable tax year.                                              ceases to be used in a renewal community by a renewal
+The amended return must include any resulting adjustments                                                   community business in any year after you claim the increased
+to taxable income or to the tax liability (for example, allowable                                           section 179 expense deduction.
+depreciation in that tax year for the item of section 179
+property to which the revocation pertains). For more                                                        Line 2
+information and examples, see Regulations sections                                                          Enter the total cost of all section 179 property you placed in
+1.179-5(c)(3) and (c)(4). Once made, the revocation is                                                      service during the tax year (including the total cost of
+irrevocable.                                                                                                qualified real property that you elect to treat as section 179
+                                                                                                            property). Also, include the cost of the following.
+Caution: If you elect to expense section 179 property, you                                                  • Any listed property from Part V.
+must reduce the amount on which you figure your                                                             • Any property placed in service by your spouse, even if you
+depreciation or amortization deduction (including any special                                               are filing a separate return. This includes qualified section
+depreciation allowance) by the section 179 expense                                                          179 real property that your spouse made the election to treat
+deduction.                                                                                                  as section 179 property for 2025.
+
+Line 1                                                                                                      Line 3
+Generally, the maximum section 179 expense deduction is                                                     The amount of section 179 property for which you can make
+$2,500,000 for section 179 property (including qualified                                                    the election is limited to the maximum dollar amount on
+section 179 real property) placed in service during the tax                                                 line 1. This amount is reduced if the cost of all section 179
+year beginning in 2025.                                                                                     property placed in service in 2025 is more than $4,000,000.
+                                                                                                               For a partnership, these limitations apply to the
+Tip: You can use Worksheet 1 to assist you in determining                                                   partnership and each partner. For an S corporation, these
+the amount to enter on line 1.                                                                              limitations apply to the S corporation and each shareholder.
+Recapture rule. If the section 179 property is not used                                                     For a controlled group, all component members are treated
+predominantly (more than 50%) in your trade or business at                                                  as one taxpayer.
+any time before the end of the property’s recovery period, the
+
+4                                                                                                                                                        Instructions for Form 4562 (2025)
+

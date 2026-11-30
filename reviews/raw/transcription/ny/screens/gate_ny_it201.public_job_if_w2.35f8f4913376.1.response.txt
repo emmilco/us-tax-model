@@ -1,0 +1,6 @@
+verdict: "COVERS"
+findings:
+  - kind: "WIDE"
+    situation: "A filer whose only public-employer Form W-2 is from a New York State agency or a local government outside New York City, with no 414(h) amount, answers yes to the gate even though neither gated line has an amount."
+    irs_text: "ny_it225i p. 7, A-101: \"flexible benefits program established by New York City or certain other New York City public employers\"; ny_it201i p. 8, Line 21: \"enter the amount of 414(h) retirement contributions, if shown on any federal Form W-2\""
+    why: "The gate asks about any New York public employer, which is broader than New York City employers for A-101. It also does not depend on a 414(h) amount being shown for line 21. This costs only extra questions."

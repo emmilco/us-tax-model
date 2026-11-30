@@ -1,0 +1,8 @@
+```yaml
+verdict: "COVERS"
+findings:
+  - kind: "WIDE"
+    situation: "A filer or spouse paid in 2025 for an audit of a second home, or for an audit not done by a Qualified Home Energy Auditor, so the condition is true but no audit credit is allowed."
+    irs_text: "i5695 p. 7: \"To qualify for the credit, a home energy audit must have included an inspection of your main home located in the United States and a written report prepared by a Qualified Home Energy Auditor\""
+    why: "The gate asks line 26a for any paid audit, but only main-home audits by a qualified auditor give line 26b/26c an amount; this extra question is the intended lean to yes."
+```

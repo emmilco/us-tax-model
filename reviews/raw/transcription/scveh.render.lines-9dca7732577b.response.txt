@@ -1,0 +1,33 @@
+```yaml
+lines:
+  - key: "13"
+    status: MATCH
+    reason: "Pub. 946 worksheet line 13 says to multiply line 12 (cost or other basis) by line 8 (business/investment-use percentage). The restatement multiplies column (d) by business miles over total miles, which is how Form 4562 column (c) defines the percentage for vehicles. Whether column (d) is properly reduced by any alternative motor vehicle or electric vehicle credit is judged with column (d)."
+  - key: "10"
+    status: MATCH
+    reason: "Worksheet line 10 reads: 'Section 179 deduction claimed this year (not more than line 9). Enter -0- if this is not the year you placed the car in service.' The restatement caps a 2025 passenger automobile at line 9 and enters zero for an earlier vehicle."
+  - key: "14"
+    status: MATCH
+    reason: "Worksheet line 14 is the 'Section 179 deduction claimed in the year you placed the car in service.' For a 2025 vehicle that amount is line 10. For an earlier vehicle the filer enters it from the year placed in service."
+  - key: "15"
+    status: MATCH
+    reason: "Worksheet line 15 reads 'Subtract line 14 from line 13.' The restatement does this and floors the result at zero."
+  - key: "16"
+    status: MATCH
+    reason: "Worksheet line 16 multiplies line 15 by the applicable percentage and enters -0- if this is not the year placed in service or no allowance is claimed. Per the Form 4562 instructions, the percentage is 100% if acquired after January 19, 2025, 40% if the 40% election is made or the vehicle was acquired earlier, and zero if the filer elected out. The restatement follows these rules, and refusals cover excluded property."
+  - key: "25"
+    status: MATCH
+    reason: "The worksheet note says the depreciation deduction, including the special allowance, 'is limited to the amount on line 11.' The Form 4562 line 25 instructions say the allowance is included in the passenger automobile limit. Taking the smaller of line 16 or line 11 applies that limit for a passenger automobile."
+  - key: "17"
+    status: MATCH
+    reason: "Worksheet line 17 reads 'Subtract line 16 from line 11.' The restatement does this and floors the result at zero."
+  - key: "18"
+    status: MATCH
+    reason: "Worksheet line 18 reads 'Subtract line 16 from line 15.' The restatement does this and floors the result at zero."
+  - key: "19"
+    status: MATCH
+    reason: "Worksheet line 19 says to multiply line 18 by line 6, the rate from the tables. The restatement uses the 5-year Table A-1 rate, or the Table A-2 to A-5 mid-quarter rate for the quarter placed in service. The mid-quarter test compares fourth-quarter bases with more than 40% of all bases, after section 179 and before the special allowance, as Pub. 946 states. Earlier vehicles use the rate for their year of recovery, and a 2019 vehicle gets zero because the tables have no year 7 for 5-year property."
+  - key: "20"
+    status: MATCH
+    reason: "Worksheet line 20 reads 'Enter the lesser of line 17 or line 19,' and the restatement computes exactly that."
+```

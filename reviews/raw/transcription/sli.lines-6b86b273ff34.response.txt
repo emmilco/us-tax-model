@@ -1,0 +1,69 @@
+```yaml
+lines:
+  - id: sli.h_zero
+    printed: "(helper)"
+    label: "Zero"
+    type: NonNegDollars
+    expr: {op: param, ref: ss.zero}
+  - id: sli.h_max
+    printed: "(helper)"
+    label: "Don't enter more than $2,500"
+    type: NonNegDollars
+    expr: {op: param, ref: sli.max}
+  - id: sli.h_unqualified_amt
+    printed: "(helper)"
+    label: "Interest on loans that aren't qualified student loans (proceeds used for other purposes, loan from a related person or from a person who borrowed under a qualified employer plan, or loan for someone who wasn't an eligible individual)"
+    type: NonNegDollars
+    expr:
+      op: choose
+      alternatives:
+        - guard: {op: test, eq: [sli.unqualified_any, {const: true}]}
+          then: sli.unqualified
+        - guard: {op: test, eq: [sli.unqualified_any, {const: false}]}
+          then: sli.h_zero
+  - id: sli.h_assisted_amt
+    printed: "(helper)"
+    label: "Interest paid through a student loan repayment assistance program, or from tax-free QTP earnings distributed after 2018"
+    type: NonNegDollars
+    expr:
+      op: choose
+      alternatives:
+        - guard: {op: test, eq: [sli.assisted_any, {const: true}]}
+          then: sli.assisted
+        - guard: {op: test, eq: [sli.assisted_any, {const: false}]}
+          then: sli.h_zero
+  - id: sli.h_excluded
+    printed: "(helper)"
+    label: "Interest that doesn't count (not on a qualified student loan, or paid by an assistance program or tax-free QTP earnings)"
+    type: NonNegDollars
+    expr: {op: sum, of: [sli.h_unqualified_amt, sli.h_assisted_amt]}
+  - id: sli.h_excluded_over
+    printed: "(helper)"
+    label: "Consistency check: the excluded interest is more than the total interest paid"
+    type: Bool
+    expr: {op: test, gt: [sli.h_excluded, sli.interest]}
+  - id: sli.h_qualified_figured
+    printed: "(helper)"
+    label: "Interest paid in 2025 on qualified student loans"
+    type: NonNegDollars
+    expr: {op: subtract_floor0, from: sli.interest, take: sli.h_excluded}
+    refuses:
+      - {when: sli.h_excluded_over, when_known: true}
+    note: "The excluded amounts are parts of the interest entered; a total larger than the interest is treated as an inconsistent entry and refused rather than silently floored."
+  - id: sli.h_qualified
+    printed: "(helper)"
+    label: "Interest paid in 2025 on qualified student loans (zero if no student loan interest was paid)"
+    type: NonNegDollars
+    expr:
+      op: choose
+      alternatives:
+        - guard: {op: test, eq: [sli.any, {const: true}]}
+          then: sli.h_qualified_figured
+        - guard: {op: test, eq: [sli.any, {const: false}]}
+          then: sli.h_zero
+  - id: sli.line1
+    printed: "1"
+    label: "Enter the total interest you paid in 2025 on qualified student loans (see the instructions for line 21). Don't enter more than $2,500"
+    type: NonNegDollars
+    expr: {op: smaller_of, of: [sli.h_qualified, sli.h_max]}
+```

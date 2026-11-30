@@ -1,0 +1,12 @@
+```yaml
+verdict: "SOUND"
+findings:
+  - kind: "UNCLEAR"
+    pattern: "other"
+    who: "A filer with an overpayment on line 77 who is first asked how much of it to apply to 2026 estimated tax and enters the whole overpayment, planning to direct part of it to a 529 account later. Line 78 then computes as zero."
+    why_no: "No answer from the filer is involved; the gate is computed. If the tool asks for the line 79 amount before the 529 question, a full line 79 entry makes line 78 zero, and the 529 question is never shown. The filer never sees that line 78a and line 79 compete for the same line 77 overpayment."
+    line: "ny_it201.gate.refund_529"
+    irs_text: "ny_it201i p. 23, Line 79: \"Enter the amount of overpayment from line 77 that you want applied to your ... estimated tax for 2026. The total of lines 78a through 79 should equal the amount on line 77.\"; Line 78: \"Subtract the amount on line 79 (estimated tax) from line 77.\""
+    severity: "low"
+    fix: "Ask about the 529 deposit (or base the gate on line 77 > $0) before asking for the line 79 amount, or say in the line 79 question that any amount applied to estimated tax cannot also go to a 529 account or be refunded."
+```

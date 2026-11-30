@@ -1,0 +1,111 @@
+```yaml
+lines:
+  - key: "no"
+    status: MATCH
+    reason: "This is a constant false used as the fallback branch of a Choose; it makes no claim about the IRS text."
+  - key: "same_months"
+    status: MATCH
+    reason: "Form 8962 line 10 asks whether enrollment premium 'was the same for every month of 2025' (column A) and SLCSP premium 'is the same for every month of 2025' (column B). The question asks exactly this for one Form 1095-A."
+  - key: "b_blank"
+    status: MATCH
+    reason: "Situation 1 says column B 'may be wrong, left blank, or reported as -0-' when no APTC was paid. Asking whether column B is blank or zero in a covered month captures the blank/-0- part of that situation."
+  - key: "b_changed"
+    status: MATCH
+    reason: "Situation 2 covers 'a change in circumstances during 2025 that you did not report to the Marketplace'. Its examples are moves, tax or coverage family changes, deaths and eligibility for other MEC, all of which the question's address, people and other-coverage wording covers."
+  - key: "b_wrong"
+    status: MISMATCH
+    reason: "The IRS also requires redetermination 'if you have reason to believe the Marketplace reported the wrong applicable SLCSP premium'. It also says that when no APTC was paid, column B 'may be wrong', not just blank or -0-. Neither case is covered, so a nonzero but wrong column B with no unreported change is treated as correct."
+  - key: "b_wrong_asked"
+    status: MATCH
+    reason: "Both branches return the column-B-needs-correcting helper, so this equals that helper; it only fixes question order. Any defect is inherited from b_wrong."
+  - key: "b_fixed_same"
+    status: MATCH
+    reason: "This follows 'If the correct applicable SLCSP premium is not the same for every month of 2025, check No', combined with the line 10 requirement of the same enrollment premium every month."
+  - key: "b_fixed_same_if_b_wrong"
+    status: MATCH
+    reason: "This gives the corrected-uniformity answer only when column B needs correcting and false otherwise, which is consistent with how uniform uses it."
+  - key: "uniform"
+    status: MATCH
+    reason: "This implements line 10's full-year, same-column-A, same-SLCSP test. It uses the form's column B when no correction is needed and the corrected column B otherwise, per 'determine the correct applicable SLCSP premium for every month'. It inherits b_wrong's omission."
+  - key: "a_jan"
+    status: MATCH
+    reason: "Column A for the month is the uniform monthly amount or the month's own amount, adjusted for premiums paid by the return due date as the Form 8962 column (a) instructions direct."
+  - key: "a_feb"
+    status: MATCH
+    reason: "Same as January: the uniform amount or February's column A, with the paid-premium adjustment."
+  - key: "a_mar"
+    status: MATCH
+    reason: "Same as January: the uniform amount or March's column A, with the paid-premium adjustment."
+  - key: "a_apr"
+    status: MATCH
+    reason: "Same as January: the uniform amount or April's column A, with the paid-premium adjustment."
+  - key: "a_may"
+    status: MATCH
+    reason: "Same as January: the uniform amount or May's column A, with the paid-premium adjustment."
+  - key: "a_jun"
+    status: MATCH
+    reason: "Same as January: the uniform amount or June's column A, with the paid-premium adjustment."
+  - key: "a_jul"
+    status: MATCH
+    reason: "Same as January: the uniform amount or July's column A, with the paid-premium adjustment."
+  - key: "a_aug"
+    status: MATCH
+    reason: "Same as January: the uniform amount or August's column A, with the paid-premium adjustment."
+  - key: "a_sep"
+    status: MATCH
+    reason: "Same as January: the uniform amount or September's column A, with the paid-premium adjustment."
+  - key: "a_oct"
+    status: MATCH
+    reason: "Same as January: the uniform amount or October's column A, with the paid-premium adjustment."
+  - key: "a_nov"
+    status: MATCH
+    reason: "Same as January: the uniform amount or November's column A, with the paid-premium adjustment."
+  - key: "a_dec"
+    status: MATCH
+    reason: "Same as January: the uniform amount or December's column A, with the paid-premium adjustment."
+  - key: "b_jan"
+    status: MATCH
+    reason: "Column B for the month is the uniform amount or the month's own amount, using the correct applicable SLCSP premium when column B is missing or wrong, and zero for unpaid or unenrolled months, as the column (b) instructions direct."
+  - key: "b_feb"
+    status: MATCH
+    reason: "Same as January: the uniform amount or February's corrected column B."
+  - key: "b_mar"
+    status: MATCH
+    reason: "Same as January: the uniform amount or March's corrected column B."
+  - key: "b_apr"
+    status: MATCH
+    reason: "Same as January: the uniform amount or April's corrected column B."
+  - key: "b_may"
+    status: MATCH
+    reason: "Same as January: the uniform amount or May's corrected column B."
+  - key: "b_jun"
+    status: MATCH
+    reason: "Same as January: the uniform amount or June's corrected column B."
+  - key: "b_jul"
+    status: MATCH
+    reason: "Same as January: the uniform amount or July's corrected column B."
+  - key: "b_aug"
+    status: MATCH
+    reason: "Same as January: the uniform amount or August's corrected column B."
+  - key: "b_sep"
+    status: MATCH
+    reason: "Same as January: the uniform amount or September's corrected column B."
+  - key: "b_oct"
+    status: MATCH
+    reason: "Same as January: the uniform amount or October's corrected column B."
+  - key: "b_nov"
+    status: MATCH
+    reason: "Same as January: the uniform amount or November's corrected column B."
+  - key: "b_dec"
+    status: MATCH
+    reason: "Same as January: the uniform amount or December's corrected column B."
+  - key: "line33a"
+    status: MATCH
+    reason: "The 1095-A instructions say 'Total the amounts on lines 21 through 32 and enter on line 33'. Twelve times a constant monthly amount, or the sum of the 12 months, gives that total."
+  - key: "line33b"
+    status: MATCH
+    reason: "Line 33 column B is the total of lines 21–32 column B. Twelve times the uniform amount, or the 12-month sum, gives that total."
+  - key: "line33c"
+    status: MATCH
+    reason: "Line 33 column C is the total of the monthly advance credit payments. The program takes the printed line 33 total in the uniform case and sums the 12 months otherwise; both give that total."
+```

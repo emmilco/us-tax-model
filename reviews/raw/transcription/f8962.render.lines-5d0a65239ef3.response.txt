@@ -1,0 +1,10 @@
+lines:
+  - key: "9"
+    status: MATCH
+    reason: "Line 9 asks 'Are you allocating policy amounts with another taxpayer or do you want to use the alternative calculation for year of marriage?' The restatement is broader in both parts. It treats any shared policy as an allocation without the instructions' second condition that a Form 1095-A misrepresents the tax family, and it treats any 2025 marriage with earlier coverage as a Part V case without Table 4's APTC, excess-APTC and election tests. Every case where it answers Yes is refused (f8962.alloc, f8962.marriage), and in the cases it supports it answers No, as the IRS would."
+  - key: "24"
+    status: MATCH
+    reason: "The IRS says 'Enter the amount from line 11(e) or add lines 12(e) through 23(e)', and the restatement does the same. For someone who is not an applicable taxpayer it enters 0, which matches the instructions: 'enter -0- on line 24' for married filing separately without Exception 2, and no PTC for income below 100% without an exception. The dependent and lawfully-present-alien cases are refused."
+  - key: "25"
+    status: MATCH
+    reason: "The IRS says 'Enter the amount from line 11(f) or add lines 12(f) through 23(f) and enter the total.' The restatement uses line 11(f) when line 10 is Yes and the sum of lines 12(f) through 23(f) otherwise."

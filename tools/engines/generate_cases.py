@@ -11,7 +11,8 @@ Output: a JSON array of { id, inputs, facts, features } where `inputs` is the
 project's interview input map, `facts` the engine-facing economic summary and
 `features` the flags the comparison uses for exclusion rules.
 """
-import argparse, json, random, sys
+import argparse, json, random, re, sys
+from functools import lru_cache
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -22,6 +23,7 @@ TAXPAYER = "person[taxpayer]"
 HSA = f"{TAXPAYER}.f8889[hsa]"
 
 PARAMS = json.load(open(ROOT / "canonical" / Y / "params.json"))["params"]["values"]
+ENUMS = json.load(open(ROOT / "canonical" / Y / "params.json"))["params"].get("enums") or {}
 WAGE_BASE = PARAMS["ss.base"]["value"]  # Social Security wage base, cents
 # The year's HSA contribution limits (Form 8889 line 3, self-only and family) and the age-55 addition,
 # the IRA contribution limit, and the prior year's standard deduction for a single filer (the
@@ -29,6 +31,58 @@ WAGE_BASE = PARAMS["ss.base"]["value"]  # Social Security wage base, cents
 HSA_SELF_ONLY, HSA_FAMILY, HSA_ADDITIONAL = (PARAMS[k]["value"] for k in ("hsa.self_only", "hsa.family", "hsa.additional"))
 IRA_LIMIT = PARAMS["ira.limit"]["value"]
 PRIOR_STANDARD_SINGLE = PARAMS["refund.std_single"]["value"]
+# The tax year whose definitions this generator is written for (engine/src/generate.ts, GENERATOR_YEAR): every input it
+# sets must be declared there, and an undeclared one is an error at evaluation. For another year fit_to_year fits the
+# cases to that year's build.
+GENERATOR_YEAR = 2025
+
+
+@lru_cache(maxsize=None)
+def declared_inputs():
+    """{input line id: its type} over the year's build (canonical/<year>/)."""
+    out = {}
+    for path in sorted((ROOT / "canonical" / Y).glob("*.json")):
+        doc = json.loads(path.read_text())
+        form = doc.get("form") if isinstance(doc, dict) else None
+        for line in (form or {}).get("lines") or []:
+            if (line.get("expr") or {}).get("op") == "input":
+                out[line["id"]] = line.get("type", "")
+    return out
+
+
+def declared(line_id):
+    """Whether the year's build declares the input `line_id`; always in GENERATOR_YEAR, whose build the generator is
+    written for (an undeclared input there is the evaluator's error, not skipped)."""
+    return int(Y) == GENERATOR_YEAR or line_id in declared_inputs()
+
+
+def input_line_id(key):
+    """The line id an input key answers: `person[taxpayer].f8889[hsa].x` answers `f8889.x`; a root key itself."""
+    m = re.search(r"([a-z0-9_]+)\[[^\]]*\]\.([^.\[\]]+)$", key)
+    return f"{m.group(1)}.{m.group(2)}" if m else key
+
+
+def fit_to_year(inputs):
+    """For a year other than GENERATOR_YEAR, the inputs fitted to the year's build, as engine/src/generate.ts's
+    dropUndeclared does: an answer to an input the year does not declare (one a later year's operations remove, such
+    as Form 5695's Part I and II answers in 2026; tools/year_shared_refs.py lists them) is removed, and an enumerated
+    answer the year's enumeration no longer lists becomes its first value. Roster keys (`$...`) are kept. In
+    GENERATOR_YEAR the inputs are left as they are."""
+    if int(Y) == GENERATOR_YEAR:
+        return
+    types, enums = declared_inputs(), {k: v.get("values", []) for k, v in ENUMS.items()}
+    for key in list(inputs):
+        if key.startswith("$"):
+            continue
+        t = types.get(input_line_id(key))
+        if t is None:
+            del inputs[key]
+            continue
+        values = enums.get(t[5:-1]) if t.startswith("Enum(") else None
+        if values and isinstance(inputs[key], str) and inputs[key] not in values:
+            inputs[key] = values[0]
+
+
 SS_RATE = (62, 1000)
 MEDICARE_RATE = (145, 10000)
 ADDL_MEDICARE_RATE = (9, 1000)
@@ -616,6 +670,14 @@ def add_form_features(r, inputs, facts, features, ages, wages, age):
             features.add("furnace")
         if heat_pump and others and any(v for k, v in part2.items() if k != "heat_pump"):
             features.add("heat_pump_with_improvements")
+    # A year whose build has no Part I (or Part II) cost lines takes no such costs: the draws above keep the random
+    # stream the same, and fit_to_year removes the answers.
+    if part1 and not declared("f5695.line1"):
+        part1 = {}
+        features.discard("residential_clean_energy")
+    if part2 and not declared("f5695.line18a"):
+        part2 = {}
+        features -= {"home_improvement", "furnace", "heat_pump_with_improvements"}
     facts.update(energy_part1=part1, energy_part2=part2)
     # The credits before the tax limit, figured from the costs alone (Form 5695 lines 6b, 28 and 29h).
     pct = lambda c: rate(c, (30, 100))
@@ -935,6 +997,7 @@ def generate(count, joint, se, seed):
     for c in cases:
         c["inputs"]["div.any"] = any(c["inputs"].get(k, 0) != 0 for k in DIV_ANY_GATED)
         redraft_answers(c)
+        fit_to_year(c["inputs"])
     return cases
 
 

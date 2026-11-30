@@ -1,0 +1,10 @@
+verdict: "NARROW"
+findings:
+  - kind: "NARROW"
+    situation: "A filer has a deemed HSA distribution from a prohibited transaction and did not actually take money out of the HSA because of excess contributions."
+    irs_text: "i8889 (2025) p. 3: 'You engaged in any transaction prohibited by section 4975 ... include the fair market value of all assets in the account as of January 1, 2025, on line 14a.'"
+    why: "The screen asks only about taking money back out because too much was contributed, so this filer can truthfully answer no; the tool's no branch then leaves line 16 at zero instead of including the deemed distribution as taxable HSA income."
+  - kind: "WIDE"
+    situation: "A filer withdraws an excess contribution after the due date, including extensions, but in 2026 before filing a late return."
+    irs_text: "i8889 (2025) p. 8: 'Do not include the distribution of an excess contribution taken out after the due date, including extensions, of your return even if used for qualified medical expenses.'"
+    why: "The question's 'in 2026 before filing this return' can be read to include that late withdrawal, so the filer answers yes and the tool refuses; for a post-deadline withdrawal the IRS does not treat the contribution as withdrawn by the due date and the tool can compute the taxable distribution on line 16 from line 14c less line 15."

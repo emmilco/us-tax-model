@@ -1,0 +1,16 @@
+```yaml
+verdict: "COVERS"
+findings:
+  - kind: "WIDE"
+    situation: "The filer converted a traditional IRA or SIMPLE IRA, or rolled pre-tax plan money, into a Roth IRA. The gate's own help says to answer yes, but the gated line excludes Roth rollovers and conversions."
+    irs_text: "i1040gi p. 30, Rollovers: \"However, a rollover to a Roth IRA or a designated Roth account is generally not a tax-free distribution.\"; i1040gi p. 27, Exception 2(3): \"You converted part or all of a traditional IRA or traditional SIMPLE IRA to a Roth IRA in 2025.\""
+    why: "A conversion is reported through Form 8606 and Exception 2, not as an amount rolled over. The gate holds, but the line gets nothing, so this only costs extra questions."
+  - kind: "WIDE"
+    situation: "The filer moved money directly between IRAs by trustee-to-trustee transfer, or moved inherited IRA money into another inherited IRA kept in the decedent's name. The filer may read this as money going into a retirement account again."
+    irs_text: "p590a p. 25: \"trustee-to-trustee transfers between IRAs aren't limited\"; p590b p. 5-6: \"you can make a trustee-to-trustee transfer as long as the IRA into which amounts are being moved is set up and maintained in the name of the deceased IRA owner\""
+    why: "Such transfers are not distributions with a rollover amount to report, so the gate holds while the line has no amount."
+  - kind: "WIDE"
+    situation: "The filer made an HSA funding distribution from an IRA to an HSA and counts the HSA as a retirement account."
+    irs_text: "i1040gi p. 27, Exception 4: \"An HFD is a distribution made directly by the trustee of your IRA (other than an ongoing SEP or SIMPLE IRA) to your HSA.\""
+    why: "An HFD is reported under Exception 4, not as a rollover, so a yes here leads only to an extra question."
+```

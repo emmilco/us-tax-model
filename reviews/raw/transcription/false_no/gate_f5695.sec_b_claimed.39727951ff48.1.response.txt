@@ -1,0 +1,12 @@
+```yaml
+verdict: "SOUND"
+findings:
+  - kind: "UNCLEAR"
+    pattern: "5"
+    who: "A filer whose only Section B cost in 2025 is a home energy audit of a house newly built for them that year. They had no central air, water heater, furnace, heat pump, biomass or panel work of their own."
+    why_no: "They truthfully answer that no residential energy property or enabling property was installed, or answer No at 21a or 21b. The gate is then false, but Form 5695 still sends them to line 26 ('Skip lines 22 through 25 and line 29. Go to line 26'), so the audit credit is figured without the new-home question being asked."
+    line: "f5695.sec_b_new_home"
+    irs_text: "fs-2025-01 p. 5, Qualifying residence A2: 'A taxpayer can claim the credit only for qualifying expenditures incurred for an existing home ... but not for a newly constructed home'; i5695 p. 1: 'The energy efficient home improvement credit (Part II) is only available for existing homes.'"
+    severity: "low"
+    fix: "Before line 26, ask a separate question: 'Was the audited home newly built (not an existing home, addition or renovation) when the audit was done?' Its Yes should lead to the same refusal. The existing installed-property gate can stay, because with that gate false, lines 22 through 25 and 29 are zero and nothing they cover is claimed."
+```

@@ -1,0 +1,22 @@
+lines:
+  - key: "fiscal_year"
+    status: MATCH
+    reason: "The Form 1040 header allows an 'other tax year beginning ..., 2025, ending ...'. The instructions address 'a fiscal-year filer using a tax year other than January 1 through December 31, 2025', which is what the question asks."
+  - key: "archer_msa"
+    status: MATCH
+    reason: "The question covers each Form 8853 'Who Must File' trigger that concerns MSAs: contributions 'for 2025' by you, your employer or your spouse; 'Archer MSA or Medicare Advantage MSA distributions in 2025'; and an interest 'acquired ... because of the death of the account holder'. Saying 'anyone' put money in is a broader screen, which is safe for a refusal gate."
+  - key: "attorney_fees"
+    status: MATCH
+    reason: "Section 62(a)(20)-(21) covers fees and costs 'paid by, or on behalf of, the taxpayer' for unlawful discrimination claims, claims under the federal false claims provisions (31 U.S.C. ch. 37 subch. III, i.e., against the U.S. Government), Medicare secondary-payer claims, and awards under 7623(b), SEC section 21F, a State false claims act, or CEA section 23. The question lists the same set."
+  - key: "schedule1"
+    status: MATCH
+    reason: "This is an OR of screening answers. Each one maps to Schedule 1 income or an adjustment found in the text: reservist and performing-artist expenses (line 12), military moving expenses (line 14), personal property rental (lines 8l/24b), K-1/farm/REMIC income via Schedules E and F, clergy and church wages, statutory employees, Archer MSA (line 23), non-SEP/SIMPLE qualified plans (line 16), reforestation (24d), Trade Act repayments (24e) and attorney fees (24h/24i). The label's 'true when any ... is answered Yes' matches the computation."
+  - key: "other_income"
+    status: MATCH
+    reason: "This is an OR of screens for treatments the text sends elsewhere: nonresident aliens ('may have to file Form 1040-NR'), chapter 11 allocations, fiscal-year filers, treaty-exempt income, reservist repayments, adoption benefits (line 1f), Form 8919 wages (line 1g), care benefits not in W-2 box 10 or carried in under a grace period (Form 2441 lines 12-13), Form 8915-F disaster distributions, excess deferrals (line 1h) and passive activities (Form 8582). The label's 'true when any ... is answered Yes' matches the computation."
+  - key: "ready_schedule1"
+    status: MATCH
+    reason: "This is a gate that is true whenever the program proceeds, with a refusal when scope.schedule1 is true. The refusal names what is excluded: Schedule 1 items other than the listed supported ones, which correspond to Schedule 1 lines described in the text."
+  - key: "ready_other_income"
+    status: MATCH
+    reason: "This is a gate that is true whenever the program proceeds, with a refusal when scope.other_income is true. The refusal points the filer to the Form 1040 additional income and return forms for the unsupported treatments; this narrowing is permissible."

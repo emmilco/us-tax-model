@@ -1,0 +1,17 @@
+```yaml
+claims:
+  - item: "sb.interest_total"
+    sentences:
+      - quote: "List each payer's name and the amount."
+        page: "i1040sb p. 1"
+      - quote: "You can list more than one payer on each entry space for lines 1 and 5, but be sure to clearly show the amount paid next to each payer’s name."
+        page: "i1040sb p. 1"
+    why_uncovered: "Line 1 requires each payer's name and the amount from that payer. The encoding only builds a single total of taxable interest from all payers. No question asks for payer names or per-payer amounts, so the line 1 entries cannot be produced."
+    effect: "presentation"
+  - item: "sb.ordinary_dividends"
+    sentences:
+      - quote: "You can list more than one payer on each entry space for lines 1 and 5, but be sure to clearly show the amount paid next to each payer’s name."
+        page: "i1040sb p. 1"
+    why_uncovered: "Line 5 entries must show each payer's name with the amount paid. The encoding asks only for total Form 1099-DIV box 1a dividends. It collects no payer names or per-payer amounts."
+    effect: "presentation"
+```

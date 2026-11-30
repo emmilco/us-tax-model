@@ -1,0 +1,19 @@
+```yaml
+verdict: "WIDE"
+findings:
+  - kind: "WIDE"
+    situation: "A filer works at a hospital or residential care facility that pays overtime on the ordinary 40-hour workweek and has no 8-and-80 arrangement under section 7(j); the filer may answer yes because the question lists '7(j) hospitals and residential care facilities', and the tool refuses a case the general methods cover."
+    source_text: "n-25-69 p. 25, method (G): \"If an individual's employer satisfies the requirements under 29 USC § 207 by operation of another subsection of the FLSA other than 29 USC § 207(a) ... the individual must compute the amount of overtime compensation by operation of the different overtime rules ... that apply to the individual\""
+    why: "Method (G) applies only when the employer actually meets section 207 through the other subsection. The question asks whether the employer is 'covered by' such a rule and names whole categories of employer, so it brings in employers who could use the rule but pay under the general 7(a) rule."
+    bound: ""
+  - kind: "WIDE"
+    situation: "A filer works in a non-sworn civilian role (for example, clerical or IT) at a police or fire department, so the employer uses section 7(k) for other staff but pays this filer under the general 40-hour rule; the filer answers yes truthfully and is refused."
+    source_text: "n-25-69 p. 25: \"the different overtime rules used in the relevant provision of 29 USC § 207 that apply to the individual\"; question: \"Is this employer covered by an FLSA overtime rule other than the general rule in section 7(a)...?\""
+    why: "The notice ties method (G) to the rule that applies to the individual's own overtime. The question asks about the employer as a whole, so a yes can come from rules that apply only to other employees."
+    bound: ""
+  - kind: "UNCLEAR"
+    situation: "A filer is paid under another section 7 rule that the question does not name, such as a 7(i) commissioned retail exemption or a 7(f) fixed-salary (Belo) plan, and may answer no because only 7(k), 7(o) and 7(j) are listed."
+    source_text: "n-25-69 p. 25: \"another subsection of the FLSA other than 29 USC § 207(a) (including but not limited to ...)\""
+    why: "Ordinary filers will not know which subsection governs their pay. The listed examples can be read as the full list, and the help text ('Married filing separately and unsupported items are refused with citations') does not explain the question, so readers can give different answers for the same facts."
+    bound: ""
+```

@@ -1,0 +1,12 @@
+verdict: "WIDE"
+findings:
+  - kind: "WIDE"
+    situation: "A filer repaid more than $3,000 of earlier-year income that was not included under a claim of right (for example, embezzled or stolen funds they reported and later returned, where it never appeared they had an unrestricted right to the money) and truthfully answers yes."
+    source_text: "p525 p. 36: \"If the amount you repaid was more than $3,000, you can deduct the repayment as an other itemized deduction on Schedule A (Form 1040), line 16, if you included the income under a claim of right. This means that at the time you included the income, it appeared that you had an unrestricted right to it.\""
+    why: "The question asks only whether you \"pay back more than $3,000 that you had reported as income in an earlier year\"; the claim-of-right condition is in the label but not in the question or help the filer sees. A yes here triggers the refusal and the other-credit gate although no deduction-or-credit choice exists."
+    bound: ""
+  - kind: "WIDE"
+    situation: "A filer voluntarily returned more than $3,000 of previously reported income without being obliged to (for example, giving a bonus back by choice) and truthfully answers yes."
+    source_text: "p525 p. 36: \"If you had to repay an amount that you included in your income in an earlier year, you may be able to deduct the amount repaid from your income for the year in which you repaid it.\""
+    why: "The question asks whether you \"pay back more than $3,000\", with no requirement that the repayment was owed; \"had to return\" appears only as an example in the help. A voluntary repayment would be counted and reach the refusal, although the text covers only amounts the filer had to repay."
+    bound: ""

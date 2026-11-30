@@ -1,0 +1,294 @@
+You are checking whether a program's plain-English restatement of each printed line of an IRS form
+or worksheet says what the IRS text says. Work ONLY from the IRS text provided below. Do not rely on
+memory of the tax law or of any software; if the text does not say it, it is not evidence.
+
+# The form
+
+Form id: f8853c
+Title: Form 8853, Section C — long-term care insurance contracts, one per insured person
+Tax year: 2025
+
+# Restated lines
+
+Each line as the program restates it, with its value type and any refusal rule (a case the program
+declines to compute, naming the form the filer must use instead). Amounts are dollars; a "line N" is
+a line of this form unless another form's id precedes it. A value in quotes after the word helper is
+one of the program's intermediate values; helpers are not printed on the IRS form. Where a line to
+judge is itself a helper (keyed h1, h2, ...), its label states what the program means it to be and
+the restatement is how it is computed; judge both against the text. Other helpers are defined in
+the glossary. "Input" means the filer supplies the amount from the named record.
+
+- printed "17" (NonNegDollars): Input — Gross LTC payments received on a per diem or other periodic basis for this person: the total of box 1 of all Forms 1099-LTC you (or, on a joint return, your spouse) received for this person on which the "Per diem" box in box 3 is checked; zero if none
+- printed "18" (NonNegDollars): Enter the amount from helper "Line 17, asked only when payments were made at a set rate (zero otherwise)".
+- printed "19" (NonNegDollars): Input — Accelerated death benefits under a life insurance contract received for this person on a per diem or other periodic basis (generally box 2 of Form 1099-LTC), only those received while the person was chronically ill: leave out amounts received while the person was terminally ill; zero if none
+- printed "20" (NonNegDollars): Add line 18 and helper "Line 19, asked only when payments were made at a set rate (zero otherwise)".
+- printed "15" (Bool): Input — In 2025, did anyone other than you (or, on a joint return, your spouse) receive payments on a per diem or other periodic basis under a qualified long-term care insurance contract covering this person, or accelerated death benefits under a life insurance policy covering this person?
+- printed "21" (NonNegDollars): Choose — [helper "Line 20 is more than zero" = true → helper "$420 times the number of days in the LTC period"] [helper "Line 20 is more than zero" = false → helper "Year parameter sales.zero"]
+- printed "22" (NonNegDollars): Input — The costs incurred for qualified long-term care services provided for this person during the days of the LTC period (necessary diagnostic, preventive, therapeutic, treating and rehabilitative services, and maintenance or personal care, under a plan of care prescribed by a licensed health care practitioner); zero if none
+- printed "23" (NonNegDollars): Enter the larger of line 21 or helper "Line 22, asked only when line 20 is more than zero (zero otherwise)".
+- printed "24" (NonNegDollars): Input — The reimbursements you (or, on a joint return, your spouse) received or expect to receive, through insurance or otherwise, for qualified long-term care services provided for this person during the LTC period (payments made to repay costs, not the payments at a set rate); zero if none
+- printed "25" (NonNegDollars): Subtract helper "Line 24, asked only when line 20 is more than zero (zero otherwise)" from line 23. If zero or less, enter -0-.
+    refusal: when f8853c.pre1996_if_reimbursed is true, cannot complete Form 8853, line 24 (reimbursements under a contract issued before August 1, 1996). Reimbursements under a long-term care contract issued before August 1, 1996, are generally left off line 24 unless the contract was later changed; that is outside this tool.
+- printed "26" (NonNegDollars): Subtract line 25 from line 20. If zero or less, enter -0-.
+    refusal: when f8853c.nonqualified_if_periodic is true, cannot complete Form 8853, Section C, line 17 (a contract that is not a qualified LTC insurance contract). Payments at a set rate under a contract that is not a qualified long-term care insurance contract are taxable only to the extent they are not excludable, figured outside Form 8853; that is outside this tool.
+    refusal: when f8853c.others_paid_if_periodic is true, cannot complete Form 8853, Section C, Multiple Payees. When someone else also received payments at a set rate for the same insured person, the $420-a-day limit is figured for everyone together on an attached statement; that is outside this tool.
+    refusal: when f8853c.rate_changed_if_periodic is true, cannot complete Form 8853, Section C (more than one LTC period). Payments at more than one rate in 2025 make more than one long-term care period, each figured on its own Section C; that is outside this tool.
+
+# Glossary of helper values and gates
+
+A gate named in a refusal ("when X is true") is listed by its id with its label and restatement.
+Within a glossary entry, an unqualified line name belongs to the form named on that entry.
+
+- f8853c.line17_if_periodic "Line 17, asked only when payments were made at a set rate (zero otherwise)" (NonNegDollars): Choose — [helper "Were any payments for this person at a set daily or monthly rate, whatever the costs (per diem)?" = true → line 17] [helper "Were any payments for this person at a set daily or monthly rate, whatever the costs (per diem)?" = false → helper "Year parameter sales.zero"]
+- f8853c.line19_if_periodic "Line 19, asked only when payments were made at a set rate (zero otherwise)" (NonNegDollars): Choose — [helper "Were any payments for this person at a set daily or monthly rate, whatever the costs (per diem)?" = true → line 19] [helper "Were any payments for this person at a set daily or monthly rate, whatever the costs (per diem)?" = false → helper "Year parameter sales.zero"]
+- f8853c.has_periodic "Line 20 is more than zero" (Bool): line 20 > $0
+- f8853c.line21_figured "$420 times the number of days in the LTC period" (NonNegDollars): Multiply helper "Year parameter f8853c.per_diem_limit ($420)" by the number on helper "The number of days in the LTC period".
+- f8853c.zero "Year parameter sales.zero" (NonNegDollars): Enter $0 (sales.zero).
+- f8853c.line22_if_periodic "Line 22, asked only when line 20 is more than zero (zero otherwise)" (NonNegDollars): Choose — [helper "Line 20 is more than zero" = true → line 22] [helper "Line 20 is more than zero" = false → helper "Year parameter sales.zero"]
+- f8853c.line24_if_periodic "Line 24, asked only when line 20 is more than zero (zero otherwise)" (NonNegDollars): Choose — [helper "Line 20 is more than zero" = true → line 24] [helper "Line 20 is more than zero" = false → helper "Year parameter sales.zero"]
+- f8853c.pre1996_if_reimbursed "Reimbursements under a contract issued before August 1, 1996, asked only when line 24 is more than zero (no otherwise)" (Bool): Choose — [helper "Line 24 is more than zero" = true → helper "Was any of line 24 received under a contract issued before August 1, 1996?"] [helper "Line 24 is more than zero" = false → helper "Year parameter sa.no (no)"]
+- f8853c.nonqualified_if_periodic "A contract that is not qualified, asked only when line 17 is more than zero (no otherwise)" (Bool): Choose — [helper "Line 17 is more than zero" = true → helper "Was any of line 17 paid under a contract that is not a qualified long-term care insurance contract?"] [helper "Line 17 is more than zero" = false → helper "Year parameter sa.no (no)"]
+- f8853c.others_paid_if_periodic "Payments to others for the same insured, asked only when line 20 is more than zero (no otherwise)" (Bool): Choose — [helper "Line 20 is more than zero" = true → line 15] [helper "Line 20 is more than zero" = false → helper "Year parameter sa.no (no)"]
+- f8853c.rate_changed_if_periodic "A change in the payment rate, asked only when line 20 is more than zero (no otherwise)" (Bool): Choose — [helper "Line 20 is more than zero" = true → helper "Did the rate of the payments for this person change during 2025, or did a second contract start paying during the year?"] [helper "Line 20 is more than zero" = false → helper "Year parameter sa.no (no)"]
+- f8853c.periodic "Were any payments for this person at a set daily or monthly rate, whatever the costs (per diem)?" (Bool): Input — Were any of the payments for this person made at a set amount per day, week or month whatever the actual costs (the "Per diem" box checked in box 3 of Form 1099-LTC), rather than to repay costs?
+- f8853c.rate "Year parameter f8853c.per_diem_limit ($420)" (NonNegDollars): Enter $420 (f8853c.per_diem_limit).
+- f8853c.days "The number of days in the LTC period" (Count): Input — The number of days in 2025 that the payments at a set rate for this person covered (the days from the first to the last day the payment rate applied in 2025)
+- f8853c.has_line24 "Line 24 is more than zero" (Bool): helper "Line 24, asked only when line 20 is more than zero (zero otherwise)" > $0
+- f8853c.pre1996 "Was any of line 24 received under a contract issued before August 1, 1996?" (Bool): Input — Was any of those reimbursements received under a long-term care contract issued before August 1, 1996?
+- f8853c.no "Year parameter sa.no (no)" (Bool): Enter false (sa.no).
+- f8853c.has_line17 "Line 17 is more than zero" (Bool): helper "Line 17, asked only when payments were made at a set rate (zero otherwise)" > $0
+- f8853c.nonqualified "Was any of line 17 paid under a contract that is not a qualified long-term care insurance contract?" (Bool): Input — Was any of the payments on line 17 made under a long-term care insurance contract that is not a qualified long-term care insurance contract (the "Qualified contract" box in box 4 of Form 1099-LTC not checked)?
+- f8853c.rate_changed "Did the rate of the payments for this person change during 2025, or did a second contract start paying during the year?" (Bool): Input — During 2025, did the daily, weekly or monthly rate of the payments for this person change, or did another contract for this person start or stop paying, so that the payments were not at one rate for the whole period they covered?
+
+# What to decide
+
+For each printed line, compare the restatement with what the IRS text says for that line: the line's
+own words on the form or worksheet, and any instruction text for it in the pages given. Decide:
+
+- MATCH: the restatement computes what the IRS line says, allowing for wording. A refusal or a
+  helper may narrow a line to the cases the program supports; that is still a MATCH when the
+  restatement is right within those cases and the refusal names what is excluded.
+- MISMATCH: the restatement computes something different from the IRS line: a different operand,
+  direction, rate, threshold, condition, rounding or omission that would change the value. Quote
+  the IRS words that differ.
+- UNCLEAR: the restatement cannot be judged from the IRS text given. Say what is missing.
+
+Judge every line listed above, in order, exactly once, keyed exactly as shown in quotes after
+"printed" (a printed number, or a marker qualified by a line id when rows share it) or by its helper name.
+
+# Output
+
+Return ONLY a YAML document of the form
+
+lines:
+  - key: "<printed number or helper name>"
+    status: MATCH | MISMATCH | UNCLEAR
+    reason: "<one or two sentences; for MISMATCH quote the IRS text that differs>"
+
+No prose before or after the YAML.
+
+# IRS text (archived snapshots; page markers show document, revision and page)
+
+===== f8853 (2025; created 2025-03-27 (the revision for tax year 2025, archived from irs-prior after irs.gov posted a later revision)) page 1 of 2, as laid out =====
+       8853                                      Archer MSAs and
+                                        Long-Term Care Insurance Contracts
+                                                                                                                               OMB No. 1545-0074
+
+
+                                                                                                                                2025
+Form
+
+Department of the Treasury        Go to www.irs.gov/Form8853 for instructions and the latest information.
+                                                                                                                                Attachment
+Internal Revenue Service                       Attach to Form 1040, 1040-SR, or 1040-NR.                                        Sequence No. 39
+Name(s) shown on return                                                                 Social security number of MSA
+                                                                                        account holder. If both spouses
+                                                                                        have MSAs, see instructions.
+Section A. Archer MSAs. If you have only a Medicare Advantage MSA, skip Section A and complete Section B.
+ Part I   Archer MSA Contributions and Deductions. See instructions before completing this part. If you are filing
+          jointly and both you and your spouse have high deductible health plans with self-only coverage, complete a
+          separate Part I for each spouse.
+  1     Total employer contributions to your Archer MSA(s) for 2025 . . . . . .             1
+  2     Archer MSA contributions you made for 2025, including those made in 2026 by the unextended due
+        date of your return that were for 2025. Don’t include rollovers. See instructions . . . . . . . .                  2
+  3     Limitation from the Line 3 Limitation Chart and Worksheet in the instructions . . . . . . . .                      3
+  4     Compensation (see instructions) from the employer maintaining the high deductible health plan. (If
+        self-employed, enter your earned income from the trade or business under which the high deductible
+        health plan was established.) . . . . . . . . . . . . . . . . . . . . . . . .                                      4
+  5     Archer MSA deduction. Enter the smallest of line 2, 3, or 4 here. Also include this amount on
+        Schedule 1 (Form 1040), line 23 . . . . . . . . . . . . . . . . . . . . . . .                                      5
+        Caution: If line 2 is more than line 5, you may have to pay an additional tax. See instructions.
+ Part II       Archer MSA Distributions
+  6a Total distributions you and your spouse received in 2025 from all Archer MSAs (see instructions) . .                 6a
+   b Distributions included on line 6a that you rolled over to another Archer MSA or a health savings
+     account. Also include any excess contributions (and the earnings on those excess contributions)
+     included on line 6a that were withdrawn by the unextended due date of your return. See instructions                  6b
+    c   Subtract line 6b from line 6a     . . . . . . . . . . . . . . . . . . . . . . . .                                 6c
+  7     Unreimbursed qualified medical expenses (see instructions) . . . . . . . . . . . . . .                             7
+  8     Taxable Archer MSA distributions. Subtract line 7 from line 6c. If zero or less, enter -0-. Also include
+        this amount in the total on Schedule 1 (Form 1040), line 8e    . . . . . . . . . . . . . .                         8
+  9a    If any of the distributions included on line 8 meet any of the Exceptions to the Additional 20% Tax
+        (see instructions), check here . . . . . . . . . . . . . . . . . . . . . . .
+    b Additional 20% tax (see instructions). Enter 20% (0.20) of the distributions included on line 8 that are
+      subject to the additional 20% tax. Also include this amount in the total on Schedule 2 (Form 1040),
+      line 17e . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .                                              9b
+Section B. Medicare Advantage MSA Distributions. If you are filing jointly and both you and your spouse received
+           distributions in 2025 from a Medicare Advantage MSA, complete a separate Section B for each spouse. See
+           instructions.
+ 10     Total distributions you received in 2025 from all Medicare Advantage MSAs (see instructions) . . .                10
+ 11     Unreimbursed qualified medical expenses (see instructions) . . . . . . . . . . . . . .                            11
+ 12     Taxable Medicare Advantage MSA distributions. Subtract line 11 from line 10. If zero or less, enter
+        -0-. Also include this amount in the total on Schedule 1 (Form 1040), line 8e . . . . . . . . .                   12
+ 13a    If any of the distributions included on line 12 meet any of the Exceptions to the Additional 50% Tax
+        (see instructions), check here . . . . . . . . . . . . . . . . . . . . . . .
+    b Additional 50% tax. Enter 50% (0.50) of the distributions included on line 12 that are subject to the
+      additional 50% tax. See instructions for the amount to enter if you had a Medicare Advantage MSA
+      at the end of 2024. Also include this amount in the total on Schedule 2 (Form 1040), line 17f . . .                 13b
+For Paperwork Reduction Act Notice, see your tax return instructions.             Cat. No. 24091H                Form 8853 (2025) Created 3/27/25
+
+
+===== f8853 (2025; created 2025-03-27 (the revision for tax year 2025, archived from irs-prior after irs.gov posted a later revision)) page 2 of 2, as laid out =====
+Form 8853 (2025)                                                                                        Attachment Sequence No. 39                          Page 2
+Name of policyholder (as shown on return)
+                                                                                                        Social security number
+                                                                                                        of policyholder
+Section C. Long-Term Care (LTC) Insurance Contracts. See Filing Requirements for Section C in the instructions
+           before completing this section.
+        If more than one Section C is attached, check here .       .   .   .   .   .   .   .   .   .    .   .   .   .   .   .    .   .    .   .   .     .   .
+
+ 14a    Name of insured                                                  b Social security number of insured
+ 15     In 2025, did anyone other than you receive payments on a per diem or other periodic basis under a qualified
+        LTC insurance contract covering the insured or receive accelerated death benefits under a life insurance
+        policy covering the insured? . . . . . . . . . . . . . . . . . . . . . . . . . . .                                                        Yes           No
+ 16     Was the insured a terminally ill individual? . . . . . . . . . . . . . . . . . . . . . .                                                  Yes           No
+        Note: If “Yes” and the only payments you received in 2025 were accelerated death benefits that were paid to
+        you because the insured was terminally ill, skip lines 17 through 25 and enter -0- on line 26.
+ 17     Gross LTC payments received on a per diem or other periodic basis. Enter the total of the amounts
+        from box 1 of all Forms 1099-LTC you received with respect to the insured on which the “Per diem”
+        box in box 3 is checked . . . . . . . . . . . . . . . . . . . . . . . . . .                                                  17
+        Caution: Don’t use lines 18 through 26 to figure the taxable amount of benefits paid under an LTC
+        insurance contract that isn’t a qualified LTC insurance contract. Instead, if the benefits aren’t
+        excludable from your income (for example, if the benefits aren’t paid for personal injuries or sickness
+        through accident or health insurance), report the amount not excludable as income on Schedule 1
+        (Form 1040), line 8e, or, for taxpayers filing Form 1040-NR, on Schedule NEC (Form 1040-NR), line 12.
+ 18     Enter the part of the amount on line 17 that is from qualified LTC insurance contracts . . . . .                             18
+ 19     Accelerated death benefits received on a per diem or other periodic basis. Don’t include any amounts
+        you received because the insured was terminally ill. See instructions . . . . . . . . . . .                                  19
+ 20     Add lines 18 and 19 . . . . . . . . . . . . . . . . . . . .                                .    .   .   .   .   .   .        20
+        Note: If you checked “Yes” on line 15 above, see Multiple Payees in the
+        instructions before completing lines 21 through 25.
+ 21     Multiply $420 by the number of days in the LTC period . . . . . . . .                      21
+ 22     Costs incurred for qualified LTC services provided for the insured during the
+        LTC period (see instructions) . . . . . . . . . . . . . . . .                 22
+ 23     Enter the larger of line 21 or line 22 . . . . . . . . . . . . . .            23
+ 24     Reimbursements for qualified LTC services provided for the insured during the
+        LTC period . . . . . . . . . . . . . . . . . . . . . .                        24
+        Caution: If you received any reimbursements from LTC contracts issued before August 1, 1996, see
+        instructions.
+ 25     Per diem limitation. Subtract line 24 from line 23 . . . . . . . . . . . . . . . . . .                                       25
+ 26     Taxable payments. Subtract line 25 from line 20. If zero or less, enter -0-. Also include this amount in
+        the total on Schedule 1 (Form 1040), line 8e, or, for taxpayers filing Form 1040-NR, on Schedule NEC
+        (Form 1040-NR), line 12. For taxpayers filing Form 1040-NR, on Schedule NEC (Form 1040-NR), line
+        12, enter “LTC” and the amount . . . . . . . . . . . . . . . . . . . . . . .                                                 26
+                                                                                                                                              Form 8853 (2025)
+
+
+===== i8853 (2025 (the revision for tax year 2025, archived from irs-prior after irs.gov posted a later revision)) page 8 of 11, in reading order =====
+Section C—Long-Term Care (LTC) Insurance Contracts
+See Filing Requirements for Section C, later. Also, for more information, see Pub. 502.
+Definitions Policyholder
+The policyholder is the person who owns the proceeds of the LTC insurance contract, life insurance contract, or viatical settlement, and can also be the insured individual. The policyholder is required to report the income, even if payment is assigned to a third party or parties. In the case of a group contract, the certificate holder is considered to be the policyholder.
+Qualified LTC Insurance Contract
+A qualified LTC insurance contract is a contract issued: • After December 31, 1996, that meets the requirements of section 7702B, including the requirement that the insured must be a chronically ill individual (defined later); or • Before January 1, 1997, that met state law requirements for LTC insurance contracts at the time when and in the state where the contract was issued and hasn't been changed materially.
+In general, amounts paid under a qualified LTC insurance contract are excluded from your income. However, if you receive Per Diem Payments (defined next), the amount you can exclude is limited.
+Per Diem Payments
+Per diem payments are payments of a fixed amount made on a periodic basis without regard to actual expenses incurred. Box 3 of Form 1099-LTC should indicate whether payments were per diem payments.
+Chronically Ill Individual
+A chronically ill individual is someone who has been certified (at least annually) by a licensed health care practitioner as: • Being unable to perform at least two activities of daily living (eating, toileting, transferring, bathing, dressing, and continence), without substantial assistance from another individual, for at least 90 days, due to a loss of functional capacity; or • Requiring substantial supervision to protect the individual from threats to health and safety due to severe cognitive impairment. An individual must have been certified within the past 12 months as meeting this condition.
+Accelerated Death Benefits
+Generally, amounts paid as accelerated death benefits under a life insurance contract or for the sale or assignment of any portion of the death benefit as part of a viatical settlement are fully excludable from your gross
+income if the insured is a Terminally Ill Individual (defined below). Accelerated death benefits paid with respect to an insured individual who is chronically ill are generally excludable from your gross income to the same extent as they would be under a qualified LTC insurance contract.
+Terminally Ill Individual
+A terminally ill individual is any individual who has been certified by a physician as having an illness or physical condition that can reasonably be expected to result in death within 24 months of the date of certification.
+Line 15
+Special rules apply in determining the taxable payments if other individuals received per diem payments under a qualified LTC insurance contract or as accelerated death benefits with respect to the insured listed on line 14a. See Multiple Payees, later, for details.
+Line 18
+Caution: If you have more than one LTC period, you must separately calculate the taxable amount of the payments received during each LTC period. To do this, complete lines 18 through 26 on separate Sections C for each LTC period. Enter the total on line 26 from each separate Section C on the Form 8853 that you attach to your tax return. See the instructions for line 21 for the LTC period.
+Line 19
+Enter the total accelerated death benefits you received with respect to the insured listed on line 14a. These amounts are generally shown in box 2 of Form 1099-LTC. Include only amounts you received while the insured was a chronically ill individual. Don't include amounts you received while the insured was a terminally ill individual. If the insured was redesignated from chronically ill to terminally ill in 2025, only include on line 19 payments received before the insured was certified as terminally ill.
+Line 21
+The number of days in your LTC period depends on which method you choose to define the LTC period. Generally, you can choose either the Contract Period method or the Equal Payment Rate method. However, special rules apply if other persons also received per diem payments in 2025 under a qualified LTC insurance contract or as accelerated death benefits with respect to the insured listed on line 14a. See Multiple Payees, later, for details.
+Method 1—Contract Period
+Under this method, your LTC period is the same period as that used by the insurance company under the contract to compute the benefits it pays you. For example, if the insurance company computes your benefits on a daily basis, your LTC period is 1 day.
+Caution: If you choose this method for defining the LTC period(s) and different LTC insurance contracts for the same insured use different contract periods, then all such LTC contracts must be treated as computing benefits on a daily basis.
+8
+Instructions for Form 8853 (2025)
+
+
+===== i8853 (2025 (the revision for tax year 2025, archived from irs-prior after irs.gov posted a later revision)) page 9 of 11, as laid out =====
+                                       Filing Requirements for Section C
+                  Go through this chart for each insured person for whom you received
+                        long-term care (LTC) payments. See Definitions, earlier.
+    Start Here
+
+  Did you (or your spouse, if filing
+  jointly) receive payments in                  Were any of those payments
+  2025 made on a per diem or             Yes    made under a qualified LTC            Yes              Complete all
+  other periodic basis under an                 insurance contract?                                    of Section C.
+  LTC insurance contract?
+
+                                                            No
+               No
+
+
+  Did you (or your spouse, if                   Did you (or your spouse, if
+  filing jointly) receive any                   filing jointly) receive any
+  accelerated death benefits in                 accelerated death benefits in          No             Complete only
+  2025 from a life insurance                    2025 from a life insurance                        lines 14a, 14b, and 17
+  policy that were made on a per                policy that were made on a per                         of Section C.
+  diem or other periodic basis?                 diem or other periodic basis?
+
+                                                            Yes
+               No
+                                                                                                       Complete only
+                                        Yes     Were any of the payments paid          No         lines 14a, 14b, 15, 16,
+          Don’t complete                        on behalf of a chronically ill
+                                                                                                 17 (if applicable), and 26
+            Section C.                          (not terminally ill) individual?
+                                                                                                        of Section C.
+                                                            Yes
+
+                                                   Complete all of Section C.
+
+
+Method 2—Equal Payment Rate                                    Line 22
+                                                               Qualified LTC services are necessary diagnostic,
+Under this method, your LTC period is the period during        preventive, therapeutic, curing, treating, mitigating, and
+which the insurance company uses the same payment              rehabilitative services, and maintenance or personal care
+rate to compute your benefits. For example, you have two       services required to treat a chronically ill individual under
+LTC periods if the insurance contract computes payments        a plan of care prescribed by a licensed health care
+at a rate of $175 per day from March 1, 2025, through May      practitioner.
+31, 2025, and then at a rate of $195 per day from June 1,
+2025, through December 31, 2025. The first LTC period is       Line 24
+92 days (from March 1 through May 31) and the second           Enter the reimbursements you received or expect to
+LTC period is 214 days (from June 1 through December           receive through insurance or otherwise for qualified LTC
+31).                                                           services provided for the insured for LTC periods in 2025.
+   You can choose this method even if you have more than       Box 3 of Form 1099-LTC should indicate if payments were
+one qualified LTC insurance contract covering the same         made on a reimbursement basis.
+period. For example, you have one insurance contract that      Caution: Generally, don't include on line 24
+pays $100 per day from March 1, 2025, through                  reimbursements for qualified LTC services you received
+December 31, 2025, and a second contract that pays             under a contract issued before August 1, 1996. However,
+$1,500 per month from March 1, 2025, through December          you must include reimbursements if the contract was
+31, 2025. You have one LTC period because each                 exchanged or modified after July 31, 1996, to increase per
+payment rate doesn't vary during the LTC period of March       diem payments or reimbursements.
+1 through December 31. However, you have two LTC
+periods if the facts are the same except that the second       Multiple Payees
+insurance contract didn't begin making payments until          If you checked “Yes” on lines 15 and 16 and the only
+May 1, 2025. The first LTC period is 61 days (March 1          payments you received were accelerated death benefits
+through April 30) and the second LTC period is 245 days        that were paid because the insured was terminally ill, skip
+(May 1 through December 31).                                   lines 17 through 25 and enter -0- on line 26.
+                                                                  In all other cases in which you checked “Yes” on
+                                                               line 15, attach a statement duplicating lines 18 through 26
+
+Instructions for Form 8853 (2025)                                                                                             9
+

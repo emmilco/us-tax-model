@@ -70,7 +70,7 @@ One pass of a review, stored once (tools/transcription/review_store.py); the for
 | output token budget | transport default (65536 for DeepSeek) |
 | interface normalization | a definition's own namespace prefix may be removed from exact published ids; raw response unchanged |
 | subject sha256 | 7386c939c369b65c52b39fef3b0a279008b8c9144b6817d453fb7df62b552b43 |
-| receipt | .transcription/ny_it201.lines-a24e4d3e7024 |
+| receipt | reviews/raw/transcription/ny_it201.lines-a24e4d3e7024 |
 | printed lines compared | 13 |
 | agree / disagree / missing | 12 / 1 / 0 |
 | extra printed lines in second | none |

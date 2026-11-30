@@ -1,0 +1,9 @@
+```yaml
+lines:
+  - key: "4"
+    status: MISMATCH
+    reason: "The IRS line is the total collectibles gain reported on \"Form 1099-DIV, box 2d; Form 2439, box 1d; and Schedule K-1 from a partnership, S corporation, estate, or trust.\" The restatement takes only Form 1099-DIV box 2d, and no refusal is shown that excludes Form 2439 or Schedule K-1 amounts."
+  - key: "7"
+    status: MATCH
+    reason: "The IRS says \"Combine lines 1 through 6. If zero or less, enter -0-.\" The restatement adds lines 1 through 6, subtracts $0 and floors the result at zero, which is the same calculation. The instruction to also enter the amount on Schedule D line 18 is a transfer, not part of this line's value."
+```

@@ -1,0 +1,20 @@
+```yaml
+verdict: "NARROW"
+findings:
+  - kind: "NARROW"
+    situation: "A filer owns more than 50% of a U.S. corporation, partnership or LLC, or is a more-than-50% present beneficiary of a U.S. trust, and that entity holds a foreign bank account the filer cannot sign on."
+    irs_text: "fincen114 p. 5, Financial Interest: \"the owner of record or holder of legal title is one of the following: ... b. A corporation in which the United States person owns directly or indirectly ... more than 50 percent ... e. A trust in which the United States person has a greater than 50 percent present beneficial interest\"; i1040sb p. 3: \"For definitions of 'financial interest' ... see the instructions for FinCEN Form 114.\""
+    why: "Line 7a and the FBAR line apply here, but a filer can truthfully answer no to every helper. The entity is domestic, so helpers 4 and 3 do not apply. The account is the entity's and the filer has no power to sign, so helper 1 does not apply. The filer owns nothing abroad directly, so helper 2 does not apply. Line 7a's own help counts such a company's account, but the gate never reaches that help."
+  - kind: "NARROW"
+    situation: "A parent files Form 8814 to report a child's interest and dividends, and the child holds a foreign account or other specified foreign financial asset."
+    irs_text: "i8938 p. 8, Interests in Assets Generating Certain Unearned Income of Children: \"If you file Form 8814 ... you have an interest in any specified foreign financial asset held by the child.\""
+    why: "The parent can have to file Form 8938 based on the child's asset. Every helper asks only about the filer or spouse, so the parent truthfully answers no and the 8938 question is never asked."
+  - kind: "UNCLEAR"
+    situation: "A filer holds a cash-value life insurance or annuity policy from a foreign insurer, foreign mutual fund shares, or directly held stock, bonds or swaps of a foreign issuer or counterparty."
+    irs_text: "i1040sb p. 2: \"A financial account also includes ... an insurance policy with a cash value ... an annuity policy with a cash value, and shares in a mutual fund\"; i8938 p. 7: \"Stock issued by a foreign corporation ... A note, bond ... issued by a foreign person ... swap ... with a foreign counterparty.\""
+    why: "Helper 1 lists only bank, investment, pension, payment or crypto accounts, which may not suggest an insurance policy. Helper 2 asks about things 'outside the United States'; a filer could reasonably decide that a policy or a contract with a foreign issuer is not located abroad and answer no."
+  - kind: "WIDE"
+    situation: "A filer has only an account, investment or company in Puerto Rico or another U.S. territory that is not held at a possession-organized financial institution, or is merely a director of a foreign company with no foreign account."
+    irs_text: "fincen114 p. 5, United States: \"includes ... all United States territories and possessions\"; i1040sb p. 3: \"Puerto Rico and the other U.S. territories count as inside the United States here\" (line 7a help)."
+    why: "These answers turn the condition on, yet line 7a and the FBAR line can have no amount, and Form 8938 may not apply. The cost is only a few extra questions."
+```

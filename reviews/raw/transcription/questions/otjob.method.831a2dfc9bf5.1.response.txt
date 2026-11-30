@@ -1,0 +1,19 @@
+```yaml
+verdict: "WIDE"
+findings:
+  - kind: "WIDE"
+    situation: "A filer is paid double time, or time-and-a-half, for hours that are not over 40 in the workweek (state daily overtime, weekend or holiday rates), and the statement's overtime total includes that pay; the filer truthfully picks total_double, premium_double or total_time_and_half."
+    source_text: "i1040gi p. 106: 'Extra pay for certain weekends or holidays is generally not qualified overtime compensation if the employee doesn't work more than 40 hours in the workweek'; n-25-69 p. 23 (C)/(D): 'for hours worked in excess of 40 hours in a workweek'"
+    why: "The options say only 'overtime paid at double time' and 'overtime hours paid at time-and-a-half'. They never limit these to FLSA hours over 40 in a workweek. So the method chosen applies the fraction to pay that is not FLSA-required overtime, and non-qualified premium pay reaches column (b)."
+    bound: ""
+  - kind: "UNCLEAR"
+    situation: "One employer pays some overtime hours at time-and-a-half and others at double time, and the statement shows a single overtime total or premium line covering both."
+    source_text: "i1040gi p. 107, method 4: 'multiply the total amount by the appropriate fraction'; n-25-69 p. 24 (D): 'an appropriately smaller fraction'"
+    why: "The filer can choose only one option. Reading the statement as 'paid at time-and-a-half' (divide by 3) or as 'double time' (multiply by 1/4 or 1/2) gives different amounts. Nothing tells the filer that a mixed-rate total belongs under 'other'."
+    bound: ""
+  - kind: "UNCLEAR"
+    situation: "A double-time worker's pay stub has a line labeled 'overtime premium' showing the full extra 1x pay above the regular rate."
+    source_text: "i1040gi p. 106: 'This \"half\" portion may be described by employers on various forms and statements as \"overtime premium\" or \"FLSA Overtime Premium\"'; p. 107 Example 2: '$10,000 of the overtime pay was the premium amount'"
+    why: "The 'premium' option's text, 'a statement shows ... the FLSA Overtime Premium', matches the stub's label, so the filer could pick 'premium' (no fraction applied) rather than 'premium_double' (multiply by one-half). That choice doubles the amount."
+    bound: ""
+```

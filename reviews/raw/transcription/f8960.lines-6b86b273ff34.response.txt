@@ -1,0 +1,8 @@
+lines:
+  - id: f8960.line1
+    printed: "1"
+    label: "Taxable interest (see instructions)"
+    type: Dollars
+    expr: {op: copy, from: f1040.line2b}
+    refuses: [f8960.election_6013g]
+    note: "The Line 1 instructions say to enter taxable interest from Form 1040 or 1040-SR, line 2b. Adjustments for interest earned in a non-section 1411 trade or business, and for self-charged interest, go on line 7, not here, so line 1 copies line 2b unchanged. One point was open. The instructions refer to the rules for dual-status filers and for section 6013(g)/(h) elections. If such an election is made but not applied for NIIT, each spouse figures NII separately, so this line would not be the joint line 2b. I read that as outside what this line computes and list f8960.election_6013g under refuses rather than adding an input for a separately figured interest amount."

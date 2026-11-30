@@ -1,0 +1,15 @@
+```yaml
+lines:
+  - key: "17a"
+    status: MATCH
+    reason: "The instructions say 'Enter in box 17a the NYS withholding, labeled as State income tax on federal Form W-2', with corrected W-2c information entered for corrected forms. They also say to leave 17a blank when there is no NYS withholding, and the restatement's condition reflects that."
+  - key: "17a (whole dollars)"
+    status: MATCH
+    reason: "The form says 'enter whole dollar amounts only... drop amounts below 50 cents and increase amounts from 50 to 99 cents to the next dollar.' That is rounding to the nearest dollar with half up, as restated."
+  - key: "19"
+    status: MATCH
+    reason: "Box 19 holds local income tax withheld, completed only for NYC or Yonkers in the Locality a/b boxes labeled 'NYC'. The restatement takes the NYC amount and is blank otherwise. The Yonkers refusal only narrows the supported cases and names the excluded Yonkers withholding (IT-201 line 74)."
+  - key: "19 (whole dollars)"
+    status: MATCH
+    reason: "The same whole-dollar rule applies: 'drop amounts below 50 cents and increase amounts from 50 to 99 cents to the next dollar.' This matches rounding half up to $1."
+```

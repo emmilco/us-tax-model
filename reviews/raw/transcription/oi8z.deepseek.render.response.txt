@@ -1,0 +1,7 @@
+lines:
+  - key: "8z (type)"
+    status: MATCH
+    reason: "The listed categories track the IRS line 8z examples, including RTAA, recoveries, corrective-distribution losses, insurance dividends above net premiums, charitable recapture, disaster relief, Coverdell/QTP distributions, and kickbacks; the Schedule C exclusion for self-employment kickbacks is also stated in Pub. 525."
+  - key: "8z (amount)"
+    status: MISMATCH
+    reason: "The line is NonNegDollars, but the IRS line 8z examples include a 'Loss on certain corrective distributions of excess deferrals'; a loss cannot be entered as a nonnegative amount to include in income."

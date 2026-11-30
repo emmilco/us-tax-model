@@ -291,7 +291,7 @@
    "printed": "2 (box)",
    "project_expr_sha256": "c0d4149bc2dcf1f1887619ca33ba2c8de0ffff39ccdd744d9293e5c397d36acf",
    "second_expr_sha256": "c579b0b7c745ff5e9406dc4fdfbfac1ffe5cb9bac5c2f664abf256dae29dbc66",
-   "ruling": "Ruling: model error; dependent.dc_count is a constant one per dependent, not an already-filtered qualifying-person count. The second omits the qualifying-person filter, contrary to f2441 (2025) p.1 line2 box and i2441 p.3 Line2. With four claimed dependents (one age5 and three age16, none disabled), only the age5 child qualifies: the project box is false, the second true. The saved evaluator witness is .transcription/f2441-flash-count-witness.json.",
+   "ruling": "Ruling: model error; dependent.dc_count is a constant one per dependent, not an already-filtered qualifying-person count. The second omits the qualifying-person filter, contrary to f2441 (2025) p.1 line2 box and i2441 p.3 Line2. With four claimed dependents (one age5 and three age16, none disabled), only the age5 child qualifies: the project box is false, the second true. The saved evaluator witness is reviews/raw/transcription/f2441-flash-count-witness.json.",
    "context": "2e0136cf8c7d08725bf754837465aab53b68ad0df722654a89a3e768ef10769b",
    "subject_key": "f9a2bb6f600e898c75c9f25c0dfaf8d5839b33b1d778c22f6c766089af67a86d"
   },
@@ -597,7 +597,7 @@
    "printed": "27",
    "project_expr_sha256": "d49181e3b8d7e36ae0430f68dc0bcb6d79a1153f677bdd0b8bae2fb31f55abf5",
    "second_expr_sha256": "169db1167a9988c508bd0e84aa4224f4c9e4ce7120bddc56af5e9734bd67761e",
-   "ruling": "Ruling: model error; the second counts every dependent because its sum_over has no qualifying-person filter. f2441 (2025) p.2 line27 grants $6000 only for two or more qualifying persons. The witness with one age5 child and three age16 non-disabled dependents gives a $3000 project limit and a $6000 second limit. dependent.dc_count is an unconditional Count1, as declared in dependent.yaml, so its field name does not implement the missing predicate. Witness: .transcription/f2441-flash-count-witness.json.",
+   "ruling": "Ruling: model error; the second counts every dependent because its sum_over has no qualifying-person filter. f2441 (2025) p.2 line27 grants $6000 only for two or more qualifying persons. The witness with one age5 child and three age16 non-disabled dependents gives a $3000 project limit and a $6000 second limit. dependent.dc_count is an unconditional Count1, as declared in dependent.yaml, so its field name does not implement the missing predicate. Witness: reviews/raw/transcription/f2441-flash-count-witness.json.",
    "context": "2e0136cf8c7d08725bf754837465aab53b68ad0df722654a89a3e768ef10769b",
    "subject_key": "0d7ea36da7380e6e3fba5632495bb7bb869e89d53e9bf03636105b2359e576a3"
   },
@@ -706,7 +706,7 @@
    "printed": "3",
    "project_expr_sha256": "fed133658dacfbf58e47ccb68909031cd4d0fdb53fbb12da3d1ba285a2cfb82c",
    "second_expr_sha256": "6319676e11ed660b917727cc1ab6a67094a1d23a15b2f4b6df8aad7095c7fd64",
-   "ruling": "Ruling: model error; the no-benefits branch uses line27 as its cap, but the second line27 counts all dependents instead of qualifying persons. On the four-dependent witness with one age5 qualifying child and $4000 care expenses, f2441 (2025) p.1 line3 caps at $3000; the second gives $4000 because its cap is $6000. Both the expense inputs and the evaluator results are saved in .transcription/f2441-flash-count-witness.json. The correlated error still counts as an error on this separately judged line.",
+   "ruling": "Ruling: model error; the no-benefits branch uses line27 as its cap, but the second line27 counts all dependents instead of qualifying persons. On the four-dependent witness with one age5 qualifying child and $4000 care expenses, f2441 (2025) p.1 line3 caps at $3000; the second gives $4000 because its cap is $6000. Both the expense inputs and the evaluator results are saved in reviews/raw/transcription/f2441-flash-count-witness.json. The correlated error still counts as an error on this separately judged line.",
    "context": "2e0136cf8c7d08725bf754837465aab53b68ad0df722654a89a3e768ef10769b",
    "subject_key": "17c0ec6769a3ee7bc97a4b28eab613ae9e2da1017e8cd1b2f39dbae3385d23bb"
   },
@@ -966,7 +966,7 @@
    "printed": "f2441.one_box10",
    "project_expr_sha256": "07e65e0fbb91786a0f45597405cd5111f59328ae39367ab065d419b1c3f39555",
    "second_expr_sha256": "03a6a6c1d1f8d3caf5cf38f17d15da86f5a2aa0420ea51c6f2ca952e685b7de4",
-   "ruling": "Ruling: model error; the published Bool interface is exactly one person with positive W-2 box10, not any positive aggregate box10 amount. On the saved two-spouse witness each spouse has $1000 in box10: the project returns false and the second returns true. This changes the attribution interface used under existing owner ambiguity amb.2025.dc_line1e_attribution; it is not a new interpretation of an IRS amount. The closed prompt explicitly requires deriving the named helper, not replacing it with another question. Concrete inputs and values are in .transcription/f2441-flash-count-witness.json.",
+   "ruling": "Ruling: model error; the published Bool interface is exactly one person with positive W-2 box10, not any positive aggregate box10 amount. On the saved two-spouse witness each spouse has $1000 in box10: the project returns false and the second returns true. This changes the attribution interface used under existing owner ambiguity amb.2025.dc_line1e_attribution; it is not a new interpretation of an IRS amount. The closed prompt explicitly requires deriving the named helper, not replacing it with another question. Concrete inputs and values are in reviews/raw/transcription/f2441-flash-count-witness.json.",
    "context": "2e0136cf8c7d08725bf754837465aab53b68ad0df722654a89a3e768ef10769b",
    "subject_key": "d1c277d2eb21ef815e3266ee81ceda4023a1044ddc17202905ccc5978705c007"
   },

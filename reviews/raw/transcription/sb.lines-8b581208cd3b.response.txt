@@ -1,0 +1,48 @@
+```yaml
+lines:
+  - id: sb.h_zero
+    printed: "(helper)"
+    label: "Zero amount (no excludable or nominee amount in the supported case)"
+    type: NonNegDollars
+    expr: {op: param, ref: ss.zero}
+    note: "No zero-valued money parameter under the sb prefix is supplied, so this uses the catalog's zero-valued money parameter ss.zero."
+  - id: sb.interest_total
+    printed: "(helper)"
+    label: "Total of the taxable interest amounts listed on line 1 (each payer's interest)"
+    type: NonNegDollars
+    expr: {op: sum_over, collection: interest, field: interest.amount}
+    note: "The interface name does not say whether this means the line 1 total before any nominee or other subtraction, or line 4 (taxable interest after line 3). Line 4 is declared Dollars and this interface is declared NonNegDollars, so I read it as the total of the payer amounts on line 1. Line 2 copies it in the supported case."
+  - id: sb.line2
+    printed: "2"
+    label: "Add the amounts on line 1"
+    type: NonNegDollars
+    expr: {op: copy, from: sb.interest_total}
+    refuses: [sb.nominee, sb.bond_special]
+    note: "Under the instructions, nominee distributions, accrued interest, OID adjustments and ABP adjustments are subtracted from the line 1 subtotal before line 2. Those cases are refused through sb.nominee and sb.bond_special, so line 2 is the plain total of the payer amounts."
+  - id: sb.line3
+    printed: "3"
+    label: "Excludable interest on series EE and I U.S. savings bonds issued after 1989. Attach Form 8815"
+    type: NonNegDollars
+    expr: {op: copy, from: sb.h_zero}
+    refuses: [sb.bond_special]
+    note: "The Form 8815 exclusion is screened by sb.bond_special, which is refused. In the supported case no exclusion is claimed, so the line is zero."
+  - id: sb.ordinary_dividends_if_dividends
+    printed: "(helper)"
+    label: "Ordinary dividends (Form 1099-DIV box 1a) when the filer has dividends; otherwise zero"
+    type: NonNegDollars
+    expr:
+      op: choose
+      alternatives:
+        - guard: {op: test, eq: [div.any, {const: true}]}
+          then: sb.ordinary_dividends
+        - guard: {op: test, eq: [div.any, {const: false}]}
+          then: sb.h_zero
+    note: "The interface name implies a gate on whether there are dividends. I read the gate as div.any (owns shares or got a Form 1099-DIV); when it is false the amount is zero and sb.ordinary_dividends is not needed."
+  - id: sb.line6
+    printed: "6"
+    label: "Add the amounts on line 5. Enter the total here and on Form 1040 or 1040-SR, line 3b"
+    type: NonNegDollars
+    expr: {op: copy, from: sb.ordinary_dividends_if_dividends}
+    refuses: [sb.nominee, sb.bond_special]
+    note: "A nominee distribution would be subtracted from the line 5 subtotal before line 6. That case and other adjustments to dividends shown on forms are refused, so line 6 is the total box 1a ordinary dividends."
+```

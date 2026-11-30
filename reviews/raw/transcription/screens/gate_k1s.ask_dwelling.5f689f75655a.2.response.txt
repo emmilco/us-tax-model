@@ -1,0 +1,12 @@
+```yaml
+verdict: "NARROW"
+findings:
+  - kind: "NARROW"
+    situation: "The S corporation passes through deductions or credits from a dwelling-unit rental that a shareholder used personally, for example a section 179 deduction (box 11), other deductions (box 12) or rental credits (box 13), while box 2 and box 3 are blank because the rental's net income is zero or is reported only through those other items."
+    irs_text: "If you have net income (loss), deductions, or credits from either of the following activities, treat such amounts as nonpassive ... 1. The rental of a dwelling unit any shareholder used for personal purposes ... (i1120ssk 2025 p. 5)"
+    why: "The rule reaches deductions and credits from the dwelling rental, not just net rental income. The computed gate looks only at boxes 2 and 3, so in this case it is false and the nonpassive treatment is silently dropped."
+  - kind: "UNCLEAR"
+    situation: "The S corporation has a fiscal tax year, and the shareholder's personal use falls in its tax year but not in calendar 2025, or the reverse."
+    irs_text: "used for personal purposes during the year for more than the greater of 14 days or 10% of the number of days that the residence was rented at fair rental value (i1120ssk 2025 p. 5)"
+    why: "The question asks about use 'In 2025', while the text measures use 'during the year', which means the corporation's tax year. A filer of a fiscal-year S corporation could count the wrong period and truthfully answer no."
+```

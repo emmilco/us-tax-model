@@ -1,0 +1,6 @@
+verdict: "COVERS"
+findings:
+  - kind: "WIDE"
+    situation: "A filer has only unreported tips of $20 or more per month from a private employer and no government employment tips."
+    irs_text: "f4137 p. 2, Line 5: 'Enter only the tips you weren’t required to report to your employer because the total received was less than $20 in a calendar month'; p. 2, Line 10: 'If line 6 includes tips you received for work you did as a federal, state, or local government employee...'"
+    why: "The gate holds because Form 4137 line 2 is more than zero, but the IRS text gives line 5 no amount and the government-tips line no amount. The extra questions are harmless over-asking."

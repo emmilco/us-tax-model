@@ -1,0 +1,7689 @@
+{
+ "bank": {
+  "evaluation_failures": 0,
+  "fixtures": 2761,
+  "generated": 500,
+  "partial_bases": 40,
+  "partial_records": 0,
+  "return_states": {
+   "completed": 1564,
+   "incomplete": 418,
+   "refused": 1279
+  },
+  "seed": 20261026
+ },
+ "errors": [
+  {
+   "line": "f2441.line5",
+   "message": "f2441.f2441.line5: reference 'f2441.spouse_died' does not resolve"
+  },
+  {
+   "line": "f2441.line5",
+   "message": "f2441.f2441.line5: comparison operands have incompatible types"
+  },
+  {
+   "line": "f2441.line5",
+   "message": "f2441.f2441.line5: reference 'f2441.spouse_died' does not resolve"
+  },
+  {
+   "line": "f2441.line5",
+   "message": "f2441.f2441.line5: comparison operands have incompatible types"
+  },
+  {
+   "line": "f2441.line16",
+   "message": "f2441.f2441.line16: reference 'f2441.paid_2026' does not resolve"
+  },
+  {
+   "line": "f2441.line4",
+   "message": "f2441.f2441.__type_gate_2: reference 'f2441.student_disabled' does not resolve"
+  },
+  {
+   "line": "f2441.line4",
+   "message": "f2441.f2441.__type_gate_2: comparison operands have incompatible types"
+  },
+  {
+   "line": "f2441.line5",
+   "message": "f2441.f2441.__type_gate_3: reference 'f2441.student_disabled' does not resolve"
+  },
+  {
+   "line": "f2441.line5",
+   "message": "f2441.f2441.__type_gate_3: comparison operands have incompatible types"
+  },
+  {
+   "line": "f2441.clw2",
+   "message": "f2441.f2441.__type_gate_5: reference 'scope.credits' does not resolve"
+  },
+  {
+   "line": "f2441.clw2",
+   "message": "f2441.f2441.__type_gate_5: comparison operands have incompatible types"
+  },
+  {
+   "line": "f2441.line18",
+   "message": "f2441.f2441.__type_gate_8: reference 'f2441.student_disabled' does not resolve"
+  },
+  {
+   "line": "f2441.line18",
+   "message": "f2441.f2441.__type_gate_8: comparison operands have incompatible types"
+  },
+  {
+   "line": "f2441.line19",
+   "message": "f2441.f2441.__type_gate_9: reference 'f2441.student_disabled' does not resolve"
+  },
+  {
+   "line": "f2441.line19",
+   "message": "f2441.f2441.__type_gate_9: comparison operands have incompatible types"
+  }
+ ],
+ "failures": [],
+ "family": "claude",
+ "form": "f2441",
+ "invalid_lines": [
+  "f2441.line5",
+  "f2441.line16",
+  "f2441.line4",
+  "f2441.clw2",
+  "f2441.line18",
+  "f2441.line19",
+  "f2441.h_min34",
+  "f2441.h_min345",
+  "f2441.line6",
+  "f2441.line9a",
+  "f2441.line9c",
+  "f2441.clw3",
+  "f2441.line10",
+  "f2441.line11",
+  "f2441.line17",
+  "f2441.h_min1718",
+  "f2441.h_min171819",
+  "f2441.line20",
+  "f2441.h_min2021",
+  "f2441.line24",
+  "f2441.h_line25_yes",
+  "f2441.line25",
+  "f2441.line26",
+  "f2441.has_1e",
+  "f2441.line28",
+  "f2441.line29",
+  "f2441.line30",
+  "f2441.line31",
+  "f2441.line3"
+ ],
+ "lines": [
+  {
+   "absent": 0,
+   "agree": 0,
+   "branches": {
+    "differing_choose_lines": 0,
+    "untaken": 0,
+    "untaken_examples": []
+   },
+   "candidate": "f2441.has_1e",
+   "candidate_shown_when": null,
+   "compared": 0,
+   "completed_witnesses": [
+    {
+     "candidate_error": "invalid candidate declaration",
+     "instance": "f2441",
+     "kind": "candidate-invalid",
+     "project": {
+      "kind": "bool",
+      "value": false
+     },
+     "project_return": "completed",
+     "source": {
+      "id": "stage14.asset.hy_5yr",
+      "kind": "fixture"
+     }
+    },
+    {
+     "candidate_error": "invalid candidate declaration",
+     "instance": "f2441",
+     "kind": "candidate-invalid",
+     "project": {
+      "kind": "bool",
+      "value": false
+     },
+     "project_return": "completed",
+     "source": {
+      "id": "stage14.asset.mq_7yr",
+      "kind": "fixture"
+     }
+    },
+    {
+     "candidate_error": "invalid candidate declaration",
+     "instance": "f2441",
+     "kind": "candidate-invalid",
+     "project": {
+      "kind": "bool",
+      "value": false
+     },
+     "project_return": "completed",
+     "source": {
+      "id": "stage14.asset.mq_mixed",
+      "kind": "fixture"
+     }
+    },
+    {
+     "candidate_error": "invalid candidate declaration",
+     "instance": "f2441",
+     "kind": "candidate-invalid",
+     "project": {
+      "kind": "bool",
+      "value": false
+     },
+     "project_return": "completed",
+     "source": {
+      "id": "stage14.asset.mq_not",
+      "kind": "fixture"
+     }
+    },
+    {
+     "candidate_error": "invalid candidate declaration",
+     "instance": "f2441",
+     "kind": "candidate-invalid",
+     "project": {
+      "kind": "bool",
+      "value": false
+     },
+     "project_return": "completed",
+     "source": {
+      "id": "stage14.asset.bonus_100",
+      "kind": "fixture"
+     }
+    },
+    {
+     "candidate_error": "invalid candidate declaration",
+     "instance": "f2441",
+     "kind": "candidate-invalid",
+     "project": {
+      "kind": "bool",
+      "value": false
+     },
+     "project_return": "completed",
+     "source": {
+      "id": "mut.asset.prior_bonus_assets.this_year_ignored",
+      "kind": "fixture"
+     }
+    }
+   ],
+   "differ": 0,
+   "handle": "f2441.has_1e",
+   "in_scope": 0,
+   "in_scope_agree": 0,
+   "invalid": 3261,
+   "kinds": {
+    "candidate-invalid": 3261
+   },
+   "kinds_by_return": {
+    "completed": {
+     "candidate-invalid": 1564
+    },
+    "incomplete": {
+     "candidate-invalid": 418
+    },
+    "refused": {
+     "candidate-invalid": 1279
+    }
+   },
+   "open_at_triage": false,
+   "project": "f2441.has_1e",
+   "shown_when": null,
+   "sources": {},
+   "status": "DISAGREE",
+   "triage": "candidate invalid",
+   "witnesses": [
+    {
+     "candidate_error": "invalid candidate declaration",
+     "instance": "f2441",
+     "kind": "candidate-invalid",
+     "project": {
+      "kind": "bool",
+      "value": false
+     },
+     "project_return": "completed",
+     "source": {
+      "id": "stage14.asset.hy_5yr",
+      "kind": "fixture"
+     }
+    },
+    {
+     "candidate_error": "invalid candidate declaration",
+     "instance": "f2441",
+     "kind": "candidate-invalid",
+     "project": {
+      "kind": "bool",
+      "value": false
+     },
+     "project_return": "completed",
+     "source": {
+      "id": "stage14.asset.mq_7yr",
+      "kind": "fixture"
+     }
+    },
+    {
+     "candidate_error": "invalid candidate declaration",
+     "instance": "f2441",
+     "kind": "candidate-invalid",
+     "project": {
+      "kind": "bool",
+      "value": false
+     },
+     "project_return": "completed",
+     "source": {
+      "id": "stage14.asset.mq_mixed",
+      "kind": "fixture"
+     }
+    },
+    {
+     "candidate_error": "invalid candidate declaration",
+     "instance": "f2441",
+     "kind": "candidate-invalid",
+     "project": {
+      "kind": "bool",
+      "value": false
+     },
+     "project_return": "completed",
+     "source": {
+      "id": "stage14.asset.mq_not",
+      "kind": "fixture"
+     }
+    },
+    {
+     "candidate_error": "invalid candidate declaration",
+     "instance": "f2441",
+     "kind": "candidate-invalid",
+     "project": {
+      "kind": "bool",
+      "value": false
+     },
+     "project_return": "completed",
+     "source": {
+      "id": "stage14.asset.bonus_100",
+      "kind": "fixture"
+     }
+    },
+    {
+     "candidate_error": "invalid candidate declaration",
+     "instance": "f2441",
+     "kind": "candidate-invalid",
+     "project": {
+      "kind": "bool",
+      "value": false
+     },
+     "project_return": "completed",
+     "source": {
+      "id": "mut.asset.prior_bonus_assets.this_year_ignored",
+      "kind": "fixture"
+     }
+    }
+   ]
+  },
+  {
+   "absent": 0,
+   "agree": 3607,
+   "branches": {
+    "differing_choose_lines": 1,
+    "untaken": 0,
+    "untaken_examples": []
+   },
+   "candidate": "f2441.line_a",
+   "candidate_shown_when": null,
+   "compared": 3618,
+   "completed_witnesses": [],
+   "differ": 11,
+   "handle": "A",
+   "in_scope": 3617,
+   "in_scope_agree": 3606,
+   "invalid": 0,
+   "kinds": {
+    "candidate-unknown": 9,
+    "project-unknown": 2
+   },
+   "kinds_by_return": {
+    "incomplete": {
+     "candidate-unknown": 7,
+     "project-unknown": 1
+    },
+    "refused": {
+     "candidate-unknown": 2,
+     "project-unknown": 1
+    }
+   },
+   "open_at_triage": false,
+   "pass": "1f97dceea951",
+   "project": "f2441.line_a",
+   "shown_when": null,
+   "sources": {
+    "fixture": 2761,
+    "generated": 500,
+    "partial": 357
+   },
+   "status": "DISAGREE",
+   "triage": "differs",
+   "witnesses": [
+    {
+     "candidate": {
+      "input": "household.home_cost",
+      "kind": "unknown",
+      "reason": "no input supplied for household.home_cost"
+     },
+     "candidate_operands": [
+      {
+       "ref": "f1040.status",
+       "value": {
+        "kind": "enum",
+        "value": "mfs"
+       }
+      },
+      {
+       "ref": "\"mfs\"",
+       "value": {
+        "kind": "enum",
+        "value": "mfs"
+       }
+      },
+      {
+       "ref": "household.mfs_living",
+       "value": {
+        "kind": "enum",
+        "value": "apart_all_year"
+       }
+      },
+      {
+       "ref": "\"together_late\"",
+       "value": {
+        "kind": "enum",
+        "value": "together_late"
+       }
+      },
+      {
+       "ref": "household.home_cost",
+       "value": {
+        "input": "household.home_cost",
+        "kind": "unknown",
+        "reason": "no input supplied for household.home_cost"
+       }
+      },
+      {
+       "ref": "true",
+       "value": {
+        "kind": "bool",
+        "value": true
+       }
+      },
+      {
+       "ref": "f2441.h_qp_lived_count",
+       "value": {
+        "kind": "count",
+        "value": 0
+       }
+      },
+      {
+       "ref": "0",
+       "value": {
+        "kind": "count",
+        "value": 0
+       }
+      },
+      {
+       "ref": "f2441.nondependent",
+       "value": {
+        "input": "f2441.nondependent",
+        "kind": "unknown",
+        "reason": "no input supplied for f2441.nondependent"
+       }
+      },
+      {
+       "ref": "true",
+       "value": {
+        "kind": "bool",
+        "value": true
+       }
+      }
+     ],
+     "instance": "f2441",
+     "kind": "candidate-unknown",
+     "project": {
+      "kind": "bool",
+      "value": false
+     },
+     "project_operands": [
+      {
+       "ref": "household.mfs_apart_last6",
+       "value": {
+        "kind": "bool",
+        "value": true
+       }
+      },
+      {
+       "ref": "true",
+       "value": {
+        "kind": "bool",
+        "value": true
+       }
+      },
+      {
+       "ref": "f2441.line_a_home",
+       "value": {
+        "kind": "bool",
+        "value": false
+       }
+      }
+     ],
+     "project_return": "incomplete",
+     "source": {
+      "id": "classm.s1.13.deepseek",
+      "kind": "fixture"
+     }
+    },
+    {
+     "candidate": {
+      "input": "household.home_cost",
+      "kind": "unknown",
+      "reason": "no input supplied for household.home_cost"
+     },
+     "candidate_operands": [
+      {
+       "ref": "f1040.status",
+       "value": {
+        "kind": "enum",
+        "value": "mfs"
+       }
+      },
+      {
+       "ref": "\"mfs\"",
+       "value": {
+        "kind": "enum",
+        "value": "mfs"
+       }
+      },
+      {
+       "ref": "household.mfs_living",
+       "value": {
+        "kind": "enum",
+        "value": "apart_all_year"
+       }
+      },
+      {
+       "ref": "\"together_late\"",
+       "value": {
+        "kind": "enum",
+        "value": "together_late"
+       }
+      },
+      {
+       "ref": "household.home_cost",
+       "value": {
+        "input": "household.home_cost",
+        "kind": "unknown",
+        "reason": "no input supplied for household.home_cost"
+       }
+      },
+      {
+       "ref": "true",
+       "value": {
+        "kind": "bool",
+        "value": true
+       }
+      },
+      {
+       "ref": "f2441.h_qp_lived_count",
+       "value": {
+        "kind": "count",
+        "value": 0
+       }
+      },
+      {
+       "ref": "0",
+       "value": {
+        "kind": "count",
+        "value": 0
+       }
+      },
+      {
+       "ref": "f2441.nondependent",
+       "value": {
+        "input": "f2441.nondependent",
+        "kind": "unknown",
+        "reason": "no input supplied for f2441.nondependent"
+       }
+      },
+      {
+       "ref": "true",
+       "value": {
+        "kind": "bool",
+        "value": true
+       }
+      }
+     ],
+     "instance": "f2441",
+     "kind": "candidate-unknown",
+     "project": {
+      "kind": "bool",
+      "value": false
+     },
+     "project_operands": [
+      {
+       "ref": "household.mfs_apart_last6",
+       "value": {
+        "kind": "bool",
+        "value": true
+       }
+      },
+      {
+       "ref": "true",
+       "value": {
+        "kind": "bool",
+        "value": true
+       }
+      },
+      {
+       "ref": "f2441.line_a_home",
+       "value": {
+        "kind": "bool",
+        "value": false
+       }
+      }
+     ],
+     "project_return": "incomplete",
+     "source": {
+      "id": "classm.s1.13",
+      "kind": "fixture"
+     }
+    },
+    {
+     "candidate": {
+      "input": "household.home_cost",
+      "kind": "unknown",
+      "reason": "no input supplied for household.home_cost"
+     },
+     "candidate_operands": [
+      {
+       "ref": "f1040.status",
+       "value": {
+        "kind": "enum",
+        "value": "mfs"
+       }
+      },
+      {
+       "ref": "\"mfs\"",
+       "value": {
+        "kind": "enum",
+        "value": "mfs"
+       }
+      },
+      {
+       "ref": "household.mfs_living",
+       "value": {
+        "kind": "enum",
+        "value": "apart_all_year"
+       }
+      },
+      {
+       "ref": "\"together_late\"",
+       "value": {
+        "kind": "enum",
+        "value": "together_late"
+       }
+      },
+      {
+       "ref": "household.home_cost",
+       "value": {
+        "input": "household.home_cost",
+        "kind": "unknown",
+        "reason": "no input supplied for household.home_cost"
+       }
+      },
+      {
+       "ref": "true",
+       "value": {
+        "kind": "bool",
+        "value": true
+       }
+      },
+      {
+       "ref": "f2441.h_qp_lived_count",
+       "value": {
+        "kind": "count",
+        "value": 0
+       }
+      },
+      {
+       "ref": "0",
+       "value": {
+        "kind": "count",
+        "value": 0
+       }
+      },
+      {
+       "ref": "f2441.nondependent",
+       "value": {
+        "input": "f2441.nondependent",
+        "kind": "unknown",
+        "reason": "no input supplied for f2441.nondependent"
+       }
+      },
+      {
+       "ref": "true",
+       "value": {
+        "kind": "bool",
+        "value": true
+       }
+      }
+     ],
+     "instance": "f2441",
+     "kind": "candidate-unknown",
+     "project": {
+      "kind": "bool",
+      "value": false
+     },
+     "project_operands": [
+      {
+       "ref": "household.mfs_apart_last6",
+       "value": {
+        "kind": "bool",
+        "value": true
+       }
+      },
+      {
+       "ref": "true",
+       "value": {
+        "kind": "bool",
+        "value": true
+       }
+      },
+      {
+       "ref": "f2441.line_a_home",
+       "value": {
+        "kind": "bool",
+        "value": false
+       }
+      }
+     ],
+     "project_return": "incomplete",
+     "source": {
+      "id": "classm.ssb.2",
+      "kind": "fixture"
+     }
+    },
+    {
+     "candidate": {
+      "input": "household.home_cost",
+      "kind": "unknown",
+      "reason": "no input supplied for household.home_cost"
+     },
+     "candidate_operands": [
+      {
+       "ref": "f1040.status",
+       "value": {
+        "kind": "enum",
+        "value": "mfs"
+       }
+      },
+      {
+       "ref": "\"mfs\"",
+       "value": {
+        "kind": "enum",
+        "value": "mfs"
+       }
+      },
+      {
+       "ref": "household.mfs_living",
+       "value": {
+        "kind": "enum",
+        "value": "apart_last6"
+       }
+      },
+      {
+       "ref": "\"together_late\"",
+       "value": {
+        "kind": "enum",
+        "value": "together_late"
+       }
+      },
+      {
+       "ref": "household.home_cost",
+       "value": {
+        "input": "household.home_cost",
+        "kind": "unknown",
+        "reason": "no input supplied for household.home_cost"
+       }
+      },
+      {
+       "ref": "true",
+       "value": {
+        "kind": "bool",
+        "value": true
+       }
+      },
+      {
+       "ref": "f2441.h_qp_lived_count",
+       "value": {
+        "kind": "count",
+        "value": 0
+       }
+      },
+      {
+       "ref": "0",
+       "value": {
+        "kind": "count",
+        "value": 0
+       }
+      },
+      {
+       "ref": "f2441.nondependent",
+       "value": {
+        "input": "f2441.nondependent",
+        "kind": "unknown",
+        "reason": "no input supplied for f2441.nondependent"
+       }
+      },
+      {
+       "ref": "true",
+       "value": {
+        "kind": "bool",
+        "value": true
+       }
+      }
+     ],
+     "instance": "f2441",
+     "kind": "candidate-unknown",
+     "project": {
+      "kind": "bool",
+      "value": false
+     },
+     "project_operands": [
+      {
+       "ref": "household.mfs_apart_last6",
+       "value": {
+        "kind": "bool",
+        "value": true
+       }
+      },
+      {
+       "ref": "true",
+       "value": {
+        "kind": "bool",
+        "value": true
+       }
+      },
+      {
+       "ref": "f2441.line_a_home",
+       "value": {
+        "kind": "bool",
+        "value": false
+       }
+      }
+     ],
+     "project_return": "incomplete",
+     "source": {
+      "id": "classm.eic.5",
+      "kind": "fixture"
+     }
+    },
+    {
+     "candidate": {
+      "input": "household.home_cost",
+      "kind": "unknown",
+      "reason": "no input supplied for household.home_cost"
+     },
+     "candidate_operands": [
+      {
+       "ref": "f1040.status",
+       "value": {
+        "kind": "enum",
+        "value": "mfs"
+       }
+      },
+      {
+       "ref": "\"mfs\"",
+       "value": {
+        "kind": "enum",
+        "value": "mfs"
+       }
+      },
+      {
+       "ref": "household.mfs_living",
+       "value": {
+        "kind": "enum",
+        "value": "apart_all_year"
+       }
+      },
+      {
+       "ref": "\"together_late\"",
+       "value": {
+        "kind": "enum",
+        "value": "together_late"
+       }
+      },
+      {
+       "ref": "household.home_cost",
+       "value": {
+        "input": "household.home_cost",
+        "kind": "unknown",
+        "reason": "no input supplied for household.home_cost"
+       }
+      },
+      {
+       "ref": "true",
+       "value": {
+        "kind": "bool",
+        "value": true
+       }
+      },
+      {
+       "ref": "f2441.h_qp_lived_count",
+       "value": {
+        "kind": "count",
+        "value": 0
+       }
+      },
+      {
+       "ref": "0",
+       "value": {
+        "kind": "count",
+        "value": 0
+       }
+      },
+      {
+       "ref": "f2441.nondependent",
+       "value": {
+        "input": "f2441.nondependent",
+        "kind": "unknown",
+        "reason": "no input supplied for f2441.nondependent"
+       }
+      },
+      {
+       "ref": "true",
+       "value": {
+        "kind": "bool",
+        "value": true
+       }
+      }
+     ],
+     "instance": "f2441",
+     "kind": "candidate-unknown",
+     "project": {
+      "kind": "bool",
+      "value": false
+     },
+     "project_operands": [
+      {
+       "ref": "household.mfs_apart_last6",
+       "value": {
+        "kind": "bool",
+        "value": true
+       }
+      },
+      {
+       "ref": "true",
+       "value": {
+        "kind": "bool",
+        "value": true
+       }
+      },
+      {
+       "ref": "f2441.line_a_home",
+       "value": {
+        "kind": "bool",
+        "value": false
+       }
+      }
+     ],
+     "project_return": "incomplete",
+     "source": {
+      "id": "classm.person.25",
+      "kind": "fixture"
+     }
+    },
+    {
+     "candidate": {
+      "input": "household.home_cost",
+      "kind": "unknown",
+      "reason": "no input supplied for household.home_cost"
+     },
+     "candidate_operands": [
+      {
+       "ref": "f1040.status",
+       "value": {
+        "kind": "enum",
+        "value": "mfs"
+       }
+      },
+      {
+       "ref": "\"mfs\"",
+       "value": {
+        "kind": "enum",
+        "value": "mfs"
+       }
+      },
+      {
+       "ref": "household.mfs_living",
+       "value": {
+        "kind": "enum",
+        "value": "apart_last6"
+       }
+      },
+      {
+       "ref": "\"together_late\"",
+       "value": {
+        "kind": "enum",
+        "value": "together_late"
+       }
+      },
+      {
+       "ref": "household.home_cost",
+       "value": {
+        "input": "household.home_cost",
+        "kind": "unknown",
+        "reason": "no input supplied for household.home_cost"
+       }
+      },
+      {
+       "ref": "true",
+       "value": {
+        "kind": "bool",
+        "value": true
+       }
+      },
+      {
+       "ref": "f2441.h_qp_lived_count",
+       "value": {
+        "kind": "count",
+        "value": 0
+       }
+      },
+      {
+       "ref": "0",
+       "value": {
+        "kind": "count",
+        "value": 0
+       }
+      },
+      {
+       "ref": "f2441.nondependent",
+       "value": {
+        "input": "f2441.nondependent",
+        "kind": "unknown",
+        "reason": "no input supplied for f2441.nondependent"
+       }
+      },
+      {
+       "ref": "true",
+       "value": {
+        "kind": "bool",
+        "value": true
+       }
+      }
+     ],
+     "instance": "f2441",
+     "kind": "candidate-unknown",
+     "project": {
+      "kind": "bool",
+      "value": false
+     },
+     "project_operands": [
+      {
+       "ref": "household.mfs_apart_last6",
+       "value": {
+        "kind": "bool",
+        "value": true
+       }
+      },
+      {
+       "ref": "true",
+       "value": {
+        "kind": "bool",
+        "value": true
+       }
+      },
+      {
+       "ref": "f2441.line_a_home",
+       "value": {
+        "kind": "bool",
+        "value": false
+       }
+      }
+     ],
+     "project_return": "incomplete",
+     "source": {
+      "id": "classm.f1095a.5",
+      "kind": "fixture"
+     }
+    },
+    {
+     "candidate": {
+      "kind": "bool",
+      "value": false
+     },
+     "candidate_operands": [
+      {
+       "ref": "f1040.status",
+       "value": {
+        "input": "f1040.status",
+        "kind": "unknown",
+        "reason": "no input supplied for f1040.status"
+       }
+      },
+      {
+       "ref": "\"mfs\"",
+       "value": {
+        "kind": "enum",
+        "value": "mfs"
+       }
+      },
+      {
+       "ref": "household.mfs_living",
+       "value": {
+        "kind": "enum",
+        "value": "together_late"
+       }
+      },
+      {
+       "ref": "\"together_late\"",
+       "value": {
+        "kind": "enum",
+        "value": "together_late"
+       }
+      }
+     ],
+     "instance": "f2441",
+     "kind": "project-unknown",
+     "project": {
+      "input": "f1040.status",
+      "kind": "unknown",
+      "reason": "no input supplied for f1040.status"
+     },
+     "project_operands": [
+      {
+       "ref": "household.mfs_apart_last6",
+       "value": {
+        "input": "f1040.status",
+        "kind": "unknown",
+        "reason": "no input supplied for f1040.status"
+       }
+      },
+      {
+       "ref": "true",
+       "value": {
+        "kind": "bool",
+        "value": true
+       }
+      },
+      {
+       "ref": "f2441.line_a_home",
+       "value": {
+        "kind": "bool",
+        "value": false
+       }
+      },
+      {
+       "ref": "household.mfs_apart_last6",
+       "value": {
+        "input": "f1040.status",
+        "kind": "unknown",
+        "reason": "no input supplied for f1040.status"
+       }
+      },
+      {
+       "ref": "false",
+       "value": {
+        "kind": "bool",
+        "value": false
+       }
+      },
+      {
+       "ref": "f2441.no",
+       "value": {
+        "kind": "bool",
+        "value": false
+       }
+      }
+     ],
+     "project_return": "refused",
+     "source": {
+      "id": "stage21.choose.eic_limit_status_unanswered",
+      "kind": "fixture"
+     }
+    },
+    {
+     "candidate": {
+      "kind": "bool",
+      "value": false
+     },
+     "candidate_operands": [
+      {
+       "ref": "f1040.status",
+       "value": {
+        "input": "f1040.status",
+        "kind": "unknown",
+        "reason": "no input supplied for f1040.status"
+       }
+      },
+      {
+       "ref": "\"mfs\"",
+       "value": {
+        "kind": "enum",
+        "value": "mfs"
+       }
+      },
+      {
+       "ref": "household.mfs_living",
+       "value": {
+        "input": "household.mfs_living",
+        "kind": "unknown",
+        "reason": "no input supplied for household.mfs_living"
+       }
+      },
+      {
+       "ref": "\"together_late\"",
+       "value": {
+        "kind": "enum",
+        "value": "together_late"
+       }
+      },
+      {
+       "ref": "household.home_cost",
+       "value": {
+        "kind": "bool",
+        "value": false
+       }
+      },
+      {
+       "ref": "true",
+       "value": {
+        "kind": "bool",
+        "value": true
+       }
+      }
+     ],
+     "instance": "f2441",
+     "kind": "project-unknown",
+     "project": {
+      "input": "f1040.status",
+      "kind": "unknown",
+      "reason": "no input supplied for f1040.status"
+     },
+     "project_operands": [
+      {
+       "ref": "household.mfs_apart_last6",
+       "value": {
+        "input": "f1040.status",
+        "kind": "unknown",
+        "reason": "no input supplied for f1040.status"
+       }
+      },
+      {
+       "ref": "true",
+       "value": {
+        "kind": "bool",
+        "value": true
+       }
+      },
+      {
+       "ref": "f2441.line_a_home",
+       "value": {
+        "kind": "bool",
+        "value": false
+       }
+      },
+      {
+       "ref": "household.mfs_apart_last6",
+       "value": {
+        "input": "f1040.status",
+        "kind": "unknown",
+        "reason": "no input supplied for f1040.status"
+       }
+      },
+      {
+       "ref": "false",
+       "value": {
+        "kind": "bool",
+        "value": false
+       }
+      },
+      {
+       "ref": "f2441.no",
+       "value": {
+        "kind": "bool",
+        "value": false
+       }
+      }
+     ],
+     "project_return": "incomplete",
+     "source": {
+      "id": "mutation.t2.sd.line7a_gain_no_status",
+      "kind": "fixture"
+     }
+    }
+   ]
+  },
+  {
+   "absent": 0,
+   "agree": 3347,
+   "branches": {
+    "differing_choose_lines": 1,
+    "untaken": 0,
+    "untaken_examples": []
+   },
+   "candidate": "f2441.line1_box",
+   "candidate_shown_when": null,
+   "compared": 3617,
+   "completed_witnesses": [
+    {
+     "candidate": {
+      "input": "$dcprov",
+      "kind": "unknown",
+      "reason": "collection roster not confirmed"
+     },
+     "candidate_operands": [
+      {
+       "ref": "f2441.h_provider_count",
+       "value": {
+        "input": "$dcprov",
+        "kind": "unknown",
+        "reason": "collection roster not confirmed"
+       }
+      },
+      {
+       "ref": "#dc.providers_listed",
+       "value": {
+        "kind": "count",
+        "value": 3
+       }
+      }
+     ],
+     "instance": "f2441",
+     "kind": "candidate-unknown",
+     "project": {
+      "kind": "bool",
+      "value": false
+     },
+     "project_operands": [
+      {
+       "ref": "f2441.filing",
+       "value": {
+        "kind": "bool",
+        "value": false
+       }
+      },
+      {
+       "ref": "true",
+       "value": {
+        "kind": "bool",
+        "value": true
+       }
+      },
+      {
+       "ref": "f2441.filing",
+       "value": {
+        "kind": "bool",
+        "value": false
+       }
+      },
+      {
+       "ref": "false",
+       "value": {
+        "kind": "bool",
+        "value": false
+       }
+      },
+      {
+       "ref": "f2441.no",
+       "value": {
+        "kind": "bool",
+        "value": false
+       }
+      }
+     ],
+     "project_return": "completed",
+     "source": {
+      "id": "classm.f5695.11",
+      "kind": "fixture"
+     }
+    },
+    {
+     "candidate": {
+      "input": "$dcprov",
+      "kind": "unknown",
+      "reason": "collection roster not confirmed"
+     },
+     "candidate_operands": [
+      {
+       "ref": "f2441.h_provider_count",
+       "value": {
+        "input": "$dcprov",
+        "kind": "unknown",
+        "reason": "collection roster not confirmed"
+       }
+      },
+      {
+       "ref": "#dc.providers_listed",
+       "value": {
+        "kind": "count",
+        "value": 3
+       }
+      }
+     ],
+     "instance": "f2441",
+     "kind": "candidate-unknown",
+     "project": {
+      "kind": "bool",
+      "value": false
+     },
+     "project_operands": [
+      {
+       "ref": "f2441.filing",
+       "value": {
+        "kind": "bool",
+        "value": false
+       }
+      },
+      {
+       "ref": "true",
+       "value": {
+        "kind": "bool",
+        "value": true
+       }
+      },
+      {
+       "ref": "f2441.filing",
+       "value": {
+        "kind": "bool",
+        "value": false
+       }
+      },
+      {
+       "ref": "false",
+       "value": {
+        "kind": "bool",
+        "value": false
+       }
+      },
+      {
+       "ref": "f2441.no",
+       "value": {
+        "kind": "bool",
+        "value": false
+       }
+      }
+     ],
+     "project_return": "completed",
+     "source": {
+      "id": "classm.f5695.13",
+      "kind": "fixture"
+     }
+    },
+    {
+     "candidate": {
+      "input": "$dcprov",
+      "kind": "unknown",
+      "reason": "collection roster not confirmed"
+     },
+     "candidate_operands": [
+      {
+       "ref": "f2441.h_provider_count",
+       "value": {
+        "input": "$dcprov",
+        "kind": "unknown",
+        "reason": "collection roster not confirmed"
+       }
+      },
+      {
+       "ref": "#dc.providers_listed",
+       "value": {
+        "kind": "count",
+        "value": 3
+       }
+      }
+     ],
+     "instance": "f2441",
+     "kind": "candidate-unknown",
+     "project": {
+      "kind": "bool",
+      "value": false
+     },
+     "project_operands": [
+      {
+       "ref": "f2441.filing",
+       "value": {
+        "kind": "bool",
+        "value": false
+       }
+      },
+      {
+       "ref": "true",
+       "value": {
+        "kind": "bool",
+        "value": true
+       }
+      },
+      {
+       "ref": "f2441.filing",
+       "value": {
+        "kind": "bool",
+        "value": false
+       }
+      },
+      {
+       "ref": "false",
+       "value": {
+        "kind": "bool",
+        "value": false
+       }
+      },
+      {
+       "ref": "f2441.no",
+       "value": {
+        "kind": "bool",
+        "value": false
+       }
+      }
+     ],
+     "project_return": "completed",
+     "source": {
+      "id": "stage15.mut.f2441_not_filed_providers_unasked",
+      "kind": "fixture"
+     }
+    },
+    {
+     "candidate": {
+      "input": "$dcprov",
+      "kind": "unknown",
+      "reason": "collection roster not confirmed"
+     },
+     "candidate_operands": [
+      {
+       "ref": "f2441.h_provider_count",
+       "value": {
+        "input": "$dcprov",
+        "kind": "unknown",
+        "reason": "collection roster not confirmed"
+       }
+      },
+      {
+       "ref": "#dc.providers_listed",
+       "value": {
+        "kind": "count",
+        "value": 3
+       }
+      }
+     ],
+     "instance": "f2441",
+     "kind": "candidate-unknown",
+     "project": {
+      "kind": "bool",
+      "value": false
+     },
+     "project_operands": [
+      {
+       "ref": "f2441.filing",
+       "value": {
+        "kind": "bool",
+        "value": false
+       }
+      },
+      {
+       "ref": "true",
+       "value": {
+        "kind": "bool",
+        "value": true
+       }
+      },
+      {
+       "ref": "f2441.filing",
+       "value": {
+        "kind": "bool",
+        "value": false
+       }
+      },
+      {
+       "ref": "false",
+       "value": {
+        "kind": "bool",
+        "value": false
+       }
+      },
+      {
+       "ref": "f2441.no",
+       "value": {
+        "kind": "bool",
+        "value": false
+       }
+      }
+     ],
+     "project_return": "completed",
+     "source": {
+      "id": "mutation.m4.f5695.wind_only",
+      "kind": "fixture"
+     }
+    },
+    {
+     "candidate": {
+      "input": "$dcprov",
+      "kind": "unknown",
+      "reason": "collection roster not confirmed"
+     },
+     "candidate_operands": [
+      {
+       "ref": "f2441.h_provider_count",
+       "value": {
+        "input": "$dcprov",
+        "kind": "unknown",
+        "reason": "collection roster not confirmed"
+       }
+      },
+      {
+       "ref": "#dc.providers_listed",
+       "value": {
+        "kind": "count",
+        "value": 3
+       }
+      }
+     ],
+     "instance": "f2441",
+     "kind": "candidate-unknown",
+     "project": {
+      "kind": "bool",
+      "value": false
+     },
+     "project_operands": [
+      {
+       "ref": "f2441.filing",
+       "value": {
+        "kind": "bool",
+        "value": false
+       }
+      },
+      {
+       "ref": "true",
+       "value": {
+        "kind": "bool",
+        "value": true
+       }
+      },
+      {
+       "ref": "f2441.filing",
+       "value": {
+        "kind": "bool",
+        "value": false
+       }
+      },
+      {
+       "ref": "false",
+       "value": {
+        "kind": "bool",
+        "value": false
+       }
+      },
+      {
+       "ref": "f2441.no",
+       "value": {
+        "kind": "bool",
+        "value": false
+       }
+      }
+     ],
+     "project_return": "completed",
+     "source": {
+      "id": "mutation.m4.f5695.heat_pump_only",
+      "kind": "fixture"
+     }
+    },
+    {
+     "candidate": {
+      "input": "$dcprov",
+      "kind": "unknown",
+      "reason": "collection roster not confirmed"
+     },
+     "candidate_operands": [
+      {
+       "ref": "f2441.h_provider_count",
+       "value": {
+        "input": "$dcprov",
+        "kind": "unknown",
+        "reason": "collection roster not confirmed"
+       }
+      },
+      {
+       "ref": "#dc.providers_listed",
+       "value": {
+        "kind": "count",
+        "value": 3
+       }
+      }
+     ],
+     "instance": "f2441",
+     "kind": "candidate-unknown",
+     "project": {
+      "kind": "bool",
+      "value": false
+     },
+     "project_operands": [
+      {
+       "ref": "f2441.filing",
+       "value": {
+        "kind": "bool",
+        "value": false
+       }
+      },
+      {
+       "ref": "true",
+       "value": {
+        "kind": "bool",
+        "value": true
+       }
+      },
+      {
+       "ref": "f2441.filing",
+       "value": {
+        "kind": "bool",
+        "value": false
+       }
+      },
+      {
+       "ref": "false",
+       "value": {
+        "kind": "bool",
+        "value": false
+       }
+      },
+      {
+       "ref": "f2441.no",
+       "value": {
+        "kind": "bool",
+        "value": false
+       }
+      }
+     ],
+     "project_return": "completed",
+     "source": {
+      "id": "mutation.m4.f5695.hp_water_heater_only",
+      "kind": "fixture"
+     }
+    }
+   ],
+   "differ": 270,
+   "handle": "1 (box)",
+   "in_scope": 3617,
+   "in_scope_agree": 3347,
+   "invalid": 0,
+   "kinds": {
+    "candidate-unknown": 194,
+    "project-unknown": 76
+   },
+   "kinds_by_return": {
+    "completed": {
+     "candidate-unknown": 9
+    },
+    "incomplete": {
+     "candidate-unknown": 102,
+     "project-unknown": 43
+    },
+    "refused": {
+     "candidate-unknown": 83,
+     "project-unknown": 33
+    }
+   },
+   "open_at_triage": false,
+   "pass": "90370d3fe47f",
+   "project": "f2441.line1_box",
+   "shown_when": null,
+   "sources": {
+    "fixture": 2761,
+    "generated": 500,
+    "partial": 356
+   },
+   "status": "DISAGREE",
+   "triage": "differs",
+   "witnesses": [
+    {
+     "candidate": {
+      "input": "$dcprov",
+      "kind": "unknown",
+      "reason": "collection roster not confirmed"
+     },
+     "candidate_operands": [
+      {
+       "ref": "f2441.h_provider_count",
+       "value": {
+        "input": "$dcprov",
+        "kind": "unknown",
+        "reason": "collection roster not confirmed"
+       }
+      },
+      {
+       "ref": "#dc.providers_listed",
+       "value": {
+        "kind": "count",
+        "value": 3
+       }
+      }
+     ],
+     "instance": "f2441",
+     "kind": "candidate-unknown",
+     "project": {
+      "kind": "bool",
+      "value": false
+     },
+     "project_operands": [
+      {
+       "ref": "f2441.filing",
+       "value": {
+        "kind": "bool",
+        "value": false
+       }
+      },
+      {
+       "ref": "true",
+       "value": {
+        "kind": "bool",
+        "value": true
+       }
+      },
+      {
+       "ref": "f2441.filing",
+       "value": {
+        "kind": "bool",
+        "value": false
+       }
+      },
+      {
+       "ref": "false",
+       "value": {
+        "kind": "bool",
+        "value": false
+       }
+      },
+      {
+       "ref": "f2441.no",
+       "value": {
+        "kind": "bool",
+        "value": false
+       }
+      }
+     ],
+     "project_return": "incomplete",
+     "source": {
+      "id": "classm.f8880.3.deepseek",
+      "kind": "fixture"
+     }
+    },
+    {
+     "candidate": {
+      "input": "$dcprov",
+      "kind": "unknown",
+      "reason": "collection roster not confirmed"
+     },
+     "candidate_operands": [
+      {
+       "ref": "f2441.h_provider_count",
+       "value": {
+        "input": "$dcprov",
+        "kind": "unknown",
+        "reason": "collection roster not confirmed"
+       }
+      },
+      {
+       "ref": "#dc.providers_listed",
+       "value": {
+        "kind": "count",
+        "value": 3
+       }
+      }
+     ],
+     "instance": "f2441",
+     "kind": "candidate-unknown",
+     "project": {
+      "kind": "bool",
+      "value": false
+     },
+     "project_operands": [
+      {
+       "ref": "f2441.filing",
+       "value": {
+        "kind": "bool",
+        "value": false
+       }
+      },
+      {
+       "ref": "true",
+       "value": {
+        "kind": "bool",
+        "value": true
+       }
+      },
+      {
+       "ref": "f2441.filing",
+       "value": {
+        "kind": "bool",
+        "value": false
+       }
+      },
+      {
+       "ref": "false",
+       "value": {
+        "kind": "bool",
+        "value": false
+       }
+      },
+      {
+       "ref": "f2441.no",
+       "value": {
+        "kind": "bool",
+        "value": false
+       }
+      }
+     ],
+     "project_return": "incomplete",
+     "source": {
+      "id": "classm.s8812.3.deepseek",
+      "kind": "fixture"
+     }
+    },
+    {
+     "candidate": {
+      "input": "$dcprov",
+      "kind": "unknown",
+      "reason": "collection roster not confirmed"
+     },
+     "candidate_operands": [
+      {
+       "ref": "f2441.h_provider_count",
+       "value": {
+        "input": "$dcprov",
+        "kind": "unknown",
+        "reason": "collection roster not confirmed"
+       }
+      },
+      {
+       "ref": "#dc.providers_listed",
+       "value": {
+        "kind": "count",
+        "value": 3
+       }
+      }
+     ],
+     "instance": "f2441",
+     "kind": "candidate-unknown",
+     "project": {
+      "kind": "bool",
+      "value": false
+     },
+     "project_operands": [
+      {
+       "ref": "f2441.filing",
+       "value": {
+        "kind": "bool",
+        "value": false
+       }
+      },
+      {
+       "ref": "true",
+       "value": {
+        "kind": "bool",
+        "value": true
+       }
+      },
+      {
+       "ref": "f2441.filing",
+       "value": {
+        "kind": "bool",
+        "value": false
+       }
+      },
+      {
+       "ref": "false",
+       "value": {
+        "kind": "bool",
+        "value": false
+       }
+      },
+      {
+       "ref": "f2441.no",
+       "value": {
+        "kind": "bool",
+        "value": false
+       }
+      }
+     ],
+     "project_return": "incomplete",
+     "source": {
+      "id": "classm.f5695.3.deepseek",
+      "kind": "fixture"
+     }
+    },
+    {
+     "candidate": {
+      "input": "$dcprov",
+      "kind": "unknown",
+      "reason": "collection roster not confirmed"
+     },
+     "candidate_operands": [
+      {
+       "ref": "f2441.h_provider_count",
+       "value": {
+        "input": "$dcprov",
+        "kind": "unknown",
+        "reason": "collection roster not confirmed"
+       }
+      },
+      {
+       "ref": "#dc.providers_listed",
+       "value": {
+        "kind": "count",
+        "value": 3
+       }
+      }
+     ],
+     "instance": "f2441",
+     "kind": "candidate-unknown",
+     "project": {
+      "kind": "bool",
+      "value": false
+     },
+     "project_operands": [
+      {
+       "ref": "f2441.filing",
+       "value": {
+        "kind": "bool",
+        "value": false
+       }
+      },
+      {
+       "ref": "true",
+       "value": {
+        "kind": "bool",
+        "value": true
+       }
+      },
+      {
+       "ref": "f2441.filing",
+       "value": {
+        "kind": "bool",
+        "value": false
+       }
+      },
+      {
+       "ref": "false",
+       "value": {
+        "kind": "bool",
+        "value": false
+       }
+      },
+      {
+       "ref": "f2441.no",
+       "value": {
+        "kind": "bool",
+        "value": false
+       }
+      }
+     ],
+     "project_return": "incomplete",
+     "source": {
+      "id": "classm.f5695.4.deepseek",
+      "kind": "fixture"
+     }
+    },
+    {
+     "candidate": {
+      "input": "$dcprov",
+      "kind": "unknown",
+      "reason": "collection roster not confirmed"
+     },
+     "candidate_operands": [
+      {
+       "ref": "f2441.h_provider_count",
+       "value": {
+        "input": "$dcprov",
+        "kind": "unknown",
+        "reason": "collection roster not confirmed"
+       }
+      },
+      {
+       "ref": "#dc.providers_listed",
+       "value": {
+        "kind": "count",
+        "value": 3
+       }
+      }
+     ],
+     "instance": "f2441",
+     "kind": "candidate-unknown",
+     "project": {
+      "kind": "bool",
+      "value": false
+     },
+     "project_operands": [
+      {
+       "ref": "f2441.filing",
+       "value": {
+        "kind": "bool",
+        "value": false
+       }
+      },
+      {
+       "ref": "true",
+       "value": {
+        "kind": "bool",
+        "value": true
+       }
+      },
+      {
+       "ref": "f2441.filing",
+       "value": {
+        "kind": "bool",
+        "value": false
+       }
+      },
+      {
+       "ref": "false",
+       "value": {
+        "kind": "bool",
+        "value": false
+       }
+      },
+      {
+       "ref": "f2441.no",
+       "value": {
+        "kind": "bool",
+        "value": false
+       }
+      }
+     ],
+     "project_return": "incomplete",
+     "source": {
+      "id": "classm.f5695.5.deepseek",
+      "kind": "fixture"
+     }
+    },
+    {
+     "candidate": {
+      "input": "$dcprov",
+      "kind": "unknown",
+      "reason": "collection roster not confirmed"
+     },
+     "candidate_operands": [
+      {
+       "ref": "f2441.h_provider_count",
+       "value": {
+        "input": "$dcprov",
+        "kind": "unknown",
+        "reason": "collection roster not confirmed"
+       }
+      },
+      {
+       "ref": "#dc.providers_listed",
+       "value": {
+        "kind": "count",
+        "value": 3
+       }
+      }
+     ],
+     "instance": "f2441",
+     "kind": "candidate-unknown",
+     "project": {
+      "kind": "bool",
+      "value": false
+     },
+     "project_operands": [
+      {
+       "ref": "f2441.filing",
+       "value": {
+        "kind": "bool",
+        "value": false
+       }
+      },
+      {
+       "ref": "true",
+       "value": {
+        "kind": "bool",
+        "value": true
+       }
+      },
+      {
+       "ref": "f2441.filing",
+       "value": {
+        "kind": "bool",
+        "value": false
+       }
+      },
+      {
+       "ref": "false",
+       "value": {
+        "kind": "bool",
+        "value": false
+       }
+      },
+      {
+       "ref": "f2441.no",
+       "value": {
+        "kind": "bool",
+        "value": false
+       }
+      }
+     ],
+     "project_return": "incomplete",
+     "source": {
+      "id": "classm.f5695.6.deepseek",
+      "kind": "fixture"
+     }
+    },
+    {
+     "candidate": {
+      "kind": "bool",
+      "value": false
+     },
+     "candidate_operands": [
+      {
+       "ref": "f2441.h_provider_count",
+       "value": {
+        "kind": "count",
+        "value": 0
+       }
+      },
+      {
+       "ref": "#dc.providers_listed",
+       "value": {
+        "kind": "count",
+        "value": 3
+       }
+      }
+     ],
+     "instance": "f2441",
+     "kind": "project-unknown",
+     "project": {
+      "input": "f2441.care",
+      "kind": "unknown",
+      "reason": "no input supplied for f2441.care"
+     },
+     "project_operands": [
+      {
+       "ref": "f2441.filing",
+       "value": {
+        "input": "f2441.care",
+        "kind": "unknown",
+        "reason": "no input supplied for f2441.care"
+       }
+      },
+      {
+       "ref": "true",
+       "value": {
+        "kind": "bool",
+        "value": true
+       }
+      },
+      {
+       "ref": "f2441.many_providers",
+       "value": {
+        "kind": "bool",
+        "value": false
+       }
+      },
+      {
+       "ref": "f2441.filing",
+       "value": {
+        "input": "f2441.care",
+        "kind": "unknown",
+        "reason": "no input supplied for f2441.care"
+       }
+      },
+      {
+       "ref": "false",
+       "value": {
+        "kind": "bool",
+        "value": false
+       }
+      },
+      {
+       "ref": "f2441.no",
+       "value": {
+        "kind": "bool",
+        "value": false
+       }
+      }
+     ],
+     "project_return": "refused",
+     "source": {
+      "id": "stage9.eic.refuse.f1040_line16.separated_spouses",
+      "kind": "fixture"
+     }
+    },
+    {
+     "candidate": {
+      "kind": "bool",
+      "value": false
+     },
+     "candidate_operands": [
+      {
+       "ref": "f2441.h_provider_count",
+       "value": {
+        "kind": "count",
+        "value": 0
+       }
+      },
+      {
+       "ref": "#dc.providers_listed",
+       "value": {
+        "kind": "count",
+        "value": 3
+       }
+      }
+     ],
+     "instance": "f2441",
+     "kind": "project-unknown",
+     "project": {
+      "input": "f2441.care",
+      "kind": "unknown",
+      "reason": "no input supplied for f2441.care"
+     },
+     "project_operands": [
+      {
+       "ref": "f2441.filing",
+       "value": {
+        "input": "f2441.care",
+        "kind": "unknown",
+        "reason": "no input supplied for f2441.care"
+       }
+      },
+      {
+       "ref": "true",
+       "value": {
+        "kind": "bool",
+        "value": true
+       }
+      },
+      {
+       "ref": "f2441.many_providers",
+       "value": {
+        "kind": "bool",
+        "value": false
+       }
+      },
+      {
+       "ref": "f2441.filing",
+       "value": {
+        "input": "f2441.care",
+        "kind": "unknown",
+        "reason": "no input supplied for f2441.care"
+       }
+      },
+      {
+       "ref": "false",
+       "value": {
+        "kind": "bool",
+        "value": false
+       }
+      },
+      {
+       "ref": "f2441.no",
+       "value": {
+        "kind": "bool",
+        "value": false
+       }
+      }
+     ],
+     "project_return": "refused",
+     "source": {
+      "id": "stage16.cleanup.refuse.f1040_line16",
+      "kind": "fixture"
+     }
+    },
+    {
+     "candidate": {
+      "kind": "bool",
+      "value": false
+     },
+     "candidate_operands": [
+      {
+       "ref": "f2441.h_provider_count",
+       "value": {
+        "kind": "count",
+        "value": 0
+       }
+      },
+      {
+       "ref": "#dc.providers_listed",
+       "value": {
+        "kind": "count",
+        "value": 3
+       }
+      }
+     ],
+     "instance": "f2441",
+     "kind": "project-unknown",
+     "project": {
+      "input": "f2441.care",
+      "kind": "unknown",
+      "reason": "no input supplied for f2441.care"
+     },
+     "project_operands": [
+      {
+       "ref": "f2441.filing",
+       "value": {
+        "input": "f2441.care",
+        "kind": "unknown",
+        "reason": "no input supplied for f2441.care"
+       }
+      },
+      {
+       "ref": "true",
+       "value": {
+        "kind": "bool",
+        "value": true
+       }
+      },
+      {
+       "ref": "f2441.many_providers",
+       "value": {
+        "kind": "bool",
+        "value": false
+       }
+      },
+      {
+       "ref": "f2441.filing",
+       "value": {
+        "input": "f2441.care",
+        "kind": "unknown",
+        "reason": "no input supplied for f2441.care"
+       }
+      },
+      {
+       "ref": "false",
+       "value": {
+        "kind": "bool",
+        "value": false
+       }
+      },
+      {
+       "ref": "f2441.no",
+       "value": {
+        "kind": "bool",
+        "value": false
+       }
+      }
+     ],
+     "project_return": "refused",
+     "source": {
+      "id": "stage16.cleanup.refuse.scope_credits",
+      "kind": "fixture"
+     }
+    },
+    {
+     "candidate": {
+      "kind": "bool",
+      "value": false
+     },
+     "candidate_operands": [
+      {
+       "ref": "f2441.h_provider_count",
+       "value": {
+        "kind": "count",
+        "value": 0
+       }
+      },
+      {
+       "ref": "#dc.providers_listed",
+       "value": {
+        "kind": "count",
+        "value": 3
+       }
+      }
+     ],
+     "instance": "f2441",
+     "kind": "project-unknown",
+     "project": {
+      "input": "f2441.care",
+      "kind": "unknown",
+      "reason": "no input supplied for f2441.care"
+     },
+     "project_operands": [
+      {
+       "ref": "f2441.filing",
+       "value": {
+        "input": "f2441.care",
+        "kind": "unknown",
+        "reason": "no input supplied for f2441.care"
+       }
+      },
+      {
+       "ref": "true",
+       "value": {
+        "kind": "bool",
+        "value": true
+       }
+      },
+      {
+       "ref": "f2441.many_providers",
+       "value": {
+        "kind": "bool",
+        "value": false
+       }
+      },
+      {
+       "ref": "f2441.filing",
+       "value": {
+        "input": "f2441.care",
+        "kind": "unknown",
+        "reason": "no input supplied for f2441.care"
+       }
+      },
+      {
+       "ref": "false",
+       "value": {
+        "kind": "bool",
+        "value": false
+       }
+      },
+      {
+       "ref": "f2441.no",
+       "value": {
+        "kind": "bool",
+        "value": false
+       }
+      }
+     ],
+     "project_return": "incomplete",
+     "source": {
+      "id": "stage16.cleanup.refuse.f4952_unsupported",
+      "kind": "fixture"
+     }
+    },
+    {
+     "candidate": {
+      "kind": "bool",
+      "value": false
+     },
+     "candidate_operands": [
+      {
+       "ref": "f2441.h_provider_count",
+       "value": {
+        "kind": "count",
+        "value": 0
+       }
+      },
+      {
+       "ref": "#dc.providers_listed",
+       "value": {
+        "kind": "count",
+        "value": 3
+       }
+      }
+     ],
+     "instance": "f2441",
+     "kind": "project-unknown",
+     "project": {
+      "input": "f2441.care",
+      "kind": "unknown",
+      "reason": "no input supplied for f2441.care"
+     },
+     "project_operands": [
+      {
+       "ref": "f2441.filing",
+       "value": {
+        "input": "f2441.care",
+        "kind": "unknown",
+        "reason": "no input supplied for f2441.care"
+       }
+      },
+      {
+       "ref": "true",
+       "value": {
+        "kind": "bool",
+        "value": true
+       }
+      },
+      {
+       "ref": "f2441.many_providers",
+       "value": {
+        "kind": "bool",
+        "value": false
+       }
+      },
+      {
+       "ref": "f2441.filing",
+       "value": {
+        "input": "f2441.care",
+        "kind": "unknown",
+        "reason": "no input supplied for f2441.care"
+       }
+      },
+      {
+       "ref": "false",
+       "value": {
+        "kind": "bool",
+        "value": false
+       }
+      },
+      {
+       "ref": "f2441.no",
+       "value": {
+        "kind": "bool",
+        "value": false
+       }
+      }
+     ],
+     "project_return": "refused",
+     "source": {
+      "id": "t264.f4952.unsupported_with_interest",
+      "kind": "fixture"
+     }
+    },
+    {
+     "candidate": {
+      "kind": "bool",
+      "value": false
+     },
+     "candidate_operands": [
+      {
+       "ref": "f2441.h_provider_count",
+       "value": {
+        "kind": "count",
+        "value": 0
+       }
+      },
+      {
+       "ref": "#dc.providers_listed",
+       "value": {
+        "kind": "count",
+        "value": 3
+       }
+      }
+     ],
+     "instance": "f2441",
+     "kind": "project-unknown",
+     "project": {
+      "input": "f2441.care",
+      "kind": "unknown",
+      "reason": "no input supplied for f2441.care"
+     },
+     "project_operands": [
+      {
+       "ref": "f2441.filing",
+       "value": {
+        "input": "f2441.care",
+        "kind": "unknown",
+        "reason": "no input supplied for f2441.care"
+       }
+      },
+      {
+       "ref": "true",
+       "value": {
+        "kind": "bool",
+        "value": true
+       }
+      },
+      {
+       "ref": "f2441.many_providers",
+       "value": {
+        "kind": "bool",
+        "value": false
+       }
+      },
+      {
+       "ref": "f2441.filing",
+       "value": {
+        "input": "f2441.care",
+        "kind": "unknown",
+        "reason": "no input supplied for f2441.care"
+       }
+      },
+      {
+       "ref": "false",
+       "value": {
+        "kind": "bool",
+        "value": false
+       }
+      },
+      {
+       "ref": "f2441.no",
+       "value": {
+        "kind": "bool",
+        "value": false
+       }
+      }
+     ],
+     "project_return": "refused",
+     "source": {
+      "id": "stage16.cleanup.refuse.f8889.screen_no_amounts",
+      "kind": "fixture"
+     }
+    }
+   ]
+  },
+  {
+   "absent": 0,
+   "agree": 3606,
+   "branches": {
+    "differing_choose_lines": 0,
+    "untaken": 0,
+    "untaken_examples": []
+   },
+   "candidate": "f2441.line2_box",
+   "candidate_shown_when": null,
+   "compared": 3629,
+   "completed_witnesses": [],
+   "differ": 23,
+   "handle": "2 (box)",
+   "in_scope": 3622,
+   "in_scope_agree": 3601,
+   "invalid": 0,
+   "kinds": {
+    "project-refuses": 2,
+    "project-unknown": 21
+   },
+   "kinds_by_return": {
+    "incomplete": {
+     "project-unknown": 11
+    },
+    "refused": {
+     "project-refuses": 2,
+     "project-unknown": 10
+    }
+   },
+   "open_at_triage": false,
+   "pass": "007e9930e49b",
+   "project": "f2441.line2_box",
+   "shown_when": null,
+   "sources": {
+    "fixture": 2761,
+    "generated": 500,
+    "partial": 368
+   },
+   "status": "DISAGREE",
+   "triage": "differs",
+   "witnesses": [
+    {
+     "candidate": {
+      "kind": "bool",
+      "value": false
+     },
+     "candidate_operands": [
+      {
+       "ref": "f2441.h_qp_count",
+       "value": {
+        "kind": "count",
+        "value": 3
+       }
+      },
+      {
+       "ref": "#dc.persons_listed",
+       "value": {
+        "kind": "count",
+        "value": 3
+       }
+      }
+     ],
+     "instance": "f2441",
+     "kind": "project-unknown",
+     "project": {
+      "input": "f2441.care_other",
+      "kind": "unknown",
+      "reason": "no input supplied for f2441.care_other"
+     },
+     "project_operands": [
+      {
+       "ref": "f2441.qp_count",
+       "value": {
+        "input": "f2441.care_other",
+        "kind": "unknown",
+        "reason": "no input supplied for f2441.care_other"
+       }
+      },
+      {
+       "ref": "#dc.persons_listed",
+       "value": {
+        "kind": "count",
+        "value": 3
+       }
+      }
+     ],
+     "project_return": "refused",
+     "source": {
+      "id": "classm.dependent.5.deepseek",
+      "kind": "fixture"
+     }
+    },
+    {
+     "candidate": {
+      "kind": "bool",
+      "value": false
+     },
+     "candidate_operands": [
+      {
+       "ref": "f2441.h_qp_count",
+       "value": {
+        "kind": "count",
+        "value": 0
+       }
+      },
+      {
+       "ref": "#dc.persons_listed",
+       "value": {
+        "kind": "count",
+        "value": 3
+       }
+      }
+     ],
+     "instance": "f2441",
+     "kind": "project-unknown",
+     "project": {
+      "input": "f2441.care",
+      "kind": "unknown",
+      "reason": "no input supplied for f2441.care"
+     },
+     "project_operands": [
+      {
+       "ref": "f2441.qp_count",
+       "value": {
+        "input": "f2441.care",
+        "kind": "unknown",
+        "reason": "no input supplied for f2441.care"
+       }
+      },
+      {
+       "ref": "#dc.persons_listed",
+       "value": {
+        "kind": "count",
+        "value": 3
+       }
+      }
+     ],
+     "project_return": "refused",
+     "source": {
+      "id": "stage9.eic.refuse.f1040_line16.separated_spouses",
+      "kind": "fixture"
+     }
+    },
+    {
+     "candidate": {
+      "kind": "bool",
+      "value": false
+     },
+     "candidate_operands": [
+      {
+       "ref": "f2441.h_qp_count",
+       "value": {
+        "kind": "count",
+        "value": 0
+       }
+      },
+      {
+       "ref": "#dc.persons_listed",
+       "value": {
+        "kind": "count",
+        "value": 3
+       }
+      }
+     ],
+     "instance": "f2441",
+     "kind": "project-unknown",
+     "project": {
+      "input": "f2441.care",
+      "kind": "unknown",
+      "reason": "no input supplied for f2441.care"
+     },
+     "project_operands": [
+      {
+       "ref": "f2441.qp_count",
+       "value": {
+        "input": "f2441.care",
+        "kind": "unknown",
+        "reason": "no input supplied for f2441.care"
+       }
+      },
+      {
+       "ref": "#dc.persons_listed",
+       "value": {
+        "kind": "count",
+        "value": 3
+       }
+      }
+     ],
+     "project_return": "refused",
+     "source": {
+      "id": "stage16.cleanup.refuse.f1040_line16",
+      "kind": "fixture"
+     }
+    },
+    {
+     "candidate": {
+      "kind": "bool",
+      "value": false
+     },
+     "candidate_operands": [
+      {
+       "ref": "f2441.h_qp_count",
+       "value": {
+        "kind": "count",
+        "value": 0
+       }
+      },
+      {
+       "ref": "#dc.persons_listed",
+       "value": {
+        "kind": "count",
+        "value": 3
+       }
+      }
+     ],
+     "instance": "f2441",
+     "kind": "project-unknown",
+     "project": {
+      "input": "f2441.care",
+      "kind": "unknown",
+      "reason": "no input supplied for f2441.care"
+     },
+     "project_operands": [
+      {
+       "ref": "f2441.qp_count",
+       "value": {
+        "input": "f2441.care",
+        "kind": "unknown",
+        "reason": "no input supplied for f2441.care"
+       }
+      },
+      {
+       "ref": "#dc.persons_listed",
+       "value": {
+        "kind": "count",
+        "value": 3
+       }
+      }
+     ],
+     "project_return": "refused",
+     "source": {
+      "id": "stage16.cleanup.refuse.scope_credits",
+      "kind": "fixture"
+     }
+    },
+    {
+     "candidate": {
+      "kind": "bool",
+      "value": false
+     },
+     "candidate_operands": [
+      {
+       "ref": "f2441.h_qp_count",
+       "value": {
+        "kind": "count",
+        "value": 1
+       }
+      },
+      {
+       "ref": "#dc.persons_listed",
+       "value": {
+        "kind": "count",
+        "value": 3
+       }
+      }
+     ],
+     "instance": "f2441",
+     "kind": "project-refuses",
+     "project": {
+      "cite": {
+       "doc": "i2441",
+       "locator": "p. 1, Qualifying Person(s), \"or could claim as a dependent except\"; p. 1, Special rule for children of divorced or separated parents or parents who live apart, \"Even if you can't claim your child as a dependent, they are treated as your qualifying person if\""
+      },
+      "form": "Qualifying person who is not your dependent (Form 2441)",
+      "gate": "f2441.nondependent_gate",
+      "kind": "refusal",
+      "remedy": "A qualifying person you cannot claim as a dependent (a person who would be your dependent but for their gross income, their joint return or your being claimable as a dependent, or a child you treat as your qualifying person as the custodial parent) is outside this tool."
+     },
+     "project_operands": [
+      {
+       "ref": "f2441.qp_count",
+       "value": {
+        "cite": {
+         "doc": "i2441",
+         "locator": "p. 1, Qualifying Person(s), \"or could claim as a dependent except\"; p. 1, Special rule for children of divorced or separated parents or parents who live apart, \"Even if you can't claim your child as a dependent, they are treated as your qualifying person if\""
+        },
+        "form": "Qualifying person who is not your dependent (Form 2441)",
+        "gate": "f2441.nondependent_gate",
+        "kind": "refusal",
+        "remedy": "A qualifying person you cannot claim as a dependent (a person who would be your dependent but for their gross income, their joint return or your being claimable as a dependent, or a child you treat as your qualifying person as the custodial parent) is outside this tool."
+       }
+      },
+      {
+       "ref": "#dc.persons_listed",
+       "value": {
+        "kind": "count",
+        "value": 3
+       }
+      }
+     ],
+     "project_return": "refused",
+     "source": {
+      "id": "stage15.refuse.f2441.nondependent",
+      "kind": "fixture"
+     }
+    },
+    {
+     "candidate": {
+      "kind": "bool",
+      "value": false
+     },
+     "candidate_operands": [
+      {
+       "ref": "f2441.h_qp_count",
+       "value": {
+        "kind": "count",
+        "value": 0
+       }
+      },
+      {
+       "ref": "#dc.persons_listed",
+       "value": {
+        "kind": "count",
+        "value": 3
+       }
+      }
+     ],
+     "instance": "f2441",
+     "kind": "project-refuses",
+     "project": {
+      "cite": {
+       "doc": "i2441",
+       "locator": "p. 1, Qualifying Person(s), \"or could claim as a dependent except\"; p. 1, Special rule for children of divorced or separated parents or parents who live apart, \"Even if you can't claim your child as a dependent, they are treated as your qualifying person if\""
+      },
+      "form": "Qualifying person who is not your dependent (Form 2441)",
+      "gate": "f2441.nondependent_gate",
+      "kind": "refusal",
+      "remedy": "A qualifying person you cannot claim as a dependent (a person who would be your dependent but for their gross income, their joint return or your being claimable as a dependent, or a child you treat as your qualifying person as the custodial parent) is outside this tool."
+     },
+     "project_operands": [
+      {
+       "ref": "f2441.qp_count",
+       "value": {
+        "cite": {
+         "doc": "i2441",
+         "locator": "p. 1, Qualifying Person(s), \"or could claim as a dependent except\"; p. 1, Special rule for children of divorced or separated parents or parents who live apart, \"Even if you can't claim your child as a dependent, they are treated as your qualifying person if\""
+        },
+        "form": "Qualifying person who is not your dependent (Form 2441)",
+        "gate": "f2441.nondependent_gate",
+        "kind": "refusal",
+        "remedy": "A qualifying person you cannot claim as a dependent (a person who would be your dependent but for their gross income, their joint return or your being claimable as a dependent, or a child you treat as your qualifying person as the custodial parent) is outside this tool."
+       }
+      },
+      {
+       "ref": "#dc.persons_listed",
+       "value": {
+        "kind": "count",
+        "value": 3
+       }
+      }
+     ],
+     "project_return": "refused",
+     "source": {
+      "id": "dep.care_parent_claimable_refused",
+      "kind": "fixture"
+     }
+    },
+    {
+     "candidate": {
+      "kind": "bool",
+      "value": false
+     },
+     "candidate_operands": [
+      {
+       "ref": "f2441.h_qp_count",
+       "value": {
+        "kind": "count",
+        "value": 0
+       }
+      },
+      {
+       "ref": "#dc.persons_listed",
+       "value": {
+        "kind": "count",
+        "value": 3
+       }
+      }
+     ],
+     "instance": "f2441",
+     "kind": "project-unknown",
+     "project": {
+      "input": "f2441.care",
+      "kind": "unknown",
+      "reason": "no input supplied for f2441.care"
+     },
+     "project_operands": [
+      {
+       "ref": "f2441.qp_count",
+       "value": {
+        "input": "f2441.care",
+        "kind": "unknown",
+        "reason": "no input supplied for f2441.care"
+       }
+      },
+      {
+       "ref": "#dc.persons_listed",
+       "value": {
+        "kind": "count",
+        "value": 3
+       }
+      }
+     ],
+     "project_return": "incomplete",
+     "source": {
+      "id": "stage16.cleanup.refuse.f4952_unsupported",
+      "kind": "fixture"
+     }
+    },
+    {
+     "candidate": {
+      "kind": "bool",
+      "value": false
+     },
+     "candidate_operands": [
+      {
+       "ref": "f2441.h_qp_count",
+       "value": {
+        "kind": "count",
+        "value": 0
+       }
+      },
+      {
+       "ref": "#dc.persons_listed",
+       "value": {
+        "kind": "count",
+        "value": 3
+       }
+      }
+     ],
+     "instance": "f2441",
+     "kind": "project-unknown",
+     "project": {
+      "input": "f2441.care",
+      "kind": "unknown",
+      "reason": "no input supplied for f2441.care"
+     },
+     "project_operands": [
+      {
+       "ref": "f2441.qp_count",
+       "value": {
+        "input": "f2441.care",
+        "kind": "unknown",
+        "reason": "no input supplied for f2441.care"
+       }
+      },
+      {
+       "ref": "#dc.persons_listed",
+       "value": {
+        "kind": "count",
+        "value": 3
+       }
+      }
+     ],
+     "project_return": "refused",
+     "source": {
+      "id": "t264.f4952.unsupported_with_interest",
+      "kind": "fixture"
+     }
+    }
+   ]
+  },
+  {
+   "absent": 0,
+   "agree": 3219,
+   "branches": {
+    "differing_choose_lines": 7,
+    "untaken": 0,
+    "untaken_examples": []
+   },
+   "candidate": "f2441.line3",
+   "candidate_shown_when": null,
+   "compared": 3618,
+   "completed_witnesses": [
+    {
+     "candidate": {
+      "cents": 0,
+      "kind": "money"
+     },
+     "candidate_operands": [
+      {
+       "ref": "f2441.benefits",
+       "value": {
+        "kind": "bool",
+        "value": false
+       }
+      },
+      {
+       "ref": "true",
+       "value": {
+        "kind": "bool",
+        "value": true
+       }
+      },
+      {
+       "ref": "f2441.benefits",
+       "value": {
+        "kind": "bool",
+        "value": false
+       }
+      },
+      {
+       "ref": "false",
+       "value": {
+        "kind": "bool",
+        "value": false
+       }
+      },
+      {
+       "ref": "f2441.h_col_d_capped",
+       "value": {
+        "cents": 0,
+        "kind": "money"
+       }
+      }
+     ],
+     "instance": "f2441",
+     "kind": "project-unknown",
+     "project": {
+      "input": "dcprov[prov_a].related",
+      "kind": "unknown",
+      "lowerBound": 0,
+      "reason": "no input supplied for dcprov[prov_a].related"
+     },
+     "project_operands": [
+      {
+       "ref": "f2441.benefits",
+       "value": {
+        "kind": "bool",
+        "value": false
+       }
+      },
+      {
+       "ref": "true",
+       "value": {
+        "kind": "bool",
+        "value": true
+       }
+      },
+      {
+       "ref": "f2441.benefits",
+       "value": {
+        "kind": "bool",
+        "value": false
+       }
+      },
+      {
+       "ref": "false",
+       "value": {
+        "kind": "bool",
+        "value": false
+       }
+      },
+      {
+       "ref": "f2441.line3_expenses",
+       "value": {
+        "input": "dcprov[prov_a].related",
+        "kind": "unknown",
+        "lowerBound": 0,
+        "reason": "no input supplied for dcprov[prov_a].related"
+       }
+      }
+     ],
+     "project_return": "completed",
+     "source": {
+      "id": "classm.f8960.1.deepseek",
+      "kind": "fixture"
+     }
+    },
+    {
+     "candidate": {
+      "cents": 0,
+      "kind": "money"
+     },
+     "candidate_operands": [
+      {
+       "ref": "f2441.benefits",
+       "value": {
+        "kind": "bool",
+        "value": false
+       }
+      },
+      {
+       "ref": "true",
+       "value": {
+        "kind": "bool",
+        "value": true
+       }
+      },
+      {
+       "ref": "f2441.benefits",
+       "value": {
+        "kind": "bool",
+        "value": false
+       }
+      },
+      {
+       "ref": "false",
+       "value": {
+        "kind": "bool",
+        "value": false
+       }
+      },
+      {
+       "ref": "f2441.h_col_d_capped",
+       "value": {
+        "cents": 0,
+        "kind": "money"
+       }
+      }
+     ],
+     "instance": "f2441",
+     "kind": "project-unknown",
+     "project": {
+      "input": "dcprov[prov_a].related",
+      "kind": "unknown",
+      "lowerBound": 0,
+      "reason": "no input supplied for dcprov[prov_a].related"
+     },
+     "project_operands": [
+      {
+       "ref": "f2441.benefits",
+       "value": {
+        "kind": "bool",
+        "value": false
+       }
+      },
+      {
+       "ref": "true",
+       "value": {
+        "kind": "bool",
+        "value": true
+       }
+      },
+      {
+       "ref": "f2441.benefits",
+       "value": {
+        "kind": "bool",
+        "value": false
+       }
+      },
+      {
+       "ref": "false",
+       "value": {
+        "kind": "bool",
+        "value": false
+       }
+      },
+      {
+       "ref": "f2441.line3_expenses",
+       "value": {
+        "input": "dcprov[prov_a].related",
+        "kind": "unknown",
+        "lowerBound": 0,
+        "reason": "no input supplied for dcprov[prov_a].related"
+       }
+      }
+     ],
+     "project_return": "completed",
+     "source": {
+      "id": "classm.f8960.2.deepseek",
+      "kind": "fixture"
+     }
+    },
+    {
+     "candidate": {
+      "cents": 0,
+      "kind": "money"
+     },
+     "candidate_operands": [
+      {
+       "ref": "f2441.benefits",
+       "value": {
+        "kind": "bool",
+        "value": false
+       }
+      },
+      {
+       "ref": "true",
+       "value": {
+        "kind": "bool",
+        "value": true
+       }
+      },
+      {
+       "ref": "f2441.benefits",
+       "value": {
+        "kind": "bool",
+        "value": false
+       }
+      },
+      {
+       "ref": "false",
+       "value": {
+        "kind": "bool",
+        "value": false
+       }
+      },
+      {
+       "ref": "f2441.h_col_d_capped",
+       "value": {
+        "cents": 0,
+        "kind": "money"
+       }
+      }
+     ],
+     "instance": "f2441",
+     "kind": "project-unknown",
+     "project": {
+      "input": "dcprov[prov_a].related",
+      "kind": "unknown",
+      "lowerBound": 0,
+      "reason": "no input supplied for dcprov[prov_a].related"
+     },
+     "project_operands": [
+      {
+       "ref": "f2441.benefits",
+       "value": {
+        "kind": "bool",
+        "value": false
+       }
+      },
+      {
+       "ref": "true",
+       "value": {
+        "kind": "bool",
+        "value": true
+       }
+      },
+      {
+       "ref": "f2441.benefits",
+       "value": {
+        "kind": "bool",
+        "value": false
+       }
+      },
+      {
+       "ref": "false",
+       "value": {
+        "kind": "bool",
+        "value": false
+       }
+      },
+      {
+       "ref": "f2441.line3_expenses",
+       "value": {
+        "input": "dcprov[prov_a].related",
+        "kind": "unknown",
+        "lowerBound": 0,
+        "reason": "no input supplied for dcprov[prov_a].related"
+       }
+      }
+     ],
+     "project_return": "completed",
+     "source": {
+      "id": "classm.s2.1.deepseek",
+      "kind": "fixture"
+     }
+    },
+    {
+     "candidate": {
+      "cents": 0,
+      "kind": "money"
+     },
+     "candidate_operands": [
+      {
+       "ref": "f2441.benefits",
+       "value": {
+        "kind": "bool",
+        "value": false
+       }
+      },
+      {
+       "ref": "true",
+       "value": {
+        "kind": "bool",
+        "value": true
+       }
+      },
+      {
+       "ref": "f2441.benefits",
+       "value": {
+        "kind": "bool",
+        "value": false
+       }
+      },
+      {
+       "ref": "false",
+       "value": {
+        "kind": "bool",
+        "value": false
+       }
+      },
+      {
+       "ref": "f2441.h_col_d_capped",
+       "value": {
+        "cents": 0,
+        "kind": "money"
+       }
+      }
+     ],
+     "instance": "f2441",
+     "kind": "project-unknown",
+     "project": {
+      "input": "dcprov[prov_a].related",
+      "kind": "unknown",
+      "lowerBound": 0,
+      "reason": "no input supplied for dcprov[prov_a].related"
+     },
+     "project_operands": [
+      {
+       "ref": "f2441.benefits",
+       "value": {
+        "kind": "bool",
+        "value": false
+       }
+      },
+      {
+       "ref": "true",
+       "value": {
+        "kind": "bool",
+        "value": true
+       }
+      },
+      {
+       "ref": "f2441.benefits",
+       "value": {
+        "kind": "bool",
+        "value": false
+       }
+      },
+      {
+       "ref": "false",
+       "value": {
+        "kind": "bool",
+        "value": false
+       }
+      },
+      {
+       "ref": "f2441.line3_expenses",
+       "value": {
+        "input": "dcprov[prov_a].related",
+        "kind": "unknown",
+        "lowerBound": 0,
+        "reason": "no input supplied for dcprov[prov_a].related"
+       }
+      }
+     ],
+     "project_return": "completed",
+     "source": {
+      "id": "classm.s2.2.deepseek",
+      "kind": "fixture"
+     }
+    },
+    {
+     "candidate": {
+      "cents": 0,
+      "kind": "money"
+     },
+     "candidate_operands": [
+      {
+       "ref": "f2441.benefits",
+       "value": {
+        "kind": "bool",
+        "value": false
+       }
+      },
+      {
+       "ref": "true",
+       "value": {
+        "kind": "bool",
+        "value": true
+       }
+      },
+      {
+       "ref": "f2441.benefits",
+       "value": {
+        "kind": "bool",
+        "value": false
+       }
+      },
+      {
+       "ref": "false",
+       "value": {
+        "kind": "bool",
+        "value": false
+       }
+      },
+      {
+       "ref": "f2441.h_col_d_capped",
+       "value": {
+        "cents": 0,
+        "kind": "money"
+       }
+      }
+     ],
+     "instance": "f2441",
+     "kind": "project-unknown",
+     "project": {
+      "input": "dcprov[prov_a].related",
+      "kind": "unknown",
+      "lowerBound": 0,
+      "reason": "no input supplied for dcprov[prov_a].related"
+     },
+     "project_operands": [
+      {
+       "ref": "f2441.benefits",
+       "value": {
+        "kind": "bool",
+        "value": false
+       }
+      },
+      {
+       "ref": "true",
+       "value": {
+        "kind": "bool",
+        "value": true
+       }
+      },
+      {
+       "ref": "f2441.benefits",
+       "value": {
+        "kind": "bool",
+        "value": false
+       }
+      },
+      {
+       "ref": "false",
+       "value": {
+        "kind": "bool",
+        "value": false
+       }
+      },
+      {
+       "ref": "f2441.line3_expenses",
+       "value": {
+        "input": "dcprov[prov_a].related",
+        "kind": "unknown",
+        "lowerBound": 0,
+        "reason": "no input supplied for dcprov[prov_a].related"
+       }
+      }
+     ],
+     "project_return": "completed",
+     "source": {
+      "id": "classm.s2.3.deepseek",
+      "kind": "fixture"
+     }
+    },
+    {
+     "candidate": {
+      "cents": 0,
+      "kind": "money"
+     },
+     "candidate_operands": [
+      {
+       "ref": "f2441.benefits",
+       "value": {
+        "kind": "bool",
+        "value": false
+       }
+      },
+      {
+       "ref": "true",
+       "value": {
+        "kind": "bool",
+        "value": true
+       }
+      },
+      {
+       "ref": "f2441.benefits",
+       "value": {
+        "kind": "bool",
+        "value": false
+       }
+      },
+      {
+       "ref": "false",
+       "value": {
+        "kind": "bool",
+        "value": false
+       }
+      },
+      {
+       "ref": "f2441.h_col_d_capped",
+       "value": {
+        "cents": 0,
+        "kind": "money"
+       }
+      }
+     ],
+     "instance": "f2441",
+     "kind": "project-unknown",
+     "project": {
+      "input": "dcprov[prov_a].related",
+      "kind": "unknown",
+      "lowerBound": 0,
+      "reason": "no input supplied for dcprov[prov_a].related"
+     },
+     "project_operands": [
+      {
+       "ref": "f2441.benefits",
+       "value": {
+        "kind": "bool",
+        "value": false
+       }
+      },
+      {
+       "ref": "true",
+       "value": {
+        "kind": "bool",
+        "value": true
+       }
+      },
+      {
+       "ref": "f2441.benefits",
+       "value": {
+        "kind": "bool",
+        "value": false
+       }
+      },
+      {
+       "ref": "false",
+       "value": {
+        "kind": "bool",
+        "value": false
+       }
+      },
+      {
+       "ref": "f2441.line3_expenses",
+       "value": {
+        "input": "dcprov[prov_a].related",
+        "kind": "unknown",
+        "lowerBound": 0,
+        "reason": "no input supplied for dcprov[prov_a].related"
+       }
+      }
+     ],
+     "project_return": "completed",
+     "source": {
+      "id": "classm.s2.4.deepseek",
+      "kind": "fixture"
+     }
+    },
+    {
+     "candidate": {
+      "input": "f2441.nondependent",
+      "kind": "unknown",
+      "reason": "no input supplied for f2441.nondependent"
+     },
+     "candidate_operands": [
+      {
+       "ref": "f2441.benefits",
+       "value": {
+        "kind": "bool",
+        "value": true
+       }
+      },
+      {
+       "ref": "true",
+       "value": {
+        "kind": "bool",
+        "value": true
+       }
+      },
+      {
+       "ref": "f2441.line31",
+       "value": {
+        "input": "f2441.nondependent",
+        "kind": "unknown",
+        "reason": "no input supplied for f2441.nondependent"
+       }
+      }
+     ],
+     "instance": "f2441",
+     "kind": "candidate-unknown",
+     "project": {
+      "cents": 0,
+      "kind": "money"
+     },
+     "project_operands": [
+      {
+       "ref": "f2441.benefits",
+       "value": {
+        "kind": "bool",
+        "value": true
+       }
+      },
+      {
+       "ref": "true",
+       "value": {
+        "kind": "bool",
+        "value": true
+       }
+      },
+      {
+       "ref": "f2441.line31",
+       "value": {
+        "cents": 0,
+        "kind": "money"
+       }
+      }
+     ],
+     "project_return": "completed",
+     "source": {
+      "id": "classm.f1040.6.deepseek",
+      "kind": "fixture"
+     }
+    },
+    {
+     "candidate": {
+      "input": "f2441.nondependent",
+      "kind": "unknown",
+      "reason": "no input supplied for f2441.nondependent"
+     },
+     "candidate_operands": [
+      {
+       "ref": "f2441.benefits",
+       "value": {
+        "kind": "bool",
+        "value": true
+       }
+      },
+      {
+       "ref": "true",
+       "value": {
+        "kind": "bool",
+        "value": true
+       }
+      },
+      {
+       "ref": "f2441.line31",
+       "value": {
+        "input": "f2441.nondependent",
+        "kind": "unknown",
+        "reason": "no input supplied for f2441.nondependent"
+       }
+      }
+     ],
+     "instance": "f2441",
+     "kind": "candidate-unknown",
+     "project": {
+      "cents": 0,
+      "kind": "money"
+     },
+     "project_operands": [
+      {
+       "ref": "f2441.benefits",
+       "value": {
+        "kind": "bool",
+        "value": true
+       }
+      },
+      {
+       "ref": "true",
+       "value": {
+        "kind": "bool",
+        "value": true
+       }
+      },
+      {
+       "ref": "f2441.line31",
+       "value": {
+        "cents": 0,
+        "kind": "money"
+       }
+      }
+     ],
+     "project_return": "completed",
+     "source": {
+      "id": "classm.f2441.1",
+      "kind": "fixture"
+     }
+    },
+    {
+     "candidate": {
+      "input": "f2441.nondependent",
+      "kind": "unknown",
+      "reason": "no input supplied for f2441.nondependent"
+     },
+     "candidate_operands": [
+      {
+       "ref": "f2441.benefits",
+       "value": {
+        "kind": "bool",
+        "value": true
+       }
+      },
+      {
+       "ref": "true",
+       "value": {
+        "kind": "bool",
+        "value": true
+       }
+      },
+      {
+       "ref": "f2441.line31",
+       "value": {
+        "input": "f2441.nondependent",
+        "kind": "unknown",
+        "reason": "no input supplied for f2441.nondependent"
+       }
+      }
+     ],
+     "instance": "f2441",
+     "kind": "candidate-unknown",
+     "project": {
+      "cents": 0,
+      "kind": "money"
+     },
+     "project_operands": [
+      {
+       "ref": "f2441.benefits",
+       "value": {
+        "kind": "bool",
+        "value": true
+       }
+      },
+      {
+       "ref": "true",
+       "value": {
+        "kind": "bool",
+        "value": true
+       }
+      },
+      {
+       "ref": "f2441.line31",
+       "value": {
+        "cents": 0,
+        "kind": "money"
+       }
+      }
+     ],
+     "project_return": "completed",
+     "source": {
+      "id": "classm.f2441.3",
+      "kind": "fixture"
+     }
+    },
+    {
+     "candidate": {
+      "input": "f2441.nondependent",
+      "kind": "unknown",
+      "reason": "no input supplied for f2441.nondependent"
+     },
+     "candidate_operands": [
+      {
+       "ref": "f2441.benefits",
+       "value": {
+        "kind": "bool",
+        "value": false
+       }
+      },
+      {
+       "ref": "true",
+       "value": {
+        "kind": "bool",
+        "value": true
+       }
+      },
+      {
+       "ref": "f2441.benefits",
+       "value": {
+        "kind": "bool",
+        "value": false
+       }
+      },
+      {
+       "ref": "false",
+       "value": {
+        "kind": "bool",
+        "value": false
+       }
+      },
+      {
+       "ref": "f2441.h_col_d_capped",
+       "value": {
+        "input": "f2441.nondependent",
+        "kind": "unknown",
+        "reason": "no input supplied for f2441.nondependent"
+       }
+      }
+     ],
+     "instance": "f2441",
+     "kind": "candidate-unknown",
+     "project": {
+      "cents": 300000,
+      "kind": "money"
+     },
+     "project_operands": [
+      {
+       "ref": "f2441.benefits",
+       "value": {
+        "kind": "bool",
+        "value": false
+       }
+      },
+      {
+       "ref": "true",
+       "value": {
+        "kind": "bool",
+        "value": true
+       }
+      },
+      {
+       "ref": "f2441.benefits",
+       "value": {
+        "kind": "bool",
+        "value": false
+       }
+      },
+      {
+       "ref": "false",
+       "value": {
+        "kind": "bool",
+        "value": false
+       }
+      },
+      {
+       "ref": "f2441.line3_expenses",
+       "value": {
+        "cents": 300000,
+        "kind": "money"
+       }
+      }
+     ],
+     "project_return": "completed",
+     "source": {
+      "id": "classm.f2441.5",
+      "kind": "fixture"
+     }
+    },
+    {
+     "candidate": {
+      "input": "f2441.nondependent",
+      "kind": "unknown",
+      "reason": "no input supplied for f2441.nondependent"
+     },
+     "candidate_operands": [
+      {
+       "ref": "f2441.benefits",
+       "value": {
+        "kind": "bool",
+        "value": true
+       }
+      },
+      {
+       "ref": "true",
+       "value": {
+        "kind": "bool",
+        "value": true
+       }
+      },
+      {
+       "ref": "f2441.line31",
+       "value": {
+        "input": "f2441.nondependent",
+        "kind": "unknown",
+        "reason": "no input supplied for f2441.nondependent"
+       }
+      }
+     ],
+     "instance": "f2441",
+     "kind": "candidate-unknown",
+     "project": {
+      "cents": 0,
+      "kind": "money"
+     },
+     "project_operands": [
+      {
+       "ref": "f2441.benefits",
+       "value": {
+        "kind": "bool",
+        "value": true
+       }
+      },
+      {
+       "ref": "true",
+       "value": {
+        "kind": "bool",
+        "value": true
+       }
+      },
+      {
+       "ref": "f2441.line31",
+       "value": {
+        "cents": 0,
+        "kind": "money"
+       }
+      }
+     ],
+     "project_return": "completed",
+     "source": {
+      "id": "classm.f2441.6",
+      "kind": "fixture"
+     }
+    },
+    {
+     "candidate": {
+      "input": "f2441.nondependent",
+      "kind": "unknown",
+      "reason": "no input supplied for f2441.nondependent"
+     },
+     "candidate_operands": [
+      {
+       "ref": "f2441.benefits",
+       "value": {
+        "kind": "bool",
+        "value": false
+       }
+      },
+      {
+       "ref": "true",
+       "value": {
+        "kind": "bool",
+        "value": true
+       }
+      },
+      {
+       "ref": "f2441.benefits",
+       "value": {
+        "kind": "bool",
+        "value": false
+       }
+      },
+      {
+       "ref": "false",
+       "value": {
+        "kind": "bool",
+        "value": false
+       }
+      },
+      {
+       "ref": "f2441.h_col_d_capped",
+       "value": {
+        "input": "f2441.nondependent",
+        "kind": "unknown",
+        "reason": "no input supplied for f2441.nondependent"
+       }
+      }
+     ],
+     "instance": "f2441",
+     "kind": "candidate-unknown",
+     "project": {
+      "cents": 300000,
+      "kind": "money"
+     },
+     "project_operands": [
+      {
+       "ref": "f2441.benefits",
+       "value": {
+        "kind": "bool",
+        "value": false
+       }
+      },
+      {
+       "ref": "true",
+       "value": {
+        "kind": "bool",
+        "value": true
+       }
+      },
+      {
+       "ref": "f2441.benefits",
+       "value": {
+        "kind": "bool",
+        "value": false
+       }
+      },
+      {
+       "ref": "false",
+       "value": {
+        "kind": "bool",
+        "value": false
+       }
+      },
+      {
+       "ref": "f2441.line3_expenses",
+       "value": {
+        "cents": 300000,
+        "kind": "money"
+       }
+      }
+     ],
+     "project_return": "completed",
+     "source": {
+      "id": "classm.f2441.7",
+      "kind": "fixture"
+     }
+    }
+   ],
+   "differ": 399,
+   "handle": "3",
+   "in_scope": 3580,
+   "in_scope_agree": 3184,
+   "invalid": 0,
+   "kinds": {
+    "candidate-unknown": 21,
+    "project-refuses": 3,
+    "project-unknown": 375
+   },
+   "kinds_by_return": {
+    "completed": {
+     "candidate-unknown": 16,
+     "project-unknown": 67
+    },
+    "incomplete": {
+     "candidate-unknown": 4,
+     "project-unknown": 182
+    },
+    "refused": {
+     "candidate-unknown": 1,
+     "project-refuses": 3,
+     "project-unknown": 126
+    }
+   },
+   "open_at_triage": false,
+   "pass": "1f97dceea951",
+   "project": "f2441.line3",
+   "shown_when": null,
+   "sources": {
+    "fixture": 2761,
+    "generated": 500,
+    "partial": 357
+   },
+   "status": "DISAGREE",
+   "triage": "differs",
+   "witnesses": [
+    {
+     "candidate": {
+      "cents": 0,
+      "kind": "money"
+     },
+     "candidate_operands": [
+      {
+       "ref": "f2441.benefits",
+       "value": {
+        "kind": "bool",
+        "value": false
+       }
+      },
+      {
+       "ref": "true",
+       "value": {
+        "kind": "bool",
+        "value": true
+       }
+      },
+      {
+       "ref": "f2441.benefits",
+       "value": {
+        "kind": "bool",
+        "value": false
+       }
+      },
+      {
+       "ref": "false",
+       "value": {
+        "kind": "bool",
+        "value": false
+       }
+      },
+      {
+       "ref": "f2441.h_col_d_capped",
+       "value": {
+        "cents": 0,
+        "kind": "money"
+       }
+      }
+     ],
+     "instance": "f2441",
+     "kind": "project-unknown",
+     "project": {
+      "input": "dcprov[prov_a].related",
+      "kind": "unknown",
+      "lowerBound": 0,
+      "reason": "no input supplied for dcprov[prov_a].related"
+     },
+     "project_operands": [
+      {
+       "ref": "f2441.benefits",
+       "value": {
+        "kind": "bool",
+        "value": false
+       }
+      },
+      {
+       "ref": "true",
+       "value": {
+        "kind": "bool",
+        "value": true
+       }
+      },
+      {
+       "ref": "f2441.benefits",
+       "value": {
+        "kind": "bool",
+        "value": false
+       }
+      },
+      {
+       "ref": "false",
+       "value": {
+        "kind": "bool",
+        "value": false
+       }
+      },
+      {
+       "ref": "f2441.line3_expenses",
+       "value": {
+        "input": "dcprov[prov_a].related",
+        "kind": "unknown",
+        "lowerBound": 0,
+        "reason": "no input supplied for dcprov[prov_a].related"
+       }
+      }
+     ],
+     "project_return": "refused",
+     "source": {
+      "id": "classm.f8889.1.deepseek",
+      "kind": "fixture"
+     }
+    },
+    {
+     "candidate": {
+      "cents": 0,
+      "kind": "money"
+     },
+     "candidate_operands": [
+      {
+       "ref": "f2441.benefits",
+       "value": {
+        "kind": "bool",
+        "value": false
+       }
+      },
+      {
+       "ref": "true",
+       "value": {
+        "kind": "bool",
+        "value": true
+       }
+      },
+      {
+       "ref": "f2441.benefits",
+       "value": {
+        "kind": "bool",
+        "value": false
+       }
+      },
+      {
+       "ref": "false",
+       "value": {
+        "kind": "bool",
+        "value": false
+       }
+      },
+      {
+       "ref": "f2441.h_col_d_capped",
+       "value": {
+        "cents": 0,
+        "kind": "money"
+       }
+      }
+     ],
+     "instance": "f2441",
+     "kind": "project-unknown",
+     "project": {
+      "input": "dcprov[prov_a].related",
+      "kind": "unknown",
+      "lowerBound": 0,
+      "reason": "no input supplied for dcprov[prov_a].related"
+     },
+     "project_operands": [
+      {
+       "ref": "f2441.benefits",
+       "value": {
+        "kind": "bool",
+        "value": false
+       }
+      },
+      {
+       "ref": "true",
+       "value": {
+        "kind": "bool",
+        "value": true
+       }
+      },
+      {
+       "ref": "f2441.benefits",
+       "value": {
+        "kind": "bool",
+        "value": false
+       }
+      },
+      {
+       "ref": "false",
+       "value": {
+        "kind": "bool",
+        "value": false
+       }
+      },
+      {
+       "ref": "f2441.line3_expenses",
+       "value": {
+        "input": "dcprov[prov_a].related",
+        "kind": "unknown",
+        "lowerBound": 0,
+        "reason": "no input supplied for dcprov[prov_a].related"
+       }
+      }
+     ],
+     "project_return": "refused",
+     "source": {
+      "id": "classm.f8889.3.deepseek",
+      "kind": "fixture"
+     }
+    },
+    {
+     "candidate": {
+      "cents": 0,
+      "kind": "money"
+     },
+     "candidate_operands": [
+      {
+       "ref": "f2441.benefits",
+       "value": {
+        "kind": "bool",
+        "value": false
+       }
+      },
+      {
+       "ref": "true",
+       "value": {
+        "kind": "bool",
+        "value": true
+       }
+      },
+      {
+       "ref": "f2441.benefits",
+       "value": {
+        "kind": "bool",
+        "value": false
+       }
+      },
+      {
+       "ref": "false",
+       "value": {
+        "kind": "bool",
+        "value": false
+       }
+      },
+      {
+       "ref": "f2441.h_col_d_capped",
+       "value": {
+        "cents": 0,
+        "kind": "money"
+       }
+      }
+     ],
+     "instance": "f2441",
+     "kind": "project-unknown",
+     "project": {
+      "input": "dcprov[prov_a].related",
+      "kind": "unknown",
+      "lowerBound": 0,
+      "reason": "no input supplied for dcprov[prov_a].related"
+     },
+     "project_operands": [
+      {
+       "ref": "f2441.benefits",
+       "value": {
+        "kind": "bool",
+        "value": false
+       }
+      },
+      {
+       "ref": "true",
+       "value": {
+        "kind": "bool",
+        "value": true
+       }
+      },
+      {
+       "ref": "f2441.benefits",
+       "value": {
+        "kind": "bool",
+        "value": false
+       }
+      },
+      {
+       "ref": "false",
+       "value": {
+        "kind": "bool",
+        "value": false
+       }
+      },
+      {
+       "ref": "f2441.line3_expenses",
+       "value": {
+        "input": "dcprov[prov_a].related",
+        "kind": "unknown",
+        "lowerBound": 0,
+        "reason": "no input supplied for dcprov[prov_a].related"
+       }
+      }
+     ],
+     "project_return": "incomplete",
+     "source": {
+      "id": "classm.f8889.4.deepseek",
+      "kind": "fixture"
+     }
+    },
+    {
+     "candidate": {
+      "cents": 0,
+      "kind": "money"
+     },
+     "candidate_operands": [
+      {
+       "ref": "f2441.benefits",
+       "value": {
+        "kind": "bool",
+        "value": false
+       }
+      },
+      {
+       "ref": "true",
+       "value": {
+        "kind": "bool",
+        "value": true
+       }
+      },
+      {
+       "ref": "f2441.benefits",
+       "value": {
+        "kind": "bool",
+        "value": false
+       }
+      },
+      {
+       "ref": "false",
+       "value": {
+        "kind": "bool",
+        "value": false
+       }
+      },
+      {
+       "ref": "f2441.h_col_d_capped",
+       "value": {
+        "cents": 0,
+        "kind": "money"
+       }
+      }
+     ],
+     "instance": "f2441",
+     "kind": "project-unknown",
+     "project": {
+      "input": "dcprov[prov_a].related",
+      "kind": "unknown",
+      "lowerBound": 0,
+      "reason": "no input supplied for dcprov[prov_a].related"
+     },
+     "project_operands": [
+      {
+       "ref": "f2441.benefits",
+       "value": {
+        "kind": "bool",
+        "value": false
+       }
+      },
+      {
+       "ref": "true",
+       "value": {
+        "kind": "bool",
+        "value": true
+       }
+      },
+      {
+       "ref": "f2441.benefits",
+       "value": {
+        "kind": "bool",
+        "value": false
+       }
+      },
+      {
+       "ref": "false",
+       "value": {
+        "kind": "bool",
+        "value": false
+       }
+      },
+      {
+       "ref": "f2441.line3_expenses",
+       "value": {
+        "input": "dcprov[prov_a].related",
+        "kind": "unknown",
+        "lowerBound": 0,
+        "reason": "no input supplied for dcprov[prov_a].related"
+       }
+      }
+     ],
+     "project_return": "refused",
+     "source": {
+      "id": "classm.f8889.5.deepseek",
+      "kind": "fixture"
+     }
+    },
+    {
+     "candidate": {
+      "cents": 0,
+      "kind": "money"
+     },
+     "candidate_operands": [
+      {
+       "ref": "f2441.benefits",
+       "value": {
+        "kind": "bool",
+        "value": false
+       }
+      },
+      {
+       "ref": "true",
+       "value": {
+        "kind": "bool",
+        "value": true
+       }
+      },
+      {
+       "ref": "f2441.benefits",
+       "value": {
+        "kind": "bool",
+        "value": false
+       }
+      },
+      {
+       "ref": "false",
+       "value": {
+        "kind": "bool",
+        "value": false
+       }
+      },
+      {
+       "ref": "f2441.h_col_d_capped",
+       "value": {
+        "cents": 0,
+        "kind": "money"
+       }
+      }
+     ],
+     "instance": "f2441",
+     "kind": "project-unknown",
+     "project": {
+      "input": "dcprov[prov_a].related",
+      "kind": "unknown",
+      "lowerBound": 0,
+      "reason": "no input supplied for dcprov[prov_a].related"
+     },
+     "project_operands": [
+      {
+       "ref": "f2441.benefits",
+       "value": {
+        "kind": "bool",
+        "value": false
+       }
+      },
+      {
+       "ref": "true",
+       "value": {
+        "kind": "bool",
+        "value": true
+       }
+      },
+      {
+       "ref": "f2441.benefits",
+       "value": {
+        "kind": "bool",
+        "value": false
+       }
+      },
+      {
+       "ref": "false",
+       "value": {
+        "kind": "bool",
+        "value": false
+       }
+      },
+      {
+       "ref": "f2441.line3_expenses",
+       "value": {
+        "input": "dcprov[prov_a].related",
+        "kind": "unknown",
+        "lowerBound": 0,
+        "reason": "no input supplied for dcprov[prov_a].related"
+       }
+      }
+     ],
+     "project_return": "incomplete",
+     "source": {
+      "id": "classm.f4952.1.deepseek",
+      "kind": "fixture"
+     }
+    },
+    {
+     "candidate": {
+      "cents": 0,
+      "kind": "money"
+     },
+     "candidate_operands": [
+      {
+       "ref": "f2441.benefits",
+       "value": {
+        "kind": "bool",
+        "value": false
+       }
+      },
+      {
+       "ref": "true",
+       "value": {
+        "kind": "bool",
+        "value": true
+       }
+      },
+      {
+       "ref": "f2441.benefits",
+       "value": {
+        "kind": "bool",
+        "value": false
+       }
+      },
+      {
+       "ref": "false",
+       "value": {
+        "kind": "bool",
+        "value": false
+       }
+      },
+      {
+       "ref": "f2441.h_col_d_capped",
+       "value": {
+        "cents": 0,
+        "kind": "money"
+       }
+      }
+     ],
+     "instance": "f2441",
+     "kind": "project-unknown",
+     "project": {
+      "input": "dcprov[prov_a].related",
+      "kind": "unknown",
+      "lowerBound": 0,
+      "reason": "no input supplied for dcprov[prov_a].related"
+     },
+     "project_operands": [
+      {
+       "ref": "f2441.benefits",
+       "value": {
+        "kind": "bool",
+        "value": false
+       }
+      },
+      {
+       "ref": "true",
+       "value": {
+        "kind": "bool",
+        "value": true
+       }
+      },
+      {
+       "ref": "f2441.benefits",
+       "value": {
+        "kind": "bool",
+        "value": false
+       }
+      },
+      {
+       "ref": "false",
+       "value": {
+        "kind": "bool",
+        "value": false
+       }
+      },
+      {
+       "ref": "f2441.line3_expenses",
+       "value": {
+        "input": "dcprov[prov_a].related",
+        "kind": "unknown",
+        "lowerBound": 0,
+        "reason": "no input supplied for dcprov[prov_a].related"
+       }
+      }
+     ],
+     "project_return": "incomplete",
+     "source": {
+      "id": "classm.f4952.2.deepseek",
+      "kind": "fixture"
+     }
+    },
+    {
+     "candidate": {
+      "input": "f2441.nondependent",
+      "kind": "unknown",
+      "reason": "no input supplied for f2441.nondependent"
+     },
+     "candidate_operands": [
+      {
+       "ref": "f2441.benefits",
+       "value": {
+        "kind": "bool",
+        "value": true
+       }
+      },
+      {
+       "ref": "true",
+       "value": {
+        "kind": "bool",
+        "value": true
+       }
+      },
+      {
+       "ref": "f2441.line31",
+       "value": {
+        "input": "f2441.nondependent",
+        "kind": "unknown",
+        "reason": "no input supplied for f2441.nondependent"
+       }
+      }
+     ],
+     "instance": "f2441",
+     "kind": "candidate-unknown",
+     "project": {
+      "cents": 0,
+      "kind": "money"
+     },
+     "project_operands": [
+      {
+       "ref": "f2441.benefits",
+       "value": {
+        "kind": "bool",
+        "value": true
+       }
+      },
+      {
+       "ref": "true",
+       "value": {
+        "kind": "bool",
+        "value": true
+       }
+      },
+      {
+       "ref": "f2441.line31",
+       "value": {
+        "cents": 0,
+        "kind": "money"
+       }
+      }
+     ],
+     "project_return": "completed",
+     "source": {
+      "id": "classm.f1040.6.deepseek",
+      "kind": "fixture"
+     }
+    },
+    {
+     "candidate": {
+      "input": "f2441.nondependent",
+      "kind": "unknown",
+      "reason": "no input supplied for f2441.nondependent"
+     },
+     "candidate_operands": [
+      {
+       "ref": "f2441.benefits",
+       "value": {
+        "kind": "bool",
+        "value": true
+       }
+      },
+      {
+       "ref": "true",
+       "value": {
+        "kind": "bool",
+        "value": true
+       }
+      },
+      {
+       "ref": "f2441.line31",
+       "value": {
+        "input": "f2441.nondependent",
+        "kind": "unknown",
+        "reason": "no input supplied for f2441.nondependent"
+       }
+      }
+     ],
+     "instance": "f2441",
+     "kind": "candidate-unknown",
+     "project": {
+      "cents": 0,
+      "kind": "money"
+     },
+     "project_operands": [
+      {
+       "ref": "f2441.benefits",
+       "value": {
+        "kind": "bool",
+        "value": true
+       }
+      },
+      {
+       "ref": "true",
+       "value": {
+        "kind": "bool",
+        "value": true
+       }
+      },
+      {
+       "ref": "f2441.line31",
+       "value": {
+        "cents": 0,
+        "kind": "money"
+       }
+      }
+     ],
+     "project_return": "completed",
+     "source": {
+      "id": "classm.f2441.1",
+      "kind": "fixture"
+     }
+    },
+    {
+     "candidate": {
+      "input": "f2441.nondependent",
+      "kind": "unknown",
+      "reason": "no input supplied for f2441.nondependent"
+     },
+     "candidate_operands": [
+      {
+       "ref": "f2441.benefits",
+       "value": {
+        "kind": "bool",
+        "value": false
+       }
+      },
+      {
+       "ref": "true",
+       "value": {
+        "kind": "bool",
+        "value": true
+       }
+      },
+      {
+       "ref": "f2441.benefits",
+       "value": {
+        "kind": "bool",
+        "value": false
+       }
+      },
+      {
+       "ref": "false",
+       "value": {
+        "kind": "bool",
+        "value": false
+       }
+      },
+      {
+       "ref": "f2441.h_col_d_capped",
+       "value": {
+        "input": "f2441.nondependent",
+        "kind": "unknown",
+        "reason": "no input supplied for f2441.nondependent"
+       }
+      }
+     ],
+     "instance": "f2441",
+     "kind": "candidate-unknown",
+     "project": {
+      "cents": 300000,
+      "kind": "money"
+     },
+     "project_operands": [
+      {
+       "ref": "f2441.benefits",
+       "value": {
+        "kind": "bool",
+        "value": false
+       }
+      },
+      {
+       "ref": "true",
+       "value": {
+        "kind": "bool",
+        "value": true
+       }
+      },
+      {
+       "ref": "f2441.benefits",
+       "value": {
+        "kind": "bool",
+        "value": false
+       }
+      },
+      {
+       "ref": "false",
+       "value": {
+        "kind": "bool",
+        "value": false
+       }
+      },
+      {
+       "ref": "f2441.line3_expenses",
+       "value": {
+        "cents": 300000,
+        "kind": "money"
+       }
+      }
+     ],
+     "project_return": "incomplete",
+     "source": {
+      "id": "classm.f2441.2",
+      "kind": "fixture"
+     }
+    },
+    {
+     "candidate": {
+      "input": "f2441.nondependent",
+      "kind": "unknown",
+      "reason": "no input supplied for f2441.nondependent"
+     },
+     "candidate_operands": [
+      {
+       "ref": "f2441.benefits",
+       "value": {
+        "kind": "bool",
+        "value": true
+       }
+      },
+      {
+       "ref": "true",
+       "value": {
+        "kind": "bool",
+        "value": true
+       }
+      },
+      {
+       "ref": "f2441.line31",
+       "value": {
+        "input": "f2441.nondependent",
+        "kind": "unknown",
+        "reason": "no input supplied for f2441.nondependent"
+       }
+      }
+     ],
+     "instance": "f2441",
+     "kind": "candidate-unknown",
+     "project": {
+      "cents": 0,
+      "kind": "money"
+     },
+     "project_operands": [
+      {
+       "ref": "f2441.benefits",
+       "value": {
+        "kind": "bool",
+        "value": true
+       }
+      },
+      {
+       "ref": "true",
+       "value": {
+        "kind": "bool",
+        "value": true
+       }
+      },
+      {
+       "ref": "f2441.line31",
+       "value": {
+        "cents": 0,
+        "kind": "money"
+       }
+      }
+     ],
+     "project_return": "completed",
+     "source": {
+      "id": "classm.f2441.3",
+      "kind": "fixture"
+     }
+    },
+    {
+     "candidate": {
+      "input": "f2441.nondependent",
+      "kind": "unknown",
+      "reason": "no input supplied for f2441.nondependent"
+     },
+     "candidate_operands": [
+      {
+       "ref": "f2441.benefits",
+       "value": {
+        "kind": "bool",
+        "value": false
+       }
+      },
+      {
+       "ref": "true",
+       "value": {
+        "kind": "bool",
+        "value": true
+       }
+      },
+      {
+       "ref": "f2441.benefits",
+       "value": {
+        "kind": "bool",
+        "value": false
+       }
+      },
+      {
+       "ref": "false",
+       "value": {
+        "kind": "bool",
+        "value": false
+       }
+      },
+      {
+       "ref": "f2441.h_col_d_capped",
+       "value": {
+        "input": "f2441.nondependent",
+        "kind": "unknown",
+        "reason": "no input supplied for f2441.nondependent"
+       }
+      }
+     ],
+     "instance": "f2441",
+     "kind": "candidate-unknown",
+     "project": {
+      "cents": 300000,
+      "kind": "money"
+     },
+     "project_operands": [
+      {
+       "ref": "f2441.benefits",
+       "value": {
+        "kind": "bool",
+        "value": false
+       }
+      },
+      {
+       "ref": "true",
+       "value": {
+        "kind": "bool",
+        "value": true
+       }
+      },
+      {
+       "ref": "f2441.benefits",
+       "value": {
+        "kind": "bool",
+        "value": false
+       }
+      },
+      {
+       "ref": "false",
+       "value": {
+        "kind": "bool",
+        "value": false
+       }
+      },
+      {
+       "ref": "f2441.line3_expenses",
+       "value": {
+        "cents": 300000,
+        "kind": "money"
+       }
+      }
+     ],
+     "project_return": "completed",
+     "source": {
+      "id": "classm.f2441.5",
+      "kind": "fixture"
+     }
+    },
+    {
+     "candidate": {
+      "input": "f2441.nondependent",
+      "kind": "unknown",
+      "reason": "no input supplied for f2441.nondependent"
+     },
+     "candidate_operands": [
+      {
+       "ref": "f2441.benefits",
+       "value": {
+        "kind": "bool",
+        "value": true
+       }
+      },
+      {
+       "ref": "true",
+       "value": {
+        "kind": "bool",
+        "value": true
+       }
+      },
+      {
+       "ref": "f2441.line31",
+       "value": {
+        "input": "f2441.nondependent",
+        "kind": "unknown",
+        "reason": "no input supplied for f2441.nondependent"
+       }
+      }
+     ],
+     "instance": "f2441",
+     "kind": "candidate-unknown",
+     "project": {
+      "cents": 0,
+      "kind": "money"
+     },
+     "project_operands": [
+      {
+       "ref": "f2441.benefits",
+       "value": {
+        "kind": "bool",
+        "value": true
+       }
+      },
+      {
+       "ref": "true",
+       "value": {
+        "kind": "bool",
+        "value": true
+       }
+      },
+      {
+       "ref": "f2441.line31",
+       "value": {
+        "cents": 0,
+        "kind": "money"
+       }
+      }
+     ],
+     "project_return": "completed",
+     "source": {
+      "id": "classm.f2441.6",
+      "kind": "fixture"
+     }
+    },
+    {
+     "candidate": {
+      "cents": 0,
+      "kind": "money"
+     },
+     "candidate_operands": [
+      {
+       "ref": "f2441.benefits",
+       "value": {
+        "kind": "bool",
+        "value": false
+       }
+      },
+      {
+       "ref": "true",
+       "value": {
+        "kind": "bool",
+        "value": true
+       }
+      },
+      {
+       "ref": "f2441.benefits",
+       "value": {
+        "kind": "bool",
+        "value": false
+       }
+      },
+      {
+       "ref": "false",
+       "value": {
+        "kind": "bool",
+        "value": false
+       }
+      },
+      {
+       "ref": "f2441.h_col_d_capped",
+       "value": {
+        "cents": 0,
+        "kind": "money"
+       }
+      }
+     ],
+     "instance": "f2441",
+     "kind": "project-refuses",
+     "project": {
+      "cite": {
+       "doc": "i2441",
+       "locator": "p. 1, Qualifying Person(s), \"or could claim as a dependent except\"; p. 1, Special rule for children of divorced or separated parents or parents who live apart, \"Even if you can't claim your child as a dependent, they are treated as your qualifying person if\""
+      },
+      "form": "Qualifying person who is not your dependent (Form 2441)",
+      "gate": "f2441.nondependent_gate",
+      "kind": "refusal",
+      "remedy": "A qualifying person you cannot claim as a dependent (a person who would be your dependent but for their gross income, their joint return or your being claimable as a dependent, or a child you treat as your qualifying person as the custodial parent) is outside this tool."
+     },
+     "project_operands": [
+      {
+       "ref": "f2441.benefits",
+       "value": {
+        "kind": "bool",
+        "value": false
+       }
+      },
+      {
+       "ref": "true",
+       "value": {
+        "kind": "bool",
+        "value": true
+       }
+      },
+      {
+       "ref": "f2441.benefits",
+       "value": {
+        "kind": "bool",
+        "value": false
+       }
+      },
+      {
+       "ref": "false",
+       "value": {
+        "kind": "bool",
+        "value": false
+       }
+      },
+      {
+       "ref": "f2441.line3_expenses",
+       "value": {
+        "cite": {
+         "doc": "i2441",
+         "locator": "p. 1, Qualifying Person(s), \"or could claim as a dependent except\"; p. 1, Special rule for children of divorced or separated parents or parents who live apart, \"Even if you can't claim your child as a dependent, they are treated as your qualifying person if\""
+        },
+        "form": "Qualifying person who is not your dependent (Form 2441)",
+        "gate": "f2441.nondependent_gate",
+        "kind": "refusal",
+        "remedy": "A qualifying person you cannot claim as a dependent (a person who would be your dependent but for their gross income, their joint return or your being claimable as a dependent, or a child you treat as your qualifying person as the custodial parent) is outside this tool."
+       }
+      }
+     ],
+     "project_return": "refused",
+     "source": {
+      "id": "stage15.refuse.f2441.nondependent",
+      "kind": "fixture"
+     }
+    },
+    {
+     "candidate": {
+      "cents": 0,
+      "kind": "money"
+     },
+     "candidate_operands": [
+      {
+       "ref": "f2441.benefits",
+       "value": {
+        "kind": "bool",
+        "value": false
+       }
+      },
+      {
+       "ref": "true",
+       "value": {
+        "kind": "bool",
+        "value": true
+       }
+      },
+      {
+       "ref": "f2441.benefits",
+       "value": {
+        "kind": "bool",
+        "value": false
+       }
+      },
+      {
+       "ref": "false",
+       "value": {
+        "kind": "bool",
+        "value": false
+       }
+      },
+      {
+       "ref": "f2441.h_col_d_capped",
+       "value": {
+        "cents": 0,
+        "kind": "money"
+       }
+      }
+     ],
+     "instance": "f2441",
+     "kind": "project-refuses",
+     "project": {
+      "cite": {
+       "doc": "p503",
+       "locator": "p. 8, Payments to Relatives or Dependents, \"However, don't count any amounts you pay to\""
+      },
+      "form": "Care provider who is an ineligible related person (Form 2441, line 1)",
+      "gate": "f2441.provider_ineligible",
+      "kind": "refusal",
+      "remedy": "Payments to a person you or your spouse can claim as a dependent, your child under 19, a person who was your spouse during 2025, or the parent of your qualifying child under 13 do not count, and such a provider may not be listed. Remove that provider and the payments to them, or prepare the form outside this tool."
+     },
+     "project_operands": [
+      {
+       "ref": "f2441.benefits",
+       "value": {
+        "kind": "bool",
+        "value": false
+       }
+      },
+      {
+       "ref": "true",
+       "value": {
+        "kind": "bool",
+        "value": true
+       }
+      },
+      {
+       "ref": "f2441.benefits",
+       "value": {
+        "kind": "bool",
+        "value": false
+       }
+      },
+      {
+       "ref": "false",
+       "value": {
+        "kind": "bool",
+        "value": false
+       }
+      },
+      {
+       "ref": "f2441.line3_expenses",
+       "value": {
+        "cite": {
+         "doc": "p503",
+         "locator": "p. 8, Payments to Relatives or Dependents, \"However, don't count any amounts you pay to\""
+        },
+        "form": "Care provider who is an ineligible related person (Form 2441, line 1)",
+        "gate": "f2441.provider_ineligible",
+        "kind": "refusal",
+        "remedy": "Payments to a person you or your spouse can claim as a dependent, your child under 19, a person who was your spouse during 2025, or the parent of your qualifying child under 13 do not count, and such a provider may not be listed. Remove that provider and the payments to them, or prepare the form outside this tool."
+       }
+      }
+     ],
+     "project_return": "refused",
+     "source": {
+      "id": "stage15.refuse.f2441.related_provider",
+      "kind": "fixture"
+     }
+    },
+    {
+     "candidate": {
+      "cents": 0,
+      "kind": "money"
+     },
+     "candidate_operands": [
+      {
+       "ref": "f2441.benefits",
+       "value": {
+        "kind": "bool",
+        "value": false
+       }
+      },
+      {
+       "ref": "true",
+       "value": {
+        "kind": "bool",
+        "value": true
+       }
+      },
+      {
+       "ref": "f2441.benefits",
+       "value": {
+        "kind": "bool",
+        "value": false
+       }
+      },
+      {
+       "ref": "false",
+       "value": {
+        "kind": "bool",
+        "value": false
+       }
+      },
+      {
+       "ref": "f2441.h_col_d_capped",
+       "value": {
+        "cents": 0,
+        "kind": "money"
+       }
+      }
+     ],
+     "instance": "f2441",
+     "kind": "project-refuses",
+     "project": {
+      "cite": {
+       "doc": "i2441",
+       "locator": "p. 1, Qualifying Person(s), \"or could claim as a dependent except\"; p. 1, Special rule for children of divorced or separated parents or parents who live apart, \"Even if you can't claim your child as a dependent, they are treated as your qualifying person if\""
+      },
+      "form": "Qualifying person who is not your dependent (Form 2441)",
+      "gate": "f2441.nondependent_gate",
+      "kind": "refusal",
+      "remedy": "A qualifying person you cannot claim as a dependent (a person who would be your dependent but for their gross income, their joint return or your being claimable as a dependent, or a child you treat as your qualifying person as the custodial parent) is outside this tool."
+     },
+     "project_operands": [
+      {
+       "ref": "f2441.benefits",
+       "value": {
+        "kind": "bool",
+        "value": false
+       }
+      },
+      {
+       "ref": "true",
+       "value": {
+        "kind": "bool",
+        "value": true
+       }
+      },
+      {
+       "ref": "f2441.benefits",
+       "value": {
+        "kind": "bool",
+        "value": false
+       }
+      },
+      {
+       "ref": "false",
+       "value": {
+        "kind": "bool",
+        "value": false
+       }
+      },
+      {
+       "ref": "f2441.line3_expenses",
+       "value": {
+        "cite": {
+         "doc": "i2441",
+         "locator": "p. 1, Qualifying Person(s), \"or could claim as a dependent except\"; p. 1, Special rule for children of divorced or separated parents or parents who live apart, \"Even if you can't claim your child as a dependent, they are treated as your qualifying person if\""
+        },
+        "form": "Qualifying person who is not your dependent (Form 2441)",
+        "gate": "f2441.nondependent_gate",
+        "kind": "refusal",
+        "remedy": "A qualifying person you cannot claim as a dependent (a person who would be your dependent but for their gross income, their joint return or your being claimable as a dependent, or a child you treat as your qualifying person as the custodial parent) is outside this tool."
+       }
+      }
+     ],
+     "project_return": "refused",
+     "source": {
+      "id": "dep.care_parent_claimable_refused",
+      "kind": "fixture"
+     }
+    }
+   ]
+  },
+  {
+   "absent": 0,
+   "agree": 3596,
+   "branches": {
+    "differing_choose_lines": 0,
+    "untaken": 0,
+    "untaken_examples": []
+   },
+   "candidate": "f2441.line16",
+   "candidate_shown_when": "f2441.benefits",
+   "compared": 3618,
+   "completed_witnesses": [],
+   "differ": 22,
+   "handle": "16",
+   "in_scope": 3601,
+   "in_scope_agree": 3596,
+   "invalid": 0,
+   "kinds": {
+    "candidate-refuses": 17,
+    "candidate-unknown": 3,
+    "project-unknown": 2
+   },
+   "kinds_by_return": {
+    "incomplete": {
+     "candidate-unknown": 1,
+     "project-unknown": 1
+    },
+    "refused": {
+     "candidate-refuses": 17,
+     "candidate-unknown": 2,
+     "project-unknown": 1
+    }
+   },
+   "open_at_triage": false,
+   "pass": "1f97dceea951",
+   "project": "f2441.line16",
+   "shown_when": "f2441.benefits",
+   "sources": {
+    "fixture": 2761,
+    "generated": 500,
+    "partial": 357
+   },
+   "status": "DISAGREE",
+   "triage": "differs",
+   "witnesses": [
+    {
+     "candidate": {
+      "cite": null,
+      "form": "model-declared refusal",
+      "gate": "f2441.employer_care",
+      "kind": "refusal",
+      "remedy": "Outside candidate scope"
+     },
+     "candidate_operands": [
+      {
+       "ref": "f2441.employer_care",
+       "value": {
+        "kind": "bool",
+        "value": true
+       }
+      }
+     ],
+     "instance": "f2441",
+     "kind": "candidate-refuses",
+     "project": {
+      "cents": 0,
+      "kind": "money"
+     },
+     "project_operands": [
+      {
+       "ref": "f2441.paid_total",
+       "value": {
+        "cents": 0,
+        "kind": "money"
+       }
+      },
+      {
+       "ref": "f2441.other_care_expenses",
+       "value": {
+        "cents": 0,
+        "kind": "money"
+       }
+      }
+     ],
+     "project_return": "refused",
+     "source": {
+      "id": "classm.w2.1.deepseek",
+      "kind": "fixture"
+     }
+    },
+    {
+     "candidate": {
+      "cite": null,
+      "form": "model-declared refusal",
+      "gate": "f2441.employer_care",
+      "kind": "refusal",
+      "remedy": "Outside candidate scope"
+     },
+     "candidate_operands": [
+      {
+       "ref": "f2441.employer_care",
+       "value": {
+        "kind": "bool",
+        "value": true
+       }
+      }
+     ],
+     "instance": "f2441",
+     "kind": "candidate-refuses",
+     "project": {
+      "cents": 600000,
+      "kind": "money"
+     },
+     "project_operands": [
+      {
+       "ref": "f2441.paid_total",
+       "value": {
+        "cents": 600000,
+        "kind": "money"
+       }
+      },
+      {
+       "ref": "f2441.other_care_expenses",
+       "value": {
+        "cents": 0,
+        "kind": "money"
+       }
+      }
+     ],
+     "project_return": "refused",
+     "source": {
+      "id": "stage16.refuse.f2441.employer_care",
+      "kind": "fixture"
+     }
+    },
+    {
+     "candidate": {
+      "cite": null,
+      "form": "model-declared refusal",
+      "gate": "f2441.employer_care",
+      "kind": "refusal",
+      "remedy": "Outside candidate scope"
+     },
+     "candidate_operands": [
+      {
+       "ref": "f2441.employer_care",
+       "value": {
+        "kind": "bool",
+        "value": true
+       }
+      }
+     ],
+     "instance": "f2441",
+     "kind": "candidate-refuses",
+     "project": {
+      "cents": 0,
+      "kind": "money"
+     },
+     "project_operands": [
+      {
+       "ref": "f2441.paid_total",
+       "value": {
+        "cents": 0,
+        "kind": "money"
+       }
+      },
+      {
+       "ref": "f2441.other_care_expenses",
+       "value": {
+        "cents": 0,
+        "kind": "money"
+       }
+      }
+     ],
+     "project_return": "refused",
+     "source": {
+      "id": "stage21.t073.employer_care_nothing_paid_refused",
+      "kind": "fixture"
+     }
+    },
+    {
+     "candidate": {
+      "cite": null,
+      "form": "model-declared refusal",
+      "gate": "f2441.employer_care",
+      "kind": "refusal",
+      "remedy": "Outside candidate scope"
+     },
+     "candidate_operands": [
+      {
+       "ref": "f2441.employer_care",
+       "value": {
+        "kind": "bool",
+        "value": true
+       }
+      }
+     ],
+     "instance": "f2441",
+     "kind": "candidate-refuses",
+     "project": {
+      "cents": 200000,
+      "kind": "money"
+     },
+     "project_operands": [
+      {
+       "ref": "f2441.paid_total",
+       "value": {
+        "cents": 200000,
+        "kind": "money"
+       }
+      },
+      {
+       "ref": "f2441.other_care_expenses",
+       "value": {
+        "cents": 0,
+        "kind": "money"
+       }
+      }
+     ],
+     "project_return": "refused",
+     "source": {
+      "id": "stage21.t073.employer_care_paid_equals_benefits",
+      "kind": "fixture"
+     }
+    },
+    {
+     "candidate": {
+      "cite": null,
+      "form": "model-declared refusal",
+      "gate": "f2441.employer_care",
+      "kind": "refusal",
+      "remedy": "Outside candidate scope"
+     },
+     "candidate_operands": [
+      {
+       "ref": "f2441.employer_care",
+       "value": {
+        "kind": "bool",
+        "value": true
+       }
+      }
+     ],
+     "instance": "f2441",
+     "kind": "candidate-refuses",
+     "project": {
+      "cents": 0,
+      "kind": "money"
+     },
+     "project_operands": [
+      {
+       "ref": "f2441.paid_total",
+       "value": {
+        "cents": 0,
+        "kind": "money"
+       }
+      },
+      {
+       "ref": "f2441.other_care_expenses",
+       "value": {
+        "cents": 0,
+        "kind": "money"
+       }
+      }
+     ],
+     "project_return": "refused",
+     "source": {
+      "id": "mutation.t2.no_5695_part1_s3_5a",
+      "kind": "fixture"
+     }
+    },
+    {
+     "candidate": {
+      "cite": null,
+      "form": "model-declared refusal",
+      "gate": "f2441.employer_care",
+      "kind": "refusal",
+      "remedy": "Outside candidate scope"
+     },
+     "candidate_operands": [
+      {
+       "ref": "f2441.employer_care",
+       "value": {
+        "kind": "bool",
+        "value": true
+       }
+      }
+     ],
+     "instance": "f2441",
+     "kind": "candidate-refuses",
+     "project": {
+      "cents": 0,
+      "kind": "money"
+     },
+     "project_operands": [
+      {
+       "ref": "f2441.paid_total",
+       "value": {
+        "cents": 0,
+        "kind": "money"
+       }
+      },
+      {
+       "ref": "f2441.other_care_expenses",
+       "value": {
+        "cents": 0,
+        "kind": "money"
+       }
+      }
+     ],
+     "project_return": "refused",
+     "source": {
+      "id": "mutation.t3.roth_excess_screen",
+      "kind": "fixture"
+     }
+    },
+    {
+     "candidate": {
+      "cents": 600000,
+      "kind": "money"
+     },
+     "candidate_operands": [
+      {
+       "ref": "f2441.employer_care",
+       "value": {
+        "kind": "bool",
+        "value": false
+       }
+      },
+      {
+       "ref": "f2441.h_paid_qp",
+       "value": {
+        "cents": 600000,
+        "kind": "money"
+       }
+      },
+      {
+       "ref": "f2441.other_care_expenses",
+       "value": {
+        "cents": 0,
+        "kind": "money"
+       }
+      }
+     ],
+     "instance": "f2441",
+     "kind": "project-unknown",
+     "project": {
+      "input": "f2441.care_other",
+      "kind": "unknown",
+      "reason": "no input supplied for f2441.care_other"
+     },
+     "project_operands": [
+      {
+       "ref": "f2441.paid_total",
+       "value": {
+        "input": "f2441.care_other",
+        "kind": "unknown",
+        "reason": "no input supplied for f2441.care_other"
+       }
+      },
+      {
+       "ref": "f2441.other_care_expenses",
+       "value": {
+        "cents": 0,
+        "kind": "money"
+       }
+      }
+     ],
+     "project_return": "incomplete",
+     "source": {
+      "base": "classm.f2441.3.deepseek",
+      "kind": "partial",
+      "withheld": "f2441.care_other"
+     }
+    },
+    {
+     "candidate": {
+      "input": "f2441.employer_care",
+      "kind": "unknown",
+      "reason": "no input supplied for f2441.employer_care"
+     },
+     "candidate_operands": [
+      {
+       "ref": "f2441.employer_care",
+       "value": {
+        "input": "f2441.employer_care",
+        "kind": "unknown",
+        "reason": "no input supplied for f2441.employer_care"
+       }
+      }
+     ],
+     "instance": "f2441",
+     "kind": "candidate-unknown",
+     "project": {
+      "cents": 600000,
+      "kind": "money"
+     },
+     "project_operands": [
+      {
+       "ref": "f2441.paid_total",
+       "value": {
+        "cents": 600000,
+        "kind": "money"
+       }
+      },
+      {
+       "ref": "f2441.other_care_expenses",
+       "value": {
+        "cents": 0,
+        "kind": "money"
+       }
+      }
+     ],
+     "project_return": "incomplete",
+     "source": {
+      "base": "classm.f2441.3.deepseek",
+      "kind": "partial",
+      "withheld": "f2441.employer_care"
+     }
+    },
+    {
+     "candidate": {
+      "input": "f2441.employer_care",
+      "kind": "unknown",
+      "reason": "no input supplied for f2441.employer_care"
+     },
+     "candidate_operands": [
+      {
+       "ref": "f2441.employer_care",
+       "value": {
+        "input": "f2441.employer_care",
+        "kind": "unknown",
+        "reason": "no input supplied for f2441.employer_care"
+       }
+      }
+     ],
+     "instance": "f2441",
+     "kind": "candidate-unknown",
+     "project": {
+      "cents": 0,
+      "kind": "money"
+     },
+     "project_operands": [
+      {
+       "ref": "f2441.paid_total",
+       "value": {
+        "cents": 0,
+        "kind": "money"
+       }
+      },
+      {
+       "ref": "f2441.other_care_expenses",
+       "value": {
+        "cents": 0,
+        "kind": "money"
+       }
+      }
+     ],
+     "project_return": "refused",
+     "source": {
+      "base": "classm.w2.1.deepseek",
+      "kind": "partial",
+      "withheld": "f2441.employer_care"
+     }
+    },
+    {
+     "candidate": {
+      "cents": 111000,
+      "kind": "money"
+     },
+     "candidate_operands": [
+      {
+       "ref": "f2441.employer_care",
+       "value": {
+        "kind": "bool",
+        "value": false
+       }
+      },
+      {
+       "ref": "f2441.h_paid_qp",
+       "value": {
+        "cents": 111000,
+        "kind": "money"
+       }
+      },
+      {
+       "ref": "f2441.other_care_expenses",
+       "value": {
+        "cents": 0,
+        "kind": "money"
+       }
+      }
+     ],
+     "instance": "f2441",
+     "kind": "project-unknown",
+     "project": {
+      "input": "f2441.care_other",
+      "kind": "unknown",
+      "reason": "no input supplied for f2441.care_other"
+     },
+     "project_operands": [
+      {
+       "ref": "f2441.paid_total",
+       "value": {
+        "input": "f2441.care_other",
+        "kind": "unknown",
+        "reason": "no input supplied for f2441.care_other"
+       }
+      },
+      {
+       "ref": "f2441.other_care_expenses",
+       "value": {
+        "cents": 0,
+        "kind": "money"
+       }
+      }
+     ],
+     "project_return": "refused",
+     "source": {
+      "base": "classm.dependent.3.deepseek",
+      "kind": "partial",
+      "withheld": "f2441.care_other"
+     }
+    },
+    {
+     "candidate": {
+      "input": "f2441.employer_care",
+      "kind": "unknown",
+      "reason": "no input supplied for f2441.employer_care"
+     },
+     "candidate_operands": [
+      {
+       "ref": "f2441.employer_care",
+       "value": {
+        "input": "f2441.employer_care",
+        "kind": "unknown",
+        "reason": "no input supplied for f2441.employer_care"
+       }
+      }
+     ],
+     "instance": "f2441",
+     "kind": "candidate-unknown",
+     "project": {
+      "cents": 111000,
+      "kind": "money"
+     },
+     "project_operands": [
+      {
+       "ref": "f2441.paid_total",
+       "value": {
+        "cents": 111000,
+        "kind": "money"
+       }
+      },
+      {
+       "ref": "f2441.other_care_expenses",
+       "value": {
+        "cents": 0,
+        "kind": "money"
+       }
+      }
+     ],
+     "project_return": "refused",
+     "source": {
+      "base": "classm.dependent.3.deepseek",
+      "kind": "partial",
+      "withheld": "f2441.employer_care"
+     }
+    }
+   ]
+  },
+  {
+   "absent": 0,
+   "agree": 3591,
+   "branches": {
+    "differing_choose_lines": 2,
+    "untaken": 0,
+    "untaken_examples": []
+   },
+   "candidate": "f2441.line19",
+   "candidate_shown_when": "f2441.benefits",
+   "compared": 3595,
+   "completed_witnesses": [],
+   "differ": 4,
+   "handle": "19",
+   "in_scope": 3588,
+   "in_scope_agree": 3588,
+   "invalid": 0,
+   "kinds": {
+    "project-refuses": 4
+   },
+   "kinds_by_return": {
+    "refused": {
+     "project-refuses": 4
+    }
+   },
+   "open_at_triage": true,
+   "pass": "171b7143360e",
+   "project": "f2441.line19",
+   "shown_when": "f2441.benefits",
+   "sources": {
+    "fixture": 2761,
+    "generated": 500,
+    "partial": 334
+   },
+   "status": "DISAGREE",
+   "triage": "differs",
+   "witnesses": [
+    {
+     "candidate": {
+      "cents": 5912700,
+      "kind": "money"
+     },
+     "candidate_operands": [
+      {
+       "ref": "f1040.status",
+       "value": {
+        "kind": "enum",
+        "value": "mfj"
+       }
+      },
+      {
+       "ref": "\"mfj\"",
+       "value": {
+        "kind": "enum",
+        "value": "mfj"
+       }
+      },
+      {
+       "ref": "f2441.h_spouse_earned_b",
+       "value": {
+        "cents": 5912700,
+        "kind": "money"
+       }
+      }
+     ],
+     "instance": "f2441",
+     "kind": "project-refuses",
+     "project": {
+      "cite": {
+       "doc": "p503",
+       "locator": "p. 11, Surviving spouse, \"you may, but aren't required to, take into account the earned income of your spouse who died during the year\""
+      },
+      "form": "Earned income of a spouse who died in 2025 (Form 2441, lines 5 and 19)",
+      "gate": "f2441.spouse_died_gate",
+      "kind": "refusal",
+      "remedy": "The surviving spouse's choice whether to take into account the earned income of a spouse who died in 2025 is outside this tool."
+     },
+     "project_operands": [
+      {
+       "ref": "f2441.mfs_spouse_deemed_if_married",
+       "value": {
+        "kind": "bool",
+        "value": false
+       }
+      },
+      {
+       "ref": "f2441.student_disabled",
+       "value": {
+        "kind": "bool",
+        "value": false
+       }
+      },
+      {
+       "ref": "s8812.combat_pay",
+       "value": {
+        "kind": "bool",
+        "value": false
+       }
+      },
+      {
+       "ref": "sa.excluded_income",
+       "value": {
+        "kind": "bool",
+        "value": false
+       }
+      },
+      {
+       "ref": "f2441.spouse_died_gate",
+       "value": {
+        "kind": "bool",
+        "value": true
+       }
+      }
+     ],
+     "project_return": "refused",
+     "source": {
+      "id": "classm.w2.1.deepseek",
+      "kind": "fixture"
+     }
+    },
+    {
+     "candidate": {
+      "cents": 5912700,
+      "kind": "money"
+     },
+     "candidate_operands": [
+      {
+       "ref": "f1040.status",
+       "value": {
+        "kind": "enum",
+        "value": "mfj"
+       }
+      },
+      {
+       "ref": "\"mfj\"",
+       "value": {
+        "kind": "enum",
+        "value": "mfj"
+       }
+      },
+      {
+       "ref": "f2441.h_spouse_earned_b",
+       "value": {
+        "cents": 5912700,
+        "kind": "money"
+       }
+      }
+     ],
+     "instance": "f2441",
+     "kind": "project-refuses",
+     "project": {
+      "cite": {
+       "doc": "p503",
+       "locator": "p. 11, Surviving spouse, \"you may, but aren't required to, take into account the earned income of your spouse who died during the year\""
+      },
+      "form": "Earned income of a spouse who died in 2025 (Form 2441, lines 5 and 19)",
+      "gate": "f2441.spouse_died_gate",
+      "kind": "refusal",
+      "remedy": "The surviving spouse's choice whether to take into account the earned income of a spouse who died in 2025 is outside this tool."
+     },
+     "project_operands": [
+      {
+       "ref": "f2441.mfs_spouse_deemed_if_married",
+       "value": {
+        "kind": "bool",
+        "value": false
+       }
+      },
+      {
+       "ref": "f2441.student_disabled",
+       "value": {
+        "kind": "bool",
+        "value": false
+       }
+      },
+      {
+       "ref": "s8812.combat_pay",
+       "value": {
+        "kind": "bool",
+        "value": false
+       }
+      },
+      {
+       "ref": "sa.excluded_income",
+       "value": {
+        "kind": "bool",
+        "value": false
+       }
+      },
+      {
+       "ref": "f2441.spouse_died_gate",
+       "value": {
+        "kind": "bool",
+        "value": true
+       }
+      }
+     ],
+     "project_return": "refused",
+     "source": {
+      "id": "mutation.t2.no_5695_part1_s3_5a",
+      "kind": "fixture"
+     }
+    },
+    {
+     "candidate": {
+      "cents": 5912700,
+      "kind": "money"
+     },
+     "candidate_operands": [
+      {
+       "ref": "f1040.status",
+       "value": {
+        "kind": "enum",
+        "value": "mfj"
+       }
+      },
+      {
+       "ref": "\"mfj\"",
+       "value": {
+        "kind": "enum",
+        "value": "mfj"
+       }
+      },
+      {
+       "ref": "f2441.h_spouse_earned_b",
+       "value": {
+        "cents": 5912700,
+        "kind": "money"
+       }
+      }
+     ],
+     "instance": "f2441",
+     "kind": "project-refuses",
+     "project": {
+      "cite": {
+       "doc": "p503",
+       "locator": "p. 11, Surviving spouse, \"you may, but aren't required to, take into account the earned income of your spouse who died during the year\""
+      },
+      "form": "Earned income of a spouse who died in 2025 (Form 2441, lines 5 and 19)",
+      "gate": "f2441.spouse_died_gate",
+      "kind": "refusal",
+      "remedy": "The surviving spouse's choice whether to take into account the earned income of a spouse who died in 2025 is outside this tool."
+     },
+     "project_operands": [
+      {
+       "ref": "f2441.mfs_spouse_deemed_if_married",
+       "value": {
+        "kind": "bool",
+        "value": false
+       }
+      },
+      {
+       "ref": "f2441.student_disabled",
+       "value": {
+        "kind": "bool",
+        "value": false
+       }
+      },
+      {
+       "ref": "s8812.combat_pay",
+       "value": {
+        "kind": "bool",
+        "value": false
+       }
+      },
+      {
+       "ref": "sa.excluded_income",
+       "value": {
+        "kind": "bool",
+        "value": false
+       }
+      },
+      {
+       "ref": "f2441.spouse_died_gate",
+       "value": {
+        "kind": "bool",
+        "value": true
+       }
+      }
+     ],
+     "project_return": "refused",
+     "source": {
+      "id": "mutation.t3.roth_excess_screen",
+      "kind": "fixture"
+     }
+    },
+    {
+     "candidate": {
+      "cents": 0,
+      "kind": "money"
+     },
+     "candidate_operands": [
+      {
+       "ref": "f1040.status",
+       "value": {
+        "kind": "enum",
+        "value": "mfs"
+       }
+      },
+      {
+       "ref": "\"mfj\"",
+       "value": {
+        "kind": "enum",
+        "value": "mfj"
+       }
+      },
+      {
+       "ref": "f1040.status",
+       "value": {
+        "kind": "enum",
+        "value": "mfs"
+       }
+      },
+      {
+       "ref": "\"mfs\"",
+       "value": {
+        "kind": "enum",
+        "value": "mfs"
+       }
+      },
+      {
+       "ref": "f2441.line_a",
+       "value": {
+        "kind": "bool",
+        "value": false
+       }
+      },
+      {
+       "ref": "true",
+       "value": {
+        "kind": "bool",
+        "value": true
+       }
+      },
+      {
+       "ref": "f1040.status",
+       "value": {
+        "kind": "enum",
+        "value": "mfs"
+       }
+      },
+      {
+       "ref": "\"mfs\"",
+       "value": {
+        "kind": "enum",
+        "value": "mfs"
+       }
+      },
+      {
+       "ref": "f2441.line_a",
+       "value": {
+        "kind": "bool",
+        "value": false
+       }
+      },
+      {
+       "ref": "false",
+       "value": {
+        "kind": "bool",
+        "value": false
+       }
+      },
+      {
+       "ref": "f2441.h_mfs_spouse_earned",
+       "value": {
+        "cents": 0,
+        "kind": "money"
+       }
+      }
+     ],
+     "instance": "f2441",
+     "kind": "project-refuses",
+     "project": {
+      "cite": {
+       "doc": "i2441",
+       "locator": "p. 4, If You or Your Spouse Was a Student or Disabled, \"Their earned income for each month is considered to be at least $250 ($500 if you had two or more qualifying persons at any time during 2025)\""
+      },
+      "form": "Deemed earned income for a student or disabled spouse or filer (Form 2441, line B and lines 4, 5, 18 and 19)",
+      "gate": "f2441.student_disabled",
+      "kind": "refusal",
+      "remedy": "The deemed earned income of $250 or $500 a month for a full-time student or a person not able to care for themselves, and a disabled spouse as a qualifying person, are outside this tool."
+     },
+     "project_operands": [
+      {
+       "ref": "f2441.mfs_spouse_deemed_if_married",
+       "value": {
+        "kind": "bool",
+        "value": false
+       }
+      },
+      {
+       "ref": "f2441.student_disabled",
+       "value": {
+        "kind": "bool",
+        "value": true
+       }
+      }
+     ],
+     "project_return": "refused",
+     "source": {
+      "index": 339,
+      "kind": "generated",
+      "seed": 20261026
+     }
+    }
+   ]
+  },
+  {
+   "absent": 0,
+   "agree": 3607,
+   "branches": {
+    "differing_choose_lines": 1,
+    "untaken": 0,
+    "untaken_examples": []
+   },
+   "candidate": "f2441.line27",
+   "candidate_shown_when": "f2441.benefits",
+   "compared": 3618,
+   "completed_witnesses": [
+    {
+     "candidate": {
+      "input": "f2441.nondependent",
+      "kind": "unknown",
+      "reason": "no input supplied for f2441.nondependent"
+     },
+     "candidate_operands": [
+      {
+       "ref": "f2441.h_two_or_more",
+       "value": {
+        "input": "f2441.nondependent",
+        "kind": "unknown",
+        "reason": "no input supplied for f2441.nondependent"
+       }
+      },
+      {
+       "ref": "true",
+       "value": {
+        "kind": "bool",
+        "value": true
+       }
+      },
+      {
+       "ref": "f2441.h_limit_two",
+       "value": {
+        "cents": 600000,
+        "kind": "money"
+       }
+      },
+      {
+       "ref": "f2441.h_two_or_more",
+       "value": {
+        "input": "f2441.nondependent",
+        "kind": "unknown",
+        "reason": "no input supplied for f2441.nondependent"
+       }
+      },
+      {
+       "ref": "false",
+       "value": {
+        "kind": "bool",
+        "value": false
+       }
+      },
+      {
+       "ref": "f2441.h_limit_one",
+       "value": {
+        "cents": 300000,
+        "kind": "money"
+       }
+      }
+     ],
+     "instance": "f2441",
+     "kind": "candidate-unknown",
+     "project": {
+      "cents": 300000,
+      "kind": "money"
+     },
+     "project_operands": [
+      {
+       "ref": "f2441.limit",
+       "value": {
+        "cents": 300000,
+        "kind": "money"
+       }
+      }
+     ],
+     "project_return": "completed",
+     "source": {
+      "id": "classm.f1040.6.deepseek",
+      "kind": "fixture"
+     }
+    },
+    {
+     "candidate": {
+      "input": "f2441.nondependent",
+      "kind": "unknown",
+      "reason": "no input supplied for f2441.nondependent"
+     },
+     "candidate_operands": [
+      {
+       "ref": "f2441.h_two_or_more",
+       "value": {
+        "input": "f2441.nondependent",
+        "kind": "unknown",
+        "reason": "no input supplied for f2441.nondependent"
+       }
+      },
+      {
+       "ref": "true",
+       "value": {
+        "kind": "bool",
+        "value": true
+       }
+      },
+      {
+       "ref": "f2441.h_limit_two",
+       "value": {
+        "cents": 600000,
+        "kind": "money"
+       }
+      },
+      {
+       "ref": "f2441.h_two_or_more",
+       "value": {
+        "input": "f2441.nondependent",
+        "kind": "unknown",
+        "reason": "no input supplied for f2441.nondependent"
+       }
+      },
+      {
+       "ref": "false",
+       "value": {
+        "kind": "bool",
+        "value": false
+       }
+      },
+      {
+       "ref": "f2441.h_limit_one",
+       "value": {
+        "cents": 300000,
+        "kind": "money"
+       }
+      }
+     ],
+     "instance": "f2441",
+     "kind": "candidate-unknown",
+     "project": {
+      "cents": 300000,
+      "kind": "money"
+     },
+     "project_operands": [
+      {
+       "ref": "f2441.limit",
+       "value": {
+        "cents": 300000,
+        "kind": "money"
+       }
+      }
+     ],
+     "project_return": "completed",
+     "source": {
+      "id": "classm.f2441.1",
+      "kind": "fixture"
+     }
+    },
+    {
+     "candidate": {
+      "input": "f2441.nondependent",
+      "kind": "unknown",
+      "reason": "no input supplied for f2441.nondependent"
+     },
+     "candidate_operands": [
+      {
+       "ref": "f2441.h_two_or_more",
+       "value": {
+        "input": "f2441.nondependent",
+        "kind": "unknown",
+        "reason": "no input supplied for f2441.nondependent"
+       }
+      },
+      {
+       "ref": "true",
+       "value": {
+        "kind": "bool",
+        "value": true
+       }
+      },
+      {
+       "ref": "f2441.h_limit_two",
+       "value": {
+        "cents": 600000,
+        "kind": "money"
+       }
+      },
+      {
+       "ref": "f2441.h_two_or_more",
+       "value": {
+        "input": "f2441.nondependent",
+        "kind": "unknown",
+        "reason": "no input supplied for f2441.nondependent"
+       }
+      },
+      {
+       "ref": "false",
+       "value": {
+        "kind": "bool",
+        "value": false
+       }
+      },
+      {
+       "ref": "f2441.h_limit_one",
+       "value": {
+        "cents": 300000,
+        "kind": "money"
+       }
+      }
+     ],
+     "instance": "f2441",
+     "kind": "candidate-unknown",
+     "project": {
+      "cents": 300000,
+      "kind": "money"
+     },
+     "project_operands": [
+      {
+       "ref": "f2441.limit",
+       "value": {
+        "cents": 300000,
+        "kind": "money"
+       }
+      }
+     ],
+     "project_return": "completed",
+     "source": {
+      "id": "classm.f2441.3",
+      "kind": "fixture"
+     }
+    },
+    {
+     "candidate": {
+      "input": "f2441.nondependent",
+      "kind": "unknown",
+      "reason": "no input supplied for f2441.nondependent"
+     },
+     "candidate_operands": [
+      {
+       "ref": "f2441.h_two_or_more",
+       "value": {
+        "input": "f2441.nondependent",
+        "kind": "unknown",
+        "reason": "no input supplied for f2441.nondependent"
+       }
+      },
+      {
+       "ref": "true",
+       "value": {
+        "kind": "bool",
+        "value": true
+       }
+      },
+      {
+       "ref": "f2441.h_limit_two",
+       "value": {
+        "cents": 600000,
+        "kind": "money"
+       }
+      },
+      {
+       "ref": "f2441.h_two_or_more",
+       "value": {
+        "input": "f2441.nondependent",
+        "kind": "unknown",
+        "reason": "no input supplied for f2441.nondependent"
+       }
+      },
+      {
+       "ref": "false",
+       "value": {
+        "kind": "bool",
+        "value": false
+       }
+      },
+      {
+       "ref": "f2441.h_limit_one",
+       "value": {
+        "cents": 300000,
+        "kind": "money"
+       }
+      }
+     ],
+     "instance": "f2441",
+     "kind": "candidate-unknown",
+     "project": {
+      "cents": 300000,
+      "kind": "money"
+     },
+     "project_operands": [
+      {
+       "ref": "f2441.limit",
+       "value": {
+        "cents": 300000,
+        "kind": "money"
+       }
+      }
+     ],
+     "project_return": "completed",
+     "source": {
+      "id": "classm.f2441.6",
+      "kind": "fixture"
+     }
+    },
+    {
+     "candidate": {
+      "input": "f2441.nondependent",
+      "kind": "unknown",
+      "reason": "no input supplied for f2441.nondependent"
+     },
+     "candidate_operands": [
+      {
+       "ref": "f2441.h_two_or_more",
+       "value": {
+        "input": "f2441.nondependent",
+        "kind": "unknown",
+        "reason": "no input supplied for f2441.nondependent"
+       }
+      },
+      {
+       "ref": "true",
+       "value": {
+        "kind": "bool",
+        "value": true
+       }
+      },
+      {
+       "ref": "f2441.h_limit_two",
+       "value": {
+        "cents": 600000,
+        "kind": "money"
+       }
+      },
+      {
+       "ref": "f2441.h_two_or_more",
+       "value": {
+        "input": "f2441.nondependent",
+        "kind": "unknown",
+        "reason": "no input supplied for f2441.nondependent"
+       }
+      },
+      {
+       "ref": "false",
+       "value": {
+        "kind": "bool",
+        "value": false
+       }
+      },
+      {
+       "ref": "f2441.h_limit_one",
+       "value": {
+        "cents": 300000,
+        "kind": "money"
+       }
+      }
+     ],
+     "instance": "f2441",
+     "kind": "candidate-unknown",
+     "project": {
+      "cents": 300000,
+      "kind": "money"
+     },
+     "project_operands": [
+      {
+       "ref": "f2441.limit",
+       "value": {
+        "cents": 300000,
+        "kind": "money"
+       }
+      }
+     ],
+     "project_return": "completed",
+     "source": {
+      "id": "classm.f1040.7",
+      "kind": "fixture"
+     }
+    },
+    {
+     "candidate": {
+      "input": "f2441.nondependent",
+      "kind": "unknown",
+      "reason": "no input supplied for f2441.nondependent"
+     },
+     "candidate_operands": [
+      {
+       "ref": "f2441.h_two_or_more",
+       "value": {
+        "input": "f2441.nondependent",
+        "kind": "unknown",
+        "reason": "no input supplied for f2441.nondependent"
+       }
+      },
+      {
+       "ref": "true",
+       "value": {
+        "kind": "bool",
+        "value": true
+       }
+      },
+      {
+       "ref": "f2441.h_limit_two",
+       "value": {
+        "cents": 600000,
+        "kind": "money"
+       }
+      },
+      {
+       "ref": "f2441.h_two_or_more",
+       "value": {
+        "input": "f2441.nondependent",
+        "kind": "unknown",
+        "reason": "no input supplied for f2441.nondependent"
+       }
+      },
+      {
+       "ref": "false",
+       "value": {
+        "kind": "bool",
+        "value": false
+       }
+      },
+      {
+       "ref": "f2441.h_limit_one",
+       "value": {
+        "cents": 300000,
+        "kind": "money"
+       }
+      }
+     ],
+     "instance": "f2441",
+     "kind": "candidate-unknown",
+     "project": {
+      "cents": 300000,
+      "kind": "money"
+     },
+     "project_operands": [
+      {
+       "ref": "f2441.limit",
+       "value": {
+        "cents": 300000,
+        "kind": "money"
+       }
+      }
+     ],
+     "project_return": "completed",
+     "source": {
+      "id": "classm.person.13",
+      "kind": "fixture"
+     }
+    }
+   ],
+   "differ": 11,
+   "handle": "27",
+   "in_scope": 3618,
+   "in_scope_agree": 3607,
+   "invalid": 0,
+   "kinds": {
+    "candidate-unknown": 9,
+    "project-unknown": 2
+   },
+   "kinds_by_return": {
+    "completed": {
+     "candidate-unknown": 6
+    },
+    "incomplete": {
+     "candidate-unknown": 2,
+     "project-unknown": 1
+    },
+    "refused": {
+     "candidate-unknown": 1,
+     "project-unknown": 1
+    }
+   },
+   "open_at_triage": false,
+   "pass": "1f97dceea951",
+   "project": "f2441.line27",
+   "shown_when": "f2441.benefits",
+   "sources": {
+    "fixture": 2761,
+    "generated": 500,
+    "partial": 357
+   },
+   "status": "DISAGREE",
+   "triage": "differs",
+   "witnesses": [
+    {
+     "candidate": {
+      "input": "f2441.nondependent",
+      "kind": "unknown",
+      "reason": "no input supplied for f2441.nondependent"
+     },
+     "candidate_operands": [
+      {
+       "ref": "f2441.h_two_or_more",
+       "value": {
+        "input": "f2441.nondependent",
+        "kind": "unknown",
+        "reason": "no input supplied for f2441.nondependent"
+       }
+      },
+      {
+       "ref": "true",
+       "value": {
+        "kind": "bool",
+        "value": true
+       }
+      },
+      {
+       "ref": "f2441.h_limit_two",
+       "value": {
+        "cents": 600000,
+        "kind": "money"
+       }
+      },
+      {
+       "ref": "f2441.h_two_or_more",
+       "value": {
+        "input": "f2441.nondependent",
+        "kind": "unknown",
+        "reason": "no input supplied for f2441.nondependent"
+       }
+      },
+      {
+       "ref": "false",
+       "value": {
+        "kind": "bool",
+        "value": false
+       }
+      },
+      {
+       "ref": "f2441.h_limit_one",
+       "value": {
+        "cents": 300000,
+        "kind": "money"
+       }
+      }
+     ],
+     "instance": "f2441",
+     "kind": "candidate-unknown",
+     "project": {
+      "cents": 300000,
+      "kind": "money"
+     },
+     "project_operands": [
+      {
+       "ref": "f2441.limit",
+       "value": {
+        "cents": 300000,
+        "kind": "money"
+       }
+      }
+     ],
+     "project_return": "completed",
+     "source": {
+      "id": "classm.f1040.6.deepseek",
+      "kind": "fixture"
+     }
+    },
+    {
+     "candidate": {
+      "input": "f2441.nondependent",
+      "kind": "unknown",
+      "reason": "no input supplied for f2441.nondependent"
+     },
+     "candidate_operands": [
+      {
+       "ref": "f2441.h_two_or_more",
+       "value": {
+        "input": "f2441.nondependent",
+        "kind": "unknown",
+        "reason": "no input supplied for f2441.nondependent"
+       }
+      },
+      {
+       "ref": "true",
+       "value": {
+        "kind": "bool",
+        "value": true
+       }
+      },
+      {
+       "ref": "f2441.h_limit_two",
+       "value": {
+        "cents": 600000,
+        "kind": "money"
+       }
+      },
+      {
+       "ref": "f2441.h_two_or_more",
+       "value": {
+        "input": "f2441.nondependent",
+        "kind": "unknown",
+        "reason": "no input supplied for f2441.nondependent"
+       }
+      },
+      {
+       "ref": "false",
+       "value": {
+        "kind": "bool",
+        "value": false
+       }
+      },
+      {
+       "ref": "f2441.h_limit_one",
+       "value": {
+        "cents": 300000,
+        "kind": "money"
+       }
+      }
+     ],
+     "instance": "f2441",
+     "kind": "candidate-unknown",
+     "project": {
+      "cents": 300000,
+      "kind": "money"
+     },
+     "project_operands": [
+      {
+       "ref": "f2441.limit",
+       "value": {
+        "cents": 300000,
+        "kind": "money"
+       }
+      }
+     ],
+     "project_return": "completed",
+     "source": {
+      "id": "classm.f2441.1",
+      "kind": "fixture"
+     }
+    },
+    {
+     "candidate": {
+      "input": "f2441.nondependent",
+      "kind": "unknown",
+      "reason": "no input supplied for f2441.nondependent"
+     },
+     "candidate_operands": [
+      {
+       "ref": "f2441.h_two_or_more",
+       "value": {
+        "input": "f2441.nondependent",
+        "kind": "unknown",
+        "reason": "no input supplied for f2441.nondependent"
+       }
+      },
+      {
+       "ref": "true",
+       "value": {
+        "kind": "bool",
+        "value": true
+       }
+      },
+      {
+       "ref": "f2441.h_limit_two",
+       "value": {
+        "cents": 600000,
+        "kind": "money"
+       }
+      },
+      {
+       "ref": "f2441.h_two_or_more",
+       "value": {
+        "input": "f2441.nondependent",
+        "kind": "unknown",
+        "reason": "no input supplied for f2441.nondependent"
+       }
+      },
+      {
+       "ref": "false",
+       "value": {
+        "kind": "bool",
+        "value": false
+       }
+      },
+      {
+       "ref": "f2441.h_limit_one",
+       "value": {
+        "cents": 300000,
+        "kind": "money"
+       }
+      }
+     ],
+     "instance": "f2441",
+     "kind": "candidate-unknown",
+     "project": {
+      "cents": 300000,
+      "kind": "money"
+     },
+     "project_operands": [
+      {
+       "ref": "f2441.limit",
+       "value": {
+        "cents": 300000,
+        "kind": "money"
+       }
+      }
+     ],
+     "project_return": "completed",
+     "source": {
+      "id": "classm.f2441.3",
+      "kind": "fixture"
+     }
+    },
+    {
+     "candidate": {
+      "input": "f2441.nondependent",
+      "kind": "unknown",
+      "reason": "no input supplied for f2441.nondependent"
+     },
+     "candidate_operands": [
+      {
+       "ref": "f2441.h_two_or_more",
+       "value": {
+        "input": "f2441.nondependent",
+        "kind": "unknown",
+        "reason": "no input supplied for f2441.nondependent"
+       }
+      },
+      {
+       "ref": "true",
+       "value": {
+        "kind": "bool",
+        "value": true
+       }
+      },
+      {
+       "ref": "f2441.h_limit_two",
+       "value": {
+        "cents": 600000,
+        "kind": "money"
+       }
+      },
+      {
+       "ref": "f2441.h_two_or_more",
+       "value": {
+        "input": "f2441.nondependent",
+        "kind": "unknown",
+        "reason": "no input supplied for f2441.nondependent"
+       }
+      },
+      {
+       "ref": "false",
+       "value": {
+        "kind": "bool",
+        "value": false
+       }
+      },
+      {
+       "ref": "f2441.h_limit_one",
+       "value": {
+        "cents": 300000,
+        "kind": "money"
+       }
+      }
+     ],
+     "instance": "f2441",
+     "kind": "candidate-unknown",
+     "project": {
+      "cents": 300000,
+      "kind": "money"
+     },
+     "project_operands": [
+      {
+       "ref": "f2441.limit",
+       "value": {
+        "cents": 300000,
+        "kind": "money"
+       }
+      }
+     ],
+     "project_return": "completed",
+     "source": {
+      "id": "classm.f2441.6",
+      "kind": "fixture"
+     }
+    },
+    {
+     "candidate": {
+      "input": "f2441.nondependent",
+      "kind": "unknown",
+      "reason": "no input supplied for f2441.nondependent"
+     },
+     "candidate_operands": [
+      {
+       "ref": "f2441.h_two_or_more",
+       "value": {
+        "input": "f2441.nondependent",
+        "kind": "unknown",
+        "reason": "no input supplied for f2441.nondependent"
+       }
+      },
+      {
+       "ref": "true",
+       "value": {
+        "kind": "bool",
+        "value": true
+       }
+      },
+      {
+       "ref": "f2441.h_limit_two",
+       "value": {
+        "cents": 600000,
+        "kind": "money"
+       }
+      },
+      {
+       "ref": "f2441.h_two_or_more",
+       "value": {
+        "input": "f2441.nondependent",
+        "kind": "unknown",
+        "reason": "no input supplied for f2441.nondependent"
+       }
+      },
+      {
+       "ref": "false",
+       "value": {
+        "kind": "bool",
+        "value": false
+       }
+      },
+      {
+       "ref": "f2441.h_limit_one",
+       "value": {
+        "cents": 300000,
+        "kind": "money"
+       }
+      }
+     ],
+     "instance": "f2441",
+     "kind": "candidate-unknown",
+     "project": {
+      "cents": 300000,
+      "kind": "money"
+     },
+     "project_operands": [
+      {
+       "ref": "f2441.limit",
+       "value": {
+        "cents": 300000,
+        "kind": "money"
+       }
+      }
+     ],
+     "project_return": "incomplete",
+     "source": {
+      "id": "classm.f2441.11",
+      "kind": "fixture"
+     }
+    },
+    {
+     "candidate": {
+      "input": "f2441.nondependent",
+      "kind": "unknown",
+      "reason": "no input supplied for f2441.nondependent"
+     },
+     "candidate_operands": [
+      {
+       "ref": "f2441.h_two_or_more",
+       "value": {
+        "input": "f2441.nondependent",
+        "kind": "unknown",
+        "reason": "no input supplied for f2441.nondependent"
+       }
+      },
+      {
+       "ref": "true",
+       "value": {
+        "kind": "bool",
+        "value": true
+       }
+      },
+      {
+       "ref": "f2441.h_limit_two",
+       "value": {
+        "cents": 600000,
+        "kind": "money"
+       }
+      },
+      {
+       "ref": "f2441.h_two_or_more",
+       "value": {
+        "input": "f2441.nondependent",
+        "kind": "unknown",
+        "reason": "no input supplied for f2441.nondependent"
+       }
+      },
+      {
+       "ref": "false",
+       "value": {
+        "kind": "bool",
+        "value": false
+       }
+      },
+      {
+       "ref": "f2441.h_limit_one",
+       "value": {
+        "cents": 300000,
+        "kind": "money"
+       }
+      }
+     ],
+     "instance": "f2441",
+     "kind": "candidate-unknown",
+     "project": {
+      "cents": 300000,
+      "kind": "money"
+     },
+     "project_operands": [
+      {
+       "ref": "f2441.limit",
+       "value": {
+        "cents": 300000,
+        "kind": "money"
+       }
+      }
+     ],
+     "project_return": "completed",
+     "source": {
+      "id": "classm.f1040.7",
+      "kind": "fixture"
+     }
+    },
+    {
+     "candidate": {
+      "cents": 300000,
+      "kind": "money"
+     },
+     "candidate_operands": [
+      {
+       "ref": "f2441.h_two_or_more",
+       "value": {
+        "kind": "bool",
+        "value": false
+       }
+      },
+      {
+       "ref": "true",
+       "value": {
+        "kind": "bool",
+        "value": true
+       }
+      },
+      {
+       "ref": "f2441.h_two_or_more",
+       "value": {
+        "kind": "bool",
+        "value": false
+       }
+      },
+      {
+       "ref": "false",
+       "value": {
+        "kind": "bool",
+        "value": false
+       }
+      },
+      {
+       "ref": "f2441.h_limit_one",
+       "value": {
+        "cents": 300000,
+        "kind": "money"
+       }
+      }
+     ],
+     "instance": "f2441",
+     "kind": "project-unknown",
+     "project": {
+      "input": "f2441.care_other",
+      "kind": "unknown",
+      "reason": "no input supplied for f2441.care_other"
+     },
+     "project_operands": [
+      {
+       "ref": "f2441.limit",
+       "value": {
+        "input": "f2441.care_other",
+        "kind": "unknown",
+        "reason": "no input supplied for f2441.care_other"
+       }
+      }
+     ],
+     "project_return": "incomplete",
+     "source": {
+      "base": "classm.f2441.3.deepseek",
+      "kind": "partial",
+      "withheld": "f2441.care_other"
+     }
+    },
+    {
+     "candidate": {
+      "cents": 300000,
+      "kind": "money"
+     },
+     "candidate_operands": [
+      {
+       "ref": "f2441.h_two_or_more",
+       "value": {
+        "kind": "bool",
+        "value": false
+       }
+      },
+      {
+       "ref": "true",
+       "value": {
+        "kind": "bool",
+        "value": true
+       }
+      },
+      {
+       "ref": "f2441.h_two_or_more",
+       "value": {
+        "kind": "bool",
+        "value": false
+       }
+      },
+      {
+       "ref": "false",
+       "value": {
+        "kind": "bool",
+        "value": false
+       }
+      },
+      {
+       "ref": "f2441.h_limit_one",
+       "value": {
+        "cents": 300000,
+        "kind": "money"
+       }
+      }
+     ],
+     "instance": "f2441",
+     "kind": "project-unknown",
+     "project": {
+      "input": "f2441.care_other",
+      "kind": "unknown",
+      "reason": "no input supplied for f2441.care_other"
+     },
+     "project_operands": [
+      {
+       "ref": "f2441.limit",
+       "value": {
+        "input": "f2441.care_other",
+        "kind": "unknown",
+        "reason": "no input supplied for f2441.care_other"
+       }
+      }
+     ],
+     "project_return": "refused",
+     "source": {
+      "base": "classm.dependent.3.deepseek",
+      "kind": "partial",
+      "withheld": "f2441.care_other"
+     }
+    }
+   ]
+  }
+ ],
+ "log_sha256_at_triage": "024d7029594b204b43670bab77378d53bc7a482c804e3f521b521e0c5ea9c008",
+ "passes": {
+  "007e9930e49b": {
+   "bank": {
+    "evaluation_failures": 0,
+    "fixtures": 2761,
+    "generated": 500,
+    "partial_bases": 40,
+    "partial_records": 368,
+    "return_states": {
+     "completed": 1681,
+     "incomplete": 557,
+     "refused": 1391
+    },
+    "seed": 20261026
+   },
+   "errors": [],
+   "failures": [],
+   "invalid_lines": [],
+   "receipt": ".transcription/f2441.lines-8098f13c9ef2",
+   "response_sha256": "d4f9579116ab76ad16a105ce901d4788f091f4f2e895369f972a9af7baf8590f",
+   "review_scope": [
+    "2 (box)"
+   ],
+   "state": "evaluated"
+  },
+  "171b7143360e": {
+   "bank": {
+    "evaluation_failures": 0,
+    "fixtures": 2761,
+    "generated": 500,
+    "partial_bases": 40,
+    "partial_records": 334,
+    "return_states": {
+     "completed": 1681,
+     "incomplete": 571,
+     "refused": 1343
+    },
+    "seed": 20261026
+   },
+   "errors": [],
+   "failures": [],
+   "invalid_lines": [],
+   "receipt": ".transcription/f2441.lines-bcb604e619d0",
+   "response_sha256": "ecdb45183ca909e2ada80125f8b65acbd0b360fca710306a5eff16fd65ab98a6",
+   "review_scope": [
+    "5",
+    "19"
+   ],
+   "state": "evaluated"
+  },
+  "1f97dceea951": {
+   "bank": {
+    "evaluation_failures": 0,
+    "fixtures": 2761,
+    "generated": 500,
+    "partial_bases": 40,
+    "partial_records": 357,
+    "return_states": {
+     "completed": 1681,
+     "incomplete": 548,
+     "refused": 1389
+    },
+    "seed": 20261026
+   },
+   "errors": [],
+   "failures": [],
+   "invalid_lines": [],
+   "receipt": ".transcription/f2441.lines-126c1ad9f0de",
+   "response_sha256": "80d4eb196a206327c56f284840fd5135b17ca1e118a6903dcd02985bbf9be987",
+   "review_scope": [
+    "A",
+    "2 (box)",
+    "3",
+    "11",
+    "16",
+    "19",
+    "21",
+    "26",
+    "27",
+    "30"
+   ],
+   "state": "evaluated"
+  },
+  "90370d3fe47f": {
+   "bank": {
+    "evaluation_failures": 0,
+    "fixtures": 2761,
+    "generated": 500,
+    "partial_bases": 40,
+    "partial_records": 356,
+    "return_states": {
+     "completed": 1681,
+     "incomplete": 527,
+     "refused": 1409
+    },
+    "seed": 20261026
+   },
+   "errors": [],
+   "failures": [],
+   "invalid_lines": [],
+   "receipt": ".transcription/f2441.lines-aa36d886261b",
+   "response_sha256": "2ec690a5a206c4282cedc8cdf1f852776d96060dd835eaf728d56ea8c7ece30a",
+   "review_scope": [
+    "1 (box)",
+    "2 (box)",
+    "3",
+    "5",
+    "12",
+    "15",
+    "16",
+    "17",
+    "18",
+    "19",
+    "20",
+    "21",
+    "22",
+    "23",
+    "24",
+    "25",
+    "26",
+    "27",
+    "28",
+    "29",
+    "30",
+    "31"
+   ],
+   "state": "evaluated"
+  }
+ },
+ "policy": "executable-triage-v2",
+ "response_sha256": "ae878d17f774e44923fbf8f719de017142f8b25505ba961b7becd6a1e984dbe5",
+ "scope": "host-only executable triage; evidence for adjudication, no qualification or scoreboard credit",
+ "state": "evaluated",
+ "subject_sha256": "1de680d198a707ec176c69d79dbef315ac9985c5e42fd30388646957ddb4f3b7"
+}

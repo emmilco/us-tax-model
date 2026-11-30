@@ -1,0 +1,19 @@
+```yaml
+verdict: "WIDE"
+findings:
+  - kind: "WIDE"
+    situation: "Column A shows -0- because the filer paid only part of September's premium, too little to avoid termination, and the filer had not paid the rest by the return due date; the filer enters the partial amount paid."
+    source_text: "i8962 (2025) p. 16: \"If so, and the premiums for the month are not paid by the due date of your return (not including extensions), enter -0- for the month on the appropriate line on Form 8962, column (a).\""
+    why: "The question says \"the premiums you paid; zero only if no premiums were paid for that month by that date\". A partial payment therefore produces a positive amount where the text requires -0-, and a credit the text disallows."
+    bound: ""
+  - kind: "WIDE"
+    situation: "The filer shares the September policy with another tax filer and completed Part IV; the filer enters the whole column A amount instead of the share allocated to them."
+    source_text: "i8962 (2025) p. 16: \"If you completed Part IV for any Form 1095-A, add the monthly premium amounts allocated to you, if any, using the allocation percentage you entered on Form 8962, lines 30 through 33, column (e)\""
+    why: "The question asks for \"the amount in column A\" with no allocation, and the help does not say that Part IV allocation is refused. Line 20(a) therefore receives the full policy premium rather than the allocated portion."
+    bound: ""
+  - kind: "WRONG_FIGURE"
+    situation: "Column A shows -0- and the filer later paid their own share of September's premium before the return due date; they enter that out-of-pocket amount."
+    source_text: "i8962 (2025) p. 16: \"enter the enrollment premiums for the month ... even if your Form 1095-A shows -0-\"; \"This amount is the total of your enrollment premiums for the month, including the portion paid by APTC.\""
+    why: "The question asks for \"the premiums you paid\", which is the filer's own payment. The line needs the month's full enrollment premium, including the portion paid by APTC."
+    bound: ""
+```

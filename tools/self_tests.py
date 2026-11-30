@@ -59,6 +59,7 @@ TESTS = [
     ("check_auto_limits_self_test", "code", True, ["python3", "tools/check_auto_limits.py", "--self-test"]),
     ("check_source_titles_self_test", "code", False, ["python3", "tools/check_source_titles.py", "--self-test"]),
     ("worktree_data_self_test", "code", False, ["python3", "tools/worktree_data.py", "--self-test"]),
+    ("raw_evidence_self_test", "code", False, ["python3", "tools/transcription/raw_evidence.py", "--self-test"]),
     ("check_slot_self_test", "code", False, ["python3", "tools/check_slot.py", "--self-test"]),
     ("check_times_self_test", "code", False, ["python3", "tools/check_times.py", "--self-test"]),
     ("step_output_self_test", "code", False, ["python3", "tools/step_output.py", "--self-test"]),
@@ -81,6 +82,7 @@ TESTS = [
     ("check_all_ny_skip_self_test", "code", False, ["bash", "tools/test_check_all_ny_skip.sh"]),
     ("release_prep_self_test", "code", False, ["bash", "tools/test_release_prep.sh"]),
     ("coverage_tree_self_test", "code", True, ["python3", "tools/coverage/tree.py", "--self-test"]),
+    ("filer_coverage_self_test", "code", False, ["python3", "tools/coverage/estimate.py", "--self-test"]),
     ("instruction_cites_self_test", "code", True, ["python3", "tools/check_instruction_cites.py", "--self-test"]),
     ("operands_self_test", "code", True, ["python3", "tools/check_operands.py", "--self-test"]),
     ("signs_self_test", "code", True, ["python3", "tools/check_signs.py", "--self-test"]),
@@ -110,6 +112,7 @@ TESTS = [
     ("worktree_gc_self_test", "bookkeeping", False, ["python3", "tools/worktree_gc.py", "--self-test"]),
     ("change_scope_self_test", "bookkeeping", False, ["python3", "tools/change_scope.py", "--self-test"]),
     ("worktree_files_self_test", "bookkeeping", False, ["python3", "tools/worktree_files.py", "--self-test"]),
+    ("raw_move_self_test", "bookkeeping", False, ["python3", "tools/transcription/raw_move.py", "--self-test"]),
 ]
 GROUPS = ("bookkeeping", "code")
 

@@ -1,0 +1,20 @@
+```yaml
+lines:
+  - id: f8995.line11
+    printed: "11"
+    label: "Taxable income before qualified business income deduction (see instructions)"
+    type: Dollars
+    expr:
+      op: subtract
+      from: f1040.line11a
+      take: qbi.deductions_before
+    note: "The instructions give Form 1040 line 11a minus lines 12e and 13b. The catalog supplies f1040.line11a but no ids for lines 12e or 13b, and no new inputs may be added. I read qbi.deductions_before (NonNegDollars) as the total of lines 12e and 13b, the deductions taken before the QBI deduction, and subtract it from line 11a. That reading is inferred from the id's name only, because the catalog does not give its computation. The result is signed (Dollars), since the instructions do not floor taxable income at zero on this line."
+  - id: f8995.line13
+    printed: "13"
+    label: "Subtract line 12 from line 11. If zero or less, enter -0-"
+    type: NonNegDollars
+    expr:
+      op: subtract_floor0
+      from: f8995.line11
+      take: f8995.line12
+```

@@ -1,0 +1,69 @@
+```yaml
+lines:
+  - key: "tin_count"
+    status: MATCH
+    reason: "Counts the people on the return (you, and your spouse if filing jointly) who have an SSN or ITIN or are applying for one. Step 5 Q1 asks whether 'you, and your spouse if filing a joint return, have either an SSN or ITIN' and says 'Answer \"Yes\" if you are applying for an ITIN.'"
+  - key: "all_tin"
+    status: MATCH
+    reason: "Compares the count of people with an SSN, ITIN or pending ITIN against everyone on the return. This is true only when every one of them has one, which is the Step 5 Q1 condition."
+  - key: "id_count"
+    status: MATCH
+    reason: "Counts the people on the return who have an SSN valid for employment or an SSN or ITIN. This feeds the line 19 rule that 'the other spouse must have either an SSN or ITIN.'"
+  - key: "ctc_ssn"
+    status: MATCH
+    reason: "Requires at least one person with an SSN valid for employment and everyone on the return to have an SSN or ITIN. This matches 'only one spouse is required to have a valid SSN... The other spouse must have either an SSN or ITIN'; for a non-joint return it reduces to 'you must have a valid SSN.'"
+  - key: "hoh_cp_married"
+    status: MATCH
+    reason: "True when you were married at year end and lived in a community property state. This tracks Pub. 501: 'If you were considered married for part of the year and lived in a community property state... special rules may apply... See Pub. 555.'"
+  - key: "hoh_community_property"
+    status: MATCH
+    reason: "Applies only to the HOH filing status, using the married-at-year-end and community-property facts. It is consistent with 'If you and your spouse lived in a community property state, you must usually follow state law... see Form 8958 and Pub. 555.'"
+  - key: "hoh_absence_from_test1"
+    status: MATCH
+    reason: "Returns false when Test 1 is met, because the parent rule needs no living together ('Your parent didn't have to live with you'). Otherwise it continues to the home-cost check, which is correct gating for the absence refusal."
+  - key: "hoh_absence_from_cost"
+    status: MATCH
+    reason: "Requires that you paid over half the cost of keeping up the home before the absence question can matter. Test 2 begins 'You paid over half the cost of keeping up a home.'"
+  - key: "hoh_absence_from_test2"
+    status: MATCH
+    reason: "True only when no person qualifies you under Test 2 without the disallowed absences, and at least one person would qualify only by counting such an absence."
+  - key: "no_test2_persons"
+    status: MATCH
+    reason: "Count of Test 2 persons equals zero, as labeled."
+  - key: "any_test2_absence"
+    status: MATCH
+    reason: "Count of persons who would qualify only by counting a disallowed absence is greater than zero, as labeled."
+  - key: "hoh_absence"
+    status: MATCH
+    reason: "Applies the absence gate only to filers who are unmarried or considered unmarried. Pub. 501 limits countable absences: 'It must be reasonable to assume the absent person will return... You must continue to keep up the home during the absence.' The hoh_eligible refusal names this exclusion."
+  - key: "any_test2_person"
+    status: MATCH
+    reason: "Count of Test 2 persons is greater than zero, as labeled."
+  - key: "test2_met"
+    status: MATCH
+    reason: "Requires the home cost to be paid and a qualifying person. This matches Test 2: 'You paid over half the cost of keeping up a home in which you lived and in which one of the following also lived for more than half of the year.'"
+  - key: "hoh_eligible"
+    status: MATCH
+    reason: "Matches 'Check the \"Head of household\" box only if you are unmarried (or considered unmarried) and either Test 1 or Test 2 applies.' The refusals name the excluded temporary-absence (Pub. 501) and community property (Form 8958/Pub. 555) cases."
+  - key: "widowed_2025"
+    status: MATCH
+    reason: "Flags single or HOH status when the spouse died in 2025. Pub. 501 says 'If your spouse died during the year, you are considered married for the whole year,' and Single is available only if 'widowed before January 1, 2025.'"
+  - key: "cp_not_joint"
+    status: MATCH
+    reason: "Requires that you lived in a community property state, consistent with Pub. 501's caution on being 'considered married for part of the year and lived in a community property state.' The not-joint part of the label is enforced by the caller cp_marriage_ended."
+  - key: "cp_unmarried"
+    status: MATCH
+    reason: "Requires that you were not married at year end and were married during 2025 while living in the community property state, as labeled. Filing status is gated by the caller."
+  - key: "cp_marriage_ended"
+    status: MATCH
+    reason: "Returns false for MFJ and applies the community property part-year-marriage test for every other filing status, as labeled."
+  - key: "joint_unmarried"
+    status: MATCH
+    reason: "Flags a filer who was not married at year end and whose spouse did not die in 2025. MFJ requires 'You were married at the end of 2025' or 'Your spouse died in 2025 and you didn't remarry in 2025.'"
+  - key: "no_spouse_died"
+    status: MATCH
+    reason: "Simple negation of the spouse-died-in-2025 input."
+  - key: "filing_status_conflict"
+    status: MISMATCH
+    reason: "MFS and QSS always return false, so some conflicts are never detected. The IRS says to check MFS only 'if you are married at the end of 2025 and file a separate return,' and QSS requires that 'you didn't remarry before the end of 2025.'"
+```

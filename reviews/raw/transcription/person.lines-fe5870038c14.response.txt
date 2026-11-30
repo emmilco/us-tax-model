@@ -1,0 +1,47 @@
+```yaml
+lines:
+  - id: person.h_hsa_self_under55
+    printed: "(helper)"
+    label: "If you have self-only coverage, your maximum contribution is $4,300."
+    type: NonNegDollars
+    expr: {op: param, ref: hsa.self_only}
+  - id: person.h_hsa_self_55
+    printed: "(helper)"
+    label: "If you have self-only coverage, you can contribute up to $5,300 (the contribution limit for self-only coverage ($4,300) plus the additional contribution of $1,000)."
+    type: NonNegDollars
+    expr: {op: param, ref: hsa.self_only_55}
+  - id: person.h_hsa_family_under55
+    printed: "(helper)"
+    label: "If you have family coverage, your maximum contribution is $8,550."
+    type: NonNegDollars
+    expr: {op: param, ref: hsa.family}
+  - id: person.h_hsa_family_55
+    printed: "(helper)"
+    label: "If you are age 55 or older at the end of your tax year, you can make an additional contribution of $1,000 (family coverage maximum $8,550 plus $1,000)."
+    type: NonNegDollars
+    expr: {op: param, ref: hsa.family_55}
+  - id: person.hsa_self
+    printed: "(helper)"
+    label: "Maximum HSA contribution for self-only HDHP coverage ($4,300), increased by the $1,000 additional contribution if age 55 or older at the end of the tax year"
+    type: NonNegDollars
+    expr:
+      op: choose
+      alternatives:
+        - guard: {op: test, eq: [person.age55_at_year_end, {const: true}]}
+          then: person.h_hsa_self_55
+        - guard: {op: test, eq: [person.age55_at_year_end, {const: false}]}
+          then: person.h_hsa_self_under55
+    note: "The interface name does not state its formula. The pages give the self-only maximum ($4,300) and a $1,000 additional contribution for an eligible individual age 55 or older at the end of the tax year. The Line 3 chart instructions say this amount is included for each month the person is an eligible individual. I read this interface as the per-person self-only amount, including the $1,000 when person.age55_at_year_end is true. It does not apply the month-by-month or married-person rules, which belong to Form 8889 itself."
+  - id: person.hsa_family
+    printed: "(helper)"
+    label: "Maximum HSA contribution for family HDHP coverage ($8,550), increased by the $1,000 additional contribution if age 55 or older at the end of the tax year"
+    type: NonNegDollars
+    expr:
+      op: choose
+      alternatives:
+        - guard: {op: test, eq: [person.age55_at_year_end, {const: true}]}
+          then: person.h_hsa_family_55
+        - guard: {op: test, eq: [person.age55_at_year_end, {const: false}]}
+          then: person.h_hsa_family_under55
+    note: "The interface name does not state its formula. I read it as the per-person family amount: $8,550 plus the $1,000 additional contribution when person.age55_at_year_end is true. The text says the $1,000 is not allocable among spouses, unlike the $8,550, and that for married filers age 55 or older the Additional Contribution Amount Worksheet (line 7) applies. Splitting the $8,550 between spouses and handling line 7 are left to Form 8889's own lines. If the consuming form needs the bare $8,550 without the age-55 increase, this reading is wrong; the pages do not settle which one is meant."
+```

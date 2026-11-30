@@ -1,0 +1,9 @@
+```yaml
+lines:
+  - key: "11"
+    status: MISMATCH
+    reason: "The IRS line covers more than Form 1099-DIV box 2b: \"Enter the total of any amounts reported to you as 'unrecaptured section 1250 gain' on a Schedule K-1, Form 1099-DIV, or Form 2439 from an estate, a trust, a real estate investment trust, or a mutual fund ... or in connection with a Form 1099-R.\" The restatement counts only box 2b, and this line names no refusal that excludes the Schedule K-1, Form 2439 and Form 1099-R amounts."
+  - key: "13"
+    status: MATCH
+    reason: "The IRS text says \"Add lines 9 through 12\", and the restatement adds lines 9, 10, 11 and 12."
+```

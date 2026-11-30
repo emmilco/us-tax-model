@@ -1,0 +1,9 @@
+```yaml
+claims:
+  - item: "table_tax"
+    sentences:
+      - quote: "* This column must also be used by a qualifying surviving spouse."
+        page: "i1040gi p. 68"
+    why_uncovered: "table_tax cites only the table's row and column headings (\"If line 15 (taxable income) is—\", \"And you are—\", \"Your tax is—\"). The status input is bound to the Form 1040 filing status, which can be qualifying surviving spouse. The Tax Table has no qualifying surviving spouse column. Nothing in the encoding cites or implements the footnote that sends a qualifying surviving spouse to the married filing jointly column. The f1040 qualifying surviving spouse refusal fires only when the tests are not met. It does not cover a valid qualifying surviving spouse looking up tax. So nothing shows the table lookup is correct for that status."
+    effect: "amount"
+```

@@ -1,0 +1,22 @@
+lines:
+  - key: "1"
+    status: MISMATCH
+    reason: "IRS line 1 is 'Early distributions includible in income,' and line 2 subtracts 'Early distributions included on line 1 that are not subject to the additional tax'; the helper only includes code 1 or code S distributions with no known exception, so early distributions with a known exception are omitted."
+  - key: "2"
+    status: MATCH
+    reason: "The restatement sums the exception amounts with the per-person limits for exceptions 05, 09, 19, 22, and 23 plus the other exceptions, which matches line 2's amount excluded from line 1."
+  - key: "3"
+    status: MATCH
+    reason: "It subtracts line 2 from line 1 and floors at zero; line 2 is limited to amounts on line 1, so the floor does not change the IRS result."
+  - key: "4"
+    status: MATCH
+    reason: "It computes 10% on the non-code-S part of line 3 plus 25% on the code-S part, matching line 4 and the SIMPLE IRA 25% caution."
+  - key: "47"
+    status: MATCH
+    reason: "It uses the 2025 HSA excess from Form 8889, including excess employer contributions, as line 47 directs."
+  - key: "48"
+    status: MATCH
+    reason: "Within the supported cases, an earlier-year HSA excess is refused, so line 46 is zero and total excess contributions equal line 47."
+  - key: "49"
+    status: MATCH
+    reason: "It applies 6% to the smaller of line 48 and the December 31 HSA value, or zero when there is no line 48 excess, matching line 49."

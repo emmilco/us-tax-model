@@ -1,0 +1,14 @@
+```yaml
+verdict: "WIDE"
+findings:
+  - kind: "WIDE"
+    situation: "A restaurant or bar owner who claims the credit for employer social security and Medicare taxes on tips (Form 8846) reports the full employer share of those taxes, because the question never says to reduce it by the credit."
+    source_text: "i1040sc p. 9, Line 23: \"Social security and Medicare taxes paid to match required withholding from your employees' wages. Reduce your deduction by the amount shown on Form 8846, line 4.\""
+    why: "The question asks for \"the employer share of social security and Medicare taxes\" with no reduction. A truthful answer therefore overstates line 23 by the Form 8846, line 4 amount."
+    bound: ""
+  - kind: "WIDE"
+    situation: "A filer whose business property was charged a special assessment for paving or sewers includes it as a real estate tax on a business asset."
+    source_text: "i1040sc p. 9, Line 23, Do not deduct: \"Taxes assessed to pay for improvements, such as paving and sewers.\""
+    why: "The question invites \"real estate and personal property taxes on business assets\" but omits this exclusion. These assessments are capital costs, not deductible taxes on line 23."
+    bound: ""
+```

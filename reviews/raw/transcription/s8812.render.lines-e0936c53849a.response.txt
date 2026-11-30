@@ -1,0 +1,15 @@
+```yaml
+lines:
+  - key: "21"
+    status: MISMATCH
+    reason: "The restatement adds only worksheet lines 6 and 7. The Additional Medicare Tax and RRTA Tax Worksheet says line 16 is to \"Add lines 6, 7, 11, and 15. Enter here and on line 21 of Schedule 8812\", so the Tier 1 RRTA amounts on lines 11 and 15 are left out, and no refusal covers filers with tier 1 RRTA taxes."
+  - key: "22"
+    status: MATCH
+    reason: "The line asks for the total of Schedule 1, line 15 and Schedule 2, lines 5, 6 and 13. The restatement leaves out Schedule 2, line 13, but the refusal on s2.other covers it: the W-2 question (box 12 codes A, B, M, N) and the refusal both name Schedule 2, line 13."
+  - key: "23"
+    status: MATCH
+    reason: "The IRS line says \"Add lines 21 and 22\", which is what the restatement does."
+  - key: "(CLW B 8)"
+    status: MATCH
+    reason: "Credit Limit Worksheet B, line 8 totals Schedule 1, line 15 and Schedule 2, lines 5, 6 and 13. That is the same total as Schedule 8812, line 22, so entering the line 22 amount (with the same refusal) gives the same value."
+```

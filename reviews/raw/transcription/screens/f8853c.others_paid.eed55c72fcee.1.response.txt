@@ -1,0 +1,6 @@
+verdict: "NARROW"
+findings:
+  - kind: "NARROW"
+    situation: "The filer has more than one LTC period for the same insured, such as when the contract's payment rate changes during 2025, but no other person received payments."
+    irs_text: "If you have more than one LTC period, you must separately calculate the taxable amount of the payments received during each LTC period. To do this, complete lines 18 through 26 on separate Sections C for each LTC period. (i8853 p. 8, Line 18 Caution)"
+    why: "The question only asks about other payees, so a filer with multiple LTC periods can truthfully answer NO. The tool then computes a single line 26 instead of the required separate per-period calculations."

@@ -1,0 +1,64 @@
+```yaml
+lines:
+  - id: s1a.h_tip_employers
+    printed: "(helper)"
+    label: "Number of employers from which you and/or your spouse received tips as employees (Qualified Tips From More Than One Employer Worksheet entries)"
+    type: Count
+    expr:
+      op: sum_over
+      collection: person
+      field: person.tip_employers
+  - id: s1a.h_one_employer
+    printed: "(helper)"
+    label: "You received qualified tips as an employee with respect to employment with only one employer"
+    type: Bool
+    expr:
+      op: test
+      all:
+        - op: test
+          eq: [s1a.tips, {const: true}]
+        - op: test
+          eq: [s1a.h_tip_employers, {const: 1, type: Count}]
+  - id: s1a.h_4137_col_c
+    printed: "(helper)"
+    label: "Tips included on Form 4137, line 1, column (c), where Form 4137 is filed"
+    type: NonNegDollars
+    expr:
+      op: sum_over
+      collection: person
+      field: person.f4137_col_c
+      where:
+        op: test
+        eq: [person.f4137_filed, {const: true}]
+  - id: s1a.h_zero
+    printed: "(helper)"
+    label: "Zero (enter -0-)"
+    type: NonNegDollars
+    expr:
+      op: param
+      ref: ss.zero
+  - id: s1a.line4b
+    printed: "4b"
+    label: "Qualified tips included on Form 4137, line 1, row A, column (c). If Form 4137 is not filed, enter -0-"
+    type: NonNegDollars
+    expr:
+      op: choose
+      alternatives:
+        - guard:
+            op: test
+            eq: [s1a.h_one_employer, {const: true}]
+          then: s1a.h_4137_col_c
+        - guard:
+            op: test
+            eq: [s1a.h_one_employer, {const: false}]
+          then: s1a.h_zero
+    note: >-
+      The text says to enter -0- on line 4b if tips were received as an employee from more than one employer,
+      and -0- if Form 4137 is not filed. It also says to enter -0- when no qualified employee tips are claimed
+      (Part II is filled out only for qualified tips). For the single-employer case, line 4b should be the
+      qualified tips in Form 4137 row A column (c). The catalog does not show a return-level or person-level
+      aggregate of tipjob.col_c. So this line uses person.f4137_col_c, the Form 4137 column (c) total, limited
+      to persons who filed Form 4137. That total may include tips that are not qualified, for example tips from
+      an occupation that is not on the list or service charges. If the project has a qualified-only per-person
+      aggregate of tipjob.col_c, use it in place of person.f4137_col_c.
+```

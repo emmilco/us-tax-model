@@ -1,0 +1,19 @@
+```yaml
+verdict: "NARROW"
+findings:
+  - kind: "NARROW"
+    situation: "A filer has two Forms 1095-A from the same state covering the same month and, as the instructions direct, used column B from only one of them, so a truthful reading of 'whose column B you counted' gives no."
+    source_text: "i8962 p. 16, Column (b): \"If individuals in your coverage family enrolled in separate policies in the same state, you will receive a Form 1095-A for each policy... Enter the amount from column B of only one Form 1095-A—do not add the amounts from each form.\""
+    why: "The gate cites the only-one-form rule, so it is meant to catch the case of two same-state forms covering one month. By limiting the question to forms 'whose column B you counted', a filer who followed that rule can never have two counted forms and answers no, so the gate misses the situation it exists to detect."
+    bound: ""
+  - kind: "UNCLEAR"
+    situation: "A filer with two same-state forms for a month could read 'counted' as 'looked at or received' and answer yes, or as 'added into column (b)' and answer no."
+    source_text: "Question: \"Of the Forms 1095-A whose column B you counted, do two from the same state show coverage in the same month?\"; i8962 p. 16: \"If you have more than one Form 1095-A showing coverage in a particular month, use the following rules to determine the amounts to enter on Form 8962, column (b)\""
+    why: "The text treats counting column B as entering it on Form 8962. 'Counted' is not defined in the question or its help, so the same facts can produce either answer."
+    bound: ""
+  - kind: "UNCLEAR"
+    situation: "A filer who married in 2025, with the spouses enrolled in separate same-state plans, legitimately added column B from both forms and may answer yes even though no single-form rule was broken."
+    source_text: "i8962 p. 15, Column (b): \"However, if you got married in December of 2025 and you and your spouse... were enrolled in separate qualified health plans, add the amounts from Form 1095-A, column B, for each plan\"; p. 16: \"See Marriage in 2025, later, if you got married during 2025.\""
+    why: "The question does not say whether the marriage-year case, where both same-state column B amounts are properly counted, should be answered yes. That leaves it open whether the gate fires for a correct return."
+    bound: ""
+```

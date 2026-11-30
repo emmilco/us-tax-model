@@ -1,0 +1,10 @@
+verdict: "UNCLEAR"
+findings:
+  - kind: "UNCLEAR"
+    situation: "A married filer whose own plan was self-only HDHP in all twelve months, while the spouse had a family HDHP for some or all of 2025 and both were eligible individuals, could read the upstream coverage helper as asking about their own plan and answer self-only in all twelve."
+    irs_text: "i8889 (2025) p. 4, How To Complete Part I: \"if you and your spouse are both eligible individuals and either of you has an HDHP with family coverage, you both are treated as having only the family coverage plan. Disregard any plans with self-only coverage.\"; Line 3 rule 1: \"Use the family coverage amount if you or your spouse had an HDHP with family coverage.\""
+    why: "The helper as shown says only \"HDHP coverage on the first day of every month\", not coverage the person \"had or was treated as having\". The spouse-attribution help appears only on the gated December 1 question, which is never asked on a self-only answer, so December 1 is set to self-only ($4,300) where the IRS text gives family ($8,550)."
+  - kind: "UNCLEAR"
+    situation: "A person covered by a self-only HDHP all year who was also covered by a family HDHP at the same time for some or all months could answer self-only in all twelve to the upstream helper."
+    irs_text: "i8889 (2025) p. 4, Line 1: \"If you were covered by both a self-only HDHP and a family HDHP at the same time, you are treated as having family coverage during that period.\""
+    why: "The helper's three choices do not say that simultaneous coverage counts as family. A truthful self-only answer skips the December 1 question, whose help is the only place this rule is explained."

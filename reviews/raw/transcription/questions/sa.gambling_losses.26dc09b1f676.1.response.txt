@@ -1,0 +1,7 @@
+verdict: "WIDE"
+findings:
+  - kind: "WIDE"
+    situation: "A filer who is in the trade or business of gambling would truthfully enter all gambling losses, including those already deducted on Schedule C, and line 16 would deduct them again on Schedule A."
+    source_text: "p525 p. 33: \"If you're in the trade or business of gambling, use Schedule C (Form 1040). For tax years 2018 through 2025, professional gambling losses and expenses are limited to the amount of your winnings.\"; question: \"Your gambling losses during 2025 ... in full\""
+    why: "Neither the question nor its help excludes professional gambling losses that are reported on Schedule C. Those losses would be counted twice, once on Schedule C and again on Schedule A line 16."
+    bound: ""

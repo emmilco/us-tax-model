@@ -1,0 +1,6 @@
+verdict: "WIDE"
+findings:
+  - kind: "WIDE"
+    situation: "A filer who moved into New York City on January 1, 2025 has deferred pay or an installment-sale gain from before 2025 that is New York source and is reported federally in 2025."
+    irs_text: "\"non-New York source income that was fixed and determinable in a tax year prior to 2025, but you are reporting that income for federal income tax purposes in tax year 2025\" (ny_it201i p. 31)"
+    why: "The question asks about any income fixed in one year and reported federally in another, and its examples do not limit prior-year deferred pay or gain to non-New York source income. The special-accrual rule for prior-year income reported in 2025 applies only to non-New York source income, so this filer would answer YES even though no special accrual adjustment is needed."

@@ -1,0 +1,293 @@
+```yaml
+lines:
+  - id: tax_on_amount.h_uses_table
+    printed: "(helper)"
+    label: "If your taxable income is less than $100,000, you must use the Tax Table"
+    type: Bool
+    expr: {op: test, lt: [amount, {param: ordinary.table_boundary}]}
+
+  - id: tax_on_amount.h_uses_worksheet
+    printed: "(helper)"
+    label: "If your taxable income is $100,000 or more, use the Tax Computation Worksheet"
+    type: Bool
+    expr: {op: test, not: {op: test, lt: [amount, {param: ordinary.table_boundary}]}}
+
+  - id: table_tax
+    printed: "(a) (table_tax)"
+    label: "Tax Table: find the taxable income line and the filing status column; the amount shown where they meet is the tax"
+    type: NonNegDollars
+    expr: {op: table_lookup, table: tax_table, key: amount, status: status}
+    shown_when: tax_on_amount.h_uses_table
+    note: "Open point: the Tax Table says the married filing jointly column 'must also be used by a qualifying surviving spouse'. Chosen reading: the tax_table interface is keyed by filing status, so qss is passed through and the table resolves it to the joint column."
+
+  # Section A: Single
+  - id: tax_on_amount.h_single_c1
+    printed: "(helper)"
+    label: "Section A, row 1, column (c): Multiply (a) by (b) [22%]"
+    type: NonNegDollars
+    expr: {op: multiply_rate, amount: amount, rate: {param: tcw.single.b1.rate}}
+  - id: tax_on_amount.h_single_t1
+    printed: "(helper)"
+    label: "Section A, row 1: Subtract (d) from (c)"
+    type: Dollars
+    expr: {op: subtract, from: tax_on_amount.h_single_c1, take: {param: tcw.single.b1.subtract}}
+  - id: tax_on_amount.h_single_c2
+    printed: "(helper)"
+    label: "Section A, row 2, column (c): Multiply (a) by (b) [24%]"
+    type: NonNegDollars
+    expr: {op: multiply_rate, amount: amount, rate: {param: tcw.single.b2.rate}}
+  - id: tax_on_amount.h_single_t2
+    printed: "(helper)"
+    label: "Section A, row 2: Subtract (d) from (c)"
+    type: Dollars
+    expr: {op: subtract, from: tax_on_amount.h_single_c2, take: {param: tcw.single.b2.subtract}}
+  - id: tax_on_amount.h_single_c3
+    printed: "(helper)"
+    label: "Section A, row 3, column (c): Multiply (a) by (b) [32%]"
+    type: NonNegDollars
+    expr: {op: multiply_rate, amount: amount, rate: {param: tcw.single.b3.rate}}
+  - id: tax_on_amount.h_single_t3
+    printed: "(helper)"
+    label: "Section A, row 3: Subtract (d) from (c)"
+    type: Dollars
+    expr: {op: subtract, from: tax_on_amount.h_single_c3, take: {param: tcw.single.b3.subtract}}
+  - id: tax_on_amount.h_single_c4
+    printed: "(helper)"
+    label: "Section A, row 4, column (c): Multiply (a) by (b) [35%]"
+    type: NonNegDollars
+    expr: {op: multiply_rate, amount: amount, rate: {param: tcw.single.b4.rate}}
+  - id: tax_on_amount.h_single_t4
+    printed: "(helper)"
+    label: "Section A, row 4: Subtract (d) from (c)"
+    type: Dollars
+    expr: {op: subtract, from: tax_on_amount.h_single_c4, take: {param: tcw.single.b4.subtract}}
+  - id: tax_on_amount.h_single_c5
+    printed: "(helper)"
+    label: "Section A, row 5, column (c): Multiply (a) by (b) [37%]"
+    type: NonNegDollars
+    expr: {op: multiply_rate, amount: amount, rate: {param: tcw.single.b5.rate}}
+  - id: tax_on_amount.h_single_t5
+    printed: "(helper)"
+    label: "Section A, row 5: Subtract (d) from (c)"
+    type: Dollars
+    expr: {op: subtract, from: tax_on_amount.h_single_c5, take: {param: tcw.single.b5.subtract}}
+
+  # Section B: Married filing jointly or Qualifying surviving spouse
+  - id: tax_on_amount.h_mfj_c1
+    printed: "(helper)"
+    label: "Section B, row 1, column (c): Multiply (a) by (b) [22%]"
+    type: NonNegDollars
+    expr: {op: multiply_rate, amount: amount, rate: {param: tcw.mfj.b1.rate}}
+  - id: tax_on_amount.h_mfj_t1
+    printed: "(helper)"
+    label: "Section B, row 1: Subtract (d) from (c)"
+    type: Dollars
+    expr: {op: subtract, from: tax_on_amount.h_mfj_c1, take: {param: tcw.mfj.b1.subtract}}
+  - id: tax_on_amount.h_mfj_c2
+    printed: "(helper)"
+    label: "Section B, row 2, column (c): Multiply (a) by (b) [24%]"
+    type: NonNegDollars
+    expr: {op: multiply_rate, amount: amount, rate: {param: tcw.mfj.b2.rate}}
+  - id: tax_on_amount.h_mfj_t2
+    printed: "(helper)"
+    label: "Section B, row 2: Subtract (d) from (c)"
+    type: Dollars
+    expr: {op: subtract, from: tax_on_amount.h_mfj_c2, take: {param: tcw.mfj.b2.subtract}}
+  - id: tax_on_amount.h_mfj_c3
+    printed: "(helper)"
+    label: "Section B, row 3, column (c): Multiply (a) by (b) [32%]"
+    type: NonNegDollars
+    expr: {op: multiply_rate, amount: amount, rate: {param: tcw.mfj.b3.rate}}
+  - id: tax_on_amount.h_mfj_t3
+    printed: "(helper)"
+    label: "Section B, row 3: Subtract (d) from (c)"
+    type: Dollars
+    expr: {op: subtract, from: tax_on_amount.h_mfj_c3, take: {param: tcw.mfj.b3.subtract}}
+  - id: tax_on_amount.h_mfj_c4
+    printed: "(helper)"
+    label: "Section B, row 4, column (c): Multiply (a) by (b) [35%]"
+    type: NonNegDollars
+    expr: {op: multiply_rate, amount: amount, rate: {param: tcw.mfj.b4.rate}}
+  - id: tax_on_amount.h_mfj_t4
+    printed: "(helper)"
+    label: "Section B, row 4: Subtract (d) from (c)"
+    type: Dollars
+    expr: {op: subtract, from: tax_on_amount.h_mfj_c4, take: {param: tcw.mfj.b4.subtract}}
+  - id: tax_on_amount.h_mfj_c5
+    printed: "(helper)"
+    label: "Section B, row 5, column (c): Multiply (a) by (b) [37%]"
+    type: NonNegDollars
+    expr: {op: multiply_rate, amount: amount, rate: {param: tcw.mfj.b5.rate}}
+  - id: tax_on_amount.h_mfj_t5
+    printed: "(helper)"
+    label: "Section B, row 5: Subtract (d) from (c)"
+    type: Dollars
+    expr: {op: subtract, from: tax_on_amount.h_mfj_c5, take: {param: tcw.mfj.b5.subtract}}
+
+  # Section C: Married filing separately
+  - id: tax_on_amount.h_mfs_c1
+    printed: "(helper)"
+    label: "Section C, row 1, column (c): Multiply (a) by (b) [22%]"
+    type: NonNegDollars
+    expr: {op: multiply_rate, amount: amount, rate: {param: tcw.mfs.b1.rate}}
+  - id: tax_on_amount.h_mfs_t1
+    printed: "(helper)"
+    label: "Section C, row 1: Subtract (d) from (c)"
+    type: Dollars
+    expr: {op: subtract, from: tax_on_amount.h_mfs_c1, take: {param: tcw.mfs.b1.subtract}}
+  - id: tax_on_amount.h_mfs_c2
+    printed: "(helper)"
+    label: "Section C, row 2, column (c): Multiply (a) by (b) [24%]"
+    type: NonNegDollars
+    expr: {op: multiply_rate, amount: amount, rate: {param: tcw.mfs.b2.rate}}
+  - id: tax_on_amount.h_mfs_t2
+    printed: "(helper)"
+    label: "Section C, row 2: Subtract (d) from (c)"
+    type: Dollars
+    expr: {op: subtract, from: tax_on_amount.h_mfs_c2, take: {param: tcw.mfs.b2.subtract}}
+  - id: tax_on_amount.h_mfs_c3
+    printed: "(helper)"
+    label: "Section C, row 3, column (c): Multiply (a) by (b) [32%]"
+    type: NonNegDollars
+    expr: {op: multiply_rate, amount: amount, rate: {param: tcw.mfs.b3.rate}}
+  - id: tax_on_amount.h_mfs_t3
+    printed: "(helper)"
+    label: "Section C, row 3: Subtract (d) from (c)"
+    type: Dollars
+    expr: {op: subtract, from: tax_on_amount.h_mfs_c3, take: {param: tcw.mfs.b3.subtract}}
+  - id: tax_on_amount.h_mfs_c4
+    printed: "(helper)"
+    label: "Section C, row 4, column (c): Multiply (a) by (b) [35%]"
+    type: NonNegDollars
+    expr: {op: multiply_rate, amount: amount, rate: {param: tcw.mfs.b4.rate}}
+  - id: tax_on_amount.h_mfs_t4
+    printed: "(helper)"
+    label: "Section C, row 4: Subtract (d) from (c)"
+    type: Dollars
+    expr: {op: subtract, from: tax_on_amount.h_mfs_c4, take: {param: tcw.mfs.b4.subtract}}
+  - id: tax_on_amount.h_mfs_c5
+    printed: "(helper)"
+    label: "Section C, row 5, column (c): Multiply (a) by (b) [37%]"
+    type: NonNegDollars
+    expr: {op: multiply_rate, amount: amount, rate: {param: tcw.mfs.b5.rate}}
+  - id: tax_on_amount.h_mfs_t5
+    printed: "(helper)"
+    label: "Section C, row 5: Subtract (d) from (c)"
+    type: Dollars
+    expr: {op: subtract, from: tax_on_amount.h_mfs_c5, take: {param: tcw.mfs.b5.subtract}}
+
+  # Section D: Head of household
+  - id: tax_on_amount.h_hoh_c1
+    printed: "(helper)"
+    label: "Section D, row 1, column (c): Multiply (a) by (b) [22%]"
+    type: NonNegDollars
+    expr: {op: multiply_rate, amount: amount, rate: {param: tcw.hoh.b1.rate}}
+  - id: tax_on_amount.h_hoh_t1
+    printed: "(helper)"
+    label: "Section D, row 1: Subtract (d) from (c)"
+    type: Dollars
+    expr: {op: subtract, from: tax_on_amount.h_hoh_c1, take: {param: tcw.hoh.b1.subtract}}
+  - id: tax_on_amount.h_hoh_c2
+    printed: "(helper)"
+    label: "Section D, row 2, column (c): Multiply (a) by (b) [24%]"
+    type: NonNegDollars
+    expr: {op: multiply_rate, amount: amount, rate: {param: tcw.hoh.b2.rate}}
+  - id: tax_on_amount.h_hoh_t2
+    printed: "(helper)"
+    label: "Section D, row 2: Subtract (d) from (c)"
+    type: Dollars
+    expr: {op: subtract, from: tax_on_amount.h_hoh_c2, take: {param: tcw.hoh.b2.subtract}}
+  - id: tax_on_amount.h_hoh_c3
+    printed: "(helper)"
+    label: "Section D, row 3, column (c): Multiply (a) by (b) [32%]"
+    type: NonNegDollars
+    expr: {op: multiply_rate, amount: amount, rate: {param: tcw.hoh.b3.rate}}
+  - id: tax_on_amount.h_hoh_t3
+    printed: "(helper)"
+    label: "Section D, row 3: Subtract (d) from (c)"
+    type: Dollars
+    expr: {op: subtract, from: tax_on_amount.h_hoh_c3, take: {param: tcw.hoh.b3.subtract}}
+  - id: tax_on_amount.h_hoh_c4
+    printed: "(helper)"
+    label: "Section D, row 4, column (c): Multiply (a) by (b) [35%]"
+    type: NonNegDollars
+    expr: {op: multiply_rate, amount: amount, rate: {param: tcw.hoh.b4.rate}}
+  - id: tax_on_amount.h_hoh_t4
+    printed: "(helper)"
+    label: "Section D, row 4: Subtract (d) from (c)"
+    type: Dollars
+    expr: {op: subtract, from: tax_on_amount.h_hoh_c4, take: {param: tcw.hoh.b4.subtract}}
+  - id: tax_on_amount.h_hoh_c5
+    printed: "(helper)"
+    label: "Section D, row 5, column (c): Multiply (a) by (b) [37%]"
+    type: NonNegDollars
+    expr: {op: multiply_rate, amount: amount, rate: {param: tcw.hoh.b5.rate}}
+  - id: tax_on_amount.h_hoh_t5
+    printed: "(helper)"
+    label: "Section D, row 5: Subtract (d) from (c)"
+    type: Dollars
+    expr: {op: subtract, from: tax_on_amount.h_hoh_c5, take: {param: tcw.hoh.b5.subtract}}
+
+  - id: worksheet_tax
+    printed: "(a) (worksheet_tax)"
+    label: "Tax Computation Worksheet: complete the row that applies to you in the section for your filing status. Tax. Subtract (d) from (c)."
+    type: Dollars
+    shown_when: tax_on_amount.h_uses_worksheet
+    note: "Open point: the worksheet's first row of each section starts at $100,000, and the worksheet does not say what applies below $100,000. Chosen reading: the first row also covers any amount at or below its upper limit, so the guards cover every amount; the line is used only when the amount is $100,000 or more. Section B covers both married filing jointly and qualifying surviving spouse. Column (c) is rounded half-up to the cent, because the worksheet shows amounts in cents."
+    expr:
+      op: choose
+      alternatives:
+        - guard: {op: test, all: [{op: test, eq: [status, {const: "single"}]}, {op: test, le: [amount, {param: tcw.single.b1.upper}]}]}
+          then: tax_on_amount.h_single_t1
+        - guard: {op: test, all: [{op: test, eq: [status, {const: "single"}]}, {op: test, gt: [amount, {param: tcw.single.b1.upper}]}, {op: test, le: [amount, {param: tcw.single.b2.upper}]}]}
+          then: tax_on_amount.h_single_t2
+        - guard: {op: test, all: [{op: test, eq: [status, {const: "single"}]}, {op: test, gt: [amount, {param: tcw.single.b2.upper}]}, {op: test, le: [amount, {param: tcw.single.b3.upper}]}]}
+          then: tax_on_amount.h_single_t3
+        - guard: {op: test, all: [{op: test, eq: [status, {const: "single"}]}, {op: test, gt: [amount, {param: tcw.single.b3.upper}]}, {op: test, le: [amount, {param: tcw.single.b4.upper}]}]}
+          then: tax_on_amount.h_single_t4
+        - guard: {op: test, all: [{op: test, eq: [status, {const: "single"}]}, {op: test, gt: [amount, {param: tcw.single.b4.upper}]}]}
+          then: tax_on_amount.h_single_t5
+        - guard: {op: test, all: [{op: test, any: [{op: test, eq: [status, {const: "mfj"}]}, {op: test, eq: [status, {const: "qss"}]}]}, {op: test, le: [amount, {param: tcw.mfj.b1.upper}]}]}
+          then: tax_on_amount.h_mfj_t1
+        - guard: {op: test, all: [{op: test, any: [{op: test, eq: [status, {const: "mfj"}]}, {op: test, eq: [status, {const: "qss"}]}]}, {op: test, gt: [amount, {param: tcw.mfj.b1.upper}]}, {op: test, le: [amount, {param: tcw.mfj.b2.upper}]}]}
+          then: tax_on_amount.h_mfj_t2
+        - guard: {op: test, all: [{op: test, any: [{op: test, eq: [status, {const: "mfj"}]}, {op: test, eq: [status, {const: "qss"}]}]}, {op: test, gt: [amount, {param: tcw.mfj.b2.upper}]}, {op: test, le: [amount, {param: tcw.mfj.b3.upper}]}]}
+          then: tax_on_amount.h_mfj_t3
+        - guard: {op: test, all: [{op: test, any: [{op: test, eq: [status, {const: "mfj"}]}, {op: test, eq: [status, {const: "qss"}]}]}, {op: test, gt: [amount, {param: tcw.mfj.b3.upper}]}, {op: test, le: [amount, {param: tcw.mfj.b4.upper}]}]}
+          then: tax_on_amount.h_mfj_t4
+        - guard: {op: test, all: [{op: test, any: [{op: test, eq: [status, {const: "mfj"}]}, {op: test, eq: [status, {const: "qss"}]}]}, {op: test, gt: [amount, {param: tcw.mfj.b4.upper}]}]}
+          then: tax_on_amount.h_mfj_t5
+        - guard: {op: test, all: [{op: test, eq: [status, {const: "mfs"}]}, {op: test, le: [amount, {param: tcw.mfs.b1.upper}]}]}
+          then: tax_on_amount.h_mfs_t1
+        - guard: {op: test, all: [{op: test, eq: [status, {const: "mfs"}]}, {op: test, gt: [amount, {param: tcw.mfs.b1.upper}]}, {op: test, le: [amount, {param: tcw.mfs.b2.upper}]}]}
+          then: tax_on_amount.h_mfs_t2
+        - guard: {op: test, all: [{op: test, eq: [status, {const: "mfs"}]}, {op: test, gt: [amount, {param: tcw.mfs.b2.upper}]}, {op: test, le: [amount, {param: tcw.mfs.b3.upper}]}]}
+          then: tax_on_amount.h_mfs_t3
+        - guard: {op: test, all: [{op: test, eq: [status, {const: "mfs"}]}, {op: test, gt: [amount, {param: tcw.mfs.b3.upper}]}, {op: test, le: [amount, {param: tcw.mfs.b4.upper}]}]}
+          then: tax_on_amount.h_mfs_t4
+        - guard: {op: test, all: [{op: test, eq: [status, {const: "mfs"}]}, {op: test, gt: [amount, {param: tcw.mfs.b4.upper}]}]}
+          then: tax_on_amount.h_mfs_t5
+        - guard: {op: test, all: [{op: test, eq: [status, {const: "hoh"}]}, {op: test, le: [amount, {param: tcw.hoh.b1.upper}]}]}
+          then: tax_on_amount.h_hoh_t1
+        - guard: {op: test, all: [{op: test, eq: [status, {const: "hoh"}]}, {op: test, gt: [amount, {param: tcw.hoh.b1.upper}]}, {op: test, le: [amount, {param: tcw.hoh.b2.upper}]}]}
+          then: tax_on_amount.h_hoh_t2
+        - guard: {op: test, all: [{op: test, eq: [status, {const: "hoh"}]}, {op: test, gt: [amount, {param: tcw.hoh.b2.upper}]}, {op: test, le: [amount, {param: tcw.hoh.b3.upper}]}]}
+          then: tax_on_amount.h_hoh_t3
+        - guard: {op: test, all: [{op: test, eq: [status, {const: "hoh"}]}, {op: test, gt: [amount, {param: tcw.hoh.b3.upper}]}, {op: test, le: [amount, {param: tcw.hoh.b4.upper}]}]}
+          then: tax_on_amount.h_hoh_t4
+        - guard: {op: test, all: [{op: test, eq: [status, {const: "hoh"}]}, {op: test, gt: [amount, {param: tcw.hoh.b4.upper}]}]}
+          then: tax_on_amount.h_hoh_t5
+
+  - id: tax
+    printed: "(b)"
+    label: "If your taxable income is less than $100,000, you must use the Tax Table ... If your taxable income is $100,000 or more, use the Tax Computation Worksheet. Enter the result on the appropriate line of the form or worksheet that you are completing."
+    type: Dollars
+    expr:
+      op: choose
+      alternatives:
+        - guard: {op: test, eq: [tax_on_amount.h_uses_table, {const: true}]}
+          then: table_tax
+        - guard: {op: test, eq: [tax_on_amount.h_uses_worksheet, {const: true}]}
+          then: worksheet_tax
+    note: "Open point: the text states the $100,000 test for taxable income (line 15). Chosen reading: under the worksheet Note, which applies the same method to an amount from another form or worksheet, the test is applied to the bound amount. The exclusions (Form 8615, Schedule D Tax Worksheet, Qualified Dividends and Capital Gain Tax Worksheet, Schedule J, Foreign Earned Income Tax Worksheet) are left to the calling form; this definition only computes the tax on an amount."
+```

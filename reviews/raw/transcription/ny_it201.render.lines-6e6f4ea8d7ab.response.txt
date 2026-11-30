@@ -1,0 +1,39 @@
+```yaml
+lines:
+  - key: "1"
+    status: MATCH
+    reason: "The instructions say line 1 'should be the same as the amount reported on federal Form 1040, line 1z' in whole dollars. The refusals exclude part-year, nonresident-spouse, special-accrual, Yonkers, special-code and decedent cases, which this full-year resident return does not compute."
+  - key: "20"
+    status: MATCH
+    reason: "Line 20 is out-of-state state and local bond interest 'not included in your federal adjusted gross income'. The refusal fires whenever such interest exists, so $0 is right in the remaining cases; partnership EA-113 amounts fall under the IT-225 refusal."
+  - key: "23"
+    status: MATCH
+    reason: "Line 23 is 'the amount from Form IT-225, line 9'. It is $0 unless an IT-225 modification applies, and that case is refused."
+  - key: "25"
+    status: MATCH
+    reason: "The form says 'from line 4' and the instructions say to enter an included inflation refund check. The program refuses both cases (line 4 > 0 or check included), so $0 is right in what remains."
+  - key: "28"
+    status: MATCH
+    reason: "Line 28 asks whether U.S. government bond interest was included 'on lines 2, 6, or 11', plus qualifying mutual fund dividends. The gate refuses whenever such interest or dividends were included, so $0 is right otherwise."
+  - key: "30"
+    status: MATCH
+    reason: "Line 30 covers account-owner contributions or withdrawals and beneficiary withdrawals included in federal AGI. The gate refuses all of these, so $0 is right otherwise."
+  - key: "31"
+    status: MATCH
+    reason: "Line 31 is 'the amount from Form IT-225, line 18'. It is $0 unless an IT-225 modification applies, and that case is refused."
+  - key: "41"
+    status: MATCH
+    reason: "Line 41 needs Form IT-112-R/IT-112-C only when income tax was paid to another state, a local government of another state, D.C. or a Canadian province. That case is refused, so $0 is right otherwise."
+  - key: "45"
+    status: MATCH
+    reason: "Line 45 is the 'total amount from Form IT-201-ATT, line 30'. It is $0 unless other New York State taxes apply, and that case is refused."
+  - key: "51"
+    status: MATCH
+    reason: "Line 51 is other New York City taxes from Form IT-201-ATT, line 34, plus the joint-return case where one spouse was not a full-year City resident. Both cases are refused (other_taxes gate; part-year/nonresident spouse gates on line 1)."
+  - key: "59"
+    status: MATCH
+    reason: "The instructions say to enter 0 if no sales or use tax is owed, and otherwise the chart amount for federal AGI. The excluded cases are refused: proration for a part-year abode, and Form ST-141 for items of $1,000 or more, business, rental real estate or royalty purchases, or a preference for the exact amount."
+  - key: "61"
+    status: MATCH
+    reason: "The form reads '(add lines 46, 58, 59, and 60)'."
+```

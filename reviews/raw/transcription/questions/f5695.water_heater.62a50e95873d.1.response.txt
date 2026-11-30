@@ -1,0 +1,14 @@
+```yaml
+verdict: "WIDE"
+findings:
+  - kind: "WIDE"
+    situation: "A filer whose gas, propane or oil water heater came with a newly built home they first moved into in 2025 would truthfully answer Yes, because 'that' refers back to the gate, which counts 'work on a new or rebuilt home you moved into in 2025'."
+    source_text: "i5695 (2025) p. 1, Costs caution: \"The energy efficient home improvement credit (Part II) is only available for existing homes.\"; p. 1, Costs: \"For purposes of the residential clean energy credit only, costs connected with the construction of a home are treated as being paid when your original use of the constructed home begins.\""
+    why: "Line 23 is a Part II line, and Part II excludes new construction. The question's wording and help do not exclude a water heater that was part of building a new home, so it brings in a Yes the lines must not have."
+    bound: ""
+  - kind: "WIDE"
+    situation: "A filer who installed an ordinary gas, propane or oil water heater that does not meet the credit's efficiency standards would truthfully answer Yes."
+    source_text: "i5695 (2025) p. 3, Section B: \"Caution: To qualify for the credit, qualified energy property must meet certain energy efficiency requirements. See Line 22a through Line 25c...\""
+    why: "The question asks about any fuel-fired water heater. Line 23 needs only qualified energy property, and nothing in this question screens out non-qualifying units."
+    bound: ""
+```

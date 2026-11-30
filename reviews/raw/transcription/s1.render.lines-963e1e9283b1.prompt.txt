@@ -1,0 +1,232 @@
+You are checking whether a program's plain-English restatement of each printed line of an IRS form
+or worksheet says what the IRS text says. Work ONLY from the IRS text provided below. Do not rely on
+memory of the tax law or of any software; if the text does not say it, it is not evidence.
+
+# The form
+
+Form id: s1
+Title: Schedule 1 — Additional Income and Adjustments to Income (the lines this tool computes)
+Tax year: 2025
+
+# Restated lines
+
+Each line as the program restates it, with its value type and any refusal rule (a case the program
+declines to compute, naming the form the filer must use instead). Amounts are dollars; a "line N" is
+a line of this form unless another form's id precedes it. A value in quotes after the word helper is
+one of the program's intermediate values; helpers are not printed on the IRS form. Where a line to
+judge is itself a helper (keyed h1, h2, ...), its label states what the program means it to be and
+the restatement is how it is computed; judge both against the text. Other helpers are defined in
+the glossary. "Input" means the filer supplies the amount from the named record.
+
+This is a line-scoped review: only the lines listed here are judged in it; the form's other lines are judged separately.
+
+- printed "8r" (NonNegDollars): Choose — [helper "Did you (or, on a joint return, your spouse) receive a scholarship or fellowship grant in 2025?" = true → helper "Scholarship and fellowship grants not reported on Form W-2"] [helper "Did you (or, on a joint return, your spouse) receive a scholarship or fellowship grant in 2025?" = false → helper "Year parameter sales.zero"]
+
+# Glossary of helper values and gates
+
+A gate named in a refusal ("when X is true") is listed by its id with its label and restatement.
+Within a glossary entry, an unqualified line name belongs to the form named on that entry.
+
+- s1.scholarship_any "Did you (or, on a joint return, your spouse) receive a scholarship or fellowship grant in 2025?" (Bool): Input — Did you (or, on a joint return, your spouse) receive a scholarship or fellowship grant in 2025?
+- s1.scholarship_taxable "Scholarship and fellowship grants not reported on Form W-2" (NonNegDollars): Input — Scholarship and fellowship grants you (and, on a joint return, your spouse) received in 2025 that are not reported on a Form W-2; if you were a degree candidate, only the part used for expenses other than tuition and course-related expenses (for example room, board and travel), plus any part that is payment for teaching, research or other services required as a condition for receiving the grant (but not service pay under the National Health Service Corps Scholarship Program, the Armed Forces Health Professions Scholarship and Financial Assistance Program, or a work college’s comprehensive student work-learning-service program); zero if none
+- s1.zero "Year parameter sales.zero" (NonNegDollars): Enter $0 (sales.zero).
+
+# What to decide
+
+For each printed line, compare the restatement with what the IRS text says for that line: the line's
+own words on the form or worksheet, and any instruction text for it in the pages given. Decide:
+
+- MATCH: the restatement computes what the IRS line says, allowing for wording. A refusal or a
+  helper may narrow a line to the cases the program supports; that is still a MATCH when the
+  restatement is right within those cases and the refusal names what is excluded.
+- MISMATCH: the restatement computes something different from the IRS line: a different operand,
+  direction, rate, threshold, condition, rounding or omission that would change the value. Quote
+  the IRS words that differ.
+- UNCLEAR: the restatement cannot be judged from the IRS text given. Say what is missing.
+
+Judge every line listed above, in order, exactly once, keyed exactly as shown in quotes after
+"printed" (a printed number, or a marker qualified by a line id when rows share it) or by its helper name.
+
+# Output
+
+Return ONLY a YAML document of the form
+
+lines:
+  - key: "<printed number or helper name>"
+    status: MATCH | MISMATCH | UNCLEAR
+    reason: "<one or two sentences; for MISMATCH quote the IRS text that differs>"
+
+No prose before or after the YAML.
+
+# IRS text (archived snapshots; page markers show document, revision and page)
+
+===== f1040s1 (2025; created 2025-07-25) page 1 of 2, as laid out =====
+SCHEDULE 1                                                                                                                    OMB No. 1545-0074
+                                Additional Income and Adjustments to Income
+(Form 1040)
+Department of the Treasury
+                                               Attach to Form 1040, 1040-SR, or 1040-NR.                                       2025
+                                                                                                                              Attachment
+Internal Revenue Service          Go to www.irs.gov/Form1040 for instructions and the latest information.                     Sequence No. 01
+Name(s) shown on Form 1040, 1040-SR, or 1040-NR                                                             Your social security number
+
+
+For 2025, enter the amount reported to you on Form(s) 1099-K that was included in error or for personal items
+sold at a loss . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .
+Note: The remaining amounts reported to you on Form(s) 1099-K should be reported elsewhere on your return depending on the
+nature of the transaction. See www.irs.gov/1099k.
+  Part I       Additional Income
+  1   Taxable refunds, credits, or offsets of state and local income taxes . . . . . . . . . .               .   .        1
+  2a  Alimony received . . . . . . . . . . . . . . . . . . . . . . . . . .                                   .   .       2a
+    b Date of original divorce or separation agreement (see instructions):
+  3   Business income or (loss). Attach Schedule C . . . . . . . . . . . . . . . . .                         . .         3
+  4   Other gains or (losses). Check if any from Form(s):       4797          4684     . . . . . . .         . .         4
+  5   Rental real estate, royalties, partnerships, S corporations, trusts, etc. Attach Schedule E . . .      .  .        5
+  6   Farm income or (loss). Attach Schedule F . . . . . . . . . . . . . . . . . .                           . .         6
+  7   Unemployment compensation. If you repaid a 2025 overpayment (see instructions), check here              and
+      enter amount repaid:                          . . . . . . . . . . . . . . . . . .                      . .         7
+  8   Other income:
+    a Net operating loss . . . . . . . . . . . . . . . . . . . .                           8a (                      )
+    b Gambling . . . . . . . . . . . . . . . . . . . . . . .                               8b
+    c Cancellation of debt . . . . . . . . . . . . . . . . . . .                           8c
+    d Foreign earned income exclusion from Form 2555 . . . . . . . . .                     8d (                      )
+    e Income from Form 8853 . . . . . . . . . . . . . . . . . .                            8e
+    f Income from Form 8889 . . . . . . . . . . . . . . . . . .                             8f
+    g Alaska Permanent Fund dividends         . . . . . . . . . . . . . .                  8g
+    h Jury duty pay . . . . . . . . . . . . . . . . . . . . .                              8h
+    i Prizes and awards . . . . . . . . . . . . . . . . . . . .                             8i
+    j Activity not engaged in for profit income     . . . . . . . . . . . .                 8j
+    k Stock options . . . . . . . . . . . . . . . . . . . . .                              8k
+    l Income from the rental of personal property if you engaged in the rental for
+      profit but were not in the business of renting such property . . . . . .              8l
+    m Olympic and Paralympic medals and USOC prize money (see instructions) .              8m
+    n Section 951(a) inclusion (see instructions) . . . . . . . . . . . .                  8n
+    o Section 951A(a) inclusion (see instructions) . . . . . . . . . . . .                 8o
+    p Section 461(l) excess business loss adjustment . . . . . . . . . .                   8p
+    q Taxable distributions from an ABLE account (see instructions) . . . . .              8q
+    r Scholarship and fellowship grants not reported on Form W-2 . . . . . .                8r
+    s Nontaxable amount of Medicaid waiver payments included on Form 1040, line
+      1a or 1d . . . . . . . . . . . . . . . . . . . . . . .                               8s (                      )
+    t Pension or annuity from a nonqualifed deferred compensation plan or a
+      nongovernmental section 457 plan . . . . . . . . . . . . . .                          8t
+    u Wages earned while incarcerated . . . . . . . . . . . . . . .                        8u
+    v Digital assets received as ordinary income not reported elsewhere. See
+      instructions . . . . . . . . . . . . . . . . . . . . . .                             8v
+    z Other income. List type and amount:
+
+                                                                                    8z
+  9     Total other income. Add lines 8a through 8z . . . . . . . . . . . . . . . . . . .                                9
+ 10     Combine lines 1 through 7 and 9. This is your additional income. Enter here and on Form 1040,
+        1040-SR, or 1040-NR, line 8 . . . . . . . . . . . . . . . . . . . . . . . .                                      10
+For Paperwork Reduction Act Notice, see your tax return instructions.        Cat. No. 71479F         Schedule 1 (Form 1040) 2025 Created 7/25/25
+
+
+===== f1040s1 (2025; created 2025-07-25) page 2 of 2, as laid out =====
+Schedule 1 (Form 1040) 2025                                                                                                            Page 2
+  Part II     Adjustments to Income
+ 11     Educator expenses       . . . . . . . . . . . . . . . . . . . . . . . . . . .                                11
+ 12     Certain business expenses of reservists, performing artists, and fee-basis government officials. Attach
+        Form 2106 . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .                                        12
+ 13     Health savings account deduction. Attach Form 8889 . . . . . . . . . . . . . . . .                           13
+ 14     Moving expenses for members of the Armed Forces. Attach Form 3903. If claiming only storage fees
+        (see instructions), check here      . . . . . . . . . . . . . . . . . . . . . . .                            14
+ 15     Deductible part of self-employment tax. Attach Schedule SE . . . . . . . . . . . . . .                       15
+ 16     Self-employed SEP, SIMPLE, and qualified plans . . . . . . . . . . . . . . . . . .                           16
+ 17     Self-employed health insurance deduction . . . . . . . . . . . . . . . . . . . .                             17
+ 18     Penalty on early withdrawal of savings . . . . . . . . . . . . . . . . . . . . .                             18
+ 19a    Alimony paid . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .                                    19a
+    b   Recipient’s SSN      . . . . . . . . . . . . . . . . . . . . . .
+    c   Date of original divorce or separation agreement (see instructions):
+ 20     IRA deduction. If you are married filing separately and lived apart from your spouse for the entire year
+        (see instructions), check here      . . . . . . . . . . . . . . . . . . . . . . .                            20
+ 21     Student loan interest deduction . . . . . . . . . . . . . . . . . . . . . . .                                21
+ 22     Reserved for future use . . . . . . . . . . . . . . . . . . . . . . . . . .                                  22
+ 23     Archer MSA deduction . . . . . . . . . . . . . . . . . . . . . . . . . .                                     23
+ 24     Other adjustments:
+    a   Jury duty pay (see instructions)    . . . . . . . . . . . . . . .                 24a
+    b   Deductible expenses related to income reported on line 8l from the rental of
+        personal property engaged in for profit . . . . . . . . . . . . .                 24b
+    c   Nontaxable amount of the value of Olympic and Paralympic medals and USOC
+        prize money reported on line 8m . . . . . . . . . . . . . . .                     24c
+    d   Reforestation amortization and expenses . . . . . . . . . . . .                   24d
+    e   Repayment of supplemental unemployment benefits under the Trade Act of
+        1974 . . . . . . . . . . . . . . . . . . . . . . . .                              24e
+    f   Contributions to section 501(c)(18)(D) pension plans . . . . . . . . .            24f
+    g   Contributions by certain chaplains to section 403(b) plans . . . . . . .          24g
+    h   Attorney fees and court costs for actions involving certain unlawful
+        discrimination claims (see instructions) . . . . . . . . . . . . .                24h
+    i   Attorney fees and court costs you paid in connection with an award from the
+        IRS for information you provided that helped the IRS detect tax law violations 24i
+    j   Housing deduction from Form 2555 . . . . . . . . . . . . . .                      24j
+    k   Excess deductions of section 67(e) expenses from Schedule K-1 (Form 1041)         24k
+    z   Other adjustments. List type and amount:
+
+                                                                                  24z
+ 25     Total other adjustments. Add lines 24a through 24z . . . . . . . . . . . . . . . . .                         25
+ 26     Add lines 11 through 23 and 25. These are your adjustments to income. Enter here and on Form
+        1040, 1040-SR, or 1040-NR, line 10 . . . . . . . . . . . . . . . . . . . . . .                               26
+                                                                                                                   Schedule 1 (Form 1040) 2025
+
+
+===== i1040gi (2025; printed date 2026-02-25) page 92 of 126, in reading order =====
+Line 8p
+461(l) excess business loss adjustment. Enter the amount of your excess business loss from Form 461, line 16.
+Line 8q
+Taxable distributions from an ABLE account. Distributions from this type of account may be taxable if (a) they are more than the designated beneficiary’s qualified disability expenses, and (b) they were not included in a qualified rollover. See Pub. 907 for more information.
+You may have to pay an additional tax if you received a taxable distribution from an ABLE account. See the Instructions for Form 5329.
+!
+CAUTION
+Line 8r
+Scholarship and fellowship grants not reported on Form W-2. Enter the amount of scholarship and fellowship grants not reported on Form W-2. However, if you were a degree candidate, include on line 8r only the amounts you used for expenses other than tuition and course-related expenses. For example, amounts used for room, board, and travel must be reported on line 8r.
+Line 8s
+Nontaxable amount of Medicaid waiver payments included on Form 1040, line 1a or 1d. Certain Medicaid waiver payments you received for caring for someone living in your home with you may be nontaxable. Your nontaxable Medicaid waiver payments should be reported to you on Form(s) W-2 in box 12, Code II. If nontaxable payments were reported to you in box 1 of Form(s) W-2, report the amount on Form 1040 or 1040-SR, line 1a. If you did not receive a Form W-2 for nontaxable payments, or you received nontaxable payments that you didn’t report on line 1a, and choose to include nontaxable amounts in earned income for purposes of claiming a credit or other tax benefit, report the amount on Form 1040 or 1040-SR, line 1d. Then, on line 8s, enter the total amount of the nontaxable payments reported on Form 1040 or 1040-SR, line 1a or 1d, in
+the entry space in the preprinted parentheses (as a negative number). For more information about these payments, see Pub. 525. If you do not have a separate trade or business of providing these services, enter any nontaxable Medicaid waiver payments on Schedule 1, line 8s. Also, enter your Medicaid waiver payments reported on Form 1099-MISC or Form 1099-NEC on Form 1040, line 1d.
+Line 8t
+Pension or annuity from a nonqualified deferred compensation plan or a nongovernmental section 457 plan. Enter the amount that you received as a pension or annuity from a nonqualified deferred compensation plan or a nongovernmental 457 plan. This may be shown in box 11 of Form W-2. If you received such an amount but box 11 is blank, contact your employer or the payer for the amount received.
+Line 8u
+Wages earned while incarcerated. Enter the amount that you received for services performed while an inmate in a penal institution. You may receive Form(s) W-2 or Form(s) 1099.
+Line 8v
+Digital assets not reported elsewhere. If, in 2025, you received ordinary income in connection with digital assets that isn’t reported elsewhere on your return (for example, digital assets, such as income from forks, staking, or mining, which aren’t wages reported on line 1a or capital gain or loss reported on Form 8949 and Schedule D), report this income on line 8v. Don’t report a gift or inheritance of digital assets on line 8v. For more information, go to IRS.gov/ Digital-Assets If you used a broker to effect the sale of a digital asset, your broker should send you Form 1099-DA. You must answer the digital asset question on Form 1040 whether or not you received a Form 1099-DA.
+Line 8z
+Other income. Use line 8z to report any taxable income not reported else-
+where on your return or other schedules. List the type and amount of income. If necessary, include a statement showing the required information. For more details, see Miscellaneous Income in Pub. 525. Examples of income to report on line 8z include the following. • Reimbursements or other amounts received for items deducted in an earlier year, such as medical expenses, real estate taxes, general sales taxes, or home mortgage interest. See Recoveries in Pub. 525 for details on how to figure the amount to report. • Reemployment trade adjustment assistance (RTAA) payments. These payments should be shown in box 5 of Form 1099-G. • Loss on certain corrective distributions of excess deferrals. See Retirement Plan Contributions in Pub. 525. • Dividends on insurance policies if they exceed the total of all net premiums you paid for the contract. • Recapture of a charitable contribution deduction relating to the contribution of a fractional interest in tangible personal property. See Fractional Interest in Tangible Personal Property in Pub. 526. Interest and an additional 10% tax apply to the amount of the recapture. See the instructions for Schedule 2, line 17g. • Recapture of a charitable contribution deduction if the charitable organization disposes of the donated property within 3 years of the contribution. See Recapture if no exempt use in Pub. 526. • Taxable part of disaster relief payments. See Pub. 525 to figure the taxable part, if any. If any of your disaster relief payment is taxable, attach a statement showing the total payment received and how you figured the taxable part. • Taxable distributions from a Coverdell education savings account (ESA) or a qualified tuition program (QTP). Distributions from these accounts may be taxable if (a) in the case of distributions from a QTP, they are more than the qualified higher education expenses of the designated beneficiary in 2025 or, in the case of distributions from an ESA, they are more than the qualified education expenses of the designated beneficiary in 2025; and (b) they were not included in a qualified rollover. Nontaxa-
+92
+
+
+===== p525 (2025) page 35 of 42, in reading order =====
+overtime compensation. Your deduction will be limited if your modified adjusted gross income is more than $150,000 ($300,000 if married filing jointly). To be eligible, you and/or your spouse who received the overtime must have a valid SSN. If you are married, you must file a joint return.
+Prizes and awards. If you win a prize in a lucky number drawing, television or radio quiz program, beauty contest, or other event, you must include it in your income. For example, if you win a $50 prize in a photography contest, you must report this income on Schedule 1 (Form 1040), line 8i. If you refuse to accept a prize, don’t include its value in your income. Prizes and awards in goods or services must be included in your income at their FMV.
+Employee awards or bonuses. Cash awards or bonuses given to you by your employer for good work or suggestions must generally be included in your income as wages. However, certain noncash employee achievement awards can be excluded from income. See Bonuses and awards under Miscellaneous Compensation, earlier.
+Prize points. If you’re a salesperson and receive prize points redeemable for merchandise that are awarded by a distributor or manufacturer to employees of dealers, you must include their FMV in your income. The prize points are taxable in the year they’re paid or made available to you, rather than in the year you redeem them for merchandise.
+Pulitzer, Nobel, and similar prizes. If you were awarded a prize in recognition of accomplishments in religious, charitable, scientific, artistic, educational, literary, or civic fields, you must generally include the value of the prize in your income. However, you don’t include this prize in your income if you meet all of the following requirements.
+1. You were selected without any action on your part to enter the contest or proceeding.
+2. You aren’t required to perform substantial future services as a condition for receiving the prize or award.
+3. The prize or award is transferred by the payer directly to a governmental unit or tax-exempt charitable organization as designated by you. The following conditions apply to the transfer.
+a. You can’t use the prize or award before it’s transferred.
+b. You should provide the designation before the prize or award is presented to prevent a disqualifying use. The designation should contain:
+i. The purpose of the designation by making a reference to section 74(b)(3);
+ii. A description of the prize or award;
+iii. The name and address of the organization to receive the prize or award;
+iv. Your name, address, and TIN; and
+v. Your signature and the date signed.
+c. In the case of an unexpected presentation, you must return the prize or award before using it (or spending, depositing, or investing it, etc., in the case of money) and then prepare the statement as described in (b) above.
+d. After the transfer, you should receive from the payer a written response stating when and to whom the designated amounts were transferred.
+These rules don’t apply to scholarship or fellowship awards. See Scholarships and fellowships, later.
+Qualified opportunity fund (QOF). Effective December 22, 2017, section 1400Z-2 provides a temporary deferral of inclusion in gross income for eligible gains invested in QOFs, and a stepped-up basis to FMV of the investment in the QOF at time of sale or exchange if the investment is held for at least 10 years. See the Form 8949 instructions on how to report your election to defer eligible gains invested in a QOF. See Form 8997, Initial and Annual Statement of Qualified Opportunity Fund (QOF) Investments, and its instructions, for reporting information. For additional information, see Opportunity Zones Frequently Asked Questions, available at IRS.gov/Newsroom/ Opportunity-Zones-Frequently-Asked- Questions.
+Qualified tuition program (QTP). A QTP (also known as a 529 program) is a program set up to allow you to either prepay or contribute to an account established for paying a student’s qualified higher education expenses at an eligible educational institution. A program can be established and maintained by a state, an agency or instrumentality of a state, or an eligible educational institution. The part of a distribution representing the amount paid or contributed to a QTP isn’t included in income. This is a return of the investment in the program. In most cases, the beneficiary doesn’t include in income any earnings distributed from a QTP if the total distribution is less than or equal to adjusted qualified higher education expenses. See Pub. 970 for more information. For distributions made after 2023, amounts may be rolled over in a direct trustee-to-trustee transfer from a long-term qualified tuition program to a Roth IRA, subject to certain restrictions.
+Railroad retirement annuities. The following types of payments are treated as pension or annuity income and are taxable under the rules explained in Pub. 575. • Tier 1 railroad retirement benefits that are more than the social security equivalent benefit. • Tier 2 benefits. • Vested dual benefits.
+Rewards. If you receive a reward for providing information, include it in your income.
+Sale of home. You may be able to exclude from income all or part of any gain from the sale or exchange of your main home. See Pub. 523.
+Sale of personal items. If you sold an item you owned for personal use, such as a car, refrigerator, furniture, stereo, jewelry, or silverware, your gain is taxable as a capital gain. Report it as explained in the Instructions for Schedule D (Form 1040). You can’t deduct a loss. However, if you sold an item you held for investment, such as gold or silver bullion, coins, or gems, any gain is taxable as a capital gain and any loss is deductible as a capital loss.
+Example 39. You sold a painting on an online auction website for $100. You bought the painting for $20 at a garage sale years ago. Report your $80 gain as a capital gain as explained in the Instructions for Schedule D (Form 1040).
+Scholarships and fellowships. A candidate for a degree can exclude amounts received as a qualified scholarship or fellowship. A qualified scholarship or fellowship is any amount you receive that is for: • Tuition and fees required to enroll at or attend an eligible educational institution; or • Course-related expenses, such as fees, books, and equipment that are required for courses at the eligible educational institution. These items must be required of all students in your course of instruction.
+Amounts used for room and board don’t qualify for the exclusion. See Pub. 970 for more information on qualified scholarships and fellowship grants.
+Payment for services. Generally, you can’t exclude from your gross income the part of any scholarship or fellowship that represents payment for teaching, research, or other services required as a condition for receiving the scholarship. This applies even if all candidates for a degree must perform the services to receive the degree.
+Exceptions. You don’t have to include in income the part of any scholarship or fellowship that represents payment for teaching, research, or other services if you receive the amount under: • The National Health Services Corps Scholarship Program, • The Armed Forces Health Professions Scholarship and Financial Assistance Program, or
+• A comprehensive student work-learn-
+ing-service program (as defined in section 448(e) of the Higher Education Act of 1965) operated by a work college (as defined in that section).
+For information about the rules that apply to a tax-free qualified tuition reduction provided to employees and their families by an educational institution, see Pub. 970.
+VA payments. Allowances paid by the VA for education, training, or subsistence under any law administered by the Department of Veterans Affairs aren’t included in your income.
+Publication 525 (2025)
+35
+

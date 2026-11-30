@@ -1,0 +1,9 @@
+```yaml
+verdict: "TYPE"
+findings:
+  - kind: "TYPE"
+    situation: "More than one exception applies to the distribution, for example a disabled filer who also has unreimbursed medical expenses above 7.5% of AGI, or a reservist distribution used for a first home."
+    source_text: "i5329 p. 5, Line 2: \"In the space provided, enter the applicable exception number (01–23). If more than one exception applies, enter 99.\" and \"Enter this exception number if more than one exception applies. ... 99\""
+    why: "The text needs code 99 when several exceptions apply, but the accepted answers stop at e23 and have no e99. A truthful filer has to pick just one exception, so f5329 line 2 gets the wrong code, and the excluded amount may come only from that one exception's limit."
+    bound: "none, 01–23, or 99 (more than one exception applies)"
+```

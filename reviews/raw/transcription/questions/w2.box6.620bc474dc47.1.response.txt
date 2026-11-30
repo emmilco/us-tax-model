@@ -1,0 +1,14 @@
+```yaml
+verdict: "NARROW"
+findings:
+  - kind: "NARROW"
+    situation: "A filer's Form W-2 shows uncollected Medicare tax on tips in box 12 code B, or uncollected Medicare tax on group-term life insurance in box 12 code N; line 19 needs those amounts, but the question asks only for box 6 and the helper adds only w2.box6."
+    source_text: "i8959 (2025) p. 4, Line 19: \"Also include any uncollected Medicare tax on tips from Form W-2, box 12, code B, and any uncollected Medicare tax on the taxable cost of group-term life insurance over $50,000 (for former employees) from Form W-2, box 12, code N.\""
+    why: "A truthful box 6 amount leaves out the code B and code N amounts that the instructions add to line 19. Line 22 then understates Additional Medicare Tax withholding."
+    bound: ""
+  - kind: "NARROW"
+    situation: "A filer with a Puerto Rico Form 499R-2/W-2PR reports Medicare tax withheld in box 23, but the question asks for box 6, so a literal answer gives the wrong box."
+    source_text: "i8959 (2025) p. 1, Reminders: \"for Form 499R-2/W-2PR, Medicare wages and tips are reported in box 22 and Medicare tax withheld is reported in box 23.\""
+    why: "Neither the question nor its help tells W-2PR filers to use box 23. They would enter box 6 of that form, which is not Medicare tax withheld."
+    bound: ""
+```

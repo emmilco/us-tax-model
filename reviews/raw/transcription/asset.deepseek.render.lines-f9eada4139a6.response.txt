@@ -1,0 +1,31 @@
+lines:
+  - key: "(a)"
+    status: MATCH
+    reason: "The restatement follows the Form 4562 line 19 column (a) classification rules and Pub. 946 Appendix B lookup, including the special Table B-2 categories and qualified improvement property description."
+  - key: "(d)"
+    status: MATCH
+    reason: "The recovery period is determined from the asset classification using the GDS recovery-period tables, which corresponds to Form 4562 line 19 column (d) and Pub. 946 Appendix B."
+  - key: "(screen)"
+    status: MATCH
+    reason: "The screen lists the conditions the program excludes and the refusals name those excluded cases; within the cases it supports, the exclusions are consistent with the IRS instructions and Pub. 946."
+  - key: "(c)"
+    status: MISMATCH
+    reason: "IRS column (c) says: \"From that result, subtract any credits and deductions allocable to the property,\" including the section 179 expense deduction and special depreciation allowance; the restatement only multiplies cost by the business-use percentage and omits those subtractions."
+  - key: "6(c)"
+    status: MATCH
+    reason: "The input is the elected section 179 cost limited to section 179 property and business cost, and the instructions plus Pub. 946 support the stated section 179 property rules and zero entries within the program’s screened cases."
+  - key: "14"
+    status: MATCH
+    reason: "The restatement matches the line 14 allowance rates: 100% for qualified property acquired after January 19, 2025, 40% for property acquired after September 27, 2017 and before January 20, 2025, the 40% election, and zero if no allowance is claimed."
+  - key: "26(i)"
+    status: MISMATCH
+    reason: "IRS line 6 says: \"Do not include any listed property on line 6. Enter the elected section 179 cost of listed property in column (i) of line 26.\" The restatement instead says to enter the amount from line 6(c), which is the non-listed-property line."
+  - key: "19(c)"
+    status: MATCH
+    reason: "Within the screened cases, the helper computes the basis for MACRS depreciation after subtracting the section 179 election and the special depreciation allowance, matching what line 19 column (c) requires."
+  - key: "19(g)"
+    status: MATCH
+    reason: "The restatement uses the half-year convention unless the mid-quarter test is met, and multiplies the MACRS basis by the applicable GDS table rate, matching line 19 column (g)."
+  - key: "17"
+    status: MATCH
+    reason: "For MACRS property placed in service before 2025, the restatement computes the current-year MACRS deduction using the unadjusted basis and applicable rate, and enters zero if the recovery period ended before 2025, matching line 17."

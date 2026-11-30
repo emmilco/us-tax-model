@@ -1,0 +1,141 @@
+```yaml
+lines:
+  - key: "E"
+    status: MATCH
+    reason: "Item E says \"Check if you have a Regulations section 1.1367-1(g) election in effect during the tax year for this S corporation\". The instructions describe that election as decreasing basis by losses before nondeductible expenses, which is what the restatement asks."
+  - key: "Part II"
+    status: MATCH
+    reason: "The instructions say \"You must complete this section if you have personally loaned money to the corporation.\" Asking about loans outstanding at the start of the year or made during it, which K-1 item I reports, fits that."
+  - key: "1"
+    status: MATCH
+    reason: "Line 1 is \"Stock basis at the beginning of the corporation's tax year\", which \"should be the same as your ending stock basis from the prior tax year.\" Pointing to the prior Form 7203 line 15 matches."
+  - key: "2"
+    status: MATCH
+    reason: "Line 2 asks for \"any additional contributions to the capital of the S corporation or any additional acquisitions of stock. Don't include any loans\", which the restatement follows."
+  - key: "3a"
+    status: MATCH
+    reason: "Line 3a is \"Ordinary business income (enter losses in Part III)\". The positive part of K-1 box 1 matches."
+  - key: "3b"
+    status: MATCH
+    reason: "Line 3b is \"Net rental real estate income (enter losses in Part III)\". The positive part of box 2 matches."
+  - key: "3c"
+    status: MATCH
+    reason: "Line 3c is \"Other net rental income (enter losses in Part III)\". The positive part of box 3 matches."
+  - key: "3d"
+    status: MATCH
+    reason: "Line 3d is \"Interest income\". K-1 box 4 is interest income."
+  - key: "3e"
+    status: MATCH
+    reason: "Line 3e is \"Ordinary dividends\". K-1 box 5a is ordinary dividends."
+  - key: "3f"
+    status: MISMATCH
+    reason: "Line 3f is \"Royalties\", and K-1 box 6 reports royalties. The restatement always enters $0 and names no refusal, so royalty income is dropped from basis."
+  - key: "3g"
+    status: MATCH
+    reason: "Line 3g is \"Net capital gains (enter losses in Part III)\". The program adds the positive parts of box 7 and box 8a and sends losses to line 38, which matches."
+  - key: "3h"
+    status: MISMATCH
+    reason: "Line 3h is \"Net section 1231 gain (enter losses in Part III)\", reported in K-1 box 9. The restatement always enters $0 and names no refusal."
+  - key: "3i"
+    status: MISMATCH
+    reason: "Line 3i says \"Enter the amount of other income that increases basis\", reported in K-1 box 10. The restatement always enters $0 and names no refusal."
+  - key: "3j"
+    status: MISMATCH
+    reason: "Line 3j says \"Enter the amount by which your cumulative depletion deduction exceeds your proportionate share of basis... box 15, using code C\". The restatement always enters $0 and names no refusal."
+  - key: "3k"
+    status: MATCH
+    reason: "The instructions say \"Enter the sum of the amounts from Schedule K-1 (Form 1120-S), box 16, codes A and B\", which the restatement does."
+  - key: "3l"
+    status: MISMATCH
+    reason: "Line 3l is \"Recapture of business credits\". The restatement always enters $0 and names no refusal."
+  - key: "3m"
+    status: MISMATCH
+    reason: "Line 3m is \"Other items that increase stock basis\". The restatement always enters $0 and names no refusal."
+  - key: "4"
+    status: MATCH
+    reason: "Line 4 says \"Add lines 3a through 3m\", which the restatement does."
+  - key: "5"
+    status: MISMATCH
+    reason: "Line 5 says \"Add lines 1, 2, and 4\" with no condition. The restatement zeroes lines 1 and 2 unless its own required-form gate is true. That gate leaves out other filing triggers in the instructions, such as a prior-year disallowed loss, a stock disposition or a loan repayment, and no refusal is named."
+  - key: "6"
+    status: MATCH
+    reason: "The instructions say \"Enter the distributions reported on Schedule K-1 (Form 1120-S), box 16, code D\", which the restatement does."
+  - key: "7"
+    status: MATCH
+    reason: "Line 7 says \"Subtract line 6 from line 5. If the result is zero or less, enter -0-\", which the restatement does."
+  - key: "8a"
+    status: MISMATCH
+    reason: "The instructions say to \"Leave lines 8a, 8b, and 8c blank if you made an election under Regulations section 1.1367-1(g)... enter this information on line 13\". The restatement enters box 16 code C whatever the item E answer is."
+  - key: "8b"
+    status: MISMATCH
+    reason: "Line 8b says \"Enter the amount of oil and gas depletion claimed on your personal return up to your proportionate share of basis\". The restatement always enters $0 and names no refusal."
+  - key: "8c"
+    status: MISMATCH
+    reason: "Line 8c is \"Business credits (sections 50(c)(1) and (5))\". The restatement always enters $0 and names no refusal."
+  - key: "9"
+    status: MATCH
+    reason: "Line 9 says \"Add lines 8a through 8c\", which the restatement does."
+  - key: "10"
+    status: MATCH
+    reason: "Line 10 says \"Subtract line 9 from line 7. If the result is zero or less, enter -0-\", which the restatement does."
+  - key: "35 (a)"
+    status: MATCH
+    reason: "Line 35 is \"Ordinary business loss\", and column (a) takes the amount \"as reported on your Schedule K-1\". The box 1 loss matches."
+  - key: "36 (a)"
+    status: MATCH
+    reason: "Line 36 is \"Net rental real estate loss\", taken from K-1 box 2."
+  - key: "37 (a)"
+    status: MATCH
+    reason: "Line 37 is \"Other net rental loss\", taken from K-1 box 3."
+  - key: "38 (a)"
+    status: MATCH
+    reason: "Line 38 is \"Net capital loss\". The box 7 and box 8a losses match."
+  - key: "47 (a)"
+    status: MISMATCH
+    reason: "Line 47 says \"Add lines 35 through 46 for each column\". The restatement adds only lines 35 through 38, leaving out section 1231 loss, other loss, section 179, charitable contributions, investment interest, section 59(e)(2) expenditures, other deductions and foreign taxes, and names no refusal."
+  - key: "35 (c)"
+    status: MISMATCH
+    reason: "The column (c) instructions compare line 10 with \"the sum of column (a) and column (b), line 47\" and allocate pro rata on that sum. The restatement leaves out the column (b) carryovers and uses an incomplete line 47(a)."
+  - key: "36 (c)"
+    status: MISMATCH
+    reason: "Column (c) is based on \"the sum of column (a) and column (b), line 47\". The restatement leaves out the column (b) carryovers and lines 39 through 46 from the proration."
+  - key: "37 (c)"
+    status: MISMATCH
+    reason: "Column (c) is based on \"the sum of column (a) and column (b), line 47\". The restatement leaves out the column (b) carryovers and lines 39 through 46 from the proration."
+  - key: "38 (c)"
+    status: MISMATCH
+    reason: "Column (c) is based on \"the sum of column (a) and column (b), line 47\". The restatement leaves out the column (b) carryovers and lines 39 through 46 from the proration."
+  - key: "47 (c)"
+    status: MISMATCH
+    reason: "Line 47 says \"Add lines 35 through 46 for each column\". The restatement adds only lines 35 through 38 of column (c)."
+  - key: "11"
+    status: MATCH
+    reason: "The instructions say \"Enter the total from line 47, column (c). This amount can't exceed the amount on line 10\". Taking the smaller of the two matches."
+  - key: "12"
+    status: MISMATCH
+    reason: "Line 12 says \"Use Part II to figure the debt basis restoration, if any. Enter the total from line 23.\" The restatement always enters $0, even when the Part II loan question is answered yes, and names no refusal."
+  - key: "13"
+    status: MISMATCH
+    reason: "Line 13 says \"Enter any other decreases to stock basis... If an election is made under Regulations section 1.1367-1(g), enter the amounts on this line as instructed on line 8\". The restatement always enters $0 and ignores the item E election."
+  - key: "14"
+    status: MATCH
+    reason: "Line 14 says \"Add lines 11, 12, and 13\", which the restatement does."
+  - key: "15"
+    status: MATCH
+    reason: "Line 15 says \"Subtract line 14 from line 10. If the result is zero or less, enter -0-\", which the restatement does."
+  - key: "35 (e)"
+    status: MISMATCH
+    reason: "Column (e) applies \"If the sum of column (a) plus column (b) exceeds the sum of column (c) plus column (d)\". The restatement leaves out column (b) carryovers and column (d) losses allowed from debt basis."
+  - key: "36 (e)"
+    status: MISMATCH
+    reason: "Column (e) is \"column (a) plus column (b)\" in excess of \"column (c) plus column (d)\". The restatement leaves out columns (b) and (d)."
+  - key: "37 (e)"
+    status: MISMATCH
+    reason: "Column (e) is \"column (a) plus column (b)\" in excess of \"column (c) plus column (d)\". The restatement leaves out columns (b) and (d)."
+  - key: "38 (e)"
+    status: MISMATCH
+    reason: "Column (e) is \"column (a) plus column (b)\" in excess of \"column (c) plus column (d)\". The restatement leaves out columns (b) and (d)."
+  - key: "47 (e)"
+    status: MISMATCH
+    reason: "Line 47 says \"Add lines 35 through 46 for each column\". The restatement adds only lines 35 through 38 of column (e)."
+```

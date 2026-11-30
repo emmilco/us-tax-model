@@ -1,0 +1,485 @@
+You are checking whether a program's plain-English restatement of each printed line of an IRS form
+or worksheet says what the IRS text says. Work ONLY from the IRS text provided below. Do not rely on
+memory of the tax law or of any software; if the text does not say it, it is not evidence.
+
+# The form
+
+Form id: eic
+Title: Earned Income Credit (EIC)—Steps 1 to 6 and Worksheet A—Line 27a
+Tax year: 2025
+
+# Restated lines
+
+Each line as the program restates it, with its value type and any refusal rule (a case the program
+declines to compute, naming the form the filer must use instead). Amounts are dollars; a "line N" is
+a line of this form unless another form's id precedes it. A value in quotes after the word helper is
+one of the program's intermediate values; helpers are not printed on the IRS form. Where a line to
+judge is itself a helper (keyed h1, h2, ...), its label states what the program means it to be and
+the restatement is how it is computed; judge both against the text. Other helpers are defined in
+the glossary. "Input" means the filer supplies the amount from the named record.
+
+This is a line-scoped review: only the lines listed here are judged in it; the form's other lines are judged separately.
+
+- printed "4" (Bool): line 3 = line 1
+    reported on this line only for an entry where: Worksheet A line 3 is completed (the credit is reached and line 2 is more than zero) (otherwise the line is left out for that entry)
+- printed "6 (eic.line6)" (NonNegDollars): Choose — [line 4 = true → line 2] [line 4 = false → helper "When line 4 is No, line 2 if line 5 is left blank and otherwise the smaller of lines 5 and 2"]
+    reported on this line only for an entry where: Steps 1 to 5 passed in order (Step 6, figure the credit on Worksheet A) (otherwise the line is left out for that entry)
+
+# Glossary of helper values and gates
+
+A gate named in a refusal ("when X is true") is listed by its id with its label and restatement.
+Within a glossary entry, an unqualified line name belongs to the form named on that entry.
+
+- line 1 "Enter your earned income from Step 5 (Worksheet A, line 1), or Worksheet B, line 6" (a line of this form judged separately) (Dollars): Choose — [helper "Step 5, question 2: self-employed (Worksheet B)" = false → column (Step 5, 5)] [helper "Step 5, question 2: self-employed (Worksheet B)" = true → line 6 (eic.wsb_6)]
+- line 3 "Enter the amount from Form 1040 or 1040-SR, line 11b" (a line of this form judged separately) (Dollars): Enter the amount from f1040 line 11b.
+- eic.after_line4 "When line 4 is No, line 2 if line 5 is left blank and otherwise the smaller of lines 5 and 2" (NonNegDollars): Choose — [helper "Line 5. Is the amount on line 3 less than the line 5 amount? (Yes leaves line 5 blank)" = true → line 2] [helper "Line 5. Is the amount on line 3 less than the line 5 amount? (Yes leaves line 5 blank)" = false → helper "The smaller of lines 5 and 2"]
+- line 2 "Look up the amount on line 1 in the EIC Table to find the credit, using the column for your filing status and the number of qualifying children who have valid SSNs" (a line of this form judged separately) (NonNegDollars): Choose — [helper "Line 1 is at least $1, the first amount the EIC Table lists" = true → helper "EIC Table credit for line 1 in the column for the number of qualifying children with valid SSNs"] [helper "Line 1 is at least $1, the first amount the EIC Table lists" = false → helper "No amount"]
+- line 5 "Look up the amount on line 3 in the EIC Table to find the credit, using the column for your filing status and the number of qualifying children who have valid SSNs" (a line of this form judged separately) (NonNegDollars): Choose — [helper "Number of qualifying children for the EIC who have valid SSNs" ≥ 0 (a count) and helper "Number of qualifying children for the EIC who have valid SSNs" < 1 (a count) → helper "EIC Table credit for line 3, no qualifying children with valid SSNs"] [helper "Number of qualifying children for the EIC who have valid SSNs" ≥ 1 (a count) and helper "Number of qualifying children for the EIC who have valid SSNs" < 2 (a count) → helper "EIC Table credit for line 3, one qualifying child with a valid SSN"] [helper "Number of qualifying children for the EIC who have valid SSNs" ≥ 2 (a count) and helper "Number of qualifying children for the EIC who have valid SSNs" < 3 (a count) → helper "EIC Table credit for line 3, two qualifying children with valid SSNs"] [helper "Number of qualifying children for the EIC who have valid SSNs" ≥ 3 (a count) → helper "EIC Table credit for line 3, three or more qualifying children with valid SSNs"]
+- eic.line5_blank "Line 5. Is the amount on line 3 less than the line 5 amount? (Yes leaves line 5 blank)" (Bool): line 3 < helper "Line 5 amount for the filing status and whether you have a qualifying child with a valid SSN"
+- eic.smaller "The smaller of lines 5 and 2" (NonNegDollars): Enter the smaller of line 5 or line 2.
+- eic.line5_threshold "Line 5 amount for the filing status and whether you have a qualifying child with a valid SSN" (NonNegDollars): Choose — [f1040 line Filing Status = 'single' → helper "Line 5 amount by whether you have a qualifying child with a valid SSN"] [f1040 line Filing Status = 'mfj' → helper "Line 5 amount by whether you have a qualifying child with a valid SSN, married filing jointly"] [f1040 line Filing Status = 'mfs' → helper "Line 5 amount by whether you have a qualifying child with a valid SSN"] [f1040 line Filing Status = 'hoh' → helper "Line 5 amount by whether you have a qualifying child with a valid SSN"] [f1040 line Filing Status = 'qss' → helper "Line 5 amount by whether you have a qualifying child with a valid SSN"]
+- eic.threshold_other "Line 5 amount by whether you have a qualifying child with a valid SSN" (NonNegDollars): Choose — [helper "Number of qualifying children for the EIC who have valid SSNs" ≥ 0 (a count) and helper "Number of qualifying children for the EIC who have valid SSNs" < 1 (a count) → helper "Line 5 amount, no qualifying children"] [helper "Number of qualifying children for the EIC who have valid SSNs" ≥ 1 (a count) → helper "Line 5 amount, 1 or more qualifying children"]
+- eic.threshold_joint "Line 5 amount by whether you have a qualifying child with a valid SSN, married filing jointly" (NonNegDollars): Choose — [helper "Number of qualifying children for the EIC who have valid SSNs" ≥ 0 (a count) and helper "Number of qualifying children for the EIC who have valid SSNs" < 1 (a count) → helper "Line 5 amount, no qualifying children, married filing jointly"] [helper "Number of qualifying children for the EIC who have valid SSNs" ≥ 1 (a count) → helper "Line 5 amount, 1 or more qualifying children, married filing jointly"]
+- eic.ssn_count "Number of qualifying children for the EIC who have valid SSNs" (Count): Add dependent.one over every confirmed dependent entry for which helper "Qualifying child for the EIC who has a valid SSN" = true, within the current person when parent-bound. An unanswered roster is unknown.
+- eic.threshold0_other "Line 5 amount, no qualifying children" (NonNegDollars): Enter $10,620 (eic.ws_threshold0.other).
+- eic.threshold1_other "Line 5 amount, 1 or more qualifying children" (NonNegDollars): Enter $23,350 (eic.ws_threshold1.other).
+- eic.threshold0_joint "Line 5 amount, no qualifying children, married filing jointly" (NonNegDollars): Enter $17,730 (eic.ws_threshold0.joint).
+- eic.threshold1_joint "Line 5 amount, 1 or more qualifying children, married filing jointly" (NonNegDollars): Enter $30,470 (eic.ws_threshold1.joint).
+- dependent.one "One person listed" (on dependent) (Count): Enter 1 (dependent.one).
+
+Lines of other forms named above, with the IRS wording of each:
+- f1040 line Filing Status: "Single. Married filing jointly (even if only one had income). Married filing separately. Head of household (HOH). Qualifying surviving spouse (QSS)."
+- f1040 line 11b: "Amount from line 11a (adjusted gross income)"
+
+# What to decide
+
+For each printed line, compare the restatement with what the IRS text says for that line: the line's
+own words on the form or worksheet, and any instruction text for it in the pages given. Decide:
+
+- MATCH: the restatement computes what the IRS line says, allowing for wording. A refusal or a
+  helper may narrow a line to the cases the program supports; that is still a MATCH when the
+  restatement is right within those cases and the refusal names what is excluded.
+- MISMATCH: the restatement computes something different from the IRS line: a different operand,
+  direction, rate, threshold, condition, rounding or omission that would change the value. Quote
+  the IRS words that differ.
+- UNCLEAR: the restatement cannot be judged from the IRS text given. Say what is missing.
+
+Judge every line listed above, in order, exactly once, keyed exactly as shown in quotes after
+"printed" (a printed number, or a marker qualified by a line id when rows share it) or by its helper name.
+
+# Output
+
+Return ONLY a YAML document of the form
+
+lines:
+  - key: "<printed number or helper name>"
+    status: MATCH | MISMATCH | UNCLEAR
+    reason: "<one or two sentences; for MISMATCH quote the IRS text that differs>"
+
+No prose before or after the YAML.
+
+# IRS text (archived snapshots; page markers show document, revision and page)
+
+===== i1040gi (2025; printed date 2026-02-25) page 40 of 126, in reading order =====
+Lines 27a, 27b, and 27c— Earned Income Credit (EIC)
+What Is the EIC?
+The EIC is a credit for certain people who work. The credit may give you a refund even if you don’t owe any tax or didn’t have any tax withheld.
+To Take the EIC:
+• Follow the steps in the following flowchart. • Complete the worksheet that applies to you or let the IRS
+figure the credit for you. • Review the SSN requirements for claiming the EIC under Social security number (SSN) in the Definitions and Special Rules section, later. • If you have at least one child who meets the conditions to be your qualifying child for purposes of claiming the EIC, complete and attach Schedule EIC, even if that child doesn’t have a valid SSN. See Schedule EIC for more information, including how to complete Schedule EIC if your qualifying child doesn’t have a valid SSN.
+For help in determining if you are eligible for the EIC, go to IRS.gov/EITC and click on “Check if You Qualify.” This service is available in English and Spanish.
+If you claim the EIC even though you aren’t eligible and it is determined that your error is due to reckless or intentional disregard of the EIC rules, you won’t be allowed to take the credit for 2 years even if you are otherwise eligible to do so. If you fraudulently claim the EIC, you won’t be allowed to take the credit for 10 years. See Form 8862, who must file, later. You may also have to pay penalties.
+!
+CAUTION
+Refunds for returns claiming the earned income credit
+can’t be issued before mid-February 2026. This delay
+TIP
+applies to the entire refund, not just the portion associated with the earned income credit.
+All Filers
+Step 1
+1. If, in 2025: • 3 or more children who have valid SSNs lived with you, is the amount on Form 1040 or 1040-SR, line 11b, less than $61,555 ($68,675 if married filing jointly)? • 2 children who have valid SSNs lived with you, is the amount on Form 1040 or 1040-SR, line 11b, less than $57,310 ($64,430 if married filing jointly)? • 1 child who has a valid SSN lived with you, is the amount on Form 1040 or 1040-SR, line 11b, less than $50,434 ($57,554 if married filing jointly)? • No children who have valid SSNs lived with you, is the amount on Form 1040 or 1040-SR, line 11b, less than $19,104 ($26,214 if married filing jointly)? Yes. Continue No. STOP
+䊲
+You can’t take the credit.
+2. Do you, and your spouse if filing a joint return, have a social security number issued on or before the due date of your 2025 return (including extensions) that allows you to
+work and is valid for EIC purposes (explained later under Definitions and Special Rules)? Yes. Continue No. STOP
+䊲
+You can’t take the credit. Check the box on line 27c.
+3. Are you filing Form 2555 (relating to foreign earned income)? No. Continue Yes. STOP
+䊲
+You can’t take the credit.
+4. Were you or your spouse a nonresident alien for any part of 2025? Yes. See Nonresident No. Go to Step 2. aliens, later, under Definitions and Special Rules.
+Investment Income
+Step 2
+1. Add the amounts from Form 1040 or 1040-SR:
+Line 2a
+Line 2b
++
+Line 3b
++
+Line 7a*
++
+Investment Income =
+*If line 7a is a loss, enter -0-.
+2. Is your investment income more than $11,950? Yes. Continue No. Skip question 3; go to question 4. 䊲
+3. Are you filing Form 4797 (relating to sales of business property)? Yes. See Form 4797 No. STOP filers, later, under You can’t take the credit. Definitions and Special Rules.
+4. Do any of the following apply for 2025? • You are filing Schedule E. • You are reporting income from the rental of personal property not used in a trade or business. • You are filing Form 8814 (relating to election to report child’s interest and dividends on your return). • You have income or loss from a passive activity. Yes. Use Worksheet 1 No. Go to Step 3. in Pub. 596 to see if you can take the credit.
+40
+Need more information or forms? Visit IRS.gov.
+
+
+===== i1040gi (2025; printed date 2026-02-25) page 41 of 126, in reading order =====
+Qualifying Child
+Step 3
+A qualifying child for the EIC is your...
+Son, daughter, stepchild, foster child, brother, sister, stepbrother, stepsister, half brother, half sister, or a descendant of any of them (for example, your grandchild, niece, or nephew)
+AND
+was ...
+Under age 19 at the end of 2025 and younger than you (or your spouse if filing jointly)
+or
+Under age 24 at the end of 2025, a full-time student (defined later), and younger than you (or your spouse if filing jointly). If the child is a full-time student, check the “Full-time student” box on row (6) of the Dependents section on page 1 of Form 1040 or 1040-SR
+or Any age and permanently and totally disabled (defined later). If the child is permanently and totally disabled, check the “Permanently and totally disabled” box on row (6) of the Dependents section on page 1 of Form 1040 or 1040-SR.
+AND
+Who isn't filing a joint return for 2025 or is filing a joint return for 2025 only to claim a refund of withheld income tax or estimated tax paid (see Pub. 596 for examples).
+AND
+Who lived with you in the United States for more than half of 2025. If the child lived with you in the United States for more than half of 2025, check both boxes (box (a) and box (b)) on row (5) of the Dependents section on page 1 of Form 1040 or 1040-SR. Also, make sure to check the box to the right of the address block on page 1 of Form 1040 or 1040-SR. See Main home and United States, later.
+!
+You can’t take the credit for a child who didn’t live with you for more than half the year, even if you paid most of the child’s living expenses. The IRS may ask you for documents to show you lived with each qualifying child. Documents you might want to keep for this purpose include school and child care records and other records that show your child’s address.
+CAUTION
+TIP
+If the child didn’t live with you for more than half of 2025 because of a temporary absence, birth, death, placement with you for foster or adoption, or kidnapping, see Exception to time lived with you, later.
+!
+If the child meets the conditions to be a qualifying child of any other person (other than your spouse, if filing a joint return) for 2025, see Qualifying child of more than one person, later. If the child was married, see Married child , later.
+CAUTION
+1. Do you have at least one child who meets the conditions to be your qualifying child for the purpose of claiming the EIC? Yes. Continue No. Skip questions 2 through 6; go to Step 4. 䊲
+2. Are you filing a joint return for 2025? Yes. Skip questions 3 No. Continue through 6 and Step 4; 䊲 go to Step 5.
+3. Are you a married taxpayer whose filing status is married filing separately or head of household? Yes. Continue No. Skip questions 4 and 5; go to question 6. 䊲
+4. Did you and your spouse have the same principal residence for the last 6 months of 2025? Yes. Continue No. Skip question 5; go to question 6. 䊲
+5. Are you legally separated according to your state law under a written separation agreement or a decree of separate maintenance and you lived apart from your spouse at the end of 2025? Yes. Continue No. STOP
+䊲
+You can’t take the credit.
+6. Could you be a qualifying child of another person for 2025? (Check “No” if the other person isn't required to file, and isn’t filing, a 2025 tax return or is filing a 2025 return only to claim a refund of withheld income tax or estimated tax paid (see Pub. 596 for examples).) No. Check the box in Yes. STOP the Dependents section You can’t take the that discusses the special credit. Check the box on rule for separated line 27c. spouses on page 1 of Form 1040 or 1040-SR. See Special rule for separated spouses, later, under Definitions and Special Rules. Skip Step 4; go to Step 5.
+Filers Without a Qualifying Child
+Step 4
+1. Are you a married taxpayer whose filing status is married filing separately or head of household? No. Continue Yes. STOP
+䊲
+You can’t take the credit.
+2. Were you, or your spouse if filing a joint return, at least age 25 but under age 65 at the end of 2025? (Check “Yes” if you, or your spouse if filing a joint return, were born after December 31, 1960, and before January 2, 2001.) If your
+41
+Need more information or forms? Visit IRS.gov.
+
+
+===== i1040gi (2025; printed date 2026-02-25) page 42 of 126, in reading order =====
+spouse died in 2025 or if you are preparing a return for someone who died in 2025, see Pub. 596 before you answer. Yes. Continue No. STOP
+䊲
+You can’t take the credit.
+3. Was your main home, and your spouse’s if filing a joint return, in the United States for more than half of 2025? Your main home can be any location where you regularly live. If your main home (and spouse’s if filing a joint return) was in the United States for more than half of 2025, check the box to the right of the address block on page 1 of Form 1040 or 1040–SR. See Main home and United States, later. Members of the military stationed outside the United States, see Members of the military, later, before you answer. Yes. Continue No. STOP
+䊲
+You can’t take the credit. Check the box on line 27c.
+4. Are you filing a joint return for 2025? Yes. Skip questions 5 No. Continue and 6; go to Step 5. 䊲
+5. Could you be a qualifying child of another person for 2025? (Check “No” if the other person isn’t required to file, and isn’t filing, a 2025 tax return or is filing a 2025 return only to claim a refund of withheld income tax or estimated tax paid (see Pub. 596 for examples).) No. Continue Yes. STOP
+䊲
+You can’t take the credit. Check the box on line 27c.
+6. Can you be claimed as a dependent on someone else’s 2025 tax return? (If the person who could claim you on their 2025 tax return is not required to file, and isn’t filing a 2025 tax return or is filing a 2025 return only to claim a refund of withheld income tax or estimated tax paid, check “No.”) No. Go to Step 5. Yes. STOP
+You can’t take the credit.
+Earned Income
+Step 5
+1. Are you filing Schedule SE because you were a member of the clergy or you had church employee income of $108.28 or more? Yes. See Clergy or No. Complete the following worksheet. Church employees, whichever applies.
+1. Enter the amount from Form 1040 or 1040-SR, line 1z . . . . . . . . . . . . . . . . . . . . . . . . . 2. Enter the Medicaid waiver payment amounts excluded from income on Schedule 1, line 8s, unless you choose to include these amounts in earned income, in which case enter -0-. See the instructions for Schedule 1, line 8s . . . . . . . . . . . . . . .
+1.
+2.
+TIP
+If you and your spouse both received Medicaid waiver payments during the year, you and your spouse can make different choices about including the full amount of your payments in earned income. Enter only the amount of Medicaid waiver payments that you or your spouse, if filing a joint return, do not want to include in earned income. To include all nontaxable Medicaid waiver payment amounts in earned income, enter -0-.
+3. Subtract line 2 from line 1
+. . . . . . . . . . . . .
+3.
+4. Enter all of your nontaxable combat pay if you elect to include it in earned income. Also enter the amount of your nontaxable combat pay on line 1i of Form 1040 or 1040-SR. See Combat pay, nontaxable, later . . . . . . . . . . . . . . . . . . . 4.
+!
+Electing to include nontaxable combat pay may increase or decrease your EIC. Figure the credit with and without your nontaxable combat pay before making the election. 5. Add lines 3 and 4. This is your earned income . . . . . . . . . . . . 5.
+CAUTION
+2. Were you self-employed at any time in 2025, or are you filing Schedule SE because you were a member of the clergy or you had church employee income, or are you filing Schedule C as a statutory employee? Yes. Skip question 3 No. Continue and Step 6; go to 䊲 Worksheet B.
+3. If you have: • 3 or more qualifying children who have valid SSNs, is your earned income less than $61,555 ($68,675 if married filing jointly)? • 2 qualifying children who have valid SSNs, is your earned income less than $57,310 ($64,430 if married filing jointly)? • 1 qualifying child who has a valid SSN, is your earned income less than $50,434 ($57,554 if married filing jointly)? • No qualifying children who have valid SSNs, is your earned income less than $19,104 ($26,214 if married filing jointly)? Yes. Go to Step 6. No. STOP
+You can’t take the credit.
+42
+Need more information or forms? Visit IRS.gov.
+
+
+===== i1040gi (2025; printed date 2026-02-25) page 43 of 126, in reading order =====
+How To Figure the Credit
+Step 6
+1. Do you want the IRS to figure the credit for you? Yes. See Credit figured No. Go to Worksheet A. by the IRS, later.
+Line 27b
+Check the box on line 27b if you are (1) a minister, member of a religious order who has not taken a vow of poverty, or a Christian Science practitioner; and (2) filing Schedule SE and the amount on line 2 of that schedule includes an amount that was also reported on Form 1040 or 1040-SR, line 1z. See the instructions under Clergy, later, for how to determine the amount of your earned income.
+Line 27c
+Check the box on line 27c if you do not want to claim the earned income credit or if you have been instructed to check the box in the instructions for line 27a.
+Definitions and Special Rules
+Adopted child. An adopted child is always treated as your own child. An adopted child includes a child lawfully placed with you for legal adoption.
+Church employees. Determine how much of the amount on Form 1040 or 1040-SR, line 1a, was also reported on Schedule SE, Part I, line 5a. Subtract that amount from the amount on Form 1040 or 1040-SR, line 1a, and enter the result on line 1 of the worksheet in Step 5 (instead of entering the actual amount from Form 1040 or 1040-SR, line 1a). Be sure to answer “Yes” to question 2 in Step 5. Clergy. The following instructions apply to ministers, members of religious orders who have not taken a vow of poverty, and Christian Science practitioners. If you are filing Schedule SE and the amount on line 2 of that schedule includes an amount that was also reported on Form 1040 or 1040-SR, line 1z, do the following. 1. Check the box on line 27b. 2. Determine how much of the amount on Form 1040 or 1040-SR, line 1z, was also reported on Schedule SE, Part I, line 2. 3. Subtract that amount from the amount on Form 1040 or 1040-SR, line 1z. Enter the result on line 1 of the worksheet in Step 5 (instead of entering the actual amount from Form 1040 or 1040-SR, line 1z). 4. Be sure to answer “Yes” to question 2 in Step 5.
+Combat pay, nontaxable. If you were a member of the U.S. Armed Forces who served in a combat zone, certain pay is excluded from your income. See Combat Zone Exclusion in Pub. 3. You can elect to include this pay in your earned income when figuring the EIC. The amount of your nontaxable combat pay should be shown in box 12 of Form(s) W-2 with code Q. If you are filing a joint return and both you and your spouse received
+nontaxable combat pay, you can each make your own election. In other words, if one of you makes the election, the other one can also make it but doesn’t have to.
+If you elect to use your nontaxable combat pay in figuring your EIC, enter that amount on line 1i.
+!
+CAUTION
+Credit figured by the IRS. To have the IRS figure your EIC, do the following. 1. Enter “EIC” on the dotted line next to line 27a. 2. Be sure you enter the nontaxable combat pay you elect to include in earned income by entering that amount on line 1i. See Combat pay, nontaxable, earlier. 3. If you have a qualifying child, complete and attach Schedule EIC. If your EIC for a year after 1996 was reduced or disallowed, see Form 8862, who must file, later.
+Exception to time lived with you. Temporary absences by you or the child for special circumstances, such as school, vacation, business, medical care, military service, or detention in a juvenile facility, count as time the child lived with you. Also see Kidnapped child under Who Qualifies as Your Dependent, earlier, and Members of the military, later. A child is considered to have lived with you for more than half of 2025 if the child was born or died in 2025 and your home was this child’s home for more than half the time the child was alive in 2025 or, if you adopted the child in 2025, the child was lawfully placed with you for legal adoption by you in 2025, or if the child was an eligible foster child placed with you during 2025 and your main home was the child’s main home for more than half the time since the child was adopted or placed with you in 2025.
+Form 4797 filers. If the amount on Form 1040 or 1040-SR, line 7a, includes an amount from Form 4797, you must use Worksheet 1 in Pub. 596 to see if you can take the EIC. Otherwise, stop; you can’t take the EIC. Form 8862, who must file. You must file Form 8862 if your EIC for a year after 1996 was reduced or disallowed for any reason other than a math or clerical error. But don’t file Form 8862 if either of the following applies. • You filed Form 8862 for another year, the EIC was allowed for that year, and your EIC hasn’t been reduced or disallowed again for any reason other than a math or clerical error. • You are taking the EIC without a qualifying child and the only reason your EIC was reduced or disallowed in the other year was because it was determined that a child listed on Schedule EIC wasn’t your qualifying child. Also, don’t file Form 8862 or take the credit for the: • 2 years after the most recent tax year for which there was a final determination that your EIC claim was due to reckless or intentional disregard of the EIC rules, or • 10 years after the most recent tax year for which there was a final determination that your EIC claim was due to fraud. Foster child. A foster child is any child placed with you by an authorized placement agency or by judgment, decree, or other order of any court of competent jurisdiction. For more details on authorized placement agencies, see Pub. 596.
+43
+Need more information or forms? Visit IRS.gov.
+
+
+===== i1040gi (2025; printed date 2026-02-25) page 44 of 126, in reading order =====
+Full-time student. A full-time student is a child who during any part of 5 calendar months of 2025 was enrolled as a full-time student at a school or took a full-time, on-farm training course given by a school or a state, county, or local government agency. A school includes a technical, trade, or mechanical school. It doesn't include an on-the-job training course, correspondence school, or school offering courses only through the Internet.
+Main home. Your main home may be your house, apartment, mobile home, shelter, temporary lodging, or other location and doesn’t need to be the same physical location throughout 2025. You don’t need a permanent address. Married child. A child who was married at the end of 2025 is a qualifying child only if (a) you can claim the child as your dependent, or (b) you could have claimed the child as your dependent except for the special rule for Children of divorced or separated parents under Who Qualifies as Your Dependent, earlier. Members of the military. If you were on extended active duty outside the United States, your main home is considered to be in the United States during that duty period. Extended active duty is military duty ordered for an indefinite period or for a period of more than 90 days. Once you begin serving extended active duty, you are considered to be on extended active duty even if you don’t serve more than 90 days.
+Nonresident aliens. If you checked the box in the Filing Status section to treat a nonresident alien or dual-status alien spouse as a U.S. resident for the entire year, go to Step 2. Otherwise, stop; you can’t take the EIC. Check the box on line 27c. See Nonresident aliens and dual-status aliens, earlier.
+Permanently and totally disabled. A person is permanently and totally disabled if, at any time in 2025, the person couldn’t engage in any substantial gainful activity because of a physical or mental condition and a doctor has determined that this condition (a) has lasted or can be expected to last continuously for at least a year, or (b) can be expected to lead to death.
+Special rule for separated spouses. If you are married, but not filing a joint return, had a qualifying child who lived with you in the United States for more than half of 2025, and either of the following apply, you can claim the EIC if: • You lived apart from your spouse for the last 6 months of 2025, or • You are legally separated according to your state law under a written separation agreement or a decree of separate maintenance and you didn’t live in the same household as your spouse at the end of 2025. If you meet these requirements, make sure you check the box in the Dependents section that discusses the special rule for separated spouses on page 1 of Form 1040 or 1040-SR.
+Qualifying child of more than one person. Even if a child meets the conditions to be the qualifying child of more than one person, only one person can claim the child as a qualifying child for all of the following tax benefits, unless the special rule for Children of divorced or separated parents under Who Qualifies as Your Dependent, earlier, applies.
+1. Child tax credit, credit for other dependents, and additional child tax credit (lines 19 and 28). 2. Head of household filing status. 3. Credit for child and dependent care expenses (Schedule 3, line 2). 4. Exclusion for dependent care benefits (Form 2441, Part III). 5. Earned income credit (line 27a).
+No other person can take any of the five tax benefits just listed based on the qualifying child. If you and any other person can claim the child as a qualifying child, the following rules apply. For purposes of these rules, the term “parent” means a biological or adoptive parent of an individual. It doesn’t include a stepparent or foster parent unless that person has adopted the individual. • If only one of the persons is the child’s parent, the child is treated as the qualifying child of the parent. • If the parents file a joint return together and can claim the child as a qualifying child, the child is treated as the qualifying child of the parents. • If the parents don’t file a joint return together but both parents claim the child as a qualifying child, the IRS will treat the child as the qualifying child of the parent with whom the child lived for the longer period of time in 2025. If the child lived with each parent for the same amount of time, the IRS will treat the child as the qualifying child of the parent who had the higher adjusted gross income (AGI) for 2025. • If no parent can claim the child as a qualifying child, the child is treated as the qualifying child of the person who had the highest AGI for 2025. • If a parent can claim the child as a qualifying child but no parent does so claim the child, the child is treated as the qualifying child of the person who had the highest AGI for 2025, but only if that person’s AGI is higher than the highest AGI of any parent of the child who can claim the child. If, under these rules, you can’t claim a child as a qualifying child for the EIC, you may be able to claim the EIC under the rules for a taxpayer without a qualifying child. For more information, see Pub. 596.
+TIP
+Example. Your child, Lee, meets the conditions to be a qualifying child for both you and your parent. Lee doesn’t meet the conditions to be a qualifying child of any other person, including Lee’s other parent. Under the rules just described, you can claim Lee as a qualifying child for all of the five tax benefits listed here for which you otherwise qualify. Your parent can’t claim any of the five tax benefits listed here based on Lee. However, if your parent’s AGI is higher than yours and you don’t claim Lee as a qualifying child, Lee is the qualifying child of your parent. For more details and examples, see Pub. 596.
+Social security number (SSN). For the EIC, a valid SSN is a number issued by the Social Security Administration unless “Not Valid for Employment” is printed on the social security card and the number was issued solely to allow the recipient of the SSN to apply for or receive a federally funded benefit. If “Not Valid for Employment” is printed on the social security
+44
+Need more information or forms? Visit IRS.gov.
+
+
+===== i1040gi (2025; printed date 2026-02-25) page 45 of 126, in reading order =====
+card and the cardholder’s immigration status has changed so that they are now a U.S. citizen or permanent resident, ask the SSA for a new social security card without the legend. However, if “Valid for Work Only With DHS Authorization” is printed on your social security card, your SSN is valid for EIC purposes only as long as the DHS authorization is still valid. To find out how to get an SSN, see Social Security Number (SSN) near the beginning of these instructions. If you won’t have an SSN by the date your return is due, see What if You Can’t File on Time? If you didn’t have an SSN issued on or before the due date of your 2025 return (including extensions), you can’t claim the EIC on your original or an amended 2025 return. If a child didn’t have an SSN issued on or before the due date of your return (including extensions), you can’t count that child as a qualifying child in figuring the amount of the EIC on your original or an amended 2025 return.
+United States. The United States means the 50 states and the District of Columbia. It doesn’t include Puerto Rico or U.S. ter-
+ritories. If you are a member of the military stationed outside the United States, see Members of the military, earlier.
+Welfare benefits, effect of credit on. Any refund you receive as a result of taking the EIC can’t be counted as income when determining if you or anyone else is eligible for benefits or assistance, or how much you or anyone else can receive, under any federal program or under any state or local program financed in whole or in part with federal funds. These programs include Temporary Assistance for Needy Families (TANF), Medicaid, Supplemental Security Income (SSI), and Supplemental Nutrition Assistance Program (formerly food stamps). In addition, when determining eligibility, the refund can’t be counted as a resource for at least 12 months after you receive it. Check with your local benefit coordinator to find out if your refund will affect your benefits.
+45
+Need more information or forms? Visit IRS.gov.
+
+
+===== i1040gi (2025; printed date 2026-02-25) page 46 of 126, as laid out =====
+     Worksheet     A—2025 EIC—Line 27a                                                                            Keep for Your Records
+
+     Before you begin:        Be sure you are using the correct worksheet. Use this worksheet only if you
+                              answered “No” to Step 5, question 2. Otherwise, use Worksheet B.
+
+
+
+       Part 1            1.   Enter your earned income from Step 5.                        1
+
+      All Filers Using   2.   Look up the amount on line 1 above in the EIC Table (right after
+      Worksheet A             Worksheet B) to find the credit. Be sure you use the correct column
+                                                                                                                       2
+                              for your filing status and the number of qualifying children you have who
+                              have valid SSNs as defined earlier. Enter the credit here.
+                                                 STOP
+                              If line 2 is zero,    You can’t take the credit.
+                              Check the box on Form 1040 or 1040-SR, line 27c.
+
+
+                         3.   Enter the amount from Form 1040 or 1040-SR, line 11b.        3
+
+
+                         4.   Are the amounts on lines 3 and 1 the same?
+
+                                  Yes. Skip line 5; enter the amount from line 2 on line 6.
+
+                                  No.    Go to line 5.
+
+
+                         5.   If you have:
+      Part 2                  ●   No qualifying children who have valid SSNs, is the amount on line
+                                  3 less than $10,620 ($17,730 if married filing jointly)?
+      Filers Who              ● 1 or more qualifying children who have valid SSNs, is the amount
+
+      Answered                    on line 3 less than $23,350 ($30,470 if married filing jointly)?
+      “No” on                     Yes. Leave line 5 blank; enter the amount from line 2 on line 6.
+      Line 4
+                                  No. Look up the amount on line 3 in the EIC Table to find the
+                                      credit. Be sure you use the correct column for your filing
+                                      status and the number of qualifying children you have who                        5
+                                      have valid SSNs. Enter the credit here.
+                                      Look at the amounts on lines 5 and 2.
+                                      Then, enter the smaller amount on line 6.
+
+
+                         6.   This is your earned income credit.                                                       6
+       Part 3
+                                                                                                                      Enter this amount on
+      Your Earned                                                                                                     Form 1040 or 1040-SR,
+                                                                                                                      line 27a.
+      Income Credit
+                              Reminder—                                                               1040 or
+                                                                                                      1040-SR                 10o4r0
+                              If you have a qualifying child, complete and attach Schedule EIC.
+                                                                                                                                       R
+                                                                                                                EIC            1040-S
+
+
+                                           If your EIC for a year after 1996 was reduced or disallowed, see
+                                           Form 8862, who must file, earlier, to find out if you must file Form 8862 to take
+                               CAUTION     the credit for 2025.
+
+
+
+
+46                                                                                      Need more information or forms? Visit IRS.gov.
+
+
+===== i1040gi (2025; printed date 2026-02-25) page 47 of 126, as laid out =====
+  Worksheet          B—2025 EIC—Line 27a                                                                             Keep for Your Records
+  Use this worksheet if you answered “Yes” to Step 5, question 2.
+       Complete the parts below (Parts 1 through 3) that apply to you. Then, continue to Part 4.
+       If you are married filing a joint return, include your spouse’s amounts, if any, with yours to figure the amounts to
+       enter in Parts 1 through 3.
+
+     Part 1                                                                                                             1a
+                            1a. Enter the amount from Schedule SE, Part I, line 3.
+    Self-Employed,                                                                                                  + 1b
+                             b. Enter any amount from Schedule SE, Part I, line 4b and line 5a.
+    Members of the
+    Clergy, and              c. Combine lines 1a and 1b.                                                            = 1c
+    People With
+    Church Employee          d. Enter the amount from Schedule SE, Part I, line 13.                                 – 1d
+    Income Filing
+                             e. Subtract line 1d from line 1c.                                                      = 1e
+    Schedule SE
+
+                            2.   Don’t include on these lines any statutory employee income, any net profit from services performed as a
+     Part 2                      notary public, any amount exempt from self-employment tax as the result of the filing and approval of Form
+                                 4029 or Form 4361, or any other amounts exempt from self-employment tax.
+    Self-Employed
+                             a. Enter any net farm profit or (loss) from Schedule F, line 34; and
+    NOT Required                                                                                                        2a
+                                from farm partnerships, Schedule K-1 (Form 1065), box 14, code A*.
+    To File
+                             b. Enter any net profit or (loss) from Schedule C, line 31; and Schedule
+    Schedule SE                 K-1 (Form 1065), box 14, code A (other than farming)*.
+                                                                                                                    + 2b
+    For example, your
+    net earnings from        c. Combine lines 2a and 2b.                                                            = 2c
+    self-employment
+    were less than $400.         * If you have any Schedule K-1 amounts, complete the appropriate line(s) of Schedule SE, Part I.
+                                 Reduce the Schedule K-1 amounts as described in the Partner’s Instructions for Schedule K-1. Enter
+                                 your name and social security number on Schedule SE and attach it to your return.
+
+     Part 3
+    Statutory Employees     3.   Enter the amount from Schedule C, line 1, that you are filing as a
+                                                                                                                        3
+    Filing Schedule C            statutory employee.
+
+
+     Part 4                 4a. Enter your earned income from Step 5.                                                   4a
+
+    All Filers Using                                                                                                    4b
+    Worksheet B              b. Combine lines 1e, 2c, 3, and 4a. This is your total earned income.
+    Note. If line 4b                                           STOP
+                                 If line 4b is zero or less,          You can’t take the credit. Check the box on Form 1040 or 1040-SR, line
+    includes income on
+    which you should             27c.
+    have paid self-         5.   If you have:
+    employment tax but           ● 3 or more qualifying children who have valid SSNs, is line 4b less than $61,555 ($68,675 if married
+    didn’t, we may
+                                     filing jointly)?
+    reduce your credit by
+                                 ● 2 qualifying children who have valid SSNs, is line 4b less than $57,310 ($64,430 if married filing jointly)?
+    the amount of
+    self-employment tax          ● 1 qualifying child who has a valid SSN, is line 4b less than $50,434 ($57,554 if married filing jointly)?
+    not paid.                    ● No qualifying children who have valid SSNs, is line 4b less than $19,104 ($26,214 if married filing jointly)?
+
+                                    Yes. If you want the IRS to figure your credit, see Credit figured by the IRS, earlier. If you want to
+                                    figure the credit yourself, enter the amount from line 4b on line 6 of this worksheet.
+                                           STOP
+                                    No.           You can’t take the credit. Check the box on Form 1040 or 1040-SR, line 27c.
+
+
+
+
+Need more information or forms? Visit IRS.gov.                                                                                                     47
+
+
+===== f1040s8812 (2025; created 2025-07-30) page 1 of 2, as laid out =====
+SCHEDULE 8812                                       Credits for Qualifying Children                                                    OMB No. 1545-0074
+(Form 1040)                                            and Other Dependents
+                                                       Attach to Form 1040, 1040-SR, or 1040-NR.
+                                                                                                                                        2025
+Department of the Treasury                                                                                                             Attachment
+Internal Revenue Service            Go to www.irs.gov/Schedule8812 for instructions and the latest information.                        Sequence No. 47
+Name(s) shown on return                                                                                                     Your social security number
+
+
+  Part I       Child Tax Credit and Credit for Other Dependents
+   1     Enter the amount from line 11a of your Form 1040, 1040-SR, or 1040-NR . . . . . . . . . . . .                             1
+   2a    Enter income from Puerto Rico that you excluded . . . . . . . . . . .                          2a
+     b   Enter the amounts from lines 45 and 50 of your Form 2555 . . . . . . . .                       2b
+     c   Enter the amount from line 15 of your Form 4563 . . . . . . . . . . .                          2c
+     d   Add lines 2a through 2c . . . . . . . . . . . . . . . . . . . . . . . . . . .                                            2d
+   3     Add lines 1 and 2d . . . . . . . . . . . . . . . . . . . . . . . . . . . .                                                3
+   4     Number of qualifying children under age 17 with the required social security number              4
+   5     Multiply line 4 by $2,200 . . . . . . . . . . . . . . . . . . . . . . . . . .                                             5
+   6     Number of other dependents, including any qualifying children who are not under age
+         17 or who do not have the required social security number . . . . . . . .                        6
+         Caution: Do not include yourself, your spouse, or anyone who is not a U.S. citizen, U.S. national, or U.S. resident
+         alien. Also, do not include anyone you included on line 4.
+   7     Multiply line 6 by $500 . . . . . . . . . . . . . . . . . . . . . . . . . . .                                             7
+   8     Add lines 5 and 7 . . . . . . . . . . . . . . . . . . . . . . . . . . . . .                                               8
+   9     Enter the amount shown below for your filing status.
+         • Married filing jointly—$400,000
+         • All other filing statuses—$200,000   }    . . . . . . . . . . . . . . . . . . . . . .                                   9
+ 10      Subtract line 9 from line 3.
+
+
+                                                                                                    }
+         • If zero or less, enter -0-.
+         • If more than zero and not a multiple of $1,000, enter the next multiple of $1,000. For
+         example, if the result is $425, enter $1,000; if the result is $1,025, enter $2,000, etc.       . . . . . . .            10
+ 11      Multiply line 10 by 5% (0.05) . . . . . . . . . . . . . . . . . . . . . . . . .                                          11
+ 12      Is the amount on line 8 more than the amount on line 11? . . . . . . . . . . . . . . . . .                               12
+              No. Stop here. You cannot take the child tax credit, credit for other dependents, or additional child tax credit.
+              Yes. Subtract line 11 from line 8. Enter the result.
+ 13      Enter the amount from Credit Limit Worksheet A . . . . . . . . . . . . . . . . . .                                       13
+ 14      Enter the smaller of line 12 or line 13. This is your child tax credit and credit for other dependents . . .             14
+         Enter this amount on Form 1040, 1040-SR, or 1040-NR, line 19.
+ If the amount on line 12 is more than the amount on line 14, you may be able to take the additional child tax credit on Form 1040,
+  1040-SR, or 1040-NR, line 28. Complete your Form 1040 or Form 1040-SR through line 27a (or Form 1040-NR through line 26)
+                             (also complete Schedule 3 (Form 1040), line 11) before completing Part II-A.
+For Paperwork Reduction Act Notice, see your tax return instructions.                Cat. No. 59761M          Schedule 8812 (Form 1040) 2025 Created 7/30/25
+
+
+===== f1040s8812 (2025; created 2025-07-30) page 2 of 2, as laid out =====
+Schedule 8812 (Form 1040) 2025                                                                                                                   Page 2
+Part II-A Additional Child Tax Credit for All Filers
+Caution: If you file Form 2555, you cannot claim the additional child tax credit.
+ 15    Reserved for future use . . . . . . . . . . . . . . . . . . . . . . . . . . .                                           15
+ 16a Subtract line 14 from line 12. If zero, stop here; you cannot take the additional child tax credit   . . . . .           16a
+    b Number of qualifying children under age 17 with the required social security number:                       x $1,700.
+       Enter the result. If zero, stop here; you cannot claim the additional child tax credit . . . . . . . . .               16b
+       TIP: The number of children you use for this line is the same as the number of children you used for line 4.
+ 17    Enter the smaller of line 16a or line 16b . . . . . . . . . . . . . . . . . . . . . .                                   17
+ 18a Earned income (see instructions) . . . . . . . . . . . . . . . .                              18a
+    b Nontaxable combat pay (see instructions) . . . . . .                 18b
+ 19    Is the amount on line 18a more than $2,500?
+            No. Leave line 19 blank and enter -0- on line 20.
+            Yes. Subtract $2,500 from the amount on line 18a. Enter the result       . . . .        19
+ 20    Multiply the amount on line 19 by 15% (0.15) and enter the result . . . . . . . . . . . . . .                           20
+       Next. On line 16b, is the amount $5,100 or more?
+            No. If you are a bona fide resident of Puerto Rico, go to line 21. Otherwise, skip Part II-B and enter the
+                  smaller of line 17 or line 20 on line 27.
+            Yes. If line 20 is equal to or more than line 17, skip Part II-B and enter the amount from line 17 on line 27.
+                  Otherwise, go to line 21.
+Part II-B Certain Filers Who Have Three or More Qualifying Children and Bona Fide Residents of Puerto Rico
+ 21     Withheld social security, Medicare, and Additional Medicare taxes from Form(s) W-2,
+        boxes 4 and 6. If married filing jointly, include your spouse’s amounts with yours. If
+        your employer withheld or you paid Additional Medicare Tax or tier 1 RRTA taxes, or
+        if you are a bona fide resident of Puerto Rico, see instructions . . . . . . .        21
+ 22     Enter the total of the amounts from Schedule 1 (Form 1040), line 15; Schedule 2 (Form
+        1040), line 5; Schedule 2 (Form 1040), line 6; and Schedule 2 (Form 1040), line 13 .  22
+ 23     Add lines 21 and 22 . . . . . . . . . . . . . . . . . . . .                           23
+ 24     1040 and
+
+
+                                                                                              }
+        1040-SR filers: Enter the total of the amounts from Form 1040 or 1040-SR, line 27a,
+                            and Schedule 3 (Form 1040), line 11.
+        1040-NR filers: Enter the amount from Schedule 3 (Form 1040), line 11.                24
+ 25     Subtract line 24 from line 23. If zero or less, enter -0- . . . . . . . . . . . . .               .   .   .   .   .    25
+ 26     Enter the larger of line 20 or line 25 . . . . . . . . . . . . . . . . . .                        .   .   .   .   .    26
+        Next, enter the smaller of line 17 or line 26 on line 27.
+Part II-C Additional Child Tax Credit
+ 27     This is your additional child tax credit. Enter this amount on Form 1040, 1040-SR, or 1040-NR, line 28 .          .    27
+                                                                                                                          Schedule 8812 (Form 1040) 2025
+

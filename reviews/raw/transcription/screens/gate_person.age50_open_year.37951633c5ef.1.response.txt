@@ -1,0 +1,8 @@
+```yaml
+verdict: "COVERS"
+findings:
+  - kind: "WIDE"
+    situation: "A person born on any day of 1976 after January 1 is only 49 at the end of 2025, yet the computed gate holds and the question is asked."
+    irs_text: "i1040gi p. 97, IRA Deduction Worksheet—Schedule 1, Line 20: \"$8,000 if age 50 or older at the end of 2025.\""
+    why: "Only a person born January 1, 1976 can be treated as age 50 at the end of 2025, because age is reached the day before the birthday. Anyone born after 1975 has the gate open but the line is no. Anyone born before 1976 is clearly 50 or older, so this open-year line is not needed for them."
+```

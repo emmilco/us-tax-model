@@ -1,0 +1,11 @@
+```yaml
+lines:
+  - id: sche.line23b
+    printed: "23b"
+    label: "Total of all amounts reported on line 4 for all royalty properties"
+    type: NonNegDollars
+    expr:
+      op: sum_over
+      collection: royalty
+      field: royalty.line4
+```

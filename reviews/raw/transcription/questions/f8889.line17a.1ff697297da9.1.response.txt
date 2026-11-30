@@ -1,0 +1,7 @@
+verdict: "NARROW"
+findings:
+  - kind: "NARROW"
+    situation: "A taxable HSA distribution was made after the account beneficiary died (for example, a deceased spouse on a joint return, or a filer reporting distributions from an inherited HSA), and the beneficiary was under 65 and not disabled."
+    source_text: "i8889 (2025) p. 9: \"The additional 20% tax does not apply to distributions made after the account beneficiary: • Dies, • Becomes disabled or • Turns age 65.\""
+    why: "The question and its help name only turning 65 or becoming disabled, and the help says to answer No if all of the money was taken out before either event. A truthful filer in the death case therefore answers No, and line 17b charges 20% on the whole of line 16 when the instructions exempt those distributions."
+    bound: ""

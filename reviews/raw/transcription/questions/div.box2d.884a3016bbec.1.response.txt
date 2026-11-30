@@ -1,0 +1,9 @@
+```yaml
+verdict: "WIDE"
+findings:
+  - kind: "WIDE"
+    situation: "A filer is a nominee recipient whose Form 1099-DIV box 2d includes collectibles gain belonging to another owner (not a spouse), and enters the full box 2d amount as the help instructs."
+    source_text: "Question help: \"Enter the amounts of all your and your spouse's Forms 1099-DIV combined.\" f1099div p. 5, Instructions for Recipient: \"Nominees. If this form includes amounts belonging to another person, you are considered a nominee recipient. You must file Form 1099-DIV ... for each of the other owners to show their share of the income\""
+    why: "The help asks for the full box 2d amount, so a nominee's answer includes another owner's share of collectibles gain. That share flows into 28% Rate Gain Worksheet line 4, but the worksheet should count only the filer's and spouse's own gain."
+    bound: ""
+```

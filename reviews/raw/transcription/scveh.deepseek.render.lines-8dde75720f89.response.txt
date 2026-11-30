@@ -1,0 +1,28 @@
+lines:
+  - key: "44b"
+    status: MATCH
+    reason: "The restatement matches the line 44b instruction, including limiting commuting miles to the business-use period for a vehicle converted during the year."
+  - key: "9 (scveh.line9)"
+    status: MATCH
+    reason: "The standard branch uses business miles times the 0.70 rate plus parking and tolls; the actual branch uses the business portion of operating expenses plus parking and tolls and leaves depreciation and lease payments to lines 13 and 20a."
+  - key: "(screen) (scveh.lease_smr_before)"
+    status: MATCH
+    reason: "The prior standard-mileage-use condition matches the rule that actual expenses cannot be used for a leased vehicle after using the standard mileage rate; the converted-vehicle case is expressly excluded as outside the tool."
+  - key: "20a"
+    status: MISMATCH
+    reason: "The IRS says 'if you leased a vehicle for a term of 30 days or more, you may have to reduce your deduction by the inclusion amount'; the restatement computes only the business portion of lease payments and omits that reduction."
+  - key: "(b)"
+    status: MISMATCH
+    reason: "The IRS column (b) instruction says 'Enter the date the property was placed in service' and treats converted property as placed in service on the conversion date; the restatement asks only for the year."
+  - key: "13"
+    status: MISMATCH
+    reason: "The IRS business/investment-use percentage for converted property must be figured only for the months used in business and multiplied by months/12; the restatement simply divides annual business miles by total miles without that conversion proration."
+  - key: "9 (scveh.line9w)"
+    status: MISMATCH
+    reason: "Worksheet line 9 multiplies line 7 by the business/investment-use percentage; for a converted vehicle that percentage must be prorated by the months used in business, which the restatement's business-miles/total-miles calculation omits."
+  - key: "10"
+    status: MATCH
+    reason: "The restatement says to enter zero if the vehicle was not placed in service in 2025 and otherwise not more than line 9 for a passenger automobile, matching the worksheet line 10 instruction."
+  - key: "(i)"
+    status: MATCH
+    reason: "The restatement takes column (i) from line 10 for owned actual-expense vehicles and zero otherwise, matching the elected section 179 cost for listed property subject to the passenger-automobile limits."

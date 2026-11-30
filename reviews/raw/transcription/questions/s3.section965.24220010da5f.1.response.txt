@@ -1,0 +1,12 @@
+verdict: "WIDE"
+findings:
+  - kind: "WIDE"
+    situation: "A filer who elected installments and is paying (or paid during 2025) the eighth and final installment truthfully answers yes to \"paying 'section 965' tax on a foreign company's earnings in yearly installments\", although nothing remains to be paid in future years."
+    source_text: "i1040gi p. 117, Line 13d: \"If you elected to pay your net 965 tax liability in installments, report the deferred amount on line 13d. Enter the amount of net 965 tax liability remaining to be paid in future years.\""
+    why: "The line needs a yes only when part of the net 965 liability is still deferred to future years. The question and its help (\"which some owners chose to pay over eight years\") drop that condition, so a filer finishing the installments is brought in when the line must be false."
+    bound: ""
+  - kind: "UNCLEAR"
+    situation: "A filer whose last installment was paid earlier in 2025, or is due with the 2025 return, can read the present-tense \"Are you ... paying ... in yearly installments?\" as either yes (a payment was made this year) or no (the payments are finished)."
+    source_text: "i1040gi p. 117, Line 13d: \"Enter the amount of net 965 tax liability remaining to be paid in future years.\""
+    why: "The wording fixes no point in time and does not mention a balance remaining after this return, so the two readings give different values for the line."
+    bound: ""

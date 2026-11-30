@@ -4,7 +4,7 @@ Method: `README.md` in this directory. Full ruling text is in each log and its s
 
 ## Landing round (2026-11-14)
 
-Interview redraft (landing worktree), Claude line-scoped pass 8fa59c59015e. Triage `.transcription/triage/2025/qbi.json` (executable-triage-v2, regenerated 2026-11-14 on the fresh build; not rerun). Rulings applied with `rule.py`; full text in the log and sidecar.
+Interview redraft (landing worktree), Claude line-scoped pass 8fa59c59015e. Triage `reviews/raw/transcription/triage/2025/qbi.json` (executable-triage-v2, regenerated 2026-11-14 on the fresh build; not rerun). Rulings applied with `rule.py`; full text in the log and sidecar.
 
 | family | kind | line | class | evidence | deciding source | reason |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -16,7 +16,7 @@ Counts: representation 3 (3). Findings: none. Project lines unchanged.
 
 ## Goal-1 round (2026-11-15)
 
-Lane b1-adj-b (claude-opus-5-5, judgment; tax year 2025, us), B1 merge worktree nx-b1. Open lines of the Claude transcription log ((the 2026-11-15 review)), ruled against `.transcription/triage/2025/qbi.json` (executable-triage-v2, log sha matches), the archived sources and `forms/2025/qbi.yaml`. Rulings `/tmp/b1-adj-b/qbi.json`, applied with `rule.py --kind transcription`; full text in the log and sidecar.
+Lane b1-adj-b (claude-opus-5-5, judgment; tax year 2025, us), B1 merge worktree nx-b1. Open lines of the Claude transcription log ((the 2026-11-15 review)), ruled against `reviews/raw/transcription/triage/2025/qbi.json` (executable-triage-v2, log sha matches), the archived sources and `forms/2025/qbi.yaml`. Rulings `/tmp/b1-adj-b/qbi.json`, applied with `rule.py --kind transcription`; full text in the log and sidecar.
 
 | family | kind | line | class | evidence | deciding source | reason |
 | --- | --- | --- | --- | --- | --- | --- |

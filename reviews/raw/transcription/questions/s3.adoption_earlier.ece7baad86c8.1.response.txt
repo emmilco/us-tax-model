@@ -1,0 +1,12 @@
+verdict: "WIDE"
+findings:
+  - kind: "WIDE"
+    situation: "A filer paid costs in 2024 toward adopting a foreign child whose adoption was not final at the end of 2024 and truthfully answers yes."
+    source_text: "i8839 p. 1: \"You paid qualified adoption expenses in connection with the adoption of an eligible U.S. child ... in: a. 2024 and the adoption wasn’t final at the end of 2024\"; p. 3: \"If the eligible child is a foreign child, you can’t take the adoption credit or exclusion unless the adoption becomes final.\""
+    why: "The question (\"pay costs in 2024 toward an adoption that was not final at the end of 2024\") is not limited to a U.S. child, but the cited statement 1a and the Domestic Adoption table cover only a U.S. child. Foreign-child expenses are taken only in the year the adoption becomes final, so this yes brings in a case the line must not have."
+    bound: ""
+  - kind: "WIDE"
+    situation: "A filer whose only 2024 adoption costs were reimbursed by an employer under a written qualified adoption assistance program truthfully answers yes."
+    source_text: "i8839 p. 1: \"For purposes of calculating the adoption credit in Part II, Qualified Adoption Expenses don’t include expenses reimbursed by an employer under a written qualified adoption assistance program\""
+    why: "The question and its help ask about \"costs\" in general, while the line needs qualified adoption expenses paid in 2024. Employer-reimbursed costs are not qualified adoption expenses, so this yes is one the line must not have."
+    bound: ""

@@ -1,0 +1,6 @@
+verdict: "NARROW"
+findings:
+  - kind: "NARROW"
+    situation: "A filer in 2025 recovers an itemized deduction such as mortgage interest or real estate tax that was deducted on a 2023 return, or any year other than 2024, for which they itemized and the deduction lowered their tax."
+    irs_text: "If you recovered amounts from more than 1 year, such as a state income tax refund from 2024 and a casualty loss reimbursement from 2023, complete a separate worksheet for each year." (Pub. 525 (2025), p. 27); "the total of all other recoveries as other income on Schedule 1 (Form 1040), line 8z" (p. 25)
+    why: "The screening question only asks about deductions taken without itemizing or credits, so this filer truthfully answers NO. The tool then computes line 8z as zero unless the recovery was for 2024 and they itemized in 2024, but Pub. 525 requires a separate recovery computation for the 2023 itemized deduction and reporting the taxable part on line 8z."

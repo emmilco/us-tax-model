@@ -1,0 +1,96 @@
+```yaml
+lines:
+  - key: "1b"
+    status: MATCH
+    reason: "The choices map to Schedule E property type codes 1, 2, 3, 4, 5, 7 and 8. Royalties (code 6) are correctly left out of a rental-property form, and self-rental and other are refused elsewhere."
+  - key: "2 (rental.days_fair)"
+    status: MATCH
+    reason: "Pub. 527 says a day rented at a fair price counts as rental use even if you used the unit that day, and a day 'available for rent but not actually rented isn't a day of rental use.'"
+  - key: "2 (rental.days_personal)"
+    status: MATCH
+    reason: "The list follows the i1040se line 2 definition of a day of personal use and its exclusions: relative renting as main home at fair rent, shared equity financing, days spent repairing, and main-home days before or after a 12-month rental."
+  - key: "5"
+    status: MATCH
+    reason: "Advertising is a direct rental expense. Pub. 527 Worksheet 5-1 line 2d lists advertising among expenses 'directly related only to the rental activity', so it is not divided for personal use."
+  - key: "7"
+    status: MATCH
+    reason: "Cleaning and maintenance is reduced by rental days over total days of use, as Pub. 527 requires. Total days are fair rental days plus personal days not also rented."
+  - key: "8"
+    status: MATCH
+    reason: "Commissions (agents' commissions, rental agency fees) are direct rental expenses that Pub. 527 line 2d does not divide."
+  - key: "9"
+    status: MATCH
+    reason: "Insurance is limited to 2025 coverage ('you can deduct only the part of the premium payment that applies to that year') and is divided by rental days over total use."
+  - key: "10"
+    status: UNCLEAR
+    reason: "The text gives no allocation rule for these fees. The program divides them by days, but i1040se line 10 describes fees for 'tax forms related to your rental real estate', and Pub. 527 line 2d treats expenses 'directly related only to the rental activity' as undivided."
+  - key: "11"
+    status: MISMATCH
+    reason: "Pub. 527 Worksheet 5-1 line 2d lists 'rental agency fees' among expenses 'directly related only to the rental activity' that are not divided. The program prorates management fees by rental days over total days."
+  - key: "12"
+    status: MATCH
+    reason: "The program uses Form 1098 mortgage interest paid to banks and divides it by rental days over total days. Interest beyond the Form 1098 amount, which needs a statement, is refused, and non-1098 interest goes to line 13 as i1040se directs."
+  - key: "13"
+    status: MATCH
+    reason: "The line covers interest on proceeds used for the rental that is not reported on Form 1098 to the filer. Prepaid interest and points are spread over the loan, and the amount is divided by rental-use days."
+  - key: "14"
+    status: MATCH
+    reason: "The line takes repairs, not improvements, divided by rental days over total days of use."
+  - key: "15"
+    status: MATCH
+    reason: "Supplies are divided by rental days over total days of use, following Pub. 527's general division rule."
+  - key: "16"
+    status: MATCH
+    reason: "Property and other taxes exclude local benefit charges for streets, sidewalks and water or sewer lines, as Pub. 527 requires, and are divided by rental-use days."
+  - key: "17"
+    status: MATCH
+    reason: "Utilities include amounts a tenant paid in place of rent, which are both rental income and a deductible expense, and are divided by rental-use days."
+  - key: "19"
+    status: MATCH
+    reason: "Other ordinary and necessary expenses not on lines 5–18 are divided by rental-use days. The cost of a bought leasehold, amortized over the lease, is refused."
+  - key: "18"
+    status: MATCH
+    reason: "Depreciation is the basis times the Pub. 946 Table A-6 or A-7a mid-month rate, with conversion basis as the lesser of FMV or adjusted basis. It is divided by rental-use days, and depletion and personal property are refused."
+  - key: "20"
+    status: MATCH
+    reason: "The program adds lines 5 and 7 through 19, as 'Add lines 5 through 19' requires. Line 6 auto and travel is refused, so it is zero."
+  - key: "3"
+    status: MATCH
+    reason: "Rents include advance rent, expenses paid by the tenant and the FMV of property or services. Rent is not reported when the unit is used as a home and 'rented the unit out for fewer than 15 days', per i1040se line 2."
+  - key: "21"
+    status: MATCH
+    reason: "'Subtract line 20 from line 3', zero when the property is excluded. At-risk, Worksheet 5-1, self-rental, services and other cases are refused."
+  - key: "IV/V (a)"
+    status: MATCH
+    reason: "Form 8582 Part IV/V column (a) is current-year net income, which is line 21 when positive."
+  - key: "IV/V (b)"
+    status: MATCH
+    reason: "Column (b) is current-year net loss as a positive amount, with no prior-year losses included."
+  - key: "IV/V (c)"
+    status: MATCH
+    reason: "The prior years unallowed loss comes from 2024 Form 8582 Part VII column (c). A loss from a year without active participation, which belongs in Part V, is refused."
+  - key: "IV/V (e)"
+    status: MATCH
+    reason: "Columns (a) through (c) are combined, and the overall loss is (b)+(c)−(a) when positive."
+  - key: "VI (a)"
+    status: MATCH
+    reason: "Part VI column (a) is the overall loss from Part IV column (e). Part IV is for active participants who are not married filing separately and living with the spouse."
+  - key: "VI (c)"
+    status: MATCH
+    reason: "'Multiply each ratio in column (b) by the amount on Part II, line 9.' Part VI applies only if line 9 is nonzero."
+  - key: "VII (a)"
+    status: MATCH
+    reason: "Part VII column (a) is Part VI column (d), which is (a) less (c), or the Part V column (e) loss. Both equal IV/V (e) less VI (c)."
+  - key: "VII (c)"
+    status: MATCH
+    reason: "Column (c) is the ratio times line C, where line C is Part I line 3 as a positive amount less Part II line 9."
+  - key: "VIII (c)"
+    status: MATCH
+    reason: "Part VIII column (a) is 'net loss plus the prior-year unallowed loss', less column (b) unallowed, which gives the allowed loss."
+  - key: "VIII (b)"
+    status: MATCH
+    reason: "'Enter the amount from column (c) of Part VII.'"
+  - key: "22"
+    status: MATCH
+    reason: "Line 22 is the allowed loss after Form 8582, including the allowed prior-year unallowed loss, entered as a negative. At-risk losses and nondepreciable-property recharacterization are refused."
+```

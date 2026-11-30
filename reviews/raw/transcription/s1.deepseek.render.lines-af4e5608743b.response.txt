@@ -1,0 +1,7 @@
+lines:
+  - key: "24a"
+    status: MATCH
+    reason: "The restatement uses the jury duty pay given to the employer because the employer paid salary while the filer served on the jury, which matches the line 24a instruction and Pub. 525. The zero-if-no-line-8h-pay helper and refusal when the repayment exceeds line 8h are consistent with the IRS treatment."
+  - key: "25"
+    status: MISMATCH
+    reason: "The IRS line says \"Total other adjustments. Add lines 24a through 24z,\" but the restatement says to enter only the amount from line 24a, omitting lines 24b through 24z."

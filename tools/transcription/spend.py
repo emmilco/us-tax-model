@@ -7,11 +7,16 @@ A planned job is a dict with `run` (bool), `usd` (the estimate, or None when the
 `kind` and `form` (named in refusals). A run whose estimate exceeds COST_GATE_USD, or that includes calls the
 ledger cannot price, is refused unless --approve-cost DOLLARS is at least the estimate.
 
-The estimate prices a request as a fixed cost per call plus a cost per prompt character, fitted to the recent calls
-of the same tool and model family in the cost ledger (.transcription/costs.jsonl).
+The estimate prices each call as a fixed cost plus a cost per prompt character, fitted to the recent calls of the
+same tool and model family in the cost ledger (.transcription/costs.jsonl); a job of several calls (class M: one per
+case) is the sum of its calls. The fit is then checked against the latest run in the ledger (that tool and family's
+most recent calls with no gap over RUN_GAP_S): where that run cost more than a fit over the calls before it predicted,
+the price is raised by that factor (the drift), so a price that moved (a peak rate, longer replies) is quoted at the
+level last paid. A run that cost less never lowers the price.
 """
 import os
 import sys
+from datetime import datetime
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import families  # noqa: E402
@@ -19,6 +24,9 @@ import families  # noqa: E402
 COST_GATE_USD = 3.00     # an estimated run above this needs --approve-cost
 PRICE_SAMPLE = 30        # recent ledger calls per (tool, family) the price is fitted to
 REASON_ENV = "REVIEW_RERUN_REASON"   # transcribe.record_cost writes it into the ledger row
+RUN_GAP_S = 1800         # calls of a tool and family further apart than this belong to different runs
+DRIFT_MIN_PRIOR = 10     # calls before a run needed to fit what the run should have cost
+DRIFT_MIN_USD = 0.05     # a run that cost less than this is too small to measure a drift on
 
 
 def fit(rows):
@@ -37,26 +45,74 @@ def fit(rows):
     return (0.0, rate) if fixed < 0 or per < 0 else (fixed, per)
 
 
-def prices(ledger=None):
-    """{(tool, family): (fixed USD per call, USD per prompt character)} fitted over the most recent PRICE_SAMPLE
-    priced, successful calls of each tool and family in the cost ledger."""
+def _when(row):
+    try:
+        return datetime.fromisoformat(row.get("timestamp", "")).timestamp()
+    except ValueError:
+        return None
+
+
+def drift(rows):
+    """The latest measurable run's actual cost over what a fit to the PRICE_SAMPLE calls before it predicted, or None.
+    `rows` are one tool and family's priced calls in time order. A run is a stretch of calls no more than RUN_GAP_S
+    apart; it is measurable when it cost at least DRIFT_MIN_USD and at least DRIFT_MIN_PRIOR calls precede it. The
+    latest run that is not measurable is passed over for the one before it."""
+    end = len(rows)
+    while end > 0:
+        start = end - 1
+        while start > 0:
+            a, b = _when(rows[start - 1]), _when(rows[start])
+            if a is None or b is None or b - a > RUN_GAP_S:
+                break
+            start -= 1
+        run, prior = rows[start:end], rows[:start]
+        actual = sum(r["estimated_cost_usd"] for r in run)
+        if len(prior) >= DRIFT_MIN_PRIOR and actual >= DRIFT_MIN_USD:
+            fixed, per = fit(prior[-PRICE_SAMPLE:])
+            predicted = sum(fixed + per * r["prompt_chars"] for r in run)
+            return actual / predicted if predicted > 0 else None
+        end = start
+    return None
+
+
+def quote(ledger=None):
+    """{(tool, family): {"fixed", "per", "drift"}}: the fit over the most recent PRICE_SAMPLE priced, successful calls
+    of each tool and family in the cost ledger, and the drift of its latest run (None when none is measurable)."""
     import costs
     import transcribe
-    rows, _ = costs.read(ledger or os.path.join(transcribe.RAW, transcribe.LEDGER_NAME))
+    rows, _ = costs.read(ledger or transcribe.ledger_path())
     groups = {}
     for r in rows:
         if r.get("outcome") == "ok" and r.get("estimated_cost_usd") is not None and (r.get("prompt_chars") or 0) > 0:
             groups.setdefault((r.get("tool"), families.family_of(r.get("model_requested") or "-")), []).append(r)
-    return {key: fit(sorted(rs, key=lambda r: r.get("timestamp", ""))[-PRICE_SAMPLE:]) for key, rs in groups.items()}
+    out = {}
+    for key, rs in groups.items():
+        rs = sorted(rs, key=lambda r: r.get("timestamp", ""))
+        fixed, per = fit(rs[-PRICE_SAMPLE:])
+        out[key] = {"fixed": fixed, "per": per, "drift": drift(rs)}
+    return out
+
+
+def prices(ledger=None, quoted=None):
+    """{(tool, family): (fixed USD per call, USD per prompt character)}: quote()'s fit, raised by its drift where the
+    latest run cost more than the fit predicted."""
+    quoted = quote(ledger) if quoted is None else quoted
+    out = {}
+    for key, q in quoted.items():
+        up = max(1.0, q["drift"] or 1.0)
+        out[key] = (q["fixed"] * up, q["per"] * up)
+    return out
 
 
 def estimate(chars, tool, model, price):
-    """USD for a request of `chars` prompt characters, or None when the ledger has no price for the tool and family.
-    A request that is not built (no characters) costs nothing."""
-    p = price.get((tool, families.family_of(model)))
-    if not chars:
+    """USD for a request of `chars` prompt characters, or for a list of calls of those sizes (each call priced with
+    its fixed part), or None when the ledger has no price for the tool and family. A request that is not built (no
+    characters, no calls) costs nothing."""
+    calls = [c for c in (chars if isinstance(chars, (list, tuple)) else [chars]) if c]
+    if not calls:
         return 0.0
-    return None if p is None else p[0] + p[1] * chars
+    p = price.get((tool, families.family_of(model)))
+    return None if p is None else sum(p[0] + p[1] * c for c in calls)
 
 
 def gate(planned, approve):

@@ -1,0 +1,12 @@
+```yaml
+lines:
+  - key: "2"
+    status: MATCH
+    reason: "Line 2 says to 'Add the amounts on line 1', and line 1 is 'all of your taxable interest' from Forms 1099-INT, 1099-OID or substitute statements, excluding tax-exempt interest. The restatement sums each payer's taxable interest on that basis. Nominee, accrued-interest, OID, bond-premium and market-discount adjustments, which change line 2 under the Nominees rules, are refused."
+  - key: "3"
+    status: MATCH
+    reason: "Line 3 is 'Excludable interest on series EE and I U.S. savings bonds issued after 1989. Attach Form 8815.' The restatement enters $0 and refuses any savings bond interest exclusion (Form 8815), so $0 is correct within the supported cases."
+  - key: "6"
+    status: MATCH
+    reason: "Line 6 says to 'Add the amounts on line 5', and line 5 is 'all of your ordinary dividends', which 'should be shown in box 1a of your Forms 1099-DIV'. The restatement uses total box 1a ordinary dividends, or zero when there are no dividends. The nominee subtraction is refused."
+```

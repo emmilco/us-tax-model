@@ -1,0 +1,16 @@
+```yaml
+verdict: "NARROW"
+findings:
+  - kind: "NARROW"
+    situation: "A bona fide resident of Puerto Rico or American Samoa excludes unearned income from sources there, such as interest, dividends or rents, and reads 'income earned in Puerto Rico or in American Samoa' as meaning only pay for work, so answers NO."
+    irs_text: "i8863 p. 3: \"if you're filing ... Form 4563, Exclusion of Income for Bona Fide Residents of American Samoa; or are excluding income from Puerto Rico, add ... the amount of income you excluded\"; f1040s8812 line 2a: \"Enter income from Puerto Rico that you excluded\""
+    why: "The IRS trigger is any excluded Puerto Rico-source income or any Form 4563 exclusion, whether or not it is earned income. The word 'earned' invites a NO from someone whose excluded income is investment income, so the tool would treat the add-back as zero."
+  - kind: "WIDE"
+    situation: "A service member leaves nontaxable combat-zone pay earned abroad out of income, or a filer excludes foreign income under a tax treaty, without filing Form 2555 or 4563 and without excluding Puerto Rico income."
+    irs_text: "Question: \"leave out of this return any income earned abroad\"; i1040gi p. 40: \"Are you filing Form 2555 (relating to foreign earned income)?\"; i1040sca p. 7: \"if you completed Form 2555, Form 4563, or excluded income from Puerto Rico\""
+    why: "The IRS lines are triggered only by Form 2555, Form 4563 or excluded Puerto Rico income. The broad phrase 'leave out ... any income earned abroad' makes these filers answer YES, and they are then refused even though the lines are correct for them. Combat pay, for example, has its own handling on Form 2441 and the EIC."
+  - kind: "UNCLEAR"
+    situation: "A Form 2555 filer reports foreign wages on Form 1040 line 1 and then subtracts the exclusion as a negative amount on Schedule 1, so the income does appear on the return."
+    irs_text: "i2441 p. 4: \"The amount shown on Form 1040, 1040-SR, or 1040-NR, line 1z, minus any amount: a. Excluded as foreign earned income (including any housing exclusion) on Form 2555, line 43\""
+    why: "The foreign income is entered on the return and then excluded, so it is not literally 'left out of this return'. A literal reader could answer NO, although the parenthetical '(Form 2555)' points toward YES."
+```

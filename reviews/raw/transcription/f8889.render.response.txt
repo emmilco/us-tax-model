@@ -1,0 +1,60 @@
+```yaml
+lines:
+  - key: "2"
+    status: MATCH
+    reason: "Matches the line 2 instructions. It counts contributions for 2025 made through April 15, 2026, or later for combat zone service. It excludes employer and cafeteria-plan contributions, rollovers and qualified HSA funding distributions, and excludes trustee-to-trustee transfers per the Rollovers note."
+  - key: "9"
+    status: MATCH
+    reason: "Matches the line 9 instructions and the Employer Contribution Worksheet: box 12 code W, less 2024 contributions included there, plus 2025 contributions made in 2026, with cafeteria-plan contributions treated as employer contributions."
+  - key: "3"
+    status: MATCH
+    reason: "Uses $4,300/$8,550 for one coverage type all year, with $5,300/$9,550 under rule 6 and the chart. For a change in coverage it uses the greater of the chart and the December 1 maximum, and otherwise the chart total divided by 12. The $1,000 is kept off line 3 when married with family coverage, as the Note says."
+  - key: "4"
+    status: MATCH
+    reason: "Line 4 takes Archer MSA contributions from Form 8853. The program enters zero and refuses whenever there are Archer MSA contributions or distributions, naming Form 8853 and line 4."
+  - key: "5"
+    status: MATCH
+    reason: "Subtract line 4 from line 3, not less than zero, as printed."
+  - key: "6"
+    status: MATCH
+    reason: "Uses line 5 unless the filer and spouse each have separate HSAs and family coverage at any time; then it applies the Step 1-4 rules, which reduce to an equal or agreed split of line 5 when family coverage covers every month. The married filing separately case and inconsistent allocations are refused."
+  - key: "7"
+    status: MISMATCH
+    reason: "The instructions count only months in which 'You or your spouse had family coverage under an HDHP and were, or were considered to be, an eligible individual on the first day of the month' and 'You were not enrolled in Medicare for the month.' When coverage changes during the year, the program multiplies $1,000 by all eligible months, including self-only months, not only the family-coverage months."
+  - key: "8"
+    status: MATCH
+    reason: "Add lines 6 and 7, as printed."
+  - key: "10"
+    status: MATCH
+    reason: "Enters zero, and any qualified HSA funding distribution is refused with line 10 named."
+  - key: "11"
+    status: MATCH
+    reason: "Add lines 9 and 10, as printed."
+  - key: "12"
+    status: MATCH
+    reason: "Subtract line 11 from line 8, not less than zero, as printed."
+  - key: "13"
+    status: MISMATCH
+    reason: "The program enters only the smaller of line 2 or line 12. The Form 5329 instructions say 'Also include on your 2025 Form 8889, line 13, the smaller of: Form 5329, line 43; or The excess, if any, of Form 5329, line 42, over Form 5329, line 44.' Prior-year excess contributions are neither computed nor refused."
+  - key: "14a"
+    status: MATCH
+    reason: "Matches the line 14a instructions: Form 1099-SA box 1 totals, excluding trustee-to-trustee transfers. Deemed distributions and inherited or deceased-owner cases are refused."
+  - key: "14b"
+    status: MATCH
+    reason: "Counts distributions rolled over to another HSA. Withdrawn excess contributions, which line 14b also includes, are refused under the excess-withdrawn rule, which names line 14b."
+  - key: "14c"
+    status: MATCH
+    reason: "Subtract line 14b from line 14a; the refusal for rollovers exceeding line 14a keeps the result non-negative."
+  - key: "15"
+    status: MATCH
+    reason: "Counts distributions that paid qualified medical expenses that were unreimbursed and incurred after the HSA was established, for the persons and premiums the line 15 instructions allow. Distribution codes 2, 4, 5 and 6 and the death cases are refused."
+  - key: "16"
+    status: MATCH
+    reason: "Subtract line 15 from line 14c, not less than zero, as printed. The special cases are refused."
+  - key: "17a"
+    status: MATCH
+    reason: "Asks whether any taxable distributions were made after the account beneficiary became disabled or turned 65. The death exception falls in cases the program refuses."
+  - key: "17b"
+    status: MATCH
+    reason: "Enters 20% of line 16, or, when an exception applies, 20% of the part of line 16 that meets no exception, as the instructions say. Mistaken distributions and deemed distributions are refused."
+```

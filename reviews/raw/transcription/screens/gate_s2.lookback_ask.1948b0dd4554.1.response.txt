@@ -1,0 +1,8 @@
+```yaml
+verdict: "COVERS"
+findings:
+  - kind: "WIDE"
+    situation: "The condition holds for any filer with a Schedule C, any business, farm, rental or partnership/S corporation interest owned before 2025, or any listed royalty source, even when there is no long-term contract and no income-forecast property."
+    irs_text: "f1040s2 Schedule 2 (2025), line 17n: \"Look-back interest under section 167(g) or 460(b) from Form 8697 or 8866\"; i6251 (2025) p. 7, Line 2p: \"If you are required to use the percentage-of-completion method for either the regular tax or the AMT, you may owe or be entitled to a refund of interest for the tax year the contract is completed or adjusted.\""
+    why: "Look-back interest arises only from a long-term contract under section 460(b) or income-forecast depreciation under section 167(g), so most filers who meet the condition have no amount on line 17n. This only costs extra questions, which is the intended lean toward yes."
+```

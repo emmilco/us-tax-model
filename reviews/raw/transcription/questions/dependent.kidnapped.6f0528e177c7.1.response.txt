@@ -1,0 +1,19 @@
+```yaml
+verdict: "WIDE"
+findings:
+  - kind: "WIDE"
+    situation: "A child was kidnapped by a stranger in 2025 after living with the filer for only 1 of the 5 months before the kidnapping, so the filer truthfully answers yes and the residency and qualifying-relative lines treat the child as qualifying."
+    source_text: "p501 p. 13, Kidnapped child: \"2. In the year the kidnapping occurred, the child lived with you for more than half of the part of the year before the date of the kidnapping.\"; p501 p. 18: \"2. In the year the kidnapping occurred, the child met the tests to be your qualifying relative for the part of the year before the date of the kidnapping.\""
+    why: "The question asks only about the presumption and the child being missing in 2025. It never checks the pre-kidnapping residency or qualifying-relative condition, and neither gate shown tests it."
+    bound: ""
+  - kind: "WIDE"
+    situation: "A child returned in 2025 who lived with the filer for less than half of the rest of the year after the return still gets a yes, so the lines treat the child as meeting the residency test."
+    source_text: "p501 p. 13, Kidnapped child: \"3. In the year of the child's return, the child lived with you for more than half the part of the year following the date of the child's return.\""
+    why: "The question says to answer yes even if the child has since been returned. It does not ask about the post-return condition the text requires for the year of return."
+    bound: ""
+  - kind: "WIDE"
+    situation: "A missing child who was determined to be dead in 2024 or 2025, or who would have turned 18 during 2025, is still 'missing because of the kidnapping at some time during 2025', so the filer answers yes."
+    source_text: "p501 p. 13 and p. 18: \"This treatment applies for all years until the earlier of: 1. The year there is a determination that the child is dead, or 2. The year the child would have reached age 18.\""
+    why: "The question does not exclude the year of a death determination or the year the child would turn 18. The residency and EIC lines have no age gate, and the qualifying-relative gate admits age 18 at year end."
+    bound: ""
+```

@@ -1,0 +1,18 @@
+```yaml
+lines:
+  - key: "3"
+    status: MATCH
+    reason: "For one coverage type all year, the program enters $4,300/$8,550, or $5,300/$9,550 where instruction (6) allows the $1,000 increase (unmarried, or married with self-only coverage). For changed coverage, it uses the chart total divided by 12, or the greater of that and the December 1 maximum when eligible all year or under the last-month rule, which follows rules (2)–(5). Married filers with family coverage get no $1,000 on line 3, per the Note that it 'is figured on line 7 and is not included on line 3.'"
+  - key: "6"
+    status: MATCH
+    reason: "The program follows the line 6 instructions: Step 1 refigures line 5 from the family months, Steps 2–3 apply an equal or agreed split, and Step 4 adds the other limits (self-only months and family months without an eligible spouse). The all-year family case reduces to dividing line 5. The refusal names the month patterns it cannot match, and other spouses fall back to line 5."
+  - key: "7"
+    status: MISMATCH
+    reason: "Outside the full-year case, worksheet line 1 counts every eligible month (helper 'number of months of 2025 on the first day of which you were an eligible individual'). The instructions count only months where both items apply: '1. You or your spouse had family coverage under an HDHP and were, or were considered to be, an eligible individual on the first day of the month. 2. You were not enrolled in Medicare for the month.' The TIP confirms this: 'If items (1) and (2) apply to all months during 2025, enter $1,000.' The program's count therefore wrongly includes self-only months."
+  - key: "13"
+    status: MATCH
+    reason: "The program enters the smaller of line 2 or line 12, per 'Generally, enter the smaller of line 2 or line 12 on line 13.' With no contributions it enters zero, which is the same result. The refusals cover the excluded cases: withdrawn excess contributions, qualified HSA funding distributions, death, inherited HSAs and Archer MSAs."
+  - key: "15"
+    status: MISMATCH
+    reason: "Neither the all-distributions question nor the partial-amount input excludes withdrawn excess contributions. The instructions say: 'Do not include the distribution of an excess contribution taken out after the due date, including extensions, of your return even if used for qualified medical expenses.' Such a distribution used for medical expenses would therefore be counted on line 15 when it should not be."
+```

@@ -1,0 +1,9 @@
+```yaml
+claims:
+  - item: "ny_it2.state_withheld"
+    sentences:
+      - quote: "If you received foreign income but did not receive a federal Form W-2, you must complete Form IT-2."
+        page: "ny_it201i p. 21"
+    why_uncovered: "The encoding builds one IT-2 record per Form W-2. Every question asks for amounts from a W-2 or W-2c. Nothing asks whether the filer had foreign income without a W-2, and nothing builds an IT-2 record for that income. No refusal covers that case either. The HANDLED ELSEWHERE list covers only withholding reported on Forms 1099-R, 1099-G and W-2G, not foreign income with no W-2."
+    effect: "presentation"
+```

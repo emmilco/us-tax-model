@@ -1,0 +1,13 @@
+lines:
+  - key: "public_securities"
+    status: MISMATCH
+    reason: "The restatement omits the regulatory exception that securities 'shall not be considered publicly traded securities' if 'the amount claimed or reported as a deduction with respect to the contribution of the securities is different than the amount listed in the market quotations'; it would still treat them as publicly traded unless merely subject to restrictions."
+  - key: "special"
+    status: MATCH
+    reason: "The listed categories correspond to the appraisal, Section B, or special valuation-treatment situations described in the Form 8283 instructions and Pub. 526; refusing these cases narrows the program to supported property."
+  - key: "not_public"
+    status: MATCH
+    reason: "This is the correct negation of the public_securities helper: true exactly when the group is not publicly traded securities."
+  - key: "allowed"
+    status: MATCH
+    reason: "The amount is the deduction before income limits and after required valuation/basis reductions, as Form 8283 instructs, and the refusals exclude unsupported special-property and Section B cases."

@@ -1,0 +1,16 @@
+```yaml
+verdict: "WIDE"
+findings:
+  - kind: "WIDE"
+    situation: "A filer's excess ABLE (or Coverdell) contribution was returned with its net income before the return due date, so no additional tax is owed and treating the amount as zero is correct, yet the filer truthfully answers YES to the unqualified 'excess contributions to a Coverdell ESA, an Archer MSA or an ABLE account'."
+    irs_text: "i5329 (2025) p. 9: \"You won't incur a tax on a contribution to your ABLE account that is in excess of the contribution limit if the qualified ABLE program returns the contribution, including all net income attributable to the contribution, to the person who made the contribution ... on or before the due date (including extensions)\""
+    why: "The question has no exception for excesses corrected by timely withdrawal. A filer who owes nothing is refused even though the tool's zero is right."
+  - kind: "WIDE"
+    situation: "A filer missed an RMD whose deadline fell in an earlier year, and that tax belongs to that year's return, but the filer still truthfully answers YES to 'a required minimum distribution ... that you did not receive in full by its deadline'."
+    irs_text: "i5329 (2025) p. 9: \"The tax is due for the tax year that includes the last day by which the minimum required distribution must be taken.\""
+    why: "The question does not limit the shortfall to an RMD whose deadline fell in 2025. Shortfalls belonging to other tax years trigger a refusal although 2025 Part IX would be zero."
+  - kind: "UNCLEAR"
+    situation: "A filer had an HSA excess remaining at the end of 2024 that was fully absorbed in 2025 by under-contributing or by taxable distributions, and could read 'had not removed or used up before 2025' either way."
+    irs_text: "f5329 (2025) p. 2, Part VII: \"43 If the contributions to your HSAs for 2025 are less than the maximum allowable contribution, see instructions ... 44 2025 distributions from your HSAs ... 46 Prior year excess contributions. Subtract line 45 from line 42.\""
+    why: "The question does not say whether 'used up' covers absorption during 2025. A filer who believes the excess is gone may answer NO, even though line 42 still needs the 2024 line 48 amount to show line 46 is zero."
+```

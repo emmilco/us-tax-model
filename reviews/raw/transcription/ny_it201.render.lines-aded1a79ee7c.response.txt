@@ -1,0 +1,87 @@
+```yaml
+lines:
+  - key: "C"
+    status: MISMATCH
+    reason: "Item C asks only \"Can you be claimed as a dependent on another taxpayer's federal return?\" The restatement also sets it Yes when the federal answer is Yes only because your spouse can be claimed, or because you are a dual-status alien, and neither is part of item C."
+  - key: "1"
+    status: MATCH
+    reason: "The instructions say the line 1 amount \"should be the same as the amount reported on federal Form 1040, line 1z\", in whole dollars. The refusals name the residency, Yonkers, decedent, special-accrual and special-code cases the tool excludes."
+  - key: "17"
+    status: MATCH
+    reason: "The form says \"Add lines 1 through 11 and 13 through 16\", which is the same list of lines."
+  - key: "20"
+    status: MATCH
+    reason: "Zero is right when there is no out-of-state bond interest. The refusal asks the instruction's question whenever federal tax-exempt interest (line 2a) exists, which is where such interest would appear."
+  - key: "21"
+    status: MATCH
+    reason: "Zero unless the filer is a public employee in one of the listed retirement systems with 414(h) contributions on a W-2. The refusal asks the instruction's question whenever there is a W-2 and a New York government job."
+  - key: "22"
+    status: MATCH
+    reason: "Zero unless there was a nonqualified New York 529 withdrawal. The refusal asks the instruction's question whenever a 529 account had contributions or distributions."
+  - key: "25"
+    status: MATCH
+    reason: "The 2025 instructions say to enter an inflation refund check included in line 19, while the form says \"from line 4\". The refusal covers both a line 4 amount and an inflation check, so zero is entered only when neither applies."
+  - key: "26"
+    status: MATCH
+    reason: "Zero unless a New York State, local or federal government pension is included in federal AGI. The refusal covers every pension or IRA income case where the government pension questions are answered Yes."
+  - key: "29"
+    status: MATCH
+    reason: "Zero only when no exclusion may apply. The refusal names the cases where pension or annuity income from a source other than a government plan exists and the age or beneficiary test may be met."
+  - key: "30"
+    status: MATCH
+    reason: "Zero unless there were New York 529 contributions, owner withdrawals, or a beneficiary withdrawal included in federal AGI. The refusal asks this whenever a 529 account is on the return."
+  - key: "34"
+    status: MATCH
+    reason: "The standard deduction table matches: single with item C Yes $3,100; otherwise $8,000, $16,050, $8,000, $11,200 and $16,050 by filing status. Itemizing is refused through Form IT-196."
+  - key: "40"
+    status: MATCH
+    reason: "Item C Yes gives no credit; otherwise tables 1 or 2 by filing status apply. Table 3 (married filing separately) and more than 7 people are refused within the credit rows. Above $32,000 the instructions say no credit, so zero is correct there."
+  - key: "48"
+    status: MATCH
+    reason: "Item C Yes gives no credit; otherwise tables 4 or 5 by filing status apply. Table 6 and more than 7 people are refused within the credit rows. A joint return with only one full-year City resident is refused by the spouse-residency gate."
+  - key: "53"
+    status: MISMATCH
+    reason: "The instructions ask \"Can you claim the New York City unincorporated business tax (UBT) credit, the New York City accumulation distribution credit, or the part-year resident ... credit?\" The program asks only when a Schedule C exists, so an accumulation distribution credit from a trust, which needs no Schedule C, would wrongly get $0."
+  - key: "59"
+    status: MATCH
+    reason: "Zero when no use tax is owed (\"If you do not owe any sales or use tax, you must enter 0\"); otherwise the chart amount by line 19 income. Part-year abode proration and the Form ST-141 cases (items of $1,000 or more, business purchases, wanting the exact amount) are refused."
+  - key: "67"
+    status: MATCH
+    reason: "Zero unless the filer might qualify for Form IT-214. The refusal is asked when the Form IT-214 first tests are met (federal AGI of $18,000 or less, not claimable as a dependent)."
+  - key: "68"
+    status: MATCH
+    reason: "Zero unless you, your spouse or a dependent paid college tuition in 2025. The refusal asks the instruction's question whenever qualified education expenses were paid."
+  - key: "69"
+    status: MATCH
+    reason: "Table 1 for full-year residents applies with item C No and income of $250,000 or less: $63, or $125 for married filing joint and qualifying surviving spouse. Income is line 19 minus IRA distributions on line 9, as the instructions define it; otherwise zero."
+  - key: "69a"
+    status: MATCH
+    reason: "Item C Yes gives zero; otherwise the rate-reduction tables on line 47 apply (0.171% up to $12,000, $21,600 or $14,400; above that $21, $37 or $25 plus 0.228% of the excess). Amounts over $500,000 are refused."
+  - key: "72"
+    status: MATCH
+    reason: "The total of New York State withholding from the Form IT-2 W-2 records, each rounded to whole dollars as the IT-2 instructions require. Withholding on Forms 1099-R, 1099-G and W-2G is refused."
+  - key: "73"
+    status: MATCH
+    reason: "The total of New York City local withholding (box 19) from the IT-2 records, rounded per record. Withholding on forms other than Form W-2 is refused."
+  - key: "75"
+    status: MATCH
+    reason: "The filer supplies the instruction's total: 2025 State, City, Yonkers and MCTMT estimated payments, any 2024 overpayment applied, amounts paid with Form IT-370 and amounts allocated by an estate or trust, excluding UBT. It is zero when none were made."
+  - key: "76"
+    status: MATCH
+    reason: "The form says \"Total payments (add lines 63 through 75)\", which includes lines 69a and 70a."
+  - key: "(81) (ny_it201.prepayments)"
+    status: MATCH
+    reason: "The line 81 instructions define prepayments as \"the amount of withholding and estimated tax payments\". That is lines 72 through 75."
+  - key: "81"
+    status: MATCH
+    reason: "Zero only when no estimated tax penalty may be owed. The refusal names Form IT-2105.9 for a balance due with prepayments below the 100%/110% safe harbor, no full-year 2024 return, or a late or short installment."
+  - key: "82"
+    status: MATCH
+    reason: "Zero unless a late filing or late payment penalty or interest is owed. That case is refused."
+  - key: "79"
+    status: MATCH
+    reason: "With an overpayment, this is the amount of line 77 the filer wants applied to 2026 estimated tax, otherwise zero. More than line 77 is refused, consistent with \"Amount of line 77 that you want applied\"."
+  - key: "78"
+    status: MATCH
+    reason: "The form says \"subtract line 79 from line 77\"; line 79 cannot exceed line 77 because of the refusal."
+```

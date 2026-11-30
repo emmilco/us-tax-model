@@ -1,0 +1,20 @@
+```yaml
+verdict: "NARROW"
+findings:
+  - kind: "NARROW"
+    situation: "On a 2025 joint return, the spouse who holds this K-1 filed a separate 2024 return (or a 2024 return before the marriage) and claimed the fuel tax credit from this partnership on it. The filer reads 'your 2024 return' as the filer's own 2024 return and answers NO."
+    irs_text: "i1040se p. 9: \"If you claimed a credit for federal tax on gasoline or other fuels on your 2024 Form 1040, 1040-SR, or 1040-NR based on information received from the partnership, enter as income in column (h) or column (k)\""
+    why: "The joint 2025 return must include the spouse's 2024 credit as income. The question names only 'your 2024 return' and never mentions a spouse's separate 2024 return, so the tool computes zero."
+  - kind: "WIDE"
+    situation: "A filer claimed a fuel tax credit from this partnership on a 2023 or earlier return, but not on a 2024 return, and ticks YES because the heading asks about 'an earlier one'."
+    irs_text: "Question heading: \"Does your 2024 return, or an earlier one, show any of these for this partnership?\" vs. i1040se p. 9: \"enter as income ... the amount of the credit claimed for 2024\""
+    why: "Only a credit claimed for 2024 becomes 2025 Schedule E income. For a credit from an earlier year, the tool's zero is correct, but the heading's 'or an earlier one' prompts a YES and a refusal."
+  - kind: "UNCLEAR"
+    situation: "The heading covers 2024 'or an earlier one', while the text under the box asks only about the 2024 return, so a filer whose only claim was in an earlier year can reasonably answer either way."
+    irs_text: "Heading: \"Does your 2024 return, or an earlier one, show any of these\"; What this asks: \"Did your 2024 return claim a credit for federal tax on gasoline or other fuels\""
+    why: "The two wordings on the same box disagree about which years count, so the answer depends on which one the filer follows."
+  - kind: "UNCLEAR"
+    situation: "A filer claimed the fuel credit from this partnership only on an amended 2024 return (Form 1040-X), not on the original return."
+    irs_text: "i1040se p. 9: \"If you claimed a credit for federal tax on gasoline or other fuels on your 2024 Form 1040, 1040-SR, or 1040-NR\""
+    why: "The credit was claimed for 2024, but 'Did your 2024 return claim' can reasonably be read as asking only about the return as originally filed, so the filer could answer NO."
+```

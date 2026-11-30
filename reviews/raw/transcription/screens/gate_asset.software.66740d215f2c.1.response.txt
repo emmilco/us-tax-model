@@ -1,0 +1,12 @@
+```yaml
+verdict: "COVERS"
+findings:
+  - kind: "WIDE"
+    situation: "The filer acquired software as part of buying a business, so it is a section 197 intangible amortized over 15 years rather than section 167(f) software depreciated over 36 months, yet the filer truthfully answers yes."
+    irs_text: "i4562 p. 8, Line 16: 'Intangible property, other than section 197 intangibles, including the following. 1. Computer software. Use the straight line method over 36 months.'"
+    why: "The gate holds for software outside the 36-month line 16 rule, so a few extra questions get asked. No amount is dropped."
+  - kind: "WIDE"
+    situation: "The software is placed in service in 2025 and its whole business cost is deducted that year through section 179 and the special depreciation allowance, and the gate still holds."
+    irs_text: "i4562 p. 9: 'If you elect the section 179 expense deduction or take the special depreciation allowance for qualified computer software, you must reduce the amount on which you figure your regular depreciation deduction by the amount deducted.'"
+    why: "The gated question itself screens this case out. The gate correctly asks all computer software, which is exactly the population the gated line describes."
+```

@@ -1,0 +1,9 @@
+```yaml
+verdict: "NARROW"
+findings:
+  - kind: "NARROW"
+    situation: "A filer had the audit done and billed in late 2024 but paid for it in 2025; a truthful answer to 'incur costs in 2025' is No, yet the credit is based on amounts paid in 2025."
+    source_text: "i5695 (2025) p. 7, Line 26b: \"Enter the amounts you paid for home energy audits in 2025.\""
+    why: "The question ties the year to when the cost was incurred, but the credit counts payments made in 2025. A filer whose cost arose in 2024 and was paid in 2025 would answer No and lose the line 26c credit the text allows."
+    bound: ""
+```

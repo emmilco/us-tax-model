@@ -353,7 +353,7 @@ class FamilyTiers(unittest.TestCase):
         self.assertTrue(families.is_callable("deepseek"))
 
     def test_a_family_that_is_not_callable_is_refused_before_any_transport_or_ledger_row(self):
-        with tempfile.TemporaryDirectory() as temp, patch.object(T, "RAW", temp), \
+        with tempfile.TemporaryDirectory() as temp, patch.object(T, "RAW", temp), patch.object(T, "SCRATCH", temp), \
                 patch.object(T, "_call_codex", side_effect=AssertionError("must not run codex")):
             with self.assertRaisesRegex(families.NotCallable, "is not callable.*--uncallable-family"):
                 T.call_model("PUBLIC", "gpt-6-astra")
@@ -365,7 +365,7 @@ class FamilyTiers(unittest.TestCase):
     def test_an_overridden_call_records_its_reason(self):
         os.environ[families.UNCALLABLE_ENV], os.environ[families.UNCALLABLE_REASON_ENV] = "gpt", "owner asked for one form"
         meta = {"model_reported": ["gpt-6-astra"], "usage": {}, "cost_usd": None, "transport": "codex-exec"}
-        with tempfile.TemporaryDirectory() as temp, patch.object(T, "RAW", temp), \
+        with tempfile.TemporaryDirectory() as temp, patch.object(T, "RAW", temp), patch.object(T, "SCRATCH", temp), \
                 patch.object(T, "_call_codex", return_value=("lines: []", meta)):
             T.call_model("PUBLIC", "gpt-6-astra", kind="render", subject="x")
             row = json.loads(Path(temp, T.LEDGER_NAME).read_text())
@@ -1406,7 +1406,7 @@ class SavedTranscriptionAudit(unittest.TestCase):
 
     def test_verified_replay_archives_originals_without_editing_raw_artifacts(self):
         log_text,prompt,response,meta,subject=self.artifacts()
-        with tempfile.TemporaryDirectory() as temp, patch.object(T,'RAW',str(Path(temp,'raw'))):
+        with tempfile.TemporaryDirectory() as temp, patch.object(T,'RAW',str(Path(temp,'raw'))), patch.object(T,'SCRATCH',str(Path(temp,'raw'))):
             raw=Path(T.RAW);raw.mkdir()
             path=Path(temp,'probe.md');path.write_text(log_text)
             for suffix,value in [('.prompt.txt',prompt),('.response.txt',response),('.meta.json',json.dumps(meta))]:
@@ -2009,7 +2009,7 @@ class ResponseProvenance(unittest.TestCase):
     def test_dry_run_does_not_overwrite_live_request(self):
         self.initial()
         before = {suffix: Path(self.base + suffix).read_bytes() for suffix in (".prompt.txt", ".response.txt", ".meta.json")}
-        with patch.object(T, "RAW", self.temp.name), patch.object(sys, "argv", ["transcribe.py", "--form", "qdcg", "--model", self.model, "--dry-run"]), patch.object(T, "call_model", side_effect=AssertionError("dry run must be offline")):
+        with patch.object(T, "RAW", self.temp.name), patch.object(T, "SCRATCH", self.temp.name), patch.object(sys, "argv", ["transcribe.py", "--form", "qdcg", "--model", self.model, "--dry-run"]), patch.object(T, "call_model", side_effect=AssertionError("dry run must be offline")):
             T.main()
         self.assertTrue(Path(self.base + ".preview.prompt.txt").exists())
         self.assertEqual(before, {suffix: Path(self.base + suffix).read_bytes() for suffix in before})
@@ -2031,11 +2031,11 @@ class CostLedger(unittest.TestCase):
 
     def test_success_and_failure_each_append_one_line_without_touching_meta(self):
         meta = json.loads(json.dumps(self.META))
-        with patch.object(T, "RAW", self.temp.name), patch.object(families, "selected_model", return_value="deepseek-flash"), \
+        with patch.object(T, "RAW", self.temp.name), patch.object(T, "SCRATCH", self.temp.name), patch.object(families, "selected_model", return_value="deepseek-flash"), \
                 patch.object(T, "_call_deepseek", return_value=("lines: []", meta)):
             text, got = T.call_model("PUBLIC", "deepseek-flash", kind="render", subject="f8962")
         self.assertEqual((text, got), ("lines: []", self.META))
-        with patch.object(T, "RAW", self.temp.name), patch.object(families, "selected_model", return_value="deepseek-flash"), \
+        with patch.object(T, "RAW", self.temp.name), patch.object(T, "SCRATCH", self.temp.name), patch.object(families, "selected_model", return_value="deepseek-flash"), \
                 patch.object(T, "_call_deepseek", side_effect=RuntimeError("deepseek HTTP 500")):
             with self.assertRaisesRegex(RuntimeError, "HTTP 500"):
                 T.call_model("PUBLIC", "deepseek-flash", kind="render", subject="f8962")
@@ -2048,7 +2048,7 @@ class CostLedger(unittest.TestCase):
         self.assertTrue(failed["outcome"].startswith("error: RuntimeError"))
 
     def call(self, **kwargs):
-        with patch.object(T, "RAW", self.temp.name), patch.object(families, "selected_model", return_value="deepseek-flash"), \
+        with patch.object(T, "RAW", self.temp.name), patch.object(T, "SCRATCH", self.temp.name), patch.object(families, "selected_model", return_value="deepseek-flash"), \
                 patch.object(T, "_call_deepseek", return_value=("lines: []", json.loads(json.dumps(self.META)))):
             T.call_model("PUBLIC", "deepseek-flash", **kwargs)
 
@@ -2072,17 +2072,17 @@ class CostLedger(unittest.TestCase):
     def test_a_bad_year_or_jurisdiction_is_refused_and_the_review_still_returns(self):
         import datetime
         now = datetime.datetime.now(datetime.timezone.utc)
-        with patch.object(T, "RAW", self.temp.name):
+        with patch.object(T, "RAW", self.temp.name), patch.object(T, "SCRATCH", self.temp.name):
             for bad in ({"year": "2025"}, {"year": True}, {"jurisdiction_id": "ca"}):
                 with self.assertRaises(ValueError):
                     T.record_cost(now, 0.1, "claude-x", "claude-print", "P", "S", {}, "ok", **bad)
         self.assertFalse(self.ledger.exists())
-        with patch.object(T, "RAW", self.temp.name), contextlib.redirect_stderr(io.StringIO()):
+        with patch.object(T, "RAW", self.temp.name), patch.object(T, "SCRATCH", self.temp.name), contextlib.redirect_stderr(io.StringIO()):
             self.call(kind="render", subject="x", jurisdiction_id="ca")  # the ledger never loses a review result
         self.assertFalse(self.ledger.exists())
 
     def test_rejected_options_make_no_ledger_line(self):
-        with patch.object(T, "RAW", self.temp.name), patch.object(T, "_call_claude", side_effect=AssertionError("no network")), \
+        with patch.object(T, "RAW", self.temp.name), patch.object(T, "SCRATCH", self.temp.name), patch.object(T, "_call_claude", side_effect=AssertionError("no network")), \
                 patch.object(families, "is_callable", return_value=True):
             with self.assertRaises(ValueError):
                 T.call_model("PUBLIC", "claude-test", reasoning_effort="max")
@@ -2090,7 +2090,7 @@ class CostLedger(unittest.TestCase):
 
     def test_receipt_is_unchanged_by_the_ledger(self):
         base = str(Path(self.temp.name, "x"))
-        with patch.object(T, "RAW", self.temp.name), patch.object(families, "selected_model", return_value="deepseek-flash"), \
+        with patch.object(T, "RAW", self.temp.name), patch.object(T, "SCRATCH", self.temp.name), patch.object(families, "selected_model", return_value="deepseek-flash"), \
                 patch.object(T, "_call_deepseek", return_value=("lines: []", json.loads(json.dumps(self.META)))):
             T.review_response("PROMPT", "deepseek-flash", base, T.PROMPT_POLICY, system="SYSTEM", kind="transcription", subject="x")
         saved = json.loads(Path(base + ".meta.json").read_text())
@@ -2129,7 +2129,7 @@ class CostLedger(unittest.TestCase):
 
 def _ledger_writer(raw, n):
     import datetime
-    T.RAW = raw
+    T.RAW = T.SCRATCH = raw
     for _ in range(50):
         T.record_cost(datetime.datetime.now(datetime.timezone.utc), 0.1, "claude-x", "claude-print", "P" * 5000, "S",
                       {"usage": {}, "cost_usd": 0.01}, "ok", "transcription", f"w{n}")
@@ -2390,7 +2390,7 @@ class CarryOver(unittest.TestCase):
         self.assertIsNone(rulings.section_reply("classm", classm_log, "c.3 — 2 — L", ""))
 
     def test_ledger_names_the_reply_a_ruling_stamps(self):
-        with tempfile.TemporaryDirectory() as temp, patch.object(T, "RAW", temp), \
+        with tempfile.TemporaryDirectory() as temp, patch.object(T, "RAW", temp), patch.object(T, "SCRATCH", temp), \
                 patch.object(families, "selected_model", return_value="deepseek-flash"), \
                 patch.object(T, "_call_deepseek", return_value=("\nlines: []\n", {"usage": {}, "cost_usd": None})):
             T.call_model("PUBLIC", "deepseek-flash", kind="transcription", subject="x")
@@ -2807,7 +2807,7 @@ class LineScopedReviews(unittest.TestCase):
         self.addCleanup(self.temp.cleanup)
         for kind in ("transcription", "render"):
             Path(self.temp.name, kind).mkdir()
-        for target, value in ((rulings, "REVIEWS"), (T, "LOGS"), (R, "LOGS"), (T, "RAW")):
+        for target, value in ((rulings, "REVIEWS"), (T, "LOGS"), (R, "LOGS"), (T, "RAW"), (T, "SCRATCH")):
             p = patch.object(target, value, self.temp.name if value != "LOGS" else str(Path(self.temp.name, "transcription" if target is T else "render")))
             p.start(); self.addCleanup(p.stop)
         self.doc = T.load_form(self.FORM)
@@ -3300,7 +3300,7 @@ class WordingBlindSubjects(unittest.TestCase):
         self.yaml.write_text(self.orig)
         real = T.subjects.path
         for target, value, new in ((rulings, "REVIEWS", self.temp.name), (T, "LOGS", str(Path(self.temp.name, "transcription"))),
-                                   (T, "RAW", self.temp.name),
+                                   (T, "RAW", self.temp.name), (T, "SCRATCH", self.temp.name),
                                    (T.subjects, "path", lambda kind, fid, year: str(self.yaml) if kind == "transcription" and fid == self.FORM
                                     else real(kind, fid, year))):
             p = patch.object(target, value, new)

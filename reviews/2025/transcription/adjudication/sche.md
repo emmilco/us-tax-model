@@ -6,7 +6,7 @@ Adjudication of the review logs of sche (new form of the coverage expansion, lan
 
 Lane xrev-new (claude-opus-5-5, judgment, tax year 2025, jurisdiction us), worktree x1-sche (uncommitted). Whole-form reviews of a new form; rulings /tmp/xrev-new/sche.tr.json, applied with rule.py; full text in the log and sidecar.
 
-Evidence: .transcription/triage/2025/sche.json (2,029 inputs per line); i1040se p. 3; forms/2025/sche.yaml.
+Evidence: reviews/raw/transcription/triage/2025/sche.json (2,029 inputs per line); i1040se p. 3; forms/2025/sche.yaml.
 
 | family | kind | line | class | reason |
 | --- | --- | --- | --- | --- |

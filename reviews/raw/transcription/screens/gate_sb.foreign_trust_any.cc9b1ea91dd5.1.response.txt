@@ -1,0 +1,12 @@
+```yaml
+verdict: "COVERS"
+findings:
+  - kind: "WIDE"
+    situation: "A filer whose only connection is an account, investment or company in Puerto Rico, Guam or another U.S. territory, with no trust, meets the computed condition through the second helper."
+    irs_text: "i1040sb p. 3, Line 8: \"If you received a distribution from a foreign trust... If you were the grantor of, or transferor to, a foreign trust that existed during 2025, you may have to file Form 3520.\""
+    why: "Neither gated trust line applies to a territory account or company that is not a trust. These filers are asked trust questions that will be answered no."
+  - kind: "WIDE"
+    situation: "A beneficiary who only 'may receive' something from a foreign trust and received nothing in 2025 meets the first helper."
+    irs_text: "i3520 p. 1, Who Must File, item 3: \"received, directly or indirectly, a distribution from a foreign trust during the current tax year\""
+    why: "A beneficiary who has received nothing and is not an owner gets no amount on line 8 and is not a trust owner. The gate still asks both questions."
+```

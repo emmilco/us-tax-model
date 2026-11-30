@@ -1,0 +1,14 @@
+```yaml
+verdict: "WRONG_FIGURE"
+findings:
+  - kind: "WRONG_FIGURE"
+    situation: "A filer who contributed to a governmental unemployment compensation program and does not itemize truthfully enters the full box 1 total, and line 7 is figured with no reduction for those contributions."
+    source_text: "i1040gi p. 89, line 7: 'If you made contributions to a governmental unemployment compensation program and you aren't itemizing deductions, reduce the amount you report on line 7 by those contributions. If you are itemizing deductions, see the instructions on Form 1099-G.'"
+    why: "The question asks for the gross amount paid ('the total of box 1 of your Forms 1099-G'). Line 7 needs that amount after the contribution reduction. s1.line7_figured subtracts only the overpayment repaid, so the contribution adjustment is never applied, and the help does not refuse this case."
+    bound: ""
+  - kind: "UNCLEAR"
+    situation: "On a joint return where both spouses received unemployment compensation, a filer may enter only the amount on the Forms 1099-G issued in their own name."
+    source_text: "Question: 'Unemployment compensation paid to you in 2025: the total of box 1 of your Forms 1099-G'; i1040gi p. 89: 'the total unemployment compensation paid to you in 2025. Report this amount on line 7.'"
+    why: "Line 7 on a joint return needs both spouses' unemployment compensation. A filer can read 'paid to you' and 'your Forms 1099-G' as covering only themselves, and the help refuses only married filing separately, not this case."
+    bound: ""
+```

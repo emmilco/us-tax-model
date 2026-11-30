@@ -1,0 +1,346 @@
+```yaml
+lines:
+  - id: retirement.smw_shown
+    printed: "(helper)"
+    label: "You must use the Simplified Method: a pension or annuity from a qualified plan, qualified annuity or tax-sheltered annuity, with an annuity starting date after November 18, 1996, and on that date you were under age 75 or had fewer than 5 years of guaranteed payments"
+    type: Bool
+    expr:
+      op: test
+      all:
+        - {op: test, eq: [retirement.account, {const: "plan"}]}
+        - {op: test, eq: [retirement.annuity, {const: true}]}
+  - id: retirement.h_zero
+    printed: "(helper)"
+    label: "Zero"
+    type: NonNegDollars
+    expr: {op: param, ref: ss.zero}
+  - id: retirement.smw1
+    printed: "(SMW 1)"
+    label: "Enter the total pension or annuity payments from Form 1099-R, box 1. Also, enter this amount on Form 1040 or 1040-SR, line 5a"
+    type: NonNegDollars
+    expr: {op: copy, from: retirement.box1}
+    shown_when: retirement.smw_shown
+  - id: retirement.smw2
+    printed: "(SMW 2)"
+    label: "Enter your cost in the plan at the annuity starting date"
+    type: NonNegDollars
+    expr: {op: copy, from: retirement.cost}
+    shown_when: retirement.smw_shown
+    note: "Before you begin says to include any death benefit exclusion (up to $5,000) on line 2 for a beneficiary of an employee who died before August 21, 1996. No amount input exists for it, so that case (retirement.death_exclusion) is refused where the worksheet result is used (retirement.h_plan_annuity), not here, because this line is computed for every entry."
+  - id: retirement.h_t1_360
+    printed: "(helper)"
+    label: "Line 2 divided by 360 (Table 1, age 55 or under, annuity starting date after November 18, 1996)"
+    type: NonNegDollars
+    expr: {op: multiply_rate, amount: retirement.smw2, rate: {param: smw.table1_360}}
+  - id: retirement.h_t1_310
+    printed: "(helper)"
+    label: "Line 2 divided by 310 (Table 1, age 56-60)"
+    type: NonNegDollars
+    expr: {op: multiply_rate, amount: retirement.smw2, rate: {param: smw.table1_310}}
+  - id: retirement.h_t1_260
+    printed: "(helper)"
+    label: "Line 2 divided by 260 (Table 1, age 61-65)"
+    type: NonNegDollars
+    expr: {op: multiply_rate, amount: retirement.smw2, rate: {param: smw.table1_260}}
+  - id: retirement.h_t1_210
+    printed: "(helper)"
+    label: "Line 2 divided by 210 (Table 1, age 66-70)"
+    type: NonNegDollars
+    expr: {op: multiply_rate, amount: retirement.smw2, rate: {param: smw.table1_210}}
+  - id: retirement.h_t1_160
+    printed: "(helper)"
+    label: "Line 2 divided by 160 (Table 1, age 71 or older)"
+    type: NonNegDollars
+    expr: {op: multiply_rate, amount: retirement.smw2, rate: {param: smw.table1_160}}
+  - id: retirement.h_t2_410
+    printed: "(helper)"
+    label: "Line 2 divided by 410 (Table 2, combined ages 110 or under)"
+    type: NonNegDollars
+    expr: {op: multiply_rate, amount: retirement.smw2, rate: {param: smw.table2_410}}
+  - id: retirement.h_t2_360
+    printed: "(helper)"
+    label: "Line 2 divided by 360 (Table 2, combined ages 111-120)"
+    type: NonNegDollars
+    expr: {op: multiply_rate, amount: retirement.smw2, rate: {param: smw.table2_360}}
+  - id: retirement.h_t2_310
+    printed: "(helper)"
+    label: "Line 2 divided by 310 (Table 2, combined ages 121-130)"
+    type: NonNegDollars
+    expr: {op: multiply_rate, amount: retirement.smw2, rate: {param: smw.table2_310}}
+  - id: retirement.h_t2_260
+    printed: "(helper)"
+    label: "Line 2 divided by 260 (Table 2, combined ages 131-140)"
+    type: NonNegDollars
+    expr: {op: multiply_rate, amount: retirement.smw2, rate: {param: smw.table2_260}}
+  - id: retirement.h_t2_210
+    printed: "(helper)"
+    label: "Line 2 divided by 210 (Table 2, combined ages 141 or older)"
+    type: NonNegDollars
+    expr: {op: multiply_rate, amount: retirement.smw2, rate: {param: smw.table2_210}}
+  - id: retirement.h_line4_figured
+    printed: "(helper)"
+    label: "Line 3: Enter the appropriate number from Table 1 below. But if your annuity starting date was after 1997 and the payments are for your life and that of your beneficiary, enter the appropriate number from Table 2 below. Line 4: Divide line 2 by the number on line 3"
+    type: NonNegDollars
+    expr:
+      op: choose
+      alternatives:
+        - guard: {op: test, all: [{op: test, eq: [retirement.joint_life, {const: false}]}, {op: test, le: [retirement.age, {const: 55, type: Count}]}]}
+          then: retirement.h_t1_360
+        - guard: {op: test, all: [{op: test, eq: [retirement.joint_life, {const: false}]}, {op: test, ge: [retirement.age, {const: 56, type: Count}]}, {op: test, le: [retirement.age, {const: 60, type: Count}]}]}
+          then: retirement.h_t1_310
+        - guard: {op: test, all: [{op: test, eq: [retirement.joint_life, {const: false}]}, {op: test, ge: [retirement.age, {const: 61, type: Count}]}, {op: test, le: [retirement.age, {const: 65, type: Count}]}]}
+          then: retirement.h_t1_260
+        - guard: {op: test, all: [{op: test, eq: [retirement.joint_life, {const: false}]}, {op: test, ge: [retirement.age, {const: 66, type: Count}]}, {op: test, le: [retirement.age, {const: 70, type: Count}]}]}
+          then: retirement.h_t1_210
+        - guard: {op: test, all: [{op: test, eq: [retirement.joint_life, {const: false}]}, {op: test, ge: [retirement.age, {const: 71, type: Count}]}]}
+          then: retirement.h_t1_160
+        - guard: {op: test, all: [{op: test, eq: [retirement.joint_life, {const: true}]}, {op: test, le: [retirement.combined_age, {const: 110, type: Count}]}]}
+          then: retirement.h_t2_410
+        - guard: {op: test, all: [{op: test, eq: [retirement.joint_life, {const: true}]}, {op: test, ge: [retirement.combined_age, {const: 111, type: Count}]}, {op: test, le: [retirement.combined_age, {const: 120, type: Count}]}]}
+          then: retirement.h_t2_360
+        - guard: {op: test, all: [{op: test, eq: [retirement.joint_life, {const: true}]}, {op: test, ge: [retirement.combined_age, {const: 121, type: Count}]}, {op: test, le: [retirement.combined_age, {const: 130, type: Count}]}]}
+          then: retirement.h_t2_310
+        - guard: {op: test, all: [{op: test, eq: [retirement.joint_life, {const: true}]}, {op: test, ge: [retirement.combined_age, {const: 131, type: Count}]}, {op: test, le: [retirement.combined_age, {const: 140, type: Count}]}]}
+          then: retirement.h_t2_260
+        - guard: {op: test, all: [{op: test, eq: [retirement.joint_life, {const: true}]}, {op: test, ge: [retirement.combined_age, {const: 141, type: Count}]}]}
+          then: retirement.h_t2_210
+    note: "Only the 'after November 18, 1996' column of Table 1 is encoded; an annuity starting date before November 19, 1996 (retirement.started_before_simplified_method_date) is refused where the worksheet result is used. Line 3 (a divisor) is folded into the division as the year parameters 1/N; the quotient is rounded half-up to the cent."
+  - id: retirement.smw4
+    printed: "(SMW 4)"
+    label: "Divide line 2 by the number on line 3 (if you completed this worksheet last year, skip line 3 and enter the amount from line 4 of last year's worksheet, even if the amount of your pension or annuity has changed)"
+    type: NonNegDollars
+    expr:
+      op: choose
+      alternatives:
+        - guard: {op: test, eq: [retirement.used_last_year, {const: true}]}
+          then: retirement.last_line4
+        - guard: {op: test, eq: [retirement.used_last_year, {const: false}]}
+          then: retirement.h_line4_figured
+    shown_when: retirement.smw_shown
+  - id: retirement.smw5
+    printed: "(SMW 5)"
+    label: "Multiply line 4 by the number of months for which this year's payments were made"
+    type: NonNegDollars
+    expr: {op: multiply_count, amount: retirement.smw4, count: retirement.months}
+    shown_when: retirement.smw_shown
+    note: "The instruction to skip lines 6 and 7 for an annuity starting date before 1987 cannot arise in scope: starting dates before November 19, 1996 are refused."
+  - id: retirement.smw6
+    printed: "(SMW 6)"
+    label: "Enter the amount, if any, recovered tax free in years after 1986. If you completed this worksheet last year, enter the amount from line 10 of last year's worksheet"
+    type: NonNegDollars
+    expr: {op: copy, from: retirement.recovered}
+    shown_when: retirement.smw_shown
+  - id: retirement.smw7
+    printed: "(SMW 7)"
+    label: "Subtract line 6 from line 2"
+    type: Dollars
+    expr: {op: subtract, from: retirement.smw2, take: retirement.smw6}
+    shown_when: retirement.smw_shown
+  - id: retirement.smw8
+    printed: "(SMW 8)"
+    label: "Enter the smaller of line 5 or line 7"
+    type: Dollars
+    expr: {op: smaller_of, of: [retirement.smw5, retirement.smw7]}
+    shown_when: retirement.smw_shown
+  - id: retirement.smw9
+    printed: "(SMW 9)"
+    label: "Taxable amount. Subtract line 8 from line 1. Enter the result, but not less than zero. Also, enter this amount on Form 1040 or 1040-SR, line 5b"
+    type: NonNegDollars
+    expr: {op: subtract_floor0, from: retirement.smw1, take: retirement.smw8}
+    shown_when: retirement.smw_shown
+  - id: retirement.smw10
+    printed: "(SMW 10)"
+    label: "Was your annuity starting date before 1987? No. Add lines 6 and 8. This is the amount you have recovered tax free through 2025"
+    type: Dollars
+    expr: {op: sum, of: [retirement.smw6, retirement.smw8]}
+    shown_when: retirement.smw_shown
+    note: "The 'Yes. STOP' branch (starting date before 1987) cannot arise in scope; starting dates before November 19, 1996 are refused."
+  - id: retirement.smw11
+    printed: "(SMW 11)"
+    label: "Balance of cost to be recovered. Subtract line 10 from line 2"
+    type: Dollars
+    expr: {op: subtract, from: retirement.smw2, take: retirement.smw10}
+    shown_when: retirement.smw_shown
+  - id: retirement.h_averaging
+    printed: "(helper)"
+    label: "Lump-sum distribution and the participant was born before January 2, 1936 (Form 4972 options)"
+    type: Bool
+    expr:
+      op: test
+      all:
+        - {op: test, eq: [retirement.born_before_averaging_date, {const: true}]}
+        - {op: test, eq: [retirement.lump_sum, {const: true}]}
+  - id: retirement.h_ira_taxable
+    printed: "(helper)"
+    label: "Traditional IRA: the part not rolled over (Exception 1: if the total distribution wasn't rolled over, enter the part not rolled over on line 4b)"
+    type: NonNegDollars
+    expr: {op: subtract_floor0, from: retirement.box1, take: retirement.rollover}
+    refuses: [retirement.ira_basis, retirement.roth_moved, retirement.ira_returned, retirement.charity_hsa, retirement.disaster, retirement.levy_returned]
+    note: "Exception 2 (basis, conversion, returned contributions) needs Form 8606; Exceptions 3 and 4 (QCD, HFD) have no amount input; both are refused."
+  - id: retirement.h_roth_unqualified
+    printed: "(helper)"
+    label: "Roth IRA distribution other than code Q (figure on Form 8606)"
+    type: Bool
+    expr: {op: test, ne: [retirement.code, {const: "qualified_roth_Q"}]}
+  - id: retirement.h_roth_taxable
+    printed: "(helper)"
+    label: "Roth IRA: if distribution code Q is shown in box 7, enter -0- on line 4b"
+    type: NonNegDollars
+    expr: {op: copy, from: retirement.h_zero}
+    refuses: [retirement.h_roth_unqualified]
+  - id: retirement.h_plan_less_box5
+    printed: "(helper)"
+    label: "Box 1 minus contributions (usually shown in box 5) that were taxable to you when made"
+    type: NonNegDollars
+    expr: {op: subtract_floor0, from: retirement.box1, take: retirement.box5}
+  - id: retirement.h_plan_nonannuity
+    printed: "(helper)"
+    label: "From that result, subtract the amount of the rollover. Enter the remaining amount on line 5b"
+    type: NonNegDollars
+    expr: {op: subtract_floor0, from: retirement.h_plan_less_box5, take: retirement.rollover}
+    refuses: [retirement.rollover_property, retirement.rollover_qdro, retirement.roth_moved, retirement.box6, retirement.loan_offset, retirement.levy_returned, retirement.disaster, retirement.pso_exclusion, retirement.dis_terror, retirement.dis_military, retirement.h_averaging]
+    note: "The pages give box 1 minus box 5 minus the rollover for rollovers; for a distribution that is not under the Simplified Method and has no rollover the same formula (rollover zero) is used, reading box 5 as the tax-free part. This was open; chosen."
+  - id: retirement.h_plan_annuity
+    printed: "(helper)"
+    label: "Pension or annuity under the Simplified Method: Simplified Method Worksheet line 9"
+    type: NonNegDollars
+    expr: {op: copy, from: retirement.smw9}
+    refuses: [retirement.started_before_simplified_method_date, retirement.general_rule, retirement.csrs_alt, retirement.death_exclusion, retirement.ben_before_retire, retirement.ben_shared, retirement.ben_guaranteed, retirement.lump_at_start, retirement.pso_exclusion, retirement.dis_terror, retirement.dis_military, retirement.disaster]
+  - id: retirement.h_plan_taxable
+    printed: "(helper)"
+    label: "Pension or annuity: taxable amount"
+    type: NonNegDollars
+    expr:
+      op: choose
+      alternatives:
+        - guard: {op: test, eq: [retirement.annuity, {const: true}]}
+          then: retirement.h_plan_annuity
+        - guard: {op: test, eq: [retirement.annuity, {const: false}]}
+          then: retirement.h_plan_nonannuity
+  - id: retirement.h_taxable
+    printed: "(helper)"
+    label: "Taxable amount of this distribution"
+    type: NonNegDollars
+    expr:
+      op: choose
+      alternatives:
+        - guard: {op: test, eq: [retirement.account, {const: "traditional_ira"}]}
+          then: retirement.h_ira_taxable
+        - guard: {op: test, eq: [retirement.account, {const: "roth_ira"}]}
+          then: retirement.h_roth_taxable
+        - guard: {op: test, eq: [retirement.account, {const: "plan"}]}
+          then: retirement.h_plan_taxable
+  - id: retirement.h_on_line1
+    printed: "(helper)"
+    label: "Early distribution (Form 5329, line 1): received before age 59 1/2, or coded 1 or S as early"
+    type: Bool
+    expr:
+      op: test
+      any:
+        - {op: test, eq: [retirement.under59, {const: true}]}
+        - {op: test, eq: [retirement.code, {const: "early_1"}]}
+        - {op: test, eq: [retirement.code, {const: "simple_S"}]}
+    note: "A distribution coded 1 or S when you were 59 1/2 or older is counted so that exception 12 can exclude it on line 2."
+  - id: retirement.h_l2_applies
+    printed: "(helper)"
+    label: "An exception to the additional tax applies to this early distribution"
+    type: Bool
+    expr:
+      op: test
+      all:
+        - {op: test, eq: [retirement.h_on_line1, {const: true}]}
+        - {op: test, ne: [retirement.exception, {const: "none"}]}
+  - id: retirement.h_l2_figured
+    printed: "(helper)"
+    label: "Enter on line 2 the amount that you can exclude: the amount the exception covers, but not more than the early distribution includible in income"
+    type: NonNegDollars
+    expr: {op: smaller_of, of: [retirement.exc_amount, retirement.h_taxable]}
+    refuses: [retirement.early_screen]
+  - id: retirement.l2
+    printed: "(helper)"
+    label: "Form 5329, line 2: amount of this distribution excluded from the additional tax on early distributions"
+    type: NonNegDollars
+    expr:
+      op: choose
+      alternatives:
+        - guard: {op: test, eq: [retirement.h_l2_applies, {const: true}]}
+          then: retirement.h_l2_figured
+        - guard: {op: test, eq: [retirement.h_l2_applies, {const: false}]}
+          then: retirement.h_zero
+    note: "Read as this distribution's contribution to Form 5329 line 2 before the per-person dollar limits (05, 09, 19, 22, 23), which the person lines apply; the line-1 base is the distribution's taxable amount. The interface name does not fix this reading."
+  - id: retirement.l2_e05
+    printed: "(helper)"
+    label: "Line 2 amount of this distribution under exception 05 (medical expenses)"
+    type: NonNegDollars
+    expr:
+      op: choose
+      alternatives:
+        - guard: {op: test, eq: [retirement.exception, {const: "e05"}]}
+          then: retirement.l2
+        - guard: {op: test, ne: [retirement.exception, {const: "e05"}]}
+          then: retirement.h_zero
+  - id: retirement.l2_e09
+    printed: "(helper)"
+    label: "Line 2 amount of this distribution under exception 09 (first home, up to $10,000)"
+    type: NonNegDollars
+    expr:
+      op: choose
+      alternatives:
+        - guard: {op: test, eq: [retirement.exception, {const: "e09"}]}
+          then: retirement.l2
+        - guard: {op: test, ne: [retirement.exception, {const: "e09"}]}
+          then: retirement.h_zero
+  - id: retirement.l2_e19
+    printed: "(helper)"
+    label: "Line 2 amount of this distribution under exception 19 (birth or adoption, up to $5,000)"
+    type: NonNegDollars
+    expr:
+      op: choose
+      alternatives:
+        - guard: {op: test, eq: [retirement.exception, {const: "e19"}]}
+          then: retirement.l2
+        - guard: {op: test, ne: [retirement.exception, {const: "e19"}]}
+          then: retirement.h_zero
+  - id: retirement.l2_e22
+    printed: "(helper)"
+    label: "Line 2 amount of this distribution under exception 22 (domestic abuse)"
+    type: NonNegDollars
+    expr:
+      op: choose
+      alternatives:
+        - guard: {op: test, eq: [retirement.exception, {const: "e22"}]}
+          then: retirement.l2
+        - guard: {op: test, ne: [retirement.exception, {const: "e22"}]}
+          then: retirement.h_zero
+  - id: retirement.is_e23
+    printed: "(helper)"
+    label: "This early distribution is an emergency personal expense distribution (exception 23)"
+    type: Bool
+    expr:
+      op: test
+      all:
+        - {op: test, eq: [retirement.h_l2_applies, {const: true}]}
+        - {op: test, eq: [retirement.exception, {const: "e23"}]}
+  - id: retirement.l2_e23
+    printed: "(helper)"
+    label: "Line 2 amount of this distribution under exception 23 (emergency personal expenses)"
+    type: NonNegDollars
+    expr:
+      op: choose
+      alternatives:
+        - guard: {op: test, eq: [retirement.exception, {const: "e23"}]}
+          then: retirement.l2
+        - guard: {op: test, ne: [retirement.exception, {const: "e23"}]}
+          then: retirement.h_zero
+  - id: retirement.l2_s
+    printed: "(helper)"
+    label: "Line 2 amount of this distribution when it is a SIMPLE IRA distribution in the first 2 years (code S, 25% rate)"
+    type: NonNegDollars
+    expr:
+      op: choose
+      alternatives:
+        - guard: {op: test, eq: [retirement.code, {const: "simple_S"}]}
+          then: retirement.l2
+        - guard: {op: test, ne: [retirement.code, {const: "simple_S"}]}
+          then: retirement.h_zero
+```

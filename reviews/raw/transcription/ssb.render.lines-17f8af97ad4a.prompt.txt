@@ -1,0 +1,215 @@
+You are checking whether a program's plain-English restatement of each printed line of an IRS form
+or worksheet says what the IRS text says. Work ONLY from the IRS text provided below. Do not rely on
+memory of the tax law or of any software; if the text does not say it, it is not evidence.
+
+# The form
+
+Form id: ssb
+Title: Social Security Benefits Worksheet—Lines 6a and 6b
+Tax year: 2025
+
+# Restated lines
+
+Each line as the program restates it, with its value type and any refusal rule (a case the program
+declines to compute, naming the form the filer must use instead). Amounts are dollars; a "line N" is
+a line of this form unless another form's id precedes it. A value in quotes after the word helper is
+one of the program's intermediate values; helpers are not printed on the IRS form. Where a line to
+judge is itself a helper (keyed h1, h2, ...), its label states what the program means it to be and
+the restatement is how it is computed; judge both against the text. Other helpers are defined in
+the glossary. "Input" means the filer supplies the amount from the named record.
+
+This is a line-scoped review: only the lines listed here are judged in it; the form's other lines are judged separately.
+
+- printed "1" (NonNegDollars): Enter the amount from helper "Net benefits, asked only of a filer who got social security or railroad retirement benefits (none otherwise)".
+- printed "2" (NonNegDollars): Multiply line 1 by 1/2 (ssb.half).
+    refusal: when ssb.lump_sum is true, cannot complete Lump-Sum Election (Pub. 915). The lump-sum election method is outside this tool.
+    refusal: when ssb.terror_disability is true, cannot complete Pub. 3920 (disability payments for injuries from a terrorist attack). Excluding disability payments for injuries from a terrorist attack is outside this tool.
+
+# Glossary of helper values and gates
+
+A gate named in a refusal ("when X is true") is listed by its id with its label and restatement.
+Within a glossary entry, an unqualified line name belongs to the form named on that entry.
+
+- ssb.benefits_if_any "Net benefits, asked only of a filer who got social security or railroad retirement benefits (none otherwise)" (NonNegDollars): Choose — [helper "In 2025, did you (or, on a joint return, your spouse) get social security benefits, or railroad retirement benefits treated as social security, or pay any of them back? Form SSA-1099 or Form RRB-1099 reports them." = true → helper "Net benefits: total of box 5 of all your Forms SSA-1099 and RRB-1099"] [helper "In 2025, did you (or, on a joint return, your spouse) get social security benefits, or railroad retirement benefits treated as social security, or pay any of them back? Form SSA-1099 or Form RRB-1099 reports them." = false → helper "No amount"]
+- ssb.lump_sum "The lump-sum election method is chosen for a benefit payment that was for an earlier year (asked only when the benefits include such a payment; false otherwise)" (Bool): Choose — [helper "Did the 2025 benefits paid to you (or, on a joint return, your spouse) include a payment for an earlier year? The Form SSA-1099 says so in its description of the amount in box 3." = true → helper "Do you want to figure the tax on that earlier year's payment with the lump-sum election method?"] [helper "Did the 2025 benefits paid to you (or, on a joint return, your spouse) include a payment for an earlier year? The Form SSA-1099 says so in its description of the amount in box 3." = false → helper "Year parameter s3.no (false)"]
+- ssb.terror_disability "Are any of the social security or railroad retirement benefits on your (or, on a joint return, your spouse's) Forms SSA-1099 or RRB-1099 disability payments for injuries incurred as a direct result of a terrorist attack directed against the United States or its allies (for the September 11 attacks, any injury eligible for coverage by the September 11 Victim Compensation Fund, whether or not you made a claim)?" (Bool): Input — Are any of the social security or railroad retirement benefits on your (or, on a joint return, your spouse's) Forms SSA-1099 or RRB-1099 disability payments for injuries incurred as a direct result of a terrorist attack directed against the United States or its allies (for the September 11 attacks, any injury eligible for coverage by the September 11 Victim Compensation Fund, whether or not you made a claim)?
+- ssb.any "In 2025, did you (or, on a joint return, your spouse) get social security benefits, or railroad retirement benefits treated as social security, or pay any of them back? Form SSA-1099 or Form RRB-1099 reports them." (Bool): Input — In 2025, did you (or, on a joint return, your spouse) get social security benefits, or railroad retirement benefits treated as social security, or pay any of them back? Form SSA-1099 or Form RRB-1099 reports them.
+- ssb.benefits "Net benefits: total of box 5 of all your Forms SSA-1099 and RRB-1099" (NonNegDollars): Input — Total of box 5 (net benefits) of all your (or, on a joint return, your spouse's) Forms SSA-1099 and RRB-1099 for 2025, plus any social security benefits paid to you (or your spouse) by Canada or Germany, in U.S. dollars, and without benefits that belong to your child
+    refusal: when ssb.pub915 is true, cannot complete Pub. 915 or Pub. 590-A worksheet. The Social Security Benefits Worksheet in the Form 1040 instructions does not apply; use the worksheet in the publication.
+- ssb.zero "No amount" (NonNegDollars): Enter $0 (sales.zero).
+- ssb.prior_year_pay "Did the 2025 benefits paid to you (or, on a joint return, your spouse) include a payment for an earlier year? The Form SSA-1099 says so in its description of the amount in box 3." (Bool): Input — Did the 2025 benefits paid to you (or, on a joint return, your spouse) include a payment for an earlier year? The Form SSA-1099 says so in its description of the amount in box 3.
+- ssb.lump_elect "Do you want to figure the tax on that earlier year's payment with the lump-sum election method?" (Bool): Input — Do you want to figure the tax on that earlier year's payment with the lump-sum election method?
+- ssb.no "Year parameter s3.no (false)" (Bool): Enter false (s3.no).
+- ssb.pub915 "A situation in which the Social Security Benefits Worksheet of the Form 1040 instructions does not apply: a traditional IRA contribution for 2025 by a person covered by a retirement plan, or repayments (box 4) that are more than the benefits (box 3). The excluded income of Forms 2555 and 4563 and of Puerto Rico, the savings bond interest of Form 8815 and employer adoption benefits are asked about at their own questions." (Bool): (helper "Did you (or, on a joint return, your spouse) put money into a traditional IRA for 2025 while covered by a retirement plan at work or through self-employment?" = true or helper "Added up over all your (or, on a joint return, your spouse's) Forms SSA-1099 and RRB-1099, is the total in box 4 (benefits repaid) more than the total in box 3 (benefits paid)?" = true)
+- ssb.ira_covered "Did you (or, on a joint return, your spouse) put money into a traditional IRA for 2025 while covered by a retirement plan at work or through self-employment?" (Bool): Input — Did you (or, on a joint return, your spouse) put money into a traditional IRA for 2025 while covered by a retirement plan at work or through self-employment?
+- ssb.repaid_more "Added up over all your (or, on a joint return, your spouse's) Forms SSA-1099 and RRB-1099, is the total in box 4 (benefits repaid) more than the total in box 3 (benefits paid)?" (Bool): Input — Added up over all your (or, on a joint return, your spouse's) Forms SSA-1099 and RRB-1099, is the total in box 4 (benefits repaid) more than the total in box 3 (benefits paid)?
+
+# What to decide
+
+For each printed line, compare the restatement with what the IRS text says for that line: the line's
+own words on the form or worksheet, and any instruction text for it in the pages given. Decide:
+
+- MATCH: the restatement computes what the IRS line says, allowing for wording. A refusal or a
+  helper may narrow a line to the cases the program supports; that is still a MATCH when the
+  restatement is right within those cases and the refusal names what is excluded.
+- MISMATCH: the restatement computes something different from the IRS line: a different operand,
+  direction, rate, threshold, condition, rounding or omission that would change the value. Quote
+  the IRS words that differ.
+- UNCLEAR: the restatement cannot be judged from the IRS text given. Say what is missing.
+
+Judge every line listed above, in order, exactly once, keyed exactly as shown in quotes after
+"printed" (a printed number, or a marker qualified by a line id when rows share it) or by its helper name.
+
+# Output
+
+Return ONLY a YAML document of the form
+
+lines:
+  - key: "<printed number or helper name>"
+    status: MATCH | MISMATCH | UNCLEAR
+    reason: "<one or two sentences; for MISMATCH quote the IRS text that differs>"
+
+No prose before or after the YAML.
+
+# IRS text (archived snapshots; page markers show document, revision and page)
+
+===== i1040gi (2025; printed date 2026-02-25) page 31 of 126, in reading order =====
+box 1 on line 5c. See Rollovers, earlier, for more information.
+If you are making the election to exclude from your income distributions made from your eligible retirement plan to pay premiums for coverage by an accident or health plan or a long-term care contract, check box 2 on line 5c. See Insurance Premiums for Retired Public Safety Officers, earlier, for more information.
+If another publication or instruction tells you to write a word or a code next to line 5b, check box 3 on line 5c and enter that word or code on the entry space next to box 3.
+Check each box that applies to you.
+Lines 6a, 6b, 6c, and 6d
+Lines 6a and 6b Social Security Benefits
+You should receive a Form SSA-1099 showing in box 3 the total social security benefits paid to you. Box 4 will show the amount of any benefits you repaid in 2025. If you received railroad retirement benefits treated as social security, you should receive a Form RRB-1099.
+Use the Social Security Benefits Worksheet in these instructions to see if any of your benefits are taxable. Exception. Do not use the Social Security Benefits Worksheet in these instructions if any of the following applies. • You made contributions to a traditional IRA for 2025 and you or your spouse were covered by a retirement plan at work or through self-employment. Instead, use the worksheets in Pub. 590-A to see if any of your social security benefits are taxable and to figure your IRA deduction. • You repaid any benefits in 2025 and your total repayments (box 4) were more than your total benefits for 2025 (box 3). None of your benefits are taxable for 2025. Also, if your total repayments in 2025 exceed your total benefits received in 2025 by more than $3,000, you may be able to take an itemized deduction or a credit for part of the excess repayments if they were for benefits you included in income in an earlier year. For more details, see Pub. 915.
+• You file Form 2555, 4563, or 8815, or you exclude employer-provided adoption benefits or income from sources within Puerto Rico. Instead, use the worksheet in Pub. 915.
+Social security information.
+Social security beneficiaries
+TIP
+can now get a variety of information from the SSA website with a my Social Security account, including getting a replacement Form SSA-1099 if needed. For more information and to set up an account, go to SSA.gov/ myaccount.
+Disability payments. Don’t include in your income any disability payments (including Social Security Disability Insurance (SSDI) payments) you receive for injuries incurred as a direct result of a terrorist attack directed against the United States (or its allies), whether outside or within the United States. In the case of the September 11 attacks, injuries eligible for coverage by the September 11 Victim Compensation Fund are treated as incurred as a direct result of the attack. If these payments are incorrectly reported as taxable on Form SSA-1099, don’t include the nontaxable portion of income on your tax return. You may receive a notice from the IRS regarding the omitted payments. Follow the instructions in the notice to explain that the excluded payments aren’t taxable. For more information about these payments, see Pub. 3920.
+Example. You were a firefighter who was disabled as a direct result of the September 11 terrorist attack on the World Trade Center. You began receiving SSDI benefits at age 54. Your full retirement age for social security retirement benefits is age 66. Your birthday is April 25. In the year you turned age 66, you received $1,500 per month in benefits from the SSA (for a total of $18,000 for the year). Because you became eligible for a full retirement benefit in May, the month after you turned age 66, you can exclude only 4 months (January through April) of your annual benefit from income ($6,000). You must report the remaining $12,000 on line 6a. You must also complete the Social Security Benefits Worksheet to find out if any part of the $12,000 is taxable.
+Form RRB-1099. If you need a
+replacement Form RRB-1099,
+TIP
+call the Railroad Retirement Board at 877-772-5772 or go to www.rrb.gov.
+Accrued leave payment. If you retire on disability, any lump-sum payment you receive for accrued annual leave is a salary payment. The payment is not a disability payment. Include it in your income in the tax year you receive it.
+Line 6c
+Check the box on line 6c if you elect to use the lump-sum election method for your benefits. If any of your benefits are taxable for 2025 and they include a lump-sum benefit payment that was for an earlier year, you may be able to reduce the taxable amount with the lump-sum election. See Lump-Sum Election in Pub. 915 for details.
+Line 6d
+If you are married filing separately and you lived apart from your spouse for all of 2025, check the box on line 6d. If you don’t check the box on line 6d, you may get a math error notice from the IRS.
+Line 7a
+Capital Gain or (Loss)
+If you sold a capital asset, such as a stock, bond, or digital asset, you must complete and attach Form 8949 and Schedule D. Exception 1. You don’t have to file Form 8949 or Schedule D if you aren’t deferring any capital gain by investing in a qualified opportunity fund and both of the following apply. 1. You have no capital losses, and your only capital gains are capital gain distributions from Form(s) 1099-DIV, box 2a (or substitute statements); and 2. None of the Form(s) 1099-DIV (or substitute statements) have an amount in box 2b (unrecaptured section 1250 gain), box 2c (section 1202 gain), or box 2d (collectibles (28%) gain).
+Exception 2. You must file Schedule D but generally don’t have to file Form 8949 if Exception 1 doesn’t apply, you aren’t deferring any capital gain by investing in a qualified opportunity fund or terminating deferral from an
+31
+Need more information or forms? Visit IRS.gov.
+
+
+===== i1040gi (2025; printed date 2026-02-25) page 32 of 126, as laid out =====
+Social Security Benefits Worksheet—Lines 6a and 6b                                                                                                Keep for Your Records
+ Before you begin:                    If the instructions for Schedule 1, line 24z, have you enter a write-in adjustment on line 24z, figure that
+                                      write-in before completing this worksheet (see the instructions for Schedule 1, line 24z).
+                                      If you are married filing separately and you lived apart from your spouse for all of 2025, check the box
+                                      on line 6d.
+                                      Be sure you have read the Exception in the line 6a and 6b instructions to see if you can use this
+                                      worksheet instead of a publication to find out if any of your benefits are taxable.
+
+
+ 1.    Enter the total amount from box 5 of all your Forms SSA-1099 and
+       RRB-1099. Also enter this amount on Form 1040 or 1040-SR,
+       line 6a . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 1.
+ 2.    Multiply line 1 by 50% (0.50) . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .         2.
+ 3.    Combine the amounts from Form 1040 or 1040-SR, lines 1z, 2b, 3b, 4b, 5b, 7a, and 8 . . . . . . . . .                                                  3.
+ 4.    Enter the amount, if any, from Form 1040 or 1040-SR, line 2a . . . . . . . . . . . . . . . . . . . . . . . . . . . . .                                4.
+ 5.    Combine lines 2, 3, and 4 . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .     5.
+ 6.    Enter the total of the amounts from Schedule 1, lines 11 through 20, and 23 and 25 . . . . . . . . . . .                                              6.
+ 7.    Is the amount on line 6 less than the amount on line 5?
+            No.              None of your social security benefits are taxable. Enter -0- on Form 1040 or
+                 STOP
+                             1040-SR, line 6b.
+             Yes. Subtract line 6 from line 5 . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .          7.
+
+ 8.    If you are:
+           • Married filing jointly, enter $32,000
+           • Single, head of household, qualifying surviving spouse, or
+           married filing separately and you lived apart from your spouse for
+           all of 2025, enter $25,000                                                                                ...............                         8.
+           • Married   filing separately and you  lived    with    your     spouse       at  any    time
+           in 2025, skip lines 8 through 15; multiply line 7 by 85% (0.85) and
+           enter the result on line 16. Then, go to line 17
+ 9.    Is the amount on line 8 less than the amount on line 7?
+            No.           None of your social security benefits are taxable. Enter -0- on Form 1040 or
+                  STOP
+                          1040-SR, line 6b. If you are married filing separately and you lived apart from
+                          your spouse for all of 2025, be sure you checked the box on line 6d.
+            Yes. Subtract line 8 from line 7 . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .           9.
+
+10.    Enter $12,000 if married filing jointly; $9,000 if single, head of household, qualifying surviving
+       spouse, or married filing separately and you lived apart from your spouse for all of 2025 . . . . . . 10.
+11.    Subtract line 10 from line 9. If zero or less, enter -0- . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 11.
+12.    Enter the smaller of line 9 or line 10 . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 12.
+13.    Enter one-half of line 12 . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 13.
+14.    Enter the smaller of line 2 or line 13 . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 14.
+15.    Multiply line 11 by 85% (0.85). If line 11 is zero, enter -0- . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 15.
+16.    Add lines 14 and 15 . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 16.
+17.    Multiply line 1 by 85% (0.85) . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 17.
+18.    Taxable social security benefits. Enter the smaller of line 16 or line 17. Also enter this amount
+       on Form 1040 or 1040-SR, line 6b . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 18.
+      TIP    If any of your benefits are taxable for 2025 and they include a lump-sum benefit payment that was for an earlier
+             year, you may be able to reduce the taxable amount. See Lump-Sum Election in Pub. 915 for details.
+
+
+
+
+32                                                                                                                     Need more information or forms? Visit IRS.gov.
+
+
+===== p915 (2025 (Publication 915 (2025), Catalog Number 15320P, Nov 18, 2025)) page 5 of 33, in reading order =====
+Who is taxed. Benefits are included in the taxable income (to the extent they are taxable) of the person who has the legal right to receive the benefits. For example, if you and your child receive benefits, but the check for your child is made out in your name, you must use only your part of the benefits to see whether any benefits are taxable to you. One-half of the part that belongs to your child must be added to your child’s other income to see whether any of those benefits are taxable to your child.
+Repayment of benefits. Any repayment of benefits you made during 2025 must be subtracted from the gross benefits you received in 2025. It doesn’t matter whether the repayment was for a benefit you received in 2025 or in an earlier year. If you repaid more than the gross benefits you received in 2025, see Repayments More Than Gross Benefits, later. Your gross benefits are shown in box 3 of Form SSA-1099 or RRB-1099. Your repayments are shown in box 4. The amount in box 5 shows your net benefits for 2025 (box 3 minus box 4). Use the amount in box 5 to figure whether any of your benefits are taxable.
+Example. In 2024, you received $3,000 in social security benefits, and in 2025 you received $2,700. In March 2025, the SSA notified you that you should have received only $2,500 in benefits in 2024. During 2025, you repaid $500 to the SSA. The Form SSA-1099 you received for 2025 shows $2,700 in box 3 (gross amount) and $500 in box 4 (repayment). The amount in box 5 shows your net benefits of $2,200 ($2,700 minus $500).
+Tax withholding and estimated tax. You can choose to have federal income tax withheld from your social security benefits and/or the SSEB portion of your tier 1 railroad retirement benefits. If you choose to do this, you must complete a Form W-4V. If you don’t choose to have income tax withheld, you may have to request additional withholding from other income or pay estimated tax during the year. For details, see Pub. 505 or the Instructions for Form 1040-ES.
+U.S. citizens residing abroad. U.S. citizens who are residents of the following countries are exempt from U.S. tax on their benefits.
+• Canada. • Egypt. • Germany. • Ireland. • Israel. • Italy. (You must also be a citizen of Italy for the exemp-
+tion to apply.)
+• Romania. • United Kingdom.
+The SSA won’t withhold U.S. tax from your benefits if you are a U.S. citizen. The RRB will withhold U.S. tax from your benefits unless you file Form RRB-1001, Nonresident Questionnaire,
+with the RRB to provide citizenship and residency information. If you don’t file Form RRB-1001, the RRB will consider you a nonresident alien and withhold tax from your railroad retirement benefits at a 30% rate. Contact the RRB to get this form.
+Lawful permanent residents. For U.S. income tax purposes, lawful permanent residents (green card holders) are considered resident aliens until their lawful permanent resident status under the immigration laws is either taken away or is administratively or judicially determined to have been abandoned. Social security benefits paid to a green card holder are not subject to 30% withholding. If you are a green card holder and tax was withheld in error on your social security benefits because you have a foreign address, the withholding tax is refundable by the SSA or the IRS. The SSA will refund taxes erroneously withheld if the refund can be processed during the same calendar year in which the tax was withheld. If the SSA can’t refund the taxes withheld, you must file a Form 1040 or 1040-SR with the Internal Revenue Service Center, Austin, TX 73301, to determine if you are entitled to a refund. You must also attach the following information to your Form 1040 or 1040-SR.
+• A copy of the Form SSA-1042S. • A copy of the “green card” unless you are a bona fide
+resident of American Samoa.
+• A signed declaration that includes the following state-
+ments:
+“The SSA should not have withheld federal income tax from my social security benefits because I am a U.S. lawful permanent resident and my green card has been neither revoked nor administratively or judicially determined to have been abandoned. I am filing a U.S. income tax return for the tax year as a resident alien reporting all of my worldwide income. I have not claimed benefits for the tax year under an income tax treaty as a nonresident alien.”
+Nonresident aliens. A nonresident alien is an individual who isn’t a citizen or resident of the United States. If you are a nonresident alien, the rules discussed in this publication don’t apply to you. Instead, 85% of your benefits are taxed at a 30% rate, unless exempt (or subject to a lower rate) by treaty. You will receive a Form SSA-1042S or RRB-1042S showing the amount of your benefits. These forms will also show the tax rate and the amount of tax withheld from your benefits. Under tax treaties with the following countries, residents of these countries are exempt from U.S. tax on their benefits.
+• Canada. • Egypt. • Germany. • Ireland. • Israel. • Italy. • Japan.
+Publication 915 (2025)
+5
+
+
+===== p915 (2025 (Publication 915 (2025), Catalog Number 15320P, Nov 18, 2025)) page 6 of 33, in reading order =====
+• Romania. • United Kingdom.
+Under a treaty with India, benefits paid to individuals who are both residents and nationals of India are exempt from U.S. tax if the benefits are for services performed for the United States, its subdivisions, or local government authorities. If you are a resident of Switzerland, your total benefit amount will be taxed at a 15% rate. For more information on whether you are a nonresident alien, see Pub. 519.
+Exemption from withholding. If your social security benefits are exempt from tax because you are a resident of one of the treaty countries listed, the SSA won’t withhold U.S. tax from your benefits. If your railroad retirement benefits are exempt from tax because you are a resident of one of the treaty countries listed, you can claim an exemption from withholding by filing Form RRB-1001 with the RRB. Contact the RRB to get this form.
+Canadian or German social security benefits paid to U.S. residents. Under income tax treaties with Canada and Germany, social security benefits paid by those countries to U.S. residents are treated for U.S. income tax purposes as if they were paid under the social security legislation of the United States. If you receive social security benefits from Canada or Germany, include them on line 1 of Worksheet 1.
+How To Report Your Benefits
+If part of your benefits are taxable, you must use Form 1040 or 1040-SR.
+Reporting on Form 1040 or 1040-SR. Report your net benefits (the total amount from box 5 of all your Forms SSA-1099 and RRB-1099) on line 6a and the taxable part on line 6b. If you are married filing separately and you lived apart from your spouse for all of 2025, check the box on line 6d.
+Benefits not taxable. Report your net benefits (the total amount from box 5 of all your Forms SSA-1099 and RRB-1099) on Form 1040 or 1040-SR, line 6a. Enter -0- on Form 1040 or 1040-SR, line 6b. If you are married filing separately and lived apart from your spouse the entire year, check the box on line 6d of Form 1040 or 1040-SR and see Instructions for Form 1040.
+How Much Is Taxable?
+If part of your benefits are taxable, how much is taxable depends on the total amount of your benefits and other income. Generally, the higher that total amount, the greater the taxable part of your benefits.
+Maximum taxable part. Generally, up to 50% of your benefits will be taxable. However, up to 85% of your benefits can be taxable if either of the following situations applies to you.
+• The total of one-half of your benefits and all your other
+income is more than $34,000 ($44,000 if you are married filing jointly).
+• You are married filing separately and lived with your
+spouse at any time during 2025.
+Which worksheet to use. A worksheet you can use to figure your taxable benefits is in the Instructions for Form 1040. You can use either that worksheet or Worksheet 1 in this publication, unless any of the following situations applies to you.
+1. You contributed to a traditional individual retirement arrangement (IRA) and you or your spouse is covered by a retirement plan at work. In this situation, you must use the special worksheets in Appendix B of Pub. 590-A to figure both your IRA deduction and your taxable benefits.
+2. Situation 1 doesn’t apply and you take an exclusion for interest from qualified U.S. savings bonds (Form 8815), for adoption benefits (Form 8839), for foreign earned income or housing (Form 2555), or for income earned in American Samoa (Form 4563) or Puerto Rico by bona fide residents. In this situation, you must use Worksheet 1 in this publication to figure your taxable benefits.
+3. You received a lump-sum payment for an earlier year. In this situation, also complete Worksheet 2 or 3 and Worksheet 4 in this publication. See Lump-Sum Election, later.
+Examples
+A few examples you can use as a guide to figure the taxable part of your benefits follow.
+6
+Publication 915 (2025)
+

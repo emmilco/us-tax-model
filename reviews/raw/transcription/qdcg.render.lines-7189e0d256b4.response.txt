@@ -1,0 +1,12 @@
+```yaml
+lines:
+  - key: "2"
+    status: MATCH
+    reason: "The worksheet says 'Enter the amount from Form 1040 or 1040-SR, line 3a'. The zero-when-no-ordinary-dividends gate does not change the value, because qualified dividends 'are also included in the ordinary dividend total', and a refusal already handles qualified dividends that exceed ordinary dividends."
+  - key: "3"
+    status: MATCH
+    reason: "For Yes, the restatement takes the smaller of Schedule D lines 15 and 16, floored at zero, which matches 'If either line 15 or line 16 is blank or a loss, enter -0-'. For No, it uses box 2a capital gain distributions, which is what Form 1040 line 7a holds when Exception 1 lets the filer skip Schedule D ('your only capital gains are capital gain distributions from Form(s) 1099-DIV, box 2a')."
+  - key: "4"
+    status: MATCH
+    reason: "The restatement matches 'Add lines 2 and 3'."
+```

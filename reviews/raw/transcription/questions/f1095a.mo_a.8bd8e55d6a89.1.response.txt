@@ -1,0 +1,14 @@
+```yaml
+verdict: "WIDE"
+findings:
+  - kind: "WIDE"
+    situation: "A filer whose Form 1095-A shows -0- in column A for all 12 months, but who paid the premiums by the return due date, enters the paid amount; the tool then multiplies it by 12 into the helper that stands for Form 1095-A line 33."
+    source_text: "i1095a p. 2: \"Total the amounts on lines 21 through 32 and enter on line 33.\" and \"For other months where the monthly premiums were not fully paid, enter a -0- for that month.\""
+    why: "The question tells the filer to replace a zero column A with the premiums paid. Line f1095a.yr_a_uniform stands for the form's own line 33 total, which here would be zero, so the substituted amount brings a figure into that total that it must not contain."
+    bound: ""
+  - kind: "WRONG_FIGURE"
+    situation: "A filer whose column A shows -0- pays by the return due date and reports \"the premiums you paid\", meaning their own out-of-pocket share, but Form 8962 column (a) needs the full enrollment premium for the month, including the portion covered by APTC."
+    source_text: "i8962 p. 16: \"enter the enrollment premiums for the month ... even if your Form 1095-A shows -0-\" and \"This amount is the total of your enrollment premiums for the month, including the portion paid by APTC.\""
+    why: "\"The premiums you paid\" reads naturally as the filer's own net payments. The lines need the gross monthly enrollment premium, including any APTC share, so a truthful answer can understate column (a)."
+    bound: ""
+```

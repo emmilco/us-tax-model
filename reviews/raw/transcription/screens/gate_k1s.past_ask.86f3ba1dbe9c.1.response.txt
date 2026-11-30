@@ -1,0 +1,6 @@
+verdict: "COVERS"
+findings:
+  - kind: "WIDE"
+    situation: "A filer has Box 1 income and materially participated under test 2, test 4, or test 7 but not test 1 or test 3, so the gate asks the earlier-years question even though no earlier-years amount is needed."
+    irs_text: "i1120ssk p. 4: 'you materially participated in an activity only if one or more of the following apply' and lists test 2, test 4, and test 7 as alternatives."
+    why: "The gate only checks tests 1 and 3; if any other material participation test is met, the earlier-years line is unnecessary but the computed condition remains true."

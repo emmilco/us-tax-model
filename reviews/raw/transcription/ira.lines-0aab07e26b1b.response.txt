@@ -1,0 +1,127 @@
+```yaml
+lines:
+  - id: ira.special
+    printed: "(screen)"
+    label: "Special situations the IRA Deduction Worksheet does not handle: income from a nonqualified deferred compensation plan or nongovernmental section 457 plan (item 5), taxable non-tuition fellowship or stipend payments not reported on Form W-2 (Pub. 590-A), difficulty of care payments used to increase the nondeductible contribution limit (i8606, Pub. 590-A), or self-employment income where personal services are not a material income-producing factor"
+    type: Bool
+    expr:
+      op: test
+      any:
+        - {op: test, eq: [ira.deferred_comp, {const: true}]}
+        - {op: test, eq: [ira.fellowship, {const: true}]}
+        - {op: test, eq: [ira.care_payments, {const: true}]}
+        - {op: test, eq: [ira.se_capital, {const: true}]}
+    note: "The text does not give one question for these situations. I chose to combine the four supplied screening inputs that describe situations outside the worksheet. ira.deduct_less is a filer election, not a special situation, so it is kept separate and goes into ira.special_gate."
+
+  - id: ira.reservist_repaid
+    printed: "(screen)"
+    label: "Don't include any repayments of qualified reservist distributions. You can't deduct them. For information on how to report these repayments, see Qualified reservist repayments in Pub. 590-A."
+    type: Bool
+    expr: {op: copy, from: scope.reservist_repaid_if_armed_forces}
+    note: "This reads the supplied scope gate (a reservist repayment answered within armed-forces service). The worksheet itself has no amount for it, and this tool does not compute such repayments, so the case is refused rather than excluded."
+
+  - id: ira.h_joint
+    printed: "(helper)"
+    label: "Filing status is married filing jointly"
+    type: Bool
+    expr: {op: test, eq: [f1040.status, {const: "mfj"}]}
+
+  - id: ira.h_trad_total
+    printed: "(helper)"
+    label: "Total traditional IRA contributions for 2025 (you and your spouse)"
+    type: NonNegDollars
+    expr: {op: sum_over, collection: person, field: person.ira_trad}
+
+  - id: ira.h_roth_total
+    printed: "(helper)"
+    label: "Total Roth IRA contributions for 2025 (you and your spouse)"
+    type: NonNegDollars
+    expr: {op: sum_over, collection: person, field: person.sav_roth_if_ira_owner}
+
+  - id: ira.both_kinds
+    printed: "(helper)"
+    label: "If you are filing a joint return and you or your spouse made contributions to both a traditional IRA and a Roth IRA for 2025, don't use the IRA Deduction Worksheet in these instructions. Instead, see Pub. 590-A."
+    type: Bool
+    expr:
+      op: test
+      all:
+        - {op: test, eq: [ira.h_joint, {const: true}]}
+        - {op: test, gt: [ira.h_trad_total, {const: 0}]}
+        - {op: test, gt: [ira.h_roth_total, {const: 0}]}
+    note: "It is open whether \"you or your spouse made contributions to both\" means one person contributed to both kinds, or that both kinds were made on the joint return as a whole. I chose the return-wide reading: any traditional contribution and any Roth contribution by either spouse. This refuses in every case the narrower reading would refuse."
+
+  - id: ira.h_age50_count
+    printed: "(helper)"
+    label: "Number of spouses age 50 or older at the end of 2025"
+    type: Count
+    expr:
+      op: sum_over
+      collection: person
+      field: person.one
+      where: {op: test, eq: [person.ira_age50, {const: true}]}
+
+  - id: ira.h_kbh_none
+    printed: "(helper)"
+    label: "$14,000"
+    type: NonNegDollars
+    expr: {op: param, ref: ira.kbh_none}
+
+  - id: ira.h_kbh_one
+    printed: "(helper)"
+    label: "$15,000 if one spouse is age 50 or older at the end of 2025"
+    type: NonNegDollars
+    expr: {op: param, ref: ira.kbh_one}
+
+  - id: ira.h_kbh_both
+    printed: "(helper)"
+    label: "$16,000 if both spouses are age 50 or older at the end of 2025"
+    type: NonNegDollars
+    expr: {op: param, ref: ira.kbh_both}
+
+  - id: ira.h_kbh_limit
+    printed: "(helper)"
+    label: "Caution threshold: $14,000 ($15,000 if one spouse is age 50 or older at the end of 2025; $16,000 if both spouses are age 50 or older at the end of 2025)"
+    type: NonNegDollars
+    expr:
+      op: choose
+      alternatives:
+        - guard: {op: test, eq: [ira.h_age50_count, {const: 0, type: Count}]}
+          then: ira.h_kbh_none
+        - guard: {op: test, eq: [ira.h_age50_count, {const: 1, type: Count}]}
+          then: ira.h_kbh_one
+        - guard: {op: test, ge: [ira.h_age50_count, {const: 2, type: Count}]}
+          then: ira.h_kbh_both
+
+  - id: ira.over_comp
+    printed: "(helper)"
+    label: "If married filing jointly and line 10 is less than $14,000 ($15,000 if one spouse is age 50 or older at the end of 2025; $16,000 if both spouses are age 50 or older at the end of 2025), stop here and use the worksheet in Pub. 590-A to figure your IRA deduction."
+    type: Bool
+    expr:
+      op: test
+      all:
+        - {op: test, eq: [ira.h_joint, {const: true}]}
+        - {op: test, lt: [ira.line10, ira.h_kbh_limit]}
+    note: "The pages do not define the interface name. I read it as the CAUTION after line 10: on a joint return, combined compensation (line 10) is below the Kay Bailey Hutchison spousal limit, so the combined limits exceed compensation and Pub. 590-A must be used."
+
+  - id: ira.special_gate
+    printed: "(helper)"
+    label: "The IRA deduction must be figured outside this worksheet (Pub. 590-A or Form 8606), or the filer elects to deduct a smaller amount"
+    type: Bool
+    expr:
+      op: test
+      any:
+        - {op: test, eq: [ira.special, {const: true}]}
+        - {op: test, eq: [ira.reservist_repaid, {const: true}]}
+        - {op: test, eq: [ira.both_kinds, {const: true}]}
+        - {op: test, eq: [ira.over_comp, {const: true}]}
+        - {op: test, eq: [ira.deduct_less, {const: true}]}
+    note: "Line 12 allows deducting a smaller amount than the maximum and treating the rest as nondeductible. No input supplies the smaller amount, so that election refuses the line here instead of being computed."
+
+  - id: ira.line20
+    printed: "(helper)"
+    label: "Add the amounts on lines 12a and 12b and enter the total on Schedule 1, line 20."
+    type: NonNegDollars
+    expr: {op: sum, of: [ira.line12a, ira.line12b]}
+    refuses: [ira.special_gate]
+    note: "The line 6 STOP (no contributions deductible) is assumed to be carried as zero by lines 12a and 12b, which are reviewed separately."
+```

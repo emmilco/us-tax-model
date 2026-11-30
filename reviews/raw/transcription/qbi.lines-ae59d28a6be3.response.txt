@@ -1,0 +1,48 @@
+```yaml
+lines:
+  - id: qbi.dividends_if_ordinary
+    printed: "(helper)"
+    label: "Section 199A dividends (Form 1099-DIV box 5), the portion of box 1a that may be eligible for the 20% qualified business income deduction; counted only when there are ordinary dividends"
+    type: NonNegDollars
+    expr:
+      op: choose
+      alternatives:
+        - guard: {op: test, eq: [div.has_ordinary, {const: true}]}
+          then: qbi.dividends
+        - guard: {op: test, eq: [div.has_ordinary, {const: false}]}
+          then: div.zero
+    note: "Form 1099-DIV says box 5 shows the portion of the amount in box 1a that may be eligible for the QBI deduction. So the box 5 amount is used only when box 1a dividends exist (div.has_ordinary). Otherwise the result is zero."
+
+  - id: qbi.eligible
+    printed: "(helper)"
+    label: "Qualified REIT dividends and publicly traded partnership (PTP) income or (loss) (Form 8995, line 6): qualified REIT dividends reported on Form 1099-DIV, line 5"
+    type: NonNegDollars
+    expr: {op: copy, from: qbi.dividends_if_ordinary}
+    refuses: [qbi.unsupported]
+    note: "The IRS pages do not say what this interface name means. I read it as the qualified REIT dividends eligible for Form 8995 line 6. The i8995 text says these are reported on Form 1099-DIV, line 5. PTP income or loss and prior-year REIT/PTP loss carryforwards are outside the tool's scope, so the line refuses on qbi.unsupported. Under that reading the amount is the section 199A dividends. If another meaning was intended, such as total QBI, this line would need to be revised."
+
+  - id: qbi.h_sd_smaller
+    printed: "(helper)"
+    label: "The smaller of Schedule D (Form 1040), line 15 or 16"
+    type: Dollars
+    expr: {op: smaller_of, of: [sd.line15, sd.line16]}
+
+  - id: qbi.h_sd_gain
+    printed: "(helper)"
+    label: "Net capital gain when filing Schedule D: the smaller of Schedule D line 15 or 16, unless line 15 or 16 is zero or less, in which case nothing is added"
+    type: NonNegDollars
+    expr: {op: subtract_floor0, from: qbi.h_sd_smaller, take: {const: 0}}
+
+  - id: qbi.net_capital_gain
+    printed: "(helper)"
+    label: "Your net capital gain (Form 8995, line 12): if you're not required to file Schedule D, the amount on Form 1040 line 7a; if you file Schedule D, the smaller of Schedule D line 15 or 16, unless line 15 or 16 is zero or less, in which case nothing is added to the qualified dividends"
+    type: NonNegDollars
+    expr:
+      op: choose
+      alternatives:
+        - guard: {op: test, eq: [sd.filed, {const: true}]}
+          then: qbi.h_sd_gain
+        - guard: {op: test, eq: [sd.filed, {const: false}]}
+          then: sd.distributions_if_dividends
+    note: "The supplied catalog has no Form 1040 line 7a. When Schedule D is not filed, I read line 7a as the capital gain distributions reported directly on Form 1040, which is sd.distributions_if_dividends. sd.filed is read as whether Schedule D is filed."
+```

@@ -33,7 +33,7 @@
    "printed": "ftc.credit",
    "project_expr_sha256": "d9a4df3c95c1b3904c1f538ab18829b3bf78e4caf60ef0ba8a3ede74983c5ec3",
    "second_expr_sha256": "cebbbf70a5c8ba7428261322120a6efe37a2bcb8ef3128482bfe0da4bbbc2136",
-   "ruling": "Ruling: model error; i1116 (2025) pp.1-2 gives the election/min rule, and Who should file requires foreign taxes paid/accrued when claiming the credit. The reply refuses whenever elect=false, including a completed zero-foreign-tax record where no credit is claimed. The project correctly returns zero when taxes=0 without requiring an election. The bounded source witness .transcription/ftc-zero-tax-source-witness.json confirms the reply produces a model-declared refusal on that zero-tax/no-election case. This rules on over-refusal, not a project value defect or new Form1116 support.",
+   "ruling": "Ruling: model error; i1116 (2025) pp.1-2 gives the election/min rule, and Who should file requires foreign taxes paid/accrued when claiming the credit. The reply refuses whenever elect=false, including a completed zero-foreign-tax record where no credit is claimed. The project correctly returns zero when taxes=0 without requiring an election. The bounded source witness reviews/raw/transcription/ftc-zero-tax-source-witness.json confirms the reply produces a model-declared refusal on that zero-tax/no-election case. This rules on over-refusal, not a project value defect or new Form1116 support.",
    "context": "8561e0b58b4defd2e14ced498aef32c009611b166db6de8342b9e9a754397c45",
    "subject_key": "0e73f66f019a05fd77f8ec8636b3c7faae886a43c0e784c1affca3b7eccb0ec4"
   }

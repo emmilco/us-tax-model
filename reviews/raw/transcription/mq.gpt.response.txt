@@ -1,0 +1,59 @@
+lines:
+  - id: mq.h_last_three_months
+    printed: "(helper)"
+    label: "Total depreciable bases of MACRS property you placed in service during the last 3 months of the tax year"
+    type: NonNegDollars
+    expr:
+      op: sum_over
+      collection: person
+      field: person.mq_q4
+    cite: "Publication 946 (2025), page 34, The mid-quarter convention."
+    note: "Uses the published per-person mid-quarter basis aggregates within the declared scope. Bases exclude personal use and amounts expensed under section 179, but are not reduced by any special depreciation allowance."
+
+  - id: mq.h_entire_year
+    printed: "(helper)"
+    label: "Total depreciable bases of all MACRS property you placed in service during the entire year"
+    type: NonNegDollars
+    expr:
+      op: sum_over
+      collection: person
+      field: person.mq_total
+    cite: "Publication 946 (2025), page 34, The mid-quarter convention."
+
+  - id: mq.h_last_three_months_times_five
+    printed: "(helper)"
+    label: "Five times the total depreciable bases for the last 3 months"
+    type: NonNegDollars
+    expr:
+      op: sum
+      of:
+        - mq.h_last_three_months
+        - mq.h_last_three_months
+        - mq.h_last_three_months
+        - mq.h_last_three_months
+        - mq.h_last_three_months
+    cite: "Publication 946 (2025), page 34, The mid-quarter convention."
+    note: "Cross-multiplication expresses the strict 40% comparison exactly, without rounding a monetary threshold."
+
+  - id: mq.h_entire_year_times_two
+    printed: "(helper)"
+    label: "Twice the total depreciable bases for the entire year"
+    type: NonNegDollars
+    expr:
+      op: sum
+      of:
+        - mq.h_entire_year
+        - mq.h_entire_year
+    cite: "Publication 946 (2025), page 34, The mid-quarter convention."
+
+  - id: mq.applies
+    printed: "(helper)"
+    label: "The mid-quarter convention"
+    type: Bool
+    expr:
+      op: test
+      gt:
+        - mq.h_last_three_months_times_five
+        - mq.h_entire_year_times_two
+    cite: "Publication 946 (2025), page 34, The mid-quarter convention."
+    note: "Applies to the supported property for which the mid-month convention does not apply. The comparison is strictly more than 40%; equality, including zero total basis, yields false."

@@ -1,0 +1,15 @@
+```yaml
+lines:
+  - key: "rental"
+    status: MATCH
+    reason: "A Yes/No screening input asking whether the filer rented out property or received royalties. This fits the Schedule E instructions: 'Use Schedule E (Form 1040) to report income or loss from rental real estate, royalties...'. It computes no amount, so nothing contradicts it."
+  - key: "rent_personal_if_rental"
+    status: MATCH
+    reason: "Asks about renting personal property only when the rental question is Yes, and is false otherwise. This follows i1040se: 'Do not use Schedule E to report income and expenses from the rental of personal property, such as equipment or vehicles... see the instructions for Schedule 1 (Form 1040), lines 8l and 24b.'"
+  - key: "schedule1"
+    status: MATCH
+    reason: "Each question maps to a Schedule 1 item described in the text: reservist and performer expenses (line 12), military moving (line 14), personal property rental (8l/24b), K-1 and REMIC (Schedule E), farming (Schedule F), the Archer MSA deduction (line 23), reforestation (24d), Trade Act repayment (24e), attorney fees (24h/24i) and other self-employed plans (line 16). The statutory employee and code H question covers Schedule C and line 24f. The clergy and church-wage questions bear on self-employment tax. The OR of these answers matches the helper's label."
+  - key: "ready_schedule1"
+    status: MATCH
+    reason: "A constant gate whose refusal excludes filers when scope.schedule1 is true. The refusal names the Schedule 1 items the tool does support, which is a permitted narrowing of what the program handles."
+```

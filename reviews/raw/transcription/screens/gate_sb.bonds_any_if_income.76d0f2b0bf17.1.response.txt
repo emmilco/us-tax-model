@@ -1,0 +1,20 @@
+```yaml
+verdict: "NARROW"
+findings:
+  - kind: "NARROW"
+    situation: "A filer, or the spouse, receives a Form 1099-INT or 1099-DIV as a nominee for a bank account or stock owned by someone else, and owns no bonds, cashed no savings bonds and received no loan or sale interest, so the computed condition is false."
+    irs_text: "i1040sb p. 1: \"You received interest or ordinary dividends as a nominee.\"; \"Nominees. If you received a Form 1099-INT that includes interest you received as a nominee ... Subtract this amount from the subtotal\""
+    why: "The cited text gives the nominee subtraction Schedule B special treatment, and the gated question's last bullet ('any other adjustment to the interest or dividends shown on your forms') is meant to catch it. The gate's bonds, savings bonds and loan helper does not cover nominee interest or dividends, so the gated line is silently false."
+  - kind: "NARROW"
+    situation: "A filer receives a Form 1099-OID for a long-term bank certificate of deposit and reports less OID than the form shows. They truthfully answer no to owning bonds or notes, so the gate is false."
+    irs_text: "i1040sb p. 1: \"You are reporting original issue discount (OID) of less than the amount shown on Form 1099-OID.\""
+    why: "Form 1099-OID covers debt instruments generally, including CDs, not only bonds or notes. The gate's helper wording ties the OID adjustment to bonds or notes owned directly, so this case is missed."
+  - kind: "UNCLEAR"
+    situation: "A filer holds Treasury or corporate bonds in a brokerage account and may not consider them 'owned directly'."
+    irs_text: "i1040sb p. 2: \"Accrued interest. When you buy bonds between interest payment dates and pay accrued interest to the seller...\"; \"Amortizable bond premium. If you elect to reduce your interest income on a taxable bond...\""
+    why: "'Owned directly' can be read to exclude bonds held through a broker, as opposed to a fund. Bonds held through a broker can still produce accrued interest, OID or premium adjustments."
+  - kind: "WIDE"
+    situation: "A filer cashed savings bonds or holds bonds bought at par with no premium, discount or accrued interest, and pays no education expenses."
+    irs_text: "i1040sb p. 2: \"Line 3. If, during 2025, you cashed series EE or I U.S. savings bonds issued after 1989 and you paid qualified higher education expenses...\""
+    why: "The condition holds, but no special treatment applies, so the gated question is asked without being needed."
+```

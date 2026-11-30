@@ -1,0 +1,19 @@
+```yaml
+verdict: "NARROW"
+findings:
+  - kind: "NARROW"
+    situation: "An accrual-method filer incurred commissions in 2025 that it will not pay until 2026, so line 10 needs them but a truthful answer to 'you paid' leaves them out."
+    source_text: "i1040sc p. 7, Line 10: \"Enter the total commissions and fees for the tax year.\" (Schedule C item F allows the Accrual method)"
+    why: "The text asks for the commissions and fees deductible for the tax year under the filer's accounting method. The question asks only what the filer paid, which matches the cash method only."
+    bound: ""
+  - kind: "WIDE"
+    situation: "A filer who is not a dealer paid a broker's commission to sell a business asset and never capitalized it, so truthfully reports it as 'not capitalized'."
+    source_text: "i1040sc p. 7, Line 10: \"Generally, commissions and other fees paid to facilitate the sale of property must be capitalized. However, if you are a dealer in property, enter on line 10 ...\""
+    why: "'Not capitalized' reads as a description of what the filer actually did, not as a rule that requires capitalization. Sale-facilitating commissions that must be capitalized therefore get into line 10, and the dealer exception is never explained."
+    bound: ""
+  - kind: "WIDE"
+    situation: "A filer includes commissions paid in 2024 or 2026 (for example, a January 2026 payment), because the question gives no time frame."
+    source_text: "Question: \"Commissions and fees you paid (not capitalized and not deducted elsewhere)\"; i1040sc p. 7: \"Enter the total commissions and fees for the tax year.\""
+    why: "The question does not limit the amount to the 2025 tax year, so amounts from other years can be included."
+    bound: ""
+```

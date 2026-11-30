@@ -52,7 +52,7 @@ One pass of a review, stored once (tools/transcription/review_store.py); the for
 | output token budget | 65536 |
 | interface normalization | a definition's own namespace prefix may be removed from exact published ids; raw response unchanged |
 | subject sha256 | 877d0d54921e64f9c104d4b53ea77cd4216946a2bb5fddeb853f010608dfdcbd |
-| receipt | .transcription/household.deepseek.lines-d801bd4b40fd |
+| receipt | reviews/raw/transcription/household.deepseek.lines-d801bd4b40fd |
 | printed lines compared | 4 |
 | agree / disagree / missing | 1 / 3 / 0 |
 | extra printed lines in second | none |

@@ -1,0 +1,10 @@
+verdict: "NARROW"
+findings:
+  - kind: "NARROW"
+    situation: "A non-manager LLC member or other partner who is not a limited partner has box 2 rental real estate income or loss and helped make management decisions, but the gate is false because item G is not general partner or LLC member-manager."
+    irs_text: "i1065sk1 p. 11: 'Limited partners can’t actively participate unless future regulations provide an exception' and 'You may be treated as actively participating if you participated ... in making management decisions'"
+    why: "The IRS text excludes limited partners, not every non-general/LLC-manager partner. An other LLC member's management decisions can therefore matter even though the gate skips the question and treats the line as false."
+  - kind: "WIDE"
+    situation: "A general partner or LLC member-manager has a box 2 amount but owns less than 10% of the activity, including the spouse's interest, so the gate asks about management decisions even though active participation is unavailable."
+    irs_text: "i1065sk1 p. 11: 'You aren’t considered to actively participate ... if ... your interest (including your spouse’s interest) in the activity was less than 10% (by value)'"
+    why: "The IRS text adds a 10% ownership threshold that the gate does not check, so the gate can hold in a case where the answer cannot establish active participation."

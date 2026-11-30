@@ -1,0 +1,9 @@
+```yaml
+verdict: "NARROW"
+findings:
+  - kind: "NARROW"
+    situation: "On a joint federal return, the spouse was a full-year New York State resident but lived outside New York City (or for only part of the year in it), so the filer truthfully answers no and the helper marks the spouse as not resident."
+    source_text: "ny_it201i p. 4, Item A: \"One spouse is a New York State resident and the other is a nonresident or part-year resident.\""
+    why: "The cited exception depends only on New York State residency, but the question also requires New York City residency. A spouse who was a full-year State resident but not a City resident would be wrongly treated as falling under the separate-or-joint-as-residents exception."
+    bound: ""
+```

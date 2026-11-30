@@ -12,7 +12,9 @@
 # A full-green tree is also light- and docs-green, and a light-green tree docs-green.
 # `git commit --amend` is judged against the commit it replaces; pre-push judges each
 # pushed commit against its real parents.
-# It also refuses a commit that changes a form another branch has claimed (tools/claims.py).
+# It also refuses a commit that changes a form another branch has claimed, a lane commit adding an input id
+# that another branch adds with a different definition, and an integration commit (next, integrate*) adding
+# input ids while another integration branch holds `inputs` (tools/claims.py).
 # Enable once per clone with
 #   git config core.hooksPath tools/hooks
 set -euo pipefail
@@ -34,7 +36,8 @@ merge_head="$(git rev-parse --git-path MERGE_HEAD)"
 if [ -f "$merge_head" ]; then
   while read -r p; do [ -n "$p" ] && parents+=("$p"); done < "$merge_head"
 fi
-# Form claims (tools/claims.py): a commit may not change a form another lane's branch holds.
+# Claims (tools/claims.py): a commit may not change a form another lane's branch holds, nor collide with
+# another branch's new input ids; the integration path serializes new input ids by the `inputs` claim.
 python3 tools/claims.py check "$staged" ${parents[@]+"${parents[@]}"} || exit 1
 # A merge keeps every parent's BUG entries and appends only the pending entries it assigns
 # (tools/check_bug_inventory.py --merge).

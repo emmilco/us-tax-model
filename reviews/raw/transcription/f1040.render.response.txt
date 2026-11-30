@@ -1,0 +1,198 @@
+```yaml
+lines:
+  - key: "Filing Status"
+    status: MATCH
+    reason: "Input of the Filing Status checkbox. The consistency checks against marriage facts are separate refusals."
+  - key: "Digital Assets"
+    status: MATCH
+    reason: "Restates the Form 1040 question and the instructions' Yes/No examples faithfully."
+  - key: "1a"
+    status: MATCH
+    reason: "Sums Form W-2 box 1 over you and your spouse, as the line 1a instructions direct. Community-property and roster cases are refused."
+  - key: "1b"
+    status: MATCH
+    reason: "Household employee wages not reported on Form W-2, summed per person."
+  - key: "1c"
+    status: MATCH
+    reason: "Form 4137 line 4 (unreported cash and charge tips, which includes allocated tips through column (c)) plus noncash tips. This matches the instruction to include unreported tips and 'the value of any noncash tips'."
+  - key: "1d"
+    status: MATCH
+    reason: "Medicaid waiver payments reported on Form 1099-MISC/NEC, plus payments not in W-2 box 1 only when the filer chooses to count them as earned income. This follows the line 1d instructions. The home-care business case is refused."
+  - key: "1e"
+    status: MATCH
+    reason: "Form 2441 line 26 when dependent care benefits were received, otherwise zero."
+  - key: "1g"
+    status: MATCH
+    reason: "Form 8919 line 6 wages, summed per person."
+  - key: "1h"
+    status: MATCH
+    reason: "Strike/lockout benefits plus disability pensions paid before minimum retirement age. Excess deferrals and other line 1h items are screened out by refusals."
+  - key: "1z"
+    status: MATCH
+    reason: "Adds 1a through 1h. Line 1f is omitted, but employer adoption benefits are refused through the other-income screen, so 1f is always zero within scope."
+  - key: "2a"
+    status: MATCH
+    reason: "Tax-exempt interest and OID net of amortized premium, plus Form 1099-DIV box 12 exempt-interest dividends, as the line 2a instructions direct."
+  - key: "2b"
+    status: MATCH
+    reason: "Taxable interest taken from Schedule B line 4."
+  - key: "3b"
+    status: MATCH
+    reason: "Ordinary dividends (Form 1099-DIV box 1a), taken from Schedule B line 6."
+  - key: "3a"
+    status: MATCH
+    reason: "Input of qualified dividends (box 1b less the holding-period and nominee exceptions), as the line 3a instructions describe."
+  - key: "4a"
+    status: MATCH
+    reason: "Gross IRA distribution is entered only when an exception applies (rollover, Roth, and similar). Fully taxable IRA distributions leave 4a blank, matching 'don't make an entry on line 4a'."
+  - key: "4b"
+    status: MATCH
+    reason: "The part not rolled over is taxable. A qualified Roth distribution (code Q) is zero. Form 8606 cases are refused."
+  - key: "4c"
+    status: MATCH
+    reason: "Rollover box is checked when any IRA distribution was rolled over (Exception 1). QCD and HFD cases are refused."
+  - key: "5a"
+    status: MATCH
+    reason: "Gross pension amount is entered when partly taxable or rolled over. Disability pensions before minimum retirement age are excluded and go to 1h, as the instructions require."
+  - key: "5b"
+    status: MATCH
+    reason: "Uses box 1 less taxable contributions (box 5) less the amount rolled over, or the Simplified Method result. This matches the Rollovers instructions and the Simplified Method Worksheet."
+  - key: "5c"
+    status: MATCH
+    reason: "Rollover box is checked when a pension distribution was rolled over. PSO cases are refused."
+  - key: "6a"
+    status: MATCH
+    reason: "Social Security Benefits Worksheet line 1 (total of box 5 net benefits)."
+  - key: "6b"
+    status: MATCH
+    reason: "Social Security Benefits Worksheet line 18."
+  - key: "6c"
+    status: MATCH
+    reason: "Checked only when benefits exist and the filer elects the lump-sum election method for an earlier-year payment."
+  - key: "6d"
+    status: MATCH
+    reason: "Checked only for married filing separately with benefits and living apart from the spouse all year."
+  - key: "7a"
+    status: MATCH
+    reason: "Uses Schedule D line 16 when it is a gain or zero. When line 16 is a loss, uses line 21, the loss limited to $3,000 ($1,500 MFS). This follows the Schedule D line 16 and line 21 directions."
+  - key: "8"
+    status: MATCH
+    reason: "Schedule 1 line 10. Unsupported Schedule 1 income is refused."
+  - key: "9"
+    status: MATCH
+    reason: "Adds lines 1z, 2b, 3b, 4b, 5b, 6b, 7a, and 8, as printed."
+  - key: "10"
+    status: MATCH
+    reason: "Schedule 1 line 26."
+  - key: "11a"
+    status: MATCH
+    reason: "Subtract line 10 from line 9."
+  - key: "11b"
+    status: MATCH
+    reason: "Amount from line 11a."
+  - key: "12b"
+    status: MATCH
+    reason: "Checked when filing married filing separately and the spouse itemizes on a separate return."
+  - key: "12e"
+    status: MATCH
+    reason: "Takes Schedule A line 17 when itemizing is elected, required (MFS spouse itemizes), or larger. Otherwise takes the standard deduction, which is zero when the MFS spouse itemizes. This includes the dependent worksheet and the age/blind amounts. Filing-status inconsistencies are refused."
+  - key: "13a"
+    status: MATCH
+    reason: "Uses Form 8995 line 15 at or below the threshold and Form 8995-A above it. Taxable income before QBI is line 11a minus 12e and 13b, per the corrected Form 8995 instructions."
+  - key: "13b"
+    status: MATCH
+    reason: "Schedule 1-A line 38."
+  - key: "14"
+    status: MATCH
+    reason: "Adds lines 12e, 13a, and 13b."
+  - key: "15"
+    status: MATCH
+    reason: "Line 11b minus line 14, floored at zero. The NOL 80% limit case is refused."
+  - key: "16"
+    status: MATCH
+    reason: "Uses the Schedule D Tax Worksheet when line 18 or 19 is above zero with lines 15 and 16 gains, or when Form 4952 line 4g has an amount. Otherwise uses the QDCG worksheet when it applies, or the Tax Table/Tax Computation Worksheet at the $100,000 boundary. TCW rates and subtraction amounts match all sections. Other line 16 taxes are refused."
+  - key: "17"
+    status: MATCH
+    reason: "Schedule 2 line 3."
+  - key: "18"
+    status: MATCH
+    reason: "Adds lines 16 and 17."
+  - key: "19"
+    status: MATCH
+    reason: "Schedule 8812 line 14."
+  - key: "20"
+    status: MATCH
+    reason: "Schedule 3 line 8."
+  - key: "21"
+    status: MATCH
+    reason: "Adds lines 19 and 20."
+  - key: "22"
+    status: MATCH
+    reason: "Line 18 minus line 21, floored at zero."
+  - key: "23"
+    status: MATCH
+    reason: "Schedule 2 line 21."
+  - key: "24"
+    status: MATCH
+    reason: "Adds lines 22 and 23."
+  - key: "25a"
+    status: MATCH
+    reason: "Sum of Form W-2 box 2. Territory W-2 box 2 amounts are entered as zero."
+  - key: "25b"
+    status: MATCH
+    reason: "Input total of 1099-R/INT/DIV/G box 4, SSA-1099 box 6, and RRB-1099 box 10, as the line 25b instructions list."
+  - key: "25c"
+    status: MATCH
+    reason: "Withholding from W-2G, Schedule K-1, 1042-S, 8805, and 8288-A, plus Form 8959 line 24, as the line 25c instructions list."
+  - key: "25d"
+    status: MATCH
+    reason: "Adds lines 25a, 25b, and 25c. 25b is zero when no non-wage withholding was reported, so the sum is the same."
+  - key: "26"
+    status: MATCH
+    reason: "Input of 2025 estimated payments plus the overpayment applied from 2024."
+  - key: "27a"
+    status: MATCH
+    reason: "Uses Worksheet A line 6 after Steps 1–5 pass. For self-employed filers, line 1 is Worksheet B line 6 (4b), which reproduces Worksheet B lines 6–11 with the line 5 limit test on 4b. Form 8862 cases are refused."
+  - key: "27b"
+    status: MATCH
+    reason: "Clergy filing Schedule SE is refused. Within computed returns the box is false, which is correct because no clergy Schedule SE income is in scope."
+  - key: "27c"
+    status: MATCH
+    reason: "Checked on each STOP that says to check 27c: no valid SSN after question 1 passes; Step 3 q6 Yes; Step 4 q3 No; Step 4 q5 Yes; and Worksheet A line 2 zero, which covers Worksheet B 4b ≤ 0 and line 7 zero. Also checked on Worksheet B line 5 No. The voluntary opt-out is not asked, so the box is set only by instruction."
+  - key: "Dependents (separated spouses)"
+    status: MATCH
+    reason: "Checked for a married MFS/HOH filer with a qualifying child who passes Step 3 q3–5 and answers No to q6, per the flowchart and the box text."
+  - key: "28"
+    status: MATCH
+    reason: "Schedule 8812 line 27."
+  - key: "28 (box)"
+    status: MATCH
+    reason: "The opt-out box is left unchecked. The tool always claims any ACTC computed, and checking is only at the filer's option."
+  - key: "29"
+    status: MATCH
+    reason: "Form 8863 line 8 when not MFS, expenses were paid, and neither filer is claimed as a dependent, otherwise zero. This matches the 'who cannot claim' rules. The MAGI limit is applied within Form 8863."
+  - key: "30"
+    status: MATCH
+    reason: "Zero. Any case that could yield a Form 8839 adoption credit is refused."
+  - key: "31"
+    status: MATCH
+    reason: "Schedule 3 line 15."
+  - key: "32"
+    status: MATCH
+    reason: "Adds lines 27a, 28, 29, 30, and 31."
+  - key: "33"
+    status: MATCH
+    reason: "Adds lines 25d, 26, and 32. Line 26 is zero when no estimated payments were made, so the sum is the same."
+  - key: "34"
+    status: MATCH
+    reason: "Line 33 minus line 24 when positive, otherwise zero."
+  - key: "35a"
+    status: MATCH
+    reason: "Input election of the amount of line 34 to be refunded."
+  - key: "36"
+    status: MATCH
+    reason: "Input election of the amount of line 34 to apply to 2026 estimated tax."
+  - key: "37"
+    status: MATCH
+    reason: "Line 24 minus line 33, floored at zero."
+```

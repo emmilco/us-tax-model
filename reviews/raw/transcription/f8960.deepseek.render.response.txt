@@ -1,0 +1,76 @@
+lines:
+  - key: "1"
+    status: MATCH
+    reason: "The restatement uses f1040 line 2b, which the IRS instructions list for taxable interest."
+  - key: "2"
+    status: MATCH
+    reason: "The restatement uses f1040 line 3b, which the IRS instructions list for ordinary dividends."
+  - key: "3"
+    status: MATCH
+    reason: "The program supports zero annuities and refuses when the unsupported gate names any annuity."
+  - key: "4a"
+    status: MATCH
+    reason: "The program supports zero rental/royalty/business/pass-through amounts and refuses when those items are present."
+  - key: "4b"
+    status: MATCH
+    reason: "The program supports zero adjustment where no non-section 1411 trade or business income exists and refuses when such items are present."
+  - key: "5b"
+    status: MATCH
+    reason: "The program supports zero where no excluded disposition adjustment or carryforward adjustment exists and refuses when those items are present."
+  - key: "5c"
+    status: MATCH
+    reason: "The program supports zero where no partnership/S corporation disposition adjustment exists and refuses when that item is present."
+  - key: "6"
+    status: MATCH
+    reason: "The program supports zero where there is no CFC/PFIC adjustment and refuses when a CFC or PFIC holding is present."
+  - key: "7"
+    status: MATCH
+    reason: "The program supports zero where there are no other NII modifications and refuses when unsupported modifications are present."
+  - key: "9c"
+    status: MATCH
+    reason: "The program supports zero where there is no allowed miscellaneous investment expense and refuses when a deductible investment expense is present."
+  - key: "10"
+    status: MATCH
+    reason: "IRS instructions state the early withdrawal penalty from Schedule 1 line 18 is reported on Form 8960 line 10; other line 10 items are refused through the unsupported gate."
+  - key: "4c"
+    status: MATCH
+    reason: "The restatement adds line 4a and line 4b, as the IRS line says."
+  - key: "5a"
+    status: MISMATCH
+    reason: "IRS says to combine 'Form 1040 or 1040-SR, line 7a, and Schedule 1 (Form 1040), line 4,' but the restatement uses only f1040 line 7a and omits Schedule 1 line 4."
+  - key: "5d"
+    status: MATCH
+    reason: "The restatement adds lines 5a through 5c, as the IRS line says."
+  - key: "8"
+    status: MATCH
+    reason: "The restatement adds the same lines 1, 2, 3, 4c, 5d, 6, and 7 that the IRS line lists."
+  - key: "9a"
+    status: MATCH
+    reason: "The restatement uses Schedule A line 9 when itemizing and zero otherwise, consistent with investment interest expense deducted on Schedule A line 9."
+  - key: "9b"
+    status: MISMATCH
+    reason: "IRS says to include 'state, local, and foreign income taxes' and 'state, local, and foreign real property taxes,' but the restatement mentions only state/local income and property taxes and an exclusion for foreign taxes claimed as a credit."
+  - key: "9d"
+    status: MATCH
+    reason: "The restatement adds lines 9a, 9b, and 9c, as the IRS line says."
+  - key: "11"
+    status: MATCH
+    reason: "The restatement adds lines 9d and 10, as the IRS line says."
+  - key: "12"
+    status: MATCH
+    reason: "The restatement subtracts line 11 from line 8 and floors at zero, as the IRS line says."
+  - key: "13"
+    status: MATCH
+    reason: "The restatement uses AGI as MAGI within the supported slice and refuses when section 911 or CFC/PFIC modifications are present."
+  - key: "14"
+    status: MATCH
+    reason: "The restatement gives the correct thresholds: single/head of household $200,000, MFJ/QSS $250,000, MFS $125,000."
+  - key: "15"
+    status: MATCH
+    reason: "The restatement subtracts line 14 from line 13 and floors at zero, as the IRS line says."
+  - key: "16"
+    status: MATCH
+    reason: "The restatement takes the smaller of lines 12 and 15 when Form 8960 is filed; otherwise line 15 is zero, so the zero branch is consistent."
+  - key: "17"
+    status: MATCH
+    reason: "The restatement multiplies line 16 by 38/1000, which equals 3.8%."

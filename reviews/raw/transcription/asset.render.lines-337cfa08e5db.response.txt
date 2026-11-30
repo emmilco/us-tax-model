@@ -1,0 +1,27 @@
+```yaml
+lines:
+  - key: "(a)"
+    status: MATCH
+    reason: "This follows Pub. 946 Appendix B 'How To Use the Tables': use Table B-1, but use the Table B-2 period when the property is specifically listed under the activity. Classes A–C match 'Certain Property for Which Recovery Periods Assigned'. The QIP definition and the rule for additions and improvements match Pub. 946 pages 31 and 33."
+  - key: "(d)"
+    status: MATCH
+    reason: "Pub. 946 says 'The GDS recovery periods for property not listed above can be found in Appendix B, Table of Class Lives and Recovery Periods.' The instructions' column (d) table also gives these periods. Looking up the GDS column by asset class matches."
+  - key: "(screen) (asset.screen)"
+    status: MATCH
+    reason: "This is an exclusion screen, and its items track the instructions' cases. These include ADS-required property ('Imported property covered by an executive order...'), basis-reducing credits and deductions, the table-use rules (short tax years, basis adjustments), section 168(k)(9) property and qualified business use exclusions. Each excluded case sends the filer outside the tool."
+  - key: "(b)"
+    status: MATCH
+    reason: "This matches Pub. 946: 'the date the property is ready and available for a specific use' and 'treat the property as being placed in service on the conversion date'. For additions it matches 'The recovery period begins on the later of' the two dates."
+  - key: "(c)"
+    status: MISMATCH
+    reason: "The restatement stops at cost times business-use percentage. The IRS column (c) basis is reduced further: 'multiply the cost or other basis of the property by the percentage of business/investment use. From that result, subtract any credits and deductions allocable to the property ... Section 179 expense deduction ... Any special depreciation allowance included on line 14.' The printed (c) does not subtract the section 179 deduction or the special allowance."
+  - key: "19(g)"
+    status: MATCH
+    reason: "The basis times the table rate follows 'Multiply column (c) by the applicable rate from the appropriate table.' The basis is the business basis after section 179 and line 14. The test 5×Q4 > 2×total is the 'exceed 40%' test, applied to bases after section 179 and before the special allowance, as Pub. 946's caution requires. The quarter-specific mid-quarter tables are used."
+  - key: "17"
+    status: MATCH
+    reason: "Line 17 refers to the line 19(g) method. Pub. 946 says 'You must apply the rates in the percentage tables to your property's unadjusted basis', meaning basis reduced by the section 179 deduction and the special allowance. The original convention and the 2025 year of recovery are used, and zero is entered after the recovery period ends."
+  - key: "26(h)"
+    status: MATCH
+    reason: "For listed property used more than 50%, 'figure column (h) by following the instructions for line 19, column (g)'. The restatement does this, taking the 2025-property or prior-year amount as applicable. Listed property used 50% or less is refused."
+```

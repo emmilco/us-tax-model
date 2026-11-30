@@ -1,0 +1,211 @@
+lines:
+  - key: "roster_ok"
+    status: MATCH
+    reason: "The roster check agrees with the filing-status rule for taxpayer and spouse entries."
+  - key: "roster_bad"
+    status: MATCH
+    reason: "This is the complement of the roster check."
+  - key: "hsa_step1_sum"
+    status: MISMATCH
+    reason: "Form 8889 line 6 divides the single family contribution limit between spouses; adding both spouses' Step 1 limits double counts that limit."
+  - key: "hsa_share_sum"
+    status: MATCH
+    reason: "Adding the spouses' allocable shares gives the total family contribution limit under Form 8889 line 6."
+  - key: "birth_year_bad_count"
+    status: MATCH
+    reason: "The count matches the entry check for impossible years of birth among person entries."
+  - key: "birth_year_bad"
+    status: MATCH
+    reason: "The flag is true when the count of impossible birth years is more than zero."
+  - key: "under16_count"
+    status: MATCH
+    reason: "The count matches the entry check for person entries under age 16 at the end of 2025."
+  - key: "filer_under16"
+    status: MATCH
+    reason: "The flag is true when the under-16 person count is more than zero."
+  - key: "tin_count"
+    status: MATCH
+    reason: "The count matches the SSN or ITIN identification rule for the persons on the return."
+  - key: "all_tin"
+    status: MATCH
+    reason: "The comparison checks that all person entries have an SSN or ITIN, or an ITIN application."
+  - key: "id_count"
+    status: MATCH
+    reason: "The count matches the SSN or ITIN identification helper for person entries."
+  - key: "ctc_ssn"
+    status: MATCH
+    reason: "For a joint return, one spouse may have the employment-valid SSN and the other need only have an SSN or ITIN; this matches that rule."
+  - key: "considered_unmarried"
+    status: MATCH
+    reason: "The input follows the head of household considered-unmarried rules in the IRS text."
+  - key: "considered_unmarried_if_married"
+    status: MATCH
+    reason: "The helper asks the considered-unmarried question only when the person is married at year end."
+  - key: "not_married"
+    status: MATCH
+    reason: "This is the negation of married at the end of 2025."
+  - key: "unmarried"
+    status: MISMATCH
+    reason: "Pub. 501 provides that if your spouse died during the year, you are considered married for the whole year for filing status; this helper can still return true through not_married when the spouse died in 2025."
+  - key: "ever_married"
+    status: MATCH
+    reason: "The input matches the IRS marriage definition, including common law marriage and excluding registered domestic partnerships."
+  - key: "status_states_marriage"
+    status: MATCH
+    reason: "The listed filing statuses are ones taken only by a person who is or was married."
+  - key: "marriage_possible"
+    status: MATCH
+    reason: "The helper uses ever-married for single/head of household and the marriage-implying filing statuses otherwise."
+  - key: "married_dec31"
+    status: MATCH
+    reason: "The input follows the IRS marital-status rules for year end, divorce, separation, annulment, and common law marriage."
+  - key: "married"
+    status: MATCH
+    reason: "The helper asks the year-end marriage question only when a marriage is possible, otherwise false."
+  - key: "community_property"
+    status: MATCH
+    reason: "The state list matches the IRS community property states."
+  - key: "spouse_cp_domicile"
+    status: MATCH
+    reason: "The input asks whether the spouse lived in or was domiciled in a community property state while married."
+  - key: "ask_spouse_cp_domicile"
+    status: MISMATCH
+    reason: "Pub. 555 applies to married taxpayers filing separate returns, and the input says this is asked only when not filing jointly; this gate is also true for married filing jointly."
+  - key: "spouse_cp_domicile_if_asked"
+    status: MISMATCH
+    reason: "It uses the same overbroad gate, so it can ask the spouse community-property question on a joint return although the input says it is asked only when not filing jointly."
+  - key: "cp_any"
+    status: MATCH
+    reason: "The helper matches the rule that either spouse's community-property domicile can matter when the filer's own answer is no."
+  - key: "hoh_cp_married"
+    status: MATCH
+    reason: "The helper matches the married head-of-household community-property condition."
+  - key: "hoh_community_property"
+    status: MATCH
+    reason: "The helper applies the community-property question only to head of household status."
+  - key: "credit_disallowed"
+    status: MATCH
+    reason: "The input matches the Form 8862 disallowance and 2- or 10-year period rule for the listed credits."
+  - key: "eic_claimed"
+    status: MATCH
+    reason: "The helper follows the EIC steps and the credit being more than zero after Steps 1 through 5 are passed."
+  - key: "credit_disallowed_if_claimed"
+    status: MATCH
+    reason: "The helper asks the prior-disallowance question only when one of the listed credits is claimed."
+  - key: "ctc_disallowed_claim"
+    status: MATCH
+    reason: "The helper combines a figured child tax credit or credit for other dependents with an earlier disallowance."
+  - key: "eic_disallowed_claim"
+    status: MATCH
+    reason: "The helper combines a claimed EIC with an earlier disallowance."
+  - key: "hoh_absence_from_test1"
+    status: MATCH
+    reason: "The helper correctly makes the absence issue irrelevant when Test 1 is met."
+  - key: "hoh_absence_from_cost"
+    status: MATCH
+    reason: "The helper requires the home-cost payment before reaching the Test 2 absence issue."
+  - key: "hoh_absence_from_test2"
+    status: MATCH
+    reason: "The helper reaches the absence issue only when no Test 2 person qualifies."
+  - key: "no_test2_persons"
+    status: MATCH
+    reason: "The helper is true exactly when the Test 2 person count is zero."
+  - key: "any_test2_absence"
+    status: MATCH
+    reason: "The helper is true exactly when the absence-only Test 2 count is more than zero."
+  - key: "hoh_absence"
+    status: MATCH
+    reason: "The helper tests the absence issue only for an unmarried or considered-unmarried filer."
+  - key: "any_test2_person"
+    status: MATCH
+    reason: "The helper is true exactly when at least one Test 2 person qualifies."
+  - key: "test2_met"
+    status: MATCH
+    reason: "Test 2 requires paying over half the home cost and a qualifying person living with the filer, as this helper states."
+  - key: "hoh_eligible"
+    status: MATCH
+    reason: "The helper matches the IRS rule that head of household requires being unmarried or considered unmarried and Test 1 or Test 2 applying."
+  - key: "hoh_fails"
+    status: MATCH
+    reason: "The helper flags head of household only when the eligibility helper is false."
+  - key: "dependents_listed"
+    status: MATCH
+    reason: "The count matches the number of dependent entries."
+  - key: "dependents_any"
+    status: MATCH
+    reason: "The helper is true exactly when the dependent count is more than zero."
+  - key: "hoh_missed_cost"
+    status: MATCH
+    reason: "The helper correctly tests the home-cost condition before reading the Test 2 person tests."
+  - key: "test2_lived_persons"
+    status: MISMATCH
+    reason: "IRS Test 2 includes an unmarried qualifying child who is not your dependent and similar children; counting only dependent entries omits them."
+  - key: "hoh_missed_person"
+    status: MATCH
+    reason: "The comparison correctly tests whether more Test 2 persons lived with the filer than the absence-only count."
+  - key: "hoh_missed_test2"
+    status: MISMATCH
+    reason: "Test 2 can be met by a qualifying child who is not your dependent, so it cannot be false merely because no dependent is listed."
+  - key: "hoh_missed"
+    status: MISMATCH
+    reason: "The IRS says to check head of household if either Test 1 or Test 2 applies; this helper checks only Test 2 and expressly does not check Test 1."
+  - key: "spouse_died_this_year"
+    status: MATCH
+    reason: "The input matches the question asked for the spouse-death filing-status rules."
+  - key: "spouse_died_this_year_if_ever_married"
+    status: MATCH
+    reason: "The helper asks the spouse-death question only when a marriage is possible."
+  - key: "widowed_this_year"
+    status: MATCH
+    reason: "The helper flags single or head of household status when the spouse died in 2025."
+  - key: "cp_married"
+    status: MATCH
+    reason: "The input matches the community-property question for a marriage that ended during 2025."
+  - key: "cp_married_if_ever_married"
+    status: MATCH
+    reason: "The helper asks the part-year community-property marriage question only when a marriage is possible."
+  - key: "cp_not_joint"
+    status: MATCH
+    reason: "The helper requires community-property domicile and no marriage at year end, then uses the part-year marriage question."
+  - key: "cp_unmarried"
+    status: MATCH
+    reason: "The helper correctly makes a year-end marriage false and otherwise reaches the part-year marriage question."
+  - key: "cp_marriage_ended"
+    status: MATCH
+    reason: "The helper applies the part-year community-property marriage test to non-joint filing statuses."
+  - key: "rdp_community_property"
+    status: MATCH
+    reason: "The helper matches the Pub. 555 rule for registered domestic partners in Nevada, Washington, or California when not filing jointly."
+  - key: "joint_unmarried"
+    status: MATCH
+    reason: "The helper is true only when not married at year end and no spouse died in 2025."
+  - key: "no_spouse_died"
+    status: MATCH
+    reason: "This is the negation of the spouse-died-in-2025 helper."
+  - key: "filing_status_conflict"
+    status: MATCH
+    reason: "The helper matches the current marriage-status conflicts for single, joint, and separate returns; widow-specific rules are handled separately."
+  - key: "mfs"
+    status: MATCH
+    reason: "The helper identifies married filing separately status."
+  - key: "mfs_spouse_notice"
+    status: MATCH
+    reason: "The notice applies on a married filing separately return, as the helper indicates."
+  - key: "mfs_living"
+    status: MATCH
+    reason: "The categories correctly distinguish living together in the last six months, only before July, or never in 2025."
+  - key: "mfs_living_else"
+    status: MATCH
+    reason: "The default together-late value avoids the lived-apart tests when the return is not married filing separately."
+  - key: "mfs_living_if_mfs"
+    status: MATCH
+    reason: "The helper asks the living-together question only on a married filing separately return."
+  - key: "mfs_apart_all_year"
+    status: MATCH
+    reason: "The helper is true exactly for the apart-all-year category."
+  - key: "mfs_apart_last6"
+    status: MATCH
+    reason: "The helper is true for apart-last-six-months or apart-all-year, meaning the spouse did not live with the filer in the last six months."
+  - key: "mfs_community_property"
+    status: MATCH
+    reason: "The helper applies the community-property question only to married filing separately status."

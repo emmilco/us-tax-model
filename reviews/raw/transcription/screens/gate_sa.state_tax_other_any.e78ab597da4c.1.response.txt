@@ -1,0 +1,12 @@
+```yaml
+verdict: "COVERS"
+findings:
+  - kind: "WIDE"
+    situation: "A filer whose only qualifying payment is U.S. territory income tax tied to excluded income, or state tax withheld from 1099-NEC income already deducted on Schedule C, answers yes, but the gated line gets nothing."
+    irs_text: "i1040sca p. 3: \"don't include any U.S. territory taxes you paid that are allocable to excluded income\"; \"don't include on line 5a any withheld taxes you deducted on other forms, such as Schedule C, E, or F\""
+    why: "The gate's help tells these filers to count such payments, so they answer yes even though the line is zero. This only adds questions; it drops no amount."
+  - kind: "WIDE"
+    situation: "A filer whose only 2025 payment was penalties or interest on a prior-year state return answers yes, but the gated line gets nothing."
+    irs_text: "i1040sca p. 3: \"State and local income taxes paid in 2025 for a prior year ... Don't include penalties or interest.\""
+    why: "The gate question does not exclude penalties or interest, so the condition holds when the line is zero. This leans to yes, as gates are designed to."
+```

@@ -1,0 +1,19 @@
+```yaml
+verdict: "NARROW"
+findings:
+  - kind: "NARROW"
+    situation: "Part of the period's tuition was paid in 2024. The 2025 assistance exceeds the amount paid in 2025 but not the period's full tuition, so the filer answers no while worksheet line 3 exceeds line 1."
+    source_text: "i8863 p. 9: \"1. Total qualified education expenses paid for or on behalf of the student in 2025 for the academic period\"; p. 4: \"You cannot use any amount you paid in 2024 or 2026 to figure the qualified education expenses you use to figure your 2025 education credit(s).\""
+    why: "The question compares against \"that period's qualified education expenses\" with no limit to amounts paid in 2025. The worksheet compares only against expenses paid in 2025."
+    bound: ""
+  - kind: "WIDE"
+    situation: "An American opportunity credit student buys required books at an off-campus store. Assistance exceeds tuition and fees but not tuition, fees and books, so the filer answers yes although worksheet line 3 does not exceed line 1."
+    source_text: "Question: \"qualified education expenses that had to be paid to the institution (tuition, required fees and course materials required to be paid to the institution)\"; i8863 p. 4: \"American opportunity credit: Qualified education expenses include ... course materials ... whether or not the materials are purchased from the educational institution\""
+    why: "The question uses the lifetime learning credit definition of expenses. For the American opportunity credit, line 1 is larger, so the question reports an excess where none exists."
+    bound: ""
+  - kind: "WIDE"
+    situation: "The only excess comes from assistance received in 2026 after the return is filed, from a refund of expenses not paid in 2025, or from an academic period that did not begin (or is not treated as beginning) in 2025, such as fall 2024. The filer answers yes."
+    source_text: "i8863 p. 9: \"b. Tax-free educational assistance received in 2026 (and before you file your 2025 tax return)\"; \"c. Refunds of qualified education expenses paid in 2025 if the refund is received in 2025 or in 2026 before you file\"; \"for each academic period beginning or treated as beginning ... in 2025\""
+    why: "The question puts no year or timing limit on the assistance, the refunds or the academic period. It brings in amounts and periods the worksheet excludes."
+    bound: ""
+```

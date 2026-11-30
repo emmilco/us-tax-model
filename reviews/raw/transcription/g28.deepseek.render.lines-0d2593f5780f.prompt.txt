@@ -1,0 +1,444 @@
+You are checking whether a program's plain-English restatement of each printed line of an IRS form
+or worksheet says what the IRS text says. Work ONLY from the IRS text provided below. Do not rely on
+memory of the tax law or of any software; if the text does not say it, it is not evidence.
+
+# The form
+
+Form id: g28
+Title: 28% Rate Gain Worksheet — distribution-only path
+Tax year: 2025
+
+# Restated lines
+
+Each line as the program restates it, with its value type and any refusal rule (a case the program
+declines to compute, naming the form the filer must use instead). Amounts are dollars; a "line N" is
+a line of this form unless another form's id precedes it. A value in quotes after the word helper is
+one of the program's intermediate values; helpers are not printed on the IRS form. Where a line to
+judge is itself a helper (keyed h1, h2, ...), its label states what the program means it to be and
+the restatement is how it is computed; judge both against the text. Other helpers are defined in
+the glossary. "Input" means the filer supplies the amount from the named record.
+
+This is a line-scoped review: only the lines listed here are judged in it; the form's other lines are judged separately.
+
+- printed "4" (NonNegDollars): Enter the amount from div helper "Collectibles (28%) gain, box 2d, when capital gain distributions (box 2a) are above zero; zero otherwise".
+    reported on this line only for an entry where: Schedule D line 17 is Yes, so the worksheet is reached (otherwise the line is left out for that entry)
+- printed "7" (NonNegDollars): Subtract sd helper "No amount on an inapplicable line" from helper "Add g28.line1, g28.line2, g28.line3, g28.line4, g28.line5, g28.line6". If zero or less, enter -0-.
+    reported on this line only for an entry where: Schedule D line 17 is Yes, so the worksheet is reached (otherwise the line is left out for that entry)
+
+# Glossary of helper values and gates
+
+A gate named in a refusal ("when X is true") is listed by its id with its label and restatement.
+Within a glossary entry, an unqualified line name belongs to the form named on that entry.
+
+- div.box2d_if_capital_gain "Collectibles (28%) gain, box 2d, when capital gain distributions (box 2a) are above zero; zero otherwise" (on div) (NonNegDollars): Choose — [helper "Capital gain distributions (box 2a) are above zero" = true → helper "Collectibles (28%) gain, box 2d"] [helper "Capital gain distributions (box 2a) are above zero" = false → helper "No amount in a box whose condition does not hold"]
+- sd.zero "No amount on an inapplicable line" (on sd) (NonNegDollars): Enter $0 (sales.zero).
+- g28.combined "Add g28.line1, g28.line2, g28.line3, g28.line4, g28.line5, g28.line6" (Dollars): Add line 1, line 2, line 3, line 4, line 5, and line 6.
+- div.has_capital_gain "Capital gain distributions (box 2a) are above zero" (on div) (Bool): sd helper "Capital gain distributions, generally Form 1099-DIV box 2a, when you or your spouse received dividends or other distributions; zero otherwise" > $0
+- div.box2d "Collectibles (28%) gain, box 2d" (on div) (NonNegDollars): Input — Collectibles (28%) gain, box 2d
+- div.zero "No amount in a box whose condition does not hold" (on div) (NonNegDollars): Enter $0 (sales.zero).
+- line 1 "Enter the total of all collectibles gain or (loss) from items you reported on Form 8949, Part II" (a line of this form judged separately) (NonNegDollars): Enter the amount from div helper "Zero only after distribution scope checks".
+- line 2 "Enter as a positive number the total of: any section 1202 exclusion you reported in column (g) of Form 8949, Part II, with code “Q” in column (f), that is 50% of the gain; 2/3 of any such exclusion that is 60% of the gain; and 1/3 of any such exclusion that is 75% of the gain. Don’t make an entry for any section 1202 exclusion that is 100% of the gain" (a line of this form judged separately) (NonNegDollars): Enter the amount from div helper "Zero only after distribution scope checks".
+- line 3 "Enter the total of all collectibles gain or (loss) from Form 4684, line 4 (but only if Form 4684, line 15, is more than zero); Form 6252; Form 6781, Part II; and Form 8824" (a line of this form judged separately) (NonNegDollars): Enter the amount from div helper "Zero only after distribution scope checks".
+- line 5 "Long-term capital loss carryover from Schedule D, line 14 (a loss, negative); Schedule K-1 (Form 1041), box 11, code D is refused by the Schedule D screen" (a line of this form judged separately) (Dollars): Enter the amount from sd line 14.
+- line 6 "If Schedule D, line 7, is a (loss), enter that (loss) here. Otherwise, enter -0-" (a line of this form judged separately) (Dollars): Enter the smaller of sd line 7 or sd helper "No amount on an inapplicable line".
+- sd.distributions_if_dividends "Capital gain distributions, generally Form 1099-DIV box 2a, when you or your spouse received dividends or other distributions; zero otherwise" (on sd) (NonNegDollars): Choose — [div helper "In 2025, did you (or your spouse) receive any dividends or other distributions from a company or a fund, with or without a Form 1099-DIV? Count amounts that were reinvested, credited to an account or paid in shares or other property. Answer Yes if any of these applies:" = true → helper "Capital gain distributions, generally Form 1099-DIV box 2a"] [div helper "In 2025, did you (or your spouse) receive any dividends or other distributions from a company or a fund, with or without a Form 1099-DIV? Count amounts that were reinvested, credited to an account or paid in shares or other property. Answer Yes if any of these applies:" = false → div helper "No amount in a box whose condition does not hold"]
+- div.any "In 2025, did you (or your spouse) receive any dividends or other distributions from a company or a fund, with or without a Form 1099-DIV? Count amounts that were reinvested, credited to an account or paid in shares or other property. Answer Yes if any of these applies:
+
+    - a Form 1099-DIV for 2025, or the dividends section of a broker's consolidated statement or another substitute statement, shows an amount in your (or your spouse's) name, even if it was paid in early 2026 or no cash was paid (such as a deemed dividend on a convertible bond)
+    - dividends from stock or from a mutual fund, ETF, money market fund or REIT
+    - capital gain distributions, exempt-interest dividends, nondividend distributions (a return of capital) or liquidation distributions
+    - dividends paid to you as a participant in an employee stock ownership plan (ESOP)
+    - dividends received in your name that belong to someone else (as a nominee), or dividends that belong to you but were paid in someone else's name, such as your share of an account you own with a parent or another person
+    - a corporation you own paid your personal expenses or gave you property, and the amount is treated as a dividend
+    - dividends from a foreign company, dividends reported on a Schedule K-1, or dividends received without any form" (on div) (Bool): Input — In 2025, did you (or your spouse) receive any dividends or other distributions from a company or a fund, with or without a Form 1099-DIV? Count amounts that were reinvested, credited to an account or paid in shares or other property. Answer Yes if any of these applies:
+
+    - a Form 1099-DIV for 2025, or the dividends section of a broker's consolidated statement or another substitute statement, shows an amount in your (or your spouse's) name, even if it was paid in early 2026 or no cash was paid (such as a deemed dividend on a convertible bond)
+    - dividends from stock or from a mutual fund, ETF, money market fund or REIT
+    - capital gain distributions, exempt-interest dividends, nondividend distributions (a return of capital) or liquidation distributions
+    - dividends paid to you as a participant in an employee stock ownership plan (ESOP)
+    - dividends received in your name that belong to someone else (as a nominee), or dividends that belong to you but were paid in someone else's name, such as your share of an account you own with a parent or another person
+    - a corporation you own paid your personal expenses or gave you property, and the amount is treated as a dividend
+    - dividends from a foreign company, dividends reported on a Schedule K-1, or dividends received without any form
+- sd.distributions "Capital gain distributions, generally Form 1099-DIV box 2a" (on sd) (NonNegDollars): Input — Capital gain distributions, generally Form 1099-DIV box 2a
+
+Lines of other forms named above, with the IRS wording of each:
+- sd line 14: "Long-term capital loss carryover, from line 13 of the Capital Loss Carryover Worksheet (a loss, negative)"
+- sd line 7: "Combine the amounts for Schedule D line 7"
+
+# What to decide
+
+For each printed line, compare the restatement with what the IRS text says for that line: the line's
+own words on the form or worksheet, and any instruction text for it in the pages given. Decide:
+
+- MATCH: the restatement computes what the IRS line says, allowing for wording. A refusal or a
+  helper may narrow a line to the cases the program supports; that is still a MATCH when the
+  restatement is right within those cases and the refusal names what is excluded.
+- MISMATCH: the restatement computes something different from the IRS line: a different operand,
+  direction, rate, threshold, condition, rounding or omission that would change the value. Quote
+  the IRS words that differ.
+- UNCLEAR: the restatement cannot be judged from the IRS text given. Say what is missing.
+
+Judge every line listed above, in order, exactly once, keyed exactly as shown in quotes after
+"printed" (a printed number, or a marker qualified by a line id when rows share it) or by its helper name.
+
+# Output
+
+Return ONLY a YAML document of the form
+
+lines:
+  - key: "<printed number or helper name>"
+    status: MATCH | MISMATCH | UNCLEAR
+    reason: "<one or two sentences; for MISMATCH quote the IRS text that differs>"
+
+No prose before or after the YAML.
+
+# IRS text (archived snapshots; page markers show document, revision and page)
+
+===== i1040sd (2025; printed date 2025-12-11) page 11 of 16, in reading order =====
+If you had a second transaction that was the same except that the proceeds were $5,000 and the basis was $3,000, combine the two transactions. Enter $11,000 ($6,000 + $5,000) on Schedule D, line 8a, column (d); $5,000 ($2,000 + $3,000) in column (e); and $6,000 ($11,000 − $5,000) in column (h).
+Example 2—Basis Not Reported to the IRS
+You received a Form 1099-B or Form 1099-DA. It shows proceeds (in box 1d on Form 1099-B or box 1f on Form 1099-DA) of $6,000 and cost or other basis (in box 1e on Form 1099-B or box 1g on Form 1099-DA) of $2,000. Box 12 on Form 1099-B or box 2 on Form 1099-DA isn’t checked, meaning that basis wasn’t reported to the IRS. Don’t report this transaction on line 1a or line 8a. Instead, report the transaction on Form 8949. Complete all necessary pages of Form 8949 before completing line 1b, 2, 3, 8b, 9, or 10 of Schedule D.
+Example 3—Adjustment
+You received a Form 1099-B or Form 1099-DA. It shows proceeds (in box 1d on Form 1099-B or box 1f on Form 1099-DA) of $6,000 and cost or other basis (in box 1e on Form 1099-B or box 1g on Form 1099-DA) of $2,000. Box 12 on Form 1099-B or box 2 on Form 1099-DA is checked, meaning that basis was reported
+to the IRS. However, the basis shown (in box 1e on Form 1099-B or box 1g on Form 1099-DA) is incorrect. Don’t report this transaction on line 1a or line 8a. Instead, report the transaction on Form 8949. See the Instructions for Form 8949, columns (f), (g), and (h). Complete all necessary pages of Form 8949 before completing line 1b, 2, 3, 8b, 9, or 10 of Schedule D.
+Lines 1b, 2, 3, 8b, 9, and 10, Column (h)—Transactions Reported on Form 8949
+Figure gain or loss on each line. First, subtract the cost or other basis in column (e) from the proceeds (sales price) in column (d). Then combine the result with any adjustments in column (g). Enter the gain or loss in column (h). Enter negative amounts in parentheses.
+Example 1—gain. Column (d) is $6,000 and column (e) is $2,000. Enter $4,000 in column (h).
+Example 2—loss. Column (d) is $6,000 and column (e) is $8,000. Enter ($2,000) in column (h).
+Example 3—adjustment. Column (d) is $6,000, column (e) is $2,000, and column (g) is ($1,000). Enter $3,000 ($6,000 − $2,000 − $1,000) in column (h).
+Line 13
+See Capital Gain Distributions, earlier.
+Line 18
+If you checked “Yes” on line 17, complete the 28% Rate Gain Worksheet in these instructions if either of the following applies for 2025. • You reported in Part II of Form 8949 a section 1202 exclusion from the eligible gain on QSB stock (see Exclusion of Gain on Qualified Small Business (QSB) Stock, earlier). • You reported in Part II of Form 8949 a collectibles gain or (loss). A collectibles gain or (loss) is any long-term gain or deductible long-term loss from the sale or exchange of a collectible that is a capital asset.
+Collectibles include works of art, rugs, antiques, metals (such as gold, silver, and platinum bullion), gems, stamps, coins, alcoholic beverages, and certain other tangible property.
+Include on the worksheet any gain (but not loss) from the sale or exchange of an interest in a partnership, S corporation, or trust held for more than 1 year and attributable to unrealized appreciation of collectibles. For details, see Regulations section 1.1(h)-1. Also, attach the statement required under Regulations section 1.1(h)-1(e).
+28% Rate Gain Worksheet—Line 18
+Keep for Your Records
+1. Enter the total of all collectibles gain or (loss) from items you reported on Form 8949, Part II . . . . . . . . . . . . . . . . . . .
+1.
+2. Enter as a positive number the total of: • Any section 1202 exclusion you reported in column (g) of Form 8949, Part II, with code “Q” in column (f), that is 50% of the gain; • 2 / 3 of any section 1202 exclusion you reported in column (g) of Form 8949, Part II, with code “Q” in column (f), that is 60% of the gain; and • 1 / 3 of any section 1202 exclusion you reported in column (g) of Form 8949, Part II, with code “Q” in column (f), that is 75% of the gain. Don’t make an entry for any section 1202 exclusion that is 100% of the gain.
+......................
+2.
+3. Enter the total of all collectibles gain or (loss) from Form 4684, line 4 (but only if Form 4684, line 15, is more than zero); Form 6252; Form 6781, Part II; and Form 8824 . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .
+3.
+4. Enter the total of any collectibles gain reported to you on: • Form 1099-DIV, box 2d; • Form 2439, box 1d; and • Schedule K-1 from a partnership, S corporation, estate, or trust.
+....................
+4.
+5. Enter your long-term capital loss carryovers from Schedule D, line 14; and Schedule K-1 (Form 1041), box 11, code D . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .
+5. (
+)
+6. If Schedule D, line 7, is a (loss), enter that (loss) here. Otherwise, enter -0- . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .
+6. (
+)
+7. Combine lines 1 through 6. If zero or less, enter -0-. If more than zero, also enter this amount on Schedule D, line 18 . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .
+7.
+Line 19
+If you checked “Yes” on line 17, complete the Unrecaptured Section 1250 Gain Worksheet in these instructions if any of the following apply for 2025.
+• You sold or otherwise disposed of section 1250 property (generally, real property that you depreciated) held more than 1 year. • You received installment payments for section 1250 property held more than 1
+year for which you are reporting gain on the installment method. • You received a Schedule K-1 from an estate or trust, a partnership, or an S corporation that shows “unrecaptured section 1250 gain.”
+11
+
+
+===== f1099div (January 2024 (continuous-use form)) page 1 of 6, as laid out =====
+                                         Attention:
+Copy A of this form is provided for informational purposes only. Copy A appears in red,
+similar to the official IRS form. The official printed version of Copy A of this IRS form is
+scannable, but the online version of it, printed from this website, is not. Do not print and file
+copy A downloaded from this website; a penalty may be imposed for filing with the IRS
+information return forms that can’t be scanned. See part O in the current General
+Instructions for Certain Information Returns, available at IRS.gov/Form1099, for more
+information about penalties.
+Please note that Copy B and other copies of this form, which appear in black, may be
+downloaded and printed and used to satisfy the requirement to provide the information to
+the recipient.
+If you have 10 or more information returns to file, you may be required to file e-file. Go to
+IRS.gov/InfoReturn for e-file options.
+If you have fewer than 10 information returns to file, we strongly encourage you to e-file. If
+you want to file them on paper, you can place an order for the official IRS information
+returns, which include a scannable Copy A for filing with the IRS and all other applicable
+copies of the form, at IRS.gov/EmployerForms. We’ll mail you the forms you request and
+their instructions, as well as any publications you may order.
+See Publications 1141, 1167, and 1179 for more information about printing these forms.
+
+
+===== f1099div (January 2024 (continuous-use form)) page 2 of 6, as laid out =====
+                     9191                       VOID               CORRECTED
+ PAYER’S name, street address, city or town, state or province, country, ZIP   1a Total ordinary dividends         OMB No. 1545-0110
+ or foreign postal code, and telephone no.
+
+                                                                               $
+                                                                                                                   Form   1099-DIV                 Dividends and
+                                                                               1b Qualified dividends              (Rev. January 2024)              Distributions
+                                                                                                                       For calendar year
+                                                                               $
+                                                                               2a Total capital gain distr.        2b Unrecap. Sec. 1250 gain                    Copy A
+                                                                               $                                   $                                                For
+ PAYER’S TIN                            RECIPIENT’S TIN                        2c Section 1202 gain                2d Collectibles (28%) gain          Internal Revenue
+                                                                               $                                   $                                     Service Center
+                                                                               2e Section 897 ordinary dividends   2f Section 897 capital gain
+                                                                                                                                                       File with Form 1096.
+                                                                               $                                   $
+ RECIPIENT’S name                                                              3    Nondividend distributions      4     Federal income tax withheld
+                                                                               $                                   $                                  For Privacy Act
+                                                                               5    Section 199A dividends         6     Investment expenses
+                                                                                                                                                      and Paperwork
+                                                                                                                                                       Reduction Act
+ Street address (including apt. no.)                                           $                                $
+                                                                                                                                                      Notice, see the
+                                                                               7 Foreign tax paid               8 Foreign country or U.S. possession
+                                                                                                                                                     current General
+                                                                                                                                                     Instructions for
+ City or town, state or province, country, and ZIP or foreign postal code      $                                                                              Certain
+                                                                               9 Cash liquidation distributions 10 Noncash liquidation distributions     Information
+                                                                               $                                $                                           Returns.
+                                                             11 FATCA filing   12 Exempt-interest dividends        13 Specified private activity
+                                                                requirement                                           bond interest dividends
+
+                                                                               $                                   $
+ Account number (see instructions)                             2nd TIN not.    14 State    15 State identification no. 16 State tax withheld
+                                                                                                                   $
+                                                                                                                   $
+Form 1099-DIV (Rev. 1-2024)                      Cat. No. 14415N                   www.irs.gov/Form1099DIV             Department of the Treasury - Internal Revenue Service
+Do Not Cut or Separate Forms on This Page                                          —      Do Not Cut or Separate Forms on This Page
+
+
+===== f1099div (January 2024 (continuous-use form)) page 3 of 6, as laid out =====
+                                                VOID               CORRECTED
+ PAYER’S name, street address, city or town, state or province, country, ZIP   1a Total ordinary dividends         OMB No. 1545-0110
+ or foreign postal code, and telephone no.
+
+                                                                               $
+                                                                                                                   Form   1099-DIV                        Dividends and
+                                                                               1b Qualified dividends              (Rev. January 2024)                     Distributions
+                                                                                                                       For calendar year
+                                                                               $
+                                                                               2a Total capital gain distr.        2b Unrecap. Sec. 1250 gain                       Copy 1
+                                                                               $                                   $                                          For State Tax
+ PAYER’S TIN                            RECIPIENT’S TIN                        2c Section 1202 gain                2d Collectibles (28%) gain                  Department
+                                                                               $                                   $
+                                                                               2e Section 897 ordinary dividends   2f Section 897 capital gain
+                                                                               $                                   $
+ RECIPIENT’S name                                                              3   Nondividend distributions       4     Federal income tax withheld
+                                                                               $                                   $
+                                                                               5   Section 199A dividends          6     Investment expenses
+ Street address (including apt. no.)                                           $                                   $
+                                                                               7   Foreign tax paid                8     Foreign country or U.S. possession
+
+
+ City or town, state or province, country, and ZIP or foreign postal code      $
+                                                                               9   Cash liquidation distributions 10 Noncash liquidation distributions
+                                                                               $                                   $
+                                                              11 FATCA filing 12 Exempt-interest dividends         13 Specified private activity
+                                                                 requirement                                          bond interest dividends
+
+                                                                               $                                   $
+ Account number (see instructions)                                             14 State    15 State identification no. 16 State tax withheld
+                                                                                                                   $
+                                                                                                                   $
+Form 1099-DIV (Rev. 1-2024)                                   www.irs.gov/Form1099DIV                                  Department of the Treasury - Internal Revenue Service
+
+
+===== f1099div (January 2024 (continuous-use form)) page 4 of 6, as laid out =====
+                                                                   CORRECTED (if checked)
+ PAYER’S name, street address, city or town, state or province, country, ZIP   1a Total ordinary dividends          OMB No. 1545-0110
+ or foreign postal code, and telephone no.
+
+                                                                               $
+                                                                                                                   Form    1099-DIV                        Dividends and
+                                                                               1b Qualified dividends               (Rev. January 2024)                     Distributions
+                                                                                                                        For calendar year
+                                                                               $
+                                                                               2a Total capital gain distr.         2b Unrecap. Sec. 1250 gain
+                                                                                                                                                                           Copy B
+                                                                               $                                    $
+                                                                                                                                                                  For Recipient
+ PAYER’S TIN                            RECIPIENT’S TIN                        2c Section 1202 gain                 2d Collectibles (28%) gain
+                                                                               $                                    $
+                                                                               2e Section 897 ordinary dividends    2f Section 897 capital gain
+                                                                               $                                    $
+ RECIPIENT’S name                                                              3    Nondividend distributions       4     Federal income tax withheld
+                                                                                                                                                                 This is important tax
+                                                                               $                                    $                                               information and is
+                                                                               5    Section 199A dividends          6     Investment expenses                      being furnished to
+                                                                                                                                                                    the IRS. If you are
+ Street address (including apt. no.)                                           $                                    $                                                 required to file a
+                                                                               7    Foreign tax paid                8     Foreign country or U.S. possession     return, a negligence
+                                                                                                                                                                       penalty or other
+                                                                                                                                                                      sanction may be
+ City or town, state or province, country, and ZIP or foreign postal code      $                                                                                    imposed on you if
+                                                                                                                                                               this income is taxable
+                                                                               9    Cash liquidation distributions 10 Noncash liquidation distributions                    and the IRS
+                                                                               $                                    $                                          determines that it has
+                                                                                                                                                                   not been reported.
+                                                              11 FATCA filing 12 Exempt-interest dividends          13 Specified private activity
+                                                                 requirement                                           bond interest dividends
+
+                                                                               $                                    $
+ Account number (see instructions)                                             14 State     15 State identification no. 16 State tax withheld
+                                                                                                                    $
+                                                                                                                    $
+Form 1099-DIV (Rev. 1-2024)               (keep for your records)                  www.irs.gov/Form1099DIV              Department of the Treasury - Internal Revenue Service
+
+
+===== f1099div (January 2024 (continuous-use form)) page 5 of 6, in reading order =====
+Instructions for Recipient
+Recipient’s taxpayer identification number (TIN). For your protection, this form may show only the last four digits of your TIN (SSN, ITIN, ATIN, or EIN). However, the issuer has reported your complete TIN to the IRS. Account number. May show an account or other unique number the payer assigned to distinguish your account. Box 1a. Shows total ordinary dividends that are taxable. Include this amount on the “Ordinary dividends” line of Form 1040 or 1040-SR. Also report it on Schedule B (Form 1040), if required. Box 1b. Shows the portion of the amount in box 1a that may be eligible for reduced capital gains rates. See the Instructions for Form 1040 for how to determine this amount and where to report. The amount shown may be dividends a corporation paid directly to you as a participant (or beneficiary of a participant) in an employee stock ownership plan (ESOP). Report it as a dividend on your Form 1040 or 1040-SR but treat it as a plan distribution, not as investment income, for any other purpose. Box 2a. Shows total capital gain distributions from a regulated investment company (RIC) or real estate investment trust (REIT). See How To Report in the Instructions for Schedule D (Form 1040). But, if no amount is shown in boxes 2b, 2c, 2d, and 2f and your only capital gains and losses are capital gain distributions, you may be able to report the amounts shown in box 2a on your Form 1040 or 1040-SR rather than Schedule D. See the Instructions for Form 1040. Box 2b. Shows the portion of the amount in box 2a that is unrecaptured section 1250 gain from certain depreciable real property. See the Unrecaptured Section 1250 Gain Worksheet in the Instructions for Schedule D (Form 1040). Box 2c. Shows the portion of the amount in box 2a that is section 1202 gain from certain small business stock that may be subject to an exclusion. See the Schedule D (Form 1040) instructions. Box 2d. Shows the portion of the amount in box 2a that is 28% rate gain from sales or exchanges of collectibles. If required, use this amount when completing the 28% Rate Gain Worksheet in the Instructions for Schedule D (Form 1040). Box 2e. Shows the portion of the amount in box 1a that is section 897 gain attributable to disposition of U.S. real property interests (USRPI). Box 2f. Shows the portion of the amount in box 2a that is section 897 gain attributable to disposition of USRPI. Note: Boxes 2e and 2f apply only to foreign persons and entities whose income maintains its character when passed through or distributed to its direct or
+indirect foreign owners or beneficiaries. It is generally treated as effectively connected to a trade or business within the United States. See the instructions for your tax return. Box 3. Shows a return of capital. To the extent of your cost (or other basis) in the stock, the distribution reduces your basis and is not taxable. Any amount received in excess of your basis is taxable to you as capital gain. See Pub. 550. Box 4. Shows backup withholding. A payer must backup withhold on certain payments if you did not give your TIN to the payer. See Form W-9 for information on backup withholding. Include this amount on your income tax return as tax withheld. Box 5. Shows the portion of the amount in box 1a that may be eligible for the 20% qualified business income deduction under section 199A. See the instructions for Form 8995 and Form 8995-A. Box 6. Shows your share of expenses of a nonpublicly offered RIC, generally a nonpublicly offered mutual fund. This amount is included in box 1a. Box 7. Shows the foreign tax that you may be able to claim as a deduction or a credit on Form 1040 or 1040-SR. See the Instructions for Form 1040. Box 8. This box should be left blank if a RIC reported the foreign tax shown in box 7. Boxes 9 and 10. Show cash and noncash liquidation distributions. Box 11. If the FATCA filing requirement box is checked, the payer is reporting on this Form 1099 to satisfy its account reporting requirement under chapter 4 of the Internal Revenue Code. You may also have a filing requirement. See the Instructions for Form 8938. Box 12. Shows exempt-interest dividends from a mutual fund or other RIC paid to you during the calendar year. See the Instructions for Form 1040 for where to report. This amount may be subject to backup withholding. See Box 4 above. Box 13. Shows exempt-interest dividends subject to the alternative minimum tax. This amount is included in box 12. See the Instructions for Form 6251. Boxes 14–16. State income tax withheld reporting boxes. Nominees. If this form includes amounts belonging to another person, you are considered a nominee recipient. You must file Form 1099-DIV (with a Form 1096) with the IRS for each of the other owners to show their share of the income, and you must furnish a Form 1099-DIV to each. A spouse is not required to file a nominee return to show amounts owned by the other spouse. See the current General Instructions for Certain Information Returns.
+
+
+===== f1099div (January 2024 (continuous-use form)) page 6 of 6, as laid out =====
+                                                VOID               CORRECTED
+ PAYER’S name, street address, city or town, state or province, country, ZIP   1a Total ordinary dividends         OMB No. 1545-0110
+ or foreign postal code, and telephone no.
+
+                                                                               $
+                                                                                                                   Form   1099-DIV                        Dividends and
+                                                                               1b Qualified dividends              (Rev. January 2024)                     Distributions
+                                                                                                                       For calendar year
+                                                                               $
+                                                                               2a Total capital gain distr.        2b Unrecap. Sec. 1250 gain                            Copy 2
+                                                                               $                                   $
+ PAYER’S TIN                            RECIPIENT’S TIN                        2c Section 1202 gain                2d Collectibles (28%) gain
+                                                                                                                                                                 To be filed with
+                                                                                                                                                                recipient’s state
+                                                                               $                                   $                                          income tax return,
+                                                                               2e Section 897 ordinary dividends   2f Section 897 capital gain                   when required.
+                                                                               $                                   $
+ RECIPIENT’S name                                                              3   Nondividend distributions       4     Federal income tax withheld
+                                                                               $                                   $
+                                                                               5   Section 199A dividends          6     Investment expenses
+ Street address (including apt. no.)                                           $                                   $
+                                                                               7   Foreign tax paid                8     Foreign country or U.S. possession
+
+
+ City or town, state or province, country, and ZIP or foreign postal code      $
+                                                                               9   Cash liquidation distributions 10 Noncash liquidation distributions
+                                                                               $                                   $
+                                                              11 FATCA filing 12 Exempt-interest dividends         13 Specified private activity
+                                                                 requirement                                          bond interest dividends
+
+                                                                               $                                   $
+ Account number (see instructions)                                             14 State    15 State identification no. 16 State tax withheld
+                                                                                                                   $
+                                                                                                                   $
+Form 1099-DIV (Rev. 1-2024)                                   www.irs.gov/Form1099DIV                                  Department of the Treasury - Internal Revenue Service
+
+
+===== f1040sd (2025; created 2025-10-06) page 1 of 2, as laid out =====
+SCHEDULE D                                        Capital Gains and Losses                                                               OMB No. 1545-0074
+(Form 1040)
+                                                Attach to Form 1040, 1040-SR, or 1040-NR.
+                                   Use Form 8949 to list your transactions for lines 1b, 2, 3, 8b, 9, and 10.
+                                                                                                                                           2025
+Department of the Treasury                                                                                                                Attachment
+                                  Go to www.irs.gov/ScheduleD for instructions and the latest information.                                Sequence No. 12
+Internal Revenue Service
+Name(s) shown on return                                                                                                 Your social security number
+
+
+Did you dispose of any investment(s) in a qualified opportunity fund during the tax year? . . . . . . . .                                     Yes          No
+If “Yes,” attach Form 8949 and see its instructions for additional requirements for reporting your gain or loss.
+
+ Part I        Short-Term Capital Gains and Losses—Generally Assets Held One Year or Less (see instructions)
+See instructions for how to figure the amounts to enter on                                                                 (g)                  (h) Gain or (loss)
+the lines below.                                                             (d)                   (e)               Adjustments              Subtract column (e)
+                                                                          Proceeds                Cost           to gain or loss from         from column (d) and
+This form may be easier to complete if you round off cents              (sales price)       (or other basis)     Form(s) 8949, Part I,         combine the result
+to whole dollars.                                                                                                 line 2, column (g)             with column (g)
+
+   1a   Totals for all short-term transactions reported on
+        Form 1099-B or Form 1099-DA for which basis was
+        reported to the IRS and for which you have no
+        adjustments (see instructions). However, if you
+        choose to report all these transactions on Form 8949,
+        leave this line blank and go to line 1b  . . . . .
+  1b Totals for all transactions reported on Form(s) 8949
+     with Box A or Box G checked . . . . . . . .
+  2  Totals for all transactions reported on Form(s) 8949
+     with Box B or Box H checked . . . . . . . .
+  3  Totals for all transactions reported on Form(s) 8949
+     with Box C or Box I checked . . . . . . . .
+  4  Short-term gain from Form 6252 and short-term gain or (loss) from Forms 4684, 6781, and 8824 . .                              4
+  5  Net short-term gain or (loss) from partnerships, S corporations, estates, and trusts from Schedule(s) K-1                     5
+  6  Short-term capital loss carryover. Enter the amount, if any, from line 8 of your Capital Loss
+     Carryover Worksheet in the instructions . . . . . . . . . . . . . . . . . . . .                                               6      (                          )
+  7  Net short-term capital gain or (loss). Combine lines 1a through 6 in column (h). If you have any
+     long-term capital gains or losses, go to Part II below. Otherwise, go to Part III on the back . . . .                         7
+ Part II       Long-Term Capital Gains and Losses—Generally Assets Held More Than One Year (see instructions)
+See instructions for how to figure the amounts to enter on                                                                  (g)                 (h) Gain or (loss)
+the lines below.                                                             (d)                   (e)                Adjustments             Subtract column (e)
+                                                                          Proceeds                Cost            to gain or loss from        from column (d) and
+This form may be easier to complete if you round off cents              (sales price)       (or other basis)     Form(s) 8949, Part II,        combine the result
+to whole dollars.                                                                                                  line 2, column (g)            with column (g)
+
+   8a   Totals for all long-term transactions reported on Form
+        1099-B or Form 1099-DA for which basis was
+        reported to the IRS and for which you have no
+        adjustments (see instructions). However, if you
+        choose to report all these transactions on Form 8949,
+        leave this line blank and go to line 8b   . . . . .
+  8b Totals for all transactions reported on Form(s) 8949
+     with Box D or Box J checked . . . . . . . .
+  9  Totals for all transactions reported on Form(s) 8949
+     with Box E or Box K checked . . . . . . . .
+ 10  Totals for all transactions reported on Form(s) 8949
+     with Box F or Box L checked . . . . . . . .
+ 11     Gain from Form 4797, Part I; long-term gain from Forms 2439 and 6252; and long-term gain or (loss)
+        from Forms 4684, 6781, and 8824         . . . . . . . . . . . . . . . . . . . . . .                                       11
+ 12     Net long-term gain or (loss) from partnerships, S corporations, estates, and trusts from Schedule(s) K-1                  12
+ 13     Capital gain distributions. See the instructions . . . . . . . . . . . . . . . . . . .                                    13
+ 14     Long-term capital loss carryover. Enter the amount, if any, from line 13 of your Capital Loss
+        Carryover Worksheet in the instructions . . . . . . . . . . . . . . . . . . . .                                           14 (                               )
+ 15     Net long-term capital gain or (loss). Combine lines 8a through 14 in column (h). Then, go to Part III
+        on the back . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .                                                   15
+For Paperwork Reduction Act Notice, see your tax return instructions.            Cat. No. 11338H               Schedule D (Form 1040) 2025 Created 10/6/25
+
+
+===== f1040sd (2025; created 2025-10-06) page 2 of 2, as laid out =====
+Schedule D (Form 1040) 2025                                                                                                                              Page 2
+
+Part III      Summary
+
+ 16     Combine lines 7 and 15 and enter the result       .     .   .   .   .   .   .   .   .   .   .   .   .   .   .   .   .   .   16
+
+        • If line 16 is a gain, enter the amount from line 16 on Form 1040, 1040-SR, or 1040-NR, line 7a.
+          Then, go to line 17 below.
+        • If line 16 is a loss, skip lines 17 through 20 below. Then, go to line 21. Also be sure to complete
+          line 22.
+        • If line 16 is zero, skip lines 17 through 21 below and enter -0- on Form 1040, 1040-SR, or
+          1040-NR, line 7a. Then, go to line 22.
+
+ 17     Are lines 15 and 16 both gains?
+           Yes. Go to line 18.
+           No. Skip lines 18 through 21, and go to line 22.
+
+ 18     If you are required to complete the 28% Rate Gain Worksheet (see instructions), enter the
+        amount, if any, from line 7 of that worksheet . . . . . . . . . . . . . . . . . .                                           18
+
+ 19     If you are required to complete the Unrecaptured Section 1250 Gain Worksheet (see
+        instructions), enter the amount, if any, from line 18 of that worksheet . . . . . . . . . .                                 19
+
+ 20     Are lines 18 and 19 both zero or blank and you are not filing Form 4952?
+           Yes. Complete the Qualified Dividends and Capital Gain Tax Worksheet in the instructions
+           for Form 1040, line 16. Don’t complete lines 21 and 22 below.
+
+            No. Complete the Schedule D Tax Worksheet in the instructions. Don’t complete lines 21
+            and 22 below.
+
+ 21     If line 16 is a loss, enter here and on Form 1040, 1040-SR, or 1040-NR, line 7a, the smaller of:
+
+        • The loss on line 16; or
+        • ($3,000), or if married filing separately, ($1,500)       }   .   .   .   .   .   .   .   .   .   .   .   .   .   .   .   21 (                       )
+
+
+        Note: When figuring which amount is smaller, treat both amounts as positive numbers.
+
+ 22     Do you have qualified dividends on Form 1040, 1040-SR, or 1040-NR, line 3a?
+
+            Yes. Complete the Qualified Dividends and Capital Gain Tax Worksheet in the instructions
+            for Form 1040, line 16.
+
+            No. Complete the rest of Form 1040, 1040-SR, or 1040-NR.
+
+                                                                                                                                     Schedule D (Form 1040) 2025
+

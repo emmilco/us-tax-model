@@ -1,0 +1,43 @@
+lines:
+  - key: "1"
+    status: MATCH
+    reason: "IRS line 1 is taxable interest, includible from Form 1040 line 2b; the refusals only exclude unsupported cases and the section 6013(g)/(h) checkbox election."
+  - key: "3"
+    status: MATCH
+    reason: "IRS line 3 is annuity gross income, and the unsupported gate excludes annuities; in the supported slice with no annuity, the amount is zero."
+  - key: "4a"
+    status: MATCH
+    reason: "IRS line 4a includes Schedule 1 line 5 among the listed amounts; business and pass-through amounts are excluded by f8960.unsupported, leaving the Schedule 1 line 5 amount in the supported slice."
+  - key: "4b"
+    status: MATCH
+    reason: "IRS line 4b is the non-section 1411 trade or business adjustment; the unsupported gate excludes those business or pass-through adjustments, leaving zero."
+  - key: "5b"
+    status: MATCH
+    reason: "IRS line 5b adjusts for excluded dispositions; f8960.unsupported excludes line 5b/5c disposition adjustments and carryforward_adj excludes the carryforward adjustment, leaving zero."
+  - key: "5c"
+    status: MATCH
+    reason: "IRS line 5c is the disposition adjustment for partnership or S corporation stock; f8960.unsupported excludes line 5b/5c disposition adjustments, leaving zero."
+  - key: "6"
+    status: MATCH
+    reason: "IRS line 6 is the CFC/PFIC adjustment; f8960.unsupported excludes CFC/PFIC holdings, leaving zero in the supported slice."
+  - key: "7"
+    status: MATCH
+    reason: "IRS line 7 is for other NII modifications; f8960.unsupported, f8960.refund, and f8960.digital_nii exclude the listed line 7 items, leaving zero in the supported slice."
+  - key: "9c"
+    status: MATCH
+    reason: "IRS line 9c is allowed miscellaneous investment expenses; f8960.unsupported excludes deductible investment expenses other than investment interest and state/local tax, leaving zero."
+  - key: "10"
+    status: MATCH
+    reason: "IRS line 10 is additional deductions or modifications, and its instructions specifically report the Schedule 1 line 18 early-withdrawal penalty there; other additional adjustments are excluded by f8960.unsupported, leaving the Schedule 1 line 18 amount."
+  - key: "4c"
+    status: MATCH
+    reason: "IRS line 4c says to combine lines 4a and 4b, which the restatement does by adding them."
+  - key: "8"
+    status: MATCH
+    reason: "IRS line 8 says to combine lines 1, 2, 3, 4c, 5d, 6, and 7, which the restatement does."
+  - key: "9b"
+    status: MISMATCH
+    reason: "IRS line 9b instructions say to include 'state, local, and foreign income taxes' and 'state, local, and foreign real property taxes,' as well as state and local personal property taxes; the restatement limits the positive amount to state/local income and property taxes, omitting includible foreign taxes not claimed as a credit."
+  - key: "13"
+    status: MATCH
+    reason: "IRS line 13 is MAGI; absent section 911 and CFC/PFIC modifications, which f8960.unsupported excludes, it is Form 1040 line 11b AGI."

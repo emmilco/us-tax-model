@@ -1,0 +1,16 @@
+```yaml
+verdict: "NARROW"
+findings:
+  - kind: "NARROW"
+    situation: "A filer with an oil, gas, or mineral royalty takes a depletion deduction (for example, percentage depletion) and depreciates or amortizes nothing, so they truthfully answer NO, and the tool computes line 21 with nothing on line 18."
+    irs_text: "f1040se Schedule E (2025), line 18: \"Depreciation expense or depletion\"; i1040se (2025) p. 7, Line 18: \"If you have an economic interest in mineral property, you may be able to take a deduction for depletion. Mineral property includes oil and gas wells, mines, and other natural deposits\""
+    why: "The question and its label ask only about depreciating or amortizing. Depletion is a separate deduction on the same line 18 and is the usual deduction for mineral royalties, which i1040se p. 6 lists first among line 4 royalties."
+  - kind: "NARROW"
+    situation: "A royalty shows a loss (line 20 exceeds line 4) and the filer is not at risk for some of the investment, but they depreciate nothing, so they answer NO and the tool enters the full loss on line 21."
+    irs_text: "i1040se (2025) p. 7, Line 21: \"If you have amounts for which you are not at risk, use Form 6198 to determine the amount of your deductible loss\"; f1040se line 21: \"If result is a (loss), see instructions to find out if you must file Form 6198\""
+    why: "Line 21 is refused only through this depreciation question, which says nothing about at-risk amounts. A loss limited by Form 6198 without any depreciation is therefore computed as an unlimited line 4 minus line 20."
+  - kind: "UNCLEAR"
+    situation: "A filer bought a copyright or patent but has never claimed depreciation or amortization on it, and could read \"Do you depreciate\" as asking what they actually do and answer NO."
+    irs_text: "i1040se (2025) p. 7, Line 18: \"Depreciation is the annual deduction you must take to recover the cost or other basis of business or investment property having a useful life substantially beyond the tax year\""
+    why: "The IRS treats depreciation as required (\"must take\"). The question's present-tense \"Do you depreciate or amortize\" can be read as asking about the filer's past practice instead of whether the property is depreciable, which would leave line 18 at zero."
+```

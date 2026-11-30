@@ -1,0 +1,29 @@
+lines:
+  - id: ftc.h_election_unavailable
+    printed: "(helper)"
+    label: "Election without Form 1116 is unavailable because a condition is not met"
+    type: Bool
+    expr:
+      op: test
+      any:
+        - op: test
+          eq: [ftc.all_passive, {const: false}]
+        - op: test
+          eq: [ftc.statements, {const: false}]
+        - op: test
+          eq: [ftc.eligible, {const: false}]
+        - op: test
+          eq: [ftc.elect, {const: false}]
+        - op: test
+          not:
+            op: test
+            le: [ftc.taxes, {param: ftc.limit}]
+  - id: ftc.credit
+    printed: "(helper)"
+    label: "Foreign tax credit allowed by the election without Form 1116"
+    type: Dollars
+    expr:
+      op: smaller_of
+      of: [ftc.taxes, f1040.line16]
+    refuses: [ftc.h_election_unavailable]
+    note: "The IRS instructions say the credit is the smaller of total foreign tax or regular tax. The supplied interface gives Form 1040 line 16 as the tax line; the Schedule 2 Part I line 1z and Form 4972 adjustments named in the Form 1116 line 20 instructions are not separately provided, so this transcription uses Form 1040 line 16 as regular tax."

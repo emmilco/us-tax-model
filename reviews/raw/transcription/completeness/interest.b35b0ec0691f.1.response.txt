@@ -1,0 +1,15 @@
+```yaml
+claims:
+  - item: "interest.amount"
+    sentences:
+      - quote: "Also include any accrued market discount that is includible in income and any gain on a contingent payment debt instrument that is includible in income as interest income."
+        page: "i1040sb p. 1"
+      - quote: "The market discount on a tax-exempt bond is taxable interest income and not tax-exempt interest."
+        page: "i1040sb p. 1"
+      - quote: "Interest credited in 2025 on deposits that you couldn’t withdraw because of the bankruptcy or insolvency of the financial institution may not have to be included in your 2025 income."
+        page: "i1040gi p. 25"
+      - quote: "List each payer’s name and the amount."
+        page: "i1040sb p. 1"
+    why_uncovered: "The question limits the payer amount to Form 1099-INT boxes 1 and 3 and Form 1099-OID boxes 1, 2 and 8. It never asks for includible accrued market discount (for example Form 1099-INT box 10 or Form 1099-OID box 5). It never asks for contingent payment debt instrument gain treated as interest. Its blanket instruction to 'exclude tax-exempt interest' could lead a filer to leave out market discount on a tax-exempt bond, which is taxable. No question or refusal deals with excluding interest on frozen deposits at a bankrupt or insolvent institution. That exclusion is a reduction, but the refusal for Schedule B special treatment lists specific adjustments and does not name it. Finally, the encoding has no field for the payer's name, so the required name-and-amount listing on line 1 cannot be produced."
+    effect: "amount"
+```

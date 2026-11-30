@@ -1,0 +1,14 @@
+```yaml
+verdict: "WIDE"
+findings:
+  - kind: "WIDE"
+    situation: "The filer's household member was married to someone else until a divorce became final mid-2025, so cohabiting violated state law for part of the year, and the filer answers yes because the relationship is lawful now or was lawful by year end."
+    source_text: "p501 p. 19, Local law violated: \"A person doesn’t meet this test if at any time during the year the relationship between you and that person violates local law.\""
+    why: "The question \"Did your relationship with this person not violate local law?\" gives no time frame and does not say that a violation at any time during 2025 disqualifies the person. A truthful yes based on the current or year-end status lets in a person the member-of-household test excludes."
+    bound: ""
+  - kind: "UNCLEAR"
+    situation: "The filer's relationship with the household member was lawful, and the filer reads the double negative \"Did your relationship with this person not violate local law?\" as asking whether it violated the law, then answers no."
+    source_text: "i1040gi p. 19, Step 4: \"if your relationship didn’t violate local law\""
+    why: "A yes/no question phrased with \"not\" can reasonably be answered either way for the same facts. A filer who answers \"no, it didn't violate\" sets the input to false and wrongly loses the qualifying relative."
+    bound: ""
+```

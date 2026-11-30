@@ -1,0 +1,36 @@
+```yaml
+lines:
+  - key: "14"
+    status: MATCH
+    reason: "Line 14 is the Residential Clean Energy Credit Limit Worksheet line 3: 'Subtract line 2 from line 1 ... If zero or less, enter -0-'. Line 1 is Form 1040 line 18, and line 2 sums the listed credits. Schedule 3 line 5b stands in for Form 5695 line 32 and the same value. The CTC/ODC uses Credit Limit Worksheet B line 14 when directed; credits the tool does not support are refused."
+  - key: "21a"
+    status: MATCH
+    reason: "This restates 'Did you incur costs for qualified energy property installed on or in connection with a home located in the United States that you use as a residence?' The listed property types come from the instructions' definition of qualified energy property. The added note that a second or rented home qualifies goes beyond the IRS text given, but it does not change what the line asks."
+  - key: "22d"
+    status: MATCH
+    reason: "The form says 'Multiply line 22c by 30% (0.30) ... Do not enter more than $600'. The line is zero when 21a or 21b is No, because the form says 'Skip lines 22 through 25 and line 29'. The missing-QMID case is refused, consistent with 'a valid QMID must be reported'."
+  - key: "23d"
+    status: MATCH
+    reason: "The form says 'Multiply line 23c by 30% (0.30) ... Do not enter more than $600'. The line is zero when 21a or 21b is No, per the skip instruction. A water heater without a QMID is refused."
+  - key: "24d"
+    status: MATCH
+    reason: "The form says 'Multiply line 24c by 30% (0.30) ... Do not enter more than $600'. The line is zero when 21a or 21b is No, per the skip instruction. A furnace or boiler without a QMID is refused."
+  - key: "25e"
+    status: MATCH
+    reason: "The form says 'Multiply line 25c by 30% (0.30) ... Do not enter more than $600'. The line is zero when 25a is No ('Skip lines 25b through 25e') or when 21a or 21b is No ('Skip lines 22 through 25')."
+  - key: "29h"
+    status: MATCH
+    reason: "The form says 'Multiply line 29g by 30% (0.30) ... Do not enter more than $2,000'. The line is zero when 21a or 21b is No, because the form says to skip line 29."
+  - key: "30"
+    status: MATCH
+    reason: "The form says 'Add lines 28 and 29h'. The refusals correctly name the excluded cases: allocation for items used less than 80% nonbusiness, joint occupancy allocation, separate main homes on a joint return, reconstructed-home timing, and new-home construction (17e and the existing-homes-only rule)."
+  - key: "32"
+    status: MATCH
+    reason: "The form says 'Enter the smaller of line 30 or line 31'. The line is zero when Part II is not completed. That is consistent with the restated text, since lines 30 and 31 would give no credit in that case."
+  - key: "32a"
+    status: MATCH
+    reason: "The instructions say 'Joint occupants of a home who are claiming the energy efficient home improvement credit must check the box on line 32a'. The restatement checks the box when Part II is completed and the filer jointly occupied a home (other than with a spouse on a joint return). The program refuses this case elsewhere."
+  - key: "32b"
+    status: MATCH
+    reason: "The instructions say 'Occupants of a condominium or cooperative who are claiming a fractional share of the qualified energy efficiency improvements or residential energy property costs must check the box on line 32b'. The restatement asks exactly this when Part II is completed and gives false otherwise."
+```

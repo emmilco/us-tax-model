@@ -1,0 +1,22 @@
+lines:
+  - key: "(a)"
+    status: MATCH
+    reason: "The restatement follows line 19 column (a): classify using Pub. 946 Appendix B Tables B-1 and B-2, with the QIP definition and the separate-property rule for additions and improvements matching the IRS text."
+  - key: "(d)"
+    status: MATCH
+    reason: "Column (d) is a recovery-period lookup by asset classification; using the GDS recovery period for the asset class matches the line 19 column (d) instruction within the property this tool supports."
+  - key: "(screen) (asset.screen)"
+    status: MATCH
+    reason: "The screen collects the categories the program treats as outside this tool, and the cost refusal identifies those screened-out cases; this is a permissible narrowing of the form within the supported cases."
+  - key: "(c)"
+    status: MISMATCH
+    reason: "IRS column (c) says: 'To find the basis for depreciation, multiply the cost or other basis of the property by the percentage of business/investment use. From that result, subtract any credits and deductions allocable to the property.' The restatement only multiplies cost by the business-use percentage and omits the required subtraction."
+  - key: "19(g)"
+    status: MATCH
+    reason: "The restatement computes MACRS depreciation for 2025 property using the GDS rate for the applicable convention; choosing half-year unless the 40%-fourth-quarter mid-quarter test applies matches line 19 column (g) within the screened cases."
+  - key: "17"
+    status: MATCH
+    reason: "Line 17 covers prior-year MACRS property; using the 2025 recovery-year rate and entering zero after the recovery period has ended matches the instruction to follow line 19 column (g)."
+  - key: "26(h)"
+    status: MATCH
+    reason: "For listed property, line 26 column (h) follows the line 19 column (g) MACRS computation; using the current-year MACRS amount and zero for the other placed-in-service period matches that within the program's exclusions."

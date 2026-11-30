@@ -1,0 +1,12 @@
+verdict: "NARROW"
+findings:
+  - kind: "NARROW"
+    situation: "A filer who was a nonresident in 2024 and filed Form 1040-NR, then files Form 1040 for 2025, is asked only about a 2024 Form 1040 or 1040-SR. Under the help text they did file for 2024, so they may answer zero or leave the question blank instead of giving their 1040-NR adjusted gross income."
+    source_text: "i1040sd p. 10, Capital Loss Carryover Worksheet line 1: \"Enter the amount from your 2024 Form 1040, 1040-SR, or 1040-NR, line 15\""
+    why: "The worksheet takes the 2024 figure from a 1040-NR as well, but the question and help name only the 1040 and 1040-SR. The 'did not file' fallback doesn't cover someone who filed a 1040-NR, so this filer is given no source for the amount."
+    bound: ""
+  - kind: "UNCLEAR"
+    situation: "Spouses who filed separate 2024 returns and file jointly for 2025 are asked for 'your' 2024 line 11. They might enter one spouse's figure or add both spouses' amounts together. Adding them and running the worksheet once gives a different carryover than running it for each spouse and then adding the carryovers."
+    source_text: "p550 p. 103: \"If you and your spouse once filed separate returns and are now filing a joint return, combine your separate capital loss carryovers.\""
+    why: "The worksheet has to be done separately for each spouse's 2024 return, and only the resulting carryovers are combined. The wording doesn't tell the filer whose return to use or whether to add the two returns, so different filers can reasonably give different amounts."
+    bound: ""

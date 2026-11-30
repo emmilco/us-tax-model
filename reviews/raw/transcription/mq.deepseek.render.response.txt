@@ -1,0 +1,22 @@
+lines:
+  - key: "q4"
+    status: MATCH
+    reason: "The IRS mid-quarter test uses the depreciable bases of MACRS property placed in service in the last 3 months of the tax year; for the supported calendar-year cases this is the October–December sum, with section 179 and personal-use reductions reflected."
+  - key: "total"
+    status: MATCH
+    reason: "The IRS compares fourth-quarter bases to the total depreciable bases of all MACRS property placed in service during the year; the helper sums the same supported 2025 bases."
+  - key: "five"
+    status: MATCH
+    reason: "Entering 5 is a correct arithmetic constant for implementing the IRS 'more than 40%' comparison as 5 times the fourth-quarter bases."
+  - key: "two"
+    status: MATCH
+    reason: "Entering 2 is a correct arithmetic constant for implementing the IRS 'more than 40%' comparison as 2 times the total bases."
+  - key: "q4x5"
+    status: MATCH
+    reason: "Multiplying the fourth-quarter bases by 5 is the left side of the equivalent comparison 5 x Q4 > 2 x Total for the IRS 'more than 40%' test."
+  - key: "totalx2"
+    status: MATCH
+    reason: "Multiplying total bases by 2 is the right side of 5 x Q4 > 2 x Total, which is equivalent to Q4 being more than 40% of total bases."
+  - key: "applies"
+    status: MATCH
+    reason: "The IRS says the mid-quarter convention applies when last-3-month bases are more than 40% of all-year bases; 5 x Q4 > 2 x Total is the same strict comparison."

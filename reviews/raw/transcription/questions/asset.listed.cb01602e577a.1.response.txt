@@ -1,0 +1,9 @@
+```yaml
+verdict: "NARROW"
+findings:
+  - kind: "NARROW"
+    situation: "A filer enters as an asset a passenger automobile of 6,000 pounds or less, or a motorcycle, pickup truck, SUV or aircraft used partly for personal purposes, and truthfully answers no because none of the three listed categories covers it."
+    source_text: "i4562 p. 3, Listed Property: \"Passenger automobiles weighing 6,000 pounds or less\" and \"Any other property used for transportation if the nature of the property lends itself to personal use, such as motorcycles, pickup trucks, SUVs, aircraft, etc.\"; p. 10: \"except for automobiles and other listed property (which are reported in Part V)\"; p. 5: \"Do not include any listed property on line 6\""
+    why: "The question lists only entertainment or recreation equipment and pre-2018 computers and leaves out transportation property. A vehicle entered on this asset roster would get a no, and its section 179, special allowance and MACRS would go to lines 6, 14, 17 and 19 instead of Part V, unless the tool keeps vehicles off this roster in some way not stated here."
+    bound: ""
+```

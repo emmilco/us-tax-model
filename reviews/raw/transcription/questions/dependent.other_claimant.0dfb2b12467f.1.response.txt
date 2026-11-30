@@ -1,0 +1,19 @@
+```yaml
+verdict: "WIDE"
+findings:
+  - kind: "WIDE"
+    situation: "A 20-year-old full-time student who provided over half of their own support lives with a grandparent who files a return, so the child meets the EIC conditions to be the grandparent's qualifying child but not the dependent conditions, and the filer answers yes."
+    source_text: "i1040gi p. 19, Step 4: \"Who wasn’t a qualifying child (see Step 1) of any taxpayer for 2025\"; Step 1 (p. 17) includes \"Who didn't provide over half of their own support for 2025\"; p501 p. 15: \"meets the relationship, age, residency, support, and joint return tests\""
+    why: "The question accepts a yes under the EIC rules, which drop the support test. That single yes feeds dependent.qc_tiebreak, which needs the dependent-rule test including support, so the person can wrongly fail the qualifying-relative test."
+    bound: ""
+  - kind: "WIDE"
+    situation: "A filer files jointly, and the child is also their spouse's child who lived with both of them, so the filer truthfully answers yes because the child meets the conditions to be the spouse's qualifying child."
+    source_text: "i1040gi p. 17: \"If the child meets the conditions to be a qualifying child of any other person (other than your spouse if filing jointly) for 2025\"; p501 p. 15: \"isn’t a qualifying child of anyone else except your spouse with whom you plan to file a joint return\""
+    why: "The question asks about \"any other person\" and drops the exclusion for a spouse on a joint return. A yes based only on the spouse wrongly triggers both tiebreak gates."
+    bound: ""
+  - kind: "UNCLEAR"
+    situation: "A child meets the EIC conditions for another person but not the dependent conditions, or the reverse."
+    source_text: "Question: \"under the dependent rules or under the EIC rules (which have no support test)\""
+    why: "The two lines need separate determinations: the EIC-rule test for dependent.eic_tiebreak and the dependent-rule test for dependent.qc_tiebreak. A single yes or no joined by \"or\" can't give both, and filers may read \"or\" as either rule or as the rule relevant to them."
+    bound: ""
+```

@@ -1,0 +1,20 @@
+```yaml
+verdict: "UNCLEAR"
+findings:
+  - kind: "UNCLEAR"
+    pattern: "8"
+    who: "A filer lived in a house as their main home from January through November 2025, moved out, and began renting it at fair rental value on December 18 under a lease running well into 2026. The house had a loss for the year (December rent less a full year of allocable depreciation and interest from the move-out date), and it is financed by a seller-carryback note."
+    why_no: "The helper 'Used as a home and rented fewer than 15 days' reads as a plain fact: they lived there most of the year and rented it 14 days. The tool computes 'not reported' and never asks the at-risk question. Under the line 2 instructions, however, days used as a main home before renting are not personal use when the unit is then rented or offered for rent for at least 12 consecutive months. So the unit was not 'used as a home', and the exclusion does not apply."
+    line: "rental.not_at_risk_if_reported"
+    irs_text: "i1040se p. 5, Line 2: \"Do not count as personal use: ... Any days you used the unit as your main home before or after renting it or offering it for rent, if you rented or tried to rent it for at least 12 consecutive months\"; p. 7, Line 21: \"If you have amounts for which you are not at risk, use Form 6198\""
+    severity: "medium"
+    fix: "Do not let the filer answer 'used as a home' directly. Ask for the days of personal use, telling the filer to leave out days they lived there as a main home before or after a rental (or offer to rent) lasting 12 or more months, and days spent mostly repairing the unit. Then compute 'used as a home' as personal days > max(14, 10% of fair-rental days)."
+  - kind: "UNCLEAR"
+    pattern: "6"
+    who: "A filer rented out a property that is not a dwelling unit, such as a vacant lot, parking space or commercial storefront, for 10 days in 2025 and also used it personally on other days. The rental had a loss, and part of the investment is protected by a guarantee from a co-owner."
+    why_no: "The helper's words 'used as a home' and 'rented fewer than 15 days' could lead them to apply the 14-day exclusion to any property they both used and rented. The exclusion covers only a dwelling unit ('a house, apartment, condominium, mobile home, boat, or similar property'), so this property must still be reported and the at-risk rules can apply."
+    line: "rental.not_at_risk_if_reported"
+    irs_text: "i1040se p. 5, Line 2: \"'Dwelling unit' (unit) means a house, apartment, condominium, mobile home, boat, or similar property\"; p. 3, At-Risk Rules: \"protected against loss by a guarantee, stop-loss agreement, or other similar arrangement\""
+    severity: "low"
+    fix: "Compute the exclusion only when the property type (line 1b code) is a dwelling unit (codes 1–4, or a boat or similar property entered under code 8). Otherwise force 'reported = true'."
+```

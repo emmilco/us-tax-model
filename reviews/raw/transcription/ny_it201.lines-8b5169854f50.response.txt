@@ -1,0 +1,197 @@
+```yaml
+lines:
+  - id: ny_it201.line1
+    printed: "1"
+    label: "Wages, salaries, tips, etc."
+    type: NonNegDollars
+    expr: {op: copy, from: f1040.line1z}
+    cite: "IT-201 (2025) p. 2 line 1; IT-201-I (2025) p. 7, Lines 1 through 19: the line 1 amount should be the same as federal Form 1040, line 1z"
+
+  - id: ny_it201.h_zero
+    printed: "(helper)"
+    label: "Zero (no entry on the line)"
+    type: NonNegDollars
+    expr: {op: param, ref: ny.zero}
+    cite: "IT-201-I (2025): 'If No, go to line ...' (no entry); p. 19, line 59: 'If you do not owe any sales or use tax, you must enter 0'"
+
+  - id: ny_it201.line20
+    printed: "20"
+    label: "Interest income on state and local bonds and obligations (but not those of NYS or its local governments)"
+    type: NonNegDollars
+    expr: {op: param, ref: ny.zero}
+    refuses: [ny_it201.ask.out_of_state_bond_interest]
+    cite: "IT-201 (2025) p. 2 line 20; IT-201-I (2025) p. 7, Line 20"
+    note: "The instructions ask whether you have such interest. If No, go to line 21 with no entry, so the line is 0. If Yes, an amount is needed that this closed interface does not supply, so the tool refuses through the screening question instead of computing the line."
+
+  - id: ny_it201.line21
+    printed: "21"
+    label: "Public employee 414(h) retirement contributions from your wage and tax statements"
+    type: NonNegDollars
+    expr: {op: param, ref: ny.zero}
+    refuses: [ny_it201.ask.414h]
+    cite: "IT-201 (2025) p. 2 line 21; IT-201-I (2025) p. 8, Line 21"
+    note: "If No, go to line 22 with no entry, so the line is 0. If Yes, the Form W-2 414(h) amount is not available in this interface, so the tool refuses."
+
+  - id: ny_it201.line22
+    printed: "22"
+    label: "New York's 529 college savings program distributions"
+    type: NonNegDollars
+    expr: {op: param, ref: ny.zero}
+    refuses: [ny_it201.ask.529_nonqualified]
+    cite: "IT-201 (2025) p. 2 line 22; IT-201-I (2025) p. 8, Line 22 and Line 22 worksheet"
+    note: "If there was no nonqualified withdrawal, go to line 23 with no entry, so the line is 0. Otherwise the Line 22 worksheet needs prior-year contributions, withdrawals and modifications that this interface does not supply, so the tool refuses."
+
+  - id: ny_it201.line25
+    printed: "25"
+    label: "Taxable refunds, credits, or offsets of state and local income taxes (from line 4)"
+    type: NonNegDollars
+    expr: {op: param, ref: ny.zero}
+    refuses: [ny_it201.ask.inflation_check]
+    cite: "IT-201 (2025) p. 2 lines 4 and 25; IT-201-I (2025) p. 8, Line 25"
+    note: "The form label says '(from line 4)' and line 4 says 'also enter on line 25'. The 2025 instructions say to enter on line 25 only an inflation refund check included in federal AGI. Chosen reading: follow the instructions. The line is 0 unless an inflation refund check was included in federal AGI; in that case the check amount is not available in this interface, so the tool refuses."
+
+  - id: ny_it201.line26
+    printed: "26"
+    label: "Pensions of NYS and local governments and the federal government"
+    type: NonNegDollars
+    expr: {op: param, ref: ny.zero}
+    refuses: [ny_it201.ask.gov_pension]
+    cite: "IT-201 (2025) p. 2 line 26; IT-201-I (2025) p. 9, Line 26"
+    note: "If No, go to line 27 with no entry, so the line is 0. If Yes, the qualifying pension amount is not available in this interface, so the tool refuses."
+
+  - id: ny_it201.line29
+    printed: "29"
+    label: "Pension and annuity income exclusion"
+    type: NonNegDollars
+    expr: {op: param, ref: ny.zero}
+    refuses: [ny_it201.ask.pension_exclusion]
+    cite: "IT-201 (2025) p. 2 line 29; IT-201-I (2025) pp. 9-10, Line 29"
+    note: "If No, go to line 30 with no entry, so the line is 0. If Yes, computing the exclusion needs per-person qualifying amounts, the date the person reached 59 1/2 and beneficiary shares (each limited to $20,000). This interface does not supply them, so the tool refuses."
+
+  - id: ny_it201.line30
+    printed: "30"
+    label: "New York's 529 college savings program deduction/earnings"
+    type: NonNegDollars
+    expr: {op: param, ref: ny.zero}
+    refuses: [ny_it201.ask.529_owner]
+    cite: "IT-201 (2025) p. 2 line 30; IT-201-I (2025) p. 10, Line 30 and Line 30 worksheet"
+    note: "If there were no contributions, withdrawals or beneficiary distributions, go to line 31 with no entry, so the line is 0. Otherwise the Line 30 worksheet amounts are not available in this interface, so the tool refuses."
+
+  - id: ny_it201.h_sut_owes
+    printed: "(helper)"
+    label: "You owe sales or use tax reportable on line 59 (untaxed purchases, not all paid to the DMV)"
+    type: Bool
+    expr:
+      op: test
+      all:
+        - {op: test, eq: [ny_it201.ask.bought_untaxed, {const: true}]}
+        - {op: test, eq: [ny_it201.ask.use_tax_dmv_only, {const: false}]}
+    cite: "IT-201-I (2025) p. 18, Line 59: who owes sales or compensating use tax; you may not use this line for tax on motor vehicles, trailers, ATVs, vessels or snowmobiles paid to the DMV, or for registered businesses"
+
+  - id: ny_it201.h_sut_refuse_st141
+    printed: "(helper)"
+    label: "You must use Form ST-141 (item of $1,000 or more, business, rental or royalty purchases, or you prefer the exact amount)"
+    type: Bool
+    expr:
+      op: test
+      all:
+        - {op: test, eq: [ny_it201.h_sut_owes, {const: true}]}
+        - op: test
+          any:
+            - {op: test, eq: [ny_it201.ask.use_tax_st141, {const: true}]}
+            - {op: test, eq: [ny_it201.ask.use_tax_exact, {const: true}]}
+    cite: "IT-201-I (2025) p. 18, Line 59: 'You must use Form ST-141 ... if any of the following apply'"
+
+  - id: ny_it201.h_sut_refuse_abode
+    printed: "(helper)"
+    label: "The chart amount must be prorated by months a permanent place of abode was maintained in New York State"
+    type: Bool
+    expr:
+      op: test
+      all:
+        - {op: test, eq: [ny_it201.h_sut_owes, {const: true}]}
+        - {op: test, eq: [ny_it201.ask.abode_part_year, {const: true}]}
+    cite: "IT-201-I (2025) p. 18, Line 59: if you maintained a permanent place of abode for only part of the year, multiply the chart amount by the number of months and divide the result by 12"
+
+  - id: ny_it201.line59
+    printed: "59"
+    label: "Sales or use tax (do not leave blank)"
+    type: NonNegDollars
+    expr:
+      op: choose
+      alternatives:
+        - guard: {op: test, eq: [ny_it201.h_sut_owes, {const: false}]}
+          then: ny_it201.h_zero
+        - guard: {op: test, eq: [ny_it201.h_sut_owes, {const: true}]}
+          then: ny_it201.sut.chart
+    refuses: [ny_it201.h_sut_refuse_st141, ny_it201.h_sut_refuse_abode]
+    cite: "IT-201 (2025) p. 3 line 59; IT-201-I (2025) pp. 18-19, Line 59 and Sales and use tax chart"
+    note: "If no sales or use tax is owed, enter 0. Otherwise the chart amount by federal AGI (line 19) is used. The tool refuses when Form ST-141 is required or preferred. It also refuses when the month proration applies, because the number of months is not available in this interface."
+
+  - id: ny_it201.line75
+    printed: "75"
+    label: "Total estimated tax payments and amount paid with Form IT-370"
+    type: NonNegDollars
+    expr:
+      op: choose
+      alternatives:
+        - guard: {op: test, eq: [ny_it201.ask.est_any, {const: true}]}
+          then: ny_it201.line75_amount
+        - guard: {op: test, eq: [ny_it201.ask.est_any, {const: false}]}
+          then: ny_it201.h_zero
+    cite: "IT-201 (2025) p. 4 line 75; IT-201-I (2025) p. 22, Line 75"
+
+  - id: ny_it201.h_safe_harbor_met
+    printed: "(helper)"
+    label: "2025 prepayments equal at least the required percentage of 2024 New York income tax based on a 12-month return"
+    type: Bool
+    expr:
+      op: test
+      all:
+        - {op: test, eq: [ny_it201.ask.prior_full_year, {const: true}]}
+        - {op: test, ge: [ny_it201.prepayments, ny_it201.safe_harbor]}
+    cite: "IT-201-I (2025) p. 23, Line 81: not subject to a penalty if 2025 prepayments equal at least 100% (110% if 2024 NYAGI was over $150,000, or $75,000 if married filing separately) of 2024 New York income tax based on a 12-month return"
+
+  - id: ny_it201.h_income_tax_shown
+    printed: "(helper)"
+    label: "Income tax shown on your 2025 return"
+    type: NonNegDollars
+    expr: {op: sum, of: [ny_it201.line46, ny_it201.line58]}
+    cite: "IT-201-I (2025) p. 23, Line 81: '... more than 10% of the income tax shown on your 2025 return'"
+    note: "The text does not define 'income tax shown on your 2025 return'. Chosen reading: New York State taxes (line 46) plus New York City and Yonkers taxes and surcharges and MCTMT (line 58). This excludes sales or use tax (line 59) and voluntary contributions (line 60)."
+
+  - id: ny_it201.h_income_tax_tenth
+    printed: "(helper)"
+    label: "10% of the income tax shown on your 2025 return"
+    type: NonNegDollars
+    expr: {op: multiply_rate, amount: ny_it201.h_income_tax_shown, rate: {param: ny.est.share}}
+    cite: "IT-201-I (2025) p. 23, Line 81"
+
+  - id: ny_it201.h_penalty_possible
+    printed: "(helper)"
+    label: "You may owe an estimated tax penalty"
+    type: Bool
+    expr:
+      op: test
+      all:
+        - op: test
+          not: {op: test, eq: [ny_it201.h_safe_harbor_met, {const: true}]}
+        - op: test
+          any:
+            - op: test
+              all:
+                - {op: test, ge: [ny_it201.tax_due, {param: ny.est.min_due}]}
+                - {op: test, gt: [ny_it201.tax_due, ny_it201.h_income_tax_tenth]}
+            - {op: test, eq: [ny_it201.ask.est_late, {const: true}]}
+    cite: "IT-201-I (2025) p. 23, Line 81: you may owe a penalty if line 80 is $300 or more and is more than 10% of the income tax shown on your 2025 return, or if you underpaid your estimated tax liability for any payment period"
+    note: "Line 80 in this test is the amount owed before the penalty (ny_it201.tax_due). Underpayment for a payment period is read from the screening question ny_it201.ask.est_late."
+
+  - id: ny_it201.line81
+    printed: "81"
+    label: "Estimated tax penalty (include this amount in line 80 or reduce the overpayment on line 77)"
+    type: NonNegDollars
+    expr: {op: param, ref: ny.zero}
+    refuses: [ny_it201.h_penalty_possible]
+    cite: "IT-201 (2025) p. 4 line 81; IT-201-I (2025) p. 23, Line 81; Form IT-2105.9"
+    note: "The penalty amount is computed on Form IT-2105.9, which is not given here. The line is 0 when the safe harbor is met or no penalty condition applies. Otherwise the tool refuses and names Form IT-2105.9."
+```

@@ -956,9 +956,12 @@ def check(year, against=None, quiet=False, adopting=False, static=False):
         import year_shared_refs
         refs = year_shared_refs.references(tree, r)
         if refs:
+            open_ = year_shared_refs.unguarded(refs, year)
             r.notes.append(f"{len(refs)} reference(s) in {len({x[0] for x in refs})} year-shared file(s) (code and tool "
-                           "data) name ids these operations remove or gates they retire: tools/year_shared_refs.py "
-                           f"--year {year} lists them, as adoption does in {ypath('reports', to).relative_to(ROOT)}/")
+                           f"data) name ids these operations remove or gates they retire, {len(open_)} unguarded"
+                           + (f" (in {', '.join(sorted({x[0] for x in open_}))}; adoption refuses while any is)"
+                              if open_ else "") + f": tools/year_shared_refs.py --year {year} lists them, as adoption "
+                           f"does in {ypath('reports', to).relative_to(ROOT)}/")
     if static and r.state is not None and not r.failures and ops:
         if jurisdiction.NY or against:
             r.notes.append("static checks of the applied tree: run federally on this checkout only")

@@ -1,0 +1,12 @@
+```yaml
+verdict: "NARROW"
+findings:
+  - kind: "NARROW"
+    situation: "A filer has charitable contributions from an earlier year that they could not deduct because of the limits and are carrying over into 2025. None of the listed items applies to them, so they answer NO, and the tool enters zero on line 13."
+    irs_text: "i1040sca p. 11, Line 13, Carryover From Prior Year: \"You may have contributions that you couldn't deduct in an earlier year because they exceeded the limits on the amount you could deduct. In most cases, you have 5 years to use contributions that were limited in an earlier year... enter the amount of your carryover that you are allowed to deduct this year.\""
+    why: "The screen lists casualty and disaster losses, line 16 items, foreign and GST taxes, mortgage items, and the sales-tax election. It never mentions a charitable contribution carryover, yet line 13 is computed as zero whenever the answer is NO, so the carryover is silently dropped."
+  - kind: "UNCLEAR"
+    situation: "A filer whose Form 1098 mortgage interest may be reduced by the debt limit or the use limit cannot tell from the question whether their loan is affected."
+    irs_text: "f1040sa p. 1, line 8: \"If you didn't use all of your home mortgage loan(s) to buy, build, or improve your home, see instructions and check this box\"; line 8a: \"See instructions if limited\""
+    why: "The question says \"debt over the limit\" but gives no dollar limit and does not say whether a refinanced loan or a home equity loan counts. A filer could answer either way without knowing whether the tool's figure would be correct."
+```

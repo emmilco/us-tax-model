@@ -1,0 +1,10 @@
+verdict: "NARROW"
+findings:
+  - kind: "NARROW"
+    situation: "A joint return filed for 2025 where one spouse died in 2025 and the joint return figures a capital loss carryover to 2026 that includes the deceased spouse's loss."
+    irs_text: "p550 p. 103: \"A capital loss sustained by a decedent during the decedent's last tax year (or carried over to that year from an earlier year) can be deducted only on the final income tax return filed for the decedent.\""
+    why: "A joint return with the surviving spouse can be the decedent's final return, so the decedent's share of the loss cannot carry to 2026. The gate requires \"Not a joint return\", so the tool never asks and lets that share carry over."
+  - kind: "UNCLEAR"
+    situation: "On any return the gate would let through, a filer reading \"a filer who died in 2025\" may not know whether this covers a spouse who died, or only a sole filer."
+    irs_text: "p550 p. 103: \"can be deducted only on the final income tax return filed for the decedent\""
+    why: "The question does not say whether it covers a deceased spouse whose final return is filed jointly. Joint returns are in scope, so the question must cover the spouse explicitly."

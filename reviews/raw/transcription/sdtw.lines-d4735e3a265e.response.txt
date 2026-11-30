@@ -1,0 +1,8 @@
+```yaml
+lines:
+  - id: sdtw.line2
+    printed: "2"
+    label: "Enter your qualified dividends from Form 1040, 1040-SR, or 1040-NR, line 3a"
+    type: NonNegDollars
+    expr: {op: copy, from: f1040.line3a}
+```

@@ -1,0 +1,9 @@
+```yaml
+verdict: "UNCLEAR"
+findings:
+  - kind: "UNCLEAR"
+    situation: "The broker issued a corrected Form 1099-B that still shows basis reported to the IRS, no amounts in box 1f or 1g, and no Ordinary or QOF box checked, and the filer needs no adjustments. A filer could read 'no corrections' as 'no corrected 1099-B' and answer no, which forces a fail the text does not support."
+    source_text: "i1040sd p. 10: \"You don’t need to make any adjustments to the basis or type of gain or loss reported on Form 1099-B or Form 1099-DA (or substitute statement), or to your gain or loss.\""
+    why: "The text's condition is that the filer needs no adjustments to the basis, the type of gain or loss, or the gain or loss itself. 'No corrections' can instead be read as 'the broker sent no corrected form', and the two readings give different answers to this question."
+    bound: ""
+```

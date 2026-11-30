@@ -1,0 +1,14 @@
+```yaml
+verdict: "NARROW"
+findings:
+  - kind: "NARROW"
+    situation: "A married-filing-separately filer who was not covered by any plan lived with a spouse who was covered at some time in 2025; the filer truthfully answers no, so line 1a is No and the worksheet skips to the full $7,000/$8,000 amount."
+    source_text: "i1040gi p. 96: \"Married persons filing separately. If you weren't covered by a retirement plan but your spouse was, you are considered covered by a plan unless you lived apart from your spouse for all of 2025.\""
+    why: "The question asks only about the person's own coverage at work. The lines need a yes for an MFS filer whose spouse was covered unless they lived apart all year. The computation for person.ira_cov has no term for this rule."
+    bound: ""
+  - kind: "NARROW"
+    situation: "A self-employed person with a qualified retirement plan that is not a SEP or SIMPLE (for example a Keogh or solo 401(k)) and no employer plan answers no, because the help says only self-employed SEP or SIMPLE IRAs are taken from Schedule C."
+    source_text: "i1040gi p. 96: \"You are also covered by a plan if you were self-employed and had a SEP, SIMPLE, or qualified retirement plan.\""
+    why: "The question is limited to a plan 'at work', and the self-employed fallback (person.plan) covers only SEP and SIMPLE IRAs. Coverage through a self-employed qualified plan therefore reaches neither helper, and line 1a or 1b comes out No."
+    bound: ""
+```

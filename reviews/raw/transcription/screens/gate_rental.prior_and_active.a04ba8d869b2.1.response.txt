@@ -1,0 +1,6 @@
+verdict: "SOURCE"
+findings:
+  - kind: "SOURCE"
+    situation: "A filer had a 2024 unallowed rental loss from a year in which they did not actively participate but is actively participating in 2025."
+    irs_text: "Don’t enter a prior-year unallowed loss in column (c) of Part IV unless you actively participated in the activity in both the year the loss arose and the current tax year." (i8582 p. 10, Part IV)
+    why: "The gate condition only requires a held-back loss plus active participation (the current-year helper); the cited rule requires active participation in both the loss year and the current year, so the gate condition omits the prior-year time frame."

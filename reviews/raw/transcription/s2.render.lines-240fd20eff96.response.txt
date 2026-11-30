@@ -1,0 +1,9 @@
+```yaml
+lines:
+  - key: "1z"
+    status: MATCH
+    reason: "The IRS line is 'Add lines 1a through 1y'. Lines 1b through 1y cover clean vehicle credit repayments, net EPE recapture and excessive payments from Form 4255, and other additions such as the refueling property credit recapture. The s2.other refusal excludes these through its credit-recapture, vehicle-credit and line-1y write-in questions, so within the supported cases only line 1a remains."
+  - key: "21"
+    status: MISMATCH
+    reason: "The IRS says 'Add lines 4, 7 through 16, 18, and 19', but the restatement omits lines 9, 13, 14, 15, 16 and 19. The s2.other refusal covers lines 9, 13, 16 and 19, but none of its questions asks about line 14 ('Interest on tax due on installment income from the sale of certain residential lots and timeshares') or line 15 ('Interest on the deferred tax on gain from certain installment sales with a sales price over $150,000'). Those amounts would be dropped without a refusal."
+```

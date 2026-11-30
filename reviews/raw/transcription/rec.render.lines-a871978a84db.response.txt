@@ -1,0 +1,9 @@
+```yaml
+lines:
+  - key: "2a:2"
+    status: MATCH
+    reason: "Worksheet 2a line 2 says to 'Enter the refunds received for state and local real estate taxes and state and local personal property taxes'. The helper computes those 2024 refunds received in 2025, or zero when there is no such refund or Worksheet 2 isn't used."
+  - key: "2"
+    status: MISMATCH
+    reason: "Footnote 2 to Worksheet 2 line 2 says: 'If you deducted state and local general sales taxes and received a refund of those taxes, include the amount on line 2, but don't enter more than the excess of your sales tax deduction over your state and local income tax you could have deducted.' The restatement adds only mortgage, medical and 'other' refunds, and the 'other' input explicitly excludes sales tax, so a sales tax refund is left out with no refusal naming that case."
+```

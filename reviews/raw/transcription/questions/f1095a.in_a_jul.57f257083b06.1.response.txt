@@ -1,0 +1,12 @@
+verdict: "NARROW"
+findings:
+  - kind: "NARROW"
+    situation: "Column A shows -0- for July because the premium went unpaid, and the filer later pays their share before the return due date. The question tells them to enter only what they paid, but the line needs the full monthly enrollment premium, including the portion covered by APTC."
+    source_text: "i8962 p. 16: \"If the enrollment premiums for the month are paid by the due date of your return (not including extensions), enter the enrollment premiums for the month ... This amount is the total of your enrollment premiums for the month, including the portion paid by APTC.\""
+    why: "\"The premiums you paid\" leads the filer to report only their out-of-pocket payment. Form 8962 column (a) needs the whole enrollment premium for the month, which includes the APTC portion."
+    bound: ""
+  - kind: "WIDE"
+    situation: "Column A shows -0- for July, and by the return due date the filer has paid only part of that month's premium, not enough to avoid termination. The question gives a nonzero amount, but the line needs -0-."
+    source_text: "i8962 p. 16: \"You are not allowed a monthly credit amount for any month that the enrollment premiums for the month were not paid by the due date of your return ... unless the amount of the premium paid for the month is sufficient to avoid termination ... enter -0- for the month\""
+    why: "The question says \"zero only if no premiums were paid for that month by that date,\" so a partial payment produces a positive amount. The text allows a nonzero entry only when the month's enrollment premiums are paid, not when some smaller amount is."
+    bound: ""

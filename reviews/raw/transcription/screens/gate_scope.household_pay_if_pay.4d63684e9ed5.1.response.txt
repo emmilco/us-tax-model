@@ -1,0 +1,12 @@
+```yaml
+verdict: "NARROW"
+findings:
+  - kind: "NARROW"
+    situation: "A household employee gets a W-2 from the household employer, but the W-2 leaves out part of the pay (for example, cash paid on top of the reported wages), so the filer truthfully answers no to the second helper's 'by a household that gave you no W-2'."
+    irs_text: "i1040gi p. 24, Line 1b: \"Enter the total of your wages received as a household employee that was not reported on Form(s) W-2.\""
+    why: "Line 1b covers any household wages not reported on a W-2, including wages a W-2 omits. The gate asks only about households that gave no W-2 at all, so a household that issued an incomplete W-2 makes the condition false and drops the unreported amount."
+  - kind: "UNCLEAR"
+    situation: "A nanny or housekeeper paid informally in cash by a family may not think of that pay as 'wages', and could answer no to the first helper before the household-employee question is ever shown."
+    irs_text: "i1040gi p. 24, Line 1b: \"Enter the total of your wages received as a household employee that was not reported on Form(s) W-2. An employer isn't required to provide a Form W-2 to you if they paid you wages of less than $2,800 in 2025.\""
+    why: "The first helper says only 'wages, tips, or strike or lockout benefits' and doesn't mention household or domestic work. Informal household pay is exactly the case where a filer may not recognize the term, and a no there skips the question that explains it."
+```

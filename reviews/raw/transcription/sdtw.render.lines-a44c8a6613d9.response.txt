@@ -1,0 +1,9 @@
+```yaml
+lines:
+  - key: "2"
+    status: MATCH
+    reason: "Line 2 says \"Enter your qualified dividends from Form 1040, 1040-SR, or 1040-NR, line 3a\", and the restatement uses Form 1040 line 3a. Its zero-unless-ordinary-dividends gate agrees with the 1040 instructions: \"Qualified dividends are also included in the ordinary dividend total required to be shown on line 3b\", so with no ordinary dividends there are no qualified dividends."
+  - key: "6"
+    status: MATCH
+    reason: "Same operands, direction and floor as \"Subtract line 5 from line 2. If zero or less, enter -0-\". The ** footnote only points Form 2555 filers to another worksheet's footnote and gives no different computation in the text provided."
+```

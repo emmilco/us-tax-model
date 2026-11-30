@@ -1,0 +1,9 @@
+```yaml
+verdict: "NARROW"
+findings:
+  - kind: "NARROW"
+    situation: "A student must pay a student activity fee or athletic fee to the institution as a condition of attendance, and the filer leaves it out because the question lists only \"required enrollment fees.\""
+    source_text: "i8863 p. 4: \"amounts paid in 2025 for tuition and fees required for the student's enrollment or attendance\"; \"Qualified education expenses include nonacademic fees, such as student activity fees, athletic fees, or other expenses unrelated to the academic course of instruction, only if the fee must be paid to the institution as a condition of enrollment or attendance.\""
+    why: "The question says \"required enrollment fees\" and drops \"or attendance.\" It also never says that required nonacademic fees, such as activity or athletic fees, count, so an ordinary filer would likely leave them out and understate lines 27 to 31."
+    bound: ""
+```

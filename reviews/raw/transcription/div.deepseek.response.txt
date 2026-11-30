@@ -1,0 +1,39 @@
+lines:
+  - id: div.h_zero
+    printed: "(helper)"
+    label: "Zero"
+    type: NonNegDollars
+    expr: {op: param, ref: sales.zero}
+  - id: div.h_box3_screened
+    printed: "(helper)"
+    label: "Box 3 amount included in the scope screen (zero if basis is reconciled)"
+    type: NonNegDollars
+    expr:
+      op: choose
+      alternatives:
+        - guard: {op: test, eq: [div.basis_reconciled, {const: true}]}
+          then: div.h_zero
+        - guard: {op: test, eq: [div.basis_reconciled, {const: false}]}
+          then: div.box3
+  - id: div.h_exempt_screen
+    printed: "(helper)"
+    label: "Exempt-interest screen amount (box 12, which includes box 13)"
+    type: NonNegDollars
+    expr: {op: larger_of, of: [div.box12, div.box13]}
+  - id: div.screen
+    printed: "(helper)"
+    label: "Scope screening total of special distribution components"
+    type: NonNegDollars
+    expr:
+      op: sum
+      of:
+        - div.box2b
+        - div.box2c
+        - div.box2d
+        - div.box2e
+        - div.box2f
+        - div.h_box3_screened
+        - div.box9
+        - div.box10
+        - div.h_exempt_screen
+    note: "The IRS pages do not define a 'screen' line. I read div.screen as the total of the special distribution components that require treatment outside ordinary dividends and capital gain distributions. Box 3 is included only when the basis-reconciliation input says it has not been established that no distribution exceeds basis, because the instructions say a return of capital is not taxable to the extent of basis. Box 12 is used for exempt-interest dividends and box 13 is not added separately because box 12 already includes it; taking the larger of the two avoids double counting while still flagging box 13."

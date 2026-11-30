@@ -1,0 +1,6 @@
+verdict: "WIDE"
+findings:
+  - kind: "WIDE"
+    situation: "A filer received unreported tips from government work whose pay was subject only to the 1.45% Medicare tax, but the tips were under $20 in a calendar month, so line 5 removes them from line 6 and no line 10 comparison adjustment is needed."
+    irs_text: "Form 4137 (2025), p. 2, Line 5: \"Enter only the tips you weren’t required to report to your employer because the total received was less than $20 in a calendar month. These tips aren’t subject to social security and Medicare tax.\""
+    why: "The question (\"Did you receive any of these unreported tips for work as a federal, state or local government employee whose pay was subject only to the 1.45% Medicare tax?\") can be answered YES even though the tips are excluded from line 6; if answered NO, line 10 computes correctly without the 1.45% tips adjustment."

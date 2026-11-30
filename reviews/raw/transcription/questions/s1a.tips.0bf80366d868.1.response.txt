@@ -1,0 +1,14 @@
+```yaml
+verdict: "NARROW"
+findings:
+  - kind: "NARROW"
+    situation: "A filer whose only qualified tips came from self-employment (for example, a rideshare driver or sole-proprietor tour guide paid through Form 1099-K) truthfully answers no, so line 13 is forced to zero even though Part II, line 5 should carry those tips."
+    source_text: "i1040gi p. 101: \"Fill out Schedule 1-A, Part II, only if: • You (and/or your spouse if filing a joint return) received qualified tips in 2025.\"; f1040s1a line 5: \"Qualified tips received in the course of a trade or business.\""
+    why: "The question asks only about tips received as an employee and sends non-employee tips to Schedule C. Line 13 and the Part II gate read only this answer, so trade-or-business tips on line 5 can never reach the deduction when there are no employee tips. Those tips can also come from Schedule E or F businesses, not only Schedule C."
+    bound: ""
+  - kind: "NARROW"
+    situation: "On a joint return where only the spouse received qualified employee tips, the filer may truthfully answer no to \"Did you receive tips\", which zeroes the deduction."
+    source_text: "i1040gi p. 101: \"You (and/or your spouse if filing a joint return) received qualified tips in 2025.\"; p. 104 line 4c: \"If you and/or your spouse received qualified tips as employees\""
+    why: "The question and its label say only \"you\" and never mention a spouse on a joint return. The gate needs a yes when either spouse received qualified tips."
+    bound: ""
+```

@@ -1,0 +1,14 @@
+verdict: "NARROW"
+findings:
+  - kind: "NARROW"
+    situation: "A shareholder has no box 1 amount but worked more than 500 hours in the S corporation's activity in 2025."
+    irs_text: "You must determine if you materially participated ... in each trade or business activity held through the corporation; 'You participated in the activity for more than 500 hours during the tax year' (i1120ssk p. 4)"
+    why: "The computed gate is false whenever box 1 has no amount, so the more-than-500-hours line is forced to zero even though the IRS material participation test applies to the activity and does not depend on a box 1 amount."
+  - kind: "WIDE"
+    situation: "A shareholder's only work is excluded investor work or work not usually done by owners and performed to avoid the passive-loss limits."
+    irs_text: "work in connection with the activity isn’t counted toward material participation if ... the work isn’t the type of work that owners ... usually do, and one of the principal purposes ... is to avoid the passive loss or credit limitations; or you do the work in your capacity as an investor" (i1120ssk p. 4)
+    why: "The gate treats any work in the business as opening the more-than-500-hours question, but the cited text excludes this work from counting toward material participation."
+  - kind: "WIDE"
+    situation: "The S corporation has multiple activities and the shareholder worked more than 500 total hours but not more than 500 hours in any single activity."
+    irs_text: "You must determine if you materially participated ... in each trade or business activity held through the corporation" (i1120ssk p. 4)
+    why: "The gate opens on any work in the corporation, but the IRS more-than-500-hour test is applied activity by activity; total hours across activities can exceed 500 without giving any activity the line amount."

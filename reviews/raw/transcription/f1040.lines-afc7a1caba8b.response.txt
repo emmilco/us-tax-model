@@ -1,0 +1,96 @@
+```yaml
+lines:
+  - id: f1040.gate.sdtw_rules
+    printed: "(helper)"
+    label: "Use the Schedule D Tax Worksheet if: you have to file Schedule D, line 18 or 19 of Schedule D is more than zero, and lines 15 and 16 of Schedule D are gains; or you have to file Form 4952 and you have an amount on line 4g, even if you don't need to file Schedule D"
+    type: Bool
+    expr:
+      op: test
+      any:
+        - op: test
+          all:
+            - {op: test, eq: [sd.filed, {const: true}]}
+            - op: test
+              any:
+                - {op: test, gt: [sd.line18, {const: 0}]}
+                - {op: test, gt: [sd.line19, {const: 0}]}
+            - {op: test, gt: [sd.line15, {const: 0}]}
+            - {op: test, gt: [sd.line16, {const: 0}]}
+        - op: test
+          all:
+            - {op: test, eq: [sd.filing4952, {const: true}]}
+            - {op: test, gt: [f4952.line4g, {const: 0}]}
+    note: "The interface name is not defined by the pages. I read it as the conditions under which the line 16 instructions and the worksheet heading say to use the Schedule D Tax Worksheet, before the worksheet's Exception is applied. A gain is read as an amount more than zero. Having to file Form 4952 is read from sd.filing4952."
+  - id: f1040.h_tax_exception
+    printed: "(helper)"
+    label: "Exception: Don't use the Qualified Dividends and Capital Gain Tax Worksheet or this worksheet to figure your tax if line 15 or line 16 of Schedule D is zero or less and you have no qualified dividends on Form 1040, line 3a; or Form 1040, line 15, is zero or less"
+    type: Bool
+    expr:
+      op: test
+      any:
+        - op: test
+          all:
+            - {op: test, eq: [f1040.line3a, {const: 0}]}
+            - op: test
+              any:
+                - {op: test, eq: [sd.filed, {const: false}]}
+                - {op: test, le: [sd.line15, {const: 0}]}
+                - {op: test, le: [sd.line16, {const: 0}]}
+        - {op: test, le: [f1040.line15, {const: 0}]}
+    note: "Where no Schedule D is filed, I treat its lines 15 and 16 as zero, so they count as zero or less."
+  - id: f1040.gate.sdtw
+    printed: "(helper)"
+    label: "Figure the line 16 tax using the Schedule D Tax Worksheet"
+    type: Bool
+    expr:
+      op: test
+      all:
+        - {op: test, eq: [f1040.gate.sdtw_rules, {const: true}]}
+        - {op: test, eq: [f1040.h_tax_exception, {const: false}]}
+    note: "I read this interface as the conditions for using the Schedule D Tax Worksheet with the worksheet's Exception applied. The Form 2555 (Foreign Earned Income Tax Worksheet) and Schedule J alternatives are outside this slice."
+  - id: f1040.h_qdcg_rules
+    printed: "(helper)"
+    label: "You reported qualified dividends on line 3a; or you don't have to file Schedule D and you reported capital gain distributions on line 7a; or you are filing Schedule D, and Schedule D, lines 15 and 16, are both more than zero"
+    type: Bool
+    expr:
+      op: test
+      any:
+        - {op: test, gt: [f1040.line3a, {const: 0}]}
+        - op: test
+          all:
+            - {op: test, eq: [f1040.line7b_sd_not_required, {const: true}]}
+            - {op: test, gt: [f1040.line7a, {const: 0}]}
+        - op: test
+          all:
+            - {op: test, eq: [sd.filed, {const: true}]}
+            - {op: test, gt: [sd.line15, {const: 0}]}
+            - {op: test, gt: [sd.line16, {const: 0}]}
+  - id: f1040.h_qdcg
+    printed: "(helper)"
+    label: "Use the Qualified Dividends and Capital Gain Tax Worksheet if you don't have to use the Schedule D Tax Worksheet and any of the listed conditions applies"
+    type: Bool
+    expr:
+      op: test
+      all:
+        - {op: test, eq: [f1040.gate.sdtw, {const: false}]}
+        - {op: test, eq: [f1040.h_qdcg_rules, {const: true}]}
+        - {op: test, eq: [f1040.h_tax_exception, {const: false}]}
+  - id: f1040.line16
+    printed: "16"
+    label: "Tax (see instructions). Check if any from Form(s): 1 8814 2 4972 3"
+    type: Dollars
+    expr:
+      op: choose
+      alternatives:
+        - guard: {op: test, eq: [f1040.gate.sdtw, {const: true}]}
+          then: sdtw.line47
+        - guard: {op: test, eq: [f1040.h_qdcg, {const: true}]}
+          then: qdcg.line25
+        - guard:
+            op: test
+            all:
+              - {op: test, eq: [f1040.gate.sdtw, {const: false}]}
+              - {op: test, eq: [f1040.h_qdcg, {const: false}]}
+          then: {def: tax_on_amount, bind: {amount: f1040.line15, status: f1040.status}, line: tax}
+    note: "The supplied text does not say which worksheet line carries the tax. I take Schedule D Tax Worksheet line 47 and Qualified Dividends and Capital Gain Tax Worksheet line 25 as the tax results. Otherwise the tax on taxable income comes from the Tax Table (under $100,000) or the Tax Computation Worksheet, through the shared tax_on_amount definition. The other line 16 taxes (Forms 8814 and 4972, section 962, education credit recapture, Forms 8621 and 8978, section 965(i)) and the Form 8615 and Form 2555 methods have no inputs in this closed interface, so this slice does not encode them."
+```

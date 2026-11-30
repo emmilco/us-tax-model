@@ -1,0 +1,57 @@
+```yaml
+lines:
+  - key: "1"
+    status: MATCH
+    reason: "Line 1 says 'Enter the total amount from box 5 of all your Forms SSA-1099 and RRB-1099,' and the helper is exactly that total."
+  - key: "2"
+    status: MATCH
+    reason: "Multiplying by 1/2 is the same as the IRS 'Multiply line 1 by 50% (0.50).' The refusals name the excluded cases: the Exception list sending filers to Pub. 590-A or Pub. 915, the lump-sum election, and terrorist-attack disability payments."
+  - key: "3"
+    status: MATCH
+    reason: "The program adds Form 1040 lines 1z, 2b, 3b, 4b, 5b, 7a and 8 as signed dollar amounts. That equals the IRS 'Combine' of the same lines, including a loss on 7a or 8."
+  - key: "4"
+    status: MATCH
+    reason: "The IRS says 'Enter the amount, if any, from Form 1040 or 1040-SR, line 2a'; the program enters line 2a."
+  - key: "5"
+    status: MATCH
+    reason: "The program adds lines 2, 3 and 4 as signed amounts, which is the IRS 'Combine lines 2, 3, and 4.'"
+  - key: "6"
+    status: MATCH
+    reason: "The IRS asks for Schedule 1 'lines 11 through 20, and 23 and 25.' The program sums 11, 13, 15–18, 19a, the line 20 IRA deduction and 25, and refuses returns with lines 12, 14 or 23. The line 20 figure is the IRA worksheet result when no one is covered by a plan; the covered case is refused (Pub. 590-A)."
+  - key: "7"
+    status: MATCH
+    reason: "The IRS says to subtract line 6 from line 5, or stop with nothing taxable if line 6 is not less than line 5. Flooring line 7 at zero carries through to a zero on line 18, so the result is the same."
+  - key: "8"
+    status: MATCH
+    reason: "The program enters $32,000 for married filing jointly and $25,000 for single, HOH, QSS and MFS living apart all year. It skips lines 8–15 for MFS living with the spouse, as the IRS line 8 directs."
+  - key: "9"
+    status: MATCH
+    reason: "The program subtracts line 8 from line 7 with a zero floor. This matches the IRS stop rule (nothing taxable when line 8 is not less than line 7), since a zero carries through to line 18."
+  - key: "10"
+    status: MATCH
+    reason: "The IRS says 'Enter $12,000 if married filing jointly; $9,000 if single, head of household, qualifying surviving spouse, or married filing separately and you lived apart.' The program enters the same amounts."
+  - key: "11"
+    status: MATCH
+    reason: "This matches 'Subtract line 10 from line 9. If zero or less, enter -0-.'"
+  - key: "12"
+    status: MATCH
+    reason: "This matches 'Enter the smaller of line 9 or line 10.'"
+  - key: "13"
+    status: MATCH
+    reason: "Multiplying by 1/2 is the IRS 'Enter one-half of line 12.'"
+  - key: "14"
+    status: MATCH
+    reason: "This matches 'Enter the smaller of line 2 or line 13.'"
+  - key: "15"
+    status: MATCH
+    reason: "This matches 'Multiply line 11 by 85% (0.85). If line 11 is zero, enter -0-.'"
+  - key: "16"
+    status: MATCH
+    reason: "The IRS says 'Add lines 14 and 15,' and for MFS living with the spouse to 'multiply line 7 by 85% (0.85) and enter the result on line 16.' The program does both."
+  - key: "17"
+    status: MATCH
+    reason: "This matches 'Multiply line 1 by 85% (0.85).'"
+  - key: "18"
+    status: MATCH
+    reason: "The program enters the smaller of line 16 or line 17, as the IRS says. When there are no benefits it enters zero, which is the same result because line 17 would then be zero."
+```

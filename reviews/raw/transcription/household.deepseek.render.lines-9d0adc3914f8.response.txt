@@ -1,0 +1,25 @@
+lines:
+  - key: "credit_disallowed"
+    status: MATCH
+    reason: "The combined question tracks the IRS Form 8862 triggers for a prior EIC after 1996 or CTC/ACTC/ODC after 2015 that was reduced or denied other than for math or clerical error, plus the 2- and 10-year reckless/intentional/fraud periods."
+  - key: "no"
+    status: MATCH
+    reason: "This helper simply enters a false sentinel; the IRS text does not require a different value for this program constant."
+  - key: "eic_above_zero"
+    status: MATCH
+    reason: "IRS Worksheet A line 6 is 'This is your earned income credit'; comparing it with zero correctly tests whether the credit is more than zero."
+  - key: "eic_claimed"
+    status: MISMATCH
+    reason: "The IRS says 'Use this worksheet only if you answered No to Step 5, question 2. Otherwise, use Worksheet B.' This restatement checks only Worksheet A line 6, so a self-employed filer's Worksheet B credit would not count as claimed."
+  - key: "claims_8862_credit"
+    status: MISMATCH
+    reason: "Schedule 8812 line 8 > line 11 only means you do not stop at line 12; the actual CTC/ODC is line 14 ('Enter the smaller of line 12 or line 13. This is your child tax credit and credit for other dependents') and ACTC is line 27. It also inherits eic_claimed's Worksheet A-only EIC test."
+  - key: "credit_disallowed_if_claimed"
+    status: MISMATCH
+    reason: "It gates on claims_8862_credit, which can be true from Schedule 8812 line 8 > line 11 even when no CTC/ODC/ACTC is actually claimed on line 14 or line 27; the IRS disallowance question applies only when a credit is claimed."
+  - key: "ctc_disallowed_claim"
+    status: MISMATCH
+    reason: "It treats any prior EIC disallowance as a CTC/ODC disallowance, but the IRS CTC/ODC trigger is a prior 'child tax credit, additional child tax credit, or credit for other dependents for a year after 2015' denial or reduction. It also uses line 8 > line 11 rather than the CTC/ODC actually figured on line 14."
+  - key: "eic_disallowed_claim"
+    status: MISMATCH
+    reason: "It treats any prior CTC/ODC disallowance as an EIC disallowance, but the IRS EIC trigger is 'your EIC for a year after 1996 was reduced or disallowed.' It also uses eic_claimed's Worksheet A line 6 instead of Worksheet B when Step 5 question 2 is Yes."

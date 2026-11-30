@@ -1,0 +1,18 @@
+```yaml
+lines:
+  - key: "3"
+    status: MISMATCH
+    reason: "The restatement takes only the prior Form 8995/8995-A line 16 carryforward, and only when an earlier return included one of those forms; it has no refusal for anything else. The IRS line 3 instruction also covers losses that were previously suspended and are now allowed: \"Include here the qualified portion of trade or business (loss) carryforward allowed in calculating taxable income in the current year,\" and \"the qualified portion of the loss or deduction allowed under each provision is treated as a qualified net loss carryforward from a separate trade or business... See Line 3.\" These amounts are silently left out."
+  - key: "4"
+    status: MATCH
+    reason: "Subtracting zero from the line 2 plus line 3 sum and entering zero when the result is zero or less matches \"Combine lines 2 and 3. If zero or less, enter -0-.\""
+  - key: "16"
+    status: MATCH
+    reason: "The restatement enters the line 2 plus line 3 sum when it is below zero and zero otherwise. This matches \"Combine lines 2 and 3. If greater than zero, enter -0-,\" with the loss shown as a negative amount."
+  - key: "11"
+    status: MATCH
+    reason: "The helper is Form 1040 line 11b (which is line 11a) minus lines 12e and 13b. This matches the corrected instruction \"Form 1040 or 1040-SR, line 11a, minus lines 12e and 13b.\""
+  - key: "13"
+    status: MATCH
+    reason: "The restatement matches the form text \"Subtract line 12 from line 11. If zero or less, enter -0-.\""
+```

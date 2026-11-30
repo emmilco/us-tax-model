@@ -1,0 +1,9 @@
+```yaml
+lines:
+  - key: "4a"
+    status: UNCLEAR
+    reason: "Within the screened cases, entering box 1 for an IRA rollover or a Roth IRA (code Q) distribution, and nothing for a fully taxable one, follows 'If the distribution from your IRA is fully taxable, enter the total distribution on line 4b; don't make an entry on line 4a' and Exceptions 1 and 2. The other exceptions (basis, conversions, returned contributions, QCD, HFD) are refused. But the text also says 'If you … received more than one distribution … Enter the total amount of those distributions on line 4a.' It does not say whether a fully taxable distribution is left off line 4a when another distribution needs an entry there, and the program adds only the exception distributions."
+  - key: "16"
+    status: MISMATCH
+    reason: "The routing among the Schedule D Tax Worksheet, the Qualified Dividends and Capital Gain Tax Worksheet, and the Tax Table or Tax Computation Worksheet (with the $100,000 boundary) matches the line 16 instructions, as do the Tax Computation Worksheet rates and amounts. However, the instructions also require line 16 to include a 'Triggering event under section 965(i) … check box 3 and enter the amount of the triggered deferred net 965 tax liability.' Neither the refusal nor any screening question covers this tax, so the program would omit it from line 16."
+```

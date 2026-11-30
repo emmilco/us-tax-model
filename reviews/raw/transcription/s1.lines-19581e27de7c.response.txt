@@ -1,0 +1,33 @@
+```yaml
+lines:
+  - id: s1.h_line9_additions
+    printed: "(helper)"
+    label: "Lines 8a, 8b, 8c, 8e, 8f, 8g, 8h, 8i, 8j, 8k, 8r, 8v and 8z added (line 8a entered as a negative number)"
+    type: Dollars
+    expr:
+      op: sum
+      of:
+        - s1.line8a
+        - s1.line8b
+        - s1.line8c
+        - s1.line8e
+        - s1.line8f
+        - s1.line8g
+        - s1.line8h
+        - s1.line8i
+        - s1.line8j
+        - s1.line8k
+        - s1.line8r
+        - s1.line8v
+        - s1.line8z
+    note: "Instructions say line 8a is entered in the preprinted parentheses as a negative number. Its interface type is Dollars, so it is read as already negative and is added here. Lines 8d, 8l, 8m, 8n, 8o, 8p, 8q, 8t and 8u have no interface line in this slice, so they are left out of the total. Those situations are outside the tool's scope."
+  - id: s1.line9
+    printed: "9"
+    label: "Total other income. Add lines 8a through 8z"
+    type: Dollars
+    expr:
+      op: subtract
+      from: s1.h_line9_additions
+      take: s1.line8s
+    note: "Line 8s is printed in parentheses and is entered as a negative number. Its interface type is NonNegDollars, so it is read as the positive amount of nontaxable Medicaid waiver payments. 'Adding' the negative entry is therefore written as subtracting s1.line8s."
+```

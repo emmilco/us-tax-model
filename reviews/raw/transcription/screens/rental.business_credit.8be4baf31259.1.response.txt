@@ -1,0 +1,12 @@
+```yaml
+verdict: "NARROW"
+findings:
+  - kind: "NARROW"
+    situation: "The filer (or spouse) claims a 2025 general business credit tied to rental property that is not one of the properties being screened, such as a carryforward of a rehabilitation or low-income housing credit from a rental sold in an earlier year, so the answer is truthfully No for every property listed."
+    irs_text: "i1040gi (2025) p. 116, Line 6a: \"The general business credit consists of a number of credits that usually apply only to individuals who are partners, shareholders in an S corporation, self-employed, or who have rental property. See Form 3800 or Pub. 334.\""
+    why: "The question is asked per property (\"For this rental property ... claim a business tax credit ... for it\"), so a rental-related Form 3800 credit not tied to a current listed property gets No on every screen. The tool then treats the credit as zero."
+  - kind: "UNCLEAR"
+    situation: "A credit earned on this rental in a prior year is carried forward and used on the 2025 Form 3800, or is held back and carried forward under the passive activity credit limits."
+    irs_text: "i1040gi (2025) p. 116, Line 6a: \"See Form 3800 or Pub. 334.\"; i1040se (2025) p. 4: \"You have no current or prior-year unallowed credits from passive activities.\""
+    why: "\"Claim a business tax credit for 2025 for it\" can be read as a credit earned in 2025 only, or as any credit used on the 2025 return. A filer using or carrying only a prior-year credit could reasonably answer either way."
+```

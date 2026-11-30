@@ -1,0 +1,16 @@
+lines:
+  - key: "3"
+    status: MATCH
+    reason: "Restates line 3 using the $4,300/$8,550 chart amounts, the age-55 increases, and the Line 3 Limitation Chart/last-month rule for changed coverage, consistent with the IRS line 3 instructions."
+  - key: "5"
+    status: MATCH
+    reason: "Exactly subtracts line 4 from line 3 and floors at zero, matching the IRS wording."
+  - key: "6"
+    status: MATCH
+    reason: "Starts from line 5 unless the spouse-separate-HSA family-coverage rule applies; then uses the Step 3 plus Step 4 allocation, consistent with the line 6 instructions."
+  - key: "7"
+    status: MATCH
+    reason: "Applies only when age 55 or older, married, and family coverage existed, then figures the Additional Contribution Amount Worksheet line 1 amount divided by 12, matching line 7."
+  - key: "13"
+    status: MATCH
+    reason: "Uses the smaller of line 2 or line 12 when there are contributions, otherwise zero, consistent with the line 13 instructions; the refusal excludes the listed unsupported HSA situations."

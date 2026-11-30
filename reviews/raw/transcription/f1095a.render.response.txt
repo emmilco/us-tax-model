@@ -1,0 +1,234 @@
+```yaml
+lines:
+  - key: "one"
+    status: MATCH
+    reason: "Each entry is one Form 1095-A, and the 1095-A says a separate form is received \"for each policy.\" Counting 1 per form is consistent with that."
+  - key: "void"
+    status: MATCH
+    reason: "The text says not to use a VOID form or the earlier one it voids (\"Don't use the information on this or the previously received Form 1095-A\"). It also says a CORRECTED form replaces the original (\"Don't use the information on the original Form 1095-A\"). Excluding void or superseded forms matches both rules."
+  - key: "months"
+    status: MATCH
+    reason: "Line 10 and line 11 deal with full-year coverage of \"all 12 months during 2025,\" so the constant 12 is supported."
+  - key: "uniform"
+    status: MATCH
+    reason: "The question repeats the line 10 tests: enrolled \"for all 12 months,\" enrollment premium \"the same for every month,\" and SLCSP premium \"the same for every month.\" It also covers the missing or incorrect SLCSP rule, including the no-APTC case and the listed changes in circumstances, with the instruction \"If the correct applicable SLCSP premium is not the same for every month of 2025, check 'No'.\""
+  - key: "mo_a"
+    status: MATCH
+    reason: "This is the column A monthly premium. Using premiums paid by the return due date when column A shows -0- follows the Column (a) instruction to \"enter the enrollment premiums for the month ... even if your Form 1095-A shows -0-.\""
+  - key: "mo_b"
+    status: MATCH
+    reason: "This is the column B amount, replaced by the correct applicable SLCSP premium when column B is blank, wrong or -0-, as the missing or incorrect SLCSP instructions require. It is -0- when premiums were unpaid by the due date, matching Column (b) (\"enter -0- ... However, if your enrollment premiums ... were paid by the due date ... enter your applicable SLCSP premium\")."
+  - key: "c_total"
+    status: MATCH
+    reason: "Line 11, column (f) says \"Enter the APTC amount from Form 1095-A, line 33, column C.\""
+  - key: "in_a_jan"
+    status: MATCH
+    reason: "This follows Column (a) for lines 12–23: enter the monthly premium from column A, enter -0- if unpaid by the due date of the return, and enter the paid premiums even if Form 1095-A shows -0-."
+  - key: "in_a_feb"
+    status: MATCH
+    reason: "Same as January: it follows the Column (a) monthly instructions, including the rule for premiums paid by the due date."
+  - key: "in_a_mar"
+    status: MATCH
+    reason: "Same as January: it follows the Column (a) monthly instructions, including the rule for premiums paid by the due date."
+  - key: "in_a_apr"
+    status: MATCH
+    reason: "Same as January: it follows the Column (a) monthly instructions, including the rule for premiums paid by the due date."
+  - key: "in_a_may"
+    status: MATCH
+    reason: "Same as January: it follows the Column (a) monthly instructions, including the rule for premiums paid by the due date."
+  - key: "in_a_jun"
+    status: MATCH
+    reason: "Same as January: it follows the Column (a) monthly instructions, including the rule for premiums paid by the due date."
+  - key: "in_a_jul"
+    status: MATCH
+    reason: "Same as January: it follows the Column (a) monthly instructions, including the rule for premiums paid by the due date."
+  - key: "in_a_aug"
+    status: MATCH
+    reason: "Same as January: it follows the Column (a) monthly instructions, including the rule for premiums paid by the due date."
+  - key: "in_a_sep"
+    status: MATCH
+    reason: "Same as January: it follows the Column (a) monthly instructions, including the rule for premiums paid by the due date."
+  - key: "in_a_oct"
+    status: MATCH
+    reason: "Same as January: it follows the Column (a) monthly instructions, including the rule for premiums paid by the due date."
+  - key: "in_a_nov"
+    status: MATCH
+    reason: "Same as January: it follows the Column (a) monthly instructions, including the rule for premiums paid by the due date."
+  - key: "in_a_dec"
+    status: MATCH
+    reason: "Same as January: it follows the Column (a) monthly instructions, including the rule for premiums paid by the due date."
+  - key: "in_b_jan"
+    status: MATCH
+    reason: "This follows Column (b) for lines 12–23: use column B, correct it under the missing or incorrect SLCSP rules, enter -0- when premiums were unpaid by the due date, and enter the SLCSP premium when they were paid. A blank column B in a month with no coverage gives no amount."
+  - key: "in_b_feb"
+    status: MATCH
+    reason: "Same as January: it follows the Column (b) monthly instructions and the missing or incorrect SLCSP rules."
+  - key: "in_b_mar"
+    status: MATCH
+    reason: "Same as January: it follows the Column (b) monthly instructions and the missing or incorrect SLCSP rules."
+  - key: "in_b_apr"
+    status: MATCH
+    reason: "Same as January: it follows the Column (b) monthly instructions and the missing or incorrect SLCSP rules."
+  - key: "in_b_may"
+    status: MATCH
+    reason: "Same as January: it follows the Column (b) monthly instructions and the missing or incorrect SLCSP rules."
+  - key: "in_b_jun"
+    status: MATCH
+    reason: "Same as January: it follows the Column (b) monthly instructions and the missing or incorrect SLCSP rules."
+  - key: "in_b_jul"
+    status: MATCH
+    reason: "Same as January: it follows the Column (b) monthly instructions and the missing or incorrect SLCSP rules."
+  - key: "in_b_aug"
+    status: MATCH
+    reason: "Same as January: it follows the Column (b) monthly instructions and the missing or incorrect SLCSP rules."
+  - key: "in_b_sep"
+    status: MATCH
+    reason: "Same as January: it follows the Column (b) monthly instructions and the missing or incorrect SLCSP rules."
+  - key: "in_b_oct"
+    status: MATCH
+    reason: "Same as January: it follows the Column (b) monthly instructions and the missing or incorrect SLCSP rules."
+  - key: "in_b_nov"
+    status: MATCH
+    reason: "Same as January: it follows the Column (b) monthly instructions and the missing or incorrect SLCSP rules."
+  - key: "in_b_dec"
+    status: MATCH
+    reason: "Same as January: it follows the Column (b) monthly instructions and the missing or incorrect SLCSP rules."
+  - key: "in_c_jan"
+    status: MATCH
+    reason: "Column (f) says to enter \"the amount of the monthly APTC reported on Form 1095-A, lines 21 through 32, column C.\" A blank means no advance payments (\"No information will be entered in this column if no advance credit payments were made\"), so zero is correct."
+  - key: "in_c_feb"
+    status: MATCH
+    reason: "Same as January: it is the monthly column C amount, with blank treated as zero."
+  - key: "in_c_mar"
+    status: MATCH
+    reason: "Same as January: it is the monthly column C amount, with blank treated as zero."
+  - key: "in_c_apr"
+    status: MATCH
+    reason: "Same as January: it is the monthly column C amount, with blank treated as zero."
+  - key: "in_c_may"
+    status: MATCH
+    reason: "Same as January: it is the monthly column C amount, with blank treated as zero."
+  - key: "in_c_jun"
+    status: MATCH
+    reason: "Same as January: it is the monthly column C amount, with blank treated as zero."
+  - key: "in_c_jul"
+    status: MATCH
+    reason: "Same as January: it is the monthly column C amount, with blank treated as zero."
+  - key: "in_c_aug"
+    status: MATCH
+    reason: "Same as January: it is the monthly column C amount, with blank treated as zero."
+  - key: "in_c_sep"
+    status: MATCH
+    reason: "Same as January: it is the monthly column C amount, with blank treated as zero."
+  - key: "in_c_oct"
+    status: MATCH
+    reason: "Same as January: it is the monthly column C amount, with blank treated as zero."
+  - key: "in_c_nov"
+    status: MATCH
+    reason: "Same as January: it is the monthly column C amount, with blank treated as zero."
+  - key: "in_c_dec"
+    status: MATCH
+    reason: "Same as January: it is the monthly column C amount, with blank treated as zero."
+  - key: "a_jan"
+    status: MATCH
+    reason: "When coverage is uniform, every month's column A equals the common monthly amount; otherwise it uses the monthly entry. Both give the line 21 column A value."
+  - key: "a_feb"
+    status: MATCH
+    reason: "Same choice as January, giving the line 22 column A value."
+  - key: "a_mar"
+    status: MATCH
+    reason: "Same choice as January, giving the line 23 column A value."
+  - key: "a_apr"
+    status: MATCH
+    reason: "Same choice as January, giving the line 24 column A value."
+  - key: "a_may"
+    status: MATCH
+    reason: "Same choice as January, giving the line 25 column A value."
+  - key: "a_jun"
+    status: MATCH
+    reason: "Same choice as January, giving the line 26 column A value."
+  - key: "a_jul"
+    status: MATCH
+    reason: "Same choice as January, giving the line 27 column A value."
+  - key: "a_aug"
+    status: MATCH
+    reason: "Same choice as January, giving the line 28 column A value."
+  - key: "a_sep"
+    status: MATCH
+    reason: "Same choice as January, giving the line 29 column A value."
+  - key: "a_oct"
+    status: MATCH
+    reason: "Same choice as January, giving the line 30 column A value."
+  - key: "a_nov"
+    status: MATCH
+    reason: "Same choice as January, giving the line 31 column A value."
+  - key: "a_dec"
+    status: MATCH
+    reason: "Same choice as January, giving the line 32 column A value."
+  - key: "b_jan"
+    status: MATCH
+    reason: "When coverage is uniform, column B is the common corrected monthly SLCSP amount; otherwise it is the monthly entry. This is consistent with lines 21–32, column B."
+  - key: "b_feb"
+    status: MATCH
+    reason: "Same choice as January for column B."
+  - key: "b_mar"
+    status: MATCH
+    reason: "Same choice as January for column B."
+  - key: "b_apr"
+    status: MATCH
+    reason: "Same choice as January for column B."
+  - key: "b_may"
+    status: MATCH
+    reason: "Same choice as January for column B."
+  - key: "b_jun"
+    status: MATCH
+    reason: "Same choice as January for column B."
+  - key: "b_jul"
+    status: MATCH
+    reason: "Same choice as January for column B."
+  - key: "b_aug"
+    status: MATCH
+    reason: "Same choice as January for column B."
+  - key: "b_sep"
+    status: MATCH
+    reason: "Same choice as January for column B."
+  - key: "b_oct"
+    status: MATCH
+    reason: "Same choice as January for column B."
+  - key: "b_nov"
+    status: MATCH
+    reason: "Same choice as January for column B."
+  - key: "b_dec"
+    status: MATCH
+    reason: "Same choice as January for column B."
+  - key: "yr_a_monthly"
+    status: MATCH
+    reason: "The form says to \"Total the amounts on lines 21 through 32 and enter on line 33,\" and this adds the twelve monthly column A amounts."
+  - key: "yr_a_uniform"
+    status: MATCH
+    reason: "When column A is the same in all 12 months, its total over lines 21–32 equals the monthly amount times 12."
+  - key: "line33a"
+    status: MATCH
+    reason: "Line 33 is the annual total of column A. Either branch gives the sum of lines 21–32, column A, which line 11, column (a) takes from \"Form 1095-A, line 33, column A.\""
+  - key: "yr_b_monthly"
+    status: MATCH
+    reason: "This adds the twelve monthly column B amounts (corrected where needed), which is the line 33 total of lines 21–32."
+  - key: "yr_b_uniform"
+    status: MATCH
+    reason: "When the correct SLCSP premium is the same every month, the annual total equals the monthly amount times 12."
+  - key: "line33b"
+    status: MATCH
+    reason: "This is the annual column B total that line 11, column (b) takes from \"Form 1095-A, line 33, column B,\" corrected under the missing or incorrect SLCSP rules."
+  - key: "yr_c_monthly"
+    status: MATCH
+    reason: "This adds the twelve monthly column C amounts, which is the line 33 total."
+  - key: "line33c"
+    status: MATCH
+    reason: "The uniform branch uses the printed line 33, column C total and the other branch sums lines 21–32, column C. Both equal the annual APTC total."
+  - key: "b_counted"
+    status: MISMATCH
+    reason: "The text says that for one-state policies you \"Enter the amount from column B of only one Form 1095-A—do not add the amounts from each form.\" This form-level yes/no counts both of two same-state forms whose months only partly overlap, so the shared months are added twice. It also ignores the marriage rules, which require adding column B from separate same-state forms: \"if you got married in December of 2025 ... add the amounts from Form 1095-A, column B, for each plan\" and \"add together the amounts from column B of the Forms 1095-A for each month before the first full month of marriage.\""
+  - key: "b_used"
+    status: MATCH
+    reason: "A single form's column B is always used, and with several forms the decision comes from the counting rule. That combination is correct, although it carries over whatever error is in the b_counted rule."
+```

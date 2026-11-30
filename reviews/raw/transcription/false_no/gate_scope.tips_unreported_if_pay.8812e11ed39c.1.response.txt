@@ -1,0 +1,10 @@
+verdict: "UNCLEAR"
+findings:
+  - kind: "UNCLEAR"
+    pattern: "8"
+    who: "An employee who received only noncash tips in 2025, such as tickets, passes, meals, or other items of value from customers, and no unreported cash or card tips; they may also have ordinary W-2 wages."
+    why_no: "They read the first gate's phrase 'wages, tips, or strike or lockout benefits that are not on a W-2' as asking about cash pay or cash tips, not tickets or other noncash items. Because their W-2 wages are reported and they did not think of noncash items as 'wages' or 'tips' for this question, they answer no; the second helper that expressly mentions 'tips that were not money' is never reached."
+    line: "person.tips_noncash_if_unreported"
+    irs_text: "i1040gi p. 24, Line 1c: 'Also, include the value of any noncash tips you received, such as tickets, passes, or other items of value. Although you don’t report these noncash tips to your employer, you must report them on line 1c.'"
+    severity: "medium"
+    fix: "Broaden the first gate to ask directly about 'tips of any kind, including noncash tips such as tickets, passes, meals, services, or other items of value,' or remove the parent gate so the noncash-tip question is asked whenever the filer had any tip income."

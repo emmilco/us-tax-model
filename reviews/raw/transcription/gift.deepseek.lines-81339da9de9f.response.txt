@@ -1,0 +1,11 @@
+lines:
+  - id: gift.allowed
+    printed: "(helper)"
+    label: "Allowed noncash charitable contribution deduction for this group of similar items"
+    type: NonNegDollars
+    expr:
+      op: copy
+      from: gift.deduction
+    refuses:
+      - gift.special
+    note: "Form 8283 instructions state that the form is not used to figure the charitable contribution deduction. The supplied gift.deduction is the deduction before income limits after required valuation and basis reductions; this line treats it as the allowed amount for the group. A group needing an appraisal or other special treatment is refused because that treatment is outside the supported computation."

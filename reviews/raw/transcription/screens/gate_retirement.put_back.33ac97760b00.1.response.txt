@@ -1,0 +1,8 @@
+```yaml
+verdict: "COVERS"
+findings:
+  - kind: "WIDE"
+    situation: "A filer rolls cash from one traditional IRA or plan to another traditional IRA. No levy, property, QDRO or Roth account is involved, yet all four gated questions are asked."
+    irs_text: "Exception 1. Enter the total distribution on line 4a if you rolled over part or all of the distribution from one: ... IRA (other than a Roth IRA) to a qualified plan or another IRA (other than a Roth IRA). (i1040gi 2025 p. 27)"
+    why: "The condition holds for every rollover, but the text ties the gated items only to Roth rollovers, partial rollovers of property and QDRO distributions. That makes the gate wider than needed, which the design allows."
+```

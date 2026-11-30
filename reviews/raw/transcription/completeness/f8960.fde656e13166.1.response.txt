@@ -1,0 +1,9 @@
+```yaml
+claims:
+  - item: "f8960.line7"
+    sentences:
+      - quote: "Gains and losses from the disposition of property not included on line 5a that are taken into account in computing taxable income, for example: 1. Gain or loss from the disposition of an annuity or life insurance contract (see Line 3—Annuities, earlier); and 2. Casualty and theft losses reported on Schedule A (Form 1040), Itemized Deductions, line 15 (enter as a negative amount)."
+        page: "i8960 p. 13"
+    why_uncovered: "Line 7 is fixed at zero. The f8960.unsupported question names annuity income and disposals of life insurance contracts, so those are covered. It does not name casualty or theft losses deducted on Schedule A line 15. No other question, gate or refusal on this form, and none in the HANDLED ELSEWHERE list, covers them. A filer with a Schedule A casualty or theft loss would get no negative line 7 entry. The only possible catch is the generic 'another net investment income adjustment' item, and that depends on the filer knowing this rule."
+    effect: "amount"
+```

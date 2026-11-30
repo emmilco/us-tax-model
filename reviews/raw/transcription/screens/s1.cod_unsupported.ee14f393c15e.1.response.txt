@@ -1,0 +1,16 @@
+```yaml
+verdict: "WIDE"
+findings:
+  - kind: "WIDE"
+    situation: "A filer has a canceled personal loan or credit card debt whose Form 1099-C shows forgiven interest in box 3. That interest would not have been deductible if paid, so the whole box 2 amount is taxable and the tool computes it correctly."
+    irs_text: "p525 p. 20: \"If the interest would not be deductible (such as interest on a personal loan), include in your income the amount from box 2 of Form 1099-C.\""
+    why: "The question says \"it includes interest (Form 1099-C box 3) or any other amount ... that would have been deductible.\" A filer can read this as \"any box 3 interest, or other deductible amounts,\" so any box 3 entry triggers YES. Many credit card 1099-Cs carry a box 3 amount, so these filers are refused even though the tool's box 2 figure is right."
+  - kind: "UNCLEAR"
+    situation: "A filer who takes the standard deduction, or whose medical costs would not clear the AGI floor, has a forgiven unpaid medical bill or forgiven mortgage interest."
+    irs_text: "p4681 p. 6: \"If you use the cash method of accounting, you don't realize income from the cancellation of debt if the payment of the debt would have been a deductible expense.\""
+    why: "Filers can read \"would have been deductible if you had paid it\" two ways. Some will take it to mean a deductible type of expense; others will take it to mean it would actually have lowered their tax given their own deduction choice. So similar filers will answer differently."
+  - kind: "NARROW"
+    situation: "A creditor accepts the filer's services instead of money in full satisfaction of a nonbusiness debt. The filer reports the forgiven amount as canceled debt with no Form 1099-C."
+    irs_text: "p4681 p. 3: \"You both agreed that you would provide your friend with services (instead of money) in full satisfaction of the debt. You don't have canceled debt. Instead, you have income from services.\""
+    why: "None of the listed conditions covers a debt paid off with services, so the filer truthfully answers NO. The tool then puts the amount on line 8c as canceled debt, when the IRS treats it as income from services."
+```

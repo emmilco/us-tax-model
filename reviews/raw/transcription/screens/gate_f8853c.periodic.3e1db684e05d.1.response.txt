@@ -1,0 +1,10 @@
+verdict: "NARROW"
+findings:
+  - kind: "NARROW"
+    situation: "A filer received accelerated death benefits on a recurring but variable periodic basis, not a fixed per-diem amount, while the insured was chronically ill and not terminally ill."
+    irs_text: "f8853 p. 2, line 19: \"Accelerated death benefits received on a per diem or other periodic basis\"; i8853 p. 8, Line 19: \"Include only amounts you received while the insured was a chronically ill individual. Don’t include amounts you received while the insured was a terminally ill individual.\""
+    why: "Line 19 takes an amount for periodic accelerated death benefits even when they are not a set per-day/week/month per-diem amount, but the gate asks only for a set amount/box 3 “Per diem,” so a truthful filer could answer No and zero line 19."
+  - kind: "WIDE"
+    situation: "A filer received only accelerated death benefits paid because the insured was terminally ill, and those payments were reported as per diem."
+    irs_text: "f8853 p. 2, line 19: \"Don’t include any amounts you received because the insured was terminally ill\"; i8853 p. 8, Line 19: \"Don't include amounts you received while the insured was a terminally ill individual.\""
+    why: "The gate can be answered yes for a per-diem payment, but the IRS text gives line 19 no amount for terminally ill accelerated death benefits, so the extra question is unnecessary but does not drop an amount."

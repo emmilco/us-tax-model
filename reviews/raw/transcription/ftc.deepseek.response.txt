@@ -1,0 +1,53 @@
+lines:
+  - id: ftc.h_election_limit
+    printed: "(helper)"
+    label: "Maximum total creditable foreign taxes for election without Form 1116"
+    type: NonNegDollars
+    expr:
+      op: param
+      ref: ftc.limit
+
+  - id: ftc.h_regular_raw
+    printed: "(helper)"
+    label: "Regular tax before the zero floor"
+    type: Dollars
+    expr:
+      op: sum
+      of: [f1040.line16, s2.line1z]
+    note: "The archived Form 1116 line 20 instructions say to subtract any Form 4972 tax included in Form 1040 line 16; the closed interface supplies no Form 4972 amount, so no subtraction is encoded."
+
+  - id: ftc.h_regular_tax
+    printed: "(helper)"
+    label: "Regular tax against which the credit is allowed, not below zero"
+    type: NonNegDollars
+    expr:
+      op: subtract_floor0
+      from: ftc.h_regular_raw
+      take: {const: 0}
+
+  - id: ftc.h_election_fail
+    printed: "(helper)"
+    label: "Election without Form 1116 is unavailable"
+    type: Bool
+    expr:
+      op: test
+      any:
+        - op: test
+          eq: [ftc.all_passive, {const: false}]
+        - op: test
+          eq: [ftc.statements, {const: false}]
+        - op: test
+          eq: [ftc.eligible, {const: false}]
+        - op: test
+          eq: [ftc.elect, {const: false}]
+        - op: test
+          gt: [ftc.taxes, ftc.h_election_limit]
+
+  - id: ftc.credit
+    printed: "(helper)"
+    label: "Foreign tax credit elected without Form 1116 (smaller of total foreign tax or regular tax)"
+    type: Dollars
+    expr:
+      op: smaller_of
+      of: [ftc.taxes, ftc.h_regular_tax]
+    refuses: [ftc.h_election_fail]

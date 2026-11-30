@@ -33,6 +33,9 @@ With --write, for each unit carried:
   `carried` {"by": "rename", "map": {old: new, ...}, "from": <commit or tree>, "was": <the subject it was proven
   against>, "keys": {old key: new key} when its log key changed}; a changed key is shown from the record's
   section under the new key (review_store, `section`), and its rulings sidecar entries are re-keyed;
+- each family's log is carried on its own (every family families.json lists for the kind, qualified or advisory;
+  each index is proven against the subject it recorded, and a non-default family's units are reported under the
+  log's stem `<form>.<family>`);
 - the rest of a document is carried the same way (`rest_carried`); a whole-form subject (class M, or a log
   without line subjects) as `subject_carried` {"subject", "was", "carried"} (review_store.recorded_subject);
 - a question, screen, gate or completeness record is re-keyed to the new id with the current `subject_sha` and
@@ -44,9 +47,10 @@ The map entries a carried unit records are those whose new id its current subjec
 
 A renamed document (the map's `document` entries, tools/year_free_names.json; --documents) also takes its review
 files to its new name, so the carry above reads and writes them there: reviews/<year>/<kind>/<old>.* (logs, rulings
-sidecars, second-family variants) and adjudication/<old>.md, the per-form questions and false-no files, the raw
-replies at the top of .transcription/ and .classm/, and the class M cases `classm.<old>.<n>` of the fixtures
-(case ids). The move changes names only: a moved log's "form" field is the one content change, and every line of it
+sidecars, second-family variants) and adjudication/<old>.md, the per-form questions and false-no files, and the class
+M cases `classm.<old>.<n>` of the fixtures (case ids). The raw replies at the top of reviews/raw/transcription/ and
+reviews/raw/classm/ are copied to the new name, not moved: the records that name them by the old name keep their
+evidence (raw_evidence.py), and the moved index finds its whole-form receipt under its new stem. The move changes names only: a moved log's "form" field is the one content change, and every line of it
 still falls due unless the proof above carries it.
 
 Records (reviews/store/), the verdict and ruling texts and the raw replies are never rewritten: they keep the old
@@ -495,10 +499,12 @@ class Plan:
         return proof_b(kind, at_rev, scratch, fid, line_id, pol, self.was_document.get(fid, fid))
 
 
-def plan_logs(plan, kind, index_of):
-    """(form, changes) for each transcription or render index (index_of(kind, form) -> index or None) the rename
-    moves. An index with line subjects carries per compared line and its rest; one without (a whole-form review
-    of an older form) carries its whole-form subject or nothing."""
+def plan_logs(plan, kind, index_of, family=None):
+    """(form, changes) for each transcription or render index (index_of(kind, form) -> index or None) of a family the
+    rename moves. An index with line subjects carries per compared line and its rest; one without (a whole-form
+    review of an older form) carries its whole-form subject or nothing. A unit of a family other than the default is
+    reported under the log's stem (`<form>.<family>`)."""
+    import families
     import review_store
     now, old = plan.now[kind], plan.old[kind]
     for fid in sorted(now):
@@ -506,9 +512,10 @@ def plan_logs(plan, kind, index_of):
         cur, prev = now[fid], old.get(fid)
         if index is None or prev is None:
             continue
+        label = families.stem(fid, family or families.DEFAULT)
         rows, foreign = index.get("subjects"), index.get("foreign") or {}
         if rows is None:
-            ch = _whole(plan, kind, fid, index, cur, prev)
+            ch = _whole(plan, kind, fid, index, cur, prev, label)
             if ch:
                 yield fid, {"lines": {}, "whole": ch}
             continue
@@ -526,7 +533,7 @@ def plan_logs(plan, kind, index_of):
                              and (kind != "transcription" or k_new not in foreign
                                   or foreign[k_new] == cur["foreign"].get(k_new))):
                 continue  # not moved by the rename, or already current under its new names
-            unit = f"{fid} {k_new}" + (f" (was {k_old})" if k_new != k_old else "")
+            unit = f"{label} {k_new}" + (f" (was {k_old})" if k_new != k_old else "")
             if rows.get(k_old) is None or rows.get(k_old) != prev["lines"].get(k_old):
                 plan.refused.append((kind, unit, "the log was not current for this line at the old names "
                                      "(its recorded subject is not what the tree gives with the old names put back)"))
@@ -549,41 +556,44 @@ def plan_logs(plan, kind, index_of):
             if index.get("__rest__") == prev["rest"]:
                 changes["rest"] = {"subject": cur["rest"],
                                    "carried": plan.marker(cur.get("whole_names", []), index.get("__rest__"))}
-                plan.carry.append((kind, f"{fid} (rest of the document)", "rest"))
+                plan.carry.append((kind, f"{label} (rest of the document)", "rest"))
             else:
-                plan.refused.append((kind, f"{fid} (rest of the document)",
+                plan.refused.append((kind, f"{label} (rest of the document)",
                                      "the log was not current for the rest of the document at the old names"))
         if changes["lines"] or changes.get("rest"):
             yield fid, changes
 
 
-def _whole(plan, kind, fid, index, cur, prev):
+def _whole(plan, kind, fid, index, cur, prev, label=None):
     """The carry of an index's whole-form subject (class M, or a log without line subjects), else None."""
     import review_store
+    label = label or fid
     header = review_store.recorded_subject(kind, index)
     if cur["whole"] == prev["whole"] or header == cur["whole"]:
         return None
     if header != prev["whole"]:
-        plan.refused.append((kind, f"{fid} (whole)", "the log was not current at the old names"))
+        plan.refused.append((kind, f"{label} (whole)", "the log was not current at the old names"))
         return None
     ids = [None] if kind == "classm" else [plan.back.get(i, i) for _, i in cur["keys"]]
     for i in ids:
         ok, why = plan.b(kind, fid, i)
         if not ok:
-            plan.refused.append((kind, f"{fid} (whole)", why if i is None else f"line {i}: {why}"))
+            plan.refused.append((kind, f"{label} (whole)", why if i is None else f"line {i}: {why}"))
             return None
-    plan.carry.append((kind, f"{fid} (whole)", "whole-form subject"))
+    plan.carry.append((kind, f"{label} (whole)", "whole-form subject"))
     return {"subject": cur["whole"], "was": header,
             "carried": plan.marker(cur.get("whole_names", cur.get("names", [])), header)}
 
 
-def plan_classm(plan, index_of):
+def plan_classm(plan, index_of, family=None):
+    import families
     for fid in sorted(plan.now["classm"]):
         index = index_of("classm", fid)
         prev = plan.old["classm"].get(fid)
         if index is None or prev is None:
             continue
-        ch = _whole(plan, "classm", fid, index, plan.now["classm"][fid], prev)
+        ch = _whole(plan, "classm", fid, index, plan.now["classm"][fid], prev,
+                    families.stem(fid, family or families.DEFAULT))
         if ch:
             yield fid, {"lines": {}, "whole": ch}
 
@@ -812,23 +822,34 @@ def document_moves(documents, root=None):
         for kind in ("questions", "false_no"):
             under(str(jurisdiction.ypath("reviews", Y, kind)), old + ".json", new + ".json", exact=True)
         under(os.path.join(str(jurisdiction.ypath("reviews", Y, "transcription")), "adjudication"), old + ".", new + ".")
-        under(os.path.join(root, ".transcription"), old + ".", new + ".")
-        under(os.path.join(root, ".classm"), "classm." + old + ".", "classm." + new + ".")
+        under(os.path.join(root, "reviews", "raw", "transcription"), old + ".", new + ".")
+        under(os.path.join(root, "reviews", "raw", "classm"), "classm." + old + ".", "classm." + new + ".")
     return moves
 
 
-def legacy_index(documents):
-    """index_of(kind, fid) -> the index of a log, found under the document's old name while it is not yet moved."""
+def legacy_index(documents, family=None):
+    """index_of(kind, fid) -> the family's index of a log, found under the document's old name while it is not yet
+    moved."""
     import families
     import review_store
+    family = family or families.DEFAULT
     back = {v: k for k, v in documents.items()}
 
     def index_of(kind, fid):
-        index = review_store.load_index(kind, fid, families.DEFAULT)
+        index = review_store.load_index(kind, fid, family)
         if index is None and fid in back:
-            index = review_store.load_index(kind, back[fid], families.DEFAULT)
+            index = review_store.load_index(kind, back[fid], family)
         return index
     return index_of
+
+
+def log_families(kind):
+    """The families whose logs of a kind are carried: every family families.json lists for the kind (qualified and
+    advisory), the default first."""
+    import families
+    tiers = families.load(kind)
+    listed = tiers["qualified"] + tiers["advisory"]
+    return [families.DEFAULT] + sorted(f for f in set(listed) if f != families.DEFAULT)
 
 
 def rekey_classm(documents, rev):
@@ -894,16 +915,20 @@ def restamp_classm(documents):
 
 
 def move_documents(documents, write=False, rev=None):
-    """Move the files of `document_moves` (refused whole when a destination exists); returns the moves.
-    The "form" field of a moved index is the new document."""
+    """Move the files of `document_moves` (refused whole when a destination exists; a raw file under reviews/raw/ is
+    copied); returns the moves. The "form" field of a moved index is the new document."""
     moves = document_moves(documents)
     taken = [dst for _, dst in moves if os.path.exists(dst)]
     if taken:
         raise SystemExit("rename_carry: a renamed document's files already exist at the new name: " + ", ".join(taken))
     if not write:
         return moves
+    raw = os.path.join(ROOT, "reviews", "raw") + os.sep
     for src, dst in moves:
-        os.rename(src, dst)
+        if os.path.abspath(src).startswith(raw):
+            shutil.copy2(src, dst)
+        else:
+            os.rename(src, dst)
     for _, dst in moves:
         if dst.endswith(".json") and os.sep + "reviews" + os.sep in dst:
             try:
@@ -948,19 +973,22 @@ def run(mapping, origin, write=False, report=None, keep=None, documents=None):
         old = dump_tree(scratch, set(mapping), os.path.join(work, "old.json"))
         plan = Plan(mapping, label, now, old, at_rev, scratch, documents)
         documents = documents or {}
-        index_of = legacy_index(documents)
         moves = move_documents(documents, False) if documents else []
-        logs = {k: dict(plan_logs(plan, k, index_of)) for k in ("transcription", "render")}
-        logs["classm"] = dict(plan_classm(plan, index_of))
+        logs = {}  # (kind, family) -> {form: changes}
+        for kind in KINDS:
+            for family in log_families(kind):
+                index_of = legacy_index(documents, family)
+                planned = plan_classm(plan, index_of, family) if kind == "classm" else plan_logs(plan, kind, index_of, family)
+                logs[(kind, family)] = dict(planned)
         sampled = {k: plan_sampled(plan, k, sampled_records(k)) for k in SAMPLED}
         consumers = plan_consumers(plan, before_lines, now_lines)
         written = []
         if write:
             moves = move_documents(documents, True, label) if documents else []
             written += [dst for _, dst in moves]
-            for kind in KINDS:
-                for fid, ch in logs[kind].items():
-                    written.append(write_log_index(kind, fid, ch))
+            for (kind, family), planned in logs.items():
+                for fid, ch in planned.items():
+                    written.append(write_log_index(kind, fid, ch, family))
             for kind in SAMPLED:
                 written += write_sampled(kind, sampled[kind], plan.fwd)
             written += write_consumers(consumers, plan)

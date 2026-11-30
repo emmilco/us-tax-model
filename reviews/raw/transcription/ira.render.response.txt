@@ -1,0 +1,66 @@
+```yaml
+lines:
+  - key: "1a"
+    status: MISMATCH
+    reason: "Coverage is based only on the person's own work plan or self-employed plan, and no refusal covers a married-filing-separately filer whose spouse was covered. The IRS says: 'If you weren't covered by a retirement plan but your spouse was, you are considered covered by a plan unless you lived apart from your spouse for all of 2025.' The program would answer No and allow the full applicable amount without completing lines 2 through 6."
+  - key: "1b"
+    status: MATCH
+    reason: "This asks whether the spouse was covered, using the spouse's work plan or self-employed plan, as the IRS line and 'Were You Covered' text describe. The added contribution condition does not matter because the worksheet only applies with traditional contributions, and a spouse entry is assumed to exist only on a joint return."
+  - key: "2a"
+    status: MISMATCH
+    reason: "The program enters $10,000 for every married-filing-separately filer and has no lived-apart test or refusal. The IRS says: 'Single, head of household, or married filing separately and you lived apart from your spouse for all of 2025, enter $89,000', and reserves $10,000 for 'Married filing separately and you lived with your spouse at any time in 2025'."
+  - key: "2b"
+    status: MATCH
+    reason: "The spouse's column applies on a joint return and takes $146,000, or $246,000 for a person not covered, as the worksheet says. The line is zero when lines 2 through 6 are skipped because neither spouse is covered, which matches the worksheet's skip instruction in effect."
+  - key: "3"
+    status: MATCH
+    reason: "The worksheet says 'Enter the amount from Form 1040 or 1040-SR, line 9', and the restatement does the same."
+  - key: "4"
+    status: MISMATCH
+    reason: "The restatement adds only Schedule 1 lines 11, 13, 15, 16, 17, 18, 19a and 25. The IRS says 'lines 11 through 19a, plus 23 and 25', so it omits line 12 (certain business expenses), line 14 (moving expenses) and line 23 (Archer MSA deduction), and no refusal names these exclusions."
+  - key: "5"
+    status: MATCH
+    reason: "The restatement subtracts line 4 from line 3, as the worksheet says. The single amount serves both columns, as 'enter the result in both columns' directs for a joint return."
+  - key: "6a"
+    status: MATCH
+    reason: "The restatement subtracts line 5 from line 2 and enters zero when line 5 is not less than line 2, which matches the worksheet's Yes and No branches. It is zero when lines 2 through 6 are skipped. Any error in the line 2a amount carries into this line but is judged at line 2a."
+  - key: "6b"
+    status: MATCH
+    reason: "The spouse's column subtracts line 5 from line 2 and enters zero when line 5 is not less than line 2, which matches the worksheet's Yes and No branches. It is zero when lines 2 through 6 are skipped."
+  - key: "7a"
+    status: MATCH
+    reason: "With no coverage, the helpers give $7,000 or $8,000 by age. With coverage, they apply the $10,000 and $20,000 thresholds, the 70%/80% and 35%/40% rates, rounding up to a multiple of $10, the $200 minimum, and zero when line 6 is No, all as the worksheet says. The married-filing-separately coverage error is judged at line 1a."
+  - key: "7b"
+    status: MATCH
+    reason: "The spouse's column uses the same applicable amounts, thresholds, percentages, rounding and $200 minimum as the worksheet, including the 70%/80% rule and $10,000 threshold for a person who wasn't covered."
+  - key: "8"
+    status: MATCH
+    reason: "The restatement adds Form W-2 box 1 wages and Schedule 1 line 2a. The IRS's third item, nontaxable combat pay, and its box 1 exceptions for nonqualified deferred compensation are excluded by named refusals (ira.combat_gate and ira.special_gate) on the line 12 path."
+  - key: "9"
+    status: MISMATCH
+    reason: "The person's amount is zero without a Schedule C, and the refusal shown covers only Schedule C income not from personal services. The IRS says 'Enter the earned income you (and your spouse if filing jointly) received as a self-employed individual or a partner', so a partner or farmer with no Schedule C gets zero, and the self-employment screen is reached only when a Schedule C exists. For Schedule C filers, the subtraction of Schedule 1 lines 15 and 16 matches."
+  - key: "10"
+    status: MATCH
+    reason: "The worksheet says 'Add lines 8 and 9', and the restatement does the same."
+  - key: "(screen) (ira.special)"
+    status: MATCH
+    reason: "The question accurately lists cases in the IRS text: nonqualified or nongovernmental section 457 plan income (Form W-2 box 11, box 12 code Z, Form 1099-MISC box 15), non-W-2 taxable fellowship or stipend payments, qualified reservist repayments, and difficulty of care payments."
+  - key: "(screen) (ira.se_capital)"
+    status: MATCH
+    reason: "The question applies the IRS condition that self-employment income counts when 'your personal services were a material income-producing factor'. Its investment and property examples are consistent with Pub. 590-A's exclusion of 'Earnings and profits from property'."
+  - key: "11a"
+    status: MATCH
+    reason: "The restatement sums the taxpayer's traditional IRA contributions for 2025, made by the due date without extensions. It excludes rollovers, contributions deducted for 2024, separately billed trustees' fees and timely withdrawn contributions, consistent with the line 20 instructions and Pub. 590-A."
+  - key: "11b"
+    status: MATCH
+    reason: "The restatement sums the spouse's traditional IRA contributions for 2025 on the same terms as line 11a, as the worksheet directs for 'your spouse's IRA on line 11b'."
+  - key: "12a"
+    status: MISMATCH
+    reason: "The smallest-of-lines-7a, 10 and 11a computation matches, but the refusals leave out a case the IRS sends elsewhere. The IRS says: 'If you were covered by a retirement plan and you file Form 2555 or 8815, or you exclude employer-provided adoption benefits, see Pub. 590-A'. The ira.excl_gate refusal covers Forms 2555 and 4563 and Puerto Rico income, but not Form 8815 or excluded adoption benefits, so the worksheet is still computed for those filers."
+  - key: "12b"
+    status: MISMATCH
+    reason: "The smallest-of-lines-7b, 10 and 11b computation matches, but it has the same refusal gap as line 12a. The IRS says: 'If you were covered by a retirement plan and you file Form 2555 or 8815, or you exclude employer-provided adoption benefits, see Pub. 590-A', and no refusal covers Form 8815 or excluded adoption benefits."
+  - key: "(screen) (ira.deduct_less)"
+    status: MATCH
+    reason: "The question restates the IRS option on line 12: 'Or, if you want, you can deduct a smaller amount and treat the rest as a nondeductible contribution'."
+```

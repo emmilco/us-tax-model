@@ -1,0 +1,20 @@
+```yaml
+verdict: "FALSE_NO"
+findings:
+  - kind: "FALSE_NO"
+    pattern: "3"
+    who: "A married couple's spouse died in 2025. The surviving spouse files a 2025 joint return, which is the decedent's final return. The deceased spouse had capital losses, and the joint return shows a carryover to 2026."
+    why_no: "The gate's computed helper 'Not a joint return' is false for any joint return. So the condition 'A carryover to 2026 is figured on a return other than a joint return' is false, the question is never asked, and the line is set to false. A joint return filed with a surviving spouse is still the final income tax return filed for the decedent."
+    line: "clcw26.final_return_if_carryover. The decedent spouse's share of the carryover is wrongly carried to 2026 instead of being cut off."
+    irs_text: "p550 p. 103, Decedent's capital loss: \"can be deducted only on the final income tax return filed for the decedent ... The decedent's estate cannot deduct any of the loss or carry it over to following years\"; same page, Joint and separate returns: \"any capital loss carryover from the joint return can be deducted only on the return of the spouse who actually had the loss\""
+    severity: "high"
+    fix: "Remove the 'Not a joint return' condition from the gate. Ask whenever a carryover to 2026 is figured: 'Did you, or your spouse if filing jointly, die in 2025, making this the final return for that person?' On a joint return, then ask for the deceased spouse's share of the losses. Carry over only the surviving spouse's share."
+  - kind: "UNCLEAR"
+    pattern: "8"
+    who: "An executor or personal representative prepares and signs the 2025 return of a single filer who died in 2025 with a capital loss carryover."
+    why_no: "The question says 'a filer who died in 2025'. The representative may read 'filer' as the person filing, which is themselves, and they are alive. The parenthetical '(a return filed for the decedent)' reduces but does not remove this reading."
+    line: "clcw26.final_return_if_carryover"
+    irs_text: "p550 p. 103, Decedent's capital loss: \"can be deducted only on the final income tax return filed for the decedent\""
+    severity: "low"
+    fix: "Reword: 'Did the person this return is for (the taxpayer, not a representative filing on their behalf) die in 2025?'"
+```

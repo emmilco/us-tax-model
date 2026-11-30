@@ -1,0 +1,9 @@
+```yaml
+verdict: "UNCLEAR"
+findings:
+  - kind: "UNCLEAR"
+    situation: "A filer whose dependent child is the student, and who is not a student, reads 'Was the student enrolled…' and answers yes about the child on their own or their spouse's person record."
+    source_text: "f8863 p. 2, Part III: 'Complete Part III for each student for whom you're claiming either the American opportunity credit or lifetime learning credit'; line 24 'Was the student enrolled at least half-time…'"
+    why: "The question opens with 'For this person (you, or your spouse on a joint return)' but then asks about 'the student'. Part III students include dependents, so a filer can reasonably read 'the student' as their dependent rather than the person on the record, and the American opportunity credit lines would then run on the wrong person's record."
+    bound: ""
+```

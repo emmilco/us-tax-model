@@ -1,0 +1,14 @@
+```yaml
+verdict: "WRONG_FIGURE"
+findings:
+  - kind: "WRONG_FIGURE"
+    situation: "A filer whose business/investment use in the placed-in-service year was below 100% (for example 60%) claimed a section 179 deduction limited by line 9 (maximum × business-use percentage), and the post-recovery helper (scveh.b100) and the year-1 helper (scveh.t1s) treat that actual amount as the 100%-use figure."
+    source_text: "p946 p. 61: \"Unrecovered basis is the cost or other basis ... reduced by any ... depreciation, and section 179 deductions that would have been allowable if you had used the car 100% for business and investment use and the passenger automobile limits had not applied.\" Question: \"The section 179 deduction you claimed for this vehicle in the year you placed it in service\""
+    why: "Line 14 needs the section 179 amount actually claimed. The unrecovered-basis computation in b100 and t1s needs the section 179 amount that would have been allowable at 100% use without the automobile limits. These two amounts differ whenever business use was under 100% or the line 9 cap applied, so one answer cannot serve all three lines."
+    bound: ""
+  - kind: "UNCLEAR"
+    situation: "For a vehicle placed in service in 2025, a filer may enter the section 179 amount being claimed this year, or may enter zero because the past-tense wording \"you claimed\" seems to describe a prior-year return."
+    source_text: "Question: \"The section 179 deduction you claimed for this vehicle in the year you placed it in service (zero if none)\"; p946 p. 62, line 10: \"Section 179 deduction claimed this year ... Enter -0- if this is not the year you placed the car in service\""
+    why: "Line 14 takes line 10 for 2025 vehicles. However, scveh.t1s and scveh.b100 read the helper with no such gate. A 2025 filer who reads the question as covering only prior years answers zero, and those helpers then drop the current-year section 179 deduction."
+    bound: ""
+```

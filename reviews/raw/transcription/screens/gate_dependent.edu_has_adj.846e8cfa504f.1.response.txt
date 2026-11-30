@@ -1,0 +1,6 @@
+verdict: "COVERS"
+findings:
+  - kind: "WIDE"
+    situation: "A student has tax-free educational assistance or a refund allocable to an academic period that is less than the qualified expenses paid for that period, so worksheet line 3 is above zero but no period has assistance/refunds exceeding expenses."
+    irs_text: "i8863 p. 9: '4. Adjusted qualified education expenses. Subtract line 3 from line 1. If zero or less, enter -0-.'"
+    why: "The gate is true merely because total adjustments (line 3) exceed zero; the gated over-adjustment line has no amount when line 3 is positive but does not exceed line 1. The over-adjustment line matters only when the subtraction would be zero or less because adjustments exceed expenses."

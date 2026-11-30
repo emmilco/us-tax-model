@@ -1,0 +1,10 @@
+verdict: "NARROW"
+findings:
+  - kind: "NARROW"
+    situation: "The S corporation reports foreign taxes in box 16, code F, or CFC/PFIC items, but does not check box 14 and has not yet sent a Schedule K-3 because the shareholder has not asked for one, so the filer truthfully answers NO."
+    irs_text: "i1120ssk (2025) p. 14, Box 14: \"If the S corporation did not check the box, the S corporation attached a statement ... notifying the shareholder that the shareholder will not receive Schedule K-3 from the S corporation unless the shareholder requests the schedule.\"; p. 15, Box 16 Code F: \"Do not use this amount to complete your Form 1116. See Schedule K-3 to complete your Form 1116.\""
+    why: "The question only asks whether box 14 is checked or a K-3 was received. A shareholder who needs international information they can only get by requesting a K-3 answers NO, and the tool then ignores those items, for example the foreign tax credit and section 951/951A inclusions."
+  - kind: "UNCLEAR"
+    situation: "The S corporation uses a fiscal year that ends in 2025 and issued a Schedule K-3 on the 2024 form revision, so the filer may not count it as a \"Schedule K-3 for 2025\"."
+    irs_text: "i1120ssk (2025) p. 6: \"if the corporation's tax year ends in February 2026, report the amounts on your 2026 tax return.\""
+    why: "\"For 2025\" could mean the form year printed on the K-3 or the K-3 that belongs on the 2025 return. A fiscal-year shareholder holding a K-3 on the 2024 form could reasonably answer NO."

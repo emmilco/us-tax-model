@@ -1,0 +1,328 @@
+You are checking whether a program's plain-English restatement of each printed line of an IRS form
+or worksheet says what the IRS text says. Work ONLY from the IRS text provided below. Do not rely on
+memory of the tax law or of any software; if the text does not say it, it is not evidence.
+
+# The form
+
+Form id: clcw
+Title: Capital Loss Carryover Worksheet—Lines 6 and 14
+Tax year: 2025
+
+# Restated lines
+
+Each line as the program restates it, with its value type and any refusal rule (a case the program
+declines to compute, naming the form the filer must use instead). Amounts are dollars; a "line N" is
+a line of this form unless another form's id precedes it. A value in quotes after the word helper is
+one of the program's intermediate values; helpers are not printed on the IRS form. Where a line to
+judge is itself a helper (keyed h1, h2, ...), its label states what the program means it to be and
+the restatement is how it is computed; judge both against the text. Other helpers are defined in
+the glossary. "Input" means the filer supplies the amount from the named record.
+
+- printed "1" (Dollars): Subtract helper "The amount on line 14 of your 2024 Form 1040 or 1040-SR (your deductions)" from helper "The amount on line 11 of your 2024 Form 1040 or 1040-SR (adjusted gross income)".
+    reported on this line only for an entry where: The worksheet applies (the 2024 line 21 loss is smaller than the line 16 loss, or 2024 taxable income would be less than zero) (otherwise the line is left out for that entry)
+    refusal: when clcw.spouse_screen is true, cannot complete Capital Loss Carryover Worksheet for spouses' 2024 returns. A carryover from a 2024 joint return with someone other than your 2025 joint spouse, which only the spouse who had the loss can deduct, and the separate carryovers of two 2024 returns combined on a 2025 joint return, are outside this tool.
+- printed "2" (NonNegDollars): Enter the amount from helper "The loss on line 21 of your 2024 Schedule D, as a positive amount".
+    reported on this line only for an entry where: The worksheet applies (the 2024 line 21 loss is smaller than the line 16 loss, or 2024 taxable income would be less than zero) (otherwise the line is left out for that entry)
+    refusal: when clcw.bad is true, cannot complete Capital Loss Carryover Worksheet line 2. Check your 2024 Schedule D. Line 21 cannot be a larger loss than $3,000 or than the loss on line 16 (lines 7 and 15 combined), nor a smaller loss than the line 16 loss or $1,500, whichever is less; enter the amounts as printed on the 2024 return.
+- printed "3" (NonNegDollars): Subtract helper "Year parameter sales.zero" from helper "Lines 1 and 2 combined". If zero or less, enter -0-.
+    reported on this line only for an entry where: The worksheet applies (the 2024 line 21 loss is smaller than the line 16 loss, or 2024 taxable income would be less than zero) (otherwise the line is left out for that entry)
+- printed "4" (NonNegDollars): Enter the smaller of line 2 or line 3.
+    reported on this line only for an entry where: The worksheet applies (the 2024 line 21 loss is smaller than the line 16 loss, or 2024 taxable income would be less than zero) (otherwise the line is left out for that entry)
+- printed "5" (NonNegDollars): Subtract helper "The amount on line 7 of your 2024 Schedule D (net short-term capital gain or loss)" from helper "Year parameter sales.zero". If zero or less, enter -0-.
+    reported on this line only for an entry where: The worksheet applies (the 2024 line 21 loss is smaller than the line 16 loss, or 2024 taxable income would be less than zero) (otherwise the line is left out for that entry)
+- printed "6" (NonNegDollars): Subtract helper "Year parameter sales.zero" from helper "The amount on line 15 of your 2024 Schedule D (net long-term capital gain or loss)". If zero or less, enter -0-.
+    reported on this line only for an entry where: The worksheet applies and line 7 of the 2024 Schedule D is a loss (otherwise the line is left out for that entry)
+- printed "7" (NonNegDollars): Add line 4 and line 6.
+    reported on this line only for an entry where: The worksheet applies and line 7 of the 2024 Schedule D is a loss (otherwise the line is left out for that entry)
+- printed "8" (NonNegDollars): Subtract line 7 from line 5. If zero or less, enter -0-.
+    reported on this line only for an entry where: The worksheet applies and line 7 of the 2024 Schedule D is a loss (otherwise the line is left out for that entry)
+- printed "9" (NonNegDollars): Subtract helper "The amount on line 15 of your 2024 Schedule D (net long-term capital gain or loss)" from helper "Year parameter sales.zero". If zero or less, enter -0-.
+    reported on this line only for an entry where: The worksheet applies and line 15 of the 2024 Schedule D is a loss (otherwise the line is left out for that entry)
+- printed "10" (NonNegDollars): Subtract helper "Year parameter sales.zero" from helper "The amount on line 7 of your 2024 Schedule D (net short-term capital gain or loss)". If zero or less, enter -0-.
+    reported on this line only for an entry where: The worksheet applies and line 15 of the 2024 Schedule D is a loss (otherwise the line is left out for that entry)
+- printed "11" (NonNegDollars): Subtract line 5 from line 4. If zero or less, enter -0-.
+    reported on this line only for an entry where: The worksheet applies and line 15 of the 2024 Schedule D is a loss (otherwise the line is left out for that entry)
+- printed "12" (NonNegDollars): Add line 10 and line 11.
+    reported on this line only for an entry where: The worksheet applies and line 15 of the 2024 Schedule D is a loss (otherwise the line is left out for that entry)
+- printed "13" (NonNegDollars): Subtract line 12 from line 9. If zero or less, enter -0-.
+    reported on this line only for an entry where: The worksheet applies and line 15 of the 2024 Schedule D is a loss (otherwise the line is left out for that entry)
+
+# Glossary of helper values and gates
+
+A gate named in a refusal ("when X is true") is listed by its id with its label and restatement.
+Within a glossary entry, an unqualified line name belongs to the form named on that entry.
+
+- clcw.prior_14 "The amount on line 14 of your 2024 Form 1040 or 1040-SR (your deductions)" (NonNegDollars): Input — The amount on line 14 of your 2024 Form 1040 or 1040-SR (your standard or itemized deduction plus the qualified business income deduction)
+- clcw.prior_11 "The amount on line 11 of your 2024 Form 1040 or 1040-SR (adjusted gross income)" (Dollars): Input — The amount on line 11 of your 2024 Form 1040 or 1040-SR (your adjusted gross income for 2024), negative if it was a loss
+- clcw.spouse_screen "Is either of these true: the 2024 return these figures come from was a joint return, and for 2025 you are not filing a joint return with the same spouse; or, on this 2025 joint return, you and your spouse each filed a separate 2024 return whose Schedule D line 21 showed a loss?" (Bool): Input — Is either of these true: the 2024 return these figures come from was a joint return, and for 2025 you are not filing a joint return with the same spouse (for example after a divorce, a separation or the death of your spouse in 2024); or, on this 2025 joint return, you and your spouse each filed a separate 2024 return whose Schedule D line 21 showed a loss?
+- clcw.prior_sd21 "The loss on line 21 of your 2024 Schedule D, as a positive amount" (NonNegDollars): Input — The loss on line 21 of your 2024 Schedule D, entered as a positive amount (line 21 is printed in parentheses)
+- clcw.bad "The loss entered for 2024 Schedule D line 21 is more than $3,000, more than the loss on 2024 Schedule D line 16, or less than the smaller of that loss and $1,500" (Bool): (helper "The loss on line 21 of your 2024 Schedule D, as a positive amount" > helper "The $3,000 limit on the deductible capital loss" or helper "The loss on line 21 of your 2024 Schedule D, as a positive amount" > helper "The loss on line 16 of the 2024 Schedule D, as a positive amount" or helper "The loss on line 21 of your 2024 Schedule D, as a positive amount" < helper "The least loss any 2024 Schedule D line 21 can show (the smaller of the line 16 loss and $1,500)")
+- clcw.zero "Year parameter sales.zero" (NonNegDollars): Enter $0 (sales.zero).
+- clcw.combined "Lines 1 and 2 combined" (Dollars): Add line 1 and line 2.
+- clcw.prior_sd7 "The amount on line 7 of your 2024 Schedule D (net short-term capital gain or loss)" (Dollars): Input — The amount on line 7 of your 2024 Schedule D (net short-term capital gain or loss), negative if it was a loss
+- clcw.prior_sd15 "The amount on line 15 of your 2024 Schedule D (net long-term capital gain or loss)" (Dollars): Input — The amount on line 15 of your 2024 Schedule D (net long-term capital gain or loss), negative if it was a loss
+- clcw.prior_limit "The $3,000 limit on the deductible capital loss" (NonNegDollars): Enter $3,000 (clcw.prior_limit).
+- clcw.prior_loss "The loss on line 16 of the 2024 Schedule D, as a positive amount" (NonNegDollars): Subtract helper "Line 16 of the 2024 Schedule D (lines 7 and 15 combined)" from helper "Year parameter sales.zero". If zero or less, enter -0-.
+- clcw.prior_floor "The least loss any 2024 Schedule D line 21 can show (the smaller of the line 16 loss and $1,500)" (NonNegDollars): Enter the smaller of helper "The loss on line 16 of the 2024 Schedule D, as a positive amount" or helper "The $1,500 limit on the deductible capital loss for a married person filing separately".
+- clcw.prior_16 "Line 16 of the 2024 Schedule D (lines 7 and 15 combined)" (Dollars): Add helper "The amount on line 7 of your 2024 Schedule D (net short-term capital gain or loss)" and helper "The amount on line 15 of your 2024 Schedule D (net long-term capital gain or loss)".
+- clcw.prior_limit_mfs "The $1,500 limit on the deductible capital loss for a married person filing separately" (NonNegDollars): Enter $1,500 (clcw.prior_limit_mfs).
+
+# What to decide
+
+For each printed line, compare the restatement with what the IRS text says for that line: the line's
+own words on the form or worksheet, and any instruction text for it in the pages given. Decide:
+
+- MATCH: the restatement computes what the IRS line says, allowing for wording. A refusal or a
+  helper may narrow a line to the cases the program supports; that is still a MATCH when the
+  restatement is right within those cases and the refusal names what is excluded.
+- MISMATCH: the restatement computes something different from the IRS line: a different operand,
+  direction, rate, threshold, condition, rounding or omission that would change the value. Quote
+  the IRS words that differ.
+- UNCLEAR: the restatement cannot be judged from the IRS text given. Say what is missing.
+
+Judge every line listed above, in order, exactly once, keyed exactly as shown in quotes after
+"printed" (a printed number, or a marker qualified by a line id when rows share it) or by its helper name.
+
+# Output
+
+Return ONLY a YAML document of the form
+
+lines:
+  - key: "<printed number or helper name>"
+    status: MATCH | MISMATCH | UNCLEAR
+    reason: "<one or two sentences; for MISMATCH quote the IRS text that differs>"
+
+No prose before or after the YAML.
+
+# IRS text (archived snapshots; page markers show document, revision and page)
+
+===== i1040sd (2025; printed date 2025-12-11) page 3 of 16, in reading order =====
+as an employee of the Peace Corps. This means you may be able to meet Test 1 even if, because of your service, you didn’t actually use the home as your main home for at least the required 2 years during the 5-year period ending on the date of sale. The 5-year period can’t be extended for more than 10 years.
+Example. You buy a house in Virginia in 2013 and use it as your main home for 3 years. For 8 years, from 2016 through 2024, you served on qualified official extended duty as a member of the uniformed services in Kuwait. In 2025, you sell the house. You didn’t use the house as your main home for at least 2 of the 5 years before the sale. To meet Test 1, you elect to suspend the 5-year test period during your 8-year period of uniformed service in Kuwait. Because that 8-year period won’t be counted in determining if you used the house as your main home for 2 of the 5 years before the sale, you meet the ownership and use requirements of Test 1.
+Qualified extended duty. You are on qualified extended duty if: • You are called or ordered to active duty for an indefinite period or for a period of more than 90 days; and • You are serving at a duty station at least 50 miles from your main home, or you are living in government quarters under government orders.
+Sale of Home Acquired in a Like-kind Exchange
+You can’t exclude any gain if: • You acquired your home in a like-kind exchange in which all or part of the gain wasn’t recognized, and • You sold or exchanged the home during the 5-year period beginning on the date you acquired it.
+How To Report the Sale of Your Main Home
+If you have to report the sale or exchange, report it on Form 8949. If the gain or loss is short term, report it in Part I of Form 8949 with box C or box I checked. If the gain or loss is long term, report it in Part II of Form 8949 with box F or box L checked.
+If you had a gain and can exclude part or all of it, enter “H” in column (f) of Form 8949. Enter the exclusion as a negative number (in parentheses) in column (g) of Form 8949. See the Instructions for Form 8949, columns (f), (g), and (h). Complete all columns.
+If you had a loss but have to report the sale or exchange because you got a Form 1099-S, see Certain Nondeductible Losses, later, for instructions about how to report it.
+More information. See Pub. 523 for additional details, including how to figure and report any taxable gain if: • You (or your spouse if married) used any part of the home for business or rental purposes after May 6, 1997; or • There was a period of time after 2008 when the home wasn’t your main home.
+Partnership Interests
+A sale or other disposition of an interest in a partnership may result in ordinary income, collectibles gain (28% rate gain), or unrecaptured section 1250 gain. For details on 28% rate gain, see the instructions for line 18. For details on unrecaptured section 1250 gain, see the instructions for line 19.
+Capital Assets Held for Personal Use
+Generally, gain from the sale or exchange of a capital asset held for personal use is a capital gain. Report it on Form 8949 with box C or box I checked (if the transaction is short term) or box F or box L checked (if the transaction is long term). However, if you converted depreciable property to personal use, all or part of the gain on the sale or exchange of that property may have to be recaptured as ordinary income. Use Part III of Form 4797 to figure the amount of ordinary income recapture. The recapture amount is included on line 31 (and line 13) of Form 4797. Don’t enter any gain from this property on line 32 of Form 4797. If you aren’t completing Part III for any other properties, enter “N/A” on line 32. If the total gain is more than the recapture amount, enter “From Form 4797” in column (a) of Part I of Form 8949 (if the transaction is short term) or Part II of Form 8949 (if the transaction is long term), and skip columns (b) and (c). In column (d) of Form 8949, enter the excess of the total gain over the recapture amount. Leave columns (e) through (g) blank. Complete column (h). Be sure to check box C or box I at the top of Part I or box F or box L at the top of Part II of Form 8949 (depending on how long you held the asset).
+Loss from the sale or exchange of a capital asset held for personal use isn’t deductible. But if you had a loss from the sale or exchange of real estate held for personal use for which you received a Form 1099-S, you must report the transaction on Form 8949 even though the loss isn’t deductible. Also, if you had a loss from the sale or exchange of personal property for which you received a Form 1099-K, you must report the transaction on Form 8949 or on Schedule 1 (Form 1040) even though the loss isn’t deductible.
+Example. You have a loss on the sale of a vacation home that isn’t your main
+home and you received a Form 1099-S for the transaction. Report the transaction in Part I or Part II of Form 8949, depending on how long you owned the home. Complete all columns. Because the loss isn’t deductible, enter “L” in column (f). Enter the difference between column (d) and column (e) as a positive amount in column (g). Then complete column (h). (For example, if you entered $5,000 in column (d) and $6,000 in column (e), enter $1,000 in column (g). Then enter -0- ($5,000 − $6,000 + $1,000) in column (h). Be sure to check box C or box I at the top of Part I or box F or box L at the top of Part II of Form 8949 (depending on how long you owned the home).)
+Capital Losses
+You can deduct capital losses up to the amount of your capital gains plus $3,000 ($1,500 if married filing separately). You may be able to use capital losses that exceed this limit in future years. For details, see the instructions for line 21. Be sure to report all of your capital gains and losses even if you can’t use all of your losses in 2025.
+Certain Nondeductible Losses
+You can’t deduct a loss from a sale or exchange between certain related parties. This includes a direct or indirect sale or exchange of property between any of the following. • Members of a family. • A corporation and an individual who directly (or indirectly) owns more than 50% of the corporation’s stock (unless the loss is from a distribution in complete liquidation of a corporation). • A grantor and a fiduciary of a trust. • A fiduciary and a beneficiary of the same trust. • A fiduciary of a trust and a fiduciary (or beneficiary) of another trust if both trusts were created by the same grantor. • An executor of an estate and a beneficiary of that estate, unless the sale or exchange was to satisfy a pecuniary bequest (that is, a bequest of a sum of money). • An individual and a tax-exempt organization controlled directly (or indirectly) by the individual or the individual’s family.
+See Pub. 544 for more details on sales and exchanges between related parties.
+Report a transaction that results in a nondeductible loss in Part I or Part II of Form 8949 (depending on how long you held the property). Unless you received a Form 1099-B or Form 1099-DA for the sale or exchange, check box C or box I at the top of Part I or box F or box L at the top of Part II of Form 8949 (depending on how long you owned the property). Complete all columns. Because the loss isn’t deductible, enter “L” in column (f). Enter
+3
+
+
+===== i1040sd (2025; printed date 2025-12-11) page 10 of 16, as laid out =====
+Capital Loss Carryover Worksheet—Lines 6 and 14                                                                                                               Keep for Your Records
+ Use this worksheet to figure your capital loss carryovers from 2024 to 2025 if your 2024 Schedule D, line 21, is a loss and (a) that loss is a
+ smaller loss than the loss on your 2024 Schedule D, line 16; or (b) if the amount on your 2024 Form 1040, 1040-SR or 1040-NR, line 15
+ would be less than zero if you could enter a negative amount on that line. Otherwise, you don’t have any carryovers.
+ If you and your spouse once filed a joint return and are filing separate returns for 2025, any capital loss carryover from the joint return can be
+ deducted only on the return of the spouse who actually had the loss.
+ If you excluded canceled debt from income in 2025, see Pub. 4681.
+
+     1. Enter the amount from your 2024 Form 1040, 1040-SR, or 1040-NR, line 15. If the amount would
+        have been a loss if you could enter a negative number on that line, enclose the amount in
+        parentheses . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .     1.
+     2. Enter the loss from your 2024 Schedule D, line 21, as a positive amount . . . . . . . . . . . . . . . . . . . . .                                       2.
+     3. Combine lines 1 and 2. If zero or less, enter -0- . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .                     3.
+     4. Enter the smaller of line 2 or line 3 . . . . . . . . . . . . . . . . . . . .
+                                                                                 4.
+        If line 7 of your 2024 Schedule D is a loss, go to line 5; otherwise, enter -0- on line 5 and go
+        to line 9.
+     5. Enter the loss from your 2024 Schedule D, line 7, as a positive amount . . . . . . . . . . . . . . . . . . . . . .                                      5.
+     6. Enter any gain from your 2024 Schedule D, line 15. If a loss,
+        enter -0- . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .             6.
+     7. Add lines 4 and 6 . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .       7.
+     8. Short-term capital loss carryover for 2025. Subtract line 7 from line 5. If zero or less, enter -0-. If
+        more than zero, also enter this amount on Schedule D, line 6 . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .                                8.
+        If line 15 of your 2024 Schedule D is a loss, go to line 9; otherwise, skip lines 9 through 13.
+     9. Enter the loss from your 2024 Schedule D, line 15, as a positive amount . . . . . . . . . . . . . . . . . . . . .                                       9.
+  10. Enter any gain from your 2024 Schedule D, line 7. If a loss,
+      enter -0- . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .                  10.
+  11. Subtract line 5 from line 4. If zero or less, enter -0- . . . . . . . .                             11.
+  12. Add lines 10 and 11 . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .          12.
+  13. Long-term capital loss carryover for 2025. Subtract line 12 from line 9. If zero or less, enter -0-. If
+      more than zero, also enter this amount on Schedule D, line 14 . . . . . . . . . . . . . . . . . . . . . . . . . . . . .                                  13.
+
+
+
+
+Disposal of QOF                                                        • The Ordinary box in box 2 on Form                                     Figure gain or loss on each line.
+                                                                      1099-B isn’t checked;                                                 Subtract the cost or other basis in column
+Investment                                                             • The Ordinary box in box 6 on Form                                  (e) from the proceeds (sales price) in
+If you disposed of any investment in a                                1099-DA isn’t checked;                                                column (d). Enter the gain or loss in
+QOF during the tax year, check the box on                              • The QOF box in box 3 on Form 1099-B                                column (h). Enter negative amounts in
+page 1 of Schedule D and see the                                      isn’t checked;                                                        parentheses.
+Instructions for Form 8949 for additional                              • The QOF box in box 3b on Form
+reporting requirements. You must also                                 1099-DA isn’t checked;                                                Example 1—Basis Reported to
+complete Part III of Form 8997. See the                                • You aren’t electing to defer income due                            the IRS
+Instructions for Form 8997 for details.                               to an investment in a QOF and aren’t                                  You received a Form 1099-B or Form
+                                                                      terminating deferral from an investment in                            1099-DA reporting the sale of stock you
+Lines 1a and 8a—                                                      a QOF; and                                                            held for 3 years. It shows proceeds (in
+Transactions Not Reported                                              • You don’t need to make any                                         box 1d on Form 1099-B or box 1f on Form
+                                                                      adjustments to the basis or type of gain or                           1099-DA) of $6,000 and cost or other
+on Form 8949                                                          loss reported on Form 1099-B or Form                                  basis (in box 1e on Form 1099-B or box 1g
+You can report on line 1a (for short-term                             1099-DA (or substitute statement), or to                              on Form 1099-DA) of $2,000. Box 12 on
+transactions) or line 8a (for long-term                               your gain or loss.                                                    Form 1099-B or box 2 on Form 1099-DA is
+transactions) the aggregate totals from                               See How To Complete Form 8949,                                        checked, meaning that basis was reported
+any transactions (except sales of                                     Columns (f) and (g) in the Form 8949                                  to the IRS. You don’t need to make any
+collectibles) for which:                                              instructions for details about possible                               adjustments to the amounts reported on
+• You received a Form 1099-B or Form                                  adjustments to your gain or loss.                                     either Form 1099-B or Form 1099-DA or
+1099-DA (or substitute statement) that                                                                                                      enter any codes. This was your only 2025
+shows basis was reported to the IRS and                                  If you choose to report these
+                                                                      transactions on lines 1a and 8a, don’t                                transaction. Instead of reporting this
+doesn’t show any adjustments in box 1f or                                                                                                   transaction on Form 8949, you can enter
+1g (Form 1099-B) or box 1h or 1i (Form                                report them on Form 8949. You don’t need
+                                                                      to attach a statement to explain the entries                          $6,000 on Schedule D, line 8a, column (d);
+1099-DA);                                                                                                                                   $2,000 in column (e); and $4,000 ($6,000
+                                                                      on lines 1a and 8a and, if you e-file your
+                                                                      return, you don’t need to file Form 8453.                             − $2,000) in column (h).
+
+10
+
+
+===== p550 (2025 returns; printed date 2026-03-05) page 102 of 117, as laid out =====
+Worksheet 4-1. Capital Loss Carryover Worksheet                                                                                                    Keep for Your Records
+
+ Use this worksheet to figure your capital loss carryovers from 2024 to 2025 if your 2024 Schedule D (Form 1040), line 21, is a loss
+ and (a) that loss is a smaller loss than the loss on your 2024 Schedule D (Form 1040), line 16, or (b) if the amount on your 2024
+ Form 1040, 1040-SR, or 1040-NR, line 15, would be less than zero if you could enter a negative amount on that line. Otherwise, you
+ do not have any carryovers.
+ If you and your spouse once filed a joint return and are filing separate returns for 2025, any capital loss carryover from the joint
+ return can be deducted only on the return of the spouse who actually had the loss.
+                                                                                                   If you excluded canceled debt from income in 2025, see Pub. 4681.
+
+    1. Enter the amount from your 2024 Form 1040, 1040-SR, or 1040-NR, line 15. If the amount would have
+       been a loss and if you could enter a negative number on that line, enclose the amount in
+       parentheses . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .    1.
+    2. Enter the loss from your 2024 Schedule D (Form 1040), line 21, as a positive amount . . . . . . . . . . . . . .                                                    2.
+    3. Combine lines 1 and 2. If zero or less, enter -0- . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .                      3.
+    4. Enter the smaller of line 2 or line 3 . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .              4.
+       If line 7 of your 2024 Schedule D is a loss, go to line 5; otherwise, enter -0- on line 5 and go to
+       line 9.
+    5. Enter the loss from your 2024 Schedule D (Form 1040), line 7, as a positive amount . . . . . . . . . . . . . . .                                                   5.
+    6. Enter any gain from your 2024 Schedule D (Form 1040), line 15. If a loss,
+       enter -0- . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 6.
+    7. Add lines 4 and 6 . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .      7.
+    8. Short-term capital loss carryover to 2025. Subtract line 7 from line 5. If zero or less, enter -0-. If
+       more than zero, also enter this amount on Schedule D, line 6 . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .                                   8.
+       If line 15 of your 2024 Schedule D is a loss, go to line 9; otherwise, skip lines 9 through 13.
+    9. Enter the loss from your 2024 Schedule D (Form 1040), line 15, as a positive amount . . . . . . . . . . . . . .                                                    9.
+  10. Enter any gain from your 2024 Schedule D (Form 1040), line 7. If a loss,
+      enter -0- . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .   10.
+  11. Subtract line 5 from line 4. If zero or less, enter -0- . . . . . . . . . . . . . . . . . . . . . . . . . . . . .                   11.
+  12. Add lines 10 and 11 . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .        12.
+  13. Long-term capital loss carryover for 2025. Subtract line 12 from line 9. If zero or less, enter -0-. If
+      more than zero, also enter this amount on Schedule D, line 14 . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .                                    13.
+
+yearly limit on capital loss deductions, you can carry over                                                  If your deductions are more than your gross income for
+the unused part to the next year and treat it as if you had                                               the tax year, use your negative taxable income in figuring
+incurred it in that next year. If part of the loss is still un-                                           the amount in (2) above.
+used, you can carry it over to later years until it is com-                                                  Complete Worksheet 4-1 to determine the part of your
+pletely used up.                                                                                          capital loss that you can carry over.
+   When you figure the amount of any capital loss carry-
+over to the next year, you must take the current year's al-                                                  Example. Bob and Shelly sold securities in 2025. The
+lowable deduction into account, whether or not you                                                        sales resulted in a capital loss of $7,000. They had no
+claimed it and whether or not you filed a return for the cur-                                             other capital transactions. Their taxable income was
+rent year.                                                                                                $26,000. On their joint 2025 return, they can deduct
+   When you carry over a loss, it remains long-term or                                                    $3,000. The unused part of the loss, $4,000 ($7,000 −
+short-term. A long-term capital loss you carry over to the                                                $3,000), can be carried over to 2026.
+next tax year will reduce that year's long-term capital gains                                                If their capital loss had been $2,000, their capital loss
+before it reduces that year's short-term capital gains.                                                   deduction would have been $2,000. They would have no
+                                                                                                          carryover.
+   Figuring your carryover. The amount of your capital
+loss carryover is the amount of your total net loss that is                                                   Use short-term losses first. When you figure your
+more than the lesser of:                                                                                  capital loss carryover, use your short-term capital losses
+                                                                                                          first, even if you incurred them after a long-term capital
+ 1. Your allowable capital loss deduction for the year, or                                                loss. If you have not reached the limit on the capital loss
+ 2. Your taxable income increased by your allowable cap-                                                  deduction after using the short-term capital losses, use
+    ital loss deduction for the year.                                                                     the long-term capital losses until you reach the limit.
+
+
+
+102                                                     Chapter 4             Sales and Trades of Investment Property                                            Publication 550 (2025)
+
+
+===== p550 (2025 returns; printed date 2026-03-05) page 103 of 117, as laid out =====
+   Decedent's capital loss. A capital loss sustained by a                            Tip: If you figure your tax using the maximum capital gain
+decedent during the decedent’s last tax year (or carried                             rate and the regular tax computation results in a lower tax,
+over to that year from an earlier year) can be deducted                              the regular tax computation applies.
+only on the final income tax return filed for the decedent.
+The capital loss limits discussed earlier still apply in this                           Example. All of your net capital gain is from selling col-
+situation. The decedent's estate cannot deduct any of the                            lectibles, so the capital gain rate would be 28%. If you are
+loss or carry it over to following years.                                            otherwise subject to a rate lower than 28%, the 28% rate
+                                                                                     does not apply.
+   Joint and separate returns. If you and your spouse
+once filed separate returns and are now filing a joint re-                           Investment interest deducted. If you claim a deduction
+turn, combine your separate capital loss carryovers. How-                            for investment interest, you may have to reduce the
+ever, if you and your spouse once filed a joint return and                           amount of your net capital gain that is eligible for the capi-
+are now filing separate returns, any capital loss carryover                          tal gain tax rates. Reduce it by the amount of the net capi-
+from the joint return can be deducted only on the return of                          tal gain you choose to include in investment income when
+the spouse who actually had the loss.                                                figuring the limit on your investment interest deduction.
+                                                                                     This is done on the Schedule D Tax Worksheet or the
+Capital Gain Tax Rates                                                               Qualified Dividends and Capital Gain Tax Worksheet. For
+                                                                                     more information about the limit on investment interest,
+The tax rates that apply to a net capital gain are generally                         see Interest Expenses in chapter 3.
+lower than the tax rates that apply to other income. These
+lower rates are called the maximum capital gain rates.                               28% rate gain. This gain includes gain or loss from the
+                                                                                     sale of collectibles and the eligible gain from the sale of
+  The term “net capital gain” means the amount by which                              qualified small business stock minus the section 1202 ex-
+your net long-term capital gain for the year is more than                            clusion.
+your net short-term capital loss.
+                                                                                        Collectibles gain or loss. This is gain or loss from the
+  For 2025, the maximum capital gain rates are 0%, 15%,                              sale or trade of a work of art, rug, antique, metal (such as
+20%, 25%, and 28%. See Table 4-4 for details.                                        gold, silver, and platinum bullion), gem, stamp, coin, or al-
+                                                                                     coholic beverage held more than 1 year.
+
+Table 4-4. What Is Your Maximum Capital Gain Rate?
+
+                                                                                                                                   THEN your maximum
+ IF your net capital gain is from...                                AND...                                                         capital gain rate is...
+ collectibles gain                                                                                                                          28%
+ eligible gain on qualified small business stock minus
+ the section 1202 exclusion                                                                                                                 28%
+ unrecaptured section 1250 gain                                                                                                             25%
+ other gain and the regular tax rate that would apply is
+               1
+                                                                    your taxable income is...
+ 37%                                                                $600,051 or more if married filing jointly or surviving
+                                                                    spouse;
+                                                                    $566,701 or more if head of household;
+                                                                    $300,001 or more if married filing separately;
+                                                                    $533,401 or more if single; or
+                                                                    $15,901 or more if estate or trust…                                     20%
+ other gain 1 and the regular tax rate that would apply is          your taxable income is...
+ 22%, 24%, 32%, or 35%                                              $96,701 – $600,050 if married filing jointly or surviving
+                                                                    spouse;
+                                                                    $64,751 – $566,700 if head of household;
+                                                                    $48,351 – $300,000 if married filing separately;
+                                                                    $48,351 – $533,400 if single; or
+                                                                    $3,251 – $15,900 if estate or trust…                                    15%
+ other gain and the regular tax rate that would apply is
+               1
+                                                                    your taxable income is...
+ 10% or 12%                                                         $0 – $96,700 if married filing jointly or surviving
+                                                                    spouse;
+                                                                    $0 – $64,750 if head of household;
+                                                                    $0 – $48,350 if married filing separately;
+                                                                    $0 – $48,350 if single; or
+                                                                    $0 – $3,250 if estate or trust…                                          0%
+ 1
+     “Other gain” means any gain that is not collectibles gain, gain on small business stock, or unrecaptured section 1250 gain.
+
+
+
+Publication 550 (2025)                         Chapter 4       Sales and Trades of Investment Property                                                  103
+

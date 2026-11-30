@@ -1,0 +1,832 @@
+You are checking whether a program's plain-English restatement of each printed line of an IRS form
+or worksheet says what the IRS text says. Work ONLY from the IRS text provided below. Do not rely on
+memory of the tax law or of any software; if the text does not say it, it is not evidence.
+
+# The form
+
+Form id: ftc
+Title: Foreign tax credit — election without Form 1116, or Form 1116
+Tax year: 2025
+
+# Restated lines
+
+Each line as the program restates it, with its value type and any refusal rule (a case the program
+declines to compute, naming the form the filer must use instead). Amounts are dollars; a "line N" is
+a line of this form unless another form's id precedes it. A value in quotes after the word helper is
+one of the program's intermediate values; helpers are not printed on the IRS form. Where a line to
+judge is itself a helper (keyed h1, h2, ...), its label states what the program means it to be and
+the restatement is how it is computed; judge both against the text. Other helpers are defined in
+the glossary. "Input" means the filer supplies the amount from the named record.
+
+- taxes helper "Total creditable foreign taxes after required reductions; generally Form 1099-INT box 6 and Form 1099-DIV box 7, less any tax that is not creditable (such as tax on a dividend that fails the holding period or must be paid over)" (NonNegDollars): Input — Total creditable foreign taxes after required reductions; generally Form 1099-INT box 6 and Form 1099-DIV box 7, leaving out tax withheld on a dividend from stock held fewer than 16 days within the 31-day period that begins 15 days before the ex-dividend date, and tax on a dividend to the extent you have to make related payments
+- asked helper "Shares or a Form 1099-DIV, taxable interest above zero, or income tax ever paid to another country: the filers who can have foreign tax to enter" (Bool): (div helper "In 2025, did you (or, on a joint return, your spouse) own shares of a company or a fund outside a retirement account, or get a Form 1099-DIV?" = true or sb helper "Taxable interest from all payers, before any Schedule B adjustment" > $0 or s3 helper "Have you (or, on a joint return, your spouse) ever paid income tax to a foreign country or a U.S. territory, had income from sources in a U.S. territory, or owned 10% or more of a foreign corporation?" = true)
+- taxes_if_asked helper "Total creditable foreign taxes after required reductions, when you or your spouse owned shares or received a Form 1099-DIV, were paid taxable interest, or ever paid income tax to another country; zero otherwise" (NonNegDollars): Choose — [helper "Shares or a Form 1099-DIV, taxable interest above zero, or income tax ever paid to another country: the filers who can have foreign tax to enter" = true → helper "Total creditable foreign taxes after required reductions; generally Form 1099-INT box 6 and Form 1099-DIV box 7, less any tax that is not creditable (such as tax on a dividend that fails the holding period or must be paid over)"] [helper "Shares or a Form 1099-DIV, taxable interest above zero, or income tax ever paid to another country: the filers who can have foreign tax to enter" = false → helper "Year parameter sales.zero"]
+- carryover helper "Are any of your (or, on a joint return, your spouse's) unused foreign taxes carried to 2025 from another tax year?" (Bool): Input — Are any of your (or, on a joint return, your spouse's) unused foreign taxes carried to 2025 from another tax year (Schedule B (Form 1116) of 2024, line 8)?
+- carryover_ask helper "The carryover question is asked: foreign tax, territory income or a foreign corporation at some time, or a 2024 return with a form besides Form 1040 and its schedules" (Bool): Choose — [s3 helper "Have you (or, on a joint return, your spouse) ever paid income tax to a foreign country or a U.S. territory, had income from sources in a U.S. territory, or owned 10% or more of a foreign corporation?" = true → s3 helper "Have you (or, on a joint return, your spouse) ever paid income tax to a foreign country or a U.S. territory, had income from sources in a U.S. territory, or owned 10% or more of a foreign corporation?"] [s3 helper "Have you (or, on a joint return, your spouse) ever paid income tax to a foreign country or a U.S. territory, had income from sources in a U.S. territory, or owned 10% or more of a foreign corporation?" = false → s3 helper "Does your (or, on a joint return, your spouse's) 2024 federal income tax return include any form other than Form 1040 or 1040-SR and its schedules?"]
+- carryover_if_asked helper "Whether a foreign tax credit carried from another year is claimed, asked only of a filer who has paid income tax to a foreign country or a U.S. territory, had territory income or owned part of a foreign corporation, or whose 2024 return includes a form besides Form 1040 and its schedules (false otherwise)" (Bool): Choose — [helper "The carryover question is asked: foreign tax, territory income or a foreign corporation at some time, or a 2024 return with a form besides Form 1040 and its schedules" = true → helper "Are any of your (or, on a joint return, your spouse's) unused foreign taxes carried to 2025 from another tax year?"] [helper "The carryover question is asked: foreign tax, territory income or a foreign corporation at some time, or a 2024 return with a form besides Form 1040 and its schedules" = false → helper "Year parameter ftc.no (false)"]
+- all_passive helper "Was all foreign-source gross income passive category income under the small-tax election rules (counting high-taxed income and certain export financing interest as passive)?" (Bool): Input — Was all foreign-source gross income passive category income under the small-tax election rules? For this purpose passive income also includes income subject to the special rule for high-taxed income and certain export financing interest.
+- statements helper "Were all foreign income and taxes reported on qualified payee statements?" (Bool): Input — Were all foreign income and taxes reported on qualified payee statements?
+- eligible helper "Is all of the foreign tax entered creditable, after leaving out tax that fails the creditability, holding-period or related-payment rules and making the required foreign-tax reductions?" (Bool): Input — Is all of the foreign tax entered creditable? Tax that fails the creditability, holding-period or related-payment rules is left out of the amount entered, and the required foreign-tax reductions are made in it, before answering.
+- elect helper "The credit is claimed without Form 1116 whenever the election's conditions are met and no carryover from another year is claimed (that credit, the smaller of the foreign tax and the regular tax, is never less than a Form 1116 credit without a carryover, whose line 21 is at most line 20; foreign tax carried in is used only on Form 1116)" (Bool): Choose — [helper "Whether a foreign tax credit carried from another year is claimed, asked only of a filer who has paid income tax to a foreign country or a U.S. territory, had territory income or owned part of a foreign corporation, or whose 2024 return includes a form besides Form 1040 and its schedules (false otherwise)" = true → helper "Year parameter ftc.no (false)"] [helper "Whether a foreign tax credit carried from another year is claimed, asked only of a filer who has paid income tax to a foreign country or a U.S. territory, had territory income or owned part of a foreign corporation, or whose 2024 return includes a form besides Form 1040 and its schedules (false otherwise)" = false → helper "Year parameter ftc.yes (true)"]
+- yes helper "Year parameter ftc.yes (true)" (Bool): Enter true (ftc.yes).
+- limit helper "Year parameter ftc.limit" (NonNegDollars): Enter single $300; mfj $600; mfs $300; hoh $300; qss $300 (ftc.limit).
+- zero helper "Year parameter sales.zero" (NonNegDollars): Enter $0 (sales.zero).
+- has_tax helper "Positive foreign taxes" (Bool): helper "Total creditable foreign taxes after required reductions, when you or your spouse owned shares or received a Form 1099-DIV, were paid taxable interest, or ever paid income tax to another country; zero otherwise" > $0
+- no helper "Year parameter ftc.no (false)" (Bool): Enter false (ftc.no).
+- all_passive_if_tax helper "Whether all foreign-source gross income was passive category income, asked only with foreign tax (false without foreign tax, where neither the election nor Form 1116 applies)" (Bool): Choose — [helper "Positive foreign taxes" = true → helper "Was all foreign-source gross income passive category income under the small-tax election rules (counting high-taxed income and certain export financing interest as passive)?"] [helper "Positive foreign taxes" = false → helper "Year parameter ftc.no (false)"]
+- statements_if_tax helper "Whether all foreign income and taxes were reported on qualified payee statements, asked only with foreign tax (false without foreign tax, where neither the election nor Form 1116 applies)" (Bool): Choose — [helper "Positive foreign taxes" = true → helper "Were all foreign income and taxes reported on qualified payee statements?"] [helper "Positive foreign taxes" = false → helper "Year parameter ftc.no (false)"]
+- eligible_if_tax helper "Whether the creditability, holding-period, related-payment and reduction rules are met, asked only with foreign tax (false without foreign tax, where neither the election nor Form 1116 applies)" (Bool): Choose — [helper "Positive foreign taxes" = true → helper "Is all of the foreign tax entered creditable, after leaving out tax that fails the creditability, holding-period or related-payment rules and making the required foreign-tax reductions?"] [helper "Positive foreign taxes" = false → helper "Year parameter ftc.no (false)"]
+- elect_if_tax helper "Whether the election without Form 1116 is made, asked only with foreign tax (false without foreign tax, where neither the election nor Form 1116 applies)" (Bool): Choose — [helper "Positive foreign taxes" = true → helper "The credit is claimed without Form 1116 whenever the election's conditions are met and no carryover from another year is claimed (that credit, the smaller of the foreign tax and the regular tax, is never less than a Form 1116 credit without a carryover, whose line 21 is at most line 20; foreign tax carried in is used only on Form 1116)"] [helper "Positive foreign taxes" = false → helper "Year parameter ftc.no (false)"]
+- needs1116 helper "Foreign tax fails a condition of the election, so the credit is figured on Form 1116" (Bool): helper "Positive foreign taxes" = true and (helper "Total creditable foreign taxes after required reductions, when you or your spouse owned shares or received a Form 1099-DIV, were paid taxable interest, or ever paid income tax to another country; zero otherwise" > helper "Year parameter ftc.limit" or helper "Whether all foreign-source gross income was passive category income, asked only with foreign tax (false without foreign tax, where neither the election nor Form 1116 applies)" = false or helper "Whether all foreign income and taxes were reported on qualified payee statements, asked only with foreign tax (false without foreign tax, where neither the election nor Form 1116 applies)" = false or helper "Whether the creditability, holding-period, related-payment and reduction rules are met, asked only with foreign tax (false without foreign tax, where neither the election nor Form 1116 applies)" = false or helper "Whether the election without Form 1116 is made, asked only with foreign tax (false without foreign tax, where neither the election nor Form 1116 applies)" = false or sa helper "Do you (or, on a joint return, your spouse) file Form 2555 or Form 4563, or exclude income from sources within Puerto Rico?" = true)
+- carryover_no_tax helper "A foreign tax credit carried from another year is claimed, with no foreign tax paid in 2025" (Bool): helper "Whether a foreign tax credit carried from another year is claimed, asked only of a filer who has paid income tax to a foreign country or a U.S. territory, had territory income or owned part of a foreign corporation, or whose 2024 return includes a form besides Form 1040 and its schedules (false otherwise)" = true and helper "Positive foreign taxes" = false
+- regular_tax helper "Regular tax for the limit (Form 1040 line 16 plus Schedule 2 line 1z)" (Dollars): Add f1040 line 16 and s2 line 1z.
+- limited helper "Smaller of ftc.taxes_if_asked, ftc.regular_tax" (Dollars): Enter the smaller of helper "Total creditable foreign taxes after required reductions, when you or your spouse owned shares or received a Form 1099-DIV, were paid taxable interest, or ever paid income tax to another country; zero otherwise" or helper "Regular tax for the limit (Form 1040 line 16 plus Schedule 2 line 1z)".
+- credit_tax helper "With foreign tax, the credit without Form 1116 when the election's conditions are met, and Form 1116 line 35 when they are not" (Dollars): Choose — [helper "Foreign tax fails a condition of the election, so the credit is figured on Form 1116" = false → helper "Smaller of ftc.taxes_if_asked, ftc.regular_tax"] [helper "Foreign tax fails a condition of the election, so the credit is figured on Form 1116" = true → f1116 line 35]
+- credit helper "The credit without Form 1116 (the smaller of creditable foreign tax and regular income tax) when the election's conditions are met; Form 1116 line 35 when they are not; zero if no foreign tax" (Dollars): Choose — [helper "Positive foreign taxes" = true → helper "With foreign tax, the credit without Form 1116 when the election's conditions are met, and Form 1116 line 35 when they are not"] [helper "Positive foreign taxes" = false → helper "Year parameter sales.zero"]
+    refusal: when ftc.carryover_no_tax is true, cannot complete Form 1116 (a carryover with no foreign tax in 2025). A foreign tax credit carried from another year, with no foreign tax paid in 2025, is figured on Form 1116 from the year's foreign income, which this tool does not ask for without foreign tax.
+
+# Glossary of helper values and gates
+
+A gate named in a refusal ("when X is true") is listed by its id with its label and restatement.
+Within a glossary entry, an unqualified line name belongs to the form named on that entry.
+
+- div.any "In 2025, did you (or, on a joint return, your spouse) own shares of a company or a fund outside a retirement account, or get a Form 1099-DIV?" (on div) (Bool): Input — In 2025, did you (or, on a joint return, your spouse) own shares of a company or a fund outside a retirement account, or get a Form 1099-DIV?
+- sb.interest_total "Taxable interest from all payers, before any Schedule B adjustment" (on sb) (NonNegDollars): Add interest.amount over every confirmed interest entry, within the current person when parent-bound. An unanswered roster is unknown.
+- s3.foreign_any "Have you (or, on a joint return, your spouse) ever paid income tax to a foreign country or a U.S. territory, had income from sources in a U.S. territory, or owned 10% or more of a foreign corporation?" (on s3) (Bool): Input — Have you (or, on a joint return, your spouse) ever paid income tax to a foreign country or a U.S. territory, had income from sources in a U.S. territory, or owned 10% or more of a foreign corporation?
+- s3.prior_other_forms "Does your (or, on a joint return, your spouse's) 2024 federal income tax return include any form other than Form 1040 or 1040-SR and its schedules?" (on s3) (Bool): Input — Does your (or, on a joint return, your spouse's) 2024 federal income tax return include any form other than Form 1040 or 1040-SR and its schedules?
+- sa.excluded_income "Do you (or, on a joint return, your spouse) file Form 2555 or Form 4563, or exclude income from sources within Puerto Rico?" (on sa) (Bool): Input — Do you (or, on a joint return, your spouse) file Form 2555 or Form 4563, or exclude income from sources within Puerto Rico?
+- interest.amount "Taxable interest from this payer, including Treasury interest; exclude tax-exempt interest" (on interest) (NonNegDollars): Input — Taxable interest from this payer, including Treasury interest; exclude tax-exempt interest
+
+Lines of other forms named above, with the IRS wording of each:
+- f1040 line 16: "Tax (see instructions). Check if any from Form(s): 1 8814 2 4972 3"
+- f1116 line 35: "Subtract line 34 from line 33. This is your foreign tax credit"
+- s2 line 1z: "Add lines 1a through 1y (lines 1b to 1y are refused by the Schedule 2 screen)"
+- se line 2: "Net profit or (loss) from Schedule C, line 31"
+
+# What to decide
+
+For each printed line, compare the restatement with what the IRS text says for that line: the line's
+own words on the form or worksheet, and any instruction text for it in the pages given. Decide:
+
+- MATCH: the restatement computes what the IRS line says, allowing for wording. A refusal or a
+  helper may narrow a line to the cases the program supports; that is still a MATCH when the
+  restatement is right within those cases and the refusal names what is excluded.
+- MISMATCH: the restatement computes something different from the IRS line: a different operand,
+  direction, rate, threshold, condition, rounding or omission that would change the value. Quote
+  the IRS words that differ.
+- UNCLEAR: the restatement cannot be judged from the IRS text given. Say what is missing.
+
+Judge every line listed above, in order, exactly once, keyed exactly as shown in quotes after
+"printed" (a printed number, or a marker qualified by a line id when rows share it) or by its helper name.
+
+# Output
+
+Return ONLY a YAML document of the form
+
+lines:
+  - key: "<printed number or helper name>"
+    status: MATCH | MISMATCH | UNCLEAR
+    reason: "<one or two sentences; for MISMATCH quote the IRS text that differs>"
+
+No prose before or after the YAML.
+
+# IRS text (archived snapshots; page markers show document, revision and page)
+
+===== i1116 (2025; printed date 2025-12-23) page 1 of 26, in reading order =====
+2025
+Instructions for Form 1116
+Foreign Tax Credit (Individual, Estate, or Trust)
+Section references are to the Internal Revenue Code unless otherwise noted.
+Future Developments
+For the latest information about developments related to Form 1116 and its instructions, such as legislation enacted after they were published, go to IRS.gov/Form1116.
+What’s New
+Form 1116, Part IV. Lines 25 through 32 in Part IV must now be completed even when filing only one Form 1116. We revised the text on Form 1116, line 24, to reflect this change. If filing more than one Form 1116, see Part IV, later.
+New legislation. Recent legislation (P.L. 119-21), adds new section 151(d)(5)(C), which generally provides a $6,000 deduction for the taxpayer and (in the case of a joint return) the taxpayer’s spouse, if they have reached age 65 before the close of the tax year. This deduction is reported on Schedule 1-A (Form 1040), line 37, and needs to be removed from taxable income for purposes of computing the foreign tax credit limitation. See the instructions for line 3b and line 18, later. This deduction is in effect for tax years 2025 through 2028. P.L. 119-21 also adds new section 960(d)(4), which disallows a credit under section 901 for 10% of any foreign income taxes paid or accrued (or deemed paid under section 960(b)(1)) with respect to any amount excluded from gross income under section 959(a) by reason of an inclusion in gross income under section 951A(a). Section 960(d)(4) applies to foreign income taxes paid or accrued (or deemed paid under section 960(b)(1)) with respect to any amount excluded from gross income under section 959(a) by reason of an inclusion in gross income under section 951A(a) after June 28, 2025. See Part II, later.
+Reminders
+Final foreign tax credit regulations. Final foreign tax credit regulations were published January 4, 2022. The regulations made changes to the rules relating to the creditability of foreign taxes under sections 901 and 903, the applicable period for claiming a credit or deduction for foreign taxes, and the election to claim a provisional credit for contested foreign taxes. A Notice was subsequently released on July 21, 2023, allowing taxpayers to apply prior rules in place of certain rules provided in the regulations. The rules described in this Notice were modified in part by a Notice released on December 11, 2023, to address their application to partnerships and their partners and to extend the relief period until further notice. For more information, see Treasury Decision (T.D.) 9959, 2022-03 I.R.B. 328, available at IRS.gov/irb/ 2022-03_IRB#TD-9959; Notice 2023-55, 2023-32 I.R.B. 427, available at IRS.gov/irb/2023-32_IRB#NOT-2023-55; and
+Notice 2023-80, 2023-52 I.R.B. 1583, available at IRS.gov/irb/2023-52_IRB#NOT-2023-80.
+Alternative minimum tax (AMT). In addition to your regular income tax, you may be liable for the AMT. A foreign tax credit may be allowed in figuring this tax. See the Instructions for Form 6251, Alternative Minimum Tax—Individuals, or the Instructions for Schedule I (Form 1041), Alternative Minimum Tax—Estates and Trusts, for a discussion of the AMT foreign tax credit.
+More Information
+For more information about, or assistance with, figuring the foreign tax credit, the following IRS resources are available.
+Publications. See Pub. 514, Foreign Tax Credit for Individuals. The following publications may also be helpful. • Pub. 54, Tax Guide for U.S. Citizens and Resident Aliens Abroad. • Pub. 519, U.S. Tax Guide for Aliens. • Pub. 570, Tax Guide for Individuals With Income From U.S. Territories. If you are overseas, call 267-941-1000 (not toll free). Write to: Internal Revenue Service, International Accounts, Philadelphia, PA 19255-0725
+General Instructions
+Election To Claim the Foreign Tax Credit Without Filing Form 1116
+You may be able to claim the foreign tax credit without filing Form 1116. By making this election, the foreign tax credit limitation (lines 15 through 23 of the form) won’t apply to you. This election is available only if you meet all of the following conditions.
+• All of your foreign source gross income was “passive category income” (which includes most interest and dividends). See c. Passive Category Income, later. However, for this purpose, passive income also includes (a) income subject to the special rule for high-taxed income, described later; and (b) certain export financing interest. • All the income and any foreign taxes paid on it were reported to you on a qualified payee statement. Qualified payee statements include Form 1099-DIV, Form 1099-INT, Schedule K-1 (Form 1041), Schedule K-3 (Form 1065), Schedule K-3 (Form 1120-S), or similar substitute statements. • Your total creditable foreign taxes aren’t more than $300 ($600 if married filing a joint return).
+This election isn’t available to estates or trusts.
+If you make this election, the following rules apply.
+• You can’t carry over to or from any other year any foreign
+taxes paid or accrued in a tax year to which the election
+Instructions for Form 1116 (2025) Catalog Number 11441F
+Dec 23, 2025
+Department of the Treasury Internal Revenue Service www.irs.gov
+
+
+===== i1116 (2025; printed date 2025-12-23) page 2 of 26, in reading order =====
+applies (but carryovers to and from other years are unaffected). See the instructions for line 10, later. • You are still required to take into account the general rules for determining whether a tax is creditable. See Foreign Taxes Eligible for a Credit and Foreign Taxes Not Eligible for a Credit, later. • You are still required to reduce the taxes available for credit by any amount you would have entered on line 12 of Form 1116. See the instructions for line 12, later.
+To make the election, just enter on the foreign tax credit line of your tax return (for example, Schedule 3 (Form 1040), Part I, line 1) the smaller of (a) your total foreign tax, or (b) your regular tax. See the instructions for line 20, later, for how to figure your regular tax.
+Purpose of Form
+Who should file. File Form 1116 to claim the foreign tax credit if the election, earlier, doesn’t apply and: • You are an individual, estate, or trust; and • You paid or accrued certain foreign taxes to a foreign country or U.S. territory. See Foreign Taxes Eligible for a Credit, later, to determine if the taxes you paid or accrued qualify for the credit. Don’t use Form 1116 to figure a credit for taxes paid to the U.S. Virgin Islands. Instead, use Form 8689, Allocation of Individual Income Tax to the U.S. Virgin Islands.
+Nonresident aliens. If you are a nonresident alien, you generally can’t take the credit. However, you may be able to take the credit if: • You were a resident of Puerto Rico during your entire tax year, or • You pay or accrue tax to a foreign country or U.S. territory on income from foreign sources that is effectively connected with a trade or business in the United States. But if you must pay tax to a foreign country or U.S. territory on income from U.S. sources only because you are a citizen or a resident of that country or U.S. territory, don’t use that tax in figuring the amount of your credit. See section 906 for more information on the foreign tax credit allowed to a nonresident alien individual.
+Separate Schedules and Forms
+• Use Schedule B (Form 1116) to reconcile your prior-year foreign tax carryover with your current-year foreign tax carryover. See Schedule B (Form 1116) and its instructions, and the instructions for line 10, later, for more information. • Use Schedule C (Form 1116) to report foreign tax redeterminations that occurred in the current tax year and that relate to prior tax years. See Schedule C (Form 1116) and its instructions, and Foreign Tax Redeterminations, later, for more information. • Use Form 7204 to consent to extend the time to assess tax related to contested foreign income taxes, if you are electing to claim a provisional foreign tax credit for the contested foreign income taxes.
+Credit or Deduction
+Instead of claiming a credit for eligible foreign taxes, you can choose to deduct foreign income taxes. Form 1040 or 1040-SR filers choosing to do so would deduct foreign income taxes on Schedule A (Form 1040), Itemized Deductions. Generally, if you take the credit for any eligible foreign taxes, you can’t take any part of that year’s foreign taxes as a deduction. However, even if you take the credit for
+eligible foreign taxes for the year, you can take a deduction for the following. • Foreign taxes not allowed as a credit because of boycott provisions. • Taxes paid to certain foreign countries for which a credit has been denied, as described in item 4 under Foreign Taxes Not Eligible for a Credit, later. • Taxes on income or gain that aren’t creditable because you don’t meet the holding period requirement, as described in item 5 or 7 under Foreign Taxes Not Eligible for a Credit, later. • Taxes on income or gain that aren’t creditable because you have to make related payments, as described in item 6 or 8 under Foreign Taxes Not Eligible for a Credit, later. • Certain taxes paid or accrued to a foreign country in connection with the purchase or sale of oil or gas extracted in that country, as described in item 10 under Foreign Taxes Not Eligible for a Credit, later. • Taxes on income or gain that aren’t creditable because they were paid or accrued in connection with a covered asset acquisition, as described in item 12 under Foreign Taxes Not Eligible for a Credit, later. • If you are an accrual-basis taxpayer or if you elected to claim your foreign tax credit on an accrual basis, taxes paid that relate to a prior tax year in which you elected to claim a deduction instead of a credit in that prior year. See Regulations section 1.901-1(c)(3).
+You may make an election to claim a credit or to change from claiming a deduction to claiming a credit at any time before the end of a special 10-year limitation period described in section 6511(d)(3) (or section 6511(c) if the period is extended by agreement). You may make an election to claim a deduction or to change from claiming a credit to claiming a deduction at any time before the end of the standard 3-year limitation period described in section 6511(a) (or section 6511(c) if the period is extended by agreement). See Regulations section 1.901-1(d) and Pub. 514 for more information.
+Foreign Taxes Eligible for a Credit
+You can take a credit for income, war profits, and excess profits taxes paid or accrued during your tax year to any foreign country or U.S. territory, or any political subdivision (for example, city, state, or province) of the country or territory. This includes taxes paid or accrued in lieu of a foreign or territory income, war profits, or excess profits tax that is otherwise generally imposed. For purposes of the credit, U.S. territories include Puerto Rico, the U.S. Virgin Islands, Guam, the Commonwealth of the Northern Mariana Islands, and American Samoa. See Pub. 514 for more information on what foreign taxes qualify for the credit.
+U.S. citizens living in certain treaty countries may be able to take an additional foreign tax credit for foreign tax imposed on certain items of income from the United States. See Tax Treaties in Pub. 514 for details. If this applies to you, use the worksheet near the end of Pub. 514 to help you figure this additional credit.
+If you make the election under section 962 to be taxed at corporate rates on the amount you must include in gross income under sections 951(a) and 951A(a) from your controlled foreign corporations (CFCs), you can claim the credit based on your share of foreign taxes paid or accrued by the CFC. If you make this election, you must claim the credit by filing Form 1118. If you receive a distribution of earnings that you previously included in gross income under sections 951(a) and 951A(a), and you paid or accrued
+2
+Instructions for Form 1116 (2025)
+
+
+===== i1116 (2025; printed date 2025-12-23) page 3 of 26, in reading order =====
+foreign taxes (such as withholding taxes) that were imposed on such distribution, you can claim the credit for such taxes regardless of whether you make the election under section 962, but you must file Form 1116 to do so. See Part II, later, for more information. You must also still file Form 1116 to claim the credit for other foreign taxes you paid or accrued. For more information on how to complete your Form 1116 and Form 1118 when making this election, see sections 960 and 962 and Pub. 514.
+Foreign Taxes Not Eligible for a Credit
+You can’t take a credit for the following foreign taxes. 1. Taxes paid to a foreign country that you don’t legally owe, including amounts eligible for refund by the foreign country. If you don’t exercise your available remedies to reduce the amount of foreign tax to what you legally owe, a credit for the excess amount isn’t allowed. The amount of tax actually withheld by a foreign country isn’t necessarily 100% creditable. See Regulations section 1.901-2(e)(2)(i).
+Example. Country X withholds $25 of tax from a payment made to you. Under the income tax treaty between the United States and Country X, you owe only $15 and can claim a refund from Country X for the other $10. Only $15 is eligible for the foreign tax credit (whether or not you apply for a refund). 2. Taxes paid to a foreign country that are offset or reduced by a tax credit. This includes foreign taxes offset or reduced by a tax credit that is refundable to you in cash only if an excess credit remains after offsetting your foreign income tax liability as well as a tax credit purchased from another taxpayer. See Regulations section 1.901-2(e)(2)(ii). However, if the foreign income taxes are offset or reduced by a tax credit that is fully refundable to you in cash at your option, without having to first offset your foreign income tax liability, you can claim a foreign tax credit against your U.S. income tax for those foreign taxes. See Regulations section 1.901-2(e)(2)(iii). 3. Taxes imposed by a foreign country only because you could claim a foreign tax credit against the U.S. tax liability for such foreign income taxes paid or accrued. 4. Taxes imposed by and paid to certain foreign countries. These countries are those designated by the Secretary of State as countries that repeatedly provide support for acts of international terrorism, countries with which the United States doesn’t have or doesn’t conduct diplomatic relations, or countries whose governments aren’t recognized by the United States and aren’t otherwise eligible to purchase defense articles or services under the Arms Export Control Act. Pub. 514 contains a list of these countries. 5. Foreign taxes withheld on a dividend from a corporation, if you haven’t held the stock for at least 16 days within the 31-day period that begins 15 days before the ex-dividend date. This required holding period is greater for preferred-stock dividends attributable to periods totaling more than 366 days. See section 901(k)(3) or Pub. 514. 6. Foreign taxes withheld on a dividend to the extent that you have to make related payments on positions in substantially similar or related property.
+Example. You receive a dividend subject to foreign withholding tax. You are obligated to pay someone else an amount equal to all these dividends you receive. You can’t claim a foreign tax credit for the withholding tax on these dividends.
+7. Foreign taxes withheld on income or gain (other than dividends) from property if you haven’t held the property for at least 16 days within the 31-day period that begins 15 days before the date on which the right to receive the payment arises. See section 901(l) or Pub. 514. 8. Foreign taxes withheld on income or gain (other than dividends) from property to the extent you have to make related payments on positions in substantially similar or related property. 9. Foreign taxes that are used to provide, directly or indirectly, a subsidy to you, a person or business related to you, or any party transacting with you. 10. Taxes paid or accrued to a foreign country in connection with the purchase or sale of oil or gas extracted in that country if you don’t have an economic interest in the oil or gas, and the purchase price or sales price is different from the fair market value of the oil or gas at the time of the purchase or sale. 11. Foreign taxes paid or accrued on income for which you are claiming an exclusion on Form 8873, Extraterritorial Income Exclusion. However, see section 943(d) for an exception for certain withholding taxes. 12. The disqualified portion of any foreign tax paid or accrued in connection with a covered asset acquisition. Covered asset acquisitions include certain acquisitions that result in a stepped-up basis for U.S. tax purposes. For more information, see section 901(m) and the regulations under that section, including T.D. 9895, 2020-15 I.R.B. 565, available at IRS.gov/irb/2020-15_IRB#TD-9895. 13. Foreign taxes disallowed under section 965(g) and Regulations section 1.965-5.
+You can’t take a credit for any interest or penalties you must pay.
+For more information, see Foreign Taxes for Which You Cannot Take a Credit in Pub. 514.
+Foreign Currency Conversion
+Report all amounts in U.S. dollars except where specified otherwise in Part II. If you have to convert from foreign currency, attach a detailed explanation of how you figured the conversion rate.
+If you take a credit for taxes paid, the conversion rate is the rate of exchange in effect on the day you paid the foreign taxes (or on the day the tax was withheld). If you receive a refund of foreign taxes paid, the conversion rate is the rate in effect when you paid the taxes, not when you receive the refund.
+If you choose to account for foreign income taxes on an accrual basis, you must generally use the average exchange rate for the tax year to which the taxes relate. However, you can’t do so if any of the following apply. 1. The foreign taxes are actually paid more than 2 years after the close of the tax year to which they relate. 2. The foreign taxes are actually paid in a tax year prior to the year to which they relate. 3. The foreign tax liability is denominated in any inflationary currency. Accrued foreign taxes not eligible for conversion at the yearly average exchange rate must be converted using the exchange rate on the date of payment of the tax. However, accrued but unpaid foreign taxes denominated in inflationary currency must be translated into U.S. dollars using the
+3
+Instructions for Form 1116 (2025)
+
+
+===== i1116 (2025; printed date 2025-12-23) page 19 of 26, in reading order =====
+that you previously included in gross income under sections 951(a) and 951A(a) (see Foreign Taxes Eligible for a Credit, earlier), enter such taxes (reduced pursuant to sections 965(g) and 960(d)(4), if applicable) in columns (p) and (t) on the Form 1116 for the appropriate separate category. Section 960(d)(4) applies to foreign income taxes paid or accrued with respect to any amount excluded from gross income under section 959(a) by reason of an inclusion in gross income under section 951A(a) after June 28, 2025. Enter only foreign taxes (reduced as applicable) that you paid or accrued; don’t enter any taxes that you were deemed to pay under section 960(b)(1).
+Tip: If foreign tax paid on passive income is reported to you in U.S. dollars on a Form 1099-DIV, 1099-INT, or similar statement, you don’t have to convert the amount shown into foreign currency. This rule applies whether or not you can make the election to claim the foreign tax credit without filing Form 1116 (as explained earlier). Enter “1099 taxes” in column (l) of Part II, and complete columns (q) through (u) for each foreign country indicated in Part I.
+Note: If you are taking a credit for additional taxes paid or accrued as the result of an audit by a foreign taxing authority or you are filing an amended return reflecting a foreign tax refund, attach a statement to Form 1116 identifying these taxes.
+Part III—Figuring the Credit
+Line 10
+Enter the unused foreign taxes in the separate category from another tax year that are eligible to be carried forward to or back to 2025. The amount of foreign taxes carried forward to the current tax year is the amount in column (xiv) of Schedule B (Form 1116), line 3. Attach Schedule B (Form 1116) to your Form 1116 for each applicable separate category of income if you enter a carryover of foreign taxes from a prior tax year on Form 1116, line 10, or if you generated a foreign tax carryover in the current year. You don’t need to file Schedule B (Form 1116) for 2025 if you carry back a foreign tax to 2025, and don’t otherwise need to file Schedule B (Form 1116). See the Instructions for Schedule B (Form 1116) for more information.
+Tip: If you enter an amount on line 10 and you don’t need to attach Schedule B, check the box on line 10.
+You can carry back 1 year and then forward 10 years any foreign tax you paid or accrued to any foreign country or U.S. territory (reduced as described under Line 12, later) on income in a separate category that is more than the limitation. First, apply the excess to the earliest year to which it may be carried. Then, apply it to the next earliest year, and so on. The carryback-carryforward period can’t be extended even if you are unable to take a credit in 1 of the intervening years.
+Special rules apply to the carryback and carryforward of foreign taxes paid or accrued on foreign oil and gas income. See section 907(f).
+No foreign tax carryovers are allowed for foreign taxes paid or accrued on section 951A category income. Leave line 10 of Form 1116 blank if you complete a Form 1116 for section 951A category income, as carrybacks and carryovers aren’t allowed for this category of income.
+File Form 1040-X or other amended return and a revised Form 1116 for the earlier tax year to which you are carrying back excess foreign taxes.
+Special rules for carryforwards of pre-2018 unused foreign taxes. Unused foreign taxes in the pre-2018 separate category for general income carried forward are generally allocated to your post-2017 separate category for general income. Alternatively, you can allocate those foreign taxes to the post-2017 separate category for foreign branch category income to the extent the unused foreign taxes would have been allocated to your post-2017 separate category for foreign branch category income, and would have been unused foreign taxes with respect to that separate category, if that separate category had applied in the year or years the unused foreign taxes arose. A simplified safe harbor is also available for determining the portion of the unused foreign taxes that may be allocated to the post-2017 separate category for foreign branch category income. See Regulations section 1.904-2(j)(1)(iii) for further details.
+Restrictions. You can’t carry a credit back to a tax year for which you claimed a deduction, rather than a credit, for foreign taxes paid or accrued. However, you must reduce the amount of any carryback or carryforward by the amount that you would have used had you chosen to claim a credit rather than a deduction in that year. If, for any year, you elected to claim the foreign tax credit without filing Form 1116 (as explained earlier), the following rules apply. • You can’t carry over unused foreign taxes paid or accrued in a year to which the election doesn’t apply to or from any year for which you made the election. • The carryback-carryforward period isn’t extended if you are unable to use a carryback or carryforward because you made the election. • Don’t reduce the carryback or carryforward by the amount you would have used in the election year if you hadn’t made the election.
+More information. See Pub. 514 for more information on carryback and carryforward provisions, including examples.
+Line 12
+You may have to reduce the foreign taxes you paid or accrued by the following items. • Taxes on income excluded on Form 2555. Reduce taxes paid or accrued by the taxes allocable to any foreign earned income excluded on Form 2555. If only part of your foreign earned income is excluded, you must determine the amount of tax allocable to excluded income. To do so, multiply the foreign taxes paid or accrued on foreign earned income received or accrued during the tax year by the following fraction. Numerator: Foreign earned income and housing amounts you excluded for the tax year minus otherwise deductible expenses (not including the foreign housing deduction) allocable to that income. Denominator: Your total foreign earned income received or accrued during the tax year minus deductible expenses (including the foreign housing deduction) allocable to that income. However, if the foreign jurisdiction charges tax on foreign earned income and some other income (for example, earned income from U.S. sources or a type of income not subject to U.S. tax) and the taxes on the other income can’t be segregated, the denominator is the total amount of
+19
+Instructions for Form 1116 (2025)
+
+
+===== i1116 (2025; printed date 2025-12-23) page 25 of 26, in reading order =====
+instructions or line 36 of the Schedule D Tax Worksheet in the Schedule D (Form 1041) instructions. Line 6. Enter the amount (if any) from line 33 of the Schedule D Tax Worksheet in the Schedule D (Form 1040) instructions or line 30 of the Schedule D Tax Worksheet in the Schedule D (Form 1041) instructions. Line 8. Enter the amount (if any) from line 30 of the Schedule D Tax Worksheet in the Schedule D (Form 1040) instructions or line 26 of the Schedule D Tax Worksheet in the Schedule D (Form 1041) instructions. Line 10. Enter the amount (if any) from line 22 of the Schedule D Tax Worksheet in the Schedule D (Form 1040) instructions or line 19 of the Schedule D Tax Worksheet in the Schedule D (Form 1041) instructions.
+Complete all other lines as instructed on the worksheet.
+Line 19
+Divide line 17 by line 18. If line 18 is zero, enter “0.” If line 18 is greater than zero and line 17 is more than line 18, enter “1.”
+Line 20
+Enter on line 20 your total U.S. income tax against which the credit is allowed (regular tax liability, as defined in section 26(b)(1)). Don’t include any taxes listed in section 26(b)(2).
+Note: Regular tax liability does not include the section 1411 net investment income tax.
+If you are completing line 20 for separate category g (lump-sum distributions), enter the amount from line 5 of the Worksheet for Lump-Sum Distributions.
+Don’t complete line 20 for separate category e (section 901(j) income), discussed earlier.
+For all other applicable categories, complete line 20 as follows.
+Individuals. Enter the total of Form 1040, 1040-SR, or 1040-NR, line 16, and Schedule 2 (Form 1040), Part I, line 1z, less any tax included on line 16 from Form 4972.
+Estates and trusts. • Form 1041 filers. Enter the amount from Form 1041, Schedule G, line 1a and 1d. • Form 990-T filers. Enter the total of Form 990-T, Part II, lines 2, 3, 4a, 4b, and 6. However, don’t include any taxes listed in section 26(b)(2) that are included on Part II, line 4b. For example, don’t include the base erosion minimum tax under section 59A, and the tax and interest on a nonqualified withdrawal from a capital construction fund (section 7518). • Form 1040-NR filers. Enter the amount from Form 1040-NR, line 16, less any tax included on line 16 of Form 1040-NR from Form 4972.
+You may need to adjust the amount you report on Form 1116, line 20, by the amounts reported on Form 8978, line 14. If you file Form 8978, Partner’s Additional Reporting Year Tax, you will need to increase or decrease the amount you report on Form 1116, line 20, by the amount of any positive or negative tax from Form 8978, line 14, that you report on your tax return and that isn’t already included on the lines specified earlier. For example, for Form 1040, a positive Form 8978 adjustment is already included in the tax reported on Form 1040, line 16, while a negative tax adjustment is not. If, after your adjustment, the amount of your tax is zero or less, enter -0- on Form 1116, line 20.
+Line 22
+If you have included in gross income an amount of income of a CFC in prior years under section 951(a), you may have established an excess limitation account under section 960(c). If that is the case and you receive a distribution of previously taxed earnings of the CFC in the current year that are excluded from your gross income under section 959(a) and you paid or accrued foreign tax with respect to that distribution, you may be eligible for an increase in your foreign tax credit limitation under section 960(c). Report on line 22 any such increase in limitation. See section 960(c) and Regulations section 1.960-4 for more details to determine if you are eligible for an increase in limitation.
+If the line 22 amount exceeds your U.S. income tax as reported on line 20, the excess is deemed an overpayment of tax and can be claimed on your income tax return as a refundable credit (Schedule 3 (Form 1040), Part II, line 13z). See section 960(c)(5).
+Line 24
+The maximum foreign tax credit you can claim in the current year is generally limited to the allocated amount of U.S. tax imposed on the foreign income, or the actual amount of foreign tax paid or accrued on the foreign income (after reductions required on line 12), whichever is less. However, see Foreign Taxes Eligible for a Credit, earlier, for additional information.
+If the amount on line 23 is smaller than the amount on line 14, see Pub. 514 for more information on carryback and carryforward provisions, including examples.
+Part IV—Summary of Separate Credits From Parts III
+If you are filing more than one Form 1116, complete Part IV on only one Form 1116 (the one with the largest amount entered on line 24) to summarize the credits you figured on all of your Forms 1116. However, see Exception below. Enter the credits from line 24 of all of your Forms 1116 on lines 25 through 31 of the Form 1116 you are using to summarize your credits. File the other Forms 1116 as attachments.
+Exception. If you completed a Form 1116 for category g (lump-sum distributions) or e (section 901(j) income), don’t use Part IV of that Form 1116 as your summary, unless you are filing both a Form 1116 for category g and a Form 1116 for category e but no other category.
+Line 33
+Enter the smaller of line 20 or line 32.
+Note: Generally, line 32 will exceed line 20 only if you have U.S. capital gains or qualified dividends that are subject to the capital gain rate differential (figured in the Worksheet for Line 18).
+Schedule B (Form 1116) and Schedule C (Form 1116)
+See the separate instructions for Schedule B (Form 1116) and Schedule C (Form 1116) to see if you must file these schedules.
+Paperwork Reduction Act Notice. We ask for the information on this form to carry out the Internal Revenue laws of the United States. You’re required to provide this
+25
+Instructions for Form 1116 (2025)
+
+
+===== f1099div (January 2024 (continuous-use form)) page 1 of 6, as laid out =====
+                                         Attention:
+Copy A of this form is provided for informational purposes only. Copy A appears in red,
+similar to the official IRS form. The official printed version of Copy A of this IRS form is
+scannable, but the online version of it, printed from this website, is not. Do not print and file
+copy A downloaded from this website; a penalty may be imposed for filing with the IRS
+information return forms that can’t be scanned. See part O in the current General
+Instructions for Certain Information Returns, available at IRS.gov/Form1099, for more
+information about penalties.
+Please note that Copy B and other copies of this form, which appear in black, may be
+downloaded and printed and used to satisfy the requirement to provide the information to
+the recipient.
+If you have 10 or more information returns to file, you may be required to file e-file. Go to
+IRS.gov/InfoReturn for e-file options.
+If you have fewer than 10 information returns to file, we strongly encourage you to e-file. If
+you want to file them on paper, you can place an order for the official IRS information
+returns, which include a scannable Copy A for filing with the IRS and all other applicable
+copies of the form, at IRS.gov/EmployerForms. We’ll mail you the forms you request and
+their instructions, as well as any publications you may order.
+See Publications 1141, 1167, and 1179 for more information about printing these forms.
+
+
+===== f1099div (January 2024 (continuous-use form)) page 2 of 6, as laid out =====
+                     9191                       VOID               CORRECTED
+ PAYER’S name, street address, city or town, state or province, country, ZIP   1a Total ordinary dividends         OMB No. 1545-0110
+ or foreign postal code, and telephone no.
+
+                                                                               $
+                                                                                                                   Form   1099-DIV                 Dividends and
+                                                                               1b Qualified dividends              (Rev. January 2024)              Distributions
+                                                                                                                       For calendar year
+                                                                               $
+                                                                               2a Total capital gain distr.        2b Unrecap. Sec. 1250 gain                    Copy A
+                                                                               $                                   $                                                For
+ PAYER’S TIN                            RECIPIENT’S TIN                        2c Section 1202 gain                2d Collectibles (28%) gain          Internal Revenue
+                                                                               $                                   $                                     Service Center
+                                                                               2e Section 897 ordinary dividends   2f Section 897 capital gain
+                                                                                                                                                       File with Form 1096.
+                                                                               $                                   $
+ RECIPIENT’S name                                                              3    Nondividend distributions      4     Federal income tax withheld
+                                                                               $                                   $                                  For Privacy Act
+                                                                               5    Section 199A dividends         6     Investment expenses
+                                                                                                                                                      and Paperwork
+                                                                                                                                                       Reduction Act
+ Street address (including apt. no.)                                           $                                $
+                                                                                                                                                      Notice, see the
+                                                                               7 Foreign tax paid               8 Foreign country or U.S. possession
+                                                                                                                                                     current General
+                                                                                                                                                     Instructions for
+ City or town, state or province, country, and ZIP or foreign postal code      $                                                                              Certain
+                                                                               9 Cash liquidation distributions 10 Noncash liquidation distributions     Information
+                                                                               $                                $                                           Returns.
+                                                             11 FATCA filing   12 Exempt-interest dividends        13 Specified private activity
+                                                                requirement                                           bond interest dividends
+
+                                                                               $                                   $
+ Account number (see instructions)                             2nd TIN not.    14 State    15 State identification no. 16 State tax withheld
+                                                                                                                   $
+                                                                                                                   $
+Form 1099-DIV (Rev. 1-2024)                      Cat. No. 14415N                   www.irs.gov/Form1099DIV             Department of the Treasury - Internal Revenue Service
+Do Not Cut or Separate Forms on This Page                                          —      Do Not Cut or Separate Forms on This Page
+
+
+===== f1099div (January 2024 (continuous-use form)) page 3 of 6, as laid out =====
+                                                VOID               CORRECTED
+ PAYER’S name, street address, city or town, state or province, country, ZIP   1a Total ordinary dividends         OMB No. 1545-0110
+ or foreign postal code, and telephone no.
+
+                                                                               $
+                                                                                                                   Form   1099-DIV                        Dividends and
+                                                                               1b Qualified dividends              (Rev. January 2024)                     Distributions
+                                                                                                                       For calendar year
+                                                                               $
+                                                                               2a Total capital gain distr.        2b Unrecap. Sec. 1250 gain                       Copy 1
+                                                                               $                                   $                                          For State Tax
+ PAYER’S TIN                            RECIPIENT’S TIN                        2c Section 1202 gain                2d Collectibles (28%) gain                  Department
+                                                                               $                                   $
+                                                                               2e Section 897 ordinary dividends   2f Section 897 capital gain
+                                                                               $                                   $
+ RECIPIENT’S name                                                              3   Nondividend distributions       4     Federal income tax withheld
+                                                                               $                                   $
+                                                                               5   Section 199A dividends          6     Investment expenses
+ Street address (including apt. no.)                                           $                                   $
+                                                                               7   Foreign tax paid                8     Foreign country or U.S. possession
+
+
+ City or town, state or province, country, and ZIP or foreign postal code      $
+                                                                               9   Cash liquidation distributions 10 Noncash liquidation distributions
+                                                                               $                                   $
+                                                              11 FATCA filing 12 Exempt-interest dividends         13 Specified private activity
+                                                                 requirement                                          bond interest dividends
+
+                                                                               $                                   $
+ Account number (see instructions)                                             14 State    15 State identification no. 16 State tax withheld
+                                                                                                                   $
+                                                                                                                   $
+Form 1099-DIV (Rev. 1-2024)                                   www.irs.gov/Form1099DIV                                  Department of the Treasury - Internal Revenue Service
+
+
+===== f1099div (January 2024 (continuous-use form)) page 4 of 6, as laid out =====
+                                                                   CORRECTED (if checked)
+ PAYER’S name, street address, city or town, state or province, country, ZIP   1a Total ordinary dividends          OMB No. 1545-0110
+ or foreign postal code, and telephone no.
+
+                                                                               $
+                                                                                                                   Form    1099-DIV                        Dividends and
+                                                                               1b Qualified dividends               (Rev. January 2024)                     Distributions
+                                                                                                                        For calendar year
+                                                                               $
+                                                                               2a Total capital gain distr.         2b Unrecap. Sec. 1250 gain
+                                                                                                                                                                           Copy B
+                                                                               $                                    $
+                                                                                                                                                                  For Recipient
+ PAYER’S TIN                            RECIPIENT’S TIN                        2c Section 1202 gain                 2d Collectibles (28%) gain
+                                                                               $                                    $
+                                                                               2e Section 897 ordinary dividends    2f Section 897 capital gain
+                                                                               $                                    $
+ RECIPIENT’S name                                                              3    Nondividend distributions       4     Federal income tax withheld
+                                                                                                                                                                 This is important tax
+                                                                               $                                    $                                               information and is
+                                                                               5    Section 199A dividends          6     Investment expenses                      being furnished to
+                                                                                                                                                                    the IRS. If you are
+ Street address (including apt. no.)                                           $                                    $                                                 required to file a
+                                                                               7    Foreign tax paid                8     Foreign country or U.S. possession     return, a negligence
+                                                                                                                                                                       penalty or other
+                                                                                                                                                                      sanction may be
+ City or town, state or province, country, and ZIP or foreign postal code      $                                                                                    imposed on you if
+                                                                                                                                                               this income is taxable
+                                                                               9    Cash liquidation distributions 10 Noncash liquidation distributions                    and the IRS
+                                                                               $                                    $                                          determines that it has
+                                                                                                                                                                   not been reported.
+                                                              11 FATCA filing 12 Exempt-interest dividends          13 Specified private activity
+                                                                 requirement                                           bond interest dividends
+
+                                                                               $                                    $
+ Account number (see instructions)                                             14 State     15 State identification no. 16 State tax withheld
+                                                                                                                    $
+                                                                                                                    $
+Form 1099-DIV (Rev. 1-2024)               (keep for your records)                  www.irs.gov/Form1099DIV              Department of the Treasury - Internal Revenue Service
+
+
+===== f1099div (January 2024 (continuous-use form)) page 5 of 6, in reading order =====
+Instructions for Recipient
+Recipient’s taxpayer identification number (TIN). For your protection, this form may show only the last four digits of your TIN (SSN, ITIN, ATIN, or EIN). However, the issuer has reported your complete TIN to the IRS. Account number. May show an account or other unique number the payer assigned to distinguish your account. Box 1a. Shows total ordinary dividends that are taxable. Include this amount on the “Ordinary dividends” line of Form 1040 or 1040-SR. Also report it on Schedule B (Form 1040), if required. Box 1b. Shows the portion of the amount in box 1a that may be eligible for reduced capital gains rates. See the Instructions for Form 1040 for how to determine this amount and where to report. The amount shown may be dividends a corporation paid directly to you as a participant (or beneficiary of a participant) in an employee stock ownership plan (ESOP). Report it as a dividend on your Form 1040 or 1040-SR but treat it as a plan distribution, not as investment income, for any other purpose. Box 2a. Shows total capital gain distributions from a regulated investment company (RIC) or real estate investment trust (REIT). See How To Report in the Instructions for Schedule D (Form 1040). But, if no amount is shown in boxes 2b, 2c, 2d, and 2f and your only capital gains and losses are capital gain distributions, you may be able to report the amounts shown in box 2a on your Form 1040 or 1040-SR rather than Schedule D. See the Instructions for Form 1040. Box 2b. Shows the portion of the amount in box 2a that is unrecaptured section 1250 gain from certain depreciable real property. See the Unrecaptured Section 1250 Gain Worksheet in the Instructions for Schedule D (Form 1040). Box 2c. Shows the portion of the amount in box 2a that is section 1202 gain from certain small business stock that may be subject to an exclusion. See the Schedule D (Form 1040) instructions. Box 2d. Shows the portion of the amount in box 2a that is 28% rate gain from sales or exchanges of collectibles. If required, use this amount when completing the 28% Rate Gain Worksheet in the Instructions for Schedule D (Form 1040). Box 2e. Shows the portion of the amount in box 1a that is section 897 gain attributable to disposition of U.S. real property interests (USRPI). Box 2f. Shows the portion of the amount in box 2a that is section 897 gain attributable to disposition of USRPI. Note: Boxes 2e and 2f apply only to foreign persons and entities whose income maintains its character when passed through or distributed to its direct or
+indirect foreign owners or beneficiaries. It is generally treated as effectively connected to a trade or business within the United States. See the instructions for your tax return. Box 3. Shows a return of capital. To the extent of your cost (or other basis) in the stock, the distribution reduces your basis and is not taxable. Any amount received in excess of your basis is taxable to you as capital gain. See Pub. 550. Box 4. Shows backup withholding. A payer must backup withhold on certain payments if you did not give your TIN to the payer. See Form W-9 for information on backup withholding. Include this amount on your income tax return as tax withheld. Box 5. Shows the portion of the amount in box 1a that may be eligible for the 20% qualified business income deduction under section 199A. See the instructions for Form 8995 and Form 8995-A. Box 6. Shows your share of expenses of a nonpublicly offered RIC, generally a nonpublicly offered mutual fund. This amount is included in box 1a. Box 7. Shows the foreign tax that you may be able to claim as a deduction or a credit on Form 1040 or 1040-SR. See the Instructions for Form 1040. Box 8. This box should be left blank if a RIC reported the foreign tax shown in box 7. Boxes 9 and 10. Show cash and noncash liquidation distributions. Box 11. If the FATCA filing requirement box is checked, the payer is reporting on this Form 1099 to satisfy its account reporting requirement under chapter 4 of the Internal Revenue Code. You may also have a filing requirement. See the Instructions for Form 8938. Box 12. Shows exempt-interest dividends from a mutual fund or other RIC paid to you during the calendar year. See the Instructions for Form 1040 for where to report. This amount may be subject to backup withholding. See Box 4 above. Box 13. Shows exempt-interest dividends subject to the alternative minimum tax. This amount is included in box 12. See the Instructions for Form 6251. Boxes 14–16. State income tax withheld reporting boxes. Nominees. If this form includes amounts belonging to another person, you are considered a nominee recipient. You must file Form 1099-DIV (with a Form 1096) with the IRS for each of the other owners to show their share of the income, and you must furnish a Form 1099-DIV to each. A spouse is not required to file a nominee return to show amounts owned by the other spouse. See the current General Instructions for Certain Information Returns.
+
+
+===== f1099div (January 2024 (continuous-use form)) page 6 of 6, as laid out =====
+                                                VOID               CORRECTED
+ PAYER’S name, street address, city or town, state or province, country, ZIP   1a Total ordinary dividends         OMB No. 1545-0110
+ or foreign postal code, and telephone no.
+
+                                                                               $
+                                                                                                                   Form   1099-DIV                        Dividends and
+                                                                               1b Qualified dividends              (Rev. January 2024)                     Distributions
+                                                                                                                       For calendar year
+                                                                               $
+                                                                               2a Total capital gain distr.        2b Unrecap. Sec. 1250 gain                            Copy 2
+                                                                               $                                   $
+ PAYER’S TIN                            RECIPIENT’S TIN                        2c Section 1202 gain                2d Collectibles (28%) gain
+                                                                                                                                                                 To be filed with
+                                                                                                                                                                recipient’s state
+                                                                               $                                   $                                          income tax return,
+                                                                               2e Section 897 ordinary dividends   2f Section 897 capital gain                   when required.
+                                                                               $                                   $
+ RECIPIENT’S name                                                              3   Nondividend distributions       4     Federal income tax withheld
+                                                                               $                                   $
+                                                                               5   Section 199A dividends          6     Investment expenses
+ Street address (including apt. no.)                                           $                                   $
+                                                                               7   Foreign tax paid                8     Foreign country or U.S. possession
+
+
+ City or town, state or province, country, and ZIP or foreign postal code      $
+                                                                               9   Cash liquidation distributions 10 Noncash liquidation distributions
+                                                                               $                                   $
+                                                              11 FATCA filing 12 Exempt-interest dividends         13 Specified private activity
+                                                                 requirement                                          bond interest dividends
+
+                                                                               $                                   $
+ Account number (see instructions)                                             14 State    15 State identification no. 16 State tax withheld
+                                                                                                                   $
+                                                                                                                   $
+Form 1099-DIV (Rev. 1-2024)                                   www.irs.gov/Form1099DIV                                  Department of the Treasury - Internal Revenue Service
+
+
+===== i1040sb (TY2025; printed April 23, 2025) page 1 of 3, in reading order =====
+2025
+Instructions for Schedule B (Form 1040)
+Interest and Ordinary Dividends
+Section references are to the Internal Revenue Code unless otherwise noted.
+Future Developments
+For the latest information about developments related to Schedule B (Form 1040) and its instructions, such as legislation enacted after they were published, go to IRS.gov/ScheduleB.
+General Instructions
+Use Schedule B (Form 1040) if any of the following applies. • You had over $1,500 of taxable interest or ordinary dividends. • You received interest from a seller-financed mortgage and the buyer used the property as a personal residence. • You have accrued interest from a bond. • You are reporting original issue discount (OID) of less than the amount shown on Form 1099-OID. • You are reporting interest income of less than the amount shown on a Form 1099 due to amortizable bond premium. • You are claiming the exclusion of interest from series EE or I U.S. savings bonds issued after 1989. • You received interest or ordinary dividends as a nominee. • You had a financial interest in, or signature authority over, a financial account in a foreign country or you received a distribution from, or were a grantor of, or transferor to, a foreign trust.
+You can list more than one payer on each entry
+space for lines 1 and 5, but be sure to clearly
+TIP
+show the amount paid next to each payer’s name. Add the separate amounts paid by the payers listed on an entry space and enter the total in the “Amount” column. If you still need more space, attach separate statements using the same format as lines 1 and 5, but show your totals on Schedule B. Put your name and social security number (SSN) on the statements and attach them at the end of your return.
+Specific Instructions
+Interest and Ordinary Dividends
+Part I. Interest
+Line 1. Report on line 1 all of your taxable interest. Taxable interest generally should be shown on your Forms 1099-INT, Forms 1099-OID, or substitute statements. Include interest from series EE, H, HH, and I U.S. savings bonds. Also include any accrued market discount that is includible in income and any gain on a contingent payment debt instrument that is includible in income as interest income. List each payer’s name and the amount. Don't report on line 1 any tax-exempt interest. See Tax-exempt interest, later, for more information. For more information on stated interest, original issue discount (OID), market discount, contingent payment debt instruments, and premium, see Pub. 550 and Pub. 1212.
+The market discount on a tax-exempt bond is taxable interest income and not tax-exempt interest.
+!
+CAUTION
+Seller-financed mortgages. If you sold your home or other property and the buyer used the property as a personal residence, list first any interest the buyer paid you on a mortgage or other form of seller financing. Be sure to show the buyer’s name, address, and SSN. You must also let the buyer know your SSN. If you don't show the buyer’s name, address, and SSN, or let the buyer know your SSN, you may have to pay a $50 penalty. If you or the buyer do not have an SSN, use the appropriate TIN for the filer or recipient of Form 1098. For more information, see General Instructions for Certain Information Returns (2025). Nominees. If you received a Form 1099-INT that includes interest you received as a nominee (that is, in your name, but the interest actually belongs to someone else), report the total on line 1. Do this even if you later distributed some or all of this income to others. Under your last entry on line 1, put a subtotal of all interest listed on line 1. Below this subtotal, enter “Nominee Distribution” and show the total interest you received as a nominee. Subtract this amount from the subtotal and enter the result on line 2.
+Instructions for Schedule B (Form 1040) (2025) Catalog Number 70541Y
+Apr 23, 2025
+Department of the Treasury Internal Revenue Service www.irs.gov
+
+
+===== i1040sb (TY2025; printed April 23, 2025) page 2 of 3, in reading order =====
+If you received interest as a nominee, you must
+give the actual owner a Form 1099-INT (unless
+TIP
+the owner is your spouse) and file Forms 1096 and 1099-INT with the IRS. For more details, see the General Instructions for Certain Information Returns and the Instructions for Forms 1099-INT and 1099-OID.
+Accrued interest. When you buy bonds between interest payment dates and pay accrued interest to the seller, this interest is taxable to the seller. If you received a Form 1099 for interest as a purchaser of a bond with accrued interest, follow the rules earlier under Nominees to see how to report the accrued interest. But identify the amount to be subtracted as “Accrued Interest.” Original issue discount (OID). If you are reporting OID in an amount less than the amount shown in box 1 or box 8 of Form 1099-OID, follow the rules earlier under Nominees to see how to report the OID. But identify the amount to be subtracted as “OID Adjustment.” However, if the payer reported to you a net amount of OID on the bond reflecting the offset of the gross amount of OID by any acquisition premium, no reduction of the amount of OID income reported to you by the payer is permitted on Schedule B for the bond. Amortizable bond premium. If you elect to reduce your interest income on a taxable bond by the amount of taxable amortizable bond premium, follow the rules earlier under Nominees to see how to report the interest. But identify the amount to be subtracted as “ABP Adjustment.” However, if the payer reported to you a net amount of interest income on the bond reflecting the offset of the gross amount of interest income by the amortizable bond premium, no reduction of the amount of interest income reported to you by the payer is permitted on Schedule B for the bond. Tax-exempt interest. If you received any tax-exempt interest (including any tax-exempt OID), such as from municipal bonds, each payer should send you a Form 1099-INT or a Form 1099-OID. In general, your tax-exempt stated interest should be shown in box 8 of Form 1099-INT or, for a tax-exempt OID bond, in box 2 of Form 1099-OID, and your tax-exempt OID should be shown in box 11 of Form 1099-OID. Enter the total on line 2a of your Form 1040 or 1040-SR. However, if you acquired a tax-exempt bond at a premium, only report the net amount of tax-exempt interest on line 2a of your Form 1040 or 1040-SR (that is, the excess of the tax-exempt interest received during the year over the amortized bond premium for the year). Also, if you acquired a tax-exempt OID bond at an acquisition premium, only report the net amount of tax-exempt OID on line 2a of your Form 1040 or 1040-SR (that is, the excess of the tax-exempt OID for the year over the amortized acquisition premium for the year). See Pub. 550 for more information about OID, bond premium, and acquisition premium. Also include on line 2a of your Form 1040 or 1040-SR any exempt-interest dividends from a mutual fund or other regulated investment company. This amount should be shown in box 12 of Form 1099-DIV. If an amount is shown in box 9 of Form 1099-INT, you must generally report it on line 2g of Form 6251. See the Instructions for Form 6251 at IRS.gov/Form6251 for details.
+Line 3. If, during 2025, you cashed series EE or I U.S. savings bonds issued after 1989 and you paid qualified higher education expenses for yourself, your spouse, or your dependents, you may be able to exclude part or all of the interest on those bonds. See Form 8815 at IRS.gov/ Form8815 for details.
+Part II. Ordinary Dividends
+You may have to file Form 5471 if, in 2025, you
+were an officer or director of a foreign corporation.
+TIP
+You may also have to file Form 5471 if, in 2025, you owned 10% or more of the total (a) value of a foreign corporation’s stock, or (b) combined voting power of all classes of a foreign corporation’s stock with voting rights. For details, see Form 5471 and its instructions at IRS.gov/ Form5471.
+Line 5. Report on line 5 all of your ordinary dividends. This amount should be shown in box 1a of your Forms 1099-DIV or substitute statements. Nominees. If you received a Form 1099-DIV that includes ordinary dividends you received as a nominee (that is, in your name, but the ordinary dividends actually belong to someone else), report the total on line 5. Do this even if you later distributed some or all of this income to others. Under your last entry on line 5, put a subtotal of all ordinary dividends listed on line 5. Below this subtotal, enter “Nominee Distribution” and show the total ordinary dividends you received as a nominee. Subtract this amount from the subtotal and enter the result on line 6.
+If you received dividends as a nominee, you must
+give the actual owner a Form 1099-DIV (unless
+TIP
+the owner is your spouse) and file Forms 1096 and 1099-DIV with the IRS. For more details, see the General Instructions for Certain Information Returns and the Instructions for Form 1099-DIV.
+Part III. Foreign Accounts and Trusts
+Regardless of whether you are required to file
+FinCEN Form 114 (FBAR), you may be required to
+TIP
+file Form 8938, Statement of Specified Foreign Financial Assets, with your income tax return. Failure to file Form 8938 may result in penalties and extension of the statute of limitations. See IRS.gov/Form8938 for more information.
+Line 7a—Question 1. Check the “Yes” box if at any time during 2025 you had a financial interest in or signature authority over a financial account located in a foreign country. See the definitions that follow. Check the “Yes” box even if you aren't required to file FinCEN Form 114. Financial account. A financial account includes, but isn't limited to, a securities, brokerage, savings, demand, checking, deposit, time deposit, or other account maintained with a financial institution (or other person performing the services of a financial institution). A financial account also includes a commodity futures or options account, an insurance policy with a cash value (such as a whole life insurance policy), an annuity policy with a cash value, and shares in a mutual fund or similar pooled fund (that is, a fund that is available to the general
+2
+
+
+===== i1040sb (TY2025; printed April 23, 2025) page 3 of 3, in reading order =====
+public with a regular net asset value determination and regular redemptions). Financial account located in a foreign country. A financial account is located in a foreign country if the account is physically located outside of the United States. For example, an account maintained with a branch of a U.S. bank that is physically located outside of the United States is a foreign financial account. An account maintained with a branch of a foreign bank that is physically located in the United States isn't a foreign financial account. Signature authority. “Signature authority” is the authority of an individual (alone or in conjunction with another individual) to control the disposition of assets held in a foreign financial account by direct communication (whether in writing or otherwise) to the bank or other financial institution that maintains the financial account. See the FinCEN Form 114 instructions for exceptions. Don't consider the exceptions relating to signature authority in answering Question 1 on line 7a. Other definitions. For definitions of “financial interest,” “United States,” and other relevant terms, see the instructions for FinCEN Form 114.
+Line 7a—Question 2. See FinCEN Form 114 and its instructions at FINCEN.gov to determine whether you must file the form. Check the “Yes” box if you are required to file the form. Check the “No” box if you aren't required to file the form. If you checked the “Yes” box to Question 2 on line 7a, you must electronically file FinCEN Form 114 with Treasury's Financial Crimes Enforcement Network. A U.S. person that has a financial interest in or signature authority over foreign financial accounts must file the form if the aggregate value of foreign financial accounts exceeds
+$10,000 at any time during 2025. Do not attach FinCEN Form 114 to your tax return. For the due date and more information about FinCEN Form 114, see FINCEN.gov.
+If you are required to file FinCEN Form 114 but don't properly do so, you may have to pay a civil penalty up to $10,000. A person who willfully fails to report an account or provide account identifying information may be subject to a civil penalty equal to the greater of $100,000 or 50% of the balance in the account at the time of the violation. Willful violations may also be subject to criminal penalties.
+!
+CAUTION
+Line 7b. If you are required to file FinCEN Form 114, list the name(s) of the foreign country or countries in the space provided on line 7b. Attach a separate statement if you need more space.
+Line 8. If you received a distribution from a foreign trust, you must provide additional information. For this purpose, a loan of cash or marketable securities is generally considered to be a distribution. See the Instructions for Form 3520 at IRS.gov/Form3520 for details. If you were the grantor of, or transferor to, a foreign trust that existed during 2025, you may have to file Form 3520. Don't attach Form 3520 to Form 1040 or Form 1040-SR. Instead, file it at the address shown in its instructions. If you were treated as the owner of a foreign trust under the grantor trust rules, you are also responsible for ensuring that the foreign trust files Form 3520-A. Form 3520-A is due on March 16, 2026, for a calendar year trust. See the Instructions for Form 3520-A at IRS.gov/ Form3520A for details.
+3
+
+
+===== i1040gi (2025; printed date 2026-02-25) page 115 of 126, in reading order =====
+Instructions for Schedule 3 Additional Credits and Payments
+General Instructions
+Use Schedule 3 if you have nonrefundable credits, other than the child tax credit or the credit for other dependents, or other payments and refundable credits.
+Include the amount on Schedule 3, line 8, in the amount entered on Form 1040, 1040-SR, or 1040-NR, line 20.
+Enter the amount on Schedule 3, line 15, on Form 1040, 1040-SR, or 1040-NR, line 31.
+Specific Instructions
+Line 1
+Foreign Tax Credit
+If you are a shareholder in a
+controlled foreign corporation
+TIP
+and made a section 962 election, see the instructions for Forms 1040 and 1040-SR, line 16, for the foreign tax credit you figured on Form 1118.
+If you paid income tax to a foreign country or U.S. territory, you may be able to take this credit. Generally, you must complete and attach Form 1116 to do so. Exception. You don’t have to complete Form 1116 to take this credit if all of the following apply. 1. All of your foreign source gross income was from interest and dividends and all of that income and the foreign tax paid on it were reported to you on Form 1099-INT, Form 1099-DIV, or Schedule K-3 (or substitute statement). 2. The total of your foreign taxes wasn't more than $300 (not more than $600 if married filing jointly). 3. You held the stock or bonds on which the dividends or interest were paid for at least 16 days and weren’t obligated to pay these amounts to someone else.
+4. You aren’t filing Form 4563 or excluding income from sources within Puerto Rico. 5. All of your foreign taxes were: a. Legally owed and not eligible for a refund or reduced tax rate under a tax treaty, and b. Paid to countries that are recognized by the United States and don’t support terrorism.
+For more details on these requirements, see the Instructions for Form 1116. Do you meet all five requirements just listed? Yes. Enter on line 1 the smaller of (a) your total foreign taxes, or (b) the total of the amounts on Form 1040 or 1040-SR, line 16, and Schedule 2, line 1a. No. See Form 1116 to find out if you can take the credit and, if you can, if you have to file Form 1116.
+Line 2
+Credit for Child and Dependent Care Expenses
+You may be able to take this credit if, in order to work or look for work, you paid someone to care for: • Your qualifying child under age 13 whom you claim as your dependent, • Your disabled spouse or any other disabled person who couldn’t care for themselves, or • Your child whom you couldn't claim as a dependent because of the rules for Children of divorced or separated parents under Who Qualifies as Your Dependent, earlier. For details, use Tax Topic 602 or see Form 2441.
+Line 3
+Education Credits
+If you (or your dependent) paid qualified expenses in 2025 for yourself, your spouse, or your dependent to enroll in or
+attend an eligible educational institution, you may be able to take an education credit. See Form 8863 for details. However, you can’t take an education credit if any of the following applies. • You, or your spouse if filing jointly, are claimed as a dependent on someone else’s (such as your parent’s) 2025 tax return. • Your filing status is married filing separately. • The amount on Form 1040 or 1040-SR, line 11b, is $90,000 or more ($180,000 or more if married filing jointly). • You, or your spouse, were a nonresident alien for any part of 2025 unless your filing status is married filing jointly. See Nonresident aliens and dual-status aliens, earlier. You may be able to increase an education credit if the student chooses to include all or part of a Pell grant or certain other scholarships or fellowships in income. For more information, see Pub. 970; the instructions for Form 1040 or 1040-SR, line 29; and IRS.gov/EdCredit.
+Line 4
+Retirement Savings Contributions Credit (Saver’s Credit)
+You may be able to take this credit if you, or your spouse if filing jointly, made (a) contributions, other than rollover contributions, to a traditional or Roth IRA; (b) elective deferrals to a 401(k) or 403(b) plan (including designated Roth contributions) or to a governmental section 457(b) plan, SIMPLE IRA, or a SEP; (c) voluntary employee contributions to a qualified retirement plan (including the federal Thrift Savings Plan); (d) contributions to a 501(c) (18)(D) plan; or (e) contributions to an ABLE account by the designated beneficiary, as defined in section 529A. However, you can’t take the credit if either of the following applies.
+115
+
+
+===== i1040gi (2025; printed date 2026-02-25) page 117 of 126, in reading order =====
+your spouse, or a dependent enrolled in health insurance through the Marketplace. Eligible individuals may have advance payments of the premium tax credit made on their behalf directly to the insurance company. You (or whoever enrolled you) should have received Form 1095-A from the Marketplace with information about your coverage and any advance credit payments. Complete Form 8962 to determine the amount of your premium tax credit, if any. If the premium tax credit you can claim exceeds your advance credit payments, your net premium tax credit will be shown on Form 8962, line 26. Enter that amount, if any, on line 9. For more information, see the Instructions for Form 8962.
+Line 10
+Amount Paid With Request for Extension To File
+If you got an automatic extension of time to file Form 1040, 1040-SR, or 1040-NR by filing Form 4868 or by making a payment, enter the amount of the payment or any amount you paid with Form 4868. If you paid a fee when making your payment, don’t include on line 10 the fee you were charged. Also, include any amounts paid with Form 2350.
+Line 11
+Excess Social Security and Tier 1 RRTA Tax Withheld
+If you, or your spouse if filing a joint return, had more than one employer for 2025 and total wages of more than $176,100, too much social security or
+tier 1 railroad retirement (RRTA) tax may have been withheld. You can take a credit on this line for the amount withheld in excess of $10,918.20. But if any one employer withheld more than $10,918.20, you can’t claim the excess on your return. The employer should adjust the tax for you. If the employer doesn’t adjust the overcollection, you can file a claim for refund using Form 843. Figure this amount separately for you and your spouse. You can’t claim a refund for excess tier 2 RRTA tax on Form 1040, 1040-SR, or 1040-NR. Instead, use Form 843.
+Line 12
+Credit for Federal Tax on Fuels
+Enter any credit for federal excise taxes paid on fuels that are ultimately used for a nontaxable purpose (for example, an off-highway business use). Attach Form 4136.
+Lines 13a Through 13z Other Payments or Refundable Credits
+Line 13b
+If you are claiming a credit for repayment of amounts you included in your income in an earlier year because it appeared you had a right to the income, enter the amount on line 13b. See Pub. 525 for details about this credit.
+Line 13c
+Enter any net elective payment election amount from Form 3800, Part III, line 6, column (j).
+Line 13d
+If you elected to pay your net 965 tax liability in installments, report the deferred amount on line 13d. Enter the amount of net 965 tax liability remaining to be paid in future years.
+Line 13z
+Other refundable credits. Use line 13z to report the credit under section 960(c) with respect to an excess limitation account. If an increase in the limitation under section 960(c) is more than your U.S. income tax reported on Form 1116, Part III, line 20, the amount of the excess is deemed an overpayment of tax and can be claimed on line 13z as a refundable credit. See section 960(c)(5). Enter “960(c)” and the amount of the credit. See section 960(c) for more information about the circumstances under which an excess in limitation arises. Also, see the instructions for Form 1116, Part III, line 22, for your increase in limitation. Also use line 13z to report the amount of U.S. tax allocable to the U.S. Virgin Islands. Enter “Form 8689” and the amount paid. If you made the election to defer net income tax attributable to the gain on the sale or exchange of qualified farmland property, use Form 1062 to figure the amount of your applicable net tax liability. On line 13z, enter 75% of your applicable net tax liability from Form 1062, line 14. Identify as “1062NL.”
+117
+
+
+===== i8801 (2025) page 1 of 5, in reading order =====
+2025
+Instructions for Form 8801
+Credit for Prior Year Minimum Tax—Individuals, Estates, and Trusts
+Section references are to the Internal Revenue Code unless otherwise noted.
+Future Developments
+For the latest information about developments related to Form 8801 and its instructions, such as legislation enacted after they were published, go to IRS.gov/Form8801.
+General Instructions
+Purpose of Form
+Use Form 8801 if you are an individual, estate, or trust to figure the minimum tax credit, if any, for alternative minimum tax (AMT) you incurred in prior tax years and to figure any credit carryforward to 2026.
+Who Should File
+Complete Form 8801 if you are an individual, estate, or trust that for 2024 had: • An AMT liability and adjustments or preferences other than exclusion items, • A credit carryforward to 2025 (on 2024 Form 8801, line 26), or • An unallowed qualified electric vehicle credit (see the instructions for line 20).
+File Form 8801 only if line 21 is more than zero.
+Specific Instructions
+The AMT is a separate tax that is imposed in addition to your regular tax. It is caused by two types of adjustments and preferences—deferral items and exclusion items. Deferral items (for example, depreciation) generally don't cause a permanent difference in taxable income over time. Exclusion items (for example, the standard deduction), on the other hand, do cause a permanent difference. The minimum tax credit is allowed only for the AMT caused by deferral items.
+Part I—Net Minimum Tax on Exclusion Items
+Line 1—Estates and Trusts
+These line 1 instructions are for estates and trusts only. If you are filing on behalf of an estate or trust, skip lines 1 through 3 of Form 8801. To figure the amount to enter on line 4 of Form 8801, complete Parts I and II of another 2024 Schedule I (Form 1041), as a worksheet. After completing lines 1 and 6 of Schedule I, complete the rest of Part I of Schedule I by taking into account only exclusion items (the amounts included on lines 2, 3, 4, 5, 7, and 8, and any other adjustments related to exclusion items included on line 21 of Schedule I). On line 22 of Schedule I, use the minimum tax credit net operating loss deduction (MTCNOLD). However, don't limit the MTCNOLD to 90% of the total of lines 1 through 21 of Schedule I. (See the instructions for line 3 of Form 8801 for how to figure the MTCNOLD.) In Part II of Schedule I, complete lines 33 and 34 without taking into account any basis adjustments arising from deferral items. If the amount on Schedule I, line 27, is zero or less, enter -0- on Form 8801,
+line 4. Otherwise, enter on Form 8801, line 4, the amount from Schedule I, line 27, adjusted for exclusion items that were allocated to the beneficiary.
+Note: If you complete Parts I and II of a 2024 Schedule I (Form 1041), as a worksheet to figure the amount to enter on 2025 Form 8801, line 4, don't attach that worksheet Schedule I to your tax return. Instead, keep it for your records.
+Line 2
+Enter on this line the adjustments and preferences treated as exclusion items. Exclusion items are only the following AMT adjustments and preferences: certain itemized deductions (including any investment interest expense reported on Schedule E), certain tax-exempt interest, depletion, the section 1202 exclusion, the standard deduction, and any other adjustments related to exclusion items. If you didn’t file a Schedule A in 2024, include your 2024 standard deduction. Combine lines 2a, 2b, 2c, 2d, 2g, and 2h of your 2024 Form 6251. Don't include any amount from line 2j of the 2024 Form 6251. Instead, include the exclusion item amount from the Schedule(s) K-1 (Form 1041) you received for 2024. That amount is shown in box 12 with code J. If you included on line 3 of the 2024 Form 6251 any adjustments related to exclusion items, also include those adjustments in the amount you enter on line 2. Enter the total on line 2.
+Exclusion items on other lines. If you included any exclusion item on a line not listed above, include that item in the amount you enter on line 2. For example, if depletion was included on Form 6251 as an adjustment on line 2m (passive activities) instead of on line 2d (depletion), include it as an exclusion item in the amount you enter on line 2.
+Line 3
+Your minimum tax credit net operating loss deduction (MTCNOLD) is the total of the minimum tax credit net operating loss (MTCNOL) carryovers and carrybacks to 2024. Your MTCNOL is figured as follows.
+Your MTCNOL is the excess of the deductions allowed when computing alternative minimum taxable income (AMTI) for 2024 (excluding the MTCNOLD) over the income used to figure AMTI taking into account only exclusion items for both. Figure this excess with the modifications in section 172(d) taking into account only exclusion items. (That is, the section 172(d) modifications must be figured separately for the MTCNOL.)
+For example, the limitation of nonbusiness deductions to the amount of nonbusiness income must be figured separately for the MTCNOL using only nonbusiness income and deductions but taking into account only exclusion items. However, ignore the disallowance of the deduction for personal exemptions under section 172(d)(3) because it has already been taken into account to figure AMTI attributable only to exclusion items.
+To determine the amount of MTCNOL that may be carried to tax years other than 2024, apply sections 172(b)(2) and 172(d) with appropriate modifications to take into account only exclusion items.
+Instructions for Form 8801 (2025) Catalog Number 10600C
+Dec 22, 2025
+Department of the Treasury Internal Revenue Service www.irs.gov
+
+
+===== i8801 (2025) page 2 of 5, as laid out =====
+Line 4                                                                                                    of each 2024 Form 1116. You will use these MTFTCE Forms
+                                                                                                          1116 to figure the MTFTCE amount to enter on line 12 of Form
+If your filing status was married filing separately for 2024 and
+                                                                                                          8801.
+line 4 is more than $875,950 , you must include an additional
+amount on line 4. If line 4 is $1,142,550 or more, include an                                                Figuring high-taxed income. When applying the separate
+additional $66,650 on line 4. Otherwise, include 25% of the                                               categories of income, use the applicable AMT rate instead of the
+excess of the amount on line 4 over $875,950 . For example, if                                            regular tax rate to determine if any income is “high-taxed.”
+the amount on line 4 is $895,950, enter $900,950 instead—the                                              Step 2. Complete Part I of each MTFTCE Form 1116 using only
+additional $5,000 is 25% of $20,000 ($895,950 minus                                                       taxable income and exclusion items that are attributable to
+$875,950).                                                                                                sources outside the United States. See Foreign source qualified
+                                                                                                          dividends and capital gains (losses) below for possible
+Line 10                                                                                                   adjustments.
+If you filed Form 1040-NR for 2024 and had a net gain on the                                                Simplified limitation election. If you figured your 2024
+disposition of U.S. real property interests, line 10 can't be less                                        AMTFTC using the simplified limitation election, skip Part I and
+than the smaller of that net gain or line 4.                                                              go to Step 3, Simplified limitation election.
+                                                                                                          Foreign source qualified dividends and capital gains (los-
+Line 11                                                                                                   ses). If you had any 2024 foreign source qualified dividends or
+If for 2024 you claimed the foreign earned income exclusion,                                              foreign source capital gains (including any foreign source capital
+housing exclusion, or housing deduction on Form 2555, you                                                 gain distributions) or losses, use the following instructions to
+must use the Foreign Earned Income Tax Worksheet in these                                                 determine whether you must make adjustments to those
+instructions to figure the amount to enter on line 11.                                                    amounts before you include the amounts on line 1a or line 5 of
+                                                                                                          the MTFTCE Form 1116.
+Line 12                                                                                                      Foreign qualified dividends. You must adjust your foreign
+Figuring the minimum tax foreign tax credit on exclusion                                                  source qualified dividends before you include those amounts on
+items (MTFTCE). If you made an election to claim the foreign                                              line 1a of the MTFTCE Form 1116 if:
+tax credit on your 2024 Form 1040, 1040-SR, or 1040-NR                                                     • Line 53 of Form 8801 is smaller than line 54, and
+without filing Form 1116, your MTFTCE is the same as the                                                   • Line 32 of Form 8801 is greater than zero.
+foreign tax credit on your 2024 Schedule 3 (Form 1040), line 1.                                               But you don't need to make any adjustments if:
+Enter that amount on Form 8801, line 12. Otherwise, your                                                   • You qualified for the adjustment exception under Qualified
+MTFTCE is your 2024 AMT foreign tax credit (AMTFTC)                                                       Dividends and Capital Gain Tax Worksheet (Individuals),
+refigured using only exclusion items. Figure your MTFTCE as                                               Qualified Dividends Tax Worksheet (Estates and Trusts), or
+follows.                                                                                                  Adjustments to foreign qualified dividends under Schedule D
+                                                                                                          Filers, whichever applies, in the Instructions for Form 1116 when
+Step 1. Separate your foreign source income into categories.
+                                                                                                          you completed your regular tax Form 1116 (or you would've
+See the 2024 Instructions for Form 1116 for information about
+                                                                                                          qualified for that adjustment exception if you had completed a
+categories of income. Complete a separate 2024 Form 1116 for
+                                                                                                          regular tax Form 1116) for 2024; and
+the MTFTCE for each separate category of income. Write
+“MTFTCE” and specify the category of income in the top margin                                              • Line 32 of Form 8801 isn't more than $232,600 ($116,300 if
+                                                                                                          married filing separately for 2024).
+
+
+
+Foreign Earned Income Tax Worksheet—Line 11                                                                                                              Keep for Your Records
+    Before you begin:                       If Form 8801, line 10, is zero, don't complete this worksheet.
+     1. Enter the amount from Form 8801, line 10 . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .                               1.
+    2a. Enter the amount from your (and your spouse's if filing jointly) 2024 Form 2555, lines 45
+        and 50 . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 2a.
+     b. Enter the total amount of any itemized deductions or exclusion items you couldn't claim
+        because they are related to excluded income . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 2b.
+     c. Subtract line 2b from line 2a. If zero or less, enter -0- . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .                               2c.
+     3. Add lines 1 and 2c . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .                 3.
+     4. Tax on the amount on line 3.
+         • If for 2024 you reported capital gain distributions directly on Form 1040 or 1040-SR,
+        line 7; or you reported qualified dividends on Form 1040 or 1040-SR, line 3a; or you had a
+        gain on both lines 15 and 16 of Schedule D (Form 1040), enter the amount from line 3 of
+        this worksheet on Form 8801, line 27. Complete the rest of Part III of Form 8801. However,
+                                                                                                                                                                     4.
+        before completing Part III, see Form 2555, later, to see if you must complete Part III with
+        certain modifications. Then enter the amount from Form 8801, line 55, here.
+         • All others: If line 3 is $232,600 or less ($116,300 or less if married filing separately for
+        2024), multiply line 3 by 26% (0.26). Otherwise, multiply line 3 by 28% (0.28) and subtract
+        $4,652 ($2,326 if married filing separately for 2024) from the result.
+     5. Tax on the amount on line 2c. If line 2c is $232,600 or less ($116,300 or less if married filing
+        separately for 2024), multiply line 2c by 26% (0.26). Otherwise, multiply line 2c by 28% (0.28) and
+        subtract $4,652 ($2,326 if married filing separately for 2024) from the result . . . . . . . . . . . . . . . .                                               5.
+     6. Subtract line 5 from line 4. Enter the result here and on Form 8801, line 11 . . . . . . . . . . . . . . . . .                                               6.
+
+
+
+2                                                                                                                                                      Instructions for Form 8801 (2025)
+
+
+===== i8801 (2025) page 3 of 5, in reading order =====
+To adjust your foreign source qualified dividends, multiply your foreign source qualified dividends in each separate category by 0.5357 (instead of 0.4054) if the foreign source qualified dividends are taxed at a rate of 15%, and by 0.7143 (instead of 0.5405) if they are taxed at a rate of 20%. Include the results on line 1a of the applicable MTFTCE Form 1116. You adjust your foreign source qualified dividends taxed at a rate of 0% by not including them on line 1a of MTFTCE Form 1116. For individuals, the amounts taxed at the 0% rate are on line 9 of the Qualified Dividends and Capital Gain Tax Worksheet in the 2024 Instructions for Form 1040 or line 22 of the Schedule D Tax Worksheet in the 2024 Instructions for Schedule D (Form 1040). For estates and trusts, the amounts taxed at the 0% tax rate are found on line 19 of the Schedule D Tax Worksheet in the 2024 Instructions for Schedule D (Form 1041), or line 8 of the Qualified Dividends Tax Worksheet in the 2024 Instructions for Form 1041, whichever applies.
+Don’t adjust the amount of any foreign source qualified dividend you elected to include on line 4g of Form 4952.
+!
+CAUTION
+Individuals with capital gain distributions only. If you had no 2024 capital gains or losses other than capital gain distributions from box 2a of Form(s) 1099-DIV or substitute statement(s), you must adjust your foreign source capital gain distributions before you include those amounts on line 1a of the MTFTCE Form 1116 if you are required to adjust your foreign source qualified dividends under the rules just described or you would be required to adjust your foreign source qualified dividends if you had any. To adjust your foreign source capital gain distributions, multiply your foreign source capital gain distributions in each separate category by 0.5357 (instead of 0.4054) if the foreign source capital gain distributions are taxed at a rate of 15%, and by 0.7143 (instead of 0.5405) if they are taxed at a rate of 20%. Include the results on line 1a of the applicable MTFTCE Form 1116. You adjust your foreign source capital gain distributions taxed at a rate of 0% by not including them on line 1a of MTFTCE Form 1116. For individuals, the amounts taxed at the 0% rate are on line 9 of the Qualified Dividends and Capital Gain Tax Worksheet in the 2024 Instructions for Form 1040 or line 22 of the Schedule D Tax Worksheet in the 2024 Instructions for Schedule D (Form 1040). For estates and trusts, the amounts taxed at the 0% tax rate are found on line 19 of the Schedule D Tax Worksheet in the 2024 Instructions for Schedule D (Form 1041), or line 8 of the Qualified Dividends Tax Worksheet in the 2024 Instructions for Form 1041, whichever applies.
+Don’t adjust the amount of any foreign source capital gain distribution you elected to include on line 4g of Form 4952.
+!
+CAUTION
+Other capital gains or losses. Use Worksheet A in the 2024 Instructions for Form 1116 to determine the adjustments you must make to your foreign source capital gains or losses if you have foreign source capital gains or losses in no more than two separate categories and any of the following apply. • You weren't required to make adjustments to your foreign source qualified dividends under the rules described earlier (or you wouldn't have been required to make those adjustments if you had foreign source qualified dividends). • Line 15 or 16 of your 2024 Schedule D (Form 1040) (column (2) of line 18a or 19 of Schedule D (Form 1041)) is zero or a loss. • You figured your 2024 tax using the Qualified Dividends and Capital Gain Tax Worksheet in the Instructions for Form 1040 and (a) line 3 of that worksheet is zero or less, (b) line 5 of that
+worksheet is zero, or (c) line 23 of that worksheet is equal to or greater than line 24. • You figured your 2024 tax using the Schedule D Tax Worksheet in the Instructions for Schedule D (Form 1040) and (a) line 18 of that worksheet is zero, (b) line 9 of that worksheet is zero or less, or (c) line 45 of that worksheet is equal to or greater than line 46. • You figured your 2024 tax using Schedule D (Form 1041) and (a) line 27 of Schedule D is zero, (b) line 22 of Schedule D minus the amount on line 4e of Form 4952 that you elected to include on line 4g of Form 4952 is zero or less, or (c) line 43 of Schedule D is equal to or greater than line 44. • You figured your 2024 tax using the Schedule D Tax Worksheet in the Instructions for Schedule D (Form 1041) and (a) line 17a of that worksheet is zero, (b) line 9 of that worksheet is zero or less, or (c) line 42 of that worksheet is equal to or greater than line 43. Use Worksheet B in the 2024 Instructions for Form 1116 if you: • Can't use Worksheet A, • Had 2024 foreign source capital gains or losses in no more than two separate categories, • Didn't have any item of unrecaptured section 1250 gain or 28% rate gain or loss, and • Didn't have any capital gains taxed at a rate of 0% or 20%. Instructions for Worksheets A and B. When you complete Worksheet A or Worksheet B, don't use any foreign source capital gains you elected to include on line 4g of Form 4952. Use 0.5357 instead of 0.4054 to complete lines 11, 13, and 15 of Worksheet B and to complete lines 8, 11, and 17 of the Line 15 Worksheet for Worksheet B. If you don't qualify to use Worksheet A or Worksheet B, use the instructions for Capital Gains and Losses in Pub. 514, Foreign Tax Credit for Individuals, to determine the adjustments you make. Also see the 2024 Instructions for Form 6251 for information on rate substitutions that would apply when determining those adjustments.
+Step 3. Complete lines 9 through 17 of the MTFTCE Form 1116. For line 9, use the same amount you entered on that line for 2024 for the regular tax. Use your MTFTCE carryover, if any, on line 10. Simplified limitation election. If you figured your 2024 AMTFTC using the simplified limitation election, complete lines 9 through 14 of the MTFTCE Form 1116. For line 9, use the same amount you entered on that line for 2024 for the regular tax. Use your MTFTCE carryover, if any, on line 10. Enter on line 17 the same amount you entered on that line for the 2024 AMT Form 1116.
+Step 4. Enter the amount from Form 8801, line 4, on line 18 of the MTFTCE Form 1116 and go to Step 5 unless you must complete an MTFTCE Worksheet for Line 18. In most cases, you must complete an MTFTCE Worksheet for Line 18 if you completed Part III of Form 8801 and: • Line 53 of Form 8801 is smaller than line 54, and • Line 32 of Form 8801 is greater than zero. But even if you meet the requirements above, you don't need to complete an MTFTCE Worksheet for Line 18 if: • You qualified for the adjustment exception under Qualified Dividends and Capital Gain Tax Worksheet (Individuals), Qualified Dividends Tax Worksheet (Estates and Trusts), or Adjustments to foreign qualified dividends under Schedule D Filers, whichever applies, in the Instructions for Form 1116 when you completed your regular tax Form 1116 (or you would've qualified for that adjustment exception if you had completed a regular tax Form 1116) for 2024; and • Line 32 of Form 8801 isn't more than $232,600 ($116,300 if married filing separately for 2024).
+3
+Instructions for Form 8801 (2025)
+
+
+===== i8801 (2025) page 4 of 5, in reading order =====
+Instructions for MTFTCE Worksheet for Line 18. If you must complete an MTFTCE Worksheet for Line 18 for your MTFTCE Form 1116, you will use the Worksheet for Line 18 in the Instructions for Form 1116 and do the following. 1. Enter the amount from Form 8801, line 4, on line 1 of the worksheet. 2. Skip lines 2 and 3 of the worksheet. 3. Enter the amount from Form 8801, line 51, on line 4 of the worksheet. 4. Multiply line 4 of the worksheet by 0.1071 (instead of 0.3243). Enter the result on line 5 of the worksheet. 5. Enter the amount from Form 8801, line 48, on line 6 of the worksheet. 6. Multiply line 6 of the worksheet by 0.2857 (instead of 0.4595). Enter the result on line 7 of the worksheet. 7. Enter the amount from Form 8801, line 45, on line 8 of the worksheet. 8. Multiply line 8 of the worksheet by 0.4643 (instead of 0.5946). Enter the result on line 9 of the worksheet. 9. Enter the amount from Form 8801, line 38, on line 10 of the worksheet. 10. Complete lines 11 and 12 of the worksheet as instructed on the worksheet. 11. Enter the amount from your MTFTCE Worksheet for Line 18 on your MTFTCE Form 1116, line 18.
+Step 5. Enter the amount from Form 8801, line 11, on the MTFTCE Form 1116, line 20. Complete lines 19 through 24 of the MTFTCE Form 1116.
+Step 6. Complete Part IV of the first MTFTCE Form 1116 only. Enter the amount from that MTFTCE Form 1116, line 35, on Form 8801, line 12.
+Note: Keep all Forms 1116 you used to figure your MTFTCE, but don't attach them to your tax return. If line 14 of the MTFTCE Form 1116 is greater than line 21 of the MTFTCE Form 1116, keep a record of the difference. This amount is carried forward and used to figure your MTFTCE next year.
+Part II—Minimum Tax Credit and Carryforward to 2026
+Line 20
+Enter any qualified electric vehicle credit not allowed for 2024 solely because of the limitation under section 30(b)(3)(B) (as in effect prior to the amendment of section 30 by Public Law 111-5, the American Recovery and Reinvestment Tax Act of 2009).
+Line 21
+If line 21 is zero or less, you don't have a minimum tax credit or a credit carryforward. Don't complete the rest of this form and don't file it.
+Line 22
+Follow the instructions below and refer to your 2025 income tax return to figure the amount to enter on line 22.
+Form 1040, 1040-SR, or 1040-NR. Add the amounts from Form 1040, 1040-SR, or 1040-NR, line 16 and Schedule 2 (Form 1040), line 1z. Subtract from the result the total of any credits from Form 1040, 1040-SR, or 1040-NR, line 19 and Schedule 3 (Form 1040), lines 1 through 6z (not including any credit for prior year minimum tax on line 6b or any credit claimed on Form 8912,
+Credit to Holders of Tax Credit Bonds, on line 6k). Enter the result. If the result is zero or less, enter -0-.
+Form 1041, Schedule G. Add the credits on lines 2a and 2b, plus any write-in credits on line 2e. Subtract the result from the total of lines 1a, 1b, and 1d, plus any Form 8978 amount included on line 1e. Enter the result. If the result is zero or less, enter -0-.
+Part III—Tax Computation Using Maximum Capital Gains Rates
+If your 2024 taxable income was zero or less, enter -0- on Form 8801, line 35. You must also take one of the following actions, whichever applies to you, before completing lines 28, 29, and 30 of Part III. • Complete lines 2 through 4 of the Qualified Dividends and Capital Gain Tax Worksheet in the 2024 Instructions for Form 1040. • Complete lines 2 through 13 of the Schedule D Tax Worksheet in the 2024 Instructions for Schedule D (Form 1040) or the 2024 Instructions for Schedule D (Form 1041), whichever applies. • Complete lines 2 through 4 of the Qualified Dividends Tax Worksheet in the 2024 Instructions for Form 1041. • Complete lines 22 through 26 of the 2024 Schedule D (Form 1041). To determine which worksheet or form above applies to you, see the 2024 Instructions for Form 1040, line 16; Form 1040-NR, line 16; or Form 1041, Schedule G, line 1a.
+Lines 28, 29, and 30
+Follow the instructions below to figure the amounts to enter on lines 28, 29, and 30 if, for 2024: 1. You filed Form 1041 and didn't use the Schedule D Tax Worksheet or Part V of Schedule D (Form 1041) to figure your tax, or 2. You filed Form 2555 and have an AMT capital gain excess (defined later).
+Otherwise, complete lines 28, 29, and 30 following the instructions for those lines on the form.
+Estates and trusts. If (1) above applies, enter the amount from line 4 of the Qualified Dividends Tax Worksheet in the 2024 Instructions for Form 1041 on Form 8801, lines 28 and 30; skip Form 8801, line 29; and enter on Form 8801, lines 35 and 42, the amount from line 5 of that worksheet.
+Form 2555. If (2) above applies, and you filed Form 2555 for 2024 and you have an AMT capital gain excess, you must complete Part III of Form 8801 with certain modifications. To see if you have an AMT capital gain excess, subtract Form 8801, line 10, from line 4 of your 2024 Qualified Dividends and Capital Gain Tax Worksheet or line 10 of your 2024 Schedule D Tax Worksheet, whichever applies. If the result is more than zero, that amount is your AMT capital gain excess. If you have an AMT capital gain excess, figure the amounts to enter on lines 28, 29, and 30 of Form 8801 using the following modifications (only for purposes of Part III of Form 8801). 1. Reduce the amount on line 3 of your 2024 Qualified Dividends and Capital Gain Tax Worksheet or line 9 of your 2024 Schedule D Tax Worksheet (but not below zero) by your AMT capital gain excess. 2. Reduce the amount on line 2 of your 2024 Qualified Dividends and Capital Gain Tax Worksheet or line 6 of your 2024 Schedule D Tax Worksheet (but not below zero) by any of your AMT capital gain excess not used in (1). 3. Reduce the amount on your 2024 Schedule D (Form 1040), line 18 (but not below zero) by your AMT capital gain excess.
+4
+Instructions for Form 8801 (2025)
+
+
+===== i8801 (2025) page 5 of 5, in reading order =====
+4. Include your AMT capital gain excess as a loss on line 16 of your 2024 Unrecaptured Section 1250 Gain Worksheet in the 2024 Instructions for Schedule D (Form 1040).
+Also see the instructions for line 35.
+Line 35
+Form 2555. If you filed Form 2555 for 2024, the amount you enter on line 35 will take into account your regular tax capital gain excess, if any, for 2024. If you filed Form 2555 for 2024 and you didn't complete either the Qualified Dividends and Capital Gain Tax Worksheet or the Schedule D Tax Worksheet for the regular tax, enter the amount from line 3 of the Foreign Earned Income Tax Worksheet in the Instructions for Form 1040 (as figured for the regular tax). For information on regular tax capital gain excess and AMT capital gain excess (if you filed Form 2555), see Line 20 in the 2024 Instructions for Form 6251.
+Line 42
+Follow the instructions below to figure the amount to enter on line 42.
+Form 1040, 1040-SR, or 1040-NR. If you didn't complete the 2024 Qualified Dividends and Capital Gain Tax Worksheet or the 2024 Schedule D Tax Worksheet, enter the amount from your 2024 Form 1040, 1040-SR, or 1040-NR, line 15; if zero or less, enter -0-. If you didn't complete either 2024 worksheet and you filed a 2024 Form 2555, enter the amount from line 3 of the
+Foreign Earned Income Tax Worksheet in the 2024 Instructions for Form 1040.
+Paperwork Reduction Act Notice. We ask for you to obtain the information on this form to carry out the Internal Revenue laws of the United States. You are required to obtain this information.
+You are not required to obtain the information requested on a form that is subject to the Paperwork Reduction Act unless the form displays a valid OMB control number. Books or records relating to a form or its instructions must be retained as long as their contents may become material in the administration of any Internal Revenue law. Generally, tax returns and return information are confidential, as required by Internal Revenue Code section 6103.
+The time needed to complete and file this form will vary depending on individual circumstances. The estimated burden for individual filers is approved under OMB control number 1545-0074, and for estate and trust filers, it is approved under OMB control number 1545-0092. For the estimated averages, see the instructions for your income tax return.
+If you have comments concerning the accuracy of these time estimates or suggestions for making this form simpler, we would be happy to hear from you. See the instructions for the tax return with which this form is filed.
+5
+Instructions for Form 8801 (2025)
+
+
+===== f1040sa (2025; created 2025-11-20) page 1 of 1, as laid out =====
+SCHEDULE A                                                       Itemized Deductions                                                                      OMB No. 1545-0074
+(Form 1040)
+Department of the Treasury
+                                                             Attach to Form 1040 or 1040-SR.
+                                          Go to www.irs.gov/ScheduleA for instructions and the latest information.                                         2025
+                                                                                                                                                          Attachment
+Internal Revenue Service       Caution: If you are claiming a net qualified disaster loss on Form 4684, see the instructions for line 16.                 Sequence No. 07
+Name(s) shown on Form 1040 or 1040-SR                                                                                                              Your social security number
+
+
+Medical                     Caution: Do not include expenses reimbursed or paid by others.
+and                      1  Medical and dental expenses (see instructions) . . . . .                                   1
+Dental                   2  Enter amount from Form 1040 or 1040-SR,
+Expenses                    line 11b . . . . . . . . . . .                   2
+                         3  Multiply line 2 by 7.5% (0.075) . . . . . . . . . . .                                      3
+                         4  Subtract line 3 from line 1. If line 3 is more than line 1, enter -0- .                    . .   .     .   .   .   .      4
+Taxes You                5  State and local taxes (SALT).
+Paid                      a State and local income taxes or general sales taxes. You may
+                            include either income taxes or general sales taxes on line 5a,
+                            but not both. If you elect to include general sales taxes instead
+                            of income taxes, check this box         . . . . . . . . .                                  5a
+                          b State and local real estate taxes (see instructions)      . . . .                          5b
+                          c State and local personal property taxes . . . . . . . .                                    5c
+                          d Add lines 5a through 5c . . . . . . . . . . . . .                                          5d
+                          e   Enter the smaller of line 5d or $40,000 ($20,000 if married filing
+                              separately). If Form 1040 or 1040-SR, line 11b is more than $500,000
+                              ($250,000 if married filing separately), or if you completed Form 2555,
+                              Form 4563, or excluded income from Puerto Rico, see instructions .                       5e
+                         6    Other taxes. List type and amount:
+
+                                                                                                                       6
+                         7     Add lines 5e and 6        .   .   .   .   .   .   .   .   .   .   .    .   .   .   .    . .   .     .   .   .   .      7
+Interest                 8  Home mortgage interest and points. If you didn’t use all of your
+You Paid                    home mortgage loan(s) to buy, build, or improve your home, see
+Caution: Your               instructions and check this box . . . . . . . . . .
+mortgage interest
+deduction may be          a Home mortgage interest and points reported to you on Form
+limited. See                1098. See instructions if limited . . . . . . . . . . .                                    8a
+instructions.
+                          b Home mortgage interest not reported to you on Form 1098. See
+                            instructions if limited. If paid to the person from whom you
+                            bought the home, see instructions and show that person’s
+                            name, identifying no., and address . . . . . . . . . .                                     8b
+
+
+
+                          c Points not reported to you on Form 1098. See instructions for
+                            special rules . . . . . . . . . . . . . . . . .                     8c
+                          d Reserved for future use . . . . . . . . . . . . .                   8d
+                          e Add lines 8a through 8c . . . . . . . . . . . . .                   8e
+                         9  Investment interest. Attach Form 4952 if required. See instructions  9
+                        10  Add lines 8e and 9 . . . . . . . . . . . . . . . . . .                                           .     .   .   .   .     10
+Gifts to                11    Gifts by cash or check. If you made any gift of $250 or more,
+Charity                       see instructions . . . . . . . . . . . . . . . .               11
+Caution: If you         12    Other than by cash or check. If you made any gift of $250 or
+made a gift and
+got a benefit for it,         more, see instructions. You must attach Form 8283 if over $500 12
+see instructions.       13    Carryover from prior year . . . . . . . . . . . . .            13
+                        14    Add lines 11 through 13 . . . . . . . . . . . . . . . .                                        .     .   .   .   .     14
+Casualty                15    Casualty and theft loss(es) from a federally declared disaster (other than net qualified
+and Theft                     disaster losses). Attach Form 4684 and enter the amount from line 18 of that form. See
+Losses                        instructions . . . . . . . . . . . . . . . . . . . . . . . . .                                                         15
+Other                   16    Other—from list in instructions. List type and amount:
+Itemized
+Deductions                                                                                                                                           16
+Total                   17    Add the amounts in the far right column for lines 4 through 16. Also, enter this amount
+Itemized                      on Form 1040 or 1040-SR, line 12e . . . . . . . . . . . . . . . . .                                                    17
+Deductions              18    If you elect to itemize deductions even though they are less than your standard
+                              deduction, check this box    . . . . . . . . . . . . . . . . . . .
+For Paperwork Reduction Act Notice, see the Instructions for Form 1040.                              Cat. No. 17145C             Schedule A (Form 1040) 2025 Created 11/20/25
+
+
+===== f8859 (2025; created 2025-08-07) page 1 of 1, as laid out =====
+       8859                           Carryforward of the District of Columbia                                                            OMB No. 1545-0074
+
+                                            First-Time Homebuyer Credit                                                                    2025
+Form
+
+Department of the Treasury                       Attach to Form 1040, 1040-SR, or 1040-NR.                                                Attachment
+Internal Revenue Service                   Go to www.irs.gov/Form8859 for the latest information.                                         Sequence No. 106
+Name(s) shown on return                                                                                                        Your social security number
+
+
+
+  1     Credit carryforward from 2024. Enter the amount from line 4 of your 2024 Form 8859 . . . . . .                                1
+  2     Limitation based on tax liability. Enter the amount from the Tax Liability Limit Worksheet in the
+        instructions below . . . . . . . . . . . . . . . . . . . . . . . . . . . .                                                    2
+  3     Current year credit. Enter the smaller of line 1 or line 2 here. Include this amount on Schedule 3
+        (Form 1040), line 6h. See your tax return instructions . . . . . . . . . . . . . . . .                                        3
+  4     Credit carryforward to 2026. Subtract line 3 from line 1 .      .    .   .   .    .   .   .   .    .   .   .   .   .   .      4
+
+General Instructions                                                        2. Enter the total of the following
+                                                                               credit(s)/adjustment(s) if you are
+Purpose of Form                                                                taking the credit(s)/adjustment(s) on
+                                                                               your 2025 income tax return.
+Use Form 8859 to claim a carryforward of the District of                       • Amount on Schedule 3 (Form 1040),
+Columbia first-time homebuyer credit from 2024.                                line 6l.
+Caution: You may claim only a carryforward of any unused                       • Foreign tax credit, Schedule 3 (Form
+credit (which is shown on your prior year Form 8859, line 4).                  1040), line 1.
+The original credit amount was the smaller of:                                 • Credit for child and dependent care
+                                                                               expenses, Schedule 3 (Form 1040), line
+• $5,000 ($2,500 if married filing separately), or                             2.
+• The purchase price of the home.                                              • Credit for the elderly or the disabled,
+The credit was phased out when your modified adjusted gross                    Schedule 3 (Form 1040), line 6d.
+income (AGI) was greater than $70,000 ($110,000 if married                     • Nonrefundable education credits,
+filing jointly). No credit was allowed if your modified AGI was                Schedule 3 (Form 1040), line 3.
+greater than or equal to $90,000 ($130,000 if married filing                   • Retirement savings contributions
+jointly).                                                                      credit, Schedule 3 (Form 1040), line 4.
+                                                                               • Energy efficient home improvement
+Specific Instructions                                                          credit, Schedule 3 (Form 1040), line 5b.
+                                                                               • Credit for previously owned clean
+Line 2                                                                         vehicles, Schedule 3 (Form 1040), line
+Complete the following worksheet to determine the amount to                    6m.
+enter on line 2 of Form 8859.                                                  • Clean vehicle credit, Schedule 3
+                                                                               (Form 1040), line 6f.
+Tax Liability Limit Worksheet—Line 2                                           • Child tax credit or credit for other
+                                                                               dependents, Form 1040, 1040-SR, or
+1. Enter the tax liability before the                                          1040-NR, line 19.*
+   application of credits from your 2025                                       • Mortgage interest credit, Schedule 3
+   income tax return (Form 1040,                                               (Form 1040), line 6g.
+   1040-SR, or 1040-NR, line 18) . . . 1.                                      • Adoption credit, Schedule 3 (Form
+                                                                               1040), line 6c.
+                                                                               Note: Enter the total of the preceding
+                                                                               credit(s)/adjustment(s) only if allowed
+                                                                               and taken on your 2025 income tax
+                                                                               return. Not all credits/adjustments are
+                                                                               available for all years nor for all filers.
+                                                                               See the instructions for your 2025
+                                                                               income tax return . . . . . . . 2.
+                                                                            3. Subtract line 2 from line 1. Enter this
+                                                                               amount on Form 8859, line 2. If zero or
+                                                                               less, enter -0- here and on Form 8859,
+                                                                               lines 2 and 3    . . . . . . . . 3.
+
+                                                                            Line 4
+                                                                            You can carry forward any unused credit shown on line 4 until
+                                                                            you have used all of it. You cannot carry the unused credit back
+                                                                            to prior years.
+
+* Include the amount from line 14 of Credit Limit Worksheet B in the Instructions for Schedule 8812 (Form 1040) instead of the amount
+from Form 1040, 1040-SR, or 1040-NR, line 19, if the Instructions for Schedule 8812 (Form 1040) direct you to complete Credit Limit
+Worksheet B.
+For Paperwork Reduction Act Notice, see your tax return instructions.                    Cat. No. 24779G                       Form 8859 (2025) Created 8/7/25
+

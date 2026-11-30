@@ -1,0 +1,10 @@
+verdict: "UNCLEAR"
+findings:
+  - kind: "UNCLEAR"
+    pattern: "1"
+    who: "A married-filing-separately filer whose spouse had no 2025 income, filed no 2025 return, and was born before January 2, 1961 or blind, but who itemized deductions on a separate 2024 return."
+    why_no: "The gate/helper says only 'spouse itemizing' without a year; the filer reads it as asking about the last return they know about and answers that the spouse itemized, so the computed condition is false and the gated question is skipped."
+    line: "sa.mfs_spouse_extra"
+    irs_text: "i1040gi p. 33, Line 12d: 'you can check the appropriate box(es) on line 12d if your spouse had no income, isn't filing a return, and can't be claimed as a dependent'; p. 34, Exception 2 applies when 'your spouse itemizes deductions on their return'."
+    severity: "medium"
+    fix: "Add 'for 2025' to the gate/helper and ask whether the spouse filed a 2025 separate return with Schedule A itemized deductions; only a 2025 itemizing return should make the gate false."

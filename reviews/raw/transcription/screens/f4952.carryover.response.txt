@@ -1,0 +1,12 @@
+```yaml
+verdict: "NARROW"
+findings:
+  - kind: "NARROW"
+    situation: "A filer has no carryover but does have other deductible investment expenses, such as depreciation or depletion on investment assets or K-1 investment expenses, so they answer NO and line 5 is computed as zero."
+    irs_text: "f4952 p. 4, Line 5: \"Investment expenses are your allowed deductions, other than interest expense, directly connected with the production of investment income. For example, depreciation or depletion allowed on assets that produce investment income is an investment expense. Include investment expenses incurred directly by you or reported to you on Schedule K-1...\""
+    why: "Line 5 and the filing-exception test in the `required` helper depend on these expenses, but the question asks only about a prior-year carryover. A filer with investment expenses and no carryover truthfully answers NO, and the tool treats line 5 as zero, which overstates net investment income and can wrongly apply the filing exception (p. 3: \"You don't have any other deductible investment expenses\")."
+  - kind: "UNCLEAR"
+    situation: "A filer had disallowed investment interest in an earlier year that was fully used by 2024, so their 2024 Form 4952 line 7 is zero, but they may still answer YES because they once had a carryover."
+    irs_text: "f4952 p. 1, line 2: \"Disallowed investment interest expense from 2024 Form 4952, line 7\"; p. 3: \"You don't have any carryover of disallowed investment interest expense from 2024.\""
+    why: "\"Any prior-year disallowed investment interest carryover\" does not tie the answer to the amount on 2024 Form 4952 line 7. A filer could read it as any past carryover, even one already used up, and the tool would refuse a case it computes correctly."
+```

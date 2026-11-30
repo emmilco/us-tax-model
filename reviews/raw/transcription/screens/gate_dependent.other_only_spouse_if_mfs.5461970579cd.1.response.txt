@@ -1,0 +1,16 @@
+```yaml
+verdict: "NARROW"
+findings:
+  - kind: "NARROW"
+    situation: "On a separate return, the child is a qualifying child of both the filer's spouse and a third person, such as a grandparent who lived with them, so the spouse is not the only other person and the computed condition is false, yet the spouse may still claim the child."
+    irs_text: "p501 p. 15: \"If the parents don't file a joint return together but both parents claim the child as a qualifying child, the IRS will treat the child as the qualifying child of the parent with whom the child lived for the longer period of time during the year.\""
+    why: "The parent-versus-parent tiebreaker turns on whether the spouse claims the child, whether or not someone else could also claim the child. Requiring the spouse to be the only other person drops the spouse's claim in exactly the case where it can still defeat the filer's claim."
+  - kind: "NARROW"
+    situation: "A married filer who lived apart from the spouse for the last 6 months files as head of household rather than married filing separately, and the spouse, the child's other parent, also claims the child."
+    irs_text: "p501 p. 15: \"If the parents don't file a joint return together but both parents claim the child as a qualifying child...\"; i1040gi p. 17: \"(other than your spouse if filing jointly)\""
+    why: "The cited text excludes the spouse only on a joint return, so the spouse's claim matters on any non-joint return. The gate tests for married filing separately status and is false for a married filer on a head of household return, so the spouse's competing claim is treated as zero."
+  - kind: "UNCLEAR"
+    situation: "The tool decides who else the child 'could be the qualifying child of' from earlier answers, which requires applying the relationship, age, residency, support and joint return tests to every other person."
+    irs_text: "i1040gi p. 17: \"If the child meets the conditions to be a qualifying child of any other person (other than your spouse if filing jointly) for 2025, see Qualifying child of more than one person, later.\""
+    why: "A filer may not know whether another relative in the household also meets all five tests. Earlier answers could then miss a third person, or wrongly include one, which decides whether the 'only other person' condition holds."
+```

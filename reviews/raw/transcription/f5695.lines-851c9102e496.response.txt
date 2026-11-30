@@ -1,0 +1,30 @@
+```yaml
+lines:
+  - id: f5695.h_zero
+    printed: "(helper)"
+    label: "Zero (no qualified battery storage technology costs may be entered on line 5b)"
+    type: NonNegDollars
+    expr: {op: param, ref: sales.zero}
+    note: "The parameter catalog has no Form 5695 zero-valued money parameter. This reuses the declared zero-valued NonNegDollars parameter sales.zero only as the constant 0."
+  - id: f5695.line5b
+    printed: "5b"
+    label: "If you checked the “Yes” box, enter the qualified battery technology costs"
+    type: NonNegDollars
+    expr:
+      op: choose
+      alternatives:
+        - guard: {op: test, eq: [f5695.line5a, {const: true}]}
+          then: f5695.battery_cost
+        - guard: {op: test, eq: [f5695.line5a, {const: false}]}
+          then: f5695.h_zero
+    refuses: [f5695.business_use, f5695.construction_later]
+    shown_when: f5695.line5a
+    note: "The instructions say: if you check “No” on 5a, you can't include any battery storage technology costs on line 5b. That case is carried as zero so that line 6a can still add it; the line is shown only when 5a is “Yes”. The Costs rules (allocation when nonbusiness use is less than 80%, and timing for construction or reconstruction) apply to every Part I cost. Those cases are refused through the screening inputs rather than computed."
+  - id: f5695.line6a
+    printed: "6a"
+    label: "Add lines 1 through 5b"
+    type: NonNegDollars
+    expr: {op: sum, of: [f5695.line1, f5695.line2, f5695.line3, f5695.line4, f5695.line5b]}
+    refuses: [f5695.business_use, f5695.construction_later]
+    note: "Line 5a is a Yes/No box, not an amount. “Lines 1 through 5b” is therefore read as the amounts on lines 1, 2, 3, 4 and 5b."
+```

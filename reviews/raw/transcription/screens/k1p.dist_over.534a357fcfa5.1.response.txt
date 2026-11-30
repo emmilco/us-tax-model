@@ -1,0 +1,16 @@
+```yaml
+verdict: "UNCLEAR"
+findings:
+  - kind: "UNCLEAR"
+    situation: "A partner who received several distributions during 2025, or whose 2025 share of income would raise basis, cannot tell whether to compare the total for the year against a single basis figure, or which basis to use."
+    irs_text: "i1065sk1 p. 25, Box 19: \"exceed the adjusted basis of your partnership interest immediately before the distribution\"; p. 3: \"There may be some transactions or certain distributions that require you to determine the adjusted basis of your partnership interest at the point in time of the transaction or distribution rather than in the order and amounts specified in these instructions.\""
+    why: "The question adds up all money taken out \"in 2025\" but measures it against basis \"just before you took it out\", which only fits a single moment. The help text counts \"your share of its income\" and \"money taken out earlier\" without saying whether this year's income counts. Filers could reasonably answer either way."
+  - kind: "WIDE"
+    situation: "A partner received marketable securities whose full market value is above basis, but whose value after the section 731(c)(3)(B) reduction, as reported in box 19 code A, is not above basis."
+    irs_text: "i1065sk1 p. 25, Box 19 Code A: \"report its marketable securities at their FMVs on the date of distribution reduced (but not below zero) by the reduction amount in section 731(c)(3)(B)\"; Gain: \"To the extent the cash and the FMV of the securities (reduced by the reduction amount) received exceed the adjusted basis\""
+    why: "The question asks about \"money or marketable securities you took out\" and never mentions the reduction. A filer could value the securities at full market value, answer YES and be refused, even though no gain arises and the tool computes the K-1 correctly."
+  - kind: "WIDE"
+    situation: "A partner who bought the interest from another partner, rather than contributing to the partnership, uses the help text's basis definition and leaves out the purchase price."
+    irs_text: "i1065sk1 p. 3, Line 2: \"Enter the purchase price of any partnership interests acquired during the year plus the amount of money or cash equivalents contributed\""
+    why: "The help says basis is \"what you put in\", which a buyer of an interest may read as excluding the price paid. That understates basis and can produce a YES, and a refusal, when the distribution does not actually exceed basis."
+```

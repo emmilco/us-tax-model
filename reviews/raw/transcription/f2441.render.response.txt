@@ -1,0 +1,114 @@
+```yaml
+lines:
+  - key: "A"
+    status: MATCH
+    reason: "The box is checked only on a married-filing-separately return where the filer lived apart from the spouse for the last 6 months, the filer's home was a qualifying person's main home for more than half of 2025, and the filer paid more than half the cost of keeping it up. These are the three tests under Married Persons Filing Separately."
+  - key: "1 (box)"
+    status: MATCH
+    reason: "The box is checked when there are more than three care providers, as the form says: 'If you have more than three care providers, see the instructions and check this box.'"
+  - key: "2 (box)"
+    status: MATCH
+    reason: "The box is checked when there are more than three qualifying persons, as line 2 says: 'If you have more than three qualifying persons, see the instructions and check this box.' The threshold parameter is named oddly but its value is 3."
+  - key: "3"
+    status: MATCH
+    reason: "Without Part III, the line is the column (d) total capped at $3,000 for one qualifying person or $6,000 for two or more. With Part III it is line 31. Both follow the line 3 text."
+  - key: "4"
+    status: MISMATCH
+    reason: "The instructions start earned income from 'The amount shown on Form 1040, 1040-SR, or 1040-NR, line 1z'. The restatement adds W-2 box 1, lines 1b/1c/1d/1g, a narrow line 1h and line 1e, but omits line 1f (employer-provided adoption benefits). It also omits the other line 1h items (excess elective deferrals and corrective distributions), and no refusal covers either omission."
+  - key: "5"
+    status: MISMATCH
+    reason: "The branch logic is right: the spouse's earned income if filing jointly, otherwise line 4. But the spouse's amount uses the same per-person earned income as line 4, which leaves out Form 1040 line 1f and part of line 1h, although the instructions start from 'line 1z'."
+  - key: "6"
+    status: MATCH
+    reason: "The smallest of lines 3, 4 and 5, floored at zero: 'Enter the smallest of line 3, 4, or 5. If zero or less, enter -0-.'"
+  - key: "7"
+    status: MATCH
+    reason: "Takes Form 1040 line 11a, as the line says."
+  - key: "8"
+    status: MATCH
+    reason: "Looks up the decimal amount for the line 7 band in the line 8 table."
+  - key: "9a"
+    status: MATCH
+    reason: "Multiplies line 6 by line 8, as the line says."
+  - key: "9b"
+    status: MATCH
+    reason: "Enters zero, and refuses when 2024 expenses were paid in 2025, which is the case that would need Worksheet A ('Otherwise, enter -0- on line 9b')."
+  - key: "9c"
+    status: MATCH
+    reason: "Adds lines 9a and 9b, as the line says."
+  - key: "CLW 1"
+    status: MATCH
+    reason: "Takes Form 1040 line 18, as Credit Limit Worksheet line 1 says."
+  - key: "CLW 2"
+    status: MISMATCH
+    reason: "The worksheet says 'Enter the amount from Schedule 3 (Form 1040), line 1 (foreign tax credit) and line 6l (Form 8978, line 14)'. The restatement takes Schedule 3 line 1 only and drops line 6l, with no refusal."
+  - key: "CLW 3"
+    status: MATCH
+    reason: "Subtracts worksheet line 2 from line 1, floored at zero, as worksheet line 3 says."
+  - key: "10"
+    status: MATCH
+    reason: "Enters the Credit Limit Worksheet line 3 amount, as line 10 says."
+  - key: "11"
+    status: MATCH
+    reason: "The smaller of line 9c or line 10, or zero when the filer is married filing separately and not considered unmarried. The instructions say such a filer 'can't generally take the credit'."
+  - key: "12"
+    status: MATCH
+    reason: "Sums W-2 box 10 benefits less the part also reported as wages in box 1, as the line 12 instructions direct. Line 22 is zero in this tool, so no sole-proprietor or partnership benefits enter."
+  - key: "13"
+    status: MATCH
+    reason: "The input asks for the amount carried forward from 2024 and used in 2025 during the grace period, matching the line 13 instructions."
+  - key: "14"
+    status: MATCH
+    reason: "The input asks for amounts forfeited or permitted to be carried forward that are included on line 12, matching the line 14 instructions, and refuses when line 14 is more than line 12."
+  - key: "15"
+    status: MATCH
+    reason: "Lines 12 plus 13 minus 14: 'Add the amounts on lines 12 and 13 and subtract from that total the amount on line 14.'"
+  - key: "16"
+    status: MATCH
+    reason: "Adds expenses incurred and paid in 2025 to other 2025-incurred expenses regardless of when paid, which gives 'all qualified expenses incurred in 2025... It doesn't matter when the expenses were paid.' Employer-furnished care is refused at line 17."
+  - key: "17"
+    status: MATCH
+    reason: "The smaller of line 15 or line 16, as the line says."
+  - key: "18"
+    status: MISMATCH
+    reason: "Earned income for lines 18 and 19 is figured 'in the same way as... lines 4 and 5' less the line 12 benefits. The restatement carries the same omission as line 4: it leaves out Form 1040 line 1f and the other line 1h items that the line 1z starting point includes."
+  - key: "19"
+    status: MISMATCH
+    reason: "The branches follow the line 19 instructions: the spouse's earned income if filing jointly; for married filing separately not considered unmarried, the spouse's earned income; otherwise line 18. But the joint-return spouse amount uses the per-person earned income that omits Form 1040 line 1f and part of line 1h."
+  - key: "20"
+    status: MATCH
+    reason: "The smallest of lines 17, 18 and 19, floored at zero, as the line says."
+  - key: "21"
+    status: MATCH
+    reason: "The smaller of $5,000 ($2,500 if married filing separately and the spouse's earned income is required on line 19) or the plan maximum, as the form says. Plans with different maximums are refused."
+  - key: "22"
+    status: MATCH
+    reason: "Zero is correct because line 12 holds only W-2 benefits in this tool, so no line 12 or 13 amount comes from the filer's own sole proprietorship or partnership."
+  - key: "23"
+    status: MATCH
+    reason: "Subtracts line 22 from line 15, as the line says."
+  - key: "24"
+    status: MATCH
+    reason: "The smallest of lines 20, 21 and 22, as the line says."
+  - key: "25"
+    status: MATCH
+    reason: "Subtracts line 24 from the smaller of line 20 or line 21, floored at zero. Line 24 is zero whenever line 22 is zero, so this equals the 'No' branch result."
+  - key: "26"
+    status: MATCH
+    reason: "Subtracts line 25 from line 23, floored at zero, as the line says."
+  - key: "27"
+    status: MATCH
+    reason: "Enters $3,000, or $6,000 if two or more qualifying persons, as the line says."
+  - key: "28"
+    status: MATCH
+    reason: "Adds lines 24 and 25, as the line says."
+  - key: "29"
+    status: MATCH
+    reason: "Subtracts line 28 from line 27, floored at zero. The line 9b exception is refused elsewhere."
+  - key: "30"
+    status: MATCH
+    reason: "The column (d) total less the line 28 benefits, floored at zero. This matches 'Don't include in column (d) any benefits shown on line 28' because paid expenses include those paid with benefits. Employer-furnished care is refused."
+  - key: "31"
+    status: MATCH
+    reason: "The smaller of line 29 or line 30, as the line says."
+```

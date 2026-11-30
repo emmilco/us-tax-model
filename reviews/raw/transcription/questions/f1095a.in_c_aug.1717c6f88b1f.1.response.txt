@@ -1,0 +1,9 @@
+```yaml
+verdict: "WIDE"
+findings:
+  - kind: "WIDE"
+    situation: "A filer who is not married filing separately shares a Marketplace policy with another taxpayer, for example after a divorce or because a former dependent files their own return, and so must allocate the policy under Part IV; the full August column C from that 1095-A then flows into line 19(f)."
+    source_text: "i8962 p. 17, Column (f): \"If you completed Part IV for any Form 1095-A, include only the amounts of the monthly APTC allocated to you, if any, using the allocation percentage you entered on Form 8962, lines 30 through 33, column (g)\""
+    why: "The question asks for the raw 'August 2025, column C' from the 1095-A, and line 19(f) adds it unchanged, so the other taxpayer's allocated share is counted on this return. The help's refusals name only married filing separately and an unspecified 'unsupported items', so a filer who is not MFS and must allocate is not clearly refused."
+    bound: ""
+```

@@ -1,0 +1,117 @@
+```yaml
+lines:
+  - key: "1a(d)"
+    status: MATCH
+    reason: "Sums proceeds of short-term sales in box A or G routed to the aggregate line. The bad_aggregate refusal keeps out sales that do not meet the Exception 1 conditions (basis reported, no adjustments, no collectibles, no Ordinary or QOF box), so this matches line 1a."
+  - key: "1a(e)"
+    status: MATCH
+    reason: "Sums column (e) over the same aggregate box A/G sales. For covered sales column (e) is the reported basis, which is the basis line 1a totals."
+  - key: "1a(g)"
+    status: MATCH
+    reason: "Aggregate-route sales must have code 'none', so each sale's column (g) is $0 and the sum is $0. That fits line 1a, which is only for transactions 'for which you have no adjustments'."
+  - key: "1a(h)"
+    status: MATCH
+    reason: "Sums each sale's proceeds less basis plus a zero adjustment. This matches 'Subtract the cost or other basis in column (e) from the proceeds (sales price) in column (d)'."
+  - key: "1b(d)"
+    status: MATCH
+    reason: "Sums proceeds of box A/G sales reported on Form 8949, matching 'Totals for all transactions reported on Form(s) 8949 with Box A or Box G checked'."
+  - key: "1b(e)"
+    status: MATCH
+    reason: "Sums column (e) for box A/G Form 8949 sales. Column (e) uses the reported basis for covered sales, as the Form 8949 instructions direct."
+  - key: "1b(g)"
+    status: MATCH
+    reason: "Sums column (g) (the code B and W adjustments) for box A/G Form 8949 sales. Other codes are refused."
+  - key: "1b(h)"
+    status: MATCH
+    reason: "Sums (d) − (e) + (g) per sale, matching 'subtract ... column (e) from ... column (d). Then combine the result with any adjustments in column (g)'."
+  - key: "2(d)"
+    status: MATCH
+    reason: "Sums proceeds of box B/H sales listed on Form 8949. Aggregate-route box B/H sales are refused because they are not covered."
+  - key: "2(e)"
+    status: MATCH
+    reason: "Sums column (e) for box B/H sales. Non-covered sales use the correct basis, per the Form 8949 instructions."
+  - key: "2(g)"
+    status: MATCH
+    reason: "Sums column (g) for box B/H sales. Code B gives $0 for non-covered sales, and W is the wash-sale amount."
+  - key: "2(h)"
+    status: MATCH
+    reason: "Sums (d) − (e) + (g) for box B/H sales, as line 2 column (h) directs."
+  - key: "3(d)"
+    status: MATCH
+    reason: "Sums proceeds of box C/I sales listed on Form 8949, matching 'Box C or Box I checked'."
+  - key: "3(e)"
+    status: MATCH
+    reason: "Sums column (e) (the correct basis) for box C/I sales."
+  - key: "3(g)"
+    status: MATCH
+    reason: "Sums column (g) for box C/I sales. Code B on these sales is refused."
+  - key: "3(h)"
+    status: MATCH
+    reason: "Sums (d) − (e) + (g) for box C/I sales."
+  - key: "8a(d)"
+    status: MATCH
+    reason: "Sums proceeds of long-term box D/J sales routed to the aggregate line. The eligibility refusal enforces the line 8a conditions."
+  - key: "8a(e)"
+    status: MATCH
+    reason: "Sums the reported basis for the aggregate D/J sales."
+  - key: "8a(g)"
+    status: MATCH
+    reason: "Aggregate sales must have no adjustment code, so the sum is $0. That is consistent with 'no adjustments'."
+  - key: "8a(h)"
+    status: MATCH
+    reason: "Sums (d) − (e) with a zero adjustment, as the line 8a instructions direct."
+  - key: "8b(d)"
+    status: MATCH
+    reason: "Sums proceeds of box D/J Form 8949 sales, matching 'Box D or Box J checked'."
+  - key: "8b(e)"
+    status: MATCH
+    reason: "Sums column (e) (the reported basis) for box D/J Form 8949 sales."
+  - key: "8b(g)"
+    status: MATCH
+    reason: "Sums the column (g) B and W adjustments for box D/J sales."
+  - key: "8b(h)"
+    status: MATCH
+    reason: "Sums (d) − (e) + (g) for box D/J sales."
+  - key: "9(d)"
+    status: MATCH
+    reason: "Sums proceeds of box E/K sales listed on Form 8949, matching 'Box E or Box K checked'."
+  - key: "9(e)"
+    status: MATCH
+    reason: "Sums column (e) (the correct basis) for box E/K sales."
+  - key: "9(g)"
+    status: MATCH
+    reason: "Sums column (g) for box E/K sales."
+  - key: "9(h)"
+    status: MATCH
+    reason: "Sums (d) − (e) + (g) for box E/K sales."
+  - key: "10(d)"
+    status: MATCH
+    reason: "Sums proceeds of box F/L sales listed on Form 8949, matching 'Box F or Box L checked'."
+  - key: "10(e)"
+    status: MATCH
+    reason: "Sums column (e) (the correct basis) for box F/L sales."
+  - key: "10(g)"
+    status: MATCH
+    reason: "Sums column (g) for box F/L sales. Code B on these sales is refused."
+  - key: "10(h)"
+    status: MATCH
+    reason: "Sums (d) − (e) + (g) for box F/L sales."
+  - key: "4"
+    status: MATCH
+    reason: "Line 4 is 'Short-term gain from Form 6252 and short-term gain or (loss) from Forms 4684, 6781, and 8824'. The other_forms refusal covers installment sales, casualty/theft, section 1256/straddles and like-kind exchanges, so $0 is right in the supported cases."
+  - key: "5"
+    status: MISMATCH
+    reason: "Line 5 is 'Net short-term gain or (loss) from partnerships, S corporations, estates, and trusts from Schedule(s) K-1'. The program enters $0, but the other_forms gate never asks about Schedule K-1 income, so a filer with K-1 capital gains gets a wrong $0 instead of a refusal."
+  - key: "11"
+    status: MATCH
+    reason: "Line 11 covers 'Gain from Form 4797, Part I; long-term gain from Forms 2439 and 6252; and long-term gain or (loss) from Forms 4684, 6781, and 8824'. The other_forms refusal screens every one of those sources, so $0 is right in the supported cases."
+  - key: "12"
+    status: MISMATCH
+    reason: "Line 12 is 'Net long-term gain or (loss) from partnerships, S corporations, estates, and trusts from Schedule(s) K-1'. No gate screens for K-1 income, so the program would enter $0 where a K-1 amount belongs."
+  - key: "7"
+    status: MATCH
+    reason: "Adds lines 1a through 6 in column (h), with line 6 held as a negative loss. This matches 'Combine lines 1a through 6 in column (h)'."
+  - key: "15"
+    status: MATCH
+    reason: "Adds lines 8a through 14 in column (h), with line 14 held as a negative loss. This matches 'Combine lines 8a through 14 in column (h)'."
+```

@@ -1,0 +1,239 @@
+```yaml
+lines:
+  - id: s1.h_zero
+    printed: "(helper)"
+    label: "Zero (used where a line is blank because the item does not apply)"
+    type: NonNegDollars
+    expr: {op: param, ref: ss.zero}
+    note: "The year-parameter list has no Schedule 1 zero, so this reads the zero-valued money parameter ss.zero."
+
+  - id: s1.line3
+    printed: "3"
+    label: "Business income or (loss). Attach Schedule C"
+    type: Dollars
+    expr: {op: sum_over, collection: person, field: person.sc_total}
+    note: "Per i1040sc, line 31, each Schedule C net profit or loss is included on Schedule 1, line 3. Every person's Schedule C total (person.sc_total) is summed here."
+
+  - id: s1.line8k
+    printed: "8k"
+    label: "Stock options"
+    type: NonNegDollars
+    expr:
+      op: choose
+      alternatives:
+        - guard: {op: test, eq: [s1.stock_options, {const: true}]}
+          then: s1.options_amount
+        - guard: {op: test, eq: [s1.stock_options, {const: false}]}
+          then: s1.h_zero
+
+  - id: s1.line8u
+    printed: "8u"
+    label: "Wages earned while incarcerated"
+    type: NonNegDollars
+    expr:
+      op: choose
+      alternatives:
+        - guard: {op: test, eq: [s1.inmate_wages, {const: true}]}
+          then: s1.inmate_amount
+        - guard: {op: test, eq: [s1.inmate_wages, {const: false}]}
+          then: s1.h_zero
+
+  - id: s1.h_ltc_total
+    printed: "(helper)"
+    label: "Total of Form 8853, line 26, from each Section C"
+    type: NonNegDollars
+    expr: {op: sum_over, collection: f8853c, field: f8853c.line26}
+
+  - id: s1.line8e
+    printed: "8e"
+    label: "Income from Form 8853"
+    type: NonNegDollars
+    expr:
+      op: choose
+      alternatives:
+        - guard: {op: test, eq: [s1.ltc_payout, {const: true}]}
+          then: s1.h_ltc_total
+        - guard: {op: test, eq: [s1.ltc_payout, {const: false}]}
+          then: s1.h_zero
+    refuses: [scope.archer_msa]
+    note: "The instructions say to enter the total of Form 8853, lines 8, 12 and 26. Only Section C (line 26) is computed. Lines 8 and 12 come from Archer MSA and Medicare Advantage MSA distributions, so a return with those is refused through scope.archer_msa."
+
+  - id: s1.line8v
+    printed: "8v"
+    label: "Digital assets received as ordinary income not reported elsewhere"
+    type: NonNegDollars
+    expr:
+      op: choose
+      alternatives:
+        - guard: {op: test, eq: [s1.digital_income, {const: true}]}
+          then: s1.digital_amount
+        - guard: {op: test, eq: [s1.digital_income, {const: false}]}
+          then: s1.h_zero
+
+  - id: s1.h_other_items
+    printed: "(helper)"
+    label: "Total of the line 8z items listed"
+    type: NonNegDollars
+    expr: {op: sum_over, collection: oi8z, field: oi8z.taxable}
+
+  - id: s1.line8z
+    printed: "8z"
+    label: "Other income. List type and amount"
+    type: NonNegDollars
+    expr: {op: sum, of: [s1.h_other_items, rec.to_line8z]}
+    note: "Pub. 525, Worksheet 2, sends the recoveries on its lines 1b and 2 (or its line C) to line 8z. Those recoveries come from the recoveries worksheet (rec.to_line8z) and are added to the listed items. This reading assumes the listed items do not repeat those recoveries."
+
+  - id: s1.nol_amount_if_nol
+    printed: "(helper)"
+    label: "Net operating loss carried into 2025 (zero if none)"
+    type: NonNegDollars
+    expr:
+      op: choose
+      alternatives:
+        - guard: {op: test, eq: [scope.nol, {const: true}]}
+          then: s1.nol_amount
+        - guard: {op: test, eq: [scope.nol, {const: false}]}
+          then: s1.h_zero
+    note: "Read as the NOL carryforward amount, counted only when the filer says an NOL deduction is carried into 2025."
+
+  - id: s1.h_has_nol
+    printed: "(helper)"
+    label: "An NOL is carried into 2025"
+    type: Bool
+    expr: {op: test, gt: [s1.nol_amount_if_nol, {const: 0}]}
+
+  - id: s1.h_nol_pre2018_gate
+    printed: "(helper)"
+    label: "NOL arose in a tax year beginning before 2018"
+    type: Bool
+    expr:
+      op: test
+      all:
+        - {op: test, eq: [s1.h_has_nol, {const: true}]}
+        - {op: test, eq: [s1.nol_pre2018, {const: true}]}
+
+  - id: s1.h_nol_ebl_gate
+    printed: "(helper)"
+    label: "NOL includes an excess business loss carried forward"
+    type: Bool
+    expr:
+      op: test
+      all:
+        - {op: test, eq: [s1.h_has_nol, {const: true}]}
+        - {op: test, eq: [s1.nol_ebl, {const: true}]}
+
+  - id: s1.h_nol_marital_gate
+    printed: "(helper)"
+    label: "Joint return with a spouse not married to you in all NOL years (change in marital status)"
+    type: Bool
+    expr:
+      op: test
+      all:
+        - {op: test, eq: [s1.h_has_nol, {const: true}]}
+        - {op: test, eq: [f1040.status, {const: "mfj"}]}
+        - {op: test, eq: [s1.nol_not_married, {const: true}]}
+
+  - id: s1.h_nol_separate_gate
+    printed: "(helper)"
+    label: "Not a joint return now, but a joint return in a year involved (joint to separate returns)"
+    type: Bool
+    expr:
+      op: test
+      all:
+        - {op: test, eq: [s1.h_has_nol, {const: true}]}
+        - {op: test, ne: [f1040.status, {const: "mfj"}]}
+        - {op: test, eq: [s1.nol_was_joint, {const: true}]}
+
+  - id: s1.line8a
+    printed: "8a"
+    label: "Net operating loss"
+    type: Dollars
+    expr: {op: subtract, from: s1.h_zero, take: s1.nol_amount_if_nol}
+    refuses: [s1.h_nol_pre2018_gate, s1.h_nol_ebl_gate, s1.h_nol_marital_gate, s1.h_nol_separate_gate]
+    note: "The deduction is entered as a negative number. The 80% limit of i172 is not applied on this line. It is reported by s1.nol_limit for use elsewhere, which avoids a cycle through AGI."
+
+  - id: s1.line8s
+    printed: "8s"
+    label: "Nontaxable amount of Medicaid waiver payments included on Form 1040, line 1a or 1d"
+    type: NonNegDollars
+    expr: {op: sum_over, collection: person, field: person.line8s}
+    note: "The amount is printed in parentheses as a negative number but is held here as a positive amount. Line 9 subtracts it."
+
+  - id: s1.h_other_income_added
+    printed: "(helper)"
+    label: "Lines 8a through 8z other than 8s"
+    type: Dollars
+    expr:
+      op: sum
+      of: [s1.line8a, s1.line8b, s1.line8c, s1.line8e, s1.line8f, s1.line8g, s1.line8h, s1.line8i, s1.line8j, s1.line8k, s1.line8r, s1.line8u, s1.line8v, s1.line8z]
+
+  - id: s1.line9
+    printed: "9"
+    label: "Total other income. Add lines 8a through 8z"
+    type: Dollars
+    expr: {op: subtract, from: s1.h_other_income_added, take: s1.line8s}
+    refuses: [s1.olympic, s1.nqdc_pension, sa.excluded_income]
+    note: "Lines 8d, 8l, 8m and 8n through 8q and 8t are not computed. Olympic medals (8m), nonqualified deferred compensation pensions (8t) and Form 2555 exclusions (8d) are refused. The other lines are assumed to be screened elsewhere."
+
+  - id: s1.line5
+    printed: "5"
+    label: "Rental real estate, royalties, partnerships, S corporations, trusts, etc. Attach Schedule E"
+    type: Dollars
+    expr: {op: copy, from: sche.line41}
+
+  - id: s1.line10
+    printed: "10"
+    label: "Combine lines 1 through 7 and 9. This is your additional income. Enter here and on Form 1040, 1040-SR, or 1040-NR, line 8"
+    type: Dollars
+    expr: {op: sum, of: [s1.line1, s1.line2a, s1.line3, s1.line5, s1.line7, s1.line9]}
+    note: "Lines 4 (Form 4797/4684) and 6 (Schedule F) are not computed by this tool and are taken as outside its scope."
+
+  - id: s1.line10_ex5
+    printed: "(helper)"
+    label: "Line 10 figured without line 5"
+    type: Dollars
+    expr: {op: sum, of: [s1.line1, s1.line2a, s1.line3, s1.line7, s1.line9]}
+    note: "The text does not define this interface. It is read as line 10 without line 5 (Schedule E), for a modified AGI figured without rental and passive income or loss."
+
+  - id: s1.h_ti_before_nol_add
+    printed: "(helper)"
+    label: "Form 1040 line 11b minus line 14"
+    type: Dollars
+    expr: {op: subtract, from: f1040.line11b, take: f1040.line14}
+
+  - id: s1.h_ti_without_nol
+    printed: "(helper)"
+    label: "Taxable income figured without the NOL deduction"
+    type: Dollars
+    expr: {op: sum, of: [s1.h_ti_before_nol_add, s1.nol_amount_if_nol]}
+
+  - id: s1.h_ti_without_nol_pos
+    printed: "(helper)"
+    label: "Excess (if any) of taxable income without the NOL deduction"
+    type: NonNegDollars
+    expr: {op: subtract_floor0, from: s1.h_ti_without_nol, take: {const: 0}}
+
+  - id: s1.h_nol_80
+    printed: "(helper)"
+    label: "80% of taxable income computed without regard to the NOL deduction"
+    type: NonNegDollars
+    expr: {op: multiply_rate, amount: s1.h_ti_without_nol_pos, rate: {param: ira.rate_80}}
+    note: "No NOL parameter exists, so this uses the 80/100 rate parameter ira.rate_80."
+
+  - id: s1.nol_limit
+    printed: "(helper)"
+    label: "NOL carried in is more than 80% of taxable income figured without the NOL deduction"
+    type: Bool
+    expr: {op: test, gt: [s1.nol_amount_if_nol, s1.h_nol_80]}
+    note: "The i172 limit uses taxable income figured without the NOL, QBI and section 250 deductions. No line in the catalog holds the QBI deduction alone, so Form 1040 line 14 (which includes QBI) is used. That understates the base, so the test errs toward reporting that the limit binds. Read as a flag for other forms; line 8a does not apply the limit."
+
+  - id: s1.line20_box
+    printed: "20 (box)"
+    label: "If you are married filing separately and lived apart from your spouse for the entire year (see instructions), check here"
+    type: Bool
+    expr:
+      op: test
+      all:
+        - {op: test, eq: [f1040.status, {const: "mfs"}]}
+        - {op: test, eq: [household.mfs_apart_all_year, {const: true}]}
+```

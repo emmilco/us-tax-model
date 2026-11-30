@@ -1,0 +1,8 @@
+```yaml
+verdict: "COVERS"
+findings:
+  - kind: "WIDE"
+    situation: "A filer whose box 2 loss from this partnership was held back on an earlier return only by the basis or at-risk limits, not the passive activity rules, could truthfully answer yes to both helpers even though nothing for this activity appears in Part VII, column (c), of the 2024 Form 8582."
+    irs_text: "i8582 (2025) p. 10, Part IV, Column (c): \"Enter the prior-year unallowed losses for each activity. You find these amounts in Part VII, column (c), of your 2024 Form 8582.\""
+    why: "\"Held back\" is broader than a prior-year unallowed passive loss, so the gate can open when the gated line has no amount. This only costs an extra question, because the gated question names the 2024 Form 8582, Part VII, column (c) source."
+```

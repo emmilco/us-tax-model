@@ -1,0 +1,14 @@
+```yaml
+verdict: "NARROW"
+findings:
+  - kind: "NARROW"
+    situation: "The filer paid a bank interest on this rental's mortgage but got no Form 1098, for example because the interest was below the reporting threshold."
+    source_text: "i1040se (2025) p. 6, Lines 12 and 13: \"to determine the interest expense allocable to your rental activities, you must have records to show how the proceeds of each debt were used\"; Line 12 label: \"Mortgage interest paid to banks, etc.\""
+    why: "Line 12 needs all mortgage interest paid to banks and similar lenders, but the question asks only for the amount 'shown on Form 1098 (box 1)'. A filer with no Form 1098 would truthfully enter zero."
+    bound: ""
+  - kind: "NARROW"
+    situation: "The filer took out a mortgage or home-equity loan secured by another property, such as their main home, and spent the proceeds on this rental."
+    source_text: "i1040se (2025) p. 6, Lines 12 and 13: \"In general, you allocate interest on a loan the same way you allocate the loan proceeds. You allocate loan proceeds by tracing disbursements to specific uses.\""
+    why: "Under the tracing rules, interest on a loan whose proceeds went to this rental belongs to the rental. The question asks only for 'Mortgage interest on it' (on this property), so the filer leaves that interest out."
+    bound: ""
+```

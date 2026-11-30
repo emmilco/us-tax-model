@@ -1,0 +1,9 @@
+```yaml
+verdict: "WIDE"
+findings:
+  - kind: "WIDE"
+    situation: "The filer's box 12 shows code D entries both for prior-year USERRA make-up deferrals (for example 'D 23 2250.00', 'D 24 1250.00') and for the current year ('D 7000.00'), and the filer enters the total of all code D entries."
+    source_text: "iw2w3 p. 20: \"you must enter the prior-year contributions separately. Beginning with the earliest year, enter the code, the year, and the amount... D 23 2250.00, D 24 1250.00. A 2025 contribution of $7,000 does not require a year designation; enter it as D 7000.00\"; f8880 p. 1, line 2: \"Elective deferrals to a 401(k) or other qualified employer plan... for 2025\""
+    why: "The question asks for 'the code D amount in box 12' and does not say to leave out code D entries carrying a prior-year designation. A truthful filer may add prior-year make-up deferrals to the figure that feeds Form 8880 line 2, which counts only 2025 contributions."
+    bound: ""
+```

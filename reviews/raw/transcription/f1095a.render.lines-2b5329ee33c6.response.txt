@@ -1,0 +1,90 @@
+```yaml
+lines:
+  - key: "months_uniform"
+    status: MATCH
+    reason: "Implements the Line 10 test: 'enrolled ... for all 12 months', 'enrollment premium was the same for every month' and 'SLCSP premium is the same for every month', using the corrected column B. Requiring column A above zero stands in for coverage in every month."
+  - key: "annual_ok"
+    status: MATCH
+    reason: "Passes if the form was entered once as uniform, or if the month-by-month entries meet the same 12-month test. Either way it reflects the instruction that if 'the correct applicable SLCSP premium is not the same for every month of 2025, check \"No\"'."
+  - key: "mo_b"
+    status: MATCH
+    reason: "Follows 'Missing or incorrect SLCSP premium on Form 1095-A': column B 'may be wrong, left blank, or reported as -0-' when no APTC was paid, or wrong after unreported changes such as moving; the correct premium comes from Pub. 974 or HealthCare.gov/Tax-Tool. The zero rule for premiums unpaid by the return due date matches the column (a) rule. The column (b) counterpart is cut off in the given text ('If not allowed a monthly...'), but nothing given contradicts it."
+  - key: "in_b_jan"
+    status: MATCH
+    reason: "Column (b) is 'the amount of the monthly applicable SLCSP premium reported on Form 1095-A, lines 21 through 32, column B, for the corresponding month', corrected per the missing/incorrect SLCSP rules. It is zero where there is no coverage or no credit is allowed for unpaid premiums."
+  - key: "in_b_feb"
+    status: MATCH
+    reason: "Same as January, applied to February: the column B amount, corrected per the missing/incorrect SLCSP instructions, and zero for a month with no enrollment or unpaid premiums."
+  - key: "in_b_mar"
+    status: MATCH
+    reason: "Same as January, applied to March: the column B amount, corrected per the missing/incorrect SLCSP instructions, and zero for a month with no enrollment or unpaid premiums."
+  - key: "in_b_apr"
+    status: MATCH
+    reason: "Same as January, applied to April: the column B amount, corrected per the missing/incorrect SLCSP instructions, and zero for a month with no enrollment or unpaid premiums."
+  - key: "in_b_may"
+    status: MATCH
+    reason: "Same as January, applied to May: the column B amount, corrected per the missing/incorrect SLCSP instructions, and zero for a month with no enrollment or unpaid premiums."
+  - key: "in_b_jun"
+    status: MATCH
+    reason: "Same as January, applied to June: the column B amount, corrected per the missing/incorrect SLCSP instructions, and zero for a month with no enrollment or unpaid premiums."
+  - key: "in_b_jul"
+    status: MATCH
+    reason: "Same as January, applied to July: the column B amount, corrected per the missing/incorrect SLCSP instructions, and zero for a month with no enrollment or unpaid premiums."
+  - key: "in_b_aug"
+    status: MATCH
+    reason: "Same as January, applied to August: the column B amount, corrected per the missing/incorrect SLCSP instructions, and zero for a month with no enrollment or unpaid premiums."
+  - key: "in_b_sep"
+    status: MATCH
+    reason: "Same as January, applied to September: the column B amount, corrected per the missing/incorrect SLCSP instructions, and zero for a month with no enrollment or unpaid premiums."
+  - key: "in_b_oct"
+    status: MATCH
+    reason: "Same as January, applied to October: the column B amount, corrected per the missing/incorrect SLCSP instructions, and zero for a month with no enrollment or unpaid premiums."
+  - key: "in_b_nov"
+    status: MATCH
+    reason: "Same as January, applied to November: the column B amount, corrected per the missing/incorrect SLCSP instructions, and zero for a month with no enrollment or unpaid premiums."
+  - key: "in_b_dec"
+    status: MATCH
+    reason: "Same as January, applied to December: the column B amount, corrected per the missing/incorrect SLCSP instructions, and zero for a month with no enrollment or unpaid premiums."
+  - key: "b_jan"
+    status: MATCH
+    reason: "Uses the single uniform monthly amount when the form is the same every month, otherwise January's own entry. Both give the column B amount 'for the corresponding month'."
+  - key: "b_feb"
+    status: MATCH
+    reason: "Same choice as January: the uniform monthly amount when the form is the same every month, otherwise February's own corrected column B entry."
+  - key: "b_mar"
+    status: MATCH
+    reason: "Same choice as January: the uniform monthly amount when the form is the same every month, otherwise March's own corrected column B entry."
+  - key: "b_apr"
+    status: MATCH
+    reason: "Same choice as January: the uniform monthly amount when the form is the same every month, otherwise April's own corrected column B entry."
+  - key: "b_may"
+    status: MATCH
+    reason: "Same choice as January: the uniform monthly amount when the form is the same every month, otherwise May's own corrected column B entry."
+  - key: "b_jun"
+    status: MATCH
+    reason: "Same choice as January: the uniform monthly amount when the form is the same every month, otherwise June's own corrected column B entry."
+  - key: "b_jul"
+    status: MATCH
+    reason: "Same choice as January: the uniform monthly amount when the form is the same every month, otherwise July's own corrected column B entry."
+  - key: "b_aug"
+    status: MATCH
+    reason: "Same choice as January: the uniform monthly amount when the form is the same every month, otherwise August's own corrected column B entry."
+  - key: "b_sep"
+    status: MATCH
+    reason: "Same choice as January: the uniform monthly amount when the form is the same every month, otherwise September's own corrected column B entry."
+  - key: "b_oct"
+    status: MATCH
+    reason: "Same choice as January: the uniform monthly amount when the form is the same every month, otherwise October's own corrected column B entry."
+  - key: "b_nov"
+    status: MATCH
+    reason: "Same choice as January: the uniform monthly amount when the form is the same every month, otherwise November's own corrected column B entry."
+  - key: "b_dec"
+    status: MATCH
+    reason: "Same choice as January: the uniform monthly amount when the form is the same every month, otherwise December's own corrected column B entry."
+  - key: "yr_b_monthly"
+    status: MATCH
+    reason: "Sums the 12 month-by-month column B entries, as the Form 1095-A instructions direct: 'Total the amounts on lines 21 through 32 and enter on line 33.'"
+  - key: "yr_b_uniform"
+    status: MATCH
+    reason: "When column B is the same every month, the line 33 total is that monthly amount times 12. This agrees with 'Total the amounts on lines 21 through 32'."
+```

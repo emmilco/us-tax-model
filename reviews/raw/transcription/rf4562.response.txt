@@ -1,0 +1,106 @@
+```yaml
+lines:
+  - id: rf4562.line17
+    printed: "17"
+    label: "MACRS deductions for assets placed in service in tax years beginning before 2025"
+    type: NonNegDollars
+    expr:
+      op: sum_over
+      collection: rprop
+      field: rprop.dep
+      where:
+        op: test
+        eq: [rprop.placed_2025, {const: false}]
+    note: "The IRS text says to enter the current-year deductions for MACRS property placed in service in tax years beginning before 2025, figured as for line 19, column (g). This line adds column (g) (rprop.dep) over the property entries of this rental that were not placed in service in 2025. The rprop collection is a sibling of rf4562 within the same rental entry. This line reads it as the property list of this rental's Form 4562."
+  - id: rf4562.h_any_res25
+    printed: "(helper)"
+    label: "Count, in cents, of residential rental property entries placed in service in 2025"
+    type: NonNegDollars
+    expr:
+      op: sum_over
+      collection: rprop
+      field: rprop.cent
+      where:
+        op: test
+        all:
+          - {op: test, eq: [rprop.placed_2025, {const: true}]}
+          - {op: test, eq: [rprop.kind, {const: "residential"}]}
+    note: "This helper exists only for shown_when. It assumes rprop.cent is a one-cent unit per entry, so a positive total means at least one such entry."
+  - id: rf4562.h_show19i
+    printed: "(helper)"
+    label: "Line 19i has residential rental property placed in service in 2025"
+    type: Bool
+    expr:
+      op: test
+      gt: [rf4562.h_any_res25, {const: 0}]
+  - id: rf4562.line19i
+    printed: "19i(g)"
+    label: "Residential rental property (27.5 yrs., MM, S/L), placed in service during 2025 tax year: depreciation deduction"
+    type: NonNegDollars
+    expr:
+      op: sum_over
+      collection: rprop
+      field: rprop.dep
+      where:
+        op: test
+        all:
+          - {op: test, eq: [rprop.placed_2025, {const: true}]}
+          - {op: test, eq: [rprop.kind, {const: "residential"}]}
+    shown_when: rf4562.h_show19i
+    note: "Lines 19a through 19j are used only for assets placed in service during 2025. This line shows an amount only when there is residential rental property placed in service in 2025."
+  - id: rf4562.h_any_non25
+    printed: "(helper)"
+    label: "Count, in cents, of nonresidential real property entries placed in service in 2025"
+    type: NonNegDollars
+    expr:
+      op: sum_over
+      collection: rprop
+      field: rprop.cent
+      where:
+        op: test
+        all:
+          - {op: test, eq: [rprop.placed_2025, {const: true}]}
+          - {op: test, eq: [rprop.kind, {const: "nonresidential"}]}
+  - id: rf4562.h_show19j
+    printed: "(helper)"
+    label: "Line 19j has nonresidential real property placed in service in 2025"
+    type: Bool
+    expr:
+      op: test
+      gt: [rf4562.h_any_non25, {const: 0}]
+  - id: rf4562.line19j
+    printed: "19j(g)"
+    label: "Nonresidential real property (39 yrs., MM, S/L), placed in service during 2025 tax year: depreciation deduction"
+    type: NonNegDollars
+    expr:
+      op: sum_over
+      collection: rprop
+      field: rprop.dep
+      where:
+        op: test
+        all:
+          - {op: test, eq: [rprop.placed_2025, {const: true}]}
+          - {op: test, eq: [rprop.kind, {const: "nonresidential"}]}
+    shown_when: rf4562.h_show19j
+  - id: rf4562.h_19_other
+    printed: "(helper)"
+    label: "Line 19, column (g), for other (personal) property placed in service during 2025"
+    type: NonNegDollars
+    expr:
+      op: sum_over
+      collection: rprop
+      field: rprop.dep
+      where:
+        op: test
+        all:
+          - {op: test, eq: [rprop.placed_2025, {const: true}]}
+          - {op: test, eq: [rprop.kind, {const: "personal"}]}
+    note: "Line 22 adds all of line 19 in column (g). Property that is not a building and was placed in service in 2025 belongs on lines 19a-19f, so it is collected here. Lines 12, 14, 15, 16, 20 and 21 are not computed in this slice: the rprop screen excludes section 179, special allowances, other methods and ADS, and no listed property is entered. They are treated as absent."
+  - id: rf4562.line22
+    printed: "22"
+    label: "Total. Add amounts from line 12, lines 14 through 17, lines 19 and 20 in column (g), and line 21. Enter here and on the appropriate lines of your return."
+    type: NonNegDollars
+    expr:
+      op: sum
+      of: [rf4562.line17, rf4562.line19i, rf4562.line19j, rf4562.h_19_other]
+```

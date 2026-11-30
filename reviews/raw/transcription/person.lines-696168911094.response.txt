@@ -1,0 +1,34 @@
+```yaml
+lines:
+  - id: person.work_ssn_or_tin
+    printed: "(helper)"
+    label: "If you are filing a joint return, only one spouse is required to have a valid SSN to be eligible for the CTC and ACTC. The other spouse must have either an SSN or ITIN, and it must have been issued on or before the due date of the return (including extensions)."
+    type: Bool
+    expr:
+      op: test
+      any:
+        - {op: test, eq: [person.work_ssn, {const: true}]}
+        - {op: test, eq: [person.tin, {const: true}]}
+    note: "Open point: the text does not say whether an ITIN that has only been applied for counts here. The Form 1040 instructions (Before you begin, Dependents) require the other spouse's SSN or ITIN to have been issued on or before the due date. Chosen reading: true when this person has an SSN valid for employment, or an SSN or ITIN issued by the due date (person.tin). An ITIN only applied for (person.itin_applied) is not counted. The Step 5 'applying for an ITIN' allowance for the credit for other dependents is left to the forms that use it."
+  - id: person.senior_work_ssn
+    printed: "(helper)"
+    label: "Fill out Schedule 1-A, Part V, only if: You (and/or your spouse if filing a joint return) were born before January 2, 1961. You have a valid social security number (SSN)."
+    type: Bool
+    expr:
+      op: test
+      all:
+        - {op: test, eq: [person.age65, {const: true}]}
+        - {op: test, eq: [person.work_ssn, {const: true}]}
+    note: "Open point: the text does not say whether this applies to one return member or to everyone. Chosen reading: it applies to this person whatever their role, and person.spouse_senior_work_ssn is the spouse-only version. A valid SSN for the enhanced deduction for seniors is one valid for employment and issued before the due date (person.work_ssn). The rule that a person who died in 2025 before reaching age 65 does not qualify is not applied here. It is left to the Schedule 1-A decedent test (person.died_before_65 and s1a.senior_decedent)."
+  - id: person.spouse_senior_work_ssn
+    printed: "(helper)"
+    label: "If you are married filing jointly, the spouse who is claiming the enhanced deduction for seniors must have a valid SSN (spouse born before January 2, 1961, with a valid SSN)."
+    type: Bool
+    expr:
+      op: test
+      all:
+        - {op: test, eq: [person.role, {const: "spouse"}]}
+        - {op: test, eq: [person.age65, {const: true}]}
+        - {op: test, eq: [person.work_ssn, {const: true}]}
+    note: "Open point: as for person.senior_work_ssn. Chosen reading: this is the same test, limited to the spouse's entry (person.role is spouse). The rule for a person who died before reaching age 65 is handled elsewhere."
+```

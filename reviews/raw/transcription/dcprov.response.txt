@@ -1,0 +1,15 @@
+```yaml
+lines:
+  - id: dcprov.one
+    printed: "(helper)"
+    label: "One care provider (this entry), for counting the persons or organizations listed on line 1"
+    type: Count
+    expr: {op: param, ref: dc.one}
+    note: "The IRS pages do not name this value. It is read as the count of one per provider entry. Form 2441 can then total the providers with sum_over to apply 'If you have more than three care providers, check the box above line 1 and attach a statement' (i2441 p. 2, Line 1)."
+  - id: dcprov.see_statement
+    printed: "(helper)"
+    label: "Enter \"See Attached Statement\" in the columns for which you don't have the information. Then, attach a statement to your return explaining that the provider didn't give you the information you requested."
+    type: Bool
+    expr: {op: test, eq: ["dcprov.tin_kind", {const: "see_statement"}]}
+    note: "Read from i2441 p. 3, Due Diligence: the attached statement is needed when the provider did not give the information. The supplied interface records this as tin_kind = see_statement. Only column (c) is captured, so a missing name or address is not represented."
+```

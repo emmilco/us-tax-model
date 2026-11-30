@@ -1,0 +1,133 @@
+```yaml
+lines:
+  - id: ny_it201.line1
+    printed: "1"
+    label: "Wages, salaries, tips, etc."
+    type: NonNegDollars
+    expr: {op: copy, from: f1040.line1z}
+
+  - id: ny_it201.h_zero
+    printed: "(helper)"
+    label: "Zero (no amount to enter)"
+    type: NonNegDollars
+    expr: {op: param, ref: ny.zero}
+
+  - id: ny_it201.h_use_tax_unsupported
+    printed: "(helper)"
+    label: "Sales or use tax is owed but cannot be taken from the chart (Form ST-141 required, or chart amount must be prorated for a part-year permanent place of abode)"
+    type: Bool
+    expr:
+      op: test
+      all:
+        - {op: test, eq: [ny_it201.ask.owes_use_tax, {const: true}]}
+        - op: test
+          any:
+            - {op: test, eq: [ny_it201.ask.use_tax_st141, {const: true}]}
+            - {op: test, eq: [ny_it201.ask.use_tax_exact, {const: true}]}
+            - {op: test, eq: [ny_it201.ask.abode_part_year, {const: true}]}
+
+  - id: ny_it201.line59
+    printed: "59"
+    label: "Sales or use tax (do not leave blank)"
+    type: NonNegDollars
+    expr:
+      op: choose
+      alternatives:
+        - guard: {op: test, eq: [ny_it201.ask.owes_use_tax, {const: true}]}
+          then: ny_it201.sut.chart
+        - guard: {op: test, eq: [ny_it201.ask.owes_use_tax, {const: false}]}
+          then: ny_it201.h_zero
+    refuses: [ny_it201.h_use_tax_unsupported]
+    note: "Only the sales and use tax chart is computed. Form ST-141 (an item of $1,000 or more, business/rental/royalty purchases, or the exact amount) is refused. The part-year abode proration (chart amount times months divided by 12) has no month-count input in the closed interface, so it is refused. If no tax is owed, 0 is entered as the instructions require."
+
+  - id: ny_it201.line64
+    printed: "64"
+    label: "NYS/NYC child and dependent care credit"
+    type: NonNegDollars
+    expr: {op: param, ref: ny.zero}
+    refuses: [ny_it201.ask.dependent_care]
+    note: "The amount comes from Form IT-216, which is not in the supplied catalog. A filer who would not qualify for the federal child and dependent care credit does not qualify, so 0 is entered. A filer who would qualify is refused, because Form IT-216 is needed."
+
+  - id: ny_it201.line68
+    printed: "68"
+    label: "College tuition credit"
+    type: NonNegDollars
+    expr: {op: param, ref: ny.zero}
+    refuses: [ny_it201.ask.college_tuition]
+    note: "A filer who paid no college tuition does not qualify, so 0 is entered. A filer who paid tuition is refused, because the credit comes from Form IT-272, which is not in the supplied catalog."
+
+  - id: ny_it201.safe_harbor_100
+    printed: "(81) (ny_it201.safe_harbor_100)"
+    label: "100% of your 2024 New York income tax based on a 12-month return"
+    type: NonNegDollars
+    expr: {op: multiply_rate, amount: ny_it201.ask.prior_year_tax, rate: {param: ny.est.prior_rate}}
+
+  - id: ny_it201.safe_harbor_110
+    printed: "(81) (ny_it201.safe_harbor_110)"
+    label: "110% of your 2024 New York income tax based on a 12-month return (2024 NY AGI over $150,000, or $75,000 if married filing separately)"
+    type: NonNegDollars
+    expr: {op: multiply_rate, amount: ny_it201.ask.prior_year_tax, rate: {param: ny.est.prior_rate_high}}
+
+  - id: ny_it201.h_income_tax_2025
+    printed: "(helper)"
+    label: "Income tax shown on your 2025 return"
+    type: NonNegDollars
+    expr: {op: sum, of: [ny_it201.line46, ny_it201.line58]}
+    note: "The instructions do not define 'income tax shown on your 2025 return'. This reading takes New York State taxes (line 46) plus New York City and Yonkers taxes and MCTMT (line 58). It excludes sales or use tax and voluntary contributions, mirroring the definition of the 2024 tax."
+
+  - id: ny_it201.h_income_tax_tenth
+    printed: "(helper)"
+    label: "10% of the income tax shown on your 2025 return"
+    type: NonNegDollars
+    expr: {op: multiply_rate, amount: ny_it201.h_income_tax_2025, rate: {param: ny.est.share}}
+
+  - id: ny_it201.h_due_large
+    printed: "(helper)"
+    label: "Line 80 is $300 or more and represents more than 10% of the income tax shown on your 2025 return"
+    type: Bool
+    expr:
+      op: test
+      all:
+        - {op: test, ge: [ny_it201.tax_due, {param: ny.est.min_due}]}
+        - {op: test, gt: [ny_it201.tax_due, ny_it201.h_income_tax_tenth]}
+
+  - id: ny_it201.h_safe_harbor_met
+    printed: "(helper)"
+    label: "2025 prepayments equal at least the required percentage of 2024 New York income tax based on a 12-month return"
+    type: Bool
+    expr:
+      op: test
+      all:
+        - {op: test, eq: [ny_it201.ask.prior_full_year, {const: true}]}
+        - {op: test, ge: [ny_it201.prepayments, ny_it201.safe_harbor]}
+
+  - id: ny_it201.h_penalty_possible
+    printed: "(helper)"
+    label: "You may owe an estimated tax penalty"
+    type: Bool
+    expr:
+      op: test
+      any:
+        - {op: test, eq: [ny_it201.ask.est_late, {const: true}]}
+        - op: test
+          all:
+            - {op: test, eq: [ny_it201.h_due_large, {const: true}]}
+            - op: test
+              not: {op: test, eq: [ny_it201.h_safe_harbor_met, {const: true}]}
+
+  - id: ny_it201.line81
+    printed: "81"
+    label: "Estimated tax penalty (include this amount in line 80 or reduce the overpayment on line 77)"
+    type: NonNegDollars
+    expr: {op: param, ref: ny.zero}
+    refuses: [ny_it201.h_penalty_possible]
+    note: "The penalty itself is computed on Form IT-2105.9, which is not in the catalog. Only the no-penalty case is encoded. The return is refused when a penalty may be owed: a late or short installment, or line 80 of $300 or more and over 10% of the 2025 income tax with the prior-year safe harbor not met. The farmer and fisherman exception to the 110% rule is not modeled separately."
+
+  - id: ny_it201.line78a
+    printed: "78a"
+    label: "Amount of line 78 that you want to deposit into a NYS 529 account (Form IT-195, line 4)"
+    type: NonNegDollars
+    expr: {op: param, ref: ny.zero}
+    refuses: [ny_it201.ask.refund_529]
+    note: "The amount comes from Form IT-195, line 4, which is not in the catalog. If no refund is to be deposited into a NYS 529 account, 0 is entered. Otherwise the return is refused."
+```

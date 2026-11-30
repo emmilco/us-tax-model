@@ -1,0 +1,39 @@
+```yaml
+lines:
+  - key: "hsa_step1_sum"
+    status: MATCH
+    reason: "The i8889 line 6 instructions have each spouse with a separate HSA refigure line 5 (Step 1) on that spouse's own Form 8889. The helper adds those per-spouse Step 1 limits, as its label says. The IRS text does not itself total the two spouses' limits, but nothing in it contradicts doing so."
+  - key: "hsa_share_sum"
+    status: MATCH
+    reason: "This adds each spouse's allocated part of the Step 1 limit (the i8889 line 6 Steps 2-3 result), as the label says. The IRS text defines each spouse's part and does not contradict totaling them."
+  - key: "unmarried"
+    status: MATCH
+    reason: "The three 'considered unmarried' cases match the i1040gi Head of Household text and 'Married persons who live apart': legal separation (with the interlocutory-decree exception), living apart with the listed tests, and a nonresident alien spouse with no election. The time-lived exceptions match too. The spouse-died-in-2025 rule and the spouse's temporary-absence rule follow Pub 501."
+  - key: "married"
+    status: MATCH
+    reason: "This follows Pub 501 Marital Status: the definition of marriage, common law marriage, the interlocutory decree, final divorce, separate maintenance decree, annulment, domestic partnerships not being marriages, and the divorce-and-remarriage rule. The spouse who died in 2025 is correctly left to a separate rule."
+  - key: "hoh_community_property"
+    status: MATCH
+    reason: "This is a refusal gate for married head-of-household filers who lived in a community property state. It is consistent with the Pub 501 caution that special community property rules may apply (Pub 555)."
+  - key: "eic_disallowed_claim"
+    status: MATCH
+    reason: "The computation matches the label: a prior reduction or disallowance (or a 2/10-year ban) per i1040gi 'Form 8862, who must file', combined with passing Steps 1-5 and a credit above zero. One caveat: the glossary lists two 'eic line 6' wordings (Worksheet A and Worksheet B), and either is a positive EIC amount. Including CTC/ACTC/ODC disallowance only makes the gate broader, which does not cause a miscalculation."
+  - key: "hoh_absence"
+    status: MATCH
+    reason: "This flags the case where Test 2 is met only by counting an absence that Pub 501 does not count. Pub 501 counts an absence only if 'it must be reasonable to assume the absent person will return' and 'you must continue to keep up the home'. The conditions match the label, and the case is refused."
+  - key: "hoh_eligible"
+    status: MATCH
+    reason: "This matches i1040gi: 'Check the Head of household box only if you are unmarried (or considered unmarried) and either Test 1 or Test 2 applies.' The refusals name the excluded cases: temporary-absence recounting and community income."
+  - key: "qss_eligible"
+    status: MATCH
+    reason: "The five tests match i1040gi and Pub 501 Qualifying Surviving Spouse: spouse died in 2023 or 2024, child or stepchild with the stated dependency exceptions, child lived in the home all year with the time-lived exceptions, over half the cost of keeping up the home, and the joint return could have been filed. Answering No for a kidnapped child is a narrowing that the restatement states."
+  - key: "qss_fails"
+    status: MATCH
+    reason: "This flags a qualifying surviving spouse filing status when the five tests do not all apply, which is consistent with i1040gi ('if all of the following apply')."
+  - key: "cp_marriage_ended"
+    status: MATCH
+    reason: "This gate covers someone married for part of the year in a community property state who is not filing jointly. It is consistent with Pub 501: 'If you were considered married for part of the year and lived in a community property state ... special rules may apply ... See Pub. 555.'"
+  - key: "filing_status_conflict"
+    status: MATCH
+    reason: "Single conflicts with being married at year end: i1040gi limits Single to never married, legally separated, or widowed before 2025, and Pub 501 says Single requires being unmarried with no other status available. Married filing jointly conflicts with not being married at year end unless the spouse died in 2025, per i1040gi Married Filing Jointly."
+```

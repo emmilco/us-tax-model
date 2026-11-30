@@ -262,7 +262,7 @@ class Guards(unittest.TestCase):
         self.assertEqual(code, 2)
         self.assertEqual(self.calls, [])                            # nothing paid
         self.assertIn("Cost estimate", out)
-        self.assertIn("total $4.00 for 2 job(s); gate $3.00", out)
+        self.assertIn("total $4.00 for 2 job(s), 2 calls; gate $3.00", out)
         self.assertIn("refused: estimated $4.00 exceeds the $3.00 gate; pass --approve-cost 4.00", out)
         self.assertIsNone(rows)
         code, out, _ = self.main({"a": stale, "b": stale}, extra=("--approve-cost", "3.50"), dry_out=big)
@@ -306,14 +306,54 @@ class Guards(unittest.TestCase):
         self.assertEqual(spend.fit([{"prompt_chars": 10, "estimated_cost_usd": 1.0}, {"prompt_chars": 20, "estimated_cost_usd": 0.5}]),
                          (0.0, 1.5 / 30), "a negative slope falls back to the mean rate")
 
+    def test_a_class_m_job_is_priced_per_case_call(self):
+        # classm.py makes one call per case, and its dry run prints one prompt line per case: each call carries the
+        # fixed part, not one per job.
+        path = os.path.join(self.temp.name, "cm.jsonl")
+        rows = [{"tool": "classm.py", "model_requested": "claude-opus-5-5", "outcome": "ok",
+                 "estimated_cost_usd": 0.10 + 1e-6 * 1000 * (i + 1), "prompt_chars": 1000 * (i + 1),
+                 "timestamp": f"2026-01-{i + 1:02d}T00:00:00+00:00"} for i in range(12)]
+        Path(path).write_text("".join(json.dumps(r) + "\n" for r in rows))
+        self.ledger = path
+        cases = lambda cmd: proc(0, "".join(f"classm.person.{n}: prompt 100,000 chars, 3 lines to fill, 2 amounts given\n"
+                                            for n in range(1, 7)))
+        code, out, _ = self.main({"person": "stale"}, kinds="classm", extra=("--dry-run",), dry_out=cases)
+        self.assertEqual(code, 0)
+        self.assertIn("total $1.20 for 1 job(s), 6 calls", out)           # 6 x ($0.10 + 100,000 x $0.000001), not $0.70
+        self.assertIn("6 calls", out)
+
+    def test_the_price_is_raised_when_the_last_run_cost_more_than_the_fit(self):
+        import spend
+        path = os.path.join(self.temp.name, "drift.jsonl")
+        # Twelve calls a day apart fit $0.05 + $0.0001 a character exactly; the latest run (three calls within
+        # minutes) came in at twice that, so the quote is raised by the factor. A run that came in under the fit
+        # never lowers it.
+        base = [{"tool": "transcribe.py", "model_requested": "claude-opus-5-5", "outcome": "ok",
+                 "estimated_cost_usd": 0.05 + 0.0001 * 1000 * (i + 1), "prompt_chars": 1000 * (i + 1),
+                 "timestamp": f"2026-01-{i + 1:02d}T00:00:00+00:00"} for i in range(12)]
+        def last_run(factor):
+            return [{**base[0], "estimated_cost_usd": factor * (0.05 + 0.0001 * 2000), "prompt_chars": 2000,
+                     "timestamp": f"2026-02-01T00:0{m}:00+00:00"} for m in range(3)]
+        for factor, expect in ((2.0, 2.0), (0.5, 1.0)):
+            Path(path).write_text("".join(json.dumps(r) + "\n" for r in base + last_run(factor)))
+            q = spend.quote(path)[("transcribe.py", "claude")]
+            self.assertAlmostEqual(q["drift"], factor)
+            fixed, per = spend.prices(path)[("transcribe.py", "claude")]
+            f0, p0 = spend.fit((base + last_run(factor))[-spend.PRICE_SAMPLE:])
+            self.assertAlmostEqual(fixed, f0 * expect)
+            self.assertAlmostEqual(per, p0 * expect)
+        # a list of per-call sizes is priced call by call
+        self.assertAlmostEqual(spend.estimate([1000, 1000], "t", "claude-opus-5-5", {("t", "claude"): (0.05, 0.0001)}), 0.30)
+        self.assertEqual(spend.estimate([], "t", "claude-opus-5-5", {}), 0.0)
+
     def test_the_ledger_row_records_a_forced_reason(self):
         import transcribe as T
         self.assertEqual(RA.REASON_ENV, T.RERUN_REASON_ENV)
         from datetime import datetime, timezone
         raw = os.path.join(self.temp.name, "raw")
-        with patch.object(T, "RAW", raw), patch.dict(os.environ, {T.RERUN_REASON_ENV: "owner asked"}):
+        with patch.object(T, "RAW", raw), patch.object(T, "SCRATCH", raw), patch.dict(os.environ, {T.RERUN_REASON_ENV: "owner asked"}):
             T.record_cost(datetime.now(timezone.utc), 1.0, "deepseek-flash", "deepseek", "P", "S", {}, "ok", "transcription", "x")
-        with patch.object(T, "RAW", raw), patch.dict(os.environ, {}, clear=False):
+        with patch.object(T, "RAW", raw), patch.object(T, "SCRATCH", raw), patch.dict(os.environ, {}, clear=False):
             os.environ.pop(T.RERUN_REASON_ENV, None)
             T.record_cost(datetime.now(timezone.utc), 1.0, "deepseek-flash", "deepseek", "P", "S", {}, "ok", "transcription", "y")
         rows = [json.loads(l) for l in Path(raw, T.LEDGER_NAME).read_text().splitlines()]

@@ -1,0 +1,37 @@
+```yaml
+lines:
+  - id: royalty.h_net
+    printed: "(helper)"
+    label: "Subtract line 20 from line 4 (royalties)"
+    type: Dollars
+    expr: {op: subtract, from: royalty.line4, take: royalty.line20}
+    cite: "f1040se (2025) p.1, line 21"
+  - id: royalty.h_loss
+    printed: "(helper)"
+    label: "Line 21 result is a (loss)"
+    type: Bool
+    expr: {op: test, lt: [royalty.h_net, {const: 0}]}
+    cite: "f1040se (2025) p.1, line 21: If result is a (loss), see instructions to find out if you must file Form 6198"
+  - id: royalty.h_needs_6198
+    printed: "(helper)"
+    label: "Form 6198 is needed to figure the deductible amount on line 21"
+    type: Bool
+    expr:
+      op: test
+      any:
+        - op: test
+          all:
+            - {op: test, eq: [royalty.h_loss, {const: true}]}
+            - {op: test, eq: [royalty.not_at_risk, {const: true}]}
+        - {op: test, eq: [royalty.at_risk_prior, {const: true}]}
+    cite: "i1040se (2025) p.7, Line 21: If you have amounts for which you are not at risk, use Form 6198 to determine the amount of your deductible loss; p925 (2025) p.19, Form 6198 and At-Risk Limits"
+    note: "Open: the text says to use Form 6198 for a loss when amounts are not at risk. It also says a loss disallowed under the at-risk limits is treated as a deduction in the next year, and such a carryover would change line 21 even without a current loss. Chosen reading: refuse when there is a loss with amounts not at risk, or whenever Form 6198 was filed (or a loss was held back) in an earlier year."
+  - id: royalty.line21
+    printed: "21"
+    label: "Subtract line 20 from line 3 (rents) and/or 4 (royalties). If result is a (loss), see instructions to find out if you must file Form 6198"
+    type: Dollars
+    expr: {op: copy, from: royalty.h_net}
+    refuses: [royalty.h_needs_6198]
+    cite: "f1040se (2025) p.1, line 21; i1040se (2025) p.7, Line 21"
+    note: "For a royalty property only line 4 applies (line 3 rents is blank for code 6 properties). The case where the at-risk rules limit the loss is not computed; it is refused through royalty.h_needs_6198."
+```

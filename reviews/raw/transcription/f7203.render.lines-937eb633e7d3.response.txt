@@ -1,0 +1,30 @@
+```yaml
+lines:
+  - key: "35 (c)"
+    status: MISMATCH
+    reason: "The restatement prorates line 10 using only column (a) and line 47(a). The instructions measure against carryovers too: 'If stock basis, as reported on line 10, is greater than the sum of column (a) and column (b), line 47, enter the sum of each line for column (a) plus column (b) in column (c).' Column (b) is ignored, and no refusal excludes carryovers."
+  - key: "36 (c)"
+    status: MISMATCH
+    reason: "The restatement omits column (b) carryovers from both the allowed amount and the proration base. The instructions direct 'enter the sum of each line for column (a) plus column (b) in column (c)' or a pro rata amount against 'the sum of column (a) and column (b), line 47'."
+  - key: "37 (c)"
+    status: MISMATCH
+    reason: "The restatement computes only from column (a) and line 47(a). The instructions require comparing line 10 with 'the sum of column (a) and column (b), line 47' and allowing 'column (a) plus column (b)'. No refusal excludes carryovers."
+  - key: "38 (c)"
+    status: MISMATCH
+    reason: "The restatement omits column (b) carryovers. Per the instructions, column (c) is 'the sum of each line for column (a) plus column (b)' or the pro rata share of line 10 against 'the sum of column (a) and column (b), line 47'."
+  - key: "47 (c)"
+    status: MISMATCH
+    reason: "The restatement adds only lines 35 through 38 in column (c), and no refusal excludes lines 39 through 46. The form says 'Total loss. Add lines 35 through 46 for each column.'"
+  - key: "35 (e)"
+    status: MISMATCH
+    reason: "The restatement subtracts only column (c) from column (a). The instructions say 'If the sum of column (a) plus column (b) exceeds the sum of column (c) plus column (d), enter the excess in column (e)'. Column (b) and column (d) are omitted."
+  - key: "36 (e)"
+    status: MISMATCH
+    reason: "The restatement computes (a) minus (c), omitting column (b) carryovers and column (d) debt-basis allowance. The instructions require the excess of 'the sum of column (a) plus column (b)' over 'the sum of column (c) plus column (d)'."
+  - key: "37 (e)"
+    status: MISMATCH
+    reason: "The restatement omits columns (b) and (d). The instructions direct entering the excess of 'column (a) plus column (b)' over 'column (c) plus column (d)'."
+  - key: "38 (e)"
+    status: MISMATCH
+    reason: "The restatement subtracts only (c) from (a). The instructions specify 'If the sum of column (a) plus column (b) exceeds the sum of column (c) plus column (d), enter the excess in column (e)'."
+```

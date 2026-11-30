@@ -1,0 +1,12 @@
+verdict: "NARROW"
+findings:
+  - kind: "NARROW"
+    situation: "The filer engaged in a prohibited transaction with an HSA in 2025, so the account ceased to be an HSA on January 1, 2025 and its whole value is a deemed distribution, even though little or nothing actually came out."
+    source_text: "i8889 p. 3, Deemed Distributions From HSAs: \"Your account ceases to be an HSA as of January 1, 2025, and you must include the fair market value of all assets in the account as of January 1, 2025, on line 14a.\""
+    why: "The question asks only \"How much came out of your HSA in 2025\" and points to Form 1099-SA box 1 or account statements. A truthful filer would give actual withdrawals (possibly zero) and leave out the deemed distribution that line 14a, and so lines 14c and 16, must include."
+    bound: ""
+  - kind: "WRONG_FIGURE"
+    situation: "The filer is a non-spouse beneficiary (or the estate) of an HSA whose account holder died, and must report the account's value at the date of death rather than the amounts paid out in 2025."
+    source_text: "i8889 p. 3, Death of Account Beneficiary: \"On Part II, line 14a, enter the fair market value of the HSA as of the date of death.\""
+    why: "The question asks for \"How much came out of your HSA in 2025 in total\" and the help says \"Add box 1 of your 2025 Forms 1099-SA\". That is the amount paid out during the year, which can differ from the date-of-death value (later earnings, partial or later-year payouts), and \"your HSA\" may lead an inheritor to enter zero."
+    bound: ""

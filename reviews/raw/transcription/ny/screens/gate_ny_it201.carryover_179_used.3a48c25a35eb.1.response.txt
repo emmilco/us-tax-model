@@ -1,0 +1,16 @@
+```yaml
+verdict: "NARROW"
+findings:
+  - kind: "NARROW"
+    situation: "A filer has an SUV section 179 carryover and a current-year section 179 election, and the business income limit makes 2025 line 12 no more than line 9; under carryover-first ordering, part of the 2025 deduction is still the SUV carryover, but the gate (line 12 > line 9) is false and the question is never asked."
+    irs_text: "ny_it225i p. 11, A-208: \"If you claimed an IRC § 179 deduction on your federal return with respect to a sport utility vehicle that weighs more than 6,000 pounds ... then enter the amount of that deduction.\""
+    why: "Line 12 > line 9 only shows that some carryover was deducted if current-year cost is deducted first. If the prior-year carryover is applied first, which the Form 4562 arithmetic (line 13 = 9 + 10 − 12) does not rule out, a deducted SUV carryover can exist when line 12 ≤ line 9. The gated line is then silently set to No."
+  - kind: "NARROW"
+    situation: "A filer, or on a joint return the spouse, files more than one Form 4562 (for example, separate Schedule C and Schedule F activities), and the carryover is deducted on a form other than the one whose lines 9 and 12 the tool compares."
+    irs_text: "ny_it225i p. 11, A-208: \"If you claimed an IRC § 179 deduction on your federal return with respect to a sport utility vehicle ...\""
+    why: "The computed condition compares one pair of line values. Unless the tool tests every Form 4562 for both spouses, a carryover deducted on another form can fail the comparison while the SUV deduction is still claimed on the federal return."
+  - kind: "WIDE"
+    situation: "A carryover is deducted in 2025, but the filer is an eligible farmer for the farmers' school tax credit, or the carryover is not from an SUV."
+    irs_text: "ny_it225i p. 11, A-208: \"and you are not an eligible farmer as defined for purposes of the farmers' school tax credit ... then enter the amount of that deduction.\""
+    why: "The gate holds even though A-208 gives no addition. The gated question also does not screen out eligible farmers, so a Yes from an eligible farmer wrongly ends the New York part."
+```

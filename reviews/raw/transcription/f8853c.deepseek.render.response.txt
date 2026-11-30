@@ -1,0 +1,34 @@
+lines:
+  - key: "17"
+    status: MATCH
+    reason: "Restatement matches the IRS line 17 instruction to total box 1 of Forms 1099-LTC with the 'Per diem' box checked, including the joint-return spouse under the filing rules."
+  - key: "18"
+    status: MATCH
+    reason: "Within the supported cases where no nonqualified contract is involved, line 17 is from qualified LTC insurance contracts, so using line 17 for line 18 matches the IRS text."
+  - key: "19"
+    status: MATCH
+    reason: "Restatement matches the IRS line 19 instruction to include accelerated death benefits received while chronically ill and exclude amounts received while terminally ill."
+  - key: "20"
+    status: MISMATCH
+    reason: "IRS line 20 says 'Add lines 18 and 19'; the restatement adds line 18 plus line 19 only when payments were at a set rate, an extra condition not in the IRS text."
+  - key: "15"
+    status: MATCH
+    reason: "Restatement matches IRS line 15, asking whether anyone other than the filer (or spouse on a joint return) received qualified LTC per diem payments or accelerated death benefits for the insured."
+  - key: "21"
+    status: MATCH
+    reason: "Restatement matches IRS line 21, multiplying $420 by the number of days in the LTC period."
+  - key: "22"
+    status: MATCH
+    reason: "Restatement matches IRS line 22 and the instructions defining qualified LTC services and the LTC period."
+  - key: "23"
+    status: MATCH
+    reason: "Restatement matches IRS line 23, entering the larger of line 21 or line 22."
+  - key: "24"
+    status: MATCH
+    reason: "Restatement matches IRS line 24 and the instructions for reimbursements received or expected for qualified LTC services."
+  - key: "25"
+    status: MISMATCH
+    reason: "IRS line 25 says 'Subtract line 24 from line 23'; the restatement adds 'If zero or less, enter -0-,' which is not in the IRS line."
+  - key: "26"
+    status: MATCH
+    reason: "Restatement matches IRS line 26 and the stated refusals for nonqualified contracts, multiple payees, and multiple LTC periods."

@@ -1,0 +1,12 @@
+```yaml
+verdict: "NARROW"
+findings:
+  - kind: "NARROW"
+    situation: "The partnership reports an AMT item in box 17 (for example code F, other AMT items) by entering an asterisk and \"STMT\" in the dollar amount space instead of a figure, so the filer sees no number and could truthfully answer NO to \"show an amount.\""
+    irs_text: "i1065sk1 p. 14: \"For those informational items that can't be reported as a single dollar amount, the partnership will enter an asterisk (*) in the left column and enter 'STMT' in the dollar amount entry space\"; p. 24, Box 17 Code F: \"Enter the information on the statement attached by the partnership on the applicable lines of Form 6251\""
+    why: "The question under the box asks only whether box 17 shows an amount. The screen heading mentions \"STMT or a check,\" but a filer who reads the question as written may answer NO for a STMT-only entry. The tool would then ignore AMT items that the IRS text says must go on Form 6251."
+  - kind: "UNCLEAR"
+    situation: "Box 17 holds only a code with an asterisk pointing to an attached statement (for example codes D/E, where the statement covers oil, gas, and geothermal income or deductions included in other boxes), and the filer cannot tell whether that counts as \"an amount.\""
+    irs_text: "i1065sk1 p. 24, Codes D and E: \"The partnership should have attached a statement that shows any income from or deductions allocable to such properties that are included in boxes 2 through 13, 18, and 20 ... Use the amounts reported and the amounts on the attached statement to help you figure the net amount to enter on Form 6251\""
+    why: "The heading says \"amount, STMT or a check,\" while the question under the box says only \"amount.\" A filer could reasonably read a code with an asterisk or a statement reference either way."
+```

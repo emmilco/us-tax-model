@@ -1,0 +1,10 @@
+verdict: "FALSE_NO"
+findings:
+  - kind: "FALSE_NO"
+    pattern: "2"
+    who: "A filer (or joint filer and spouse) with no New York estimated tax payments on line 75, whose only prepayment is wage withholding that is less than the required annual payment—for example, a wage earner with a large bonus or investment income, or a self-employed filer with no withholding."
+    why_no: "The computed gate requires 'Estimated tax payments (line 75) more than zero'; with line 75 at zero it is false, so the tool never asks whether any estimated installment was skipped and treats the late/short-installment line as no."
+    line: "ny_it201.est_penalty_late"
+    irs_text: "ny_it201i p. 23, Line 81: 'You may owe an estimated tax penalty if you did not have enough tax withheld from your wages or did not make enough estimated tax payments on other income you earned during the year.'"
+    severity: "high"
+    fix: "Broaden the gate: ask the late/short-installment question whenever total 2025 prepayments (withholding plus estimated payments, including payments made on the filer's behalf) may be below the required annual payment, or whenever line 80 is $300 or more and more than 10% of the tax; treat zero estimated payments as skipped installments when an installment was required."

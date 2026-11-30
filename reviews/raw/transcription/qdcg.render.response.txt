@@ -1,0 +1,78 @@
+```yaml
+lines:
+  - key: "1"
+    status: MISMATCH
+    reason: "The restatement always uses Form 1040 line 15 and has no refusal for Form 2555 filers. The IRS text adds: \"However, if you are filing Form 2555 (relating to foreign earned income), enter the amount from line 3 of the Foreign Earned Income Tax Worksheet.\""
+  - key: "2"
+    status: MATCH
+    reason: "Both enter the amount from Form 1040 line 3a. The asterisk footnote only concerns Form 2555 filers."
+  - key: "3"
+    status: MATCH
+    reason: "Yes branch: the smaller of Schedule D lines 15 and 16, floored at zero, matches \"If either line 15 or line 16 is blank or a loss, enter -0-.\" No branch: without Schedule D, Form 1040 line 7a holds only capital gain distributions (1099-DIV box 2a), so the value is the same."
+  - key: "4"
+    status: MATCH
+    reason: "Both add lines 2 and 3."
+  - key: "5"
+    status: MATCH
+    reason: "Both subtract line 4 from line 1 and enter -0- if the result is zero or less."
+  - key: "6"
+    status: MATCH
+    reason: "The amounts match the IRS text: $48,350 for single or MFS, $96,700 for MFJ or QSS, and $64,750 for HOH."
+  - key: "7"
+    status: MATCH
+    reason: "Both take the smaller of line 1 or line 6."
+  - key: "8"
+    status: MATCH
+    reason: "Both take the smaller of line 5 or line 7."
+  - key: "9"
+    status: MATCH
+    reason: "Both subtract line 8 from line 7."
+  - key: "10"
+    status: MATCH
+    reason: "Both take the smaller of line 1 or line 4."
+  - key: "11"
+    status: MATCH
+    reason: "Both enter the amount from line 9."
+  - key: "12"
+    status: MATCH
+    reason: "Both subtract line 11 from line 10."
+  - key: "13"
+    status: MATCH
+    reason: "The amounts match the IRS text: $533,400 single, $300,000 MFS, $600,050 MFJ or QSS, and $566,700 HOH."
+  - key: "14"
+    status: MATCH
+    reason: "Both take the smaller of line 1 or line 13."
+  - key: "15"
+    status: MATCH
+    reason: "Both add lines 5 and 9."
+  - key: "16"
+    status: MATCH
+    reason: "Both subtract line 15 from line 14 and enter -0- if the result is zero or less."
+  - key: "17"
+    status: MATCH
+    reason: "Both take the smaller of line 12 or line 16."
+  - key: "18"
+    status: MATCH
+    reason: "Both multiply line 17 by 15% (0.15)."
+  - key: "19"
+    status: MATCH
+    reason: "Both add lines 9 and 17."
+  - key: "20"
+    status: MATCH
+    reason: "Both subtract line 19 from line 10."
+  - key: "21"
+    status: MATCH
+    reason: "Both multiply line 20 by 20% (0.20)."
+  - key: "22"
+    status: MATCH
+    reason: "Both figure the tax on line 5: Tax Table below $100,000, Tax Computation Worksheet at $100,000 or more. The worksheet brackets, rates and subtraction amounts for every filing status match the 2025 Tax Computation Worksheet."
+  - key: "23"
+    status: MATCH
+    reason: "Both add lines 18, 21 and 22."
+  - key: "24"
+    status: MATCH
+    reason: "Both figure the tax on line 1 the same way: Tax Table below $100,000, Tax Computation Worksheet at $100,000 or more."
+  - key: "25"
+    status: MATCH
+    reason: "Both enter the smaller of line 23 or line 24. The IRS's different destination for Form 2555 filers does not change the value."
+```

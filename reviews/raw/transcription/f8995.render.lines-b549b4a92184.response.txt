@@ -1,0 +1,9 @@
+```yaml
+lines:
+  - key: "6"
+    status: MATCH
+    reason: "The instructions say qualified REIT dividends must be held more than 45 days with no related-payment obligation, and are reported on 'Form 1099-DIV, line 5', which is a portion of box 1a. The restatement uses box 5 after confirming those requirements, and the refusal excludes PTP income or loss."
+  - key: "8"
+    status: MATCH
+    reason: "The IRS line says 'Combine lines 6 and 7. If zero or less, enter -0-'. The refusal excludes prior-year REIT or PTP loss carryforwards, so line 7 is zero; line 6 is non-negative, so line 8 equals line 6."
+```

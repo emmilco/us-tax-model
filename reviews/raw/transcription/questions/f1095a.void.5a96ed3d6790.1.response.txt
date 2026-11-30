@@ -1,0 +1,9 @@
+```yaml
+verdict: "NARROW"
+findings:
+  - kind: "NARROW"
+    situation: "The filer received an original Form 1095-A, then a CORRECTED form, then a second CORRECTED form for the same policy, and entered the first CORRECTED form."
+    source_text: "i8962 (2025) p. 2: \"use the information on the Form 1095-A with the “CORRECTED” box checked to figure the PTC\"; \"Do not use the information on the Form 1095-A with the “VOID” box checked or the previously received Form 1095-A to complete Form 8962.\""
+    why: "The wording and help say yes only for a form marked VOID or for \"an original\" that a later corrected form replaces. A filer holding an earlier CORRECTED form that a later corrected form has replaced would answer no, because that form is not an original, yet it is a superseded form the line must exclude."
+    bound: ""
+```

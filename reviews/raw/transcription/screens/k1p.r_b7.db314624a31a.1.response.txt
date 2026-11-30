@@ -1,0 +1,12 @@
+```yaml
+verdict: "UNCLEAR"
+findings:
+  - kind: "UNCLEAR"
+    situation: "Box 7 on the K-1 has no dollar figure but contains \"STMT\" or an asterisk pointing to an attached statement that reports royalties."
+    irs_text: "i1065sk1 p. 14: \"the partnership will enter an asterisk (*) ... and enter “STMT” in the dollar amount entry space to indicate the information is provided on an attached statement\"; p. 15 Box 7: \"Report royalties on Schedule E (Form 1040), line 4.\""
+    why: "The screen heading asks about \"an amount or STMT\", but the \"What this asks\" text says only \"Does box 7 (royalties) show an amount?\". A filer who reads the narrower text could answer NO for a STMT-only box 7, and the tool would then drop royalties that must go on Schedule E, line 4."
+  - kind: "UNCLEAR"
+    situation: "Box 7 is printed as \"0\" or \"-0-\", so the filer has no royalties to report."
+    irs_text: "i1065sk1 p. 15, Box 7. Royalties: \"Report royalties on Schedule E (Form 1040), line 4.\""
+    why: "Taken literally, a printed zero is \"an amount\", so a filer could tick YES and the tool would refuse. Zero royalties is exactly what the tool computes correctly when the answer is NO."
+```

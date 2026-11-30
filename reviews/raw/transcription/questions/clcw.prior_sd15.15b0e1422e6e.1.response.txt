@@ -1,0 +1,9 @@
+```yaml
+verdict: "WIDE"
+findings:
+  - kind: "WIDE"
+    situation: "A filer who filed a joint 2024 return but files separately for 2025 enters line 15 of the joint 2024 Schedule D, which includes the spouse's long-term loss."
+    source_text: "i1040sd p. 10: \"If you and your spouse once filed a joint return and are filing separate returns for 2025, any capital loss carryover from the joint return can be deducted only on the return of the spouse who actually had the loss.\""
+    why: "The question asks for \"The amount on line 15 of your 2024 Schedule D\" with no allocation, so the truthful joint-return figure flows into lines 9 and 13. The worksheet would then carry the other spouse's loss onto this filer's separate return."
+    bound: ""
+```

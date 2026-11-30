@@ -1,0 +1,138 @@
+lines:
+  - id: household.h_married_or_died
+    printed: "(helper)"
+    label: "Married at year end or spouse died in 2025"
+    type: Bool
+    expr:
+      op: test
+      any:
+        - op: test
+          eq: ["household.married", {const: true}]
+        - op: test
+          eq: ["household.spouse_died_2025", {const: true}]
+
+  - id: household.h_hoh_test1_count
+    printed: "(helper)"
+    label: "Number of dependent entries meeting head of household Test 1"
+    type: Count
+    expr:
+      op: sum_over
+      collection: dependent
+      field: dependent.one
+      where:
+        op: test
+        eq: ["dependent.hoh_test1", {const: true}]
+
+  - id: household.h_hoh_test2_count
+    printed: "(helper)"
+    label: "Number of dependent entries meeting head of household Test 2"
+    type: Count
+    expr:
+      op: sum_over
+      collection: dependent
+      field: dependent.one
+      where:
+        op: test
+        eq: ["dependent.hoh_test2", {const: true}]
+
+  - id: household.h_hoh_eligible
+    printed: "(helper)"
+    label: "Head of household eligibility from the supplied household and dependent facts"
+    type: Bool
+    expr:
+      op: test
+      all:
+        - op: test
+          eq: ["household.unmarried", {const: true}]
+        - op: test
+          any:
+            - op: test
+              gt: ["household.h_hoh_test1_count", {const: 0, type: Count}]
+            - op: test
+              all:
+                - op: test
+                  eq: ["household.home_cost", {const: true}]
+                - op: test
+                  gt: ["household.h_hoh_test2_count", {const: 0, type: Count}]
+
+  - id: household.hoh_fails
+    printed: "(helper)"
+    label: "Head of household filing status fails the household facts"
+    type: Bool
+    expr:
+      op: test
+      all:
+        - op: test
+          eq: ["f1040.status", {const: "hoh"}]
+        - op: test
+          not:
+            op: test
+            eq: ["household.h_hoh_eligible", {const: true}]
+    note: "Required interface. Chosen reading: true only when Form 1040 status is head of household and the supplied household facts fail the HOH tests. Test 1 uses the dependent form's HOH Test 1 field, which includes the parent-home cost; Test 2 uses the dependent form's HOH Test 2 field plus household.home_cost. A qualifying child who is not represented in the dependent collection is outside this helper."
+
+  - id: household.qss_fails
+    printed: "(helper)"
+    label: "Qualifying surviving spouse filing status fails the household facts"
+    type: Bool
+    expr:
+      op: test
+      all:
+        - op: test
+          eq: ["f1040.status", {const: "qss"}]
+        - op: test
+          any:
+            - op: test
+              eq: ["household.qss_eligible", {const: false}]
+            - op: test
+              eq: ["household.spouse_died_2025", {const: true}]
+            - op: test
+              eq: ["household.married", {const: true}]
+    note: "Required interface. Chosen reading: true when QSS is selected and either the all-five-tests QSS question is false, the spouse died in 2025 (which cannot qualify for QSS), or the taxpayer is married at the end of 2025."
+
+  - id: household.cp_marriage_ended
+    printed: "(helper)"
+    label: "Community-property marriage ended during 2025 by divorce or legal separation"
+    type: Bool
+    expr:
+      op: test
+      all:
+        - op: test
+          eq: ["household.community_property", {const: true}]
+        - op: test
+          eq: ["household.cp_married", {const: true}]
+    note: "Required interface. Chosen reading: true when the taxpayer lived in a community property state in 2025 and answered yes to the community-property marriage question, which describes being married during 2025 before a divorce or legal separation. A 2025 death is not treated here because the separate spouse-died question addresses that situation for filing status."
+
+  - id: household.filing_status_conflict
+    printed: "(helper)"
+    label: "Selected filing status conflicts with the household facts"
+    type: Bool
+    expr:
+      op: test
+      any:
+        - op: test
+          eq: ["household.hoh_fails", {const: true}]
+        - op: test
+          eq: ["household.qss_fails", {const: true}]
+        - op: test
+          all:
+            - op: test
+              eq: ["f1040.status", {const: "single"}]
+            - op: test
+              eq: ["household.h_married_or_died", {const: true}]
+        - op: test
+          all:
+            - op: test
+              eq: ["f1040.status", {const: "mfj"}]
+            - op: test
+              not:
+                op: test
+                eq: ["household.h_married_or_died", {const: true}]
+        - op: test
+          all:
+            - op: test
+              eq: ["f1040.status", {const: "mfs"}]
+            - op: test
+              not:
+                op: test
+                eq: ["household.h_married_or_died", {const: true}]
+    note: "Required interface. Chosen reading: reports a conflict between the selected filing status and the household facts. HOH and QSS conflicts use the specific failure flags; single conflicts with married-at-year-end or spouse-died-in-2025 facts; MFJ and MFS require one of those facts."

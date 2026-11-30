@@ -1,0 +1,16 @@
+```yaml
+verdict: "WIDE"
+findings:
+  - kind: "WIDE"
+    situation: "The filer holds land or a building mainly for appreciation, but its gross rent is 2% or more of the smaller of its unadjusted basis or FMV, so it is still an ordinary rental activity that the tool computes correctly on line 21."
+    irs_text: "i8582 (2025) p. 3, Exceptions 3: \"The rental of property is incidental to an activity of holding property for investment if the main purpose of holding the property is to realize a gain from its appreciation and the gross rental income is less than 2% of the smaller of the unadjusted basis or the fair market value (FMV) of the property.\""
+    why: "The question (\"Do you hold it mainly to sell at a gain rather than to rent (as an investment...)\") asks only about main purpose and leaves out the 2% gross-rent test. A filer whose rent meets or exceeds 2% must answer YES and is refused, even though the IRS still treats the property as a rental reported on Schedule E."
+  - kind: "NARROW"
+    situation: "The filer rents out property that was mainly used in a trade or business the filer owns an interest in, and the rent is under 2% of the smaller of unadjusted basis or FMV, so the rental is incidental to a nonrental trade or business activity."
+    irs_text: "i8582 (2025) p. 3, Exceptions 3: \"The rental of property is incidental to a trade or business activity if: a. You own an interest in the trade or business activity during the tax year, b. The rental property was mainly used in the trade or business activity ... and c. The gross rental income from the property is less than 2% ...\""
+    why: "This is the other half of the same 'incidental to a nonrental activity' exception that the refusal invokes. The property is neither held mainly to sell nor open to the public in set hours, so a truthful filer answers NO and the tool computes it as a rental activity."
+  - kind: "UNCLEAR"
+    situation: "The filer leases a commercial unit to a single tenant, such as a shop or office, that serves the public during business hours."
+    irs_text: "i8582 (2025) p. 4, Exceptions 4: \"You customarily make the rental property available during defined business hours for nonexclusive use by various customers.\""
+    why: "The question says \"make it available during set business hours for use by many customers\" and leaves out \"nonexclusive\" and \"customarily.\" A landlord whose tenant's customers use the premises during set hours could reasonably read the question as describing their property, although an exclusive lease does not qualify for the exception."
+```

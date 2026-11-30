@@ -1,0 +1,61 @@
+changes:
+  tax_year: 2026
+  form: scope
+  entries:
+  - change: C-PRI-11
+    evidence:
+    - doc: f1040s1
+      page: 3
+      quote: Moving expenses for members of the Armed Forces and the intelligence community
+    - doc: plaw-119-21
+      page: 95
+      quote: (other than a member of the Armed Forces of the United States) who moves pursuant to a change in assignment which
+        requires relocation shall be treated for purposes
+    verified: draft
+    note: 'Schedule 1 line 14 widens: from 2026 an employee or new appointee of the intelligence community (other than a member
+      of the Armed Forces) who moves for a change in assignment that requires relocation is treated as a member of the Armed
+      Forces moving under a permanent change of station (26 U.S.C. 217(k)(2), plaw-119-21 p. 95). The tool still refuses the
+      deduction (scope.military_move, through scope.schedule1); the operations widen the class the screen reaches: scope.armed_forces
+      also asks about the intelligence community, so its Yes opens the moving question for that class too. The questions beneath
+      scope.armed_forces (the reservist questions and New York ny_it201.ask.active_duty) are then asked of intelligence community
+      employees as well; each asks its own fact, so the answer is No where it does not apply. The id keeps its name. The 2025
+      written in scope.military_move is left to the year literals of adoption (T-324). Decided by the coordinator under the
+      owner delegation of 2026-11-24 (lane ty26c); the alternative, a separate intelligence community screen, adds an input
+      and its ripple; to reverse, drop these operations and add it.'
+    operations:
+    - set:
+        line: scope.armed_forces
+        field: label
+        from: In 2022 or later, did you (or, on a joint return, your spouse) serve in the U.S. armed forces, Coast Guard,
+          reserves or National Guard?
+        to: In 2022 or later, did you (or, on a joint return, your spouse) serve in the U.S. armed forces, Coast Guard, reserves
+          or National Guard, or work for the U.S. intelligence community as an employee or new appointee?
+    - set:
+        line: scope.armed_forces
+        field: expr.source
+        from: In 2022 or later, did you (or, on a joint return, your spouse) serve in the U.S. armed forces, Coast Guard,
+          reserves or National Guard?
+        to: In 2022 or later, did you (or, on a joint return, your spouse) serve in the U.S. armed forces, Coast Guard, reserves
+          or National Guard, or work for the U.S. intelligence community as an employee or new appointee?
+    - set:
+        line: scope.military_move
+        field: label
+        from: Do you want to deduct moving costs, not paid back, of a 2025 move to a new permanent post under military orders,
+          or storage fees while you (or, on a joint return, your spouse) were posted outside the United States?
+        to: Do you want to deduct moving costs, not paid back, of a 2025 move to a new permanent post under military orders
+          or, as an employee or new appointee of the intelligence community, for a change in assignment that requires relocation,
+          or storage fees while you (or, on a joint return, your spouse) were posted outside the United States?
+    - set:
+        line: scope.military_move
+        field: expr.source
+        from: Do you want to deduct moving costs, not paid back, of a 2025 move to a new permanent post under military orders,
+          or storage fees while you (or, on a joint return, your spouse) were posted outside the United States?
+        to: Do you want to deduct moving costs, not paid back, of a 2025 move to a new permanent post under military orders
+          or, as an employee or new appointee of the intelligence community, for a change in assignment that requires relocation,
+          or storage fees while you (or, on a joint return, your spouse) were posted outside the United States?
+    - set_question:
+        input: scope.armed_forces
+        field: tick
+        from: In the armed forces, Coast Guard, reserves or National Guard since 2022
+        to: In the armed forces, Coast Guard, reserves or National Guard since 2022, or an employee or new appointee of the
+          intelligence community

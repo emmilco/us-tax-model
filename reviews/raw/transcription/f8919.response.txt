@@ -1,0 +1,46 @@
+```yaml
+lines:
+  - id: f8919.line6
+    printed: "6"
+    label: "Total wages. Combine lines 1 through 5 in column (f). Enter here and on Form 1040, 1040-SR, or 1040-NR, line 1g"
+    type: NonNegDollars
+    expr: {op: copy, from: person.f8919_firms}
+    note: "The IRS text says line 6 is the combined column (f) totals of lines 1 through 5 of all of this person's Forms 8919. Those firm rows are in the sibling collection f8919firm, which a Form 8919 entry may not sum directly. I copied this person's aggregate person.f8919_firms and read it as the total of f8919firm.wages over the person's firms. The catalog gives only the field's name and type, so that meaning is assumed, not confirmed."
+  - id: f8919.line7
+    printed: "7"
+    label: "Maximum amount of wages subject to social security tax"
+    type: NonNegDollars
+    expr: {op: param, ref: ss.base}
+  - id: f8919.line8
+    printed: "8"
+    label: "Total social security wages and social security tips (total of boxes 3 and 7 on Form(s) W-2), railroad retirement (RRTA) compensation (subject to the 6.2% rate), and unreported tips subject to social security tax from Form 4137, line 10. See instructions"
+    type: NonNegDollars
+    expr: {op: sum, of: [person.wages, person.f4137_line10]}
+    refuses: [person.rrta]
+    note: "The W-2 boxes 3 and 7 are in the sibling collection w2, which a Form 8919 entry may not sum directly. I read person.wages as this person's total of boxes 3 and 7 on Forms W-2; the catalog does not state its computation, so this is assumed. I read person.f4137_line10 as this person's Form 4137, line 10. RRTA compensation is not computed; the line refuses when person.rrta is true."
+  - id: f8919.line9
+    printed: "9"
+    label: "Subtract line 8 from line 7. If line 8 is more than line 7, enter -0- here and on line 10"
+    type: NonNegDollars
+    expr: {op: subtract_floor0, from: f8919.line7, take: f8919.line8}
+  - id: f8919.line10
+    printed: "10"
+    label: "Wages subject to social security tax. Enter the smaller of line 6 or line 9"
+    type: NonNegDollars
+    expr: {op: smaller_of, of: [f8919.line6, f8919.line9]}
+  - id: f8919.line11
+    printed: "11"
+    label: "Multiply line 10 by 0.062 (social security tax rate)"
+    type: NonNegDollars
+    expr: {op: multiply_rate, amount: f8919.line10, rate: {param: f8919.rate_062}}
+  - id: f8919.line12
+    printed: "12"
+    label: "Multiply line 6 by 0.0145 (Medicare tax rate)"
+    type: NonNegDollars
+    expr: {op: multiply_rate, amount: f8919.line6, rate: {param: f8919.rate_0145}}
+  - id: f8919.line13
+    printed: "13"
+    label: "Add lines 11 and 12. Enter here. Include as tax on your annual tax return (Schedule 2 (Form 1040), line 6, or Form 1040-SS, Part I, line 6c)"
+    type: NonNegDollars
+    expr: {op: sum, of: [f8919.line11, f8919.line12]}
+```

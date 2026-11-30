@@ -1,0 +1,9 @@
+```yaml
+lines:
+  - key: "4c"
+    status: MATCH
+    reason: "When Part II does not apply, the line is $0. With one employer it is the larger of line 4a or line 4b, as the form says. With more than one employer it is worksheet line 2, the sum of column (d), which is the greater of column (b) or (c), as the instructions direct. Form 4137 column (c) tips, mixed or nonqualified tips, and tips larger than box 5 wages are refused and named."
+  - key: "14a"
+    status: MATCH
+    reason: "Sums column (b) of the more-than-one-employer worksheet over each person with a valid SSN, as worksheet line 2 directs. It counts only FLSA-eligible overtime and includes overtime not in box 1, as the line 14a instructions direct. It uses the employer-reported amount or methods 1 to 4 at time-and-a-half or double time: as is, divide by 3, multiply by 1/2, or multiply by 1/4. Other methods and special section 7 rules are refused and named."
+```

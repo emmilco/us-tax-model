@@ -1,0 +1,10 @@
+verdict: "NARROW"
+findings:
+  - kind: "NARROW"
+    situation: "A filer carries only a post-2017 NOL into 2025, and the allowable NOL deduction is limited to the lesser of that NOL or 80% of excess taxable income."
+    irs_text: "the NOL deduction ... cannot exceed the sum of: (1) the NOLs carried to the year from tax years beginning before January 1, 2018; plus, (2) the lesser of: (a) the NOLs carried to the year from tax years beginning after December 31, 2017, or (b) 80% of the excess ... over the NOLs carried to the year from tax years beginning before January 1, 2018" (i172 p. 1).
+    why: "The question asks only about pre-2018 NOLs, so this filer truthfully answers NO; the tool then subtracts the full carried NOL and never applies the 80% limitation."
+  - kind: "WIDE"
+    situation: "A filer has a pre-2018 NOL but the total carried NOL is fully allowed because the post-2017 NOL does not exceed the 80% limitation."
+    irs_text: "NOL deduction ... cannot exceed the sum of ... (1) ... before January 1, 2018; plus (2) the lesser of ..." (i172 p. 1).
+    why: "The question asks 'Did any of the net operating loss carried into 2025 arise in a tax year that began before January 1, 2018?' and thus forces YES; but when the limitation does not reduce the total, the tool's simple full-NOL subtraction would be correct."

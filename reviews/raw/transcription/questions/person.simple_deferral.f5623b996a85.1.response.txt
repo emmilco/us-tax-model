@@ -1,0 +1,14 @@
+```yaml
+verdict: "WIDE"
+findings:
+  - kind: "WIDE"
+    situation: "A self-employed filer who elected Roth SIMPLE IRA salary reduction contributions for 2025 enters them, and the full amount flows to Schedule 1, line 16 (and on to Form 7206 line 9, the IRA worksheet line 9 and QBI) as a deduction."
+    source_text: "p560 p. 17: 'Salary reduction contributions to a Roth SIMPLE IRA are includible in gross income and subject to federal income tax withholding'; p560 p. 39, Step 20/21: 'Enter the amount of designated Roth contributions included on steps 9 and 17 ... Subtract step 20 from step 19. This is your maximum deductible contribution'"
+    why: "The question asks for all salary reduction contributions 'to your SIMPLE IRA', which includes Roth SIMPLE IRA contributions. Those can't be deducted on Schedule 1, line 16, so the deduction is too high. They do belong on Form 8880, line 2, so the two lines need different amounts that this one question can't give."
+    bound: ""
+  - kind: "WIDE"
+    situation: "A self-employed filer who also works as a W-2 employee for another employer and defers salary into that employer's SIMPLE IRA (W-2 box 12 code S) reports those deferrals here as well."
+    source_text: "Question: 'The salary reduction contributions you made for yourself to your SIMPLE IRA for 2025'; p560 p. 17: 'Sole proprietors and partners deduct contributions for themselves on line 16 of Schedule 1'; f8880 p. 2: 'These amounts may be shown in box 12 of your Form(s) W-2'"
+    why: "The wording doesn't limit the amount to the SIMPLE IRA plan of the filer's own business. Deferrals already left out of W-2 wages would be deducted again on Schedule 1, line 16, and could be counted twice on Form 8880, line 2."
+    bound: ""
+```

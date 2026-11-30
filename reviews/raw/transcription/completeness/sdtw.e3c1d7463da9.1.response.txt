@@ -1,0 +1,9 @@
+```yaml
+claims:
+  - item: "sdtw.line4"
+    sentences:
+      - quote: "If applicable, enter instead the smaller amount you entered on the dotted line next to line 4e of Form 4952."
+        page: "i1040sd p. 16"
+    why_uncovered: "sdtw.line4 always takes Form 4952 line 4e under the default allocation that counts capital gain first, or zero when there is no Form 4952. No question asks whether the filer entered a smaller amount on the dotted line next to line 4e. No refusal covers that case either. A filer who used the dotted line would get the wrong line 4 amount."
+    effect: "amount"
+```

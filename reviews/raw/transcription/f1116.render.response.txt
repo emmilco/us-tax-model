@@ -1,0 +1,87 @@
+```yaml
+lines:
+  - key: "1a (Total)"
+    status: MATCH
+    reason: "Each column's line 1a is its foreign-source dividends plus interest, and the total adds the columns. The f1116.adjust refusal covers the qualified-dividend adjustment. The foreign_gain refusal covers capital gains and capital gain distributions, so including the dividends unadjusted on line 1a follows the 'No adjustments required' instruction."
+  - key: "3a"
+    status: MATCH
+    reason: "If itemizing, the program enters Schedule A line 4 (medical) plus line 5e. Income tax on line 5a is refused, the sales-tax election is refused, and line 5e is the SALT-limited amount, which keeps within 'Don't include more state and local taxes on Form 1116, lines 2 and 3a, than ... line 5e'. If not itemizing, it enters the standard deduction from line 12e, as the instructions say ('If you don't itemize deductions, enter your standard deduction on line 3a')."
+  - key: "3b"
+    status: MATCH
+    reason: "Schedule 1 Part II adjustments (line 26) are entered without student loan interest (line 21), which the instructions route to line 4b. Schedule 1-A lines 30 and 37 are never in line 26, matching 'Don't include the enhanced deduction for seniors' and the routing of car loan interest to line 4b."
+  - key: "3c"
+    status: MATCH
+    reason: "Add lines 3a and 3b, as the form says."
+  - key: "3e"
+    status: MATCH
+    reason: "Gross income from all sources is built from wage, interest, dividend, retirement, social security and Schedule 1 income, plus capital gains before losses (each gain entry) and capital gain distributions. This follows 'total capital and ordinary gains (before subtracting any losses), and all other income'. Business gross receipts are refused by f1116.business."
+  - key: "6 (Total)"
+    status: MATCH
+    reason: "Each column adds lines 3g and 4a, and the total adds the columns. The other lines are zero in supported cases: line 2 (state income tax) is refused via itemized_unread, line 4b is refused via asset_method when interest must be apportioned, and line 5 (foreign losses) is refused via foreign_gain."
+  - key: "7 (Total)"
+    status: MATCH
+    reason: "Subtract line 6 from line 1a in each column, then total the columns."
+  - key: "8"
+    status: MATCH
+    reason: "Column (u) adds columns (q) through (t). Rents (r) and other taxes (t) are zero for 1099 dividend and interest taxes, and the totals are summed over the country lines as line 8 directs."
+  - key: "9"
+    status: MATCH
+    reason: "Enter the amount from line 8."
+  - key: "10"
+    status: MATCH
+    reason: "If a carryover is claimed, the program enters Schedule B line 3, column (xiv), per 'Enter the sum of any carryover of foreign taxes (from Schedule B, line 3, column (xiv))'; otherwise zero. A carryback into 2025 cannot exist on an original 2025 return."
+  - key: "11"
+    status: MATCH
+    reason: "Add lines 9 and 10."
+  - key: "12"
+    status: MATCH
+    reason: "Zero, with the f1116.reduction refusal covering the line 12 reductions: Form 2555/4563, Puerto Rico, oil and gas, mineral, Form 5471/8865 failures, boycott, and splitting events."
+  - key: "13"
+    status: MATCH
+    reason: "Zero, with the high_taxed refusal applying the grouping test from Regulations 1.904-4(c): the 15%-or-greater and under-15% withholding groups, with tax compared against the highest section 1 rate times income after deductions."
+  - key: "14"
+    status: MATCH
+    reason: "Line 11 less line 12 (a reduction entered in parentheses) plus line 13 carries out 'Combine lines 11, 12, and 13'."
+  - key: "15"
+    status: MATCH
+    reason: "Enter the amount from line 7."
+  - key: "16"
+    status: MATCH
+    reason: "Zero. The refusals cover the line 16 adjustments: loss-account recapture (loss_accounts), U.S. loss allocation (us_loss), and foreign-loss allocation and section 461(l) losses (another category and business both refused)."
+  - key: "17"
+    status: MATCH
+    reason: "Combine lines 15 and 16."
+  - key: "18"
+    status: MATCH
+    reason: "The program enters (Form 1040 line 11b minus line 14) plus Schedule 1-A line 37, floored at zero, per 'If the result is zero or less, enter -0-'. The Worksheet for Line 18 case is refused by f1116.adjust."
+  - key: "20"
+    status: MATCH
+    reason: "Form 1040 line 16 plus Schedule 2 line 1z. The 'less any tax ... from Form 4972' case is excluded, because lump-sum distributions are refused through retirement.special."
+  - key: "21"
+    status: UNCLEAR
+    reason: "Line 19 follows the IRS conditions: zero when line 18 is zero, '1' when line 17 is more than line 18, and zero when line 17 is zero or less. But the program rounds the ratio to four decimal places, and the line 19 text ('Divide line 17 by line 18') gives no rounding precision; only line 3f states four-place rounding. Whether this rounding is allowed cannot be judged from the text."
+  - key: "22"
+    status: UNCLEAR
+    reason: "Always zero, but no refusal or gate names the case the instructions describe: an excess limitation account under section 960(c) from prior section 951(a) inclusions, with a later distribution of previously taxed earnings. The text gives no way to confirm that this case is outside the returns prepared."
+  - key: "23"
+    status: MATCH
+    reason: "Add lines 21 and 22."
+  - key: "24"
+    status: MATCH
+    reason: "Enter the smaller of line 14 or line 23."
+  - key: "27"
+    status: MATCH
+    reason: "Line 24 of this passive category form is entered on line 27, per 'Enter amounts from Part III, line 24, for each applicable category'."
+  - key: "32"
+    status: MATCH
+    reason: "Lines 25 through 31 are added. Only line 27 can be nonzero, since another category of income is refused."
+  - key: "33"
+    status: MATCH
+    reason: "Enter the smaller of line 20 or line 32."
+  - key: "34"
+    status: MATCH
+    reason: "Zero. The boycott reduction is refused by the f1116.reduction question, whose list includes an international boycott."
+  - key: "35"
+    status: MATCH
+    reason: "Subtract line 34 from line 33. Each refusal names an excluded case the IRS text describes: other categories, foreign currency, creditability, business gross receipts, foreign capital gains, Schedule C (Form 1116), lines 12, 13 and 16, Schedule B lines 2 and 7 and spouse allocation, state income tax on line 2, the asset method, and the Worksheet for Line 18."
+```

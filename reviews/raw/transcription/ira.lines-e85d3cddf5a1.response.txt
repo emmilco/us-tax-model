@@ -1,0 +1,10 @@
+```yaml
+lines:
+  - id: ira.combat_gate
+    printed: "(helper)"
+    label: "If you were a member of the U.S. Armed Forces, earned income includes any nontaxable combat pay you received (worksheet line 8: Nontaxable combat pay. This amount should be reported in box 12 of Form W-2 with code Q or reported on Form 1040, line 1i)"
+    type: Bool
+    expr: {op: copy, from: s8812.combat_pay}
+    cite: "i1040gi 2025, Schedule 1 line 20 instructions (p. 95) and IRA Deduction Worksheet line 8 (p. 98)"
+    note: "The IRS pages do not define this interface; they only say that nontaxable combat pay counts as earned income for IRA purposes and goes on worksheet line 8. The closed input interface gives no input for the combat pay amount, only the existing yes/no question s8812.combat_pay, which asks whether you (or your spouse on a joint return) received nontaxable combat pay in 2025 (Form W-2 box 12 code Q). Reading chosen: this gate is true exactly when that question is answered yes. The line 8 amount then cannot be figured from the supplied inputs, and lines that include combat pay should refuse on it rather than treat the amount as zero. It is not limited to filers with traditional IRA contributions, because no return-level aggregate of the person collection is supplied here to make that test."
+```

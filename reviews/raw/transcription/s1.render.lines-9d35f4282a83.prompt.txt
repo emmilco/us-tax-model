@@ -1,0 +1,1014 @@
+You are checking whether a program's plain-English restatement of each printed line of an IRS form
+or worksheet says what the IRS text says. Work ONLY from the IRS text provided below. Do not rely on
+memory of the tax law or of any software; if the text does not say it, it is not evidence.
+
+# The form
+
+Form id: s1
+Title: Schedule 1 — Additional Income and Adjustments to Income (the lines this tool computes)
+Tax year: 2025
+
+# Restated lines
+
+Each line as the program restates it, with its value type and any refusal rule (a case the program
+declines to compute, naming the form the filer must use instead). Amounts are dollars; a "line N" is
+a line of this form unless another form's id precedes it. A value in quotes after the word helper is
+one of the program's intermediate values; helpers are not printed on the IRS form. Where a line to
+judge is itself a helper (keyed h1, h2, ...), its label states what the program means it to be and
+the restatement is how it is computed; judge both against the text. Other helpers are defined in
+the glossary. "Input" means the filer supplies the amount from the named record.
+
+This is a line-scoped review: only the lines listed here are judged in it; the form's other lines are judged separately.
+
+- printed "7" (NonNegDollars): Choose — [helper "Any unemployment compensation" = true → helper "Unemployment compensation less the amount of a 2025 overpayment repaid"] [helper "Any unemployment compensation" = false → helper "Year parameter sales.zero"]
+- printed "8b" (NonNegDollars): Enter the amount from helper "Gambling winnings, asked only with winnings, prizes or awards (zero otherwise)".
+    refusal: when s1.gambling_business is true, cannot complete Schedule C (gambling as a trade or business). Gambling as a trade or business is reported on Schedule C, with losses and expenses limited to the winnings; this tool does not compute it.
+- printed "8g" (NonNegDollars): Choose — [helper "Did you (or, on a joint return, your spouse) receive an Alaska Permanent Fund dividend in 2025?" = true → helper "Alaska Permanent Fund dividends"] [helper "Did you (or, on a joint return, your spouse) receive an Alaska Permanent Fund dividend in 2025?" = false → helper "Year parameter sales.zero"]
+- printed "8h" (NonNegDollars): Choose — [helper "Did you (or, on a joint return, your spouse) receive jury duty pay in 2025?" = true → helper "Jury duty pay"] [helper "Did you (or, on a joint return, your spouse) receive jury duty pay in 2025?" = false → helper "Year parameter sales.zero"]
+- printed "8i" (NonNegDollars): Choose — [helper "Did you (or, on a joint return, your spouse) have gambling winnings, or receive a prize or an award, in 2025?" = true → helper "Prizes and awards"] [helper "Did you (or, on a joint return, your spouse) have gambling winnings, or receive a prize or an award, in 2025?" = false → helper "Year parameter sales.zero"]
+- printed "8j" (NonNegDollars): Choose — [helper "Did you (or, on a joint return, your spouse) receive income in 2025 from an activity not engaged in for profit, such as a hobby?" = true → helper "Activity not engaged in for profit income"] [helper "Did you (or, on a joint return, your spouse) receive income in 2025 from an activity not engaged in for profit, such as a hobby?" = false → helper "Year parameter sales.zero"]
+- printed "8r" (NonNegDollars): Choose — [helper "Did you (or, on a joint return, your spouse) receive a scholarship or fellowship grant in 2025?" = true → helper "Scholarship and fellowship grants not reported on Form W-2"] [helper "Did you (or, on a joint return, your spouse) receive a scholarship or fellowship grant in 2025?" = false → helper "Year parameter sales.zero"]
+- printed "2a" (NonNegDollars): Choose — [helper "Alimony under an agreement of 2018 or earlier, or a recapture of alimony, asked only when alimony was paid or received since the start of 2023 (false otherwise)" = true → helper "Alimony received, before the screen for more than one agreement, recapture and child support"] [helper "Alimony under an agreement of 2018 or earlier, or a recapture of alimony, asked only when alimony was paid or received since the start of 2023 (false otherwise)" = false → helper "Year parameter sales.zero"]
+- printed "9" (NonNegDollars): Add line 8b, line 8c, line 8f, line 8g, line 8h, line 8i, line 8j, line 8r, and line 8z.
+    refusal: when s1.line8_other is true, cannot complete Schedule 1, line 8 (other income this tool does not compute). Other income on Schedule 1 line 8 other than gambling winnings, canceled debt, income from Form 8889, Alaska Permanent Fund dividends, jury duty pay, prizes and awards, income from an activity not engaged in for profit, scholarship and fellowship grants not on Form W-2 and the supported line 8z items is outside this tool.
+- printed "10" (Dollars): Add line 1, line 2a, line 3, line 7, and line 9.
+- printed "19a" (NonNegDollars): Choose — [helper "Alimony under an agreement of 2018 or earlier, or a recapture of alimony, asked only when alimony was paid or received since the start of 2023 (false otherwise)" = true → helper "Alimony paid, before the screen for more than one agreement, recapture and child support"] [helper "Alimony under an agreement of 2018 or earlier, or a recapture of alimony, asked only when alimony was paid or received since the start of 2023 (false otherwise)" = false → helper "Year parameter sales.zero"]
+- printed "24a" (NonNegDollars): Enter the amount from helper "Jury duty pay you gave to your employer, asked only when there is jury duty pay on line 8h (zero otherwise)".
+    refusal: when s1.jury_over is true, cannot complete Schedule 1, line 24a (more than the jury duty pay received). The jury duty pay given to your employer cannot be more than the jury duty pay reported on line 8h; correct the two amounts.
+- printed "26" (NonNegDollars): Add line 11, line 13, line 15, line 16, line 17, line 18, line 19a, line 20, line 21, and line 25.
+
+# Glossary of helper values and gates
+
+A gate named in a refusal ("when X is true") is listed by its id with its label and restatement.
+Within a glossary entry, an unqualified line name belongs to the form named on that entry.
+
+- s1.has_uc "Any unemployment compensation" (Bool): helper "Unemployment compensation paid in 2025, asked only when unemployment compensation was received (zero otherwise)" > $0 (sales.zero)
+- s1.line7_figured "Unemployment compensation less the amount of a 2025 overpayment repaid" (NonNegDollars): Subtract helper "Amount of a 2025 overpayment of unemployment compensation you repaid in 2025" from helper "Unemployment compensation paid in 2025, asked only when unemployment compensation was received (zero otherwise)". If zero or less, enter -0-.
+    refusal: when s1.uc_unsupported is true, cannot complete Unemployment compensation contributions or earlier-year repayments (Form 1099-G instructions, Pub. 525). Reducing unemployment compensation by program contributions, or repayments of amounts included in an earlier year, is outside this tool.
+- s1.zero "Year parameter sales.zero" (NonNegDollars): Enter $0 (sales.zero).
+- s1.gambling_winnings_if_winnings "Gambling winnings, asked only with winnings, prizes or awards (zero otherwise)" (NonNegDollars): Choose — [helper "Did you (or, on a joint return, your spouse) have gambling winnings, or receive a prize or an award, in 2025?" = true → helper "Gambling winnings not attributable to a trade or business"] [helper "Did you (or, on a joint return, your spouse) have gambling winnings, or receive a prize or an award, in 2025?" = false → helper "Year parameter sales.zero"]
+- s1.gambling_business "Gambling winnings of a professional gambler" (Bool): Choose — [helper "Any gambling winnings" = true → helper "Are you (or your spouse) in the trade or business of gambling (a professional gambler)?"] [helper "Any gambling winnings" = false → helper "Year parameter household.no (false)"]
+- s1.alaska_any "Did you (or, on a joint return, your spouse) receive an Alaska Permanent Fund dividend in 2025?" (Bool): Input — Did you (or, on a joint return, your spouse) receive an Alaska Permanent Fund dividend in 2025?
+- s1.alaska_dividend "Alaska Permanent Fund dividends" (NonNegDollars): Input — Alaska Permanent Fund dividends paid to you (and, on a joint return, your spouse) in 2025, as shown on the document the state of Alaska sends with the payment, without reducing them by any energy relief payment; zero if none
+- s1.jury_any "Did you (or, on a joint return, your spouse) receive jury duty pay in 2025?" (Bool): Input — Did you (or, on a joint return, your spouse) receive jury duty pay in 2025?
+- s1.jury_pay "Jury duty pay" (NonNegDollars): Input — Jury duty pay you (and, on a joint return, your spouse) received in 2025, including any you gave to your employer; zero if none
+- s1.winnings_any "Did you (or, on a joint return, your spouse) have gambling winnings, or receive a prize or an award, in 2025?" (Bool): Input — Did you (or, on a joint return, your spouse) have gambling winnings, or receive a prize or an award, in 2025?
+- s1.prizes "Prizes and awards" (NonNegDollars): Input — Prizes and awards you (and, on a joint return, your spouse) received in 2025 that are not gambling winnings, not wages from an employer and not Olympic or Paralympic medals or USOC prize money (for example a contest, quiz or drawing prize, or a scholarship prize you need not use for education), goods or services at their fair market value; leave out a prize you refused and a prize transferred under the section 74(b) rules; zero if none
+- s1.hobby_any "Did you (or, on a joint return, your spouse) receive income in 2025 from an activity not engaged in for profit, such as a hobby?" (Bool): Input — Did you (or, on a joint return, your spouse) receive income in 2025 from an activity not engaged in for profit, such as a hobby?
+- s1.hobby_income "Activity not engaged in for profit income" (NonNegDollars): Input — Income you (and, on a joint return, your spouse) received in 2025 from an activity not engaged in for profit, such as a hobby (not a business you report on Schedule C and not the rental of personal property); zero if none
+- s1.scholarship_any "Did you (or, on a joint return, your spouse) receive a scholarship or fellowship grant in 2025?" (Bool): Input — Did you (or, on a joint return, your spouse) receive a scholarship or fellowship grant in 2025?
+- s1.scholarship_taxable "Scholarship and fellowship grants not reported on Form W-2" (NonNegDollars): Input — Scholarship and fellowship grants you (and, on a joint return, your spouse) received in 2025 that are not reported on a Form W-2; if you were a degree candidate, only the part used for expenses other than tuition and course-related expenses (for example room, board and travel); zero if none
+- s1.alimony_if_any "Alimony under an agreement of 2018 or earlier, or a recapture of alimony, asked only when alimony was paid or received since the start of 2023 (false otherwise)" (Bool): Choose — [helper "Did you (or, on a joint return, your spouse) pay or receive alimony or separate maintenance in 2023, 2024 or 2025?" = true → helper "Did you receive or pay alimony or separate maintenance in 2025 under a divorce or separation agreement entered into on or before December 31, 2018, or must you include or may you deduct a recapture of alimony?"] [helper "Did you (or, on a joint return, your spouse) pay or receive alimony or separate maintenance in 2023, 2024 or 2025?" = false → helper "Year parameter household.no (false)"]
+- s1.alimony_refused "Alimony received, before the screen for more than one agreement, recapture and child support" (NonNegDollars): Enter the amount from helper "Alimony or separate maintenance received in 2025 under an agreement entered into on or before December 31, 2018".
+    refusal: when s1.alimony_unsupported is true, cannot complete Alimony under more than one agreement, recapture of alimony, or payments partly child support (Pub. 504). Alimony from more than one divorce or separation agreement or paid to more than one person, the recapture of alimony (Pub. 504 Worksheet 1), and payments of which part is child support are outside this tool.
+- s1.line8_other "Do you have any income for Schedule 1 line 8 other than the items this tool computes?" (Bool): (helper "The answer to s1.nqdc_pension, asked only when a Form W-2 is listed (false otherwise)" = true or helper "Stock option income not otherwise reported, asked only with employer stock options exercised or their shares sold (false otherwise)" = true or helper "An Olympic or Paralympic medal or prize money, asked only with winnings, prizes or awards (false otherwise)" = true or helper "Did you (or, on a joint return, your spouse) receive in 2025 payments under a long-term care insurance contract, or accelerated death benefits under a life insurance contract (Form 1099-LTC; Form 8853)?" = true or helper "Did you (or, on a joint return, your spouse) receive in 2025 amounts for services performed while an inmate in a penal institution (Schedule 1, line 8u)?" = true or helper "Did you (or, on a joint return, your spouse) receive in 2025 digital assets as ordinary income not reported elsewhere on the return (Schedule 1, line 8v)?" = true)
+- line 8z "Other income. List type and amount:" (a line of this form judged separately) (NonNegDollars): Add oi8z.taxable over every confirmed oi8z entry, within the current person when parent-bound. An unanswered roster is unknown.
+- line 8c "Cancellation of debt" (a line of this form judged separately) (NonNegDollars): Choose — [helper "Was any of your debt canceled or forgiven in 2025?" = true → helper "Cancellation of debt, when a debt was canceled"] [helper "Was any of your debt canceled or forgiven in 2025?" = false → helper "Year parameter sales.zero"]
+- line 8f "Income from Form 8889" (a line of this form judged separately) (NonNegDollars): Add person.hsa_taxable over every confirmed person entry, within the current person when parent-bound. An unanswered roster is unknown.
+- line 1 "Taxable refunds, credits, or offsets of state and local income taxes" (a line of this form judged separately) (NonNegDollars): Choose — [refund helper "Any state or local income tax refund received in 2025" = false → helper "Year parameter sales.zero"] [refund helper "Any state or local income tax refund received in 2025" = true → refund helper "Taxable part of your refund (zero when you did not itemize for 2024 or deducted general sales taxes)"]
+- line 3 "Business income or (loss). Attach Schedule C" (a line of this form judged separately) (Dollars): Add person.sc_total over every confirmed person entry, within the current person when parent-bound. An unanswered roster is unknown.
+    refusal: when s1.ebl is true, cannot complete Form 461 (Limitation on Business Losses). A Schedule C loss above the excess business loss threshold is outside this tool.
+- s1.paid_refused "Alimony paid, before the screen for more than one agreement, recapture and child support" (NonNegDollars): Enter the amount from helper "Alimony or separate maintenance paid in 2025 under an agreement entered into on or before December 31, 2018".
+    refusal: when s1.alimony_unsupported is true, cannot complete Alimony under more than one agreement, recapture of alimony, or payments partly child support (Pub. 504). Alimony from more than one divorce or separation agreement or paid to more than one person, the recapture of alimony (Pub. 504 Worksheet 1), and payments of which part is child support are outside this tool.
+- s1.jury_to_employer_if_pay "Jury duty pay you gave to your employer, asked only when there is jury duty pay on line 8h (zero otherwise)" (NonNegDollars): Choose — [helper "Jury duty pay on line 8h is more than zero" = true → helper "Jury duty pay you gave to your employer because your employer paid your salary while you served on the jury"] [helper "Jury duty pay on line 8h is more than zero" = false → helper "Year parameter sales.zero"]
+- s1.jury_over "The jury duty pay given to the employer is more than the jury duty pay on line 8h" (Bool): helper "Jury duty pay you gave to your employer, asked only when there is jury duty pay on line 8h (zero otherwise)" > line 8h
+- line 11 "Educator expenses" (a line of this form judged separately) (NonNegDollars): Add person.educator_deduction over every confirmed person entry, within the current person when parent-bound. An unanswered roster is unknown.
+- line 13 "Health savings account deduction. Attach Form 8889" (a line of this form judged separately) (NonNegDollars): Add person.hsa_deduction over every confirmed person entry, within the current person when parent-bound. An unanswered roster is unknown.
+- line 15 "Deductible part of self-employment tax. Attach Schedule SE" (a line of this form judged separately) (NonNegDollars): Add person.se_line13 over every confirmed person entry, within the current person when parent-bound. An unanswered roster is unknown.
+- line 16 "Self-employed SEP, SIMPLE, and qualified plans" (a line of this form judged separately) (NonNegDollars): Add person.s16 over every confirmed person entry, within the current person when parent-bound. An unanswered roster is unknown.
+- line 17 "Self-employed health insurance deduction" (a line of this form judged separately) (NonNegDollars): Add person.sehi over every confirmed person entry, within the current person when parent-bound. An unanswered roster is unknown.
+- line 18 "Penalty on early withdrawal of savings" (a line of this form judged separately) (NonNegDollars): Add interest.penalty over every confirmed interest entry, within the current person when parent-bound. An unanswered roster is unknown.
+- line 20 "IRA deduction" (a line of this form judged separately) (NonNegDollars): Enter the amount from ira helper "The total of lines 12a and 12b for Schedule 1, line 20".
+- line 21 "Student loan interest deduction" (a line of this form judged separately) (NonNegDollars): Enter the amount from sli helper "Student loan interest deduction (Schedule 1, line 21)".
+- line 25 "Total other adjustments. Add lines 24a through 24z" (a line of this form judged separately) (NonNegDollars): Enter the amount from line 24a.
+- s1.uc_paid_if_any "Unemployment compensation paid in 2025, asked only when unemployment compensation was received (zero otherwise)" (NonNegDollars): Choose — [helper "Did you (or, on a joint return, your spouse) receive unemployment compensation in 2025?" = true → helper "Unemployment compensation paid to you in 2025"] [helper "Did you (or, on a joint return, your spouse) receive unemployment compensation in 2025?" = false → helper "Year parameter sales.zero"]
+- s1.uc_repaid "Amount of a 2025 overpayment of unemployment compensation you repaid in 2025" (NonNegDollars): Input — Amount you (or, on a joint return, your spouse) repaid in 2025 of an overpayment of unemployment compensation received in 2025 (zero if none)
+- s1.uc_unsupported "Did you (or, on a joint return, your spouse), in 2025 or any earlier year, make contributions to a governmental unemployment compensation program (including amounts withheld from your wages for it, and payments you made yourself, such as for coverage you elected as a self-employed person; not counting tax an employer paid on your wages, paid family leave or disability insurance contributions), or repay in 2025 any unemployment compensation you included in income in an earlier year?" (Bool): Input — Did you (or, on a joint return, your spouse), in 2025 or any earlier year, make contributions to a governmental unemployment compensation program (including amounts withheld from your wages for it, and payments you made yourself, such as for coverage you elected as a self-employed person; not counting tax an employer paid on your wages, paid family leave or disability insurance contributions), or repay in 2025 any unemployment compensation you included in income in an earlier year?
+- s1.gambling_winnings "Gambling winnings not attributable to a trade or business" (NonNegDollars): Input — Gambling winnings you (or, on a joint return, your spouse) had in 2025 that are not attributable to a trade or business: box 1 of every Form W-2G plus winnings with no Form W-2G (lotteries, raffles, fantasy sports leagues, a lump sum from selling a right to future lottery payments, and the fair market value of noncash prizes such as cars), without subtracting any losses; zero if none
+- s1.has_gambling "Any gambling winnings" (Bool): helper "Gambling winnings, asked only with winnings, prizes or awards (zero otherwise)" > $0 (sales.zero)
+- s1.gambling_pro "Are you (or your spouse) in the trade or business of gambling (a professional gambler)?" (Bool): Input — Are you (or, on a joint return, your spouse) in the trade or business of gambling (a professional gambler)?
+- s1.no "Year parameter household.no (false)" (Bool): Enter false (household.no).
+- s1.alimony_any "Did you (or, on a joint return, your spouse) pay or receive alimony or separate maintenance in 2023, 2024 or 2025?" (Bool): Input — Did you (or, on a joint return, your spouse) pay or receive alimony or separate maintenance in 2023, 2024 or 2025?
+- s1.alimony "Did you receive or pay alimony or separate maintenance in 2025 under a divorce or separation agreement entered into on or before December 31, 2018, or must you include or may you deduct a recapture of alimony?" (Bool): Input — Did you (or, on a joint return, your spouse) receive or pay alimony or separate maintenance in 2025 under a divorce or separation agreement entered into on or before December 31, 2018 (counting only payments made before any change after 2018 that expressly applies the post-2018 rules, that is, one that states that the post-2018 alimony rules apply, or that alimony isn't deductible by the payer or isn't included in the recipient's income), or must you include or may you deduct a recapture of alimony?
+
+    Alimony under an agreement entered into after 2018 is neither income nor deductible; answer false for it.
+- s1.alimony_received "Alimony or separate maintenance received in 2025 under an agreement entered into on or before December 31, 2018" (NonNegDollars): Input — Alimony or separate maintenance you (or, on a joint return, your spouse) received in 2025 under a divorce or separation agreement entered into on or before December 31, 2018 (cash payments only); zero if none.
+
+    Counting as cash payments:
+    - cash, checks or money orders the payer paid to a third party for you under the instrument, such as for your medical expenses, rent, utilities or tuition, or at your written request in place of alimony paid to you, if the request states that you both intend the payments to be alimony and the payer received it before filing the return for the year of the payments
+    - premiums the payer must pay under the instrument for insurance on the payer's life to the extent you own the policy
+
+    Do not include:
+    - child support
+    - noncash property settlements
+    - your own part of community income
+    - payments to keep up or the use of the payer's property
+    - payments your divorce or separation instrument designates as not alimony (it states that the payments aren't deductible as alimony by the payer and are excludable from your income)
+    - payments from a spouse with whom you file a joint return
+    - payments made while you and the payer were members of the same household if you were legally separated under a decree of divorce or separate maintenance (a home you formerly shared is one household, even if you physically separate yourselves in the home, unless one of you was preparing to leave and left no later than 1 month after the payment)
+    - payments made after the agreement was changed after 2018 in a way that expressly applies the post-2018 rules, that is, a change that states that the post-2018 alimony rules apply, or that alimony isn't deductible by the payer or isn't included in your income
+- s1.alimony_unsupported "Does any of these apply to alimony you received or paid: payments under more than one divorce or separation agreement, or paid to more than one person; a recapture of alimony; or payments of which part is not alimony (child support, including an amount reduced on a contingency relating to a child; payments for a home either of you owns; or a part that must continue after the recipient's death)?" (Bool): Input — Does any of these apply to alimony you (or, on a joint return, your spouse) received or paid?
+
+    - payments under more than one divorce or separation agreement, or paid to more than one person
+    - a recapture of alimony (payments that decreased or ended during the first 3 calendar years, Pub. 504 Worksheet 1)
+    - payments of which part is not alimony:
+      - child support (including payments that fell short of the total of child support and alimony required, and an amount the instrument reduces on a contingency relating to a child, such as reaching a certain age, or at a time associated with one)
+      - payments for a home either of you owns (mortgage, real estate taxes, insurance, repairs; Pub. 504 Table 4)
+      - payments of which any part must continue, in cash or property, for any period after the recipient spouse's death (even if the instrument does not say so, for example under state law), or payments for which a payment due after the death is a substitute
+- s1.nqdc_pension_if_w2 "The answer to s1.nqdc_pension, asked only when a Form W-2 is listed (false otherwise)" (Bool): Choose — [scope helper "The return has a Form W-2" = true → helper "Did you (or, on a joint return, your spouse) receive in 2025 a pension or annuity from a nonqualified deferred compensation plan or a nongovernmental section 457 plan (Schedule 1, line 8t; it may be shown in box 11 of Form W-2)?"] [scope helper "The return has a Form W-2" = false → helper "Year parameter household.no (false)"]
+- s1.stock_options_if_options "Stock option income not otherwise reported, asked only with employer stock options exercised or their shares sold (false otherwise)" (Bool): Choose — [s2 helper "In 2025, did you (or, on a joint return, your spouse) exercise stock options from an employer?" = true → helper "Did you (or, on a joint return, your spouse) have income in 2025 from the exercise of stock options that is not otherwise reported on the return (Schedule 1, line 8k)?"] [s2 helper "In 2025, did you (or, on a joint return, your spouse) exercise stock options from an employer?" = false → helper "Year parameter household.no (false)"]
+- s1.olympic_if_winnings "An Olympic or Paralympic medal or prize money, asked only with winnings, prizes or awards (false otherwise)" (Bool): Choose — [helper "Did you (or, on a joint return, your spouse) have gambling winnings, or receive a prize or an award, in 2025?" = true → helper "Did you (or, on a joint return, your spouse) receive in 2025 an Olympic or Paralympic medal or prize money from the United States Olympic and Paralympic Committee (Schedule 1, line 8m)?"] [helper "Did you (or, on a joint return, your spouse) have gambling winnings, or receive a prize or an award, in 2025?" = false → helper "Year parameter household.no (false)"]
+- s1.ltc_payout "Did you (or, on a joint return, your spouse) receive in 2025 payments under a long-term care insurance contract, or accelerated death benefits under a life insurance contract (Form 1099-LTC; Form 8853)?" (Bool): Input — Did you (or, on a joint return, your spouse) receive in 2025 payments under a long-term care insurance contract, or accelerated death benefits under a life insurance contract (Form 1099-LTC; Form 8853)?
+- s1.inmate_wages "Did you (or, on a joint return, your spouse) receive in 2025 amounts for services performed while an inmate in a penal institution (Schedule 1, line 8u)?" (Bool): Input — Did you (or, on a joint return, your spouse) receive in 2025 amounts for services performed while an inmate in a penal institution (Schedule 1, line 8u)?
+- s1.digital_income "Did you (or, on a joint return, your spouse) receive in 2025 digital assets as ordinary income not reported elsewhere on the return (Schedule 1, line 8v)?" (Bool): Input — Did you (or, on a joint return, your spouse) receive in 2025 digital assets as ordinary income not reported elsewhere on the return (Schedule 1, line 8v)?
+- s1.alimony_paid "Alimony or separate maintenance paid in 2025 under an agreement entered into on or before December 31, 2018" (NonNegDollars): Input — Alimony or separate maintenance you (or, on a joint return, your spouse) paid in 2025 to or for a spouse or former spouse under a divorce or separation agreement entered into on or before December 31, 2018 (cash payments only); zero if none.
+
+    Counting as cash payments:
+    - cash, checks or money orders you paid to a third party for the recipient under the instrument, such as for the recipient's medical expenses, rent, utilities or tuition, or at the recipient's written request in place of alimony paid to the recipient, if the request states that you both intend the payments to be alimony and you received it before filing your return for the year of the payments
+    - premiums you must pay under the instrument for insurance on your life to the extent the recipient owns the policy
+
+    Do not include:
+    - child support
+    - noncash property settlements
+    - the recipient's part of community income
+    - payments to keep up or the use of your property
+    - payments your divorce or separation instrument designates as not alimony (it states that the payments aren't deductible as alimony by you and are excludable from the recipient's income)
+    - payments to a recipient with whom you file a joint return
+    - payments made while you and the recipient were members of the same household if you were legally separated under a decree of divorce or separate maintenance (a home you formerly shared is one household, even if you physically separate yourselves in the home, unless one of you was preparing to leave and left no later than 1 month after the payment)
+    - payments made after the agreement was changed after 2018 in a way that expressly applies the post-2018 rules, that is, a change that states that the post-2018 alimony rules apply, or that alimony isn't deductible by you or isn't included in the recipient's income
+- s1.has_jury_pay "Jury duty pay on line 8h is more than zero" (Bool): line 8h > helper "Year parameter sales.zero"
+- s1.jury_to_employer "Jury duty pay you gave to your employer because your employer paid your salary while you served on the jury" (NonNegDollars): Input — The part of the jury duty pay on line 8h that you (or, on a joint return, your spouse) gave to your employer because your employer paid your salary while you served on the jury; zero if none
+- s1.uc_any "Did you (or, on a joint return, your spouse) receive unemployment compensation in 2025?" (Bool): Input — Did you (or, on a joint return, your spouse) receive unemployment compensation in 2025?
+- s1.uc_paid "Unemployment compensation paid to you in 2025" (NonNegDollars): Input — Unemployment compensation paid to you (or, on a joint return, your spouse) in 2025: the total of box 1 of your (or, on a joint return, your spouse's) Forms 1099-G (if box 1 is wrong, the amount actually paid)
+- scope.has_w2 "The return has a Form W-2" (on scope) (Bool): helper "Number of Forms W-2 on the return" > 0 (a count)
+- s1.nqdc_pension "Did you (or, on a joint return, your spouse) receive in 2025 a pension or annuity from a nonqualified deferred compensation plan or a nongovernmental section 457 plan (Schedule 1, line 8t; it may be shown in box 11 of Form W-2)?" (Bool): Input — Did you (or, on a joint return, your spouse) receive in 2025 a pension or annuity from a nonqualified deferred compensation plan or a nongovernmental section 457 plan (Schedule 1, line 8t; it may be shown in box 11 of Form W-2)?
+- s2.options_any "In 2025, did you (or, on a joint return, your spouse) exercise stock options from an employer?" (on s2) (Bool): Input — In 2025, did you (or, on a joint return, your spouse) exercise stock options from an employer?
+- s1.stock_options "Did you (or, on a joint return, your spouse) have income in 2025 from the exercise of stock options that is not otherwise reported on the return (Schedule 1, line 8k)?" (Bool): Input — Did you (or, on a joint return, your spouse) have income in 2025 from the exercise of stock options that is not otherwise reported on the return (Schedule 1, line 8k)?
+- s1.olympic "Did you (or, on a joint return, your spouse) receive in 2025 an Olympic or Paralympic medal or prize money from the United States Olympic and Paralympic Committee (Schedule 1, line 8m)?" (Bool): Input — Did you (or, on a joint return, your spouse) receive in 2025 an Olympic or Paralympic medal or prize money from the United States Olympic and Paralympic Committee (Schedule 1, line 8m)?
+- scope.w2_count "Number of Forms W-2 on the return" (on scope) (Count): Add person.employers over every confirmed person entry, within the current person when parent-bound. An unanswered roster is unknown.
+- person line employers "Total w2.one for this person" (on person) (Count): Add w2.one over every confirmed w2 entry, within the current person when parent-bound. An unanswered roster is unknown.
+- w2.one "One employer entry" (on w2) (Count): Enter 1 (ss.one).
+
+# What to decide
+
+For each printed line, compare the restatement with what the IRS text says for that line: the line's
+own words on the form or worksheet, and any instruction text for it in the pages given. Decide:
+
+- MATCH: the restatement computes what the IRS line says, allowing for wording. A refusal or a
+  helper may narrow a line to the cases the program supports; that is still a MATCH when the
+  restatement is right within those cases and the refusal names what is excluded.
+- MISMATCH: the restatement computes something different from the IRS line: a different operand,
+  direction, rate, threshold, condition, rounding or omission that would change the value. Quote
+  the IRS words that differ.
+- UNCLEAR: the restatement cannot be judged from the IRS text given. Say what is missing.
+
+Judge every line listed above, in order, exactly once, keyed exactly as shown in quotes after
+"printed" (a printed number, or a marker qualified by a line id when rows share it) or by its helper name.
+
+# Output
+
+Return ONLY a YAML document of the form
+
+lines:
+  - key: "<printed number or helper name>"
+    status: MATCH | MISMATCH | UNCLEAR
+    reason: "<one or two sentences; for MISMATCH quote the IRS text that differs>"
+
+No prose before or after the YAML.
+
+# IRS text (archived snapshots; page markers show document, revision and page)
+
+===== f1040s1 (2025; created 2025-07-25) page 1 of 2, as laid out =====
+SCHEDULE 1                                                                                                                    OMB No. 1545-0074
+                                Additional Income and Adjustments to Income
+(Form 1040)
+Department of the Treasury
+                                               Attach to Form 1040, 1040-SR, or 1040-NR.                                       2025
+                                                                                                                              Attachment
+Internal Revenue Service          Go to www.irs.gov/Form1040 for instructions and the latest information.                     Sequence No. 01
+Name(s) shown on Form 1040, 1040-SR, or 1040-NR                                                             Your social security number
+
+
+For 2025, enter the amount reported to you on Form(s) 1099-K that was included in error or for personal items
+sold at a loss . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .
+Note: The remaining amounts reported to you on Form(s) 1099-K should be reported elsewhere on your return depending on the
+nature of the transaction. See www.irs.gov/1099k.
+  Part I       Additional Income
+  1   Taxable refunds, credits, or offsets of state and local income taxes . . . . . . . . . .               .   .        1
+  2a  Alimony received . . . . . . . . . . . . . . . . . . . . . . . . . .                                   .   .       2a
+    b Date of original divorce or separation agreement (see instructions):
+  3   Business income or (loss). Attach Schedule C . . . . . . . . . . . . . . . . .                         . .         3
+  4   Other gains or (losses). Check if any from Form(s):       4797          4684     . . . . . . .         . .         4
+  5   Rental real estate, royalties, partnerships, S corporations, trusts, etc. Attach Schedule E . . .      .  .        5
+  6   Farm income or (loss). Attach Schedule F . . . . . . . . . . . . . . . . . .                           . .         6
+  7   Unemployment compensation. If you repaid a 2025 overpayment (see instructions), check here              and
+      enter amount repaid:                          . . . . . . . . . . . . . . . . . .                      . .         7
+  8   Other income:
+    a Net operating loss . . . . . . . . . . . . . . . . . . . .                           8a (                      )
+    b Gambling . . . . . . . . . . . . . . . . . . . . . . .                               8b
+    c Cancellation of debt . . . . . . . . . . . . . . . . . . .                           8c
+    d Foreign earned income exclusion from Form 2555 . . . . . . . . .                     8d (                      )
+    e Income from Form 8853 . . . . . . . . . . . . . . . . . .                            8e
+    f Income from Form 8889 . . . . . . . . . . . . . . . . . .                             8f
+    g Alaska Permanent Fund dividends         . . . . . . . . . . . . . .                  8g
+    h Jury duty pay . . . . . . . . . . . . . . . . . . . . .                              8h
+    i Prizes and awards . . . . . . . . . . . . . . . . . . . .                             8i
+    j Activity not engaged in for profit income     . . . . . . . . . . . .                 8j
+    k Stock options . . . . . . . . . . . . . . . . . . . . .                              8k
+    l Income from the rental of personal property if you engaged in the rental for
+      profit but were not in the business of renting such property . . . . . .              8l
+    m Olympic and Paralympic medals and USOC prize money (see instructions) .              8m
+    n Section 951(a) inclusion (see instructions) . . . . . . . . . . . .                  8n
+    o Section 951A(a) inclusion (see instructions) . . . . . . . . . . . .                 8o
+    p Section 461(l) excess business loss adjustment . . . . . . . . . .                   8p
+    q Taxable distributions from an ABLE account (see instructions) . . . . .              8q
+    r Scholarship and fellowship grants not reported on Form W-2 . . . . . .                8r
+    s Nontaxable amount of Medicaid waiver payments included on Form 1040, line
+      1a or 1d . . . . . . . . . . . . . . . . . . . . . . .                               8s (                      )
+    t Pension or annuity from a nonqualifed deferred compensation plan or a
+      nongovernmental section 457 plan . . . . . . . . . . . . . .                          8t
+    u Wages earned while incarcerated . . . . . . . . . . . . . . .                        8u
+    v Digital assets received as ordinary income not reported elsewhere. See
+      instructions . . . . . . . . . . . . . . . . . . . . . .                             8v
+    z Other income. List type and amount:
+
+                                                                                    8z
+  9     Total other income. Add lines 8a through 8z . . . . . . . . . . . . . . . . . . .                                9
+ 10     Combine lines 1 through 7 and 9. This is your additional income. Enter here and on Form 1040,
+        1040-SR, or 1040-NR, line 8 . . . . . . . . . . . . . . . . . . . . . . . .                                      10
+For Paperwork Reduction Act Notice, see your tax return instructions.        Cat. No. 71479F         Schedule 1 (Form 1040) 2025 Created 7/25/25
+
+
+===== f1040s1 (2025; created 2025-07-25) page 2 of 2, as laid out =====
+Schedule 1 (Form 1040) 2025                                                                                                            Page 2
+  Part II     Adjustments to Income
+ 11     Educator expenses       . . . . . . . . . . . . . . . . . . . . . . . . . . .                                11
+ 12     Certain business expenses of reservists, performing artists, and fee-basis government officials. Attach
+        Form 2106 . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .                                        12
+ 13     Health savings account deduction. Attach Form 8889 . . . . . . . . . . . . . . . .                           13
+ 14     Moving expenses for members of the Armed Forces. Attach Form 3903. If claiming only storage fees
+        (see instructions), check here      . . . . . . . . . . . . . . . . . . . . . . .                            14
+ 15     Deductible part of self-employment tax. Attach Schedule SE . . . . . . . . . . . . . .                       15
+ 16     Self-employed SEP, SIMPLE, and qualified plans . . . . . . . . . . . . . . . . . .                           16
+ 17     Self-employed health insurance deduction . . . . . . . . . . . . . . . . . . . .                             17
+ 18     Penalty on early withdrawal of savings . . . . . . . . . . . . . . . . . . . . .                             18
+ 19a    Alimony paid . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .                                    19a
+    b   Recipient’s SSN      . . . . . . . . . . . . . . . . . . . . . .
+    c   Date of original divorce or separation agreement (see instructions):
+ 20     IRA deduction. If you are married filing separately and lived apart from your spouse for the entire year
+        (see instructions), check here      . . . . . . . . . . . . . . . . . . . . . . .                            20
+ 21     Student loan interest deduction . . . . . . . . . . . . . . . . . . . . . . .                                21
+ 22     Reserved for future use . . . . . . . . . . . . . . . . . . . . . . . . . .                                  22
+ 23     Archer MSA deduction . . . . . . . . . . . . . . . . . . . . . . . . . .                                     23
+ 24     Other adjustments:
+    a   Jury duty pay (see instructions)    . . . . . . . . . . . . . . .                 24a
+    b   Deductible expenses related to income reported on line 8l from the rental of
+        personal property engaged in for profit . . . . . . . . . . . . .                 24b
+    c   Nontaxable amount of the value of Olympic and Paralympic medals and USOC
+        prize money reported on line 8m . . . . . . . . . . . . . . .                     24c
+    d   Reforestation amortization and expenses . . . . . . . . . . . .                   24d
+    e   Repayment of supplemental unemployment benefits under the Trade Act of
+        1974 . . . . . . . . . . . . . . . . . . . . . . . .                              24e
+    f   Contributions to section 501(c)(18)(D) pension plans . . . . . . . . .            24f
+    g   Contributions by certain chaplains to section 403(b) plans . . . . . . .          24g
+    h   Attorney fees and court costs for actions involving certain unlawful
+        discrimination claims (see instructions) . . . . . . . . . . . . .                24h
+    i   Attorney fees and court costs you paid in connection with an award from the
+        IRS for information you provided that helped the IRS detect tax law violations 24i
+    j   Housing deduction from Form 2555 . . . . . . . . . . . . . .                      24j
+    k   Excess deductions of section 67(e) expenses from Schedule K-1 (Form 1041)         24k
+    z   Other adjustments. List type and amount:
+
+                                                                                  24z
+ 25     Total other adjustments. Add lines 24a through 24z . . . . . . . . . . . . . . . . .                         25
+ 26     Add lines 11 through 23 and 25. These are your adjustments to income. Enter here and on Form
+        1040, 1040-SR, or 1040-NR, line 10 . . . . . . . . . . . . . . . . . . . . . .                               26
+                                                                                                                   Schedule 1 (Form 1040) 2025
+
+
+===== i1040gi (2025; printed date 2026-02-25) page 23 of 126, in reading order =====
+Income
+Generally, you must report all income except income that is exempt from tax by law. For details, see the following instructions and the Schedule 1 instructions, especially the instructions for lines 1 through 7 and Schedule 1, lines 1 through 8z. Also see Pub. 525.
+Forgiveness of Paycheck Protection Program (PPP) Loans
+You don’t need to include the amount of a forgiven PPP Loan in your income. Although you don’t need to report the income from the forgiveness of your PPP Loan on Form 1040 or 1040-SR, you do need to report certain information related to your PPP Loan as an attachment to your tax return. For more information, see Pub. 525.
+Foreign-Source Income
+You must report unearned income, such as interest, dividends, and pensions, from sources outside the United States unless exempt by law or a tax treaty. You must also report earned income, such as wages and tips, from sources outside the United States.
+If you worked abroad, you may be able to exclude part or all of your foreign earned income. For details, see Pub. 54 and Form 2555. Foreign retirement plans. If you were a beneficiary of a foreign retirement plan, you may have to report the undistributed income earned in your plan. However, if you were the beneficiary of a Canadian registered retirement plan, see Rev. Proc. 2014-55, 2014-44 I.R.B. 753, available at IRS.gov/irb/ 2014-44_IRB#RP-2014-55, to find out if you can elect to defer tax on the undistributed income. Report distributions from foreign pension plans on lines 5a and 5b.
+Foreign accounts and trusts. You must complete Part III of Schedule B if you: • Had a foreign account; or • Received a distribution from, or were a grantor of, or a transferor to, a foreign trust. You may also have to file Form 3520.
+Foreign financial assets. If you had foreign financial assets in 2025, you may have to file Form 8938. See Form 8938 and its instructions.
+Chapter 11 Bankruptcy Cases
+If you are a debtor in a chapter 11 bankruptcy case, income taxable to the bankruptcy estate and reported on the estate’s income tax return includes: • Earnings from services you performed after the beginning of the case (both wages and self-employment income); and • Income from property described in section 541 of title 11 of the U.S. Code that you either owned when the case began or that you acquired after the case began and before the case was closed, dismissed, or converted to a case under a different chapter.
+Because this income is taxable to the estate, don’t include this income on your own individual income tax return. The only exception is for purposes of figuring your self-employment tax. For that purpose, you must take into account all your self-employment income for the year from services performed both before and after the beginning of the case. Also, you (or the trustee if one is appointed) must allocate between you and the bankruptcy estate the wages, salary, or other compensation and withheld income tax reported to you on Form W-2. A similar allocation is required for income and withheld income tax reported to you on Forms 1099. You must also include a statement that indicates you filed a chapter 11 case and that explains how income and withheld income tax reported to you on Forms W-2 and 1099 are allocated between you and the estate. For more details, including acceptable allocation methods, see Notice 2006-83, 2006-40 I.R.B. 596, available at IRS.gov/irb/ 2006-40_IRB#NOT-2006-83.
+Community Property States
+Community property states include Arizona, California, Idaho, Louisiana, Nevada, New Mexico, Texas, Washington, and Wisconsin. If you and your spouse lived in a community property state, you must usually follow state law to determine what is community income and
+what is separate income. For details, see Form 8958 and Pub. 555. Nevada, Washington, and California domestic partners. A registered domestic partner in Nevada, Washington, or California must generally report half the combined community income of the individual and their domestic partner. See Form 8958 and Pub. 555.
+Rounding Off to Whole Dollars
+You can round off cents to whole dollars on your return and schedules. If you do round to whole dollars, you must round all amounts. To round, drop amounts under 50 cents and increase amounts from 50 to 99 cents to the next dollar. For example, $1.39 becomes $1 and $2.50 becomes $3.
+If you have to add two or more amounts to figure the amount to enter on a line, include cents when adding the amounts and round off only the total.
+If you are entering amounts that include cents, make sure to include the decimal point. There is no cents column on the form.
+The lines on Forms 1040 and 1040-SR are the same. References to lines in the following instructions refer to the line on either form.
+!
+CAUTION
+Line 1a
+Total Amount From Form(s) W-2, Box 1
+Enter the total amount from Form(s) W-2, box 1. If a joint return, also include your spouse’s income from Form(s) W-2, box 1.
+If you earned wages while you were an inmate in a penal institution, report these amounts on Schedule 1, line 8u. Do not report these wages on line 1a. See the instructions for Schedule 1, line 8u.
+!
+CAUTION
+23
+Need more information or forms? Visit IRS.gov.
+
+
+===== i1040gi (2025; printed date 2026-02-25) page 89 of 126, in reading order =====
+1. You received a refund in 2025 that is for a tax year other than 2024. 2. You received a refund other than an income tax refund, such as a general sales tax or real property tax refund, in 2025 of an amount deducted or credit claimed in an earlier year. 3. You had taxable income on your 2024 Form 1040 or 1040-SR, line 15, but no tax on your Form 1040 or 1040-SR, line 16, because of the 0% tax rate on net capital gain and qualified dividends in certain situations. 4. Your 2024 state and local income tax refund is more than your 2024 state and local income tax deduction minus the amount you could have deducted as your 2024 state and local general sales taxes. 5. You made your last payment of 2024 estimated state or local income tax in 2025. 6. You owed alternative minimum tax in 2024. 7. You couldn’t use the full amount of credits you were entitled to in 2024 because the total credits were more than the amount shown on your 2024 Form 1040 or 1040-SR, line 18. 8. You could be claimed as a dependent by someone else in 2024. 9. You received a refund because of a jointly filed state or local income tax return, but you aren’t filing a joint 2025 Form 1040 or 1040-SR with the same person.
+Lines 2a and 2b
+Alimony Received
+Line 2a
+Enter amounts received as alimony or separate maintenance pursuant to a divorce or separation agreement entered into on or before December 31, 2018, unless that agreement was changed after December 31, 2018, to expressly provide that alimony received isn’t included in your income. Alimony received is not included in your income if you entered into a divorce or separation agreement after December 31, 2018. If you are including alimony in your income, you must let the person who made the payments know your social security num-
+ber. If you don’t, you may have to pay a penalty. For more details, see Pub. 504. If you are including alimony payments from more than one divorce or separation agreement in your income, enter the total of all alimony received on line 2a.
+Line 2b
+On line 2b, enter the month and year of your original divorce or separation agreement that relates to the alimony payment, if any, reported on line 2a. If you have alimony payments from more than one divorce or separation agreement, on line 2b enter the month and year of the divorce or separation agreement for which you received the most income. Attach a statement listing the month and year of the other agreements.
+Line 3
+Business Income or (Loss)
+If you operated a business or practiced your profession as a sole proprietor, report your income and expenses on Schedule C.
+Line 4
+Other Gains or (Losses)
+If you sold or exchanged assets used in a trade or business, and are filing Form 4797, include the amount from Form 4797, line 18b, on line 4 and check the “4797” box. For more information, see the Instructions for Form 4797.
+If Form 4797 isn’t otherwise required, include the amount from Form 4684, line 31, on line 4 and check the “4684” box. For more information, see the Instructions for Form 4684.
+Line 7
+Unemployment Compensation
+You should receive a Form 1099-G showing in box 1 the total unemployment compensation paid to you in 2025. Report this amount on line 7.
+If the amount reported in box 1 of your Form(s) 1099-G is incorrect, report on line 7 only the actual amount of unemployment compensation paid to you in 2025.
+!
+CAUTION
+If you made contributions to a governmental unemployment compensation program and you aren't itemizing deductions, reduce the amount you report on line 7 by those contributions. If you are itemizing deductions, see the instructions on Form 1099-G.
+If you received an overpayment of unemployment compensation in 2025, subtract the amount you repaid from the total amount you received. Enter the result on line 7. Also, check the box on line 7 and enter the amount you repaid in the entry space. If, in 2025, you repaid more than $3,000 of unemployment compensation that you included in gross income in an earlier year, see Repayments in Pub. 525 for details on how to report the payment.
+Beginning in 2025, if you made
+contributions to a governmen-
+TIP
+tal paid family leave program, you will now include the full amount of those contributions in your income. If you itemize your deductions on Schedule A, you can include the amounts contributed as part of the state and local taxes that you paid.
+If you received unemployment
+compensation in 2025, your
+TIP
+state may issue an electronic Form 1099-G instead of it being mailed to you. Check your state’s unemployment compensation website for more information.
+Lines 8a Through 8z
+Other Income
+Do not report on lines 8a through 8z any income from self-employment or fees re- ceived as a notary public. Instead, you must use Schedule C, even if you don’t have any business expenses. Also don’t report on lines 8a through 8z any nonemployee compensation shown on Form 1099-MISC, 1099-NEC, or 1099-K (unless it isn’t self-employment income, such as income from a hobby or a
+!
+CAUTION
+89
+
+
+===== i1040gi (2025; printed date 2026-02-25) page 91 of 126, in reading order =====
+sporadic activity). Instead, see the Instructions for Recipient included on Form 1099-MISC, or 1099-NEC, to find out where to report that income. For more information about what is being reported on Form 1099-K, see the Instructions for Payee included on that form and visit IRS.gov/1099K.
+Line 8a
+Net operating loss (NOL) deduction. Enter any deduction for an NOL from an earlier year. Enter the amount in the preprinted parentheses (as a negative number). The amount of your deduction will be subtracted from the other amounts of income listed on lines 8b through 8z. See the Instructions for Form 172 for details.
+Line 8b
+Gambling. Enter gambling winnings not attributable to a trade or business. Gambling winnings include lotteries, raffles, a lump-sum payment from the sale of a right to receive future lottery payments, etc. For details on gambling losses, see the instructions for Schedule A, line 16.
+Attach Form(s) W-2G to Form
+1040 or 1040-SR if any federal
+TIP
+income tax was withheld.
+Line 8c
+Cancellation of debt. Enter any canceled debt. Canceled debt may be shown in box 2 of Form 1099-C. However, part or all of your income from cancellation of debt may be nontaxable. See Pub. 4681 or go to IRS.gov and enter “canceled debt” or “foreclosure” in the search box.
+Line 8d
+Foreign earned income exclusion and housing exclusion from Form 2555. Enter the amount of your foreign earned income and housing exclusion from Form 2555, line 45. Enter the amount in the preprinted parentheses (as a negative number). The amount from Form 2555, line 45, will be subtracted from the other amounts of income listed on lines 8a through 8c and lines 8e through 8z.
+Complete the Foreign Earned Income Tax Worksheet if you enter an amount on Form 2555, line 45.
+Line 8e
+Income from Form 8853. Enter the total of the amounts from Form 8853, lines 8, 12, and 26. See Pub. 969.
+You may have to pay an additional tax if you received a taxable distribution from an Archer MSA or Medicare Advantage MSA. See the Instructions for Form 8853.
+!
+CAUTION
+Line 8f
+Income from Form 8889. Enter the total of the amounts from Form 8889, lines 16 and 20.
+You may have to pay an additional tax if you received a taxable distribution from a health savings account. See the Instructions for Form 8889.
+!
+CAUTION
+Line 8h
+Jury duty pay. Enter any jury duty pay and see the instructions for line 24a.
+Line 8i
+Prizes and awards. Enter prizes and awards but see the instructions for line 8m, Olympic and Paralympic medals and USOC prize money, later.
+Line 8j
+Activity not engaged in for profit income. See Pub. 525.
+Line 8k
+Stock options. Enter any income from the exercise of stock options not otherwise reported on Form 1040 or 1040-SR, line 1h.
+Line 8l
+Income from the rental of personal property if you engaged in the rental for profit but were not in the business of renting such property. Also see the instructions for line 24b, later.
+Line 8m
+Olympic and Paralympic medals and USOC prize money. The value of Olympic and Paralympic medals and the amount of United States Olympic Committee (USOC) prize money you receive on account of your participation in the Olympic or Paralympic Games may be nontaxable. These amounts should be reported to you in box 3 of Form 1099-MISC. To see if these amounts are nontaxable, first figure your adjusted gross income, including the amount of your medals and prize money. If your adjusted gross income is not more than $1,000,000 ($500,000 if married filing separately), these amounts are nontaxable and you should include the amount in box 3 of Form 1099-MISC on line 8m, then subtract it by including it on line 24c.
+Line 8n
+Section 951(a) inclusion. Section 951 generally requires that a U.S. shareholder of a controlled foreign corporation include in income its pro rata share of the corporation’s subpart F income and its amount determined under section 956. Enter on line 8n the sum of any amounts reported on lines 1a through 1h and line 2 of your Forms 5471, Schedule(s) I.
+Line 8o
+Section 951A(a) inclusion. Section 951A generally requires that a U.S. shareholder of a controlled foreign corporation include in income its global intangible low-taxed income (GILTI). Enter on line 8o from your Forms 8992 the sum of any amounts reported on Part II, line 5. Remember to attach copies of your Forms 8992.
+If you made a section 962 election and have an income inclusion under section 951 or 951A, do not report that income on line 8n or 8o, as applicable. Instead, report the tax with respect to the section 962 election on Form 1040 or 1040-SR, line 16, and attach a statement showing how you figured the tax that includes the gross amounts of section 951 and section 951A income.
+!
+CAUTION
+91
+
+
+===== i1040gi (2025; printed date 2026-02-25) page 92 of 126, in reading order =====
+Line 8p
+461(l) excess business loss adjustment. Enter the amount of your excess business loss from Form 461, line 16.
+Line 8q
+Taxable distributions from an ABLE account. Distributions from this type of account may be taxable if (a) they are more than the designated beneficiary’s qualified disability expenses, and (b) they were not included in a qualified rollover. See Pub. 907 for more information.
+You may have to pay an additional tax if you received a taxable distribution from an ABLE account. See the Instructions for Form 5329.
+!
+CAUTION
+Line 8r
+Scholarship and fellowship grants not reported on Form W-2. Enter the amount of scholarship and fellowship grants not reported on Form W-2. However, if you were a degree candidate, include on line 8r only the amounts you used for expenses other than tuition and course-related expenses. For example, amounts used for room, board, and travel must be reported on line 8r.
+Line 8s
+Nontaxable amount of Medicaid waiver payments included on Form 1040, line 1a or 1d. Certain Medicaid waiver payments you received for caring for someone living in your home with you may be nontaxable. Your nontaxable Medicaid waiver payments should be reported to you on Form(s) W-2 in box 12, Code II. If nontaxable payments were reported to you in box 1 of Form(s) W-2, report the amount on Form 1040 or 1040-SR, line 1a. If you did not receive a Form W-2 for nontaxable payments, or you received nontaxable payments that you didn’t report on line 1a, and choose to include nontaxable amounts in earned income for purposes of claiming a credit or other tax benefit, report the amount on Form 1040 or 1040-SR, line 1d. Then, on line 8s, enter the total amount of the nontaxable payments reported on Form 1040 or 1040-SR, line 1a or 1d, in
+the entry space in the preprinted parentheses (as a negative number). For more information about these payments, see Pub. 525. If you do not have a separate trade or business of providing these services, enter any nontaxable Medicaid waiver payments on Schedule 1, line 8s. Also, enter your Medicaid waiver payments reported on Form 1099-MISC or Form 1099-NEC on Form 1040, line 1d.
+Line 8t
+Pension or annuity from a nonqualified deferred compensation plan or a nongovernmental section 457 plan. Enter the amount that you received as a pension or annuity from a nonqualified deferred compensation plan or a nongovernmental 457 plan. This may be shown in box 11 of Form W-2. If you received such an amount but box 11 is blank, contact your employer or the payer for the amount received.
+Line 8u
+Wages earned while incarcerated. Enter the amount that you received for services performed while an inmate in a penal institution. You may receive Form(s) W-2 or Form(s) 1099.
+Line 8v
+Digital assets not reported elsewhere. If, in 2025, you received ordinary income in connection with digital assets that isn’t reported elsewhere on your return (for example, digital assets, such as income from forks, staking, or mining, which aren’t wages reported on line 1a or capital gain or loss reported on Form 8949 and Schedule D), report this income on line 8v. Don’t report a gift or inheritance of digital assets on line 8v. For more information, go to IRS.gov/ Digital-Assets If you used a broker to effect the sale of a digital asset, your broker should send you Form 1099-DA. You must answer the digital asset question on Form 1040 whether or not you received a Form 1099-DA.
+Line 8z
+Other income. Use line 8z to report any taxable income not reported else-
+where on your return or other schedules. List the type and amount of income. If necessary, include a statement showing the required information. For more details, see Miscellaneous Income in Pub. 525. Examples of income to report on line 8z include the following. • Reimbursements or other amounts received for items deducted in an earlier year, such as medical expenses, real estate taxes, general sales taxes, or home mortgage interest. See Recoveries in Pub. 525 for details on how to figure the amount to report. • Reemployment trade adjustment assistance (RTAA) payments. These payments should be shown in box 5 of Form 1099-G. • Loss on certain corrective distributions of excess deferrals. See Retirement Plan Contributions in Pub. 525. • Dividends on insurance policies if they exceed the total of all net premiums you paid for the contract. • Recapture of a charitable contribution deduction relating to the contribution of a fractional interest in tangible personal property. See Fractional Interest in Tangible Personal Property in Pub. 526. Interest and an additional 10% tax apply to the amount of the recapture. See the instructions for Schedule 2, line 17g. • Recapture of a charitable contribution deduction if the charitable organization disposes of the donated property within 3 years of the contribution. See Recapture if no exempt use in Pub. 526. • Taxable part of disaster relief payments. See Pub. 525 to figure the taxable part, if any. If any of your disaster relief payment is taxable, attach a statement showing the total payment received and how you figured the taxable part. • Taxable distributions from a Coverdell education savings account (ESA) or a qualified tuition program (QTP). Distributions from these accounts may be taxable if (a) in the case of distributions from a QTP, they are more than the qualified higher education expenses of the designated beneficiary in 2025 or, in the case of distributions from an ESA, they are more than the qualified education expenses of the designated beneficiary in 2025; and (b) they were not included in a qualified rollover. Nontaxa-
+92
+
+
+===== i1040gi (2025; printed date 2026-02-25) page 95 of 126, in reading order =====
+Medicare premiums you voluntarily pay to obtain insurance in your name that is similar to qualifying private health insurance can be used to figure the deduction. Amounts paid for health insurance coverage from retirement plan distributions that were nontaxable because you are a retired public safety officer can’t be used to figure the deduction.
+For more details, see Instructions for Form 7206.
+If you qualify to take the deduction, use the Self-Employed Health Insurance Deduction Worksheet to figure the amount you can deduct. Exceptions. Use Form 7206 instead of the Self-Employed Health Insurance Deduction Worksheet in these instructions to figure your deduction if any of the following applies. • You had more than one source of income subject to self-employment tax. • You file Form 2555. • You are using amounts paid for qualified long-term care insurance to figure the deduction. Use Pub. 974 instead of the worksheet in these instructions if the insurance plan was considered to be established under your business and was obtained through the Marketplace, and advance payments of the premium tax credit were made or you are claiming the premium tax credit.
+Line 18
+Penalty on Early Withdrawal of Savings
+The Form 1099-INT or Form 1099-OID you received will show the amount of any penalty you were charged.
+Lines 19a, 19b, and 19c
+Alimony Paid
+Line 19a
+If you made payments to or for your spouse or former spouse under a divorce or separation agreement entered into on or before December 31, 2018, you may be able to take this deduction. You can’t take a deduction for alimony payments you made to or for your spouse if you
+entered into your divorce or separation agreement after December 31, 2018, or if you entered into the agreement on or before December 31, 2018, and the agreement was changed after December 31, 2018, to expressly provide that alimony received is not included in your former spouse’s income. Use Tax Topic 452 or see Pub. 504.
+Line 19c
+On line 19c, enter the month and year of your original divorce or separation agreement that relates to this deduction for alimony paid.
+Line 20
+IRA Deduction
+If you made any nondeductible
+contributions to a traditional
+TIP
+individual retirement arrangement (IRA) for 2025, you must report them on Form 8606.
+You are entitled to a deduction
+for your contribution to a tradi-
+TIP
+tional IRA regardless of age.
+If you made contributions to a traditional IRA for 2025, you may be able to take an IRA deduction. But you, or your spouse if filing a joint return, must have had earned income to do so. For IRA purposes, earned income includes alimony and separate maintenance payments reported on Schedule 1, line 2a. If you were a member of the U.S. Armed Forces, earned income includes any nontaxable combat pay you received. If you were self-employed, earned income is generally your net earnings from self-employment if your personal services were a material income-producing factor. For more details, see Pub. 590-A. A statement should be sent to you by June 1, 2026, that shows all contributions to your traditional IRA for 2025.
+Use the IRA Deduction Worksheet to figure the amount, if any, of your IRA deduction. But read the following list before you fill in the worksheet. 1. You can’t deduct contributions to a Roth IRA. But you may be able to take the retirement savings contributions credit (saver’s credit). See the instructions for Schedule 3, line 4.
+2. If you are filing a joint return and you or your spouse made contributions to both a traditional IRA and a Roth IRA for 2025, don’t use the IRA Deduction Worksheet in these instructions. Instead, see Pub. 590-A to figure the amount, if any, of your IRA deduction. 3. You can’t deduct elective deferrals to a 401(k) plan, 403(b) plan, section 457 plan, SIMPLE IRA plan, or the federal Thrift Savings Plan. Except for designated Roth contributions, these amounts aren’t included as income in box 1 of your Form W-2. 4. If you made contributions to your IRA in 2025 that you deducted for 2024, don’t include them in the worksheet. 5. If you received income from a nonqualified deferred compensation plan or nongovernmental section 457 plan that is included in box 1 of your Form W-2, or in box 1 of Form 1099-NEC, don’t include that income on line 8 of the worksheet. The income should be shown in (a) box 11 of your Form W-2, (b) box 12 of your Form W-2 with code Z, or (c) box 15 of Form 1099-MISC. If it isn’t, contact your employer or the payer for the amount of the income. 6. You must file a joint return to deduct contributions to your spouse’s IRA. Enter the total IRA deduction for you and your spouse on line 20. 7. Don’t include rollover contributions in figuring your deduction. Instead, see the instructions for Form 1040 or 1040-SR, lines 4a and 4b. 8. Don’t include trustees’ fees that were billed separately and paid by you for your IRA. 9. Don’t include any repayments of qualified reservist distributions. You can’t deduct them. For information on how to report these repayments, see Qualified reservist repayments in Pub. 590-A. 10. If the total of your IRA deduction on line 20 plus any nondeductible contributions to your traditional IRAs shown on Form 8606 is less than your total traditional IRA contributions for 2025, see Pub. 590-A for special rules.
+Were You Covered by a Retirement Plan? If you were covered by a retirement plan (qualified pension,
+95
+
+
+===== i1040gi (2025; printed date 2026-02-25) page 99 of 126, as laid out =====
+Student Loan Interest Deduction Worksheet—Schedule 1, Line 21
+
+ Before you begin:                      If the instructions for Schedule 1, line 24z, have you enter a write-in adjustment on line 24z, figure that
+                                        write-in before completing this worksheet (see the instructions for Schedule 1, line 24z).
+                                        Be sure you have read the Exception in the instructions for this line to see if you can use this worksheet
+                                        instead of Pub. 970 to figure your deduction.
+  1.   Enter the total interest you paid in 2025 on qualified student loans (see the instructions for line 21). Don’t
+       enter more than $2,500 . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 1.
+  2.   Enter the amount from Form 1040 or 1040-SR, line 9 . . . . . . . . . . . . . . . . . . . . . . . . . 2.
+  3.   Enter the total of the amounts from Schedule 1, lines 11 through 20, and 23 and
+       25 . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 3.
+  4.   Subtract line 3 from line 2 . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 4.
+  5.   Enter the amount shown below for your filing status.
+       • Single, head of household, or qualifying
+        surviving spouse—$85,000                                                                                       ...........
+                                                                                                                                               5.
+       • Married filing jointly—$170,000
+  6.   Is the amount on line 4 more than the amount on line 5?
+             No. Skip lines 6 and 7, enter -0- on line 8, and go to line 9.
+             Yes. Subtract line 5 from line 4 . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 6.
+  7.   Divide line 6 by $15,000 ($30,000 if married filing jointly). Enter the result as a decimal (rounded to at
+       least three places). If the result is 1.000 or more, enter 1.000 . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 7.                                 .
+  8.   Multiply line 1 by line 7 . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 8.
+  9.   Student loan interest deduction. Subtract line 8 from line 1. Enter the result here and on Schedule 1,
+       line 21.
+       Don’t include this amount in figuring any other deduction on your return (such as on Schedule A, C,
+       E, etc.) . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 9.
+
+
+
+   2. Any person who was your de-                                   books and supplies. The expenses must                                      Line 24b
+pendent when the loan was taken out.                                be for education in a degree, certificate,
+                                                                    or similar program at an eligible educa-                                   Enter the deductible expenses related to
+   3. Any person you could have
+                                                                    tional institution. An eligible education-                                 income reported on line 8l from the rent-
+claimed as a dependent for the year the
+                                                                    al institution includes most colleges,                                     al of personal property you engaged in
+loan was taken out except that:
+                                                                    universities, and certain vocational                                       for profit but were not in the business of
+   a. The person filed a joint return;                                                                                                         renting such property.
+                                                                    schools. For details, see Pub. 970.
+   b. The person had gross income that
+                                                                                                                                               Line 24c
+was equal to or more than the exemption
+amount for that year or $5,200 for 2025;
+                                                                    Line 22
+                                                                    Line 22 has been reserved for future use.                                  Enter the nontaxable amount of the val-
+or                                                                                                                                             ue of Olympic and Paralympic medals
+   c. You, or your spouse if filing
+                                                                    Line 23
+                                                                                                                                               and USOC prize money reported on
+jointly, could be claimed as a dependent                                                                                                       line 8m.
+on someone else’s return.
+                                                                    Archer MSA Deduction
+   However, a loan isn’t a qualified stu-                                                                                                      Line 24d
+                                                                    See Form 8853.
+dent loan if (a) any of the proceeds were                                                                                                      Enter reforestation amortization and ex-
+used for other purposes, or (b) the loan
+                                                                    Lines 24a Through 24z                                                      penses (see the Instructions for Form
+was from either a related person or a                                                                                                          4562).
+person who borrowed the proceeds un-                                Line 24a
+der a qualified employer plan or a con-
+                                                                    Jury duty pay. Enter your jury duty                                        Line 24e
+tract purchased under such a plan. For
+                                                                    pay if you gave the pay to your employ-                                    Enter repayment of supplemental unem-
+details, see Pub. 970.
+                                                                    er because your employer paid your sal-                                    ployment benefits under the Trade Act
+Qualified higher education expenses.                                ary while you served on the jury.                                          of 1974 (see Pub. 525).
+Qualified higher education expenses
+generally include tuition, fees, room and
+board, and related expenses such as
+
+
+
+                                                                                                                                                                                       99
+
+
+===== i1040gi (2025; printed date 2026-02-25) page 117 of 126, in reading order =====
+your spouse, or a dependent enrolled in health insurance through the Marketplace. Eligible individuals may have advance payments of the premium tax credit made on their behalf directly to the insurance company. You (or whoever enrolled you) should have received Form 1095-A from the Marketplace with information about your coverage and any advance credit payments. Complete Form 8962 to determine the amount of your premium tax credit, if any. If the premium tax credit you can claim exceeds your advance credit payments, your net premium tax credit will be shown on Form 8962, line 26. Enter that amount, if any, on line 9. For more information, see the Instructions for Form 8962.
+Line 10
+Amount Paid With Request for Extension To File
+If you got an automatic extension of time to file Form 1040, 1040-SR, or 1040-NR by filing Form 4868 or by making a payment, enter the amount of the payment or any amount you paid with Form 4868. If you paid a fee when making your payment, don’t include on line 10 the fee you were charged. Also, include any amounts paid with Form 2350.
+Line 11
+Excess Social Security and Tier 1 RRTA Tax Withheld
+If you, or your spouse if filing a joint return, had more than one employer for 2025 and total wages of more than $176,100, too much social security or
+tier 1 railroad retirement (RRTA) tax may have been withheld. You can take a credit on this line for the amount withheld in excess of $10,918.20. But if any one employer withheld more than $10,918.20, you can’t claim the excess on your return. The employer should adjust the tax for you. If the employer doesn’t adjust the overcollection, you can file a claim for refund using Form 843. Figure this amount separately for you and your spouse. You can’t claim a refund for excess tier 2 RRTA tax on Form 1040, 1040-SR, or 1040-NR. Instead, use Form 843.
+Line 12
+Credit for Federal Tax on Fuels
+Enter any credit for federal excise taxes paid on fuels that are ultimately used for a nontaxable purpose (for example, an off-highway business use). Attach Form 4136.
+Lines 13a Through 13z Other Payments or Refundable Credits
+Line 13b
+If you are claiming a credit for repayment of amounts you included in your income in an earlier year because it appeared you had a right to the income, enter the amount on line 13b. See Pub. 525 for details about this credit.
+Line 13c
+Enter any net elective payment election amount from Form 3800, Part III, line 6, column (j).
+Line 13d
+If you elected to pay your net 965 tax liability in installments, report the deferred amount on line 13d. Enter the amount of net 965 tax liability remaining to be paid in future years.
+Line 13z
+Other refundable credits. Use line 13z to report the credit under section 960(c) with respect to an excess limitation account. If an increase in the limitation under section 960(c) is more than your U.S. income tax reported on Form 1116, Part III, line 20, the amount of the excess is deemed an overpayment of tax and can be claimed on line 13z as a refundable credit. See section 960(c)(5). Enter “960(c)” and the amount of the credit. See section 960(c) for more information about the circumstances under which an excess in limitation arises. Also, see the instructions for Form 1116, Part III, line 22, for your increase in limitation. Also use line 13z to report the amount of U.S. tax allocable to the U.S. Virgin Islands. Enter “Form 8689” and the amount paid. If you made the election to defer net income tax attributable to the gain on the sale or exchange of qualified farmland property, use Form 1062 to figure the amount of your applicable net tax liability. On line 13z, enter 75% of your applicable net tax liability from Form 1062, line 14. Identify as “1062NL.”
+117
+
+
+===== p525 (2025) page 31 of 42, in reading order =====
+For an explanation of the information found on your Form RRB-1099, see Pub. 915.
+Joint return. If you’re married and file a joint return, you and your spouse must combine your incomes and your social security and equivalent railroad retirement benefits when figuring whether any of your combined benefits are taxable. Even if your spouse didn’t receive any benefits, you must add your spouse’s income to yours when figuring if any of your benefits are taxable.
+Taxable amount. Use the worksheet in the Instructions for Form 1040 to determine the amount of your benefits to include in your income. Pub. 915 also has worksheets you can use. However, you must use the worksheets in Pub. 915 if any of the following situations apply. • You received a lump-sum benefit payment during the year that is for one or more earlier years. • You exclude employer-provided adoption benefits or interest from qualified U.S. savings bonds. • You take the foreign earned income exclusion, the foreign housing exclusion or deduction, the exclusion of income from American Samoa, or the exclusion of income from Puerto Rico by bona fide residents of Puerto Rico.
+Benefits may affect your IRA deduction. You must use the special worksheets in Appendix B of Pub. 590-A to figure your taxable benefits and your IRA deduction if all of the following conditions apply. • You receive social security or equivalent railroad retirement benefits. • You have taxable compensation. • You contribute to your IRA. • You or your spouse is covered by a retirement plan at work.
+How to report. If any of your benefits are taxable, you must use Form 1040 or 1040-SR to report the taxable part. Report your net benefits (as shown on your Forms SSA-1099 and RRB-1099) on line 6a of Form 1040 or 1040-SR. Report the taxable part on line 6b of Form 1040 or 1040-SR. If you elect to use the lump-sum election method, check the box on line 6c of Form 1040 or 1040-SR and see the instructions.
+Nutrition Program for the Elderly. Food benefits you receive under the Nutrition Program for the Elderly aren’t taxable. If you prepare and serve free meals for the program, include in your income as wages the cash pay you receive, even if you’re also eligible for food benefits.
+Payments to reduce cost of winter energy. Payments made by a state to qualified people to reduce their cost of winter energy use aren’t taxable.
+Other Income
+The following brief discussions are arranged in alphabetical order. Other income items briefly discussed below can be found in other publications that provide more information.
+Activity not for profit. You must include on your return income from an activity, even if you don’t expect to make a profit from that activity. An example of this type of activity is a hobby or a farm you operate mostly for recreation and pleasure. Enter this income on Schedule 1 (Form 1040), line 8j. Deductions for expenses related to the activity are limited. They can’t total more than the income you report from the activity and can be taken only if you itemize deductions on Schedule A (Form 1040).
+Alaska Permanent Fund dividend. If you received a payment from Alaska’s mineral income fund (Alaska Permanent Fund dividend), report it as income on Schedule 1 (Form 1040), line 8g. The 2024 Alaska Permanent Fund dividend payment included an energy relief payment as part of the total dividend payment. Do not reduce the amount on line 8g by the energy relief payment portion of the 2024 Alaska Permanent Fund dividend payment; the entire $1,702 Alaska Permanent Fund dividend payment for 2024 is taxable for federal income tax purposes. The state of Alaska sends each recipient a document that shows the amount of the payment with the check. The amount is also reported to the IRS.
+Alimony. Include in your income on Schedule 1 (Form 1040), line 2a, any taxable alimony payments you receive. Amounts you receive for child support aren’t income to you. For complete information, see Pub. 504 and the Instructions for Form 1040.
+Caution: Don’t include alimony payments you receive under a divorce or separation instrument (1) executed after 2018, or (2) executed before 2019 but modified after 2018 if the modification expressly states the alimony isn’t deductible to the payer or includible in your income.
+Below-market loans. A below-market loan is a loan on which no interest is charged or on which the interest is charged at a rate below the applicable federal rate. If you make a below-market gift or demand loan, you must include the forgone interest (at the federal rate) as interest income on your return. These loans are considered a transaction in which you, the lender, are treated as having made: • A loan to the borrower in exchange for a note that requires the payment of interest at the applicable federal rate; and • An additional payment to the borrower, which the borrower transfers back to you as interest.
+Depending on the transaction, the additional payment to the borrower is treated as a: • Gift, • Dividend, • Contribution to capital, • Payment of compensation, or • Another type of payment.
+The borrower may have to report this payment as income, depending on its classification. For more information on below-market loans, see chapter 1 of Pub. 550.
+Bribes. If you receive a bribe, include it in your income.
+Campaign contributions. These contributions aren’t income to a candidate unless they’re diverted to the candidate’s personal use. To be exempt from tax, the contributions must be spent for campaign purposes or kept in a fund for use in future campaigns. However, interest earned on bank deposits, dividends received on contributed securities, and net gains realized on sales of contributed securities are taxable and must be reported on Form 1120-POL. Excess campaign funds transferred to an office account must be included in the officeholder’s income on Schedule 1 (Form 1040), line 8z, in the year transferred.
+Canceled sales contract. If you sell property (such as land or a residence) under a contract, but the contract is canceled and you return the buyer’s money in the same tax year as the original sale, you have no income from the sale. If the contract is canceled and you return the buyer’s money in a later tax year, you must include your gain in your income for the year of the sale. When you return the money and take back the property in the later year, you treat the transaction as a purchase that gives you a new basis in the property equal to the funds you return to the buyer. Special rules apply to the reacquisition of real property where a secured indebtedness (mortgage) to the original seller is involved. For further information, see Repossession in Pub. 537.
+Carpools. Don’t include in your income amounts you receive from the passengers for driving a car in a carpool to and from work. These amounts are considered reimbursement for your expenses. However, this rule doesn’t apply if you have developed carpool arrangements into a profit-making business of transporting workers for hire.
+Cash rebates. A cash rebate you receive from a dealer or manufacturer of an item you buy isn’t income, but you must reduce your basis by the amount of the rebate.
+Example 36. You buy a new car for $24,000 cash and receive a $2,000 rebate check from the manufacturer. The $2,000 isn’t income to you. Your basis in the car is $22,000. This is the basis on which you figure gain or loss if you sell the car, and figure depreciation if you use it for business.
+Casualty insurance and other reimbursements. You generally shouldn’t report these reimbursements on your return unless you’re figuring gain or loss from the casualty or theft. See Pub. 547.
+Charitable gift annuities. If you’re the beneficiary of a charitable gift annuity, you must include the yearly annuity or fixed percentage payment in your income. The payer will report the types of income you received on Form 1099-R. Report the gross distribution from box 1 on Form 1040 or 1040-SR, line 5a, and the part taxed as ordinary income (box 2a minus box 3) on Form 1040 or 1040-SR, line 5b. Report the portion taxed as capital gain as explained in the Instructions for Schedule D (Form 1040).
+Publication 525 (2025)
+31
+
+
+===== p525 (2025) page 33 of 42, in reading order =====
+fees are amounts you receive for services you perform as: • A corporate director; • An executor, administrator, or personal representative of an estate; • A manager of a trade or business you operated before declaring chapter 11 bankruptcy; • A notary public; or • An election precinct official.
+Tip: If you aren’t an employee and the fees for your services from a single payer in the course of the payer’s trade or business total $600 or more for the year, the payer should send you Form 1099-MISC.
+Corporate director. Corporate director fees are self-employment income. Report these payments on Schedule C (Form 1040).
+Personal representatives. All personal representatives must include in their gross income fees paid to them from an estate. If you aren’t in the trade or business of being an executor (for instance, you’re the executor of a friend’s or relative’s estate), report these fees on Schedule 1 (Form 1040), line 8z. If you’re in the trade or business of being an executor, report these fees as self-employment income on Schedule C (Form 1040). The fee isn’t includible in income if it’s waived.
+Manager of trade or business for bankruptcy estate. Include in your income all payments received from your bankruptcy estate for managing or operating a trade or business that you operated before you filed for bankruptcy. Report this income on Schedule 1 (Form 1040), line 8z.
+Notary public. Report payments for these services on Schedule C (Form 1040). These payments aren’t subject to self-employment tax. See the separate Instructions for Schedule SE (Form 1040) for details.
+Election precinct official. You should receive a Form W-2 showing payments for services performed as an election official or election worker. Report these payments on line 1a of Form 1040 or 1040-SR.
+Food program payments to daycare providers. If you operate a daycare service and receive payments under the Child and Adult Care Food Program administered by the Department of Agriculture that aren’t for your services, the payments aren’t included in your income in most cases. However, you must include in your income any part of the payments you don’t use to provide food to individuals eligible for help under the program.
+Foreign currency transactions. If you have a gain on a personal foreign currency transaction because of changes in exchange rates, you don’t have to include that gain in your income unless it’s more than $200. If the gain is more than $200, report it as a capital gain.
+Foster care providers. Generally, payment you receive from a state, a political subdivision, or a qualified foster care placement agency for caring for a qualified foster individual in your home is excluded from your income. However,
+you must include in your income payment to the extent it’s received for the care of more than five qualified foster individuals age 19 years or older. A qualified foster individual is a person who:
+1. Is living in a foster family home; and
+2. Was placed there by:
+a. An agency of a state or one of its political subdivisions, or
+b. A qualified foster care placement agency.
+Difficulty-of-care payments. These are payments that are designated by the payer as compensation for providing the additional care that is required for physically, mentally, or emotionally handicapped qualified foster individuals. A state must determine that the additional compensation is needed, and the care for which the payments are made must be provided in the foster care provider’s home in which the qualified foster individual was placed. Certain Medicaid waiver payments are treated as difficulty-of-care payments when received by an individual care provider for caring for an eligible individual (whether related or unrelated) living in the provider’s home. See Notice 2014-7, available at IRS.gov/irb/ 2014-4_IRB#NOT-2014-7; and related questions and answers, available at IRS.gov/ Individuals/Certain-Medicaid-Waiver-Payments-May-Be-Excludable-From-Income, for more information. You must include in your income difficulty-of-care payments to the extent they’re received for more than: • Ten qualified foster individuals under age 19, or • Five qualified foster individuals age 19 or older.
+Maintaining space in home. If you’re paid to maintain space in your home for emergency foster care, you must include the payment in your income.
+Reporting taxable payments. If you receive payments that you must include in your income and you’re in business as a foster care provider, report the payments on Schedule C (Form 1040). See Pub. 587 to help you determine the amount you can deduct for the use of your home.
+Found property. If you find and keep property that doesn’t belong to you that has been lost or abandoned (treasure trove), it’s taxable to you at its FMV in the first year it’s your undisputed possession.
+Free tour. If you received a free tour from a travel agency for organizing a group of tourists, you must include its value in your income. Report the FMV of the tour on Schedule 1 (Form 1040), line 8z, if you aren’t in the trade or business of organizing tours. You can’t deduct your expenses in serving as the voluntary leader of the group at the group’s request. If you organize tours as a trade or business, report the tour’s value on Schedule C (Form 1040).
+Gambling winnings. You must include your gambling winnings in your income on Schedule
+1 (Form 1040), line 8b. Winnings from fantasy sports leagues are gambling winnings. If you itemize your deductions on Schedule A (Form 1040), you can deduct gambling losses you had during the year, but only up to the amount of your winnings. If you’re in the trade or business of gambling, use Schedule C (Form 1040). For tax years 2018 through 2025, professional gambling losses and expenses are limited to the amount of your winnings.
+Lotteries and raffles. Winnings from lotteries and raffles are gambling winnings. In addition to cash winnings, you must include in your income the FMV of bonds, cars, houses, and other noncash prizes. However, the difference between the FMV and the cost of an oil and gas lease obtained from the government through a lottery isn’t includible in income.
+Installment payments. Generally, if you win a state lottery prize payable in installments, you must include in your gross income the annual payments and any amounts you receive designated as interest on the unpaid installments. If you sell future lottery payments for a lump sum, you must report the amount you receive from the sale as ordinary income (on Schedule 1 (Form 1040), line 8b) in the year you receive it.
+Form W-2G. You may have received a Form W-2G showing the amount of your gambling winnings and any tax taken out of them. Include the amount from box 1 on Schedule 1 (Form 1040), line 8b. Include the amount shown in box 4 on Form 1040 or 1040-SR, line 25c, as federal income tax withheld.
+Note: Engaging in gambling activities as a trade or business is considered self-employment. If you’re in the trade or business of gambling, use Schedule C (Form 1040). For tax years 2018 through 2025, professional gambling losses and expenses are limited to the amount of your winnings. This also means that a professional gambler cannot claim a loss on Schedule C (Form 1040) in a loss year, even if gambling expenses other than losses exceed gross gambling income. For additional assistance in determining if you must report self-employment income, please refer to Pub. 334.
+Gifts and inheritances. In most cases, property you receive as a gift, bequest, or inheritance isn’t included in your income. However, if property you receive this way later produces income such as interest, dividends, or rents, that income is taxable to you. If property is given to a trust and the income from it is paid, credited, or distributed to you, that income is also taxable to you. If the gift, bequest, or inheritance is the income from the property, that income is taxable to you.
+Inherited pension or IRA. If you inherited a pension or an IRA, you may have to include part of the inherited amount in your income. See Survivors and Beneficiaries in Pub. 575 if you inherited a pension. See What if You Inherit an IRA? in Pubs. 590-A and 590-B if you inherited an IRA.
+Expected inheritance. If you sell an interest in an expected inheritance from a living person, include the entire amount you receive in
+Publication 525 (2025)
+33
+
+
+===== p525 (2025) page 34 of 42, in reading order =====
+gross income on Schedule 1 (Form 1040), line 8z.
+Bequest for services. If you receive cash or other property as a bequest for services you performed while the decedent was alive, the value is taxable compensation.
+Gulf oil spill. If you received payments for lost wages or income, property damage, or physical injury due to the Gulf oil spill, the payment may be taxable.
+Lost wages or income. Payments you received for lost wages, lost business income, or lost profits are taxable.
+Property damage. Payments you received for property damage aren’t taxable if the payments aren’t more than your adjusted basis in the property. If the payments are more than your adjusted basis, you’ll realize a gain. If the damage was due to an involuntary conversion, you may defer the tax on the gain if you purchase qualified replacement property. See Pub. 544. If the payments (including insurance proceeds) you received, or expect to receive, are less than your adjusted basis, you may be able to claim a casualty deduction. See Pub. 547.
+Physical injury. Payments you received for personal physical injuries or physical sickness aren’t taxable. This includes payments for emotional distress that is attributable to personal physical injuries or physical sickness. Payments for emotional distress that aren’t attributable to personal physical injuries or physical sickness are taxable.
+Historic preservation grants. Don’t include in your income any payment you receive under the National Historic Preservation Act to preserve a historically significant property.
+Hobby losses. Losses from a hobby aren’t deductible from other income. A hobby is an activity from which you don’t expect to make a profit. See Activity not for profit, earlier, under Other Income.
+Caution: If you collect stamps, coins, or other items as a hobby for recreation and pleasure, and you sell any of the items, your gain is taxable as a capital gain. However, if you sell items from your collection at a loss, you can’t deduct the loss.
+Holocaust victims restitution. Restitution payments you receive as a Holocaust victim (or the heir of a Holocaust victim) and interest earned on the payments aren’t taxable. Excludable interest is earned by escrow accounts or settlement funds established for holding funds prior to the settlement. You also don’t include the restitution payments and interest the funds earned prior to disbursement in any calculation in which you would ordinarily add excludable income to your AGI, such as the calculation to determine the taxable part of social security benefits. If the payments are made in property, your basis in the property is its FMV when you receive it. Excludable restitution payments are payments or distributions made by any country or any other entity because of persecution of an individual on the basis of race, religion, physical
+or mental disability, or sexual orientation by Nazi Germany, any other Axis regime, or any other Nazi-controlled or Nazi-allied country, whether the payments are made under a law or as a result of a legal action. They include compensation or reparation for property losses resulting from Nazi persecution, including proceeds under insurance policies issued before and during World War II by European insurance companies.
+Illegal activities. Income from illegal activities, such as money from dealing illegal drugs, must be included in your income on Schedule 1 (Form 1040), line 8z, or on Schedule C (Form 1040) if from your self-employment activity.
+Indian fishing rights. If you’re a member of a qualified Indian tribe that has fishing rights secured by treaty, Executive order, or an Act of Congress as of March 17, 1988, don’t include in your income amounts you receive from activities related to those fishing rights. The income isn’t subject to income tax, self-employment tax, or employment taxes.
+Indian money account litigation settlement. Amounts received by an individual Indian as a lump sum or periodic payment pursuant to the Class Action Settlement Agreement dated December 7, 2009, aren’t included in gross income. This amount won’t be used to figure AGI or MAGI in applying any Internal Revenue Code provision that takes into account excludable income.
+Interest on frozen deposits. In general, you exclude from your income the amount of interest earned on a frozen deposit. A deposit is frozen if, at the end of the calendar year, you can’t withdraw any part of the deposit because: • The financial institution is bankrupt or insolvent, or • The state where the institution is located has placed limits on withdrawals because other financial institutions in the state are bankrupt or insolvent.
+Excludable amount. The amount of interest you exclude from income for the year is the interest that was credited on the frozen deposit for that tax year minus the sum of:
+1. The net amount withdrawn from the deposit during that year, and
+2. The amount that could have been withdrawn at the end of that tax year (not reduced by any penalty for premature withdrawals of a time deposit).
+The excluded part of the interest is included in your income in the tax year it becomes withdrawable.
+Interest on qualified savings bonds. You may be able to exclude from income the interest from qualified U.S. savings bonds you redeem if you pay qualified higher education expenses in the same year. Qualified higher education expenses are those you pay for tuition and required fees at an eligible educational institution for you, your spouse, or your dependent. A qualified U.S. savings bond is a series EE bond issued after 1989 or a series I bond. The bond must have been issued to you when you were
+24 years of age or older. For more information on this exclusion, see Education Savings Bond Program in chapter 1 of Pub. 550 and in chapter 9 of Pub. 970.
+Interest on state and local government obligations. This interest is usually exempt from federal tax. However, you must show the amount of any tax-exempt interest on your federal income tax return. For more information, see State or Local Government Obligations in chapter 1 of Pub. 550.
+Job interview expenses. If a prospective employer asks you to appear for an interview and either pays you an allowance or reimburses you for your transportation and other travel expenses, the amount you receive isn’t taxable in most cases. You include in income only the amount you receive that is more than your actual expenses.
+Jury duty. Jury duty pay you receive must be included in your income on Schedule 1 (Form 1040), line 8h. If you must give the pay to your employer because your employer continues to pay your salary while you serve on the jury, you can deduct the amount turned over to your employer as an adjustment to income. Enter the amount you repay your employer on Schedule 1 (Form 1040), line 24a.
+Kickbacks. You must include kickbacks, side commissions, push money, or similar payments you receive in your income on Schedule 1 (Form 1040), line 8z; or on Schedule C (Form 1040) if from your self-employment activity.
+Example 37. You sell cars and help ar- range car insurance for buyers. Insurance brokers pay back part of their commissions to you for referring customers to them. You must include the kickbacks in your income.
+Manufacturer incentive payments. You must include as other income on Schedule 1 (Form 1040), line 8z (or Schedule C (Form 1040) if you’re self-employed), incentive payments from a manufacturer that you receive as a salesperson. This is true whether you receive the payment directly from the manufacturer or through your employer.
+Example 38. You sell cars for an automobile dealership and receive incentive payments from the automobile manufacturer every time you sell a particular model of car. You report the incentive payments on Schedule 1 (Form 1040), line 8z.
+Medical savings accounts (Archer MSAs and Medicare Advantage MSAs). In most cases, you don’t include in income amounts you withdraw from your Archer MSA or Medicare Advantage MSA if you use the money to pay for qualified medical expenses. Generally, qualified medical expenses are those you can deduct on Schedule A (Form 1040). For more information about Archer MSAs or Medicare Advantage MSAs, see Pub. 969.
+Overtime. If you earned qualified overtime, you may be eligible to deduct up to $12,500 ($25,000 if married filing jointly) of your qualified
+34
+Publication 525 (2025)
+
+
+===== p525 (2025) page 35 of 42, in reading order =====
+overtime compensation. Your deduction will be limited if your modified adjusted gross income is more than $150,000 ($300,000 if married filing jointly). To be eligible, you and/or your spouse who received the overtime must have a valid SSN. If you are married, you must file a joint return.
+Prizes and awards. If you win a prize in a lucky number drawing, television or radio quiz program, beauty contest, or other event, you must include it in your income. For example, if you win a $50 prize in a photography contest, you must report this income on Schedule 1 (Form 1040), line 8i. If you refuse to accept a prize, don’t include its value in your income. Prizes and awards in goods or services must be included in your income at their FMV.
+Employee awards or bonuses. Cash awards or bonuses given to you by your employer for good work or suggestions must generally be included in your income as wages. However, certain noncash employee achievement awards can be excluded from income. See Bonuses and awards under Miscellaneous Compensation, earlier.
+Prize points. If you’re a salesperson and receive prize points redeemable for merchandise that are awarded by a distributor or manufacturer to employees of dealers, you must include their FMV in your income. The prize points are taxable in the year they’re paid or made available to you, rather than in the year you redeem them for merchandise.
+Pulitzer, Nobel, and similar prizes. If you were awarded a prize in recognition of accomplishments in religious, charitable, scientific, artistic, educational, literary, or civic fields, you must generally include the value of the prize in your income. However, you don’t include this prize in your income if you meet all of the following requirements.
+1. You were selected without any action on your part to enter the contest or proceeding.
+2. You aren’t required to perform substantial future services as a condition for receiving the prize or award.
+3. The prize or award is transferred by the payer directly to a governmental unit or tax-exempt charitable organization as designated by you. The following conditions apply to the transfer.
+a. You can’t use the prize or award before it’s transferred.
+b. You should provide the designation before the prize or award is presented to prevent a disqualifying use. The designation should contain:
+i. The purpose of the designation by making a reference to section 74(b)(3);
+ii. A description of the prize or award;
+iii. The name and address of the organization to receive the prize or award;
+iv. Your name, address, and TIN; and
+v. Your signature and the date signed.
+c. In the case of an unexpected presentation, you must return the prize or award before using it (or spending, depositing, or investing it, etc., in the case of money) and then prepare the statement as described in (b) above.
+d. After the transfer, you should receive from the payer a written response stating when and to whom the designated amounts were transferred.
+These rules don’t apply to scholarship or fellowship awards. See Scholarships and fellowships, later.
+Qualified opportunity fund (QOF). Effective December 22, 2017, section 1400Z-2 provides a temporary deferral of inclusion in gross income for eligible gains invested in QOFs, and a stepped-up basis to FMV of the investment in the QOF at time of sale or exchange if the investment is held for at least 10 years. See the Form 8949 instructions on how to report your election to defer eligible gains invested in a QOF. See Form 8997, Initial and Annual Statement of Qualified Opportunity Fund (QOF) Investments, and its instructions, for reporting information. For additional information, see Opportunity Zones Frequently Asked Questions, available at IRS.gov/Newsroom/ Opportunity-Zones-Frequently-Asked- Questions.
+Qualified tuition program (QTP). A QTP (also known as a 529 program) is a program set up to allow you to either prepay or contribute to an account established for paying a student’s qualified higher education expenses at an eligible educational institution. A program can be established and maintained by a state, an agency or instrumentality of a state, or an eligible educational institution. The part of a distribution representing the amount paid or contributed to a QTP isn’t included in income. This is a return of the investment in the program. In most cases, the beneficiary doesn’t include in income any earnings distributed from a QTP if the total distribution is less than or equal to adjusted qualified higher education expenses. See Pub. 970 for more information. For distributions made after 2023, amounts may be rolled over in a direct trustee-to-trustee transfer from a long-term qualified tuition program to a Roth IRA, subject to certain restrictions.
+Railroad retirement annuities. The following types of payments are treated as pension or annuity income and are taxable under the rules explained in Pub. 575. • Tier 1 railroad retirement benefits that are more than the social security equivalent benefit. • Tier 2 benefits. • Vested dual benefits.
+Rewards. If you receive a reward for providing information, include it in your income.
+Sale of home. You may be able to exclude from income all or part of any gain from the sale or exchange of your main home. See Pub. 523.
+Sale of personal items. If you sold an item you owned for personal use, such as a car, refrigerator, furniture, stereo, jewelry, or silverware, your gain is taxable as a capital gain. Report it as explained in the Instructions for Schedule D (Form 1040). You can’t deduct a loss. However, if you sold an item you held for investment, such as gold or silver bullion, coins, or gems, any gain is taxable as a capital gain and any loss is deductible as a capital loss.
+Example 39. You sold a painting on an online auction website for $100. You bought the painting for $20 at a garage sale years ago. Report your $80 gain as a capital gain as explained in the Instructions for Schedule D (Form 1040).
+Scholarships and fellowships. A candidate for a degree can exclude amounts received as a qualified scholarship or fellowship. A qualified scholarship or fellowship is any amount you receive that is for: • Tuition and fees required to enroll at or attend an eligible educational institution; or • Course-related expenses, such as fees, books, and equipment that are required for courses at the eligible educational institution. These items must be required of all students in your course of instruction.
+Amounts used for room and board don’t qualify for the exclusion. See Pub. 970 for more information on qualified scholarships and fellowship grants.
+Payment for services. Generally, you can’t exclude from your gross income the part of any scholarship or fellowship that represents payment for teaching, research, or other services required as a condition for receiving the scholarship. This applies even if all candidates for a degree must perform the services to receive the degree.
+Exceptions. You don’t have to include in income the part of any scholarship or fellowship that represents payment for teaching, research, or other services if you receive the amount under: • The National Health Services Corps Scholarship Program, • The Armed Forces Health Professions Scholarship and Financial Assistance Program, or
+• A comprehensive student work-learn-
+ing-service program (as defined in section 448(e) of the Higher Education Act of 1965) operated by a work college (as defined in that section).
+For information about the rules that apply to a tax-free qualified tuition reduction provided to employees and their families by an educational institution, see Pub. 970.
+VA payments. Allowances paid by the VA for education, training, or subsistence under any law administered by the Department of Veterans Affairs aren’t included in your income.
+Publication 525 (2025)
+35
+
+
+===== p504 (2025) page 12 of 30, in reading order =====
+the only one allowed to claim your child as a qualifying child for the earned income credit. The IRS will disallow your parent’s claim to the earned income credit and head of household filing status unless your parent has another qualifying child.
+Alimony
+Amounts paid as alimony or separate maintenance payments under a divorce or separation instrument executed after 2018 won’t be deductible by the payer. Such amounts also won’t be includible in the income of the recipient. The same is true of alimony paid under a divorce or separation instrument executed before 2019 and modified after 2018, if the modification expressly states that the alimony isn’t deductible to the payer or includible in the income of the recipient. See Certain Rules for Instruments Executed or Modified After 2018, later.
+!
+CAUTION
+Alimony is a payment to or for a spouse or former spouse under a divorce or separation instrument. It doesn’t include voluntary payments that aren’t made under a divorce or separation instrument.
+Although this discussion is generally written for the payer of the alimony, the recipient can also use the information to determine whether an amount received is alimony.
+To be alimony, a payment must meet certain requirements. There are some differences between the requirements that apply to payments under instruments executed after 1984 and to payments under instruments executed before 1985. General alimony requirements and specific requirements that apply to post-1984 instruments (and, in certain cases, some pre-1985 instruments) are discussed in this publication. See Instruments Executed Before 1985, later, if you’re looking for information on where to find the specific requirements that apply to pre-1985 instruments.
+Spouse or former spouse. Unless otherwise stated, the term “spouse” includes former spouse.
+Divorce or separation instrument. The term “divorce or separation instrument” means:
+• A decree of divorce or separate maintenance or a writ-
+ten instrument incident to that decree;
+• A written separation agreement; or
+• A decree or any type of court order requiring a spouse
+to make payments for the support or maintenance of the other spouse. This includes a temporary decree, an interlocutory (not final) decree, and a decree of alimony pendente lite (while awaiting action on the final decree or agreement).
+Invalid decree. Payments under a divorce decree can be alimony even if the decree’s validity is in question. A divorce decree is valid for tax purposes until a court having proper jurisdiction holds it invalid.
+Amended instrument. An amendment to a divorce decree may change the nature of your payments. Amendments aren’t ordinarily retroactive for federal tax purposes. However, a retroactive amendment to a divorce decree correcting a clerical error to reflect the original intent of the court will generally be effective retroactively for federal tax purposes.
+Example 1. A court order retroactively corrected a mathematical error under your divorce decree to express the original intent to spread the payments over more than 10 years. This change is also effective retroactively for federal tax purposes.
+Example 2. Your original divorce decree didn’t fix any part of the payment as child support. To reflect the true intention of the court, a court order retroactively corrected the error by designating a part of the payment as child support. The amended order is effective retroactively for federal tax purposes.
+Deducting alimony paid. Alimony is deductible by the payer, and the recipient must include it in income if you entered into a divorce or separation agreement on or before December 31, 2018. Alimony paid is not deductible if you entered into a divorce or separation agreement on or before December 31, 2018, and the agreement is changed after December 31, 2018, to expressly provide that alimony received is not included in your former spouse’s income. Alimony paid is not deductible if you entered into a divorce or separation agreement after December 31, 2018.
+You must use Form 1040 or 1040-SR to deduct alimony you paid. You can’t use Form 1040-NR.
+Enter the amount of alimony you paid on Schedule 1 (Form 1040), line 19a. In the space provided on line 19b, enter your recipient’s SSN or ITIN. On line 19c, enter the month and year of your original divorce or separation agreement that relates to the deduction for alimony paid.
+If you paid alimony to more than one person, enter the SSN or ITIN of one of the recipients. Show the SSN or ITIN and amount paid to each other recipient on an attached statement. Enter your total payments on line 19a.
+If you don’t provide your spouse’s SSN or ITIN, you may have to pay a $50 penalty and your deduction may be disallowed.
+!
+CAUTION
+Reporting alimony received. If your alimony is included in your income, and you file Form 1040 or 1040-SR, report alimony you received on Schedule 1 (Form 1040), line 2a. On line 2b, enter the month and year of your original divorce or separation agreement that relates to the alimony payment. If you file Form 1040-NR, report alimony you received on Schedule NEC (Form 1040-NR).
+You must give the person who paid the alimony your SSN or ITIN. If you don’t, you may have to pay a $50 penalty.
+!
+CAUTION
+12
+Publication 504 (2025)
+
+
+===== p504 (2025) page 13 of 30, in reading order =====
+Withholding on nonresident aliens. If you are a U.S. citizen or resident alien and you pay alimony to a nonresident alien spouse, you may have to withhold income tax at a rate of 30% on each payment. However, many tax treaties provide for an exemption from withholding for alimony payments. For more information, see Pub. 515.
+Alimony Payment Rules for Instruments Executed Prior to 2019
+If you entered into a divorce or separation agreement on or before December 31, 2018, and the agreement has not been changed after December 31, 2018, to expressly provide that alimony received is not included in your former spouse’s income, the following rules apply.
+Payments not alimony. Not all payments under a divorce or separation instrument are alimony. Alimony doesn’t include:
+• Child support, • Noncash property settlements, • Payments that are your spouse’s part of community in-
+come, as explained later under Community Property,
+• Payments to keep up the payer’s property, or • Use of the payer’s property.
+Example. Under your written separation agreement, your spouse lives rent-free in a home you own and you must pay the mortgage, real estate taxes, insurance, repairs, and utilities for the home. Because you own the home and the debts are yours, your payments for the mortgage, real estate taxes, insurance, and repairs aren’t alimony. Neither is the value of your spouse’s use of the home. If utility payments otherwise qualify as alimony, you may be able to deduct these payments as alimony. Your spouse must report them as income. If you itemize deductions, you can deduct the real estate taxes and, if the home is a qualified home, you can also include the interest on the mortgage in figuring your deductible interest. However, if your spouse owned the home, see Example 2 under Payments to a third party, later. If you owned the home jointly with your spouse, see Table 4, later. For more information, see Pub. 936.
+Child support. To determine whether a payment is child support, see the discussion under Certain Rules for Instruments Executed After 1984 But Before 2019, later. If your divorce or separation agreement was executed before 1985, see the 2004 revision of Pub. 504, available at IRS.gov/FormsPubs.
+Underpayment. If both alimony and child support payments are called for by your divorce or separation instrument, and you pay less than the total required, the payments apply first to child support and then to alimony.
+Example. Your divorce decree calls for you to pay your former spouse $200 a month ($2,400 ($200 x 12) a year) as child support and $150 a month ($1,800 ($150 x 12) a
+year) as alimony. If you pay the full amount of $4,200 ($2,400 + $1,800) during the year, you can deduct $1,800 as alimony and your former spouse must report $1,800 as alimony received for a divorce decree executed prior to 2019. If you pay only $3,600 during the year, $2,400 is child support. You can deduct only $1,200 ($3,600 – $2,400) as alimony and your former spouse must report $1,200 as alimony received instead of $1,800. This is because the payments apply first to child support and then to alimony.
+Payments to a third party. Cash payments, checks, or money orders to a third party on behalf of your spouse under the terms of your divorce or separation instrument can be alimony, if they otherwise qualify. These include payments for your spouse’s medical expenses, housing costs (rent, utilities, etc.), taxes, tuition, etc. The payments are treated as received by your spouse and then paid to the third party.
+Example 1. Under your 2018 divorce decree, you must pay your former spouse’s medical and dental expenses. If the payments otherwise qualify, you can deduct them as alimony on your return. Your former spouse must report them as alimony received and can include them in figuring deductible medical expenses.
+Example 2. Under your 2018 separation agreement, you must pay the real estate taxes and mortgage payments on a home owned by your spouse. If they otherwise qualify, you can deduct the payments as alimony on your return, and your spouse must report them as alimony received. Your spouse may be able to deduct the real estate taxes and home mortgage interest, subject to the limitations on those deductions. See the Instructions for Schedule A (Form 1040). However, if you owned the home, see the example under Payments not alimony, earlier. If you owned the home jointly with your spouse, see Table 4.
+Life insurance premiums. Alimony includes premiums you must pay under your divorce or separation instrument for insurance on your life to the extent your spouse owns the policy.
+Payments for jointly owned home. If your divorce or separation instrument states that you must pay expenses for a home owned by you and your spouse or former spouse, some of your payments may be alimony. See Table 4. However, if your spouse owned the home, see Example 2 under Payments to a third party, earlier. If you owned the home, see the example under Payments not alimony, earlier.
+Certain Rules for Instruments Executed After 1984 But Before 2019
+The following rules for alimony apply to payments under divorce or separation instruments executed after 1984 but before 2019.
+Publication 504 (2025)
+13
+
+
+===== p504 (2025) page 14 of 30, as laid out =====
+Table 4. Expenses for a Jointly Owned Home
+Use the table below to find how much of your payment is alimony and how much you can claim as an itemized deduction.
+
+
+
+                                                              THEN you can deduct and
+                                                              your spouse (or former
+ IF you must pay                                              spouse) must include as                           AND you can claim as an
+ all of the...                AND your home is...             alimony...                                        itemized deduction...
+ mortgage                     jointly owned                   half of the total payments                        half of the interest as interest
+ payments                                                                                                       expense (if the home is a qualified
+ (principal and                                                                                                 home).1
+ interest)
+ real estate taxes            held as tenants in              half of the total payments                        half of the real estate taxes.2
+                              common
+                              held as tenants by              none of the payments                              all of the real estate taxes.
+                              the entirety or in joint
+                              tenancy
+
+1
+    Your spouse (or former spouse) can deduct the other half of the interest if the home is a qualified home.
+2
+    Your spouse (or former spouse) can deduct the other half of the real estate taxes.
+
+Alimony Requirements                                                                Also, cash payments made to a third party at the written
+                                                                                 request of your spouse may qualify as alimony if all the fol-
+A payment to or for a spouse under a divorce or separa-                          lowing requirements are met.
+tion instrument is alimony if the spouses don’t file a joint
+return with each other and all of the following requirements
+                                                                                  • The payments are in lieu of payments of alimony di-
+                                                                                      rectly to your spouse.
+are met.
+ • The payment is in cash.                                                        • The written request states that both spouses intend
+                                                                                      the payments to be treated as alimony.
+ • The instrument doesn’t designate the payment as not
+      alimony.
+                                                                                  • You receive the written request from your spouse be-
+                                                                                      fore you file your return for the year you made the pay-
+ • The spouses aren’t members of the same household                                   ments.
+      at the time the payments are made. This requirement
+      applies only if the spouses are legally separated under                    Payments designated as not alimony. You and your
+      a decree of divorce or separate maintenance.                               spouse can designate that otherwise qualifying payments
+                                                                                 aren’t alimony. You do this by including a provision in your
+ • There is no liability to make any payment (in cash or                         divorce or separation instrument that states the payments
+      property) after the death of the recipient spouse.                         aren’t deductible as alimony by you and are excludable
+ • The payment isn’t treated as child support.                                   from your spouse’s income. For this purpose, any instru-
+Each of these requirements is discussed next.                                    ment (written statement) signed by both of you that makes
+                                                                                 this designation and that refers to a previous written sepa-
+Cash payment requirement. Only cash payments, in-                                ration agreement is treated as a written separation agree-
+cluding checks and money orders, qualify as alimony. The                         ment (and therefore a divorce or separation instrument). If
+following don’t qualify as alimony.                                              you’re subject to temporary support orders, the designa-
+                                                                                 tion must be made in the original or a later temporary sup-
+ • Transfers of services or property (including a debt in-                       port order.
+      strument of a third party or an annuity contract).                            Your spouse can exclude the payments from income
+ • Execution of a debt instrument by the payer.                                  only if they attach a copy of the instrument designating
+                                                                                 them as not alimony to their return. The copy must be at-
+ • The use of the payer’s property.
+                                                                                 tached each year the designation applies.
+   Payments to a third party. Cash payments to a third
+party under the terms of your divorce or separation instru-                      Spouses can’t be members of the same household.
+ment can qualify as cash payments to your spouse. See                            Payments to your spouse while you’re members of the
+Payments to a third party under Alimony Payment Rules                            same household aren’t alimony if you’re legally separated
+for Instruments Executed Prior to 2019, earlier.                                 under a decree of divorce or separate maintenance. A
+                                                                                 home you formerly shared is considered one household,
+                                                                                 even if you physically separate yourselves in the home.
+
+
+
+14                                                                                                                           Publication 504 (2025)
+
+
+===== p504 (2025) page 15 of 30, in reading order =====
+You aren’t treated as members of the same household if one of you is preparing to leave the household and does leave no later than 1 month after the date of the payment.
+Exception. If you aren’t legally separated under a decree of divorce or separate maintenance, a payment under a written separation agreement, support decree, or other court order may qualify as alimony even if you’re members of the same household when the payment is made.
+Liability for payments after death of recipient spouse. If any part of payments you make must continue to be made for any period after your spouse’s death, that part of your payments isn’t alimony whether made before or after the death. If all of the payments would continue, then none of the payments made before or after the death are alimony. The divorce or separation instrument doesn’t have to expressly state that the payments cease upon the death of your spouse if, for example, the liability for continued payments would end under state law.
+Example. You must pay your former spouse $10,000 in cash each year for 10 years. Your divorce decree states that the payments will end upon your former spouse’s death. You must also pay your former spouse or your former spouse’s estate $20,000 in cash each year for 10 years. The death of your spouse wouldn’t end these payments under state law. The $10,000 annual payments may qualify as alimony. The $20,000 annual payments that don’t end upon your former spouse’s death aren’t alimony.
+Substitute payments. If you must make any payments in cash or property after your spouse’s death as a substitute for continuing otherwise qualifying payments before the death, the otherwise qualifying payments aren’t alimony. To the extent that your payments begin, accelerate, or increase because of the death of your spouse, otherwise qualifying payments you made may be treated as payments that weren’t alimony. Whether or not such payments will be treated as not alimony depends on all the facts and circumstances.
+Example 1. Under your divorce decree, you must pay your former spouse $30,000 annually. The payments will stop at the end of 6 years or upon your former spouse’s death, if earlier. Your former spouse has custody of your minor children. The decree provides that if any child is still a minor at your spouse’s death, you must pay $10,000 annually to a trust until the youngest child reaches the age of majority. The trust income and corpus (principal) are to be used for your children’s benefit. These facts indicate that the payments to be made after your former spouse’s death are a substitute for $10,000 of the $30,000 annual payments. Of each of the $30,000 annual payments, $10,000 isn’t alimony.
+Example 2. Under your divorce decree, you must pay your former spouse $30,000 annually. The payments will stop at the end of 15 years or upon your former spouse’s
+death, if earlier. The decree provides that if your former spouse dies before the end of the 15-year period, you must pay the estate the difference between $450,000 ($30,000 × 15) and the total amount paid up to that time. For example, if your spouse dies at the end of the 10th year, you must pay the estate $150,000 ($450,000 − $300,000). These facts indicate that the lump-sum payment to be made after your former spouse’s death is a substitute for the full amount of the $30,000 annual payments. None of the annual payments are alimony. The result would be the same if the payment required at death were to be discounted by an appropriate interest factor to account for the prepayment.
+Child support. A payment that is specifically designated as child support or treated as specifically designated as child support under your divorce or separation instrument isn’t alimony. The amount of child support may vary over time. Child support payments aren’t deductible by the payer and aren’t taxable to the payee.
+Specifically designated as child support. A payment will be treated as specifically designated as child support to the extent that the payment is reduced either:
+• On the happening of a contingency relating to your
+child, or
+• At a time that can be clearly associated with the con-
+tingency.
+A payment may be treated as specifically designated as child support even if other separate payments are specifically designated as child support.
+Contingency relating to your child. A contingency relates to your child if it depends on any event relating to that child. It doesn’t matter whether the event is certain or likely to occur. Events relating to your child include the child’s:
+• Becoming employed, • Dying, • Leaving the household, • Leaving school, • Marrying, or • Reaching a specified age or income level.
+Clearly associated with a contingency. Payments that would otherwise qualify as alimony are presumed to be reduced at a time clearly associated with the happening of a contingency relating to your child only in the following situations.
+1. The payments are to be reduced not more than 6 months before or after the date the child will reach 18, 21, or local age of majority.
+2. The payments are to be reduced on two or more occasions that occur not more than 1 year before or after a different one of your children reaches a certain age from 18 to 24. This certain age must be the same for each child, but need not be a whole number of years.
+Publication 504 (2025)
+15
+
+
+===== p504 (2025) page 16 of 30, in reading order =====
+In all other situations, reductions in payments aren’t treated as clearly associated with the happening of a contingency relating to your child. Either you or the IRS can overcome the presumption in the two situations above. This is done by showing that the time at which the payments are to be reduced was determined independently of any contingencies relating to your children. For example, if you can show that the period of alimony payments is customary in the local jurisdiction, such as a period equal to one-half of the duration of the marriage, you can overcome the presumption and may be able to treat the amount as alimony.
+Recapture of Alimony
+If your alimony payments decrease or end during the first 3 calendar years, you may be subject to the recapture rule. If you’re subject to this rule, you have to include in income (in the third year) part of the alimony payments you previously deducted. Your spouse can deduct (in the third year) part of the alimony payments they previously included in income.
+The 3-year period starts with the first calendar year you make a payment qualifying as alimony under a decree of divorce or separate maintenance or a written separation agreement. Don’t include any time in which payments were being made under temporary support orders. The second and third years are the next 2 calendar years, whether or not payments are made during those years.
+The reasons for a reduction or end of alimony payments that can require a recapture include:
+• A change in your divorce or separation instrument, • A failure to make timely payments, • A reduction in your ability to provide support, or • A reduction in your spouse’s support needs.
+When to apply the recapture rule. You are subject to the recapture rule in the third year if the alimony you pay in the third year decreases by more than $15,000 from the second year or the alimony you pay in the second and third years decreases significantly from the alimony you pay in the first year. When you figure a decrease in alimony, don’t include the following amounts.
+• Payments made under a temporary support order. • Payments required over a period of at least 3 calendar
+years that vary because they are a fixed part of your income from a business or property, or from compensation for employment or self-employment.
+• Payments that decrease because of the death of ei-
+ther spouse or the remarriage of the spouse receiving the payments before the end of the third year.
+How to figure and report the recapture. Both you and your spouse can use Worksheet 1 to figure recaptured alimony.
+Including the recapture in income. If you must include a recapture amount in income, show it on Schedule 1 (Form 1040), line 2a (“Alimony received”). Cross out “received” and enter “recapture.” On the dotted line next to the amount, enter your spouse’s last name and SSN or ITIN.
+Deducting the recapture. If you can deduct a recapture amount, show it on Schedule 1 (Form 1040), line 19a (“Alimony paid”). Cross out “paid” and enter “recapture.” In the space provided, enter your spouse’s SSN or ITIN.
+Example. You pay your former spouse $50,000 alimony the first year, $39,000 the second year, and $28,000 the third year. In the third year, you report $1,500 as income on Schedule 1 (Form 1040), line 2a, and your former spouse reports $1,500 as a deduction on Schedule 1 (Form 1040), line 19a.
+Instruments Executed Before 1985
+Information on pre-1985 instruments was included in this publication through 2004. If you need the 2004 revision, please visit IRS.gov/FormsPubs.
+Certain Rules for Instruments Executed or Modified After 2018
+Amounts paid as alimony or separate maintenance payments under a divorce or separation instrument executed after 2018 won’t be deductible by the payer. Such amounts also won’t be includible in the income of the recipient. The same is true of alimony paid under a divorce or separation instrument executed before 2019 and modified after 2018, if the modification expressly states that the alimony isn’t deductible to the payer or includible in the income of the recipient. The examples below illustrate the tax treatment of alimony payments under the post-2018 alimony rules. In each of the examples, assume the payments qualify as alimony under the Internal Revenue Code of 1986.
+Example 1. On December 2, 2016, a court executed a divorce decree providing for monthly alimony payments beginning January 1, 2017, for a period of 10 years. On May 16, 2025, the court modified the divorce decree to increase the amount of monthly alimony payments. The first increased alimony payment was due on June 1, 2025. The modification didn’t expressly provide that the post-2018 alimony rules apply to alimony payments made after the date of the modification. Therefore, all alimony payments made in 2025 are includible in the recipient’s income and deductible from the payer’s income.
+Example 2. Assume the same facts as in Example 1 above except the modification expressly provided that the post-2018 alimony rules apply. The alimony payments made in January 2025 through May 2025 are includible in the recipient’s income and deductible from the payer’s income. The alimony payments made in June 2025 through December 2025 are neither includible in the recipient’s income nor deductible from the payer’s income.
+16
+Publication 504 (2025)
+
+
+===== f1040s2 (2025; created 2025-05-08) page 1 of 2, as laid out =====
+SCHEDULE 2                                                                                                                                          OMB No. 1545-0074
+                                                               Additional Taxes
+(Form 1040)
+Department of the Treasury
+                                                Attach to Form 1040, 1040-SR, or 1040-NR.                                                            2025
+                                                                                                                                                    Attachment
+Internal Revenue Service           Go to www.irs.gov/Form1040 for instructions and the latest information.                                          Sequence No. 02
+Name(s) shown on Form 1040, 1040-SR, or 1040-NR                                                                                       Your social security number
+
+
+  Part I       Tax
+  1     Additions to tax:
+
+    a   Excess advance premium tax credit repayment. Attach Form 8962 .                          .   .   .       1a
+
+    b Repayment of new clean vehicle credit(s) transferred to a registered dealer
+      from Schedule A (Form 8936), Part II. Attach Form 8936 and Schedule A (Form
+      8936) . . . . . . . . . . . . . . . . . . . . . . . .                                                      1b
+
+    c   Repayment of previously owned clean vehicle credit(s) transferred to a
+        registered dealer from Schedule A (Form 8936), Part IV. Attach Form 8936 and
+        Schedule A (Form 8936) . . . . . . . . . . . . . . . . . .                                               1c
+
+    d Recapture of net EPE from Form 4255, line 2a, column (l) .                   .   .   .    .    .   .       1d
+
+    e   Excessive payments (EPs) on gross EPE from Form 4255. Check applicable
+        box and enter amount. See instructions.
+        (i)     Line 1a            (ii)     Line 1c
+        (iii)   Line 1d            (iv)     Line 2a . . . . . . . . . . .                                        1e
+
+    f   20% EP from Form 4255. Check applicable box and enter amount. See
+        instructions.
+        (i)       Line 1a     (ii)   Line 1c
+        (iii)     Line 1d     (iv)   Line 2a . . . . . . . . . . .                                               1f
+
+    y   Other additions to tax (see instructions):                                                               1y
+    z   Add lines 1a through 1y .      .   .   .   .   .   .   .   .   .   .   .   .   .   .    .    .   .   .   .    .   .   .   .    .   .   1z
+
+  2     Alternative minimum tax. Attach Form 6251              .   .   .   .   .   .   .   .    .    .   .   .   .    .   .   .   .    .   .    2
+  3     Add lines 1z and 2. Enter here and on Form 1040, 1040-SR, or 1040-NR, line 17                            .    .   .   .   .    .   .    3
+  Part II      Other Taxes
+  4     Self-employment tax. Attach Schedule SE. Check if any exemption from (see instructions):
+        1      4361        2      4029        3                         . . . . . . . . .                                         .    .   .    4
+
+  5     Social security and Medicare tax on unreported tip income. Attach Form 4137                              5
+  6     Uncollected social security and Medicare tax on wages. Attach Form 8919 .                                6
+
+  7     Total additional social security and Medicare tax. Add lines 5 and 6                     .   .   .   .   .    .   .   .   .    .   .    7
+
+  8     Additional tax on IRAs or other tax-favored accounts. Attach Form 5329 if required.
+        If not required, check here . . . . . . . . . . . . . . . . . . .                                             .   .   .   .    .        8
+
+  9     Household employment taxes. Attach Schedule H                  .   .   .   .   .   .    .    .   .   .   .    .   .   .   .    .   .    9
+
+ 10     Reserved for future use    .   .   .   .   .   .   .   .   .   .   .   .   .   .   .    .    .   .   .   .    .   .   .   .    .   .   10
+
+ 11     Additional Medicare Tax. Attach Form 8959              .   .   .   .   .   .   .   .    .    .   .   .   .    .   .   .   .    .   .   11
+
+ 12     Net investment income tax. Attach Form 8960                .   .   .   .   .   .   .    .    .   .   .   .    .   .   .   .    .   .   12
+
+ 13     Uncollected social security and Medicare or RRTA tax on tips or group-term life insurance from Form
+        W-2, box 12 . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .                                                                13
+
+ 14     Interest on tax due on installment income from the sale of certain residential lots and timeshares .                               .   14
+
+ 15     Interest on the deferred tax on gain from certain installment sales with a sales price over $150,000                               .   15
+ 16     Recapture of low-income housing credit. Attach Form 8611 .                     .   .     .   .   .   .   .    .   .   .   .    .   .   16
+                                                                                                                                               (continued on page 2)
+For Paperwork Reduction Act Notice, see your tax return instructions.                          Cat. No. 71478U                Schedule 2 (Form 1040) 2025 Created 5/8/25
+
+
+===== f1040s2 (2025; created 2025-05-08) page 2 of 2, as laid out =====
+Schedule 2 (Form 1040) 2025                                                                                                                                   Page 2
+  Part II     Other Taxes (continued)
+ 17     Other additional taxes:
+
+    a   Recapture of other credits. List type, form number, and amount:
+                                                                                                            17a
+
+    b Recapture of federal mortgage subsidy. If you sold your home, see instructions                        17b
+
+    c   Additional tax on HSA distributions. Attach Form 8889 .             .   .   .   .   .   .   .       17c
+
+    d Additional tax on an HSA because you didn’t remain an eligible individual.
+      Attach Form 8889 . . . . . . . . . . . . . . . . . . . .                                              17d
+
+    e   Additional tax on Archer MSA distributions. Attach Form 8853                .   .   .   .   .       17e
+
+    f   Additional tax on Medicare Advantage MSA distributions. Attach Form 8853                            17f
+
+    g Recapture of a charitable contribution deduction related to a fractional interest
+      in tangible personal property . . . . . . . . . . . . . . . .                                         17g
+
+    h   Income you received from a nonqualified deferred compensation plan that fails
+        to meet the requirements of section 409A . . . . . . . . . . . .                                    17h
+
+    i   Compensation you received from a nonqualified deferred compensation plan
+        described in section 457A . . . . . . . . . . . . . . . . .                                         17i
+
+    j   Section 72(m)(5) excess benefits tax .      .   .   .   .   .   .   .   .   .   .   .   .   .       17j
+
+    k   Golden parachute payments       .   .   .   .   .   .   .   .   .   .   .   .   .   .   .   .       17k
+
+    l   Tax on accumulation distribution of trusts .        .   .   .   .   .   .   .   .   .   .   .       17l
+
+    m Excise tax on insider stock compensation from an expatriated corporation                      .       17m
+
+    n   Look-back interest under section 167(g) or 460(b) from Form 8697 or 8866 .                          17n
+
+    o Tax on non-effectively connected income for any part of the year you were a
+      nonresident alien from Form 1040-NR . . . . . . . . . . . . .                                         17o
+
+    p Any interest from Form 8621, line 16f, relating to distributions from, and
+      dispositions of, stock of a section 1291 fund . . . . . . . . . . .                                   17p
+
+    q Any interest from Form 8621, line 24 .        .   .   .   .   .   .   .   .   .   .   .   .   .       17q
+
+    z   Any other taxes. List type and amount:
+
+                                                                                                            17z
+ 18     Total additional taxes. Add lines 17a through 17z .         .   .   .   .   .   .   .   .   .   .   .     .   .   .   .   .   .     18
+
+ 19     Recapture of net EPE from Form 4255, line 1d, column (l) .              .   .   .   .   .   .   .   .     .   .   .   .   .   .     19
+ 20     Section 965 net tax liability installment from Form 965-A           .   .   .   .   .   .   .       20
+
+ 21     Add lines 4, 7 through 16, 18, and 19. These are your total other taxes. Enter here and on Form 1040
+        or 1040-SR, line 23; or Form 1040-NR, line 23b . . . . . . . . . . . . . . . . . .                                                  21
+                                                                                                                                          Schedule 2 (Form 1040) 2025
+

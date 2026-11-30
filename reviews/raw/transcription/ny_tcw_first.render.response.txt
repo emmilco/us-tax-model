@@ -1,0 +1,45 @@
+```yaml
+lines:
+  - key: "1"
+    status: MATCH
+    reason: "The worksheet line 1 says \"Enter your New York adjusted gross income from line 33\", and the restatement binds it to Form IT-201 line 33."
+  - key: "2"
+    status: MATCH
+    reason: "The worksheet line 2 says \"Enter your taxable income from line 38\", and the restatement binds it to Form IT-201 line 38."
+  - key: "(3)"
+    status: UNCLEAR
+    reason: "The text sets the rate at 5.5% (0.055) for worksheet 1 and 6% (0.06) for worksheets 7 and 12. The values behind ny.tcw.first.rate and ny.tcw.first.rate6, and which worksheet gets which, are not given, so the binding cannot be checked."
+  - key: "3"
+    status: UNCLEAR
+    reason: "The text says only \"Multiply line 2 by 5.5% (0.055)\" (6% on worksheets 7 and 12) and says nothing about rounding. The pages given contain no whole-dollar rule, so the restatement's rounding to the nearest $1 cannot be confirmed."
+  - key: "(3, Stop)"
+    status: MATCH
+    reason: "The text says \"Stop: If the line 1 amount is $157,650 or more, skip lines 4 through 8 and enter the line 3 amount on line 9\", which matches line 1 ≥ $157,650."
+  - key: "4"
+    status: MATCH
+    reason: "The text says \"Enter your New York State tax on the line 2 amount from the New York State tax rate schedule\". The glossary's schedule bands, bases and rates match the printed schedules, and the filing statuses are mapped correctly (①/③ single, ②/⑤ joint, ④ head of household)."
+  - key: "5"
+    status: MATCH
+    reason: "The text says \"Subtract line 4 from line 3\". The added zero floor cannot change the result within the worksheets' taxable-income limits, because no schedule rate up to those limits exceeds the flat rate on line 3."
+  - key: "6"
+    status: MATCH
+    reason: "The text says \"Enter the excess of line 1 over $107,650\". These worksheets apply only when line 33 is more than $107,650, so the zero floor has no effect."
+  - key: "(scale) (hundred)"
+    status: MATCH
+    reason: "This is an internal scaling constant with no printed counterpart. The 100 is undone by the 0.01 factor on line 8, so it does not change the amount."
+  - key: "(scale) (line8_scaled)"
+    status: MATCH
+    reason: "This is an intermediate step: line 5 times 100, which line 8 later reverses. It reproduces line 5 for the \"Multiply line 5 by line 7\" step."
+  - key: "7, 8"
+    status: MATCH
+    reason: "The text says \"Divide line 6 by $50,000 and round the result to the fourth decimal place\" and then \"Multiply line 5 by line 7\". The cap at 1 never applies, because the Stop rule skips lines 4 through 8 whenever line 1 is $157,650 or more."
+  - key: "8"
+    status: UNCLEAR
+    reason: "The text says \"Multiply line 5 by line 7\" and says nothing about rounding. The pages given contain no whole-dollar rule, so the restatement's rounding to the nearest $1 cannot be confirmed."
+  - key: "9 (line9_phased)"
+    status: MATCH
+    reason: "The text says \"Add lines 4 and 8. Enter here and on line 39.\""
+  - key: "9 (tax)"
+    status: MATCH
+    reason: "When line 1 is $157,650 or more, the text says to \"skip lines 4 through 8 and enter the line 3 amount on line 9\". Otherwise line 9 is lines 4 plus 8, which matches the restatement."
+```

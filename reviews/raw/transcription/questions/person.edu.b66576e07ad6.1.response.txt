@@ -1,0 +1,19 @@
+```yaml
+verdict: "WIDE"
+findings:
+  - kind: "WIDE"
+    situation: "In 2025 the person paid tuition for an academic period that begins after March 2026 (for example, a fall 2026 semester), so a truthful answer is yes."
+    source_text: "i8863 (2025) p. 2: \"the credits are based on the amount of adjusted qualified education expenses paid for the student in 2025 for academic periods beginning in 2025 or beginning in the first 3 months of 2026\""
+    why: "The question asks only whether expenses were \"paid in 2025\". It does not limit the expenses to academic periods beginning in 2025 or January–March 2026, so a yes can open the credit lines for expenses that don't qualify for 2025."
+    bound: ""
+  - kind: "WIDE"
+    situation: "The filer (or spouse) is a student claimed as a dependent on a parent's return, and the parent paid the tuition, so a truthful answer is yes."
+    source_text: "i8863 (2025) p. 2: \"If a student is claimed as a dependent on another person's tax return, all qualified education expenses of the student are treated as having been paid by that person. Therefore, only that person can claim an education credit for the student.\""
+    why: "The question asks whether \"anyone\" paid the expenses, so this student answers yes. But the expenses are treated as paid by the person claiming them as a dependent, and only that person can claim the credit, so this return's credit lines must stay empty."
+    bound: ""
+  - kind: "UNCLEAR"
+    situation: "A filer bought required textbooks from an outside bookstore and is unsure whether these count as \"qualified education expenses\"."
+    source_text: "i8863 (2025) p. 2, Table 1: AOTC qualified expenses include \"course materials that the student needs for a course of study whether or not the materials are bought at the educational institution\"; LLC qualified expenses are \"Tuition and required enrollment fees (including amounts required to be paid to the institution for course-related books...)\""
+    why: "The question doesn't say which credit's definition applies. A filer whose only 2025 payments were for such materials could reasonably answer either yes or no."
+    bound: ""
+```

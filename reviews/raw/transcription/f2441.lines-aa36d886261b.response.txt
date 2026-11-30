@@ -1,0 +1,348 @@
+```yaml
+lines:
+  - id: f2441.h_provider_count
+    printed: "(helper)"
+    label: "Number of care providers (persons or organizations who provided the care)"
+    type: Count
+    expr: {op: sum_over, collection: dcprov, field: dcprov.one}
+
+  - id: f2441.line1_box
+    printed: "1 (box)"
+    label: "If you have more than three care providers, see the instructions and check this box"
+    type: Bool
+    expr: {op: test, gt: [f2441.h_provider_count, {param: dc.providers_listed}]}
+
+  - id: f2441.h_qp_count
+    printed: "(helper)"
+    label: "Number of qualifying persons listed on line 2"
+    type: Count
+    expr:
+      op: sum_over
+      collection: dependent
+      field: dependent.one
+      where: {op: test, eq: [dependent.dc_qp, {const: true}]}
+    note: "Open: a qualifying person who is not a dependent on this return (the f2441.nondependent case, or a disabled spouse) has no entry in the dependent collection, and the closed interface supplies no count of such persons. Only dependent entries that are qualifying persons (dependent.dc_qp) are counted. The $3,000/$6,000 limit and the line 2 box use this count."
+
+  - id: f2441.line2_box
+    printed: "2 (box)"
+    label: "Information about your qualifying person(s). If you have more than three qualifying persons, see the instructions and check this box"
+    type: Bool
+    expr: {op: test, gt: [f2441.h_qp_count, {const: 3, type: Count}]}
+
+  - id: f2441.h_col_d_total
+    printed: "(helper)"
+    label: "Add the amounts in column (d) of line 2"
+    type: NonNegDollars
+    expr:
+      op: sum_over
+      collection: dependent
+      field: dependent.dc_line2d
+      where: {op: test, eq: [dependent.dc_qp, {const: true}]}
+
+  - id: f2441.h_two_or_more
+    printed: "(helper)"
+    label: "You had two or more qualifying persons"
+    type: Bool
+    expr: {op: test, ge: [f2441.h_qp_count, {param: dc.persons_two}]}
+
+  - id: f2441.h_limit_one
+    printed: "(helper)"
+    label: "$3,000 (one qualifying person)"
+    type: NonNegDollars
+    expr: {op: param, ref: dc.limit_one}
+
+  - id: f2441.h_limit_two
+    printed: "(helper)"
+    label: "$6,000 (two or more qualifying persons)"
+    type: NonNegDollars
+    expr: {op: param, ref: dc.limit_two}
+
+  - id: f2441.h_dollar_limit
+    printed: "(helper)"
+    label: "$3,000 if you had one qualifying person or $6,000 if you had two or more persons"
+    type: NonNegDollars
+    expr:
+      op: choose
+      alternatives:
+        - guard: {op: test, eq: [f2441.h_two_or_more, {const: true}]}
+          then: f2441.h_limit_two
+        - guard: {op: test, eq: [f2441.h_two_or_more, {const: false}]}
+          then: f2441.h_limit_one
+
+  - id: f2441.h_line3_direct
+    printed: "(helper)"
+    label: "Add the amounts in column (d) of line 2. Don't enter more than $3,000 if you had one qualifying person or $6,000 if you had two or more persons"
+    type: NonNegDollars
+    expr: {op: smaller_of, of: [f2441.h_col_d_total, f2441.h_dollar_limit]}
+
+  - id: f2441.line3
+    printed: "3"
+    label: "Add the amounts in column (d) of line 2. Don't enter more than $3,000 if you had one qualifying person or $6,000 if you had two or more persons. If you completed Part III, enter the amount from line 31"
+    type: NonNegDollars
+    expr:
+      op: choose
+      alternatives:
+        - guard: {op: test, eq: [f2441.benefits, {const: true}]}
+          then: f2441.line31
+        - guard: {op: test, eq: [f2441.benefits, {const: false}]}
+          then: f2441.h_line3_direct
+    note: "Part III is completed when you received dependent care benefits ('Did you receive dependent care benefits? Yes: Complete Part III'). This is read as f2441.benefits."
+
+  - id: f2441.h_is_mfj
+    printed: "(helper)"
+    label: "Filing status is married filing jointly"
+    type: Bool
+    expr: {op: test, eq: [f1040.status, {const: "mfj"}]}
+
+  - id: f2441.h_spouse_earned
+    printed: "(helper)"
+    label: "Your spouse's earned income (for figuring the credit)"
+    type: Dollars
+    expr:
+      op: sum_over
+      collection: person
+      field: person.dc_earned
+      where: {op: test, eq: [person.role, {const: "spouse"}]}
+
+  - id: f2441.line5
+    printed: "5"
+    label: "If married filing jointly, enter your spouse's earned income (if you or your spouse was a student or was disabled, see the instructions); all others, enter the amount from line 4"
+    type: Dollars
+    expr:
+      op: choose
+      alternatives:
+        - guard: {op: test, eq: [f2441.h_is_mfj, {const: true}]}
+          then: f2441.h_spouse_earned
+        - guard: {op: test, eq: [f2441.h_is_mfj, {const: false}]}
+          then: f2441.line4
+    note: "Open: the deemed income of $250 or $500 a month for a spouse who was a student or disabled needs the number of such months. The closed interface supplies no month count; f2441.student and f2441.unable are not screening inputs. The spouse's earned income is taken from person.dc_earned. The Pub. 503 option for a surviving spouse to disregard the earned income of a spouse who died (f2441.spouse_died) is not encoded."
+
+  - id: f2441.line12
+    printed: "12"
+    label: "Enter the total amount of dependent care benefits you received in 2025. Amounts you received as an employee should be shown in box 10 of your Form(s) W-2. Don't include amounts reported as wages in box 1 of Form(s) W-2. If you were self-employed or a partner, include amounts you received under a dependent care assistance program from your sole proprietorship or partnership"
+    type: NonNegDollars
+    expr: {op: sum_over, collection: person, field: person.dc_benefits}
+    shown_when: f2441.benefits
+    note: "Benefits are taken from each person's Form W-2 box 10 amounts net of the box 1 wages part (person.dc_benefits). Benefits not on a Form W-2, such as those from your own sole proprietorship or partnership, have no input in this closed interface. They are presumed screened out elsewhere (scope.care_benefits_other), which is not a refusal input for this slice."
+
+  - id: f2441.h_line12_13
+    printed: "(helper)"
+    label: "Add the amounts on lines 12 and 13"
+    type: NonNegDollars
+    expr: {op: sum, of: [f2441.line12, f2441.line13]}
+
+  - id: f2441.line15
+    printed: "15"
+    label: "Combine lines 12 through 14. See instructions"
+    type: Dollars
+    expr: {op: subtract, from: f2441.h_line12_13, take: f2441.line14}
+    shown_when: f2441.benefits
+
+  - id: f2441.h_paid_total
+    printed: "(helper)"
+    label: "Qualified expenses incurred and paid in 2025 for the qualifying persons"
+    type: NonNegDollars
+    expr:
+      op: sum_over
+      collection: dependent
+      field: dependent.dc_paid
+      where: {op: test, eq: [dependent.dc_qp, {const: true}]}
+
+  - id: f2441.line16
+    printed: "16"
+    label: "Enter the total amount of qualified expenses incurred in 2025 for the care of the qualifying person(s)"
+    type: NonNegDollars
+    expr: {op: sum, of: [f2441.h_paid_total, f2441.other_care_expenses]}
+    shown_when: f2441.benefits
+    note: "Line 16 counts expenses incurred in 2025 whenever they were paid. It is read as the per-person paid amounts plus f2441.other_care_expenses, which holds the incurred amounts not already entered, including unpaid ones. The value of care the employer furnished itself (f2441.employer_care) is not counted by the input definitions, and that gate is not a refusal input for this slice."
+
+  - id: f2441.line17
+    printed: "17"
+    label: "Enter the smaller of line 15 or 16"
+    type: Dollars
+    expr: {op: smaller_of, of: [f2441.line15, f2441.line16]}
+    shown_when: f2441.benefits
+
+  - id: f2441.line18
+    printed: "18"
+    label: "Enter your earned income. See instructions"
+    type: Dollars
+    expr:
+      op: sum_over
+      collection: person
+      field: person.dc_earned_b
+      where: {op: test, eq: [person.role, {const: "taxpayer"}]}
+    shown_when: f2441.benefits
+
+  - id: f2441.h_spouse_earned_b
+    printed: "(helper)"
+    label: "Your spouse's earned income (for the exclusion or deduction of benefits)"
+    type: Dollars
+    expr:
+      op: sum_over
+      collection: person
+      field: person.dc_earned_b
+      where: {op: test, eq: [person.role, {const: "spouse"}]}
+
+  - id: f2441.h_is_mfs
+    printed: "(helper)"
+    label: "Filing status is married filing separately"
+    type: Bool
+    expr: {op: test, eq: [f1040.status, {const: "mfs"}]}
+
+  - id: f2441.line19
+    printed: "19"
+    label: "Enter the amount shown below that applies to you. If married filing jointly, enter your spouse's earned income (if you or your spouse was a student or was disabled, see the instructions for line 5). If married filing separately, see instructions. All others, enter the amount from line 18"
+    type: Dollars
+    expr:
+      op: choose
+      alternatives:
+        - guard:
+            op: test
+            any:
+              - {op: test, eq: [f1040.status, {const: "mfj"}]}
+              - {op: test, eq: [f1040.status, {const: "mfs"}]}
+          then: f2441.h_spouse_earned_b
+        - guard:
+            op: test
+            not:
+              op: test
+              any:
+                - {op: test, eq: [f1040.status, {const: "mfj"}]}
+                - {op: test, eq: [f1040.status, {const: "mfs"}]}
+          then: f2441.line18
+    shown_when: f2441.benefits
+    note: "Open: on a separate return the line 19 instructions depend on whether you are considered unmarried under Married Persons Filing Separately. The closed interface has no input for that test. I chose the 'No' branch (enter your spouse's earned income) for every married-filing-separately return, which is also why line 21 uses $2,500. Deemed student or disabled income is not computed; see the line 5 note."
+
+  - id: f2441.h_20a
+    printed: "(helper)"
+    label: "Smaller of line 17 or line 18"
+    type: Dollars
+    expr: {op: smaller_of, of: [f2441.line17, f2441.line18]}
+
+  - id: f2441.h_20b
+    printed: "(helper)"
+    label: "Smallest of line 17, 18, or 19"
+    type: Dollars
+    expr: {op: smaller_of, of: [f2441.h_20a, f2441.line19]}
+
+  - id: f2441.line20
+    printed: "20"
+    label: "Enter the smallest of line 17, 18, or 19. If zero or less, enter -0-"
+    type: NonNegDollars
+    expr: {op: subtract_floor0, from: f2441.h_20b, take: {const: 0}}
+    shown_when: f2441.benefits
+
+  - id: f2441.h_excl_full
+    printed: "(helper)"
+    label: "$5,000"
+    type: NonNegDollars
+    expr: {op: param, ref: dc.exclusion_max}
+
+  - id: f2441.h_excl_half
+    printed: "(helper)"
+    label: "$2,500 (married filing separately)"
+    type: NonNegDollars
+    expr: {op: multiply_rate, amount: f2441.h_excl_full, rate: {param: sa.half}}
+    note: "The catalog has no $2,500 parameter. The amount is figured as one-half of dc.exclusion_max ($5,000), using the one-half rate parameter sa.half."
+
+  - id: f2441.h_excl_status
+    printed: "(helper)"
+    label: "Enter $5,000 ($2,500 if married filing separately and you were required to enter your spouse's earned income on line 19)"
+    type: NonNegDollars
+    expr:
+      op: choose
+      alternatives:
+        - guard: {op: test, eq: [f2441.h_is_mfs, {const: true}]}
+          then: f2441.h_excl_half
+        - guard: {op: test, eq: [f2441.h_is_mfs, {const: false}]}
+          then: f2441.h_excl_full
+
+  - id: f2441.line21
+    printed: "21"
+    label: "Enter $5,000 ($2,500 if married filing separately and you were required to enter your spouse's earned income on line 19). However, don't enter more than the maximum amount allowed under your dependent care plan. See instructions"
+    type: NonNegDollars
+    expr: {op: smaller_of, of: [f2441.h_excl_status, f2441.plan_max]}
+    refuses: [f2441.plans_differ]
+    shown_when: f2441.benefits
+
+  - id: f2441.line22
+    printed: "22"
+    label: "Is any amount on line 12 or 13 from your sole proprietorship or partnership? No. Enter -0-. Yes. Enter the amount here"
+    type: NonNegDollars
+    expr: {op: param, ref: ss.zero}
+    shown_when: f2441.benefits
+    note: "Within this slice, line 12 holds only Form W-2 box 10 benefits from an employer, and line 13 holds only carryovers under an employer's plan. No amount comes from your own sole proprietorship or partnership, so the answer is 'No' and the line is -0-. The closed interface has no input for the 'Yes' amount."
+
+  - id: f2441.line23
+    printed: "23"
+    label: "Subtract line 22 from line 15"
+    type: Dollars
+    expr: {op: subtract, from: f2441.line15, take: f2441.line22}
+    shown_when: f2441.benefits
+
+  - id: f2441.h_20_21
+    printed: "(helper)"
+    label: "Smaller of line 20 or line 21"
+    type: NonNegDollars
+    expr: {op: smaller_of, of: [f2441.line20, f2441.line21]}
+
+  - id: f2441.line24
+    printed: "24"
+    label: "Deductible benefits. Enter the smallest of line 20, 21, or 22. Also, include this amount on the appropriate line(s) of your return. See instructions"
+    type: NonNegDollars
+    expr: {op: smaller_of, of: [f2441.h_20_21, f2441.line22]}
+    shown_when: f2441.benefits
+
+  - id: f2441.line25
+    printed: "25"
+    label: "Excluded benefits. If you checked \"No\" on line 22, enter the smaller of line 20 or line 21. Otherwise, subtract line 24 from the smaller of line 20 or line 21. If zero or less, enter -0-"
+    type: NonNegDollars
+    expr: {op: subtract_floor0, from: f2441.h_20_21, take: f2441.line24}
+    shown_when: f2441.benefits
+    note: "One expression covers both branches. When line 22 is 'No' (-0-), line 24 is zero and the result is the smaller of line 20 or line 21, which is not negative."
+
+  - id: f2441.line26
+    printed: "26"
+    label: "Taxable benefits. Subtract line 25 from line 23. If zero or less, enter -0-. Also, enter this amount on Form 1040, 1040-SR, or 1040-NR, line 1e"
+    type: NonNegDollars
+    expr: {op: subtract_floor0, from: f2441.line23, take: f2441.line25}
+    shown_when: f2441.benefits
+
+  - id: f2441.line27
+    printed: "27"
+    label: "Enter $3,000 ($6,000 if two or more qualifying persons)"
+    type: NonNegDollars
+    expr: {op: copy, from: f2441.h_dollar_limit}
+    shown_when: f2441.benefits
+
+  - id: f2441.line28
+    printed: "28"
+    label: "Add lines 24 and 25"
+    type: NonNegDollars
+    expr: {op: sum, of: [f2441.line24, f2441.line25]}
+    shown_when: f2441.benefits
+
+  - id: f2441.line29
+    printed: "29"
+    label: "Subtract line 28 from line 27. If zero or less, stop. You can't take the credit. Exception. If you paid 2024 expenses in 2025, see the instructions for line 9b"
+    type: NonNegDollars
+    expr: {op: subtract_floor0, from: f2441.line27, take: f2441.line28}
+    shown_when: f2441.benefits
+    note: "The STOP case gives zero here, which makes line 31 and line 3 zero, so line 9a gives no credit. The line 9b exception for 2024 expenses is handled on line 9b and is outside this slice."
+
+  - id: f2441.line30
+    printed: "30"
+    label: "Complete line 2 on page 1 of this form. Don't include in column (d) any benefits shown on line 28 above. Then, add the amounts in column (d) and enter the total here"
+    type: NonNegDollars
+    expr: {op: subtract_floor0, from: f2441.h_col_d_total, take: f2441.line28}
+    shown_when: f2441.benefits
+    note: "Open: the per-person column (d) amounts (dependent.dc_line2d) are read as including expenses paid with dependent care benefits, as the dependent.dc_paid input says ('Form 2441 subtracts the benefits you exclude'). The line 28 benefits are therefore removed from the column (d) total here, with a floor of zero, rather than allocated person by person."
+
+  - id: f2441.line31
+    printed: "31"
+    label: "Enter the smaller of line 29 or 30. Also, enter this amount on line 3 on page 1 of this form and complete lines 4 through 11"
+    type: NonNegDollars
+    expr: {op: smaller_of, of: [f2441.line29, f2441.line30]}
+    shown_when: f2441.benefits
+```

@@ -1,0 +1,6 @@
+verdict: "WIDE"
+findings:
+  - kind: "WIDE"
+    situation: "A filer worked for a railroad in 2025 but was covered by social security and Medicare rather than RRTA, with no RRTA amount in W-2 box 14 and no Form CT-2."
+    irs_text: "iw2w3 (2025), p. 13: \"For employees covered by social security and Medicare... Use Form W-2, boxes 3, 4, 5, 6, and 7, to report each employee’s social security and Medicare wages and taxes... These boxes are not to be used to report railroad retirement compensation and taxes.\""
+    why: "The question asks \"Did you work for a railroad in 2025?\" and the help adds only box-14/CT-2 cases; this filer truthfully answers YES, but no RRTA adjustment is needed, so the NO-path computations for the listed lines would be correct."

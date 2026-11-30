@@ -1,0 +1,6 @@
+verdict: "UNCLEAR"
+findings:
+  - kind: "UNCLEAR"
+    situation: "In 2017 or later, the IRS denied an American opportunity credit claimed for tax year 2015 or earlier, for more than a math or clerical error, and no bar was imposed."
+    irs_text: "i8863 (2025) p. 1: \"If your American opportunity credit was denied or reduced for any reason other than a math or clerical error for any tax year beginning after 2015, you must attach a completed Form 8862\""
+    why: "The help's \"Count only a denial or reduction for 2016 or a later year\" can mean the year the IRS acted or the tax year of the credit. A filer who reads it as the year the IRS acted answers YES, but the IRS text needs Form 8862 only for tax years after 2015, so the tool would wrongly refuse a credit it computes correctly."

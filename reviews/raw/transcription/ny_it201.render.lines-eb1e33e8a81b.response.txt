@@ -1,0 +1,6 @@
+```yaml
+lines:
+  - key: "31"
+    status: MATCH
+    reason: "The IT-201 instructions say 'Enter on line 31 the amount from Form IT-225, line 18.' The program enters $0 and refuses to compute whenever an IT-225 subtraction could apply: alimony (S-136), IRC § 168(k) property (S-213), railroad unemployment benefits (S-122), the small business modification (S-201), and a catch-all for any other IT-225 modification. In the remaining cases IT-225 line 18 is zero, so $0 is correct."
+```

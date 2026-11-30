@@ -1,0 +1,29 @@
+```yaml
+claims:
+  - item: "w2.box5"
+    sentences:
+      - quote: "However, for Form 499R-2/W-2PR, Medicare wages and tips are reported in box 22 and Medicare tax withheld is reported in box 23."
+        page: "i8959 p. 1"
+      - quote: "References to Form W-2 on Form 8959 and in these instructions also apply to Forms W-2AS, W-2CM, W-2GU, W-2VI, and 499R-2/ W-2PR."
+        page: "i8959 p. 1"
+    why_uncovered: "The box 5 question only says 'Form W-2 box 5'. Unlike the box 2 question, it does not tell a filer with a Form 499R-2/W-2PR to enter box 22 instead of box 5. Nothing refuses Puerto Rico wage statements. Such a filer could enter the wrong figure, or none, as Medicare wages for Form 8959 line 1."
+    effect: "amount"
+  - item: "w2.box6"
+    sentences:
+      - quote: "However, for Form 499R-2/W-2PR, Medicare wages and tips are reported in box 22 and Medicare tax withheld is reported in box 23."
+        page: "i8959 p. 1"
+    why_uncovered: "The box 6 question only says 'Form W-2 box 6'. It does not redirect a Form 499R-2/W-2PR filer to box 23 for Medicare tax withheld, and nothing refuses that form. Medicare tax withheld feeds the Additional Medicare Tax withholding computation on Form 8959, so a wrong entry changes the withholding credit."
+    effect: "amount"
+  - item: "w2.dc_benefits"
+    sentences:
+      - quote: "You can elect to include your nontaxable combat pay in earned income when figuring your exclusion or deduction, even if you elect not to include it in earned income for the EIC or the credit for child and dependent care expenses."
+        page: "i2441 p. 5"
+      - quote: "To make the election, include all of your nontaxable combat pay in the amount you enter on line 18 (line 19 for your spouse if filing jointly)."
+        page: "i2441 p. 5"
+      - quote: "If you are filing jointly and both you and your spouse received nontaxable combat pay, you can each make your own election."
+        page: "i2441 p. 5"
+      - quote: "The amount of your nontaxable combat pay should be shown in box 12 of your Form(s) W-2 with code Q."
+        page: "i2441 p. 5"
+    why_uncovered: "The encoding takes dependent care benefits from box 10 for Form 2441 Part III. It never asks for box 12 code Q nontaxable combat pay or for the filer's election to include it in earned income on lines 18 and 19. No refusal covers combat pay. The election can raise the earned-income limit and therefore the excludable dependent care benefits."
+    effect: "amount"
+```

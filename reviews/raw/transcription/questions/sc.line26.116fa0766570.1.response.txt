@@ -1,0 +1,14 @@
+```yaml
+verdict: "NARROW"
+findings:
+  - kind: "WRONG_FIGURE"
+    situation: "An employer who claims the Work Opportunity Credit, Empowerment Zone Employment Credit, Form 8932 credit or Form 8994 paid leave credit enters gross wages paid, but line 26 needs wages reduced by those credits."
+    source_text: "i1040sc p. 10, Line 26: \"Enter the total salaries and wages for the tax year reduced by the amount of the following credit(s), if applicable. • Work Opportunity Credit (Form 5884). • Empowerment Zone Employment Credit (Form 8844). • Credit for Employer Differential Wage Payments (Form 8932). • Employer Credit for Paid Family and Medical Leave (Form 8994).\""
+    why: "The question asks for 'Salaries and wages you paid your employees in 2025' and never tells the filer to subtract these credits. Only the label mentions them. A truthful answer is the figure before the credit reduction, so lines 28 and the section 179 business income limit are understated by the credit amount. The question also does not say that credits passed through from a pass-through entity are not subtracted."
+    bound: ""
+  - kind: "NARROW"
+    situation: "An accrual-method or fiscal-year filer has wages that belong to the tax year but were paid in 2026, or were paid outside calendar 2025, and leaves them out because the question asks only for wages 'paid ... in 2025'."
+    source_text: "i1040sc p. 10, Line 26: \"Enter the total salaries and wages for the tax year\"; f1040sc p. 1, line F: \"Accounting method: (1) Cash (2) Accrual (3) Other\""
+    why: "The text measures wages for the tax year under the filer's accounting method. Asking for amounts paid in calendar 2025 leaves out wages accrued but unpaid at year end, and it brings in prior-year accruals paid in 2025."
+    bound: ""
+```

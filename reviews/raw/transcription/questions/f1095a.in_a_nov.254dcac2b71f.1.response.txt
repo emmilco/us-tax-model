@@ -1,0 +1,14 @@
+```yaml
+verdict: "WIDE"
+findings:
+  - kind: "WIDE"
+    situation: "Column A shows -0- for November and the filer paid only part of that month's premiums by the return due date, so the full premium was never paid."
+    source_text: "i8962 (2025) p. 16: \"If so, and the premiums for the month are not paid by the due date of your return (not including extensions), enter -0- for the month ... If the enrollment premiums for the month are paid by the due date of your return ... enter the enrollment premiums for the month\""
+    why: "The question says \"zero only if no premiums were paid for that month by that date\", so a filer who paid part of the premium enters that partial amount. The text allows an entry only when the month's enrollment premiums were paid; otherwise column (a) must be -0-."
+    bound: ""
+  - kind: "WRONG_FIGURE"
+    situation: "Column A shows -0- for November because of nonpayment, the filer later pays by the return due date, and APTC covered part of the premium."
+    source_text: "i8962 (2025) p. 16: \"This amount is the total of your enrollment premiums for the month, including the portion paid by APTC.\" and \"enter the enrollment premiums for the month on the appropriate line on Form 8962, column (a), even if your Form 1095-A shows -0-\""
+    why: "The question asks for \"the premiums you paid\", which a filer reads as their own out-of-pocket payment. Line 22(a) and line 11(a) need the full monthly enrollment premium, gross of APTC."
+    bound: ""
+```

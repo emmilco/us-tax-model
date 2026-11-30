@@ -1,0 +1,9 @@
+```yaml
+verdict: "WIDE"
+findings:
+  - kind: "WIDE"
+    situation: "A filer leases a vehicle, has never used the standard mileage rate for it, deducts actual expenses, and converted it from personal to business use in 2025; they truthfully answer yes and the gate flags a prohibited method."
+    source_text: "i1040sc p. 6, Line 9: \"You can't use actual expenses for a leased vehicle if you previously used the standard mileage rate for that vehicle\"; i1040sc p. 15, Line 44b: \"If you converted your vehicle during the year from personal to business use (or vice versa), enter your commuting miles only for the period you drove your vehicle for business.\""
+    why: "The question asks: \"Did you use the standard mileage rate for this leased vehicle in an earlier year, or did you convert it during 2025 from personal use to business use or from business use to personal use?\" The only bar to actual expenses on a leased vehicle is earlier use of the standard mileage rate. A 2025 conversion affects only the commuting-mile count (Line 44b) and the business-use percentage (p463 pp. 25-26), not whether actual expenses are allowed, so the 'or converted' branch makes the gate fire on permitted situations."
+    bound: ""
+```

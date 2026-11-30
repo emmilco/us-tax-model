@@ -1,0 +1,17 @@
+```yaml
+claims:
+  - item: "f8962.line11b"
+    sentences:
+      - quote: "In either case, you must determine your correct applicable SLCSP premium."
+        page: "i8962 p. 5"
+      - quote: "If either of these two situations applies to you, or if you have reason to believe the Marketplace reported the wrong applicable SLCSP premium, you must determine the correct applicable SLCSP premium for every month."
+        page: "i8962 p. 14"
+      - quote: "If the correct applicable SLCSP premium is not the same for every month of 2025, check “No”and continue to lines 12 through 23."
+        page: "i8962 p. 14"
+      - quote: "If any of the above apply and you did not notify the Marketplace or if you have reason to believe the Marketplace reported the wrong applicable SLCSP premium, determine the correct applicable SLCSP premium for the months affected."
+        page: "i8962 p. 15"
+      - quote: "In either case, you must determine your correct applicable SLCSP premium."
+        page: "p974 p. 6"
+    why_uncovered: "Line 11(b), and lines 12(b) through 23(b), take column B straight from the Forms 1095-A. There are only three checks on column B. The b_zero/two_counted refusal catches a month where column B is zero. The two_counted refusal also catches a duplicated same-state column B. The other_coverage questions catch a change in other minimum essential coverage. No question asks whether column B is wrong but not zero. That can happen when no APTC was paid, or after an unreported change in circumstances: a move during 2025, a newborn or other person added, a death, a family member enrolled for only part of the year, or a person included in or left out of the tax family differently from what was told to the Marketplace. Nothing refuses these cases either. The nonuniform helper assumes a 'correct column B' but never obtains it. So the reported SLCSP premium is used as-is. That can also wrongly select line 11 instead of lines 12 through 23."
+    effect: "amount"
+```

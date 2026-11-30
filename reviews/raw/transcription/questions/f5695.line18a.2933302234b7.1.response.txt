@@ -1,0 +1,12 @@
+verdict: "WIDE"
+findings:
+  - kind: "WIDE"
+    situation: "A filer who shares a home with a co-occupant, or who split the cost of insulation with a neighbor, enters the full cost of the insulation rather than only the part they paid."
+    source_text: "i5695 p. 3, Joint occupancy: \"To figure the credit, enter the amounts you paid for the items on lines 18a...\"; Joint ownership: \"You figure your credit on the part of the cost you paid.\""
+    why: "The question asks for \"The cost of insulation material or system ... of your home\" and its help only addresses the condo/co-op share. A truthful answer can therefore include amounts other occupants or a neighbor paid, which line 18a must leave out."
+    bound: ""
+  - kind: "WIDE"
+    situation: "A filer who answered Yes on line 17e (some improvements related to building the home) includes insulation costs tied to the construction of the main home, which the wording never tells them to leave out."
+    source_text: "f5695 p. 2, line 17e: \"Do not include expenses related to the construction of your main home, even if the improvements were made after you moved into the home.\"; i5695 p. 5: \"You cannot claim the credit for expenses related to the construction of a new home.\""
+    why: "The question and its help speak only of reconstruction timing and give no exclusion for new-construction costs. Construction-related insulation can therefore reach line 18a when the form still lets the filer claim non-construction improvements."
+    bound: ""

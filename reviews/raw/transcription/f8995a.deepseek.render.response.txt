@@ -1,0 +1,43 @@
+lines:
+  - key: "27"
+    status: MATCH
+    reason: "Line 27 is the QBI component from line 16; the dividend-only refusal excludes business/PTP QBI, so within the supported case it is zero."
+  - key: "29"
+    status: MATCH
+    reason: "Line 29 is the prior-year REIT/PTP loss carryforward; the refusal excludes prior-year REIT/PTP loss carryforwards, so it is zero in supported cases."
+  - key: "38"
+    status: MATCH
+    reason: "Line 38 is cooperative DPAD; the refusal excludes patrons of agricultural or horticultural cooperatives, so it is zero in supported cases."
+  - key: "40"
+    status: MATCH
+    reason: "With only nonnegative section 199A dividends and no PTP loss or carryforward, combining lines 28 and 29 gives zero or greater, so line 40 is zero."
+  - key: "28"
+    status: MATCH
+    reason: "The program uses qualified section 199A dividends from Form 1099-DIV box 5; the refusal excludes PTP income/loss, leaving the qualified REIT dividend amount."
+  - key: "30"
+    status: MATCH
+    reason: "Line 29 is zero in the supported case and line 28 is nonnegative, so combining them equals line 28."
+  - key: "31"
+    status: MATCH
+    reason: "1/5 equals the IRS 20% (0.20) rate."
+  - key: "32"
+    status: MATCH
+    reason: "IRS line 32 says to add lines 27 and 31."
+  - key: "33"
+    status: MISMATCH
+    reason: "The restatement adds an 'if zero or less, enter -0-' floor, but the IRS instruction is only 'Form 1040 or 1040-SR, line 11a, minus lines 12e and 13b'; no zero floor is stated for line 33."
+  - key: "34"
+    status: MATCH
+    reason: "IRS line 34 is net capital gain, if any, increased by qualified dividends; the program adds zero-floored Schedule D net capital gain to Form 1040 line 3a qualified dividends."
+  - key: "35"
+    status: MATCH
+    reason: "IRS line 35 says subtract line 34 from line 33 and enter -0- if zero or less."
+  - key: "36"
+    status: MATCH
+    reason: "1/5 equals the IRS 20% (0.20) rate."
+  - key: "37"
+    status: MATCH
+    reason: "IRS line 37 says enter the smaller of line 32 or line 36."
+  - key: "39"
+    status: MATCH
+    reason: "IRS line 39 says add lines 37 and 38."

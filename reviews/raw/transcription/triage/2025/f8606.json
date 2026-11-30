@@ -1,0 +1,2131 @@
+{
+ "bank": {
+  "evaluation_failures": 0,
+  "fixtures": 1767,
+  "generated": 500,
+  "partial_bases": 40,
+  "partial_records": 0,
+  "return_states": {
+   "completed": 1148,
+   "incomplete": 123,
+   "refused": 996
+  },
+  "seed": 20261026
+ },
+ "errors": [
+  {
+   "line": "f8606.line1",
+   "message": "model introduced an input outside the closed interface"
+  },
+  {
+   "line": "f8606.line2",
+   "message": "model introduced an input outside the closed interface"
+  },
+  {
+   "line": "f8606.dist",
+   "message": "model introduced an input outside the closed interface"
+  }
+ ],
+ "failures": [],
+ "family": "claude",
+ "form": "f8606",
+ "invalid_lines": [
+  "f8606.line1",
+  "f8606.line2",
+  "f8606.dist",
+  "f8606.line3",
+  "f8606.line14"
+ ],
+ "lines": [
+  {
+   "absent": 0,
+   "agree": 2278,
+   "candidate": "f8606.line1",
+   "compared": 2635,
+   "completed_witnesses": [
+    {
+     "candidate": {
+      "input": "person[taxpayer].sav_roth",
+      "kind": "unknown",
+      "reason": "no input supplied for person[taxpayer].sav_roth"
+     },
+     "candidate_operands": [
+      {
+       "ref": "scope.other_income",
+       "value": {
+        "kind": "bool",
+        "value": false
+       }
+      },
+      {
+       "ref": "person[taxpayer].ira_10or11",
+       "value": {
+        "input": "person[taxpayer].sav_roth",
+        "kind": "unknown",
+        "reason": "no input supplied for person[taxpayer].sav_roth"
+       }
+      },
+      {
+       "ref": "person[taxpayer].ira_deduction",
+       "value": {
+        "cents": 0,
+        "kind": "money"
+       }
+      }
+     ],
+     "instance": "person[taxpayer].f8606[form]",
+     "kind": "candidate-unknown",
+     "project": {
+      "kind": "hidden"
+     },
+     "project_operands": [
+      {
+       "ref": "person[taxpayer].ira_nondeductible",
+       "value": {
+        "cents": 0,
+        "kind": "money"
+       }
+      }
+     ],
+     "project_return": "completed",
+     "source": {
+      "id": "classm.f4952.1",
+      "kind": "fixture"
+     }
+    },
+    {
+     "candidate": {
+      "input": "person[taxpayer].sav_roth",
+      "kind": "unknown",
+      "reason": "no input supplied for person[taxpayer].sav_roth"
+     },
+     "candidate_operands": [
+      {
+       "ref": "scope.other_income",
+       "value": {
+        "kind": "bool",
+        "value": false
+       }
+      },
+      {
+       "ref": "person[taxpayer].ira_10or11",
+       "value": {
+        "input": "person[taxpayer].sav_roth",
+        "kind": "unknown",
+        "reason": "no input supplied for person[taxpayer].sav_roth"
+       }
+      },
+      {
+       "ref": "person[taxpayer].ira_deduction",
+       "value": {
+        "cents": 0,
+        "kind": "money"
+       }
+      }
+     ],
+     "instance": "person[taxpayer].f8606[form]",
+     "kind": "candidate-unknown",
+     "project": {
+      "kind": "hidden"
+     },
+     "project_operands": [
+      {
+       "ref": "person[taxpayer].ira_nondeductible",
+       "value": {
+        "cents": 0,
+        "kind": "money"
+       }
+      }
+     ],
+     "project_return": "completed",
+     "source": {
+      "id": "classm.f4952.2",
+      "kind": "fixture"
+     }
+    },
+    {
+     "candidate": {
+      "input": "person[spouse].sav_roth",
+      "kind": "unknown",
+      "reason": "no input supplied for person[spouse].sav_roth"
+     },
+     "candidate_operands": [
+      {
+       "ref": "scope.other_income",
+       "value": {
+        "kind": "bool",
+        "value": false
+       }
+      },
+      {
+       "ref": "person[spouse].ira_10or11",
+       "value": {
+        "input": "person[spouse].sav_roth",
+        "kind": "unknown",
+        "reason": "no input supplied for person[spouse].sav_roth"
+       }
+      },
+      {
+       "ref": "person[spouse].ira_deduction",
+       "value": {
+        "cents": 0,
+        "kind": "money"
+       }
+      }
+     ],
+     "instance": "person[spouse].f8606[form]",
+     "kind": "candidate-unknown",
+     "project": {
+      "kind": "hidden"
+     },
+     "project_operands": [
+      {
+       "ref": "person[spouse].ira_nondeductible",
+       "value": {
+        "cents": 0,
+        "kind": "money"
+       }
+      }
+     ],
+     "project_return": "completed",
+     "source": {
+      "id": "classm.f5695.1",
+      "kind": "fixture"
+     }
+    },
+    {
+     "candidate": {
+      "input": "person[taxpayer].sav_roth",
+      "kind": "unknown",
+      "reason": "no input supplied for person[taxpayer].sav_roth"
+     },
+     "candidate_operands": [
+      {
+       "ref": "scope.other_income",
+       "value": {
+        "kind": "bool",
+        "value": false
+       }
+      },
+      {
+       "ref": "person[taxpayer].ira_10or11",
+       "value": {
+        "input": "person[taxpayer].sav_roth",
+        "kind": "unknown",
+        "reason": "no input supplied for person[taxpayer].sav_roth"
+       }
+      },
+      {
+       "ref": "person[taxpayer].ira_deduction",
+       "value": {
+        "cents": 0,
+        "kind": "money"
+       }
+      }
+     ],
+     "instance": "person[taxpayer].f8606[form]",
+     "kind": "candidate-unknown",
+     "project": {
+      "kind": "hidden"
+     },
+     "project_operands": [
+      {
+       "ref": "person[taxpayer].ira_nondeductible",
+       "value": {
+        "cents": 0,
+        "kind": "money"
+       }
+      }
+     ],
+     "project_return": "completed",
+     "source": {
+      "id": "classm.f5695.1",
+      "kind": "fixture"
+     }
+    },
+    {
+     "candidate": {
+      "input": "person[taxpayer].sav_roth",
+      "kind": "unknown",
+      "reason": "no input supplied for person[taxpayer].sav_roth"
+     },
+     "candidate_operands": [
+      {
+       "ref": "scope.other_income",
+       "value": {
+        "kind": "bool",
+        "value": false
+       }
+      },
+      {
+       "ref": "person[taxpayer].ira_10or11",
+       "value": {
+        "input": "person[taxpayer].sav_roth",
+        "kind": "unknown",
+        "reason": "no input supplied for person[taxpayer].sav_roth"
+       }
+      },
+      {
+       "ref": "person[taxpayer].ira_deduction",
+       "value": {
+        "cents": 0,
+        "kind": "money"
+       }
+      }
+     ],
+     "instance": "person[taxpayer].f8606[form]",
+     "kind": "candidate-unknown",
+     "project": {
+      "kind": "hidden"
+     },
+     "project_operands": [
+      {
+       "ref": "person[taxpayer].ira_nondeductible",
+       "value": {
+        "cents": 0,
+        "kind": "money"
+       }
+      }
+     ],
+     "project_return": "completed",
+     "source": {
+      "id": "classm.f5695.2",
+      "kind": "fixture"
+     }
+    },
+    {
+     "candidate": {
+      "input": "person[taxpayer].sav_roth",
+      "kind": "unknown",
+      "reason": "no input supplied for person[taxpayer].sav_roth"
+     },
+     "candidate_operands": [
+      {
+       "ref": "scope.other_income",
+       "value": {
+        "kind": "bool",
+        "value": false
+       }
+      },
+      {
+       "ref": "person[taxpayer].ira_10or11",
+       "value": {
+        "input": "person[taxpayer].sav_roth",
+        "kind": "unknown",
+        "reason": "no input supplied for person[taxpayer].sav_roth"
+       }
+      },
+      {
+       "ref": "person[taxpayer].ira_deduction",
+       "value": {
+        "cents": 0,
+        "kind": "money"
+       }
+      }
+     ],
+     "instance": "person[taxpayer].f8606[form]",
+     "kind": "candidate-unknown",
+     "project": {
+      "kind": "hidden"
+     },
+     "project_operands": [
+      {
+       "ref": "person[taxpayer].ira_nondeductible",
+       "value": {
+        "cents": 0,
+        "kind": "money"
+       }
+      }
+     ],
+     "project_return": "completed",
+     "source": {
+      "id": "classm.f5695.3",
+      "kind": "fixture"
+     }
+    }
+   ],
+   "differ": 357,
+   "handle": "1",
+   "in_scope": 2449,
+   "in_scope_agree": 2261,
+   "invalid": 0,
+   "kinds": {
+    "candidate-refuses": 169,
+    "candidate-unknown": 188
+   },
+   "kinds_by_return": {
+    "completed": {
+     "candidate-unknown": 84
+    },
+    "incomplete": {
+     "candidate-refuses": 1,
+     "candidate-unknown": 15
+    },
+    "refused": {
+     "candidate-refuses": 168,
+     "candidate-unknown": 89
+    }
+   },
+   "open_at_triage": true,
+   "pass": "64b1bfea5be3",
+   "project": "f8606.line1",
+   "shown_when": "f8606.files",
+   "sources": {
+    "fixture": 2070,
+    "generated": 565
+   },
+   "status": "DISAGREE",
+   "triage": "differs",
+   "witnesses": [
+    {
+     "candidate": {
+      "cite": {
+       "doc": "i4562",
+       "locator": "pp. 8-12, Part III, and Pub. 946 Appendix B"
+      },
+      "form": "Form 4562 property outside this tool (Pub. 946 Appendix B class, qualified improvement property placed in service before 2018, disposition, exchange, real property, reuse and recycling property, an acquisition before September 28, 2017, ADS, other methods, basis adjustment, amortization, a short tax year and the other items of the screen)",
+      "gate": "person[taxpayer].sc[desk].asset[fitout].screened",
+      "kind": "refusal",
+      "remedy": "This property is outside the depreciation this tool covers."
+     },
+     "candidate_operands": [
+      {
+       "ref": "scope.other_income",
+       "value": {
+        "kind": "bool",
+        "value": false
+       }
+      },
+      {
+       "ref": "person[taxpayer].ira_10or11",
+       "value": {
+        "cite": {
+         "doc": "i4562",
+         "locator": "pp. 8-12, Part III, and Pub. 946 Appendix B"
+        },
+        "form": "Form 4562 property outside this tool (Pub. 946 Appendix B class, qualified improvement property placed in service before 2018, disposition, exchange, real property, reuse and recycling property, an acquisition before September 28, 2017, ADS, other methods, basis adjustment, amortization, a short tax year and the other items of the screen)",
+        "gate": "person[taxpayer].sc[desk].asset[fitout].screened",
+        "kind": "refusal",
+        "remedy": "This property is outside the depreciation this tool covers."
+       }
+      },
+      {
+       "ref": "person[taxpayer].ira_deduction",
+       "value": {
+        "cents": 0,
+        "kind": "money"
+       }
+      }
+     ],
+     "instance": "person[taxpayer].f8606[form]",
+     "kind": "candidate-refuses",
+     "project": {
+      "kind": "hidden"
+     },
+     "project_operands": [
+      {
+       "ref": "person[taxpayer].ira_nondeductible",
+       "value": {
+        "cents": 0,
+        "kind": "money"
+       }
+      }
+     ],
+     "project_return": "refused",
+     "source": {
+      "id": "stage14.asset.refuse_qip_2017",
+      "kind": "fixture"
+     }
+    },
+    {
+     "candidate": {
+      "cite": {
+       "doc": "i4562",
+       "locator": "pp. 8-12, Part III, and Pub. 946 Appendix B"
+      },
+      "form": "Form 4562 property outside this tool (Pub. 946 Appendix B class, qualified improvement property placed in service before 2018, disposition, exchange, real property, reuse and recycling property, an acquisition before September 28, 2017, ADS, other methods, basis adjustment, amortization, a short tax year and the other items of the screen)",
+      "gate": "person[taxpayer].sc[desk].asset[pc].screened",
+      "kind": "refusal",
+      "remedy": "This property is outside the depreciation this tool covers."
+     },
+     "candidate_operands": [
+      {
+       "ref": "scope.other_income",
+       "value": {
+        "kind": "bool",
+        "value": false
+       }
+      },
+      {
+       "ref": "person[taxpayer].ira_10or11",
+       "value": {
+        "cite": {
+         "doc": "i4562",
+         "locator": "pp. 8-12, Part III, and Pub. 946 Appendix B"
+        },
+        "form": "Form 4562 property outside this tool (Pub. 946 Appendix B class, qualified improvement property placed in service before 2018, disposition, exchange, real property, reuse and recycling property, an acquisition before September 28, 2017, ADS, other methods, basis adjustment, amortization, a short tax year and the other items of the screen)",
+        "gate": "person[taxpayer].sc[desk].asset[pc].screened",
+        "kind": "refusal",
+        "remedy": "This property is outside the depreciation this tool covers."
+       }
+      },
+      {
+       "ref": "person[taxpayer].ira_deduction",
+       "value": {
+        "cents": 0,
+        "kind": "money"
+       }
+      }
+     ],
+     "instance": "person[taxpayer].f8606[form]",
+     "kind": "candidate-refuses",
+     "project": {
+      "kind": "hidden"
+     },
+     "project_operands": [
+      {
+       "ref": "person[taxpayer].ira_nondeductible",
+       "value": {
+        "cents": 0,
+        "kind": "money"
+       }
+      }
+     ],
+     "project_return": "refused",
+     "source": {
+      "id": "stage14.asset.refuse_ads_past_gds",
+      "kind": "fixture"
+     }
+    },
+    {
+     "candidate": {
+      "cite": {
+       "doc": "i4562",
+       "locator": "p. 15, \"used 50% or less in a qualified business use, depreciate the property using the straight line method over its ADS recovery period\""
+      },
+      "form": "Listed property used 50% or less in a qualified business use (Form 4562 line 27), or a business use over 100%",
+      "gate": "person[taxpayer].sc[desk].asset[pc].listed_low",
+      "kind": "refusal",
+      "remedy": "Listed property used 50% or less for business is depreciated under ADS and is outside this tool."
+     },
+     "candidate_operands": [
+      {
+       "ref": "scope.other_income",
+       "value": {
+        "kind": "bool",
+        "value": false
+       }
+      },
+      {
+       "ref": "person[taxpayer].ira_10or11",
+       "value": {
+        "cite": {
+         "doc": "i4562",
+         "locator": "p. 15, \"used 50% or less in a qualified business use, depreciate the property using the straight line method over its ADS recovery period\""
+        },
+        "form": "Listed property used 50% or less in a qualified business use (Form 4562 line 27), or a business use over 100%",
+        "gate": "person[taxpayer].sc[desk].asset[pc].listed_low",
+        "kind": "refusal",
+        "remedy": "Listed property used 50% or less for business is depreciated under ADS and is outside this tool."
+       }
+      },
+      {
+       "ref": "person[taxpayer].ira_deduction",
+       "value": {
+        "cents": 0,
+        "kind": "money"
+       }
+      }
+     ],
+     "instance": "person[taxpayer].f8606[form]",
+     "kind": "candidate-refuses",
+     "project": {
+      "kind": "hidden"
+     },
+     "project_operands": [
+      {
+       "ref": "person[taxpayer].ira_nondeductible",
+       "value": {
+        "cents": 0,
+        "kind": "money"
+       }
+      }
+     ],
+     "project_return": "refused",
+     "source": {
+      "id": "stage14.asset.refuse_listed_low_past_gds",
+      "kind": "fixture"
+     }
+    },
+    {
+     "candidate": {
+      "cite": {
+       "doc": "i4562",
+       "locator": "pp. 8-12, Part III, and Pub. 946 Appendix B"
+      },
+      "form": "Form 4562 property outside this tool (Pub. 946 Appendix B class, qualified improvement property placed in service before 2018, disposition, exchange, real property, reuse and recycling property, an acquisition before September 28, 2017, ADS, other methods, basis adjustment, amortization, a short tax year and the other items of the screen)",
+      "gate": "person[taxpayer].sc[desk].asset[cows].screened",
+      "kind": "refusal",
+      "remedy": "This property is outside the depreciation this tool covers."
+     },
+     "candidate_operands": [
+      {
+       "ref": "scope.other_income",
+       "value": {
+        "kind": "bool",
+        "value": false
+       }
+      },
+      {
+       "ref": "person[taxpayer].ira_10or11",
+       "value": {
+        "cite": {
+         "doc": "i4562",
+         "locator": "pp. 8-12, Part III, and Pub. 946 Appendix B"
+        },
+        "form": "Form 4562 property outside this tool (Pub. 946 Appendix B class, qualified improvement property placed in service before 2018, disposition, exchange, real property, reuse and recycling property, an acquisition before September 28, 2017, ADS, other methods, basis adjustment, amortization, a short tax year and the other items of the screen)",
+        "gate": "person[taxpayer].sc[desk].asset[cows].screened",
+        "kind": "refusal",
+        "remedy": "This property is outside the depreciation this tool covers."
+       }
+      },
+      {
+       "ref": "person[taxpayer].ira_deduction",
+       "value": {
+        "cents": 0,
+        "kind": "money"
+       }
+      }
+     ],
+     "instance": "person[taxpayer].f8606[form]",
+     "kind": "candidate-refuses",
+     "project": {
+      "kind": "hidden"
+     },
+     "project_operands": [
+      {
+       "ref": "person[taxpayer].ira_nondeductible",
+       "value": {
+        "cents": 0,
+        "kind": "money"
+       }
+      }
+     ],
+     "project_return": "refused",
+     "source": {
+      "id": "stage14.asset.refuse_class",
+      "kind": "fixture"
+     }
+    },
+    {
+     "candidate": {
+      "cite": {
+       "doc": "i4562",
+       "locator": "p. 14, Lines 26 and 27; p. 15, Column (f)\u2014Recovery period, \"For property placed in service after 1986 and used 50% or less in a qualified business use, depreciate the property using the straight line method over its ADS recovery period\""
+      },
+      "form": "Listed property used 50% or less in a qualified business use (Form 4562 line 27), or a business use over 100%",
+      "gate": "person[taxpayer].sc[d].asset[cam].listed_low",
+      "kind": "refusal",
+      "remedy": "Listed property used 50% or less for business is depreciated under ADS and is outside this tool."
+     },
+     "candidate_operands": [
+      {
+       "ref": "scope.other_income",
+       "value": {
+        "kind": "bool",
+        "value": false
+       }
+      },
+      {
+       "ref": "person[taxpayer].ira_10or11",
+       "value": {
+        "cite": {
+         "doc": "i4562",
+         "locator": "p. 14, Lines 26 and 27; p. 15, Column (f)\u2014Recovery period, \"For property placed in service after 1986 and used 50% or less in a qualified business use, depreciate the property using the straight line method over its ADS recovery period\""
+        },
+        "form": "Listed property used 50% or less in a qualified business use (Form 4562 line 27), or a business use over 100%",
+        "gate": "person[taxpayer].sc[d].asset[cam].listed_low",
+        "kind": "refusal",
+        "remedy": "Listed property used 50% or less for business is depreciated under ADS and is outside this tool."
+       }
+      },
+      {
+       "ref": "person[taxpayer].ira_deduction",
+       "value": {
+        "cents": 0,
+        "kind": "money"
+       }
+      }
+     ],
+     "instance": "person[taxpayer].f8606[form]",
+     "kind": "candidate-refuses",
+     "project": {
+      "kind": "hidden"
+     },
+     "project_operands": [
+      {
+       "ref": "person[taxpayer].ira_nondeductible",
+       "value": {
+        "cents": 0,
+        "kind": "money"
+       }
+      }
+     ],
+     "project_return": "refused",
+     "source": {
+      "id": "stage14.asset.refuse_listed_low",
+      "kind": "fixture"
+     }
+    },
+    {
+     "candidate": {
+      "cite": {
+       "doc": "i4562",
+       "locator": "p. 3, Part I; p. 5, Line 6, Column (c); p946 p. 17, What Property Does Not Qualify?"
+      },
+      "form": "Section 179 election above the business cost, on property used 50% or less in the business, or on property that is not section 179 property",
+      "gate": "person[taxpayer].sc[d].asset[pc].s179_bad",
+      "kind": "refusal",
+      "remedy": "A section 179 election must not exceed the business cost, needs more than 50% business use, and is allowed only for section 179 property."
+     },
+     "candidate_operands": [
+      {
+       "ref": "scope.other_income",
+       "value": {
+        "kind": "bool",
+        "value": false
+       }
+      },
+      {
+       "ref": "person[taxpayer].ira_10or11",
+       "value": {
+        "cite": {
+         "doc": "i4562",
+         "locator": "p. 3, Part I; p. 5, Line 6, Column (c); p946 p. 17, What Property Does Not Qualify?"
+        },
+        "form": "Section 179 election above the business cost, on property used 50% or less in the business, or on property that is not section 179 property",
+        "gate": "person[taxpayer].sc[d].asset[pc].s179_bad",
+        "kind": "refusal",
+        "remedy": "A section 179 election must not exceed the business cost, needs more than 50% business use, and is allowed only for section 179 property."
+       }
+      },
+      {
+       "ref": "person[taxpayer].ira_deduction",
+       "value": {
+        "cents": 0,
+        "kind": "money"
+       }
+      }
+     ],
+     "instance": "person[taxpayer].f8606[form]",
+     "kind": "candidate-refuses",
+     "project": {
+      "kind": "hidden"
+     },
+     "project_operands": [
+      {
+       "ref": "person[taxpayer].ira_nondeductible",
+       "value": {
+        "cents": 0,
+        "kind": "money"
+       }
+      }
+     ],
+     "project_return": "refused",
+     "source": {
+      "id": "stage14.asset.refuse_s179_over",
+      "kind": "fixture"
+     }
+    },
+    {
+     "candidate": {
+      "input": "person[taxpayer].sc[desk].asset[pc].listed",
+      "kind": "unknown",
+      "reason": "no input supplied for person[taxpayer].sc[desk].asset[pc].listed"
+     },
+     "candidate_operands": [
+      {
+       "ref": "scope.other_income",
+       "value": {
+        "kind": "bool",
+        "value": false
+       }
+      },
+      {
+       "ref": "person[taxpayer].ira_10or11",
+       "value": {
+        "input": "person[taxpayer].sc[desk].asset[pc].listed",
+        "kind": "unknown",
+        "reason": "no input supplied for person[taxpayer].sc[desk].asset[pc].listed"
+       }
+      },
+      {
+       "ref": "person[taxpayer].ira_deduction",
+       "value": {
+        "cents": 0,
+        "kind": "money"
+       }
+      }
+     ],
+     "instance": "person[taxpayer].f8606[form]",
+     "kind": "candidate-unknown",
+     "project": {
+      "kind": "hidden"
+     },
+     "project_operands": [
+      {
+       "ref": "person[taxpayer].ira_nondeductible",
+       "value": {
+        "cents": 0,
+        "kind": "money"
+       }
+      }
+     ],
+     "project_return": "incomplete",
+     "source": {
+      "id": "stage14.mut.asset_2025_listed_unanswered",
+      "kind": "fixture"
+     }
+    },
+    {
+     "candidate": {
+      "input": "person[taxpayer].sav_roth",
+      "kind": "unknown",
+      "reason": "no input supplied for person[taxpayer].sav_roth"
+     },
+     "candidate_operands": [
+      {
+       "ref": "scope.other_income",
+       "value": {
+        "kind": "bool",
+        "value": false
+       }
+      },
+      {
+       "ref": "person[taxpayer].ira_10or11",
+       "value": {
+        "input": "person[taxpayer].sav_roth",
+        "kind": "unknown",
+        "reason": "no input supplied for person[taxpayer].sav_roth"
+       }
+      },
+      {
+       "ref": "person[taxpayer].ira_deduction",
+       "value": {
+        "cents": 0,
+        "kind": "money"
+       }
+      }
+     ],
+     "instance": "person[taxpayer].f8606[form]",
+     "kind": "candidate-unknown",
+     "project": {
+      "kind": "hidden"
+     },
+     "project_operands": [
+      {
+       "ref": "person[taxpayer].ira_nondeductible",
+       "value": {
+        "cents": 0,
+        "kind": "money"
+       }
+      }
+     ],
+     "project_return": "refused",
+     "source": {
+      "id": "classm.f8889.1.deepseek",
+      "kind": "fixture"
+     }
+    },
+    {
+     "candidate": {
+      "input": "person[spouse].sav_roth",
+      "kind": "unknown",
+      "reason": "no input supplied for person[spouse].sav_roth"
+     },
+     "candidate_operands": [
+      {
+       "ref": "scope.other_income",
+       "value": {
+        "kind": "bool",
+        "value": false
+       }
+      },
+      {
+       "ref": "person[spouse].ira_10or11",
+       "value": {
+        "input": "person[spouse].sav_roth",
+        "kind": "unknown",
+        "reason": "no input supplied for person[spouse].sav_roth"
+       }
+      },
+      {
+       "ref": "person[spouse].ira_deduction",
+       "value": {
+        "cents": 0,
+        "kind": "money"
+       }
+      }
+     ],
+     "instance": "person[spouse].f8606[form]",
+     "kind": "candidate-unknown",
+     "project": {
+      "kind": "hidden"
+     },
+     "project_operands": [
+      {
+       "ref": "person[spouse].ira_nondeductible",
+       "value": {
+        "cents": 0,
+        "kind": "money"
+       }
+      }
+     ],
+     "project_return": "refused",
+     "source": {
+      "id": "classm.f8889.3.deepseek",
+      "kind": "fixture"
+     }
+    },
+    {
+     "candidate": {
+      "input": "person[taxpayer].sav_roth",
+      "kind": "unknown",
+      "reason": "no input supplied for person[taxpayer].sav_roth"
+     },
+     "candidate_operands": [
+      {
+       "ref": "scope.other_income",
+       "value": {
+        "kind": "bool",
+        "value": false
+       }
+      },
+      {
+       "ref": "person[taxpayer].ira_10or11",
+       "value": {
+        "input": "person[taxpayer].sav_roth",
+        "kind": "unknown",
+        "reason": "no input supplied for person[taxpayer].sav_roth"
+       }
+      },
+      {
+       "ref": "person[taxpayer].ira_deduction",
+       "value": {
+        "cents": 0,
+        "kind": "money"
+       }
+      }
+     ],
+     "instance": "person[taxpayer].f8606[form]",
+     "kind": "candidate-unknown",
+     "project": {
+      "kind": "hidden"
+     },
+     "project_operands": [
+      {
+       "ref": "person[taxpayer].ira_nondeductible",
+       "value": {
+        "cents": 0,
+        "kind": "money"
+       }
+      }
+     ],
+     "project_return": "refused",
+     "source": {
+      "id": "classm.f8889.3.deepseek",
+      "kind": "fixture"
+     }
+    },
+    {
+     "candidate": {
+      "input": "person[taxpayer].sav_roth",
+      "kind": "unknown",
+      "reason": "no input supplied for person[taxpayer].sav_roth"
+     },
+     "candidate_operands": [
+      {
+       "ref": "scope.other_income",
+       "value": {
+        "kind": "bool",
+        "value": false
+       }
+      },
+      {
+       "ref": "person[taxpayer].ira_10or11",
+       "value": {
+        "input": "person[taxpayer].sav_roth",
+        "kind": "unknown",
+        "reason": "no input supplied for person[taxpayer].sav_roth"
+       }
+      },
+      {
+       "ref": "person[taxpayer].ira_deduction",
+       "value": {
+        "cents": 0,
+        "kind": "money"
+       }
+      }
+     ],
+     "instance": "person[taxpayer].f8606[form]",
+     "kind": "candidate-unknown",
+     "project": {
+      "kind": "hidden"
+     },
+     "project_operands": [
+      {
+       "ref": "person[taxpayer].ira_nondeductible",
+       "value": {
+        "cents": 0,
+        "kind": "money"
+       }
+      }
+     ],
+     "project_return": "refused",
+     "source": {
+      "id": "classm.f4952.4.deepseek",
+      "kind": "fixture"
+     }
+    },
+    {
+     "candidate": {
+      "input": "person[taxpayer].sav_roth",
+      "kind": "unknown",
+      "reason": "no input supplied for person[taxpayer].sav_roth"
+     },
+     "candidate_operands": [
+      {
+       "ref": "scope.other_income",
+       "value": {
+        "kind": "bool",
+        "value": false
+       }
+      },
+      {
+       "ref": "person[taxpayer].ira_10or11",
+       "value": {
+        "input": "person[taxpayer].sav_roth",
+        "kind": "unknown",
+        "reason": "no input supplied for person[taxpayer].sav_roth"
+       }
+      },
+      {
+       "ref": "person[taxpayer].ira_deduction",
+       "value": {
+        "cents": 0,
+        "kind": "money"
+       }
+      }
+     ],
+     "instance": "person[taxpayer].f8606[form]",
+     "kind": "candidate-unknown",
+     "project": {
+      "kind": "hidden"
+     },
+     "project_operands": [
+      {
+       "ref": "person[taxpayer].ira_nondeductible",
+       "value": {
+        "cents": 0,
+        "kind": "money"
+       }
+      }
+     ],
+     "project_return": "refused",
+     "source": {
+      "id": "classm.f8960.3.deepseek",
+      "kind": "fixture"
+     }
+    }
+   ]
+  },
+  {
+   "absent": 0,
+   "agree": 0,
+   "candidate": "f8606.line2",
+   "compared": 0,
+   "completed_witnesses": [
+    {
+     "candidate_error": "model introduced an input outside the closed interface",
+     "instance": "person[taxpayer].f8606[form]",
+     "kind": "candidate-invalid",
+     "project": {
+      "kind": "hidden"
+     },
+     "project_return": "completed",
+     "source": {
+      "id": "stage14.asset.hy_5yr",
+      "kind": "fixture"
+     }
+    },
+    {
+     "candidate_error": "model introduced an input outside the closed interface",
+     "instance": "person[taxpayer].f8606[form]",
+     "kind": "candidate-invalid",
+     "project": {
+      "kind": "hidden"
+     },
+     "project_return": "completed",
+     "source": {
+      "id": "stage14.asset.mq_7yr",
+      "kind": "fixture"
+     }
+    },
+    {
+     "candidate_error": "model introduced an input outside the closed interface",
+     "instance": "person[taxpayer].f8606[form]",
+     "kind": "candidate-invalid",
+     "project": {
+      "kind": "hidden"
+     },
+     "project_return": "completed",
+     "source": {
+      "id": "stage14.asset.mq_mixed",
+      "kind": "fixture"
+     }
+    },
+    {
+     "candidate_error": "model introduced an input outside the closed interface",
+     "instance": "person[taxpayer].f8606[form]",
+     "kind": "candidate-invalid",
+     "project": {
+      "kind": "hidden"
+     },
+     "project_return": "completed",
+     "source": {
+      "id": "stage14.asset.mq_not",
+      "kind": "fixture"
+     }
+    },
+    {
+     "candidate_error": "model introduced an input outside the closed interface",
+     "instance": "person[taxpayer].f8606[form]",
+     "kind": "candidate-invalid",
+     "project": {
+      "kind": "hidden"
+     },
+     "project_return": "completed",
+     "source": {
+      "id": "stage14.asset.bonus_100",
+      "kind": "fixture"
+     }
+    },
+    {
+     "candidate_error": "model introduced an input outside the closed interface",
+     "instance": "person[taxpayer].f8606[form]",
+     "kind": "candidate-invalid",
+     "project": {
+      "kind": "hidden"
+     },
+     "project_return": "completed",
+     "source": {
+      "id": "stage14.asset.bonus_40_before",
+      "kind": "fixture"
+     }
+    }
+   ],
+   "differ": 0,
+   "handle": "2",
+   "in_scope": 0,
+   "in_scope_agree": 0,
+   "invalid": 2635,
+   "kinds": {
+    "candidate-invalid": 2635
+   },
+   "kinds_by_return": {
+    "completed": {
+     "candidate-invalid": 1353
+    },
+    "incomplete": {
+     "candidate-invalid": 160
+    },
+    "refused": {
+     "candidate-invalid": 1122
+    }
+   },
+   "open_at_triage": false,
+   "project": "f8606.line2",
+   "shown_when": "f8606.files",
+   "sources": {},
+   "status": "DISAGREE",
+   "triage": "candidate invalid",
+   "witnesses": [
+    {
+     "candidate_error": "model introduced an input outside the closed interface",
+     "instance": "person[taxpayer].f8606[form]",
+     "kind": "candidate-invalid",
+     "project": {
+      "kind": "hidden"
+     },
+     "project_return": "completed",
+     "source": {
+      "id": "stage14.asset.hy_5yr",
+      "kind": "fixture"
+     }
+    },
+    {
+     "candidate_error": "model introduced an input outside the closed interface",
+     "instance": "person[taxpayer].f8606[form]",
+     "kind": "candidate-invalid",
+     "project": {
+      "kind": "hidden"
+     },
+     "project_return": "completed",
+     "source": {
+      "id": "stage14.asset.mq_7yr",
+      "kind": "fixture"
+     }
+    },
+    {
+     "candidate_error": "model introduced an input outside the closed interface",
+     "instance": "person[taxpayer].f8606[form]",
+     "kind": "candidate-invalid",
+     "project": {
+      "kind": "hidden"
+     },
+     "project_return": "completed",
+     "source": {
+      "id": "stage14.asset.mq_mixed",
+      "kind": "fixture"
+     }
+    },
+    {
+     "candidate_error": "model introduced an input outside the closed interface",
+     "instance": "person[taxpayer].f8606[form]",
+     "kind": "candidate-invalid",
+     "project": {
+      "kind": "hidden"
+     },
+     "project_return": "completed",
+     "source": {
+      "id": "stage14.asset.mq_not",
+      "kind": "fixture"
+     }
+    },
+    {
+     "candidate_error": "model introduced an input outside the closed interface",
+     "instance": "person[taxpayer].f8606[form]",
+     "kind": "candidate-invalid",
+     "project": {
+      "kind": "hidden"
+     },
+     "project_return": "completed",
+     "source": {
+      "id": "stage14.asset.bonus_100",
+      "kind": "fixture"
+     }
+    },
+    {
+     "candidate_error": "model introduced an input outside the closed interface",
+     "instance": "person[taxpayer].f8606[form]",
+     "kind": "candidate-invalid",
+     "project": {
+      "kind": "hidden"
+     },
+     "project_return": "completed",
+     "source": {
+      "id": "stage14.asset.bonus_40_before",
+      "kind": "fixture"
+     }
+    }
+   ]
+  },
+  {
+   "absent": 0,
+   "agree": 2198,
+   "candidate": "f8606.dist",
+   "compared": 2635,
+   "completed_witnesses": [
+    {
+     "candidate": {
+      "input": "person[taxpayer].ira_dist",
+      "kind": "unknown",
+      "reason": "no input supplied for person[taxpayer].ira_dist"
+     },
+     "candidate_operands": [
+      {
+       "ref": "person[taxpayer].ira_dist",
+       "value": {
+        "input": "person[taxpayer].ira_dist",
+        "kind": "unknown",
+        "reason": "no input supplied for person[taxpayer].ira_dist"
+       }
+      }
+     ],
+     "instance": "person[taxpayer].f8606[form]",
+     "kind": "candidate-unknown",
+     "project": {
+      "kind": "hidden"
+     },
+     "project_operands": [
+      {
+       "ref": "person[taxpayer].ira_dist_gate",
+       "value": {
+        "kind": "bool",
+        "value": false
+       }
+      },
+      {
+       "ref": "true",
+       "value": {
+        "kind": "bool",
+        "value": true
+       }
+      }
+     ],
+     "project_return": "completed",
+     "source": {
+      "id": "classm.f4952.1.deepseek",
+      "kind": "fixture"
+     }
+    },
+    {
+     "candidate": {
+      "input": "person[spouse].ira_dist",
+      "kind": "unknown",
+      "reason": "no input supplied for person[spouse].ira_dist"
+     },
+     "candidate_operands": [
+      {
+       "ref": "person[spouse].ira_dist",
+       "value": {
+        "input": "person[spouse].ira_dist",
+        "kind": "unknown",
+        "reason": "no input supplied for person[spouse].ira_dist"
+       }
+      }
+     ],
+     "instance": "person[spouse].f8606[form]",
+     "kind": "candidate-unknown",
+     "project": {
+      "kind": "hidden"
+     },
+     "project_operands": [
+      {
+       "ref": "person[spouse].ira_dist_gate",
+       "value": {
+        "kind": "bool",
+        "value": false
+       }
+      },
+      {
+       "ref": "true",
+       "value": {
+        "kind": "bool",
+        "value": true
+       }
+      }
+     ],
+     "project_return": "completed",
+     "source": {
+      "id": "classm.f4952.2.deepseek",
+      "kind": "fixture"
+     }
+    },
+    {
+     "candidate": {
+      "input": "person[taxpayer].ira_dist",
+      "kind": "unknown",
+      "reason": "no input supplied for person[taxpayer].ira_dist"
+     },
+     "candidate_operands": [
+      {
+       "ref": "person[taxpayer].ira_dist",
+       "value": {
+        "input": "person[taxpayer].ira_dist",
+        "kind": "unknown",
+        "reason": "no input supplied for person[taxpayer].ira_dist"
+       }
+      }
+     ],
+     "instance": "person[taxpayer].f8606[form]",
+     "kind": "candidate-unknown",
+     "project": {
+      "kind": "hidden"
+     },
+     "project_operands": [
+      {
+       "ref": "person[taxpayer].ira_dist_gate",
+       "value": {
+        "kind": "bool",
+        "value": false
+       }
+      },
+      {
+       "ref": "true",
+       "value": {
+        "kind": "bool",
+        "value": true
+       }
+      }
+     ],
+     "project_return": "completed",
+     "source": {
+      "id": "classm.f4952.2.deepseek",
+      "kind": "fixture"
+     }
+    },
+    {
+     "candidate": {
+      "input": "person[taxpayer].ira_dist",
+      "kind": "unknown",
+      "reason": "no input supplied for person[taxpayer].ira_dist"
+     },
+     "candidate_operands": [
+      {
+       "ref": "person[taxpayer].ira_dist",
+       "value": {
+        "input": "person[taxpayer].ira_dist",
+        "kind": "unknown",
+        "reason": "no input supplied for person[taxpayer].ira_dist"
+       }
+      }
+     ],
+     "instance": "person[taxpayer].f8606[form]",
+     "kind": "candidate-unknown",
+     "project": {
+      "kind": "hidden"
+     },
+     "project_operands": [
+      {
+       "ref": "person[taxpayer].ira_dist_gate",
+       "value": {
+        "kind": "bool",
+        "value": false
+       }
+      },
+      {
+       "ref": "true",
+       "value": {
+        "kind": "bool",
+        "value": true
+       }
+      }
+     ],
+     "project_return": "completed",
+     "source": {
+      "id": "classm.f8960.1.deepseek",
+      "kind": "fixture"
+     }
+    },
+    {
+     "candidate": {
+      "input": "person[taxpayer].ira_dist",
+      "kind": "unknown",
+      "reason": "no input supplied for person[taxpayer].ira_dist"
+     },
+     "candidate_operands": [
+      {
+       "ref": "person[taxpayer].ira_dist",
+       "value": {
+        "input": "person[taxpayer].ira_dist",
+        "kind": "unknown",
+        "reason": "no input supplied for person[taxpayer].ira_dist"
+       }
+      }
+     ],
+     "instance": "person[taxpayer].f8606[form]",
+     "kind": "candidate-unknown",
+     "project": {
+      "kind": "hidden"
+     },
+     "project_operands": [
+      {
+       "ref": "person[taxpayer].ira_dist_gate",
+       "value": {
+        "kind": "bool",
+        "value": false
+       }
+      },
+      {
+       "ref": "true",
+       "value": {
+        "kind": "bool",
+        "value": true
+       }
+      }
+     ],
+     "project_return": "completed",
+     "source": {
+      "id": "classm.s3.1.deepseek",
+      "kind": "fixture"
+     }
+    },
+    {
+     "candidate": {
+      "input": "person[taxpayer].ira_dist",
+      "kind": "unknown",
+      "reason": "no input supplied for person[taxpayer].ira_dist"
+     },
+     "candidate_operands": [
+      {
+       "ref": "person[taxpayer].ira_dist",
+       "value": {
+        "input": "person[taxpayer].ira_dist",
+        "kind": "unknown",
+        "reason": "no input supplied for person[taxpayer].ira_dist"
+       }
+      }
+     ],
+     "instance": "person[taxpayer].f8606[form]",
+     "kind": "candidate-unknown",
+     "project": {
+      "kind": "hidden"
+     },
+     "project_operands": [
+      {
+       "ref": "person[taxpayer].ira_dist_gate",
+       "value": {
+        "kind": "bool",
+        "value": false
+       }
+      },
+      {
+       "ref": "true",
+       "value": {
+        "kind": "bool",
+        "value": true
+       }
+      }
+     ],
+     "project_return": "completed",
+     "source": {
+      "id": "classm.s3.2.deepseek",
+      "kind": "fixture"
+     }
+    }
+   ],
+   "differ": 437,
+   "handle": "3 (question)",
+   "in_scope": 2618,
+   "in_scope_agree": 2198,
+   "invalid": 0,
+   "kinds": {
+    "candidate-unknown": 420,
+    "project-refuses": 17
+   },
+   "kinds_by_return": {
+    "completed": {
+     "candidate-unknown": 169
+    },
+    "incomplete": {
+     "candidate-unknown": 112
+    },
+    "refused": {
+     "candidate-unknown": 139,
+     "project-refuses": 17
+    }
+   },
+   "open_at_triage": false,
+   "pass": "40b2744b0d9f",
+   "project": "f8606.dist",
+   "shown_when": "f8606.files",
+   "sources": {
+    "fixture": 2070,
+    "generated": 565
+   },
+   "status": "DISAGREE",
+   "triage": "differs",
+   "witnesses": [
+    {
+     "candidate": {
+      "input": "person[taxpayer].ira_dist",
+      "kind": "unknown",
+      "reason": "no input supplied for person[taxpayer].ira_dist"
+     },
+     "candidate_operands": [
+      {
+       "ref": "person[taxpayer].ira_dist",
+       "value": {
+        "input": "person[taxpayer].ira_dist",
+        "kind": "unknown",
+        "reason": "no input supplied for person[taxpayer].ira_dist"
+       }
+      }
+     ],
+     "instance": "person[taxpayer].f8606[form]",
+     "kind": "candidate-unknown",
+     "project": {
+      "kind": "hidden"
+     },
+     "project_operands": [
+      {
+       "ref": "person[taxpayer].ira_dist_gate",
+       "value": {
+        "kind": "bool",
+        "value": false
+       }
+      },
+      {
+       "ref": "true",
+       "value": {
+        "kind": "bool",
+        "value": true
+       }
+      }
+     ],
+     "project_return": "incomplete",
+     "source": {
+      "id": "classm.f2441.1.deepseek",
+      "kind": "fixture"
+     }
+    },
+    {
+     "candidate": {
+      "input": "person[spouse].ira_dist",
+      "kind": "unknown",
+      "reason": "no input supplied for person[spouse].ira_dist"
+     },
+     "candidate_operands": [
+      {
+       "ref": "person[spouse].ira_dist",
+       "value": {
+        "input": "person[spouse].ira_dist",
+        "kind": "unknown",
+        "reason": "no input supplied for person[spouse].ira_dist"
+       }
+      }
+     ],
+     "instance": "person[spouse].f8606[form]",
+     "kind": "candidate-unknown",
+     "project": {
+      "kind": "hidden"
+     },
+     "project_operands": [
+      {
+       "ref": "person[spouse].ira_dist_gate",
+       "value": {
+        "kind": "bool",
+        "value": false
+       }
+      },
+      {
+       "ref": "true",
+       "value": {
+        "kind": "bool",
+        "value": true
+       }
+      }
+     ],
+     "project_return": "incomplete",
+     "source": {
+      "id": "classm.f2441.2.deepseek",
+      "kind": "fixture"
+     }
+    },
+    {
+     "candidate": {
+      "input": "person[taxpayer].ira_dist",
+      "kind": "unknown",
+      "reason": "no input supplied for person[taxpayer].ira_dist"
+     },
+     "candidate_operands": [
+      {
+       "ref": "person[taxpayer].ira_dist",
+       "value": {
+        "input": "person[taxpayer].ira_dist",
+        "kind": "unknown",
+        "reason": "no input supplied for person[taxpayer].ira_dist"
+       }
+      }
+     ],
+     "instance": "person[taxpayer].f8606[form]",
+     "kind": "candidate-unknown",
+     "project": {
+      "kind": "hidden"
+     },
+     "project_operands": [
+      {
+       "ref": "person[taxpayer].ira_dist_gate",
+       "value": {
+        "kind": "bool",
+        "value": false
+       }
+      },
+      {
+       "ref": "true",
+       "value": {
+        "kind": "bool",
+        "value": true
+       }
+      }
+     ],
+     "project_return": "incomplete",
+     "source": {
+      "id": "classm.f2441.2.deepseek",
+      "kind": "fixture"
+     }
+    },
+    {
+     "candidate": {
+      "input": "person[taxpayer].ira_dist",
+      "kind": "unknown",
+      "reason": "no input supplied for person[taxpayer].ira_dist"
+     },
+     "candidate_operands": [
+      {
+       "ref": "person[taxpayer].ira_dist",
+       "value": {
+        "input": "person[taxpayer].ira_dist",
+        "kind": "unknown",
+        "reason": "no input supplied for person[taxpayer].ira_dist"
+       }
+      }
+     ],
+     "instance": "person[taxpayer].f8606[form]",
+     "kind": "candidate-unknown",
+     "project": {
+      "kind": "hidden"
+     },
+     "project_operands": [
+      {
+       "ref": "person[taxpayer].ira_dist_gate",
+       "value": {
+        "kind": "bool",
+        "value": false
+       }
+      },
+      {
+       "ref": "true",
+       "value": {
+        "kind": "bool",
+        "value": true
+       }
+      }
+     ],
+     "project_return": "incomplete",
+     "source": {
+      "id": "classm.f2441.3.deepseek",
+      "kind": "fixture"
+     }
+    },
+    {
+     "candidate": {
+      "input": "person[taxpayer].ira_dist",
+      "kind": "unknown",
+      "reason": "no input supplied for person[taxpayer].ira_dist"
+     },
+     "candidate_operands": [
+      {
+       "ref": "person[taxpayer].ira_dist",
+       "value": {
+        "input": "person[taxpayer].ira_dist",
+        "kind": "unknown",
+        "reason": "no input supplied for person[taxpayer].ira_dist"
+       }
+      }
+     ],
+     "instance": "person[taxpayer].f8606[form]",
+     "kind": "candidate-unknown",
+     "project": {
+      "kind": "hidden"
+     },
+     "project_operands": [
+      {
+       "ref": "person[taxpayer].ira_dist_gate",
+       "value": {
+        "kind": "bool",
+        "value": false
+       }
+      },
+      {
+       "ref": "true",
+       "value": {
+        "kind": "bool",
+        "value": true
+       }
+      }
+     ],
+     "project_return": "incomplete",
+     "source": {
+      "id": "classm.f2441.4.deepseek",
+      "kind": "fixture"
+     }
+    },
+    {
+     "candidate": {
+      "input": "person[taxpayer].ira_dist",
+      "kind": "unknown",
+      "reason": "no input supplied for person[taxpayer].ira_dist"
+     },
+     "candidate_operands": [
+      {
+       "ref": "person[taxpayer].ira_dist",
+       "value": {
+        "input": "person[taxpayer].ira_dist",
+        "kind": "unknown",
+        "reason": "no input supplied for person[taxpayer].ira_dist"
+       }
+      }
+     ],
+     "instance": "person[taxpayer].f8606[form]",
+     "kind": "candidate-unknown",
+     "project": {
+      "kind": "hidden"
+     },
+     "project_operands": [
+      {
+       "ref": "person[taxpayer].ira_dist_gate",
+       "value": {
+        "kind": "bool",
+        "value": false
+       }
+      },
+      {
+       "ref": "true",
+       "value": {
+        "kind": "bool",
+        "value": true
+       }
+      }
+     ],
+     "project_return": "incomplete",
+     "source": {
+      "id": "classm.f2441.5.deepseek",
+      "kind": "fixture"
+     }
+    },
+    {
+     "candidate": {
+      "kind": "bool",
+      "value": false
+     },
+     "candidate_operands": [
+      {
+       "ref": "person[spouse].ira_dist",
+       "value": {
+        "kind": "bool",
+        "value": false
+       }
+      }
+     ],
+     "instance": "person[spouse].f8606[form]",
+     "kind": "project-refuses",
+     "project": {
+      "kind": "refusal"
+     },
+     "project_operands": [
+      {
+       "ref": "person[spouse].ira_dist_gate",
+       "value": {
+        "cite": {
+         "doc": "i1040gi",
+         "locator": "p. 95, Line 20, \"If you are filing a joint return and you or your spouse made contributions to both a traditional IRA and a Roth IRA for 2025, don\u2019t use the IRA Deduction Worksheet in these instructions\""
+        },
+        "form": "Traditional and Roth IRA contributions on a joint return (Pub. 590-A)",
+        "gate": "ira.both_kinds",
+        "kind": "refusal",
+        "remedy": "On a joint return where you or your spouse made contributions to both a traditional IRA and a Roth IRA for 2025, the IRA deduction is figured with Pub. 590-A, which this tool does not prepare."
+       }
+      },
+      {
+       "ref": "true",
+       "value": {
+        "kind": "bool",
+        "value": true
+       }
+      }
+     ],
+     "project_return": "refused",
+     "source": {
+      "id": "stage16.refuse.ira.both_kinds",
+      "kind": "fixture"
+     }
+    },
+    {
+     "candidate": {
+      "kind": "bool",
+      "value": false
+     },
+     "candidate_operands": [
+      {
+       "ref": "person[taxpayer].ira_dist",
+       "value": {
+        "kind": "bool",
+        "value": false
+       }
+      }
+     ],
+     "instance": "person[taxpayer].f8606[form]",
+     "kind": "project-refuses",
+     "project": {
+      "kind": "refusal"
+     },
+     "project_operands": [
+      {
+       "ref": "person[taxpayer].ira_dist_gate",
+       "value": {
+        "cite": {
+         "doc": "i1040gi",
+         "locator": "p. 95, Line 20, \"If you are filing a joint return and you or your spouse made contributions to both a traditional IRA and a Roth IRA for 2025, don\u2019t use the IRA Deduction Worksheet in these instructions\""
+        },
+        "form": "Traditional and Roth IRA contributions on a joint return (Pub. 590-A)",
+        "gate": "ira.both_kinds",
+        "kind": "refusal",
+        "remedy": "On a joint return where you or your spouse made contributions to both a traditional IRA and a Roth IRA for 2025, the IRA deduction is figured with Pub. 590-A, which this tool does not prepare."
+       }
+      },
+      {
+       "ref": "true",
+       "value": {
+        "kind": "bool",
+        "value": true
+       }
+      }
+     ],
+     "project_return": "refused",
+     "source": {
+      "id": "stage16.refuse.ira.both_kinds",
+      "kind": "fixture"
+     }
+    },
+    {
+     "candidate": {
+      "kind": "bool",
+      "value": false
+     },
+     "candidate_operands": [
+      {
+       "ref": "person[spouse].ira_dist",
+       "value": {
+        "kind": "bool",
+        "value": false
+       }
+      }
+     ],
+     "instance": "person[spouse].f8606[form]",
+     "kind": "project-refuses",
+     "project": {
+      "kind": "refusal"
+     },
+     "project_operands": [
+      {
+       "ref": "person[spouse].ira_dist_gate",
+       "value": {
+        "cite": {
+         "doc": "i1040gi",
+         "locator": "p. 98, IRA Deduction Worksheet\u2014Continued, Caution, \"stop here and use the worksheet in Pub. 590-A to figure your IRA deduction\""
+        },
+        "form": "IRA deduction on a joint return with little compensation (Pub. 590-A worksheet)",
+        "gate": "ira.kbh_short",
+        "kind": "refusal",
+        "remedy": "On a joint return with line 10 of the IRA Deduction Worksheet under $14,000 ($15,000 or $16,000 with spouses age 50 or older), the IRA deduction is figured with the worksheet in Pub. 590-A, which this tool does not prepare."
+       }
+      },
+      {
+       "ref": "true",
+       "value": {
+        "kind": "bool",
+        "value": true
+       }
+      }
+     ],
+     "project_return": "refused",
+     "source": {
+      "id": "stage16.refuse.ira.kbh_short",
+      "kind": "fixture"
+     }
+    },
+    {
+     "candidate": {
+      "kind": "bool",
+      "value": false
+     },
+     "candidate_operands": [
+      {
+       "ref": "person[taxpayer].ira_dist",
+       "value": {
+        "kind": "bool",
+        "value": false
+       }
+      }
+     ],
+     "instance": "person[taxpayer].f8606[form]",
+     "kind": "project-refuses",
+     "project": {
+      "kind": "refusal"
+     },
+     "project_operands": [
+      {
+       "ref": "person[taxpayer].ira_dist_gate",
+       "value": {
+        "cite": {
+         "doc": "i1040gi",
+         "locator": "p. 98, IRA Deduction Worksheet\u2014Continued, Caution, \"stop here and use the worksheet in Pub. 590-A to figure your IRA deduction\""
+        },
+        "form": "IRA deduction on a joint return with little compensation (Pub. 590-A worksheet)",
+        "gate": "ira.kbh_short",
+        "kind": "refusal",
+        "remedy": "On a joint return with line 10 of the IRA Deduction Worksheet under $14,000 ($15,000 or $16,000 with spouses age 50 or older), the IRA deduction is figured with the worksheet in Pub. 590-A, which this tool does not prepare."
+       }
+      },
+      {
+       "ref": "true",
+       "value": {
+        "kind": "bool",
+        "value": true
+       }
+      }
+     ],
+     "project_return": "refused",
+     "source": {
+      "id": "stage16.refuse.ira.kbh_short",
+      "kind": "fixture"
+     }
+    },
+    {
+     "candidate": {
+      "kind": "bool",
+      "value": false
+     },
+     "candidate_operands": [
+      {
+       "ref": "person[taxpayer].ira_dist",
+       "value": {
+        "kind": "bool",
+        "value": false
+       }
+      }
+     ],
+     "instance": "person[taxpayer].f8606[form]",
+     "kind": "project-refuses",
+     "project": {
+      "kind": "refusal"
+     },
+     "project_operands": [
+      {
+       "ref": "person[taxpayer].ira_dist_gate",
+       "value": {
+        "cite": {
+         "doc": "p590a",
+         "locator": "p. 35, Excess Contributions, \"Generally, an excess contribution is the amount contributed to your traditional IRAs for the year that is more than the smaller of\""
+        },
+        "form": "Excess IRA contributions (Form 5329 Part III, Pub. 590-A)",
+        "gate": "person[taxpayer].ira_over_limit",
+        "kind": "refusal",
+        "remedy": "Your traditional and Roth IRA contributions for 2025 are together more than $7,000 ($8,000 if age 50 or older), an excess contribution, which is outside this tool."
+       }
+      },
+      {
+       "ref": "true",
+       "value": {
+        "kind": "bool",
+        "value": true
+       }
+      }
+     ],
+     "project_return": "refused",
+     "source": {
+      "id": "stage16.refuse.person.ira_over_limit",
+      "kind": "fixture"
+     }
+    },
+    {
+     "candidate": {
+      "kind": "bool",
+      "value": false
+     },
+     "candidate_operands": [
+      {
+       "ref": "person[taxpayer].ira_dist",
+       "value": {
+        "kind": "bool",
+        "value": false
+       }
+      }
+     ],
+     "instance": "person[taxpayer].f8606[form]",
+     "kind": "project-refuses",
+     "project": {
+      "kind": "refusal"
+     },
+     "project_operands": [
+      {
+       "ref": "person[taxpayer].ira_dist_gate",
+       "value": {
+        "cite": {
+         "doc": "p590a",
+         "locator": "p. 35, Excess Contributions, \"Your taxable compensation for the year\""
+        },
+        "form": "Excess IRA contributions (Form 5329 Part III, Pub. 590-A)",
+        "gate": "ira.over_comp",
+        "kind": "refusal",
+        "remedy": "The traditional and Roth IRA contributions for 2025 on this return are more than the compensation on line 10 of the IRA Deduction Worksheet, an excess contribution, which is outside this tool."
+       }
+      },
+      {
+       "ref": "true",
+       "value": {
+        "kind": "bool",
+        "value": true
+       }
+      }
+     ],
+     "project_return": "refused",
+     "source": {
+      "id": "stage16.refuse.ira.over_comp",
+      "kind": "fixture"
+     }
+    }
+   ]
+  }
+ ],
+ "log_sha256_at_triage": "0e97c7308d67a7a0910e7d5fb21d347f8ce0c3f2e0de4f729bcb3512f3f8179a",
+ "passes": {
+  "40b2744b0d9f": {
+   "bank": {
+    "evaluation_failures": 0,
+    "fixtures": 1767,
+    "generated": 500,
+    "partial_bases": 40,
+    "partial_records": 0,
+    "return_states": {
+     "completed": 1148,
+     "incomplete": 123,
+     "refused": 996
+    },
+    "seed": 20261026
+   },
+   "errors": [],
+   "failures": [],
+   "invalid_lines": [],
+   "receipt": ".transcription/f8606.lines-67988146e83d",
+   "response_sha256": "3a4e192cb8260b3f354bd7f712e6d7ae7ca83e192bcda2e05b5904970b0f87f3",
+   "review_scope": [
+    "3 (question)",
+    "14"
+   ],
+   "state": "evaluated"
+  },
+  "64b1bfea5be3": {
+   "bank": {
+    "evaluation_failures": 0,
+    "fixtures": 1767,
+    "generated": 500,
+    "partial_bases": 40,
+    "partial_records": 0,
+    "return_states": {
+     "completed": 1148,
+     "incomplete": 123,
+     "refused": 996
+    },
+    "seed": 20261026
+   },
+   "errors": [],
+   "failures": [],
+   "invalid_lines": [],
+   "receipt": ".transcription/f8606.lines-ef96f1f6b55a",
+   "response_sha256": "9000c20e10b2c58ceda6a7f6239c0bf9fe98cdb944afa8c33df04032edfcda3b",
+   "review_scope": [
+    "1",
+    "3"
+   ],
+   "state": "evaluated"
+  }
+ },
+ "policy": "executable-triage-v2",
+ "response_sha256": "8f7f3b1571b60f7d7fcff4c77bf849b87cfdcdaca759179fffff0747c3d06a3b",
+ "scope": "host-only executable triage; evidence for adjudication, no qualification or scoreboard credit",
+ "state": "evaluated",
+ "subject_sha256": "e5bfeed8f2e9d8848e7d870baaf2b89f487e528af4a621df3ebd277b81db1c53"
+}

@@ -1,0 +1,12 @@
+```yaml
+lines:
+  - key: "3"
+    status: MATCH
+    reason: "Form line 3 says to 'Combine lines 1d and 2d and subtract any prior year unallowed CRD.' The restatement adds 1d and 2d. The CRD case is excluded by a refusal that names the line 9 Worksheet."
+  - key: "4"
+    status: MATCH
+    reason: "Line 4 says 'Enter the smaller of the loss on line 1d or the loss on line 3' as a positive amount. Part II is completed only when line 3 and line 1d are both losses and the filer is not married filing separately having lived with the spouse. In every other case the restatement enters zero, which does not change line 9 or line 11."
+  - key: "VII worksheet C"
+    status: MATCH
+    reason: "The Part VII column (c) computation says 'A. Enter as a positive amount Part I, line 3' and 'B. Enter Part II, line 9', then 'C. Subtract line B from line A.' Line 9 is never more than line 4, and line 4 is never more than the loss on line 3. So the restatement's zero floor never changes the result in the cases where Part VII is used."
+```

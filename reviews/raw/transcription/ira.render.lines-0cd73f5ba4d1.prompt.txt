@@ -1,0 +1,186 @@
+You are checking whether a program's plain-English restatement of each printed line of an IRS form
+or worksheet says what the IRS text says. Work ONLY from the IRS text provided below. Do not rely on
+memory of the tax law or of any software; if the text does not say it, it is not evidence.
+
+# The form
+
+Form id: ira
+Title: IRA Deduction Worksheet — Schedule 1, Line 20
+Tax year: 2025
+
+# Restated lines
+
+Each line as the program restates it, with its value type and any refusal rule (a case the program
+declines to compute, naming the form the filer must use instead). Amounts are dollars; a "line N" is
+a line of this form unless another form's id precedes it. A value in quotes after the word helper is
+one of the program's intermediate values; helpers are not printed on the IRS form. Where a line to
+judge is itself a helper (keyed h1, h2, ...), its label states what the program means it to be and
+the restatement is how it is computed; judge both against the text. Other helpers are defined in
+the glossary. "Input" means the filer supplies the amount from the named record.
+
+This is a line-scoped review: only the lines listed here are judged in it; the form's other lines are judged separately.
+
+- printed "(screen) (ira.deferred_comp)" (Bool): Input — Did you (or your spouse on a joint return) have income from a nonqualified deferred compensation plan or a nongovernmental section 457 plan included in box 1 of your Form W-2 or box 1 of Form 1099-NEC (it should be shown in box 11 of your Form W-2, in box 12 with code Z, or in box 15 of Form 1099-MISC, but count it even if it is not)?
+
+# Glossary of helper values and gates
+
+A gate named in a refusal ("when X is true") is listed by its id with its label and restatement.
+Within a glossary entry, an unqualified line name belongs to the form named on that entry.
+
+(none)
+
+# What to decide
+
+For each printed line, compare the restatement with what the IRS text says for that line: the line's
+own words on the form or worksheet, and any instruction text for it in the pages given. Decide:
+
+- MATCH: the restatement computes what the IRS line says, allowing for wording. A refusal or a
+  helper may narrow a line to the cases the program supports; that is still a MATCH when the
+  restatement is right within those cases and the refusal names what is excluded.
+- MISMATCH: the restatement computes something different from the IRS line: a different operand,
+  direction, rate, threshold, condition, rounding or omission that would change the value. Quote
+  the IRS words that differ.
+- UNCLEAR: the restatement cannot be judged from the IRS text given. Say what is missing.
+
+Judge every line listed above, in order, exactly once, keyed exactly as shown in quotes after
+"printed" (a printed number, or a marker qualified by a line id when rows share it) or by its helper name.
+
+# Output
+
+Return ONLY a YAML document of the form
+
+lines:
+  - key: "<printed number or helper name>"
+    status: MATCH | MISMATCH | UNCLEAR
+    reason: "<one or two sentences; for MISMATCH quote the IRS text that differs>"
+
+No prose before or after the YAML.
+
+# IRS text (archived snapshots; page markers show document, revision and page)
+
+===== i1040gi (2025; printed date 2026-02-25) page 95 of 126, in reading order =====
+Medicare premiums you voluntarily pay to obtain insurance in your name that is similar to qualifying private health insurance can be used to figure the deduction. Amounts paid for health insurance coverage from retirement plan distributions that were nontaxable because you are a retired public safety officer can’t be used to figure the deduction.
+For more details, see Instructions for Form 7206.
+If you qualify to take the deduction, use the Self-Employed Health Insurance Deduction Worksheet to figure the amount you can deduct. Exceptions. Use Form 7206 instead of the Self-Employed Health Insurance Deduction Worksheet in these instructions to figure your deduction if any of the following applies. • You had more than one source of income subject to self-employment tax. • You file Form 2555. • You are using amounts paid for qualified long-term care insurance to figure the deduction. Use Pub. 974 instead of the worksheet in these instructions if the insurance plan was considered to be established under your business and was obtained through the Marketplace, and advance payments of the premium tax credit were made or you are claiming the premium tax credit.
+Line 18
+Penalty on Early Withdrawal of Savings
+The Form 1099-INT or Form 1099-OID you received will show the amount of any penalty you were charged.
+Lines 19a, 19b, and 19c
+Alimony Paid
+Line 19a
+If you made payments to or for your spouse or former spouse under a divorce or separation agreement entered into on or before December 31, 2018, you may be able to take this deduction. You can’t take a deduction for alimony payments you made to or for your spouse if you
+entered into your divorce or separation agreement after December 31, 2018, or if you entered into the agreement on or before December 31, 2018, and the agreement was changed after December 31, 2018, to expressly provide that alimony received is not included in your former spouse’s income. Use Tax Topic 452 or see Pub. 504.
+Line 19c
+On line 19c, enter the month and year of your original divorce or separation agreement that relates to this deduction for alimony paid.
+Line 20
+IRA Deduction
+If you made any nondeductible
+contributions to a traditional
+TIP
+individual retirement arrangement (IRA) for 2025, you must report them on Form 8606.
+You are entitled to a deduction
+for your contribution to a tradi-
+TIP
+tional IRA regardless of age.
+If you made contributions to a traditional IRA for 2025, you may be able to take an IRA deduction. But you, or your spouse if filing a joint return, must have had earned income to do so. For IRA purposes, earned income includes alimony and separate maintenance payments reported on Schedule 1, line 2a. If you were a member of the U.S. Armed Forces, earned income includes any nontaxable combat pay you received. If you were self-employed, earned income is generally your net earnings from self-employment if your personal services were a material income-producing factor. For more details, see Pub. 590-A. A statement should be sent to you by June 1, 2026, that shows all contributions to your traditional IRA for 2025.
+Use the IRA Deduction Worksheet to figure the amount, if any, of your IRA deduction. But read the following list before you fill in the worksheet. 1. You can’t deduct contributions to a Roth IRA. But you may be able to take the retirement savings contributions credit (saver’s credit). See the instructions for Schedule 3, line 4.
+2. If you are filing a joint return and you or your spouse made contributions to both a traditional IRA and a Roth IRA for 2025, don’t use the IRA Deduction Worksheet in these instructions. Instead, see Pub. 590-A to figure the amount, if any, of your IRA deduction. 3. You can’t deduct elective deferrals to a 401(k) plan, 403(b) plan, section 457 plan, SIMPLE IRA plan, or the federal Thrift Savings Plan. Except for designated Roth contributions, these amounts aren’t included as income in box 1 of your Form W-2. 4. If you made contributions to your IRA in 2025 that you deducted for 2024, don’t include them in the worksheet. 5. If you received income from a nonqualified deferred compensation plan or nongovernmental section 457 plan that is included in box 1 of your Form W-2, or in box 1 of Form 1099-NEC, don’t include that income on line 8 of the worksheet. The income should be shown in (a) box 11 of your Form W-2, (b) box 12 of your Form W-2 with code Z, or (c) box 15 of Form 1099-MISC. If it isn’t, contact your employer or the payer for the amount of the income. 6. You must file a joint return to deduct contributions to your spouse’s IRA. Enter the total IRA deduction for you and your spouse on line 20. 7. Don’t include rollover contributions in figuring your deduction. Instead, see the instructions for Form 1040 or 1040-SR, lines 4a and 4b. 8. Don’t include trustees’ fees that were billed separately and paid by you for your IRA. 9. Don’t include any repayments of qualified reservist distributions. You can’t deduct them. For information on how to report these repayments, see Qualified reservist repayments in Pub. 590-A. 10. If the total of your IRA deduction on line 20 plus any nondeductible contributions to your traditional IRAs shown on Form 8606 is less than your total traditional IRA contributions for 2025, see Pub. 590-A for special rules.
+Were You Covered by a Retirement Plan? If you were covered by a retirement plan (qualified pension,
+95
+
+
+===== p590a (2025) page 6 of 62, in reading order =====
+1.
+Traditional IRAs
+Reminders
+Types of IRAs. An IRA can be either a traditional IRA or a Roth IRA. In general, individuals may make their own contributions to their traditional IRAs or Roth IRAs. In addition, certain employers have arrangements under which the employer may contribute to IRAs of their employees. Under a SEP arrangement, an employer contributes to traditional IRAs (sometimes referred to as traditional SEP IRAs) or Roth IRAs (sometimes referred to as Roth SEP IRAs) of its employees. Individuals may separately make their own contributions to the same IRAs to which their employer contributes under a SEP arrangement. Under a SIMPLE IRA plan, an employer contributes salary reduction contributions (at the election of the employee), matching contributions and/or nonelective contributions to traditional IRAs (sometimes referred to as traditional SIMPLE IRAs) or Roth IRAs (sometimes referred to as Roth SIMPLE IRAs) of its employees. However, a SIM-PLE IRA (whether a traditional SIMPLE IRA or a Roth SIMPLE IRA) is subject to certain restrictions that do not generally apply to other traditional IRAs or Roth IRAs. For example, an individual cannot make their own contributions to a SIMPLE IRA. In addition, there are various restrictions related to distributions and contributions during the initial 2 years of participation in the SIMPLE IRA plan. References in this publication to traditional IRAs generally include traditional SEP IRAs but do not include traditional SIMPLE IRAs, unless otherwise stated. Likewise, references to Roth IRAs generally include Roth SEP IRAs but do not include Roth SIMPLE IRAs, unless otherwise stated.
+Introduction
+This chapter discusses the original IRA. In this publication, the original IRA (sometimes called an ordinary or regular IRA) is referred to as a “traditional IRA.” For purposes of this publication, a traditional IRA is any IRA that isn’t a Roth IRA or a SIMPLE IRA. Traditional IRAs include traditional IRAs that receive employer contributions from SEP arrangements. The following are two advantages of a traditional IRA.
+• You may be able to deduct some or all of your contri-
+butions to it, depending on your circumstances.
+• Generally, amounts in your IRA, including earnings
+and gains, aren’t taxed until they are distributed.
+Roth IRAs are discussed in chapter 2. SIMPLE IRAs are discussed in Pub. 560. For a traditional IRA that receives employer contributions from a SEP arrangement, see Simplified Employee Pension (SEP), later.
+Who Can Open a Traditional IRA?
+You can open and make contributions to a traditional IRA if you (or, if you file a joint return, your spouse) received taxable compensation during the year.
+You can have a traditional IRA whether or not you are covered by any other retirement plan. However, you may not be able to deduct all of your contributions if you or your spouse is covered by an employer retirement plan. See How Much Can You Deduct, later.
+For tax years beginning after December 31, 2019,
+the rule that you are not able to make contribu-
+TIP
+tions to your traditional IRA for the year in which you reach age 70½ and all later years has been repealed.
+Both spouses have compensation. If both you and your spouse have compensation, each of you can open an IRA. You can’t both participate in the same IRA. If you file a joint return, only one of you needs to have compensation.
+What Is Compensation?
+Generally, compensation is what you earn from working. For a summary of what compensation does and doesn’t include, see Table 1-1. Compensation includes all of the items discussed next (even if you have more than one type).
+Wages, salaries, etc. Wages, salaries, tips, professional fees, bonuses, and other amounts you receive for providing personal services are compensation. The IRS treats as compensation any amount properly shown in box 1 (Wages, tips, other compensation) of Form W-2, Wage and Tax Statement, provided that amount is reduced by any amount properly shown in box 11 (Nonqualified plans). A scholarship or fellowship is generally taxable compensation only if it is in box 1 of your Form W-2. However, for tax years beginning after 2019, certain non-tuition fellowship and stipend payments not reported to you on Form W-2 are treated as taxable compensation for IRA purposes. These amounts include taxable non-tuition fellowship and stipend payments made to aid you in the pursuit of graduate or postdoctoral study and included in your gross income under the rules discussed in chapter 1 of Pub. 970, Tax Benefits for Education.
+Commissions. An amount you receive that is a percentage of profits or sales price is compensation.
+Self-employment income. If you are self-employed (a sole proprietor or a partner), compensation is the net
+6
+Chapter 1
+Traditional IRAs
+Publication 590-A (2025)
+
+
+===== p590a (2025) page 16 of 62, as laid out =====
+How To Figure Your Reduced IRA Deduction                                                               You must designate this contribution as a nondeductible
+                                                                                                       contribution by reporting it on Form 8606.
+If you or your spouse is covered by an employer retirement
+plan and you didn’t receive any social security benefits,                                              Repayment of reservist distributions. Nondeductible
+you can figure your reduced IRA deduction by using Work-                                               contributions may include repayments of qualified reserv-
+sheet 1-2. The Instructions for Form 1040 include a similar                                            ist distributions. For more information, see Qualified re-
+worksheet that you can use instead of the worksheet in                                                 servist repayments under How Much Can Be Contributed,
+this publication.                                                                                      earlier.
+
+  If you or your spouse is covered by an employer retire-                                              Difficulty of care payments. For contributions after De-
+ment plan, and you received any social security benefits,                                              cember 20, 2019, you are able to elect to increase the
+see Social Security Recipients, earlier.                                                               nondeductible IRA contribution limit by some or all of the
+                                                                                                       amount of difficulty of care payments, which are a type of
+  Note: If you were married and both you and your                                                      qualified foster care payment, received. If you receive diffi-
+spouse contributed to an IRA, figure your deduction and                                                culty of care payments, then those amounts may increase
+your spouse's deduction separately.                                                                    the amount of nondeductible IRA contributions you can
+                                                                                                       make but not above the $7,000 IRA deductible amount
+Reporting Deductible Contributions                                                                     ($8,000 if you are age 50 or older). The increase to the
+                                                                                                       nondeductible IRA contribution limit equals the lesser of (i)
+If you file Schedule 1 (Form 1040), enter your IRA deduc-                                              the amount of difficulty of care payments excluded from
+tion on line 20 of that form.                                                                          gross income, or (ii) the amount by which the deductible
+                                                                                                       limit for IRA contributions exceeds the amount of the tax-
+Self-employed. If you are self-employed (a sole proprie-                                               payer's compensation included in gross income for the tax
+tor or partner) and have a SIMPLE IRA, enter your deduc-                                               year.
+tion for allowable plan contributions on Schedule 1 (Form
+1040), line 16.                                                                                        Form 8606. To designate contributions as nondeductible,
+                                                                                                       you must file Form 8606.
+                                                                                                         You don’t have to designate a contribution as nonde-
+Nondeductible Contributions                                                                            ductible until you file your tax return. When you file, you
+                                                                                                       can even designate otherwise deductible contributions as
+Although your deduction for IRA contributions may be re-                                               nondeductible contributions.
+duced or eliminated, contributions can be made to your                                                   You must file Form 8606 to report nondeductible contri-
+IRA of up to the general limit or, if it applies, the Kay Bailey                                       butions even if you don’t have to file a tax return for the
+Hutchison Spousal IRA limit. The difference between your                                               year.
+total permitted contributions and your IRA deduction, if
+any, is your nondeductible contribution.                                                                        A Form 8606 isn’t used for the year that you make
+                                                                                                            !   a rollover from a qualified retirement plan to a tra-
+   Example. You are 29 years old and single. In 2025,                                                   CAUTION ditional IRA and the rollover includes nontaxable
+
+you were covered by a retirement plan at work. Your salary                                             amounts. In those situations, a Form 8606 is completed
+is $72,000. Your modified AGI is $90,000. You make a                                                   for the year you take a distribution from that IRA. See
+$7,000 IRA contribution for 2025. Because you were cov-                                                Form 8606 under Distributions Fully or Partly Taxable in
+ered by a retirement plan and your modified AGI is above                                               Pub. 590-B.
+$89,000, you can’t deduct your $7,000 IRA contribution.
+
+Worksheet 1-1. Figuring Your Modified AGI                                                                                                          Keep for Your Records
+Use this worksheet to figure your modified AGI for traditional IRA purposes.
+
+
+ 1.        Enter your adjusted gross income (AGI) from Form 1040, 1040-SR, or Form 1040-NR,
+           line 11a, figured without taking into account the amount from Schedule 1 (Form 1040),
+           line 20 . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .    1.
+ 2.        Enter any student loan interest deduction from Schedule 1 (Form 1040), line 21 . . . . . . . . . .                                                     2.
+ 3.        Enter any foreign earned income exclusion and/or housing exclusion from Form 2555,
+           line 45 . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .    3.
+ 4.        Enter any foreign housing deduction from Form 2555, line 50 . . . . . . . . . . . . . . . . . . . . . . . . .                                          4.
+ 5.        Enter any excludable savings bond interest from Form 8815, line 14 . . . . . . . . . . . . . . . . . . .                                               5.
+ 6.        Enter any excluded employer-provided adoption benefits from Form 8839, line 30 . . . . . . . .                                                         6.
+ 7.        Add lines 1 through 6. This is your modified AGI for traditional IRA purposes . . . . . . . . . . . .                                                  7.
+
+
+16                                                                        Chapter 1             Traditional IRAs                                                 Publication 590-A (2025)
+

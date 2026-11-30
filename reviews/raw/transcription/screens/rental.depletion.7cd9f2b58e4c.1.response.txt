@@ -1,0 +1,8 @@
+```yaml
+verdict: "UNCLEAR"
+findings:
+  - kind: "UNCLEAR"
+    situation: "A filer has a rental with a depletable interest (oil, gas, minerals or timber) and is entitled to a depletion deduction this year, but has not taken it before or has not yet decided to take it."
+    irs_text: "f1040se (2025) p. 1, line 18: \"Depreciation expense or depletion\"; i1040se (2025) p. 6: \"Enter your total expenses for ... depreciation expenses and depletion (line 18)\""
+    why: "\"Do you claim depletion\" can be read as asking whether depletion was claimed in the past, rather than whether this return should deduct it. A filer who reads it the first way could answer NO, and the tool would then compute line 21 with depletion set to zero even though line 18 should include it."
+```

@@ -1,0 +1,9 @@
+```yaml
+lines:
+  - key: "22(ii)"
+    status: MISMATCH
+    reason: "The instructions say to enter 'the amount of the QPVLI, if any, that was deducted elsewhere on your return (for example, on Schedule C, Schedule E, or Schedule F)', but the restatement counts only interest deducted on Schedule C. No refusal covers interest deducted on Schedule E, Schedule F or elsewhere, so in those cases the line comes out as zero or too small."
+  - key: "22(iii)"
+    status: MATCH
+    reason: "This matches 'enter the total amount of the QPVLI paid or accrued on the loan during the taxable year minus the amount on line 22, column (ii)'. QPVLI is figured as zero unless the loan and vehicle qualify, then allocated pro rata to the SPVL portion (down payment applied first to nonqualifying amounts; refinanced amount limited to the prior balance), per §1.163-16(d)(2)(iii) and (d)(4). Nested partial refinancings are refused, and the six-place ratio rounding is not stated in the text but changes the value only negligibly."
+```

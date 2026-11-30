@@ -1,0 +1,69 @@
+```yaml
+lines:
+  - key: "2a:1"
+    status: UNCLEAR
+    reason: "Worksheet 2a line 1 says only \"Enter the income tax refund from Form(s) 1099-G (or similar statement)\". Zero is right when you didn't itemize or deducted sales taxes, but the program also enters zero when the refunds were of both spouses' tax on separate 2024 returns. The text doesn't cover that case, and no refusal names it as excluded."
+  - key: "2a:2"
+    status: MATCH
+    reason: "Enters the 2025 refunds of 2024 state and local real estate and personal property taxes, as line 2 directs."
+  - key: "2a:6"
+    status: MATCH
+    reason: "\"Add lines 1 and 2\"."
+  - key: "2a:3"
+    status: MATCH
+    reason: "Adds lines 1 and 2 (line 6) but \"don't enter more than the amount of your state and local taxes shown on your 2024 Schedule A (Form 1040), line 5d\"."
+  - key: "2a:4"
+    status: MATCH
+    reason: "If line 5d is more than 5e, enters 5d minus 5e. Otherwise enters line 3, per \"Enter the amount from line 3 on line 4\"."
+  - key: "2a:5"
+    status: MATCH
+    reason: "Subtracts line 4 from line 3. When line 3 isn't more than line 4, the program enters zero, consistent with the STOP and with lines 7 and 8 then being zero."
+  - key: "2a:7"
+    status: MATCH
+    reason: "If line 5 is blank (the No path at line 4), enters line 1. If line 5 has an amount, enters line 1 ÷ line 6 × line 5. Under the STOP, enters zero."
+  - key: "2a:8"
+    status: MATCH
+    reason: "Same structure as line 7, using line 2, as the worksheet directs."
+  - key: "1a"
+    status: MATCH
+    reason: "Takes Worksheet 2a line 7 as directed (\"enter the result here and on Worksheet 2, line 1a\")."
+  - key: "1b"
+    status: MATCH
+    reason: "Takes Worksheet 2a line 8 as directed."
+  - key: "2"
+    status: MISMATCH
+    reason: "Footnote 2 says \"If you deducted state and local general sales taxes and received a refund of those taxes, include the amount on line 2\", capped at the excess over income tax. The program's line 2 adds only mortgage interest, medical and an 'other' category that excludes sales tax, so a sales tax refund is dropped. No refusal names that case."
+  - key: "3"
+    status: MATCH
+    reason: "\"Add lines 1a, 1b, and 2\"."
+  - key: "4"
+    status: MATCH
+    reason: "Uses 2024 Schedule A line 17. The Form 1040-NR alternative is excluded by the exc_who refusal."
+  - key: "5"
+    status: MISMATCH
+    reason: "The IRS line reads \"Enter any amount previously refunded to you (don't enter an amount from line 1a, 1b, or 2)\". The program always enters $0 and has no refusal for earlier refunds."
+  - key: "6"
+    status: MATCH
+    reason: "\"Subtract line 5 from line 4\"."
+  - key: "7"
+    status: MATCH
+    reason: "Uses the 2024 standard deduction from the refund worksheet (lines 5 + 6), or zero when filing separately and the spouse itemized, consistent with that worksheet's note. Dependents and 1040-NR filers are excluded by refusal."
+  - key: "8"
+    status: MATCH
+    reason: "Subtracts line 7 from line 6. A result of zero or less means \"The amounts on lines 1a, 1b, and 2 aren't taxable,\" which the program enters as zero."
+  - key: "9"
+    status: MATCH
+    reason: "\"Enter the smaller of line 3 or line 8\"."
+  - key: "10"
+    status: MATCH
+    reason: "Prior-year taxable income kept as a negative amount where it is negative, i.e. line 11 less line 14, per \"the sum of lines 12 and 13, was more than line 11\". The NOL adjustment is excluded by refusal."
+  - key: "11"
+    status: MATCH
+    reason: "If taxable income is zero or more, enters line 9. If negative, adds lines 9 and 10 \"but not less than zero\". The refusals cover AMT, unused credits, 0% capital gain, dependents, 1040-NR and NOL carryovers."
+  - key: "B"
+    status: MATCH
+    reason: "If line 11 equals line 3, enters line 1a. Otherwise multiplies line 11 by line 1a ÷ line 3. This also gives the IRS results when line 1a, or both line 1b and line 2, are zero."
+  - key: "C"
+    status: MATCH
+    reason: "\"Subtract the amount on line B from the amount on line 11\". In the equal case this gives lines 1b + 2, as the IRS directs."
+```

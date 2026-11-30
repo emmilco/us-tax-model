@@ -1,0 +1,89 @@
+```yaml
+lines:
+  - id: f7203.h_col_c
+    printed: "(helper)"
+    label: "Column (c) is completed: line 10 is more than zero (If line 10 is zero, skip column (c))"
+    type: Bool
+    expr: {op: test, gt: [f7203.line10, {const: 0}]}
+  - id: f7203.h_a47_zero
+    printed: "(helper)"
+    label: "Line 47, column (a) is zero (no current year losses and deductions to allocate)"
+    type: Bool
+    expr: {op: test, eq: [f7203.a47, {const: 0}]}
+  - id: f7203.h_c35_prorata
+    printed: "(helper)"
+    label: "Line 35, column (c) when line 47 column (a) is more than zero: column (a) times line 10 over column (a), line 47, the ratio not more than 1"
+    type: NonNegDollars
+    expr: {op: prorate, amount: f7203.a35, part: f7203.line10, whole: f7203.a47, places: 9}
+    note: "The instructions say to enter the pro rata amount but give no rounding of the ratio. Chosen: ratio rounded half-up to 9 decimal places, product half-up to the cent. The ratio is capped at 1, so when line 10 is at least line 47 the line equals (a)+(b). It is 0 when line 10 is 0. Per-line rounding could leave line 47 column (c) a cent above line 10; no reconciliation is encoded."
+  - id: f7203.c35
+    printed: "35 (c)"
+    label: "Ordinary business loss — (c) Allowable loss from stock basis"
+    type: NonNegDollars
+    shown_when: f7203.h_col_c
+    expr:
+      op: choose
+      alternatives:
+        - guard: {op: test, eq: [f7203.h_a47_zero, {const: true}]}
+          then: f7203.a35
+        - guard: {op: test, eq: [f7203.h_a47_zero, {const: false}]}
+          then: f7203.h_c35_prorata
+    note: "Column (b) (carryover from prior years) has no line in this slice. Carryovers are screened by k1s.basis_carry, so (a)+(b) is read as column (a) alone. When line 47 column (a) is zero, column (a) of this line is also zero, and that zero is copied. Otherwise: if line 10 is more than line 47, enter (a)+(b); if line 10 is less, enter the pro rata share. Equality is read as the full amount, which is what the capped ratio gives. A skipped column (line 10 zero) computes to 0."
+  - id: f7203.h_c36_prorata
+    printed: "(helper)"
+    label: "Line 36, column (c) when line 47 column (a) is more than zero: pro rata share of line 10"
+    type: NonNegDollars
+    expr: {op: prorate, amount: f7203.a36, part: f7203.line10, whole: f7203.a47, places: 9}
+    note: "Same reading as f7203.h_c35_prorata: ratio rounded half-up to 9 places and capped at 1."
+  - id: f7203.c36
+    printed: "36 (c)"
+    label: "Net rental real estate loss — (c) Allowable loss from stock basis"
+    type: NonNegDollars
+    shown_when: f7203.h_col_c
+    expr:
+      op: choose
+      alternatives:
+        - guard: {op: test, eq: [f7203.h_a47_zero, {const: true}]}
+          then: f7203.a36
+        - guard: {op: test, eq: [f7203.h_a47_zero, {const: false}]}
+          then: f7203.h_c36_prorata
+    note: "Same reading as line 35, column (c): column (b) is outside the slice (k1s.basis_carry), and the pro rata share of line 10 is computed by the capped ratio."
+  - id: f7203.h_c37_prorata
+    printed: "(helper)"
+    label: "Line 37, column (c) when line 47 column (a) is more than zero: pro rata share of line 10"
+    type: NonNegDollars
+    expr: {op: prorate, amount: f7203.a37, part: f7203.line10, whole: f7203.a47, places: 9}
+    note: "Same reading as f7203.h_c35_prorata: ratio rounded half-up to 9 places and capped at 1."
+  - id: f7203.c37
+    printed: "37 (c)"
+    label: "Other net rental loss — (c) Allowable loss from stock basis"
+    type: NonNegDollars
+    shown_when: f7203.h_col_c
+    expr:
+      op: choose
+      alternatives:
+        - guard: {op: test, eq: [f7203.h_a47_zero, {const: true}]}
+          then: f7203.a37
+        - guard: {op: test, eq: [f7203.h_a47_zero, {const: false}]}
+          then: f7203.h_c37_prorata
+    note: "Same reading as line 35, column (c): column (b) is outside the slice (k1s.basis_carry), and the pro rata share of line 10 is computed by the capped ratio."
+  - id: f7203.h_c38_prorata
+    printed: "(helper)"
+    label: "Line 38, column (c) when line 47 column (a) is more than zero: pro rata share of line 10"
+    type: NonNegDollars
+    expr: {op: prorate, amount: f7203.a38, part: f7203.line10, whole: f7203.a47, places: 9}
+    note: "Same reading as f7203.h_c35_prorata: ratio rounded half-up to 9 places and capped at 1."
+  - id: f7203.c38
+    printed: "38 (c)"
+    label: "Net capital loss — (c) Allowable loss from stock basis"
+    type: NonNegDollars
+    shown_when: f7203.h_col_c
+    expr:
+      op: choose
+      alternatives:
+        - guard: {op: test, eq: [f7203.h_a47_zero, {const: true}]}
+          then: f7203.a38
+        - guard: {op: test, eq: [f7203.h_a47_zero, {const: false}]}
+          then: f7203.h_c38_prorata
+    note: "Same reading as line 35, column (c): column (b) is outside the slice (k1s.basis_carry), and the pro rata share of line 10 is computed by the capped ratio."
+```

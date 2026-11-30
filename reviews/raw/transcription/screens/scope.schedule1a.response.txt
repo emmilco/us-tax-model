@@ -1,0 +1,16 @@
+```yaml
+verdict: "WIDE"
+findings:
+  - kind: "WIDE"
+    situation: "A filer born before January 2, 1961 has income high enough that the enhanced senior deduction phases out to zero, so Schedule 1-A line 38 is $0. The tool's $0 on line 13b would be correct, but the filer answers YES because of their birth date."
+    irs_text: "f1040 (2025) p.2, line 12d: \"You: Were born before January 2, 1961\"; line 13b: \"Additional deductions from Schedule 1-A, line 38\""
+    why: "The question names the deduction as \"the enhanced deduction for a filer born before January 2, 1961,\" so birth date alone reads as qualifying. Any filer who checks the line 12d box would answer YES and be refused, even when the Schedule 1-A amount is zero. The income phase-out itself is not in the supplied text."
+  - kind: "UNCLEAR"
+    situation: "A filer received tips (line 1c or W-2) or overtime pay but does not know whether these count as \"qualified tips\" or \"qualified overtime compensation.\""
+    irs_text: "f1040 (2025) p.1, line 1c: \"Tip income not reported on line 1a (see instructions)\"; p.2, line 13b: \"Additional deductions from Schedule 1-A, line 38\""
+    why: "\"Qualified\" is a defined term that none of the supplied text explains, so a filer with tips or overtime could reasonably answer either way. If they answer NO when the items do qualify, line 13b becomes $0 and a deduction they are owed is missed."
+  - kind: "UNCLEAR"
+    situation: "A filer meets the basic conditions for a Schedule 1-A item (tips, overtime, vehicle loan interest, or age), but the computed deduction may be limited or reduced to zero."
+    irs_text: "f1040 (2025) p.2, line 13b: \"Additional deductions from Schedule 1-A, line 38\""
+    why: "\"Qualify for any Schedule 1-A deduction, whether or not you planned to claim it\" can mean meeting the eligibility conditions or having a nonzero amount. Filers whose amount works out to zero could answer either way."
+```

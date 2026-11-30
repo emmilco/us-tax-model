@@ -1,0 +1,9 @@
+lines:
+  - id: oi8z.taxable
+    printed: "(helper)"
+    label: "Taxable amount of this line 8z item to include in income"
+    type: NonNegDollars
+    expr:
+      op: copy
+      from: oi8z.amount
+    cite: "i1040gi (2025) p. 92-93, Schedule 1 line 8z"

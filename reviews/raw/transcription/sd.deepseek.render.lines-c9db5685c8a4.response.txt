@@ -1,0 +1,103 @@
+lines:
+  - key: "1a(d)"
+    status: MATCH
+    reason: "Matches Schedule D line 1a column (d): short-term basis-reported no-adjustment aggregate proceeds; digital G cases are excluded by the named digital-asset refusal."
+  - key: "1a(e)"
+    status: MATCH
+    reason: "Matches line 1a column (e): reported cost or other basis for short-term basis-reported no-adjustment aggregate transactions; digital G cases are excluded by the named refusal."
+  - key: "1a(g)"
+    status: MATCH
+    reason: "Matches line 1a column (g) within supported aggregate cases; no adjustments are allowed on line 1a, and invalid adjustment cases are refused."
+  - key: "1a(h)"
+    status: MATCH
+    reason: "Matches line 1a column (h): proceeds less column (e) plus column (g) for the supported short-term aggregate transactions."
+  - key: "1b(d)"
+    status: MATCH
+    reason: "Matches line 1b column (d): Box A detail-route proceeds; digital G detail cases are excluded by the named digital-asset refusal."
+  - key: "1b(e)"
+    status: MATCH
+    reason: "Matches line 1b column (e): reported basis for Box A detail-route transactions; digital G cases are excluded by the named refusal."
+  - key: "1b(g)"
+    status: MATCH
+    reason: "Matches line 1b column (g): net supported B and W adjustments for Box A detail-route transactions; other codes are refused."
+  - key: "1b(h)"
+    status: MATCH
+    reason: "Matches line 1b column (h): proceeds less basis plus column (g) adjustments."
+  - key: "2(d)"
+    status: MATCH
+    reason: "Matches line 2 column (d): Box B detail-route proceeds; digital H cases are excluded by the named digital-asset refusal."
+  - key: "2(e)"
+    status: MATCH
+    reason: "Matches line 2 column (e): correct basis for Box B transactions where basis was not reported to the IRS; digital H cases are excluded."
+  - key: "2(g)"
+    status: MATCH
+    reason: "Matches line 2 column (g): supported net adjustments, including wash-sale losses, for Box B detail-route transactions."
+  - key: "2(h)"
+    status: MATCH
+    reason: "Matches line 2 column (h): proceeds less basis plus column (g) adjustments."
+  - key: "3(d)"
+    status: MATCH
+    reason: "Matches line 3 column (d): Box C detail-route proceeds; digital I cases are excluded by the named digital-asset refusal."
+  - key: "3(e)"
+    status: MATCH
+    reason: "Matches line 3 column (e): correct basis for Box C transactions not reported on Form 1099-B or Form 1099-DA; digital I cases are excluded."
+  - key: "3(g)"
+    status: MATCH
+    reason: "Matches line 3 column (g): supported net adjustments for Box C detail-route transactions."
+  - key: "3(h)"
+    status: MATCH
+    reason: "Matches line 3 column (h): proceeds less basis plus column (g) adjustments."
+  - key: "8a(d)"
+    status: MATCH
+    reason: "Matches line 8a column (d): long-term basis-reported no-adjustment aggregate proceeds; digital J cases are excluded by the named digital-asset refusal."
+  - key: "8a(e)"
+    status: MATCH
+    reason: "Matches line 8a column (e): reported cost or other basis for long-term basis-reported no-adjustment aggregate transactions; digital J cases are excluded."
+  - key: "8a(g)"
+    status: MATCH
+    reason: "Matches line 8a column (g) within supported aggregate cases; no adjustments are allowed on line 8a, and invalid adjustment cases are refused."
+  - key: "8a(h)"
+    status: MATCH
+    reason: "Matches line 8a column (h): proceeds less column (e) plus column (g) for supported long-term aggregate transactions."
+  - key: "8b(d)"
+    status: MATCH
+    reason: "Matches line 8b column (d): Box D detail-route proceeds; digital J detail cases are excluded by the named digital-asset refusal."
+  - key: "8b(e)"
+    status: MATCH
+    reason: "Matches line 8b column (e): reported basis for Box D detail-route transactions; digital J cases are excluded."
+  - key: "8b(g)"
+    status: MATCH
+    reason: "Matches line 8b column (g): net supported B and W adjustments for Box D detail-route transactions."
+  - key: "8b(h)"
+    status: MATCH
+    reason: "Matches line 8b column (h): proceeds less basis plus column (g) adjustments."
+  - key: "9(d)"
+    status: MATCH
+    reason: "Matches line 9 column (d): Box E detail-route proceeds; digital K cases are excluded by the named digital-asset refusal."
+  - key: "9(e)"
+    status: MATCH
+    reason: "Matches line 9 column (e): correct basis for Box E transactions where basis was not reported to the IRS; digital K cases are excluded."
+  - key: "9(g)"
+    status: MATCH
+    reason: "Matches line 9 column (g): supported net adjustments for Box E detail-route transactions."
+  - key: "9(h)"
+    status: MATCH
+    reason: "Matches line 9 column (h): proceeds less basis plus column (g) adjustments."
+  - key: "10(d)"
+    status: MATCH
+    reason: "Matches line 10 column (d): Box F detail-route proceeds; digital L cases are excluded by the named digital-asset refusal."
+  - key: "10(e)"
+    status: MATCH
+    reason: "Matches line 10 column (e): correct basis for Box F transactions not reported on Form 1099-B or Form 1099-DA; digital L cases are excluded."
+  - key: "10(g)"
+    status: MATCH
+    reason: "Matches line 10 column (g): supported net adjustments for Box F detail-route transactions."
+  - key: "10(h)"
+    status: MATCH
+    reason: "Matches line 10 column (h): proceeds less basis plus column (g) adjustments."
+  - key: "7"
+    status: MATCH
+    reason: "Matches Schedule D line 7: combines lines 1a through 6 in column (h)."
+  - key: "15"
+    status: MATCH
+    reason: "Matches Schedule D line 15: combines lines 8a through 14 in column (h)."

@@ -1,0 +1,19 @@
+```yaml
+verdict: "NARROW"
+findings:
+  - kind: "NARROW"
+    situation: "A filer who completed Form 8962 Part IV to allocate this policy with another taxpayer needs only the allocated share of column A for October, but the question asks for the full column A amount."
+    source_text: "i8962 (2025) p. 16, Column (a): \"If you completed Part IV for any Form 1095-A, add the monthly premium amounts allocated to you, if any, using the allocation percentage you entered on Form 8962, lines 30 through 33, column (e), to the monthly premiums for other policies that you did not allocate.\""
+    why: "The question and its help never mention the Part IV allocation, and the help refuses only married filing separately and unspecified 'unsupported items'. A truthful filer therefore reports 100% of column A, and line 21(a) needs only the allocated percentage."
+    bound: ""
+  - kind: "NARROW"
+    situation: "A filer or family member who is not lawfully present in the United States and is enrolled in this policy must figure column (a) under Pub. 974, not from column A as shown."
+    source_text: "i8962 (2025) p. 16: \"If you or a family member isn't lawfully present in the United States and was enrolled in a qualified health plan, see Individuals Not Lawfully Present in the United States Enrolled in a Qualified Health Plan in Pub. 974 for instructions on what amounts to enter in columns (a) and (b).\""
+    why: "The wording takes the column A amount as shown with no exception for this case, so the filer gives the unadjusted amount where the line needs the Pub. 974 figure."
+    bound: ""
+  - kind: "WRONG_FIGURE"
+    situation: "Column A shows -0- for October, the filer later paid that month's premiums by the return due date, and part of the premium was covered by APTC."
+    source_text: "Question: \"if column A is blank or zero but you paid that month's enrollment premiums by the due date of your return ... the premiums you paid\"; i8962 (2025) p. 16: \"enter the enrollment premiums for the month ... This amount is the total of your enrollment premiums for the month, including the portion paid by APTC.\""
+    why: "\"The premiums you paid\" leads the filer to enter their out-of-pocket share. The line needs the full monthly enrollment premium, which includes the portion paid by APTC."
+    bound: ""
+```

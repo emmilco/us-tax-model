@@ -1,0 +1,16 @@
+```yaml
+verdict: "NARROW"
+findings:
+  - kind: "NARROW"
+    situation: "A filer has an unused District of Columbia first-time homebuyer credit (or a mortgage interest or general business credit) carried from 2023 or earlier, and was not required to file, and did not file, a 2024 return because their income was below the filing threshold."
+    irs_text: "f8859 p. 1, Line 4: \"You can carry forward any unused credit shown on line 4 until you have used all of it\"; i3800 p. 3: \"unused general business credits may be carried back 1 year and carried forward 20 years\"; f8396 p. 2: \"carry forward to the next 3 tax years or until used\""
+    why: "Not filing for 2024 does not end the carryforward, so it still reaches the 2025 Form 8859, 3800 or 8396. The help text \"If you did not file for 2024, answer No\" makes this filer answer no, and the amount is silently set to zero."
+  - kind: "UNCLEAR"
+    situation: "The filer's 2024 return includes Form 8582-CR (or another form whose number has a suffix) and no other attachment."
+    irs_text: "Gate wording: \"a page headed 'Form' and a four-digit number\"; i8801 p. 1 / f8834 p. 2: \"from Form 8582-CR, Passive Activity Credit Limitations\""
+    why: "A filer could read \"8582-CR\" as not being a plain four-digit number and answer no, which drops the passive-activity credit carryforward the gated question asks about."
+  - kind: "WIDE"
+    situation: "A filer whose 2024 return was Form 1040-SR or 1040-NR alone, or 1040 with an attachment such as Form 8962 or 8867, answers yes but has no carryforward or AMT."
+    irs_text: "i8801 p. 1, Who Should File: \"An AMT liability and adjustments or preferences other than exclusion items, • A credit carryforward to 2025 (on 2024 Form 8801, line 26)\""
+    why: "The condition holds even when every gated line is zero. This costs only extra questions and is acceptable by design."
+```

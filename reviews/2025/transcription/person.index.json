@@ -59,7 +59,7 @@
    "key": "person.age65_box",
    "record": "72b452b6b597b5b03225a4c0ceef2b1ab4d5086cd3d5db7e9d2385bb946a51d6",
    "status": "DISAGREE",
-   "ruling": "Ruling: representation; i1040gi p. 33, Line 12d, \"If you or your spouse (if you are married and filing a joint return) were born before January 2, 1961, or were blind at the end of 2025, check the appropriate box(es)\". The candidate reads died_at_64 directly where the project asks them only through its gate, so on completed returns every difference is that unasked input and no computed amount differs. Triage executable-triage-v2 (.transcription/triage/2025/person.json): 5728 of 5785 comparisons agree, 5728 of 5785 in scope; completed {\"candidate-unknown\": 13}. Project stands.",
+   "ruling": "Ruling: representation; i1040gi p. 33, Line 12d, \"If you or your spouse (if you are married and filing a joint return) were born before January 2, 1961, or were blind at the end of 2025, check the appropriate box(es)\". The candidate reads died_at_64 directly where the project asks them only through its gate, so on completed returns every difference is that unasked input and no computed amount differs. Triage executable-triage-v2 (reviews/raw/transcription/triage/2025/person.json): 5728 of 5785 comparisons agree, 5728 of 5785 in scope; completed {\"candidate-unknown\": 13}. Project stands.",
    "subject_key": "dc2b1276bfa4d05c84159e395560f68088c2bbfc567dacebf3526ffed5244b51"
   },
   {
@@ -73,14 +73,14 @@
    "key": "person.work_ssn_or_tin",
    "record": "9a924ab08d10b96b2af975d2d614bbbbc0eca92b13b6d241447a6f0525b34855",
    "status": "DISAGREE",
-   "ruling": "Ruling: representation; i1040gi p. 17, Before you begin: \"The other spouse must have either an SSN or ITIN\". The reply is the project's former test, any[tin, work_ssn]; the project is the same disjunction as a nested choose with person.tin first (owner, T-264: the interview asks the SSN-or-ITIN question first, and an SSN valid for employment is an SSN), so on definite answers the two agree. executable-triage-v2 (.transcription/triage/2025/person.json; 1,747 fixtures, 500 generated returns seed 20261026): 4,499 of 4,573 comparisons agree; every difference is project-unknown (74), records that state work_ssn and withhold tin: partial records, and class M records whose route never reads the line (classm.s1a.1, .2, .5, .9: no dependent, so household.id_count is not read), where the project waits for the first operand as the owner accepted (BUG-0471 trade-off). No completed value differs. Project retained.",
+   "ruling": "Ruling: representation; i1040gi p. 17, Before you begin: \"The other spouse must have either an SSN or ITIN\". The reply is the project's former test, any[tin, work_ssn]; the project is the same disjunction as a nested choose with person.tin first (owner, T-264: the interview asks the SSN-or-ITIN question first, and an SSN valid for employment is an SSN), so on definite answers the two agree. executable-triage-v2 (reviews/raw/transcription/triage/2025/person.json; 1,747 fixtures, 500 generated returns seed 20261026): 4,499 of 4,573 comparisons agree; every difference is project-unknown (74), records that state work_ssn and withhold tin: partial records, and class M records whose route never reads the line (classm.s1a.1, .2, .5, .9: no dependent, so household.id_count is not read), where the project waits for the first operand as the owner accepted (BUG-0471 trade-off). No completed value differs. Project retained.",
    "subject_key": "6ef97c50da130d8df0b5f933730a2bae8eba92e34d3125c62b9d19011d6f59f3"
   },
   {
    "key": "person.died_before_65",
    "record": "72b452b6b597b5b03225a4c0ceef2b1ab4d5086cd3d5db7e9d2385bb946a51d6",
    "status": "DISAGREE",
-   "ruling": "Ruling: representation; i1040gi p. 110, Schedule 1-A, Part V, \"Death of a taxpayer in 2025\". The candidate reads died_at_64 directly where the project asks them only through its gate, so on completed returns every difference is that unasked input and no computed amount differs. Triage executable-triage-v2 (.transcription/triage/2025/person.json): 5705 of 5785 comparisons agree, 5705 of 5785 in scope; completed {\"candidate-unknown\": 13}. Project stands.",
+   "ruling": "Ruling: representation; i1040gi p. 110, Schedule 1-A, Part V, \"Death of a taxpayer in 2025\". The candidate reads died_at_64 directly where the project asks them only through its gate, so on completed returns every difference is that unasked input and no computed amount differs. Triage executable-triage-v2 (reviews/raw/transcription/triage/2025/person.json): 5705 of 5785 comparisons agree, 5705 of 5785 in scope; completed {\"candidate-unknown\": 13}. Project stands.",
    "subject_key": "3cbab8c3a6fd1d7e4295c6fa26005dce3ba671fd28e1a9f8e32e9718902cc554"
   },
   {
@@ -299,21 +299,21 @@
    "key": "person.line1d",
    "record": "5676e013abeb0d78639db325fcc9520727711e73f9f2b19826da5edc0c9bdee3",
    "status": "DISAGREE",
-   "ruling": "Ruling: representation; i1040gi p. 24, Line 1d, and p. 92, Line 8s. The reply reads the Medicaid waiver answers without their parent gates, so it is unknown where the interview never asks them; executable triage (.transcription/triage/2025/person.json, this pass): 3,468/5,596 agree; differences {\"candidate-refuses\": 5, \"candidate-unknown\": 2117, \"project-refuses\": 1, \"project-unknown\": 5}; on completed returns {\"candidate-unknown\": 212}; no value differs on a completed return. Rerun only for the wording of person.mw_business (BUG-0962).",
+   "ruling": "Ruling: representation; i1040gi p. 24, Line 1d, and p. 92, Line 8s. The reply reads the Medicaid waiver answers without their parent gates, so it is unknown where the interview never asks them; executable triage (reviews/raw/transcription/triage/2025/person.json, this pass): 3,468/5,596 agree; differences {\"candidate-refuses\": 5, \"candidate-unknown\": 2117, \"project-refuses\": 1, \"project-unknown\": 5}; on completed returns {\"candidate-unknown\": 212}; no value differs on a completed return. Rerun only for the wording of person.mw_business (BUG-0962).",
    "subject_key": "76ab80b706496e7b66f16fa2730665e654e4a0c778ff040dd2231c2141b2f86f"
   },
   {
    "key": "person.line8s",
    "record": "5676e013abeb0d78639db325fcc9520727711e73f9f2b19826da5edc0c9bdee3",
    "status": "DISAGREE",
-   "ruling": "Ruling: representation; i1040gi p. 24, Line 1d, and p. 92, Line 8s. The reply reads the Medicaid waiver answers without their parent gates, so it is unknown where the interview never asks them; executable triage (.transcription/triage/2025/person.json, this pass): 3,452/5,596 agree; differences {\"candidate-refuses\": 5, \"candidate-unknown\": 2129, \"project-refuses\": 1, \"project-unknown\": 5, \"value\": 4}; on completed returns {\"candidate-unknown\": 219}; no value differs on a completed return. Rerun only for the wording of person.mw_business (BUG-0962).",
+   "ruling": "Ruling: representation; i1040gi p. 24, Line 1d, and p. 92, Line 8s. The reply reads the Medicaid waiver answers without their parent gates, so it is unknown where the interview never asks them; executable triage (reviews/raw/transcription/triage/2025/person.json, this pass): 3,452/5,596 agree; differences {\"candidate-refuses\": 5, \"candidate-unknown\": 2129, \"project-refuses\": 1, \"project-unknown\": 5, \"value\": 4}; on completed returns {\"candidate-unknown\": 219}; no value differs on a completed return. Rerun only for the wording of person.mw_business (BUG-0962).",
    "subject_key": "569e8aa513e11a90abb8ef16aee9af14a82ecd43fbbf54333a0e26a913cd683d"
   },
   {
    "key": "person.mw_not_earned",
    "record": "5676e013abeb0d78639db325fcc9520727711e73f9f2b19826da5edc0c9bdee3",
    "status": "DISAGREE",
-   "ruling": "Ruling: representation; i1040gi p. 24, Line 1d, and p. 92, Line 8s. The reply reads the Medicaid waiver answers without their parent gates, so it is unknown where the interview never asks them; executable triage (.transcription/triage/2025/person.json, this pass): 3,454/5,596 agree; differences {\"candidate-refuses\": 5, \"candidate-unknown\": 2128, \"project-refuses\": 1, \"project-unknown\": 5, \"value\": 3}; on completed returns {\"candidate-unknown\": 218}; no value differs on a completed return. Rerun only for the wording of person.mw_business (BUG-0962).",
+   "ruling": "Ruling: representation; i1040gi p. 24, Line 1d, and p. 92, Line 8s. The reply reads the Medicaid waiver answers without their parent gates, so it is unknown where the interview never asks them; executable triage (reviews/raw/transcription/triage/2025/person.json, this pass): 3,454/5,596 agree; differences {\"candidate-refuses\": 5, \"candidate-unknown\": 2128, \"project-refuses\": 1, \"project-unknown\": 5, \"value\": 3}; on completed returns {\"candidate-unknown\": 218}; no value differs on a completed return. Rerun only for the wording of person.mw_business (BUG-0962).",
    "subject_key": "d7d23454f0ffb74f3abe815bcd9f00350cf2794c3445539471eba4f8b0cae31d"
   },
   {
@@ -402,14 +402,14 @@
    "key": "person.sc_credit_count",
    "record": "d24f2856523c2787016d76c2a89d66a2e0ea64dd7abb1e6286bada24b4b19a1a",
    "status": "DISAGREE",
-   "ruling": "Ruling: representation. Triage .transcription/triage/2025/person.json (log sha matches): 5,013/5,015 agree; 2 project-refuses; completed: none. The project counts the Schedules C that answer the credit question, adding sc.line1 >= sales.zero, which always holds for a computed line 1 and exists so that the Schedule C's own refusal reaches this helper (label: \"a refusal of that Schedule C (its line 1) is carried\"; lane g1-f9). The only differences are 2 project refusals on returns whose Schedule C is refused. No value differs.",
+   "ruling": "Ruling: representation. Triage reviews/raw/transcription/triage/2025/person.json (log sha matches): 5,013/5,015 agree; 2 project-refuses; completed: none. The project counts the Schedules C that answer the credit question, adding sc.line1 >= sales.zero, which always holds for a computed line 1 and exists so that the Schedule C's own refusal reaches this helper (label: \"a refusal of that Schedule C (its line 1) is carried\"; lane g1-f9). The only differences are 2 project refusals on returns whose Schedule C is refused. No value differs.",
    "subject_key": "f4a6ae42745634d77e62f1fbdf08e736d5500755c8579bcc9afa6c08a4c3fd8c"
   },
   {
    "key": "person.sc_fuel_count",
    "record": "d24f2856523c2787016d76c2a89d66a2e0ea64dd7abb1e6286bada24b4b19a1a",
    "status": "DISAGREE",
-   "ruling": "Ruling: representation. Triage .transcription/triage/2025/person.json (log sha matches): 5,013/5,015 agree; 2 project-refuses; completed: none. The project counts the Schedules C that answer the credit question, adding sc.line1 >= sales.zero, which always holds for a computed line 1 and exists so that the Schedule C's own refusal reaches this helper (label: \"a refusal of that Schedule C (its line 1) is carried\"; lane g1-f9). The only differences are 2 project refusals on returns whose Schedule C is refused. No value differs.",
+   "ruling": "Ruling: representation. Triage reviews/raw/transcription/triage/2025/person.json (log sha matches): 5,013/5,015 agree; 2 project-refuses; completed: none. The project counts the Schedules C that answer the credit question, adding sc.line1 >= sales.zero, which always holds for a computed line 1 and exists so that the Schedule C's own refusal reaches this helper (label: \"a refusal of that Schedule C (its line 1) is carried\"; lane g1-f9). The only differences are 2 project refusals on returns whose Schedule C is refused. No value differs.",
    "subject_key": "4e27d0eed8915447bca74a522c52e0a338d3ae81eb9e537507f9bcd0f3985003"
   },
   {
@@ -507,7 +507,7 @@
    "key": "person.amt_dep",
    "record": "d24f2856523c2787016d76c2a89d66a2e0ea64dd7abb1e6286bada24b4b19a1a",
    "status": "DISAGREE",
-   "ruling": "Ruling: model error. Triage .transcription/triage/2025/person.json (log sha matches): 4,413/5,015 agree; 428 value, 174 project-refuses; completed: 150 value. The project line is the most that Form 6251 line 2l can add (label: \"the line 2l adjustment of Form 6251 is at most this amount\"; read by s2.amt_dep for the AMT screen bound). The reply keeps only Form 4562 line 17 (property placed in service before 2025), on the premise that all 2025 property gets the special allowance and so has no adjustment. i6251 p. 5 exempts only qualified property: \"The special allowance is deductible for the AMT, and no adjustment is required for any depreciation figured on the remaining basis of the qualified property\". 2025 property that is not qualified property and is depreciated under 200% declining balance is still refigured (\"Property placed in service after 1998 that is depreciated for the regular tax using the 200% declining balance method\"). The interface does not say which line 19 or 26 property is qualified, so a bound must include lines 19a-19d and 26(h). The 150 completed-return values are businesses with 2025 MACRS, where the reply gives a smaller bound. A smaller bound could clear the AMT screen when an adjustment exists. The project line is right as a bound.",
+   "ruling": "Ruling: model error. Triage reviews/raw/transcription/triage/2025/person.json (log sha matches): 4,413/5,015 agree; 428 value, 174 project-refuses; completed: 150 value. The project line is the most that Form 6251 line 2l can add (label: \"the line 2l adjustment of Form 6251 is at most this amount\"; read by s2.amt_dep for the AMT screen bound). The reply keeps only Form 4562 line 17 (property placed in service before 2025), on the premise that all 2025 property gets the special allowance and so has no adjustment. i6251 p. 5 exempts only qualified property: \"The special allowance is deductible for the AMT, and no adjustment is required for any depreciation figured on the remaining basis of the qualified property\". 2025 property that is not qualified property and is depreciated under 200% declining balance is still refigured (\"Property placed in service after 1998 that is depreciated for the regular tax using the 200% declining balance method\"). The interface does not say which line 19 or 26 property is qualified, so a bound must include lines 19a-19d and 26(h). The 150 completed-return values are businesses with 2025 MACRS, where the reply gives a smaller bound. A smaller bound could clear the AMT screen when an adjustment exists. The project line is right as a bound.",
    "subject_key": "e6c18c28af80ddb19daa6b58f0bcd42c97c21d85927d49a86094e6e6db6dc75b"
   },
   {
@@ -546,14 +546,14 @@
    "key": "person.dc_earned",
    "record": "5676e013abeb0d78639db325fcc9520727711e73f9f2b19826da5edc0c9bdee3",
    "status": "DISAGREE",
-   "ruling": "Ruling: model error; i2441 p. 4, Earned income: 'Earned income for figuring the credit generally includes the following amounts. 1. The amount shown on Form 1040, 1040-SR, or 1040-NR, line 1z', and line 1z includes line 1e (taxable dependent care benefits). The reply's own line 1z helper leaves out line 1e: on stage9.eic.line5_skipped (box 1 $3,000, line 1e $2,000) the project gives $5,000 and the reply $3,000. executable triage (.transcription/triage/2025/person.json, this pass): 3,492/5,596 agree; differences {\"candidate-refuses\": 23, \"candidate-unknown\": 1957, \"project-refuses\": 23, \"project-unknown\": 76, \"value\": 25}; on completed returns {\"candidate-unknown\": 233, \"value\": 11}.",
+   "ruling": "Ruling: model error; i2441 p. 4, Earned income: 'Earned income for figuring the credit generally includes the following amounts. 1. The amount shown on Form 1040, 1040-SR, or 1040-NR, line 1z', and line 1z includes line 1e (taxable dependent care benefits). The reply's own line 1z helper leaves out line 1e: on stage9.eic.line5_skipped (box 1 $3,000, line 1e $2,000) the project gives $5,000 and the reply $3,000. executable triage (reviews/raw/transcription/triage/2025/person.json, this pass): 3,492/5,596 agree; differences {\"candidate-refuses\": 23, \"candidate-unknown\": 1957, \"project-refuses\": 23, \"project-unknown\": 76, \"value\": 25}; on completed returns {\"candidate-unknown\": 233, \"value\": 11}.",
    "subject_key": "f3c51c7a0cca48356cf939a10ef705d48525a2fc6e06b098820e995dd56ce35b"
   },
   {
    "key": "person.dc_earned_b",
    "record": "5676e013abeb0d78639db325fcc9520727711e73f9f2b19826da5edc0c9bdee3",
    "status": "DISAGREE",
-   "ruling": "Ruling: representation; as the ruling of 2026-11-15 on this line; executable triage (.transcription/triage/2025/person.json, this pass): 3,518/5,596 agree; differences {\"candidate-refuses\": 26, \"candidate-unknown\": 1964, \"project-refuses\": 7, \"project-unknown\": 71, \"value\": 10}; on completed returns {\"candidate-unknown\": 233, \"value\": 1}. The single completed value difference is the line 1e attribution the dc_earned ruling of this pass describes (the reply's line 1z helper without line 1e).",
+   "ruling": "Ruling: representation; as the ruling of 2026-11-15 on this line; executable triage (reviews/raw/transcription/triage/2025/person.json, this pass): 3,518/5,596 agree; differences {\"candidate-refuses\": 26, \"candidate-unknown\": 1964, \"project-refuses\": 7, \"project-unknown\": 71, \"value\": 10}; on completed returns {\"candidate-unknown\": 233, \"value\": 1}. The single completed value difference is the line 1e attribution the dc_earned ruling of this pass describes (the reply's line 1z helper without line 1e).",
    "subject_key": "e1cea55836a1932cdee5fe031926604d0a631217a2f1c9fb310c7e5926898f85"
   },
   {
@@ -573,21 +573,21 @@
    "key": "person.sav_line1",
    "record": "d24f2856523c2787016d76c2a89d66a2e0ea64dd7abb1e6286bada24b4b19a1a",
    "status": "DISAGREE",
-   "ruling": "Ruling: representation. Triage .transcription/triage/2025/person.json (log sha matches): 4,941/5,015 agree; 58 candidate-unknown, 14 project-unknown, 2 project-refuses; completed: 19 candidate-unknown. The reply chooses on person.sav_trad before person.ira_owner. The project asks sav_trad only of an IRA owner. The 19 completed differences are candidate-unknowns on sav_trad (classm.f2441.2/.4/.6). The 2 project refusals are its cited excess screen (mutation.t3.roth_excess_screen, stage16.refuse.person.ira_excess). No value differs.",
+   "ruling": "Ruling: representation. Triage reviews/raw/transcription/triage/2025/person.json (log sha matches): 4,941/5,015 agree; 58 candidate-unknown, 14 project-unknown, 2 project-refuses; completed: 19 candidate-unknown. The reply chooses on person.sav_trad before person.ira_owner. The project asks sav_trad only of an IRA owner. The 19 completed differences are candidate-unknowns on sav_trad (classm.f2441.2/.4/.6). The 2 project refusals are its cited excess screen (mutation.t3.roth_excess_screen, stage16.refuse.person.ira_excess). No value differs.",
    "subject_key": "1655f5d9286d1729c461ac68f1eb235ad289bdd93a11860ac49934ebf988ad5b"
   },
   {
    "key": "person.sav_line2",
    "record": "d24f2856523c2787016d76c2a89d66a2e0ea64dd7abb1e6286bada24b4b19a1a",
    "status": "DISAGREE",
-   "ruling": "Ruling: representation. Triage .transcription/triage/2025/person.json (log sha matches): 4,159/5,015 agree; 628 candidate-unknown, 180 project-refuses, 47 value, 1 project-unknown; completed: 19 candidate-unknown, 11 value. The project adds person.simple_deferral only for a person with a Schedule C (person.sav_simple: \"own SIMPLE IRA salary reduction contributions as a self-employed person\"). An employee's SIMPLE deferrals reach line 2 through W-2 box 12 (w2.sav_deferral). The reply adds simple_deferral whenever person.plan = simple. Every value witness (11 completed, e.g. classm.f1040.5.deepseek $12,369.00 against $10,797.00; generated 28) has no Schedule C, where person.plan is not asked (see person.s16). The project refusals are its excess-deferral screen. Same as the landing-round ruling.",
+   "ruling": "Ruling: representation. Triage reviews/raw/transcription/triage/2025/person.json (log sha matches): 4,159/5,015 agree; 628 candidate-unknown, 180 project-refuses, 47 value, 1 project-unknown; completed: 19 candidate-unknown, 11 value. The project adds person.simple_deferral only for a person with a Schedule C (person.sav_simple: \"own SIMPLE IRA salary reduction contributions as a self-employed person\"). An employee's SIMPLE deferrals reach line 2 through W-2 box 12 (w2.sav_deferral). The reply adds simple_deferral whenever person.plan = simple. Every value witness (11 completed, e.g. classm.f1040.5.deepseek $12,369.00 against $10,797.00; generated 28) has no Schedule C, where person.plan is not asked (see person.s16). The project refusals are its excess-deferral screen. Same as the landing-round ruling.",
    "subject_key": "9ac1eac98fd3de652c727df263ebecd99408cd8548631499bab5cb65cb6a1ae2"
   },
   {
    "key": "person.ira_contrib",
    "record": "d24f2856523c2787016d76c2a89d66a2e0ea64dd7abb1e6286bada24b4b19a1a",
    "status": "DISAGREE",
-   "ruling": "Ruling: representation. Triage .transcription/triage/2025/person.json (log sha matches): 4,824/5,015 agree; 177 candidate-unknown, 14 project-unknown; completed: 3 candidate-unknown. No value differs on any return. The differences are candidate-unknowns on an answer the project asks only under a parent gate: person.ira_trad for ira_contrib and ira_ssb, person.ira_dist for ira_dist_gate, person.ira_basis_adjusted for ira_8606_line2. The project-refuses and project-unknown records fall on refused or partial returns. Same as the landing-round ruling.",
+   "ruling": "Ruling: representation. Triage reviews/raw/transcription/triage/2025/person.json (log sha matches): 4,824/5,015 agree; 177 candidate-unknown, 14 project-unknown; completed: 3 candidate-unknown. No value differs on any return. The differences are candidate-unknowns on an answer the project asks only under a parent gate: person.ira_trad for ira_contrib and ira_ssb, person.ira_dist for ira_dist_gate, person.ira_basis_adjusted for ira_8606_line2. The project-refuses and project-unknown records fall on refused or partial returns. Same as the landing-round ruling.",
    "subject_key": "6df3a4adc15fb23eb18163541e1805aa0fd4b61db814dcd1d9049ea581918c14"
   },
   {
@@ -712,7 +712,7 @@
    "key": "person.edu_kid",
    "record": "d24f2856523c2787016d76c2a89d66a2e0ea64dd7abb1e6286bada24b4b19a1a",
    "status": "DISAGREE",
-   "ruling": "Ruling: representation. Triage .transcription/triage/2025/person.json (log sha matches): 4,787/5,015 agree; 111 project-unknown, 83 project-refuses, 29 candidate-unknown, 5 value; completed: none. No completed-return difference. The 5 values are refused generated returns (e.g. 25, 120) where the project evaluates only under f8863.kid_needed, which is false there. Same as the landing-round ruling.",
+   "ruling": "Ruling: representation. Triage reviews/raw/transcription/triage/2025/person.json (log sha matches): 4,787/5,015 agree; 111 project-unknown, 83 project-refuses, 29 candidate-unknown, 5 value; completed: none. No completed-return difference. The 5 values are refused generated returns (e.g. 25, 120) where the project evaluates only under f8863.kid_needed, which is false there. Same as the landing-round ruling.",
    "subject_key": "9b21d68890582055fe716b11ed1dd22407721dc59169c74d6f323105ffa8d551"
   },
   {
@@ -775,7 +775,7 @@
    "key": "person.x_limited_sum",
    "record": "d24f2856523c2787016d76c2a89d66a2e0ea64dd7abb1e6286bada24b4b19a1a",
    "status": "DISAGREE",
-   "ruling": "Ruling: model error. Triage .transcription/triage/2025/person.json (log sha matches): 3,455/5,015 agree; 1,494 candidate-unknown, 63 value, 3 project-unknown; completed: 60 candidate-unknown, 3 value. The reply sums only the dollar-limited exceptions 09, 19, 22 and 23. The line is \"Exceptions 05, 09, 19, 22 and 23 within their limits\", and exception 05 has a limit too: medical expenses over 7.5% of AGI (i5329 p. 5). Completed value witnesses: stage21.blind.e6 (taxpayer x_c05 $7,475.00; reply $0), stage21.blind.e7 (spouse $3,000.00, taxpayer $5,000.00; reply $0). These are hand-predicted cases. Completed candidate-unknowns are person.x_prior09 read for every person.",
+   "ruling": "Ruling: model error. Triage reviews/raw/transcription/triage/2025/person.json (log sha matches): 3,455/5,015 agree; 1,494 candidate-unknown, 63 value, 3 project-unknown; completed: 60 candidate-unknown, 3 value. The reply sums only the dollar-limited exceptions 09, 19, 22 and 23. The line is \"Exceptions 05, 09, 19, 22 and 23 within their limits\", and exception 05 has a limit too: medical expenses over 7.5% of AGI (i5329 p. 5). Completed value witnesses: stage21.blind.e6 (taxpayer x_c05 $7,475.00; reply $0), stage21.blind.e7 (spouse $3,000.00, taxpayer $5,000.00; reply $0). These are hand-predicted cases. Completed candidate-unknowns are person.x_prior09 read for every person.",
    "subject_key": "afd80f6c8abe2667c83a427c5aa4a66ad8381e0d1ff430fbdddc705f234581e9"
   },
   {
@@ -789,14 +789,14 @@
    "key": "person.x_limit_binds",
    "record": "d24f2856523c2787016d76c2a89d66a2e0ea64dd7abb1e6286bada24b4b19a1a",
    "status": "DISAGREE",
-   "ruling": "Ruling: model error. Triage .transcription/triage/2025/person.json (log sha matches): 3,438/5,015 agree; 1,508 candidate-unknown, 67 value, 1 project-refuses, 1 project-unknown; completed: 60 candidate-unknown, 3 value. The project line is \"A limited exception over its limit on a person with a code S distribution\" (x_l1_s > 0, then the cap tests). The reply tests the caps alone. Completed value witnesses stage21.blind.e4 (09: $11,500.00 over $8,800.00), stage21.blind.e5 (22) and stage21.mut.e23_over_cap: no code S distribution (x_l1_s $0), project false, reply true. Same as the earlier rulings (Fix round, Refresh round).",
+   "ruling": "Ruling: model error. Triage reviews/raw/transcription/triage/2025/person.json (log sha matches): 3,438/5,015 agree; 1,508 candidate-unknown, 67 value, 1 project-refuses, 1 project-unknown; completed: 60 candidate-unknown, 3 value. The project line is \"A limited exception over its limit on a person with a code S distribution\" (x_l1_s > 0, then the cap tests). The reply tests the caps alone. Completed value witnesses stage21.blind.e4 (09: $11,500.00 over $8,800.00), stage21.blind.e5 (22) and stage21.mut.e23_over_cap: no code S distribution (x_l1_s $0), project false, reply true. Same as the earlier rulings (Fix round, Refresh round).",
    "subject_key": "c91fef5ce3fbd5994fba28dab979c1cae85f82143810da07d09bc5ba6af31d4a"
   },
   {
    "key": "person.x_other",
    "record": "72b452b6b597b5b03225a4c0ceef2b1ab4d5086cd3d5db7e9d2385bb946a51d6",
    "status": "DISAGREE",
-   "ruling": "Ruling: representation; f5329 p. 3, Part IX, \"Complete this part if you did not receive the minimum required distribution from your qualified retirement plan.\". The candidate reads x_ira_prior_excess directly where the project asks them only through its gate, so on completed returns every difference is that unasked input and no computed amount differs. Triage executable-triage-v2 (.transcription/triage/2025/person.json): 5234 of 5785 comparisons agree, 5234 of 5785 in scope; completed {\"candidate-unknown\": 319}. Project stands.",
+   "ruling": "Ruling: representation; f5329 p. 3, Part IX, \"Complete this part if you did not receive the minimum required distribution from your qualified retirement plan.\". The candidate reads x_ira_prior_excess directly where the project asks them only through its gate, so on completed returns every difference is that unasked input and no computed amount differs. Triage executable-triage-v2 (reviews/raw/transcription/triage/2025/person.json): 5234 of 5785 comparisons agree, 5234 of 5785 in scope; completed {\"candidate-unknown\": 319}. Project stands.",
    "subject_key": "d1e81e9bf3ff91bb23c2a9b9bd971160029455b207765a0811ac37e57d738e53"
   },
   {
@@ -936,7 +936,7 @@
    "key": "(screen) (person.ira_excess)",
    "record": "d24f2856523c2787016d76c2a89d66a2e0ea64dd7abb1e6286bada24b4b19a1a",
    "status": "DISAGREE",
-   "ruling": "Ruling: model error. Triage .transcription/triage/2025/person.json (log sha matches): 3,854/5,015 agree; 1,143 candidate-unknown, 11 project-unknown, 7 value; completed: 71 candidate-unknown, 7 project-unknown, 4 value. The reply tests total contributions > person.h_ira_limit, which it defines from person.age50_at_year_end. In the project that input is gated (person.age50_at_year_end_if_open_year) and is asked only for a person born in the cut-off year. Everyone else is placed by person.birth_year (person.ira_age50: birth_year < age.cut_50). Value witnesses on completed returns: stage16.ira.i5 and stage16.ira.i7 (birth_year 1970, \"Single, aged 55, covered\", traditional IRA $8,000), audit.ira.covered_age50_single_phaseout and audit.ira.covered_age50_joint_phaseout: project false, reply true, because the reply uses the $7,000 limit. A 55-year-old may contribute $8,000, so there is no excess. Completed candidate-unknowns are the same input read where it is not supplied. The project line is right.",
+   "ruling": "Ruling: model error. Triage reviews/raw/transcription/triage/2025/person.json (log sha matches): 3,854/5,015 agree; 1,143 candidate-unknown, 11 project-unknown, 7 value; completed: 71 candidate-unknown, 7 project-unknown, 4 value. The reply tests total contributions > person.h_ira_limit, which it defines from person.age50_at_year_end. In the project that input is gated (person.age50_at_year_end_if_open_year) and is asked only for a person born in the cut-off year. Everyone else is placed by person.birth_year (person.ira_age50: birth_year < age.cut_50). Value witnesses on completed returns: stage16.ira.i5 and stage16.ira.i7 (birth_year 1970, \"Single, aged 55, covered\", traditional IRA $8,000), audit.ira.covered_age50_single_phaseout and audit.ira.covered_age50_joint_phaseout: project false, reply true, because the reply uses the $7,000 limit. A 55-year-old may contribute $8,000, so there is no excess. Completed candidate-unknowns are the same input read where it is not supplied. The project line is right.",
    "subject_key": "9c62aef30d8f0a474352c439ff48d5f065b73c92cd22965a1e38173d0996539a"
   },
   {

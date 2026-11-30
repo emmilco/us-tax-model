@@ -1,0 +1,9 @@
+```yaml
+verdict: "WIDE"
+findings:
+  - kind: "WIDE"
+    situation: "A filer's loan also financed a common dealer add-on that the help does not list, such as a theft-deterrent (VIN etching) protection product or a tracking device. Reading the help's closed list and its catch-all 'other goods or services', the filer answers Yes, even though the regulations treat such items as customarily financed vehicle-related amounts."
+    source_text: "fr-2026-18219 p. 24, § 1.163-16(d)(2)(i): 'Items or amounts customarily financed in an APV purchase transaction that are directly related to the purchase of the APV include, but are not limited to, ... vehicle protection products (including tire, wheel, paint, and interior protection products) ...'; question help: 'The usual add-ons are ... Answer Yes if the loan also covered ... a trailer or other goods or services'"
+    why: "The regulation's list is open ('include, but are not limited to') and names 'vehicle protection products' as a general category. The help states the add-ons as a closed list ('The usual add-ons are') and sends any other goods or services to Yes, so qualifying amounts can switch the lines to the pro-rata branch and reduce the QPVLI."
+    bound: ""
+```

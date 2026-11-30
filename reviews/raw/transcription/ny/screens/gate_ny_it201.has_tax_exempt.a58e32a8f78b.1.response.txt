@@ -1,0 +1,8 @@
+```yaml
+verdict: "COVERS"
+findings:
+  - kind: "WIDE"
+    situation: "A filer whose only tax-exempt interest comes from New York State or New York local bonds meets the computed condition, but line 20 gives them no amount."
+    irs_text: "ny_it201i p. 7, Line 20: \"Do you have interest income from state and local bonds and obligations from states other than New York State or its local governments? • If No, go to line 21.\""
+    why: "Federal tax-exempt interest also includes New York and U.S. territory obligations, so the condition is broader than line 20. The gated question then sorts these filers out at the cost of one extra question."
+```

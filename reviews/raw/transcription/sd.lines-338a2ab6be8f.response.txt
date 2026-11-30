@@ -1,0 +1,50 @@
+```yaml
+lines:
+  - id: sd.h_zero
+    printed: "(helper)"
+    label: "Zero (a line left blank)"
+    type: NonNegDollars
+    expr: {op: param, ref: sales.zero}
+  - id: sd.h_line18
+    printed: "(helper)"
+    label: "Line 18: if you are required to complete the 28% Rate Gain Worksheet (see instructions), enter the amount, if any, from line 7 of that worksheet"
+    type: NonNegDollars
+    expr:
+      op: choose
+      alternatives:
+        - guard: {op: test, eq: [g28.reached, {const: true}]}
+          then: g28.line7
+        - guard: {op: test, eq: [g28.reached, {const: false}]}
+          then: sd.h_zero
+    note: "Line 18 is not among the lines under review. It is read here as the 28% Rate Gain Worksheet line 7 when that worksheet is required (g28.reached), and as zero (blank) otherwise. Line 20 treats zero and blank alike."
+  - id: sd.h_line19
+    printed: "(helper)"
+    label: "Line 19: if you are required to complete the Unrecaptured Section 1250 Gain Worksheet (see instructions), enter the amount, if any, from line 18 of that worksheet"
+    type: NonNegDollars
+    expr:
+      op: choose
+      alternatives:
+        - guard: {op: test, eq: [u1250.reached, {const: true}]}
+          then: u1250.line18
+        - guard: {op: test, eq: [u1250.reached, {const: false}]}
+          then: sd.h_zero
+    note: "Line 19 is not among the lines under review. It is read here as the Unrecaptured Section 1250 Gain Worksheet line 18 when that worksheet is required (u1250.reached), and as zero (blank) otherwise."
+  - id: sd.filing4952
+    printed: "(helper)"
+    label: "You are filing Form 4952"
+    type: Bool
+    expr: {op: test, eq: [f4952.has_interest, {const: true}]}
+    note: "The Schedule D pages supplied do not say when Form 4952 is filed. I chose to read it as filed whenever the filer has investment interest paid or accrued in 2025 or carried forward (f4952.has_interest). The Form 4952 filing requirement and its exceptions are outside the supplied text, so this reading should be checked against the Form 4952 instructions."
+  - id: sd.line20
+    printed: "20"
+    label: "Are lines 18 and 19 both zero or blank and you are not filing Form 4952? Yes. Complete the Qualified Dividends and Capital Gain Tax Worksheet in the instructions for Form 1040, line 16. Don't complete lines 21 and 22 below. No. Complete the Schedule D Tax Worksheet in the instructions. Don't complete lines 21 and 22 below."
+    type: Bool
+    expr:
+      op: test
+      all:
+        - {op: test, eq: [sd.h_line18, {const: 0}]}
+        - {op: test, eq: [sd.h_line19, {const: 0}]}
+        - {op: test, eq: [sd.filing4952, {const: false}]}
+    shown_when: sd.line17
+    note: "Line 20 is reached only when line 17 is Yes. The instructions skip lines 18 through 20 when line 16 is a loss or zero, and skip lines 18 through 21 when line 17 is No. So the line is shown when sd.line17 is true, and its value is computed either way."
+```

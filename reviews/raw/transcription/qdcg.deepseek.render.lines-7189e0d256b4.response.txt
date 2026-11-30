@@ -1,0 +1,10 @@
+lines:
+  - key: "2"
+    status: MATCH
+    reason: IRS line 2 says to enter Form 1040 line 3a; the helper is the qualified dividends amount from line 3a, and zero when there are no ordinary dividends is consistent because qualified dividends are included in ordinary dividends.
+  - key: "3"
+    status: MATCH
+    reason: The Yes branch tracks Schedule D lines 15 and 16 with zero for a blank or loss, and the No branch gives the capital gain distributions amount (Form 1099-DIV box 2a) that goes on Form 1040 line 7a when Schedule D is not filed.
+  - key: "4"
+    status: MATCH
+    reason: IRS line 4 says “Add lines 2 and 3,” and the restatement does exactly that.

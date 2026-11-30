@@ -1,0 +1,147 @@
+```yaml
+lines:
+  - id: person.h_box3
+    printed: "(helper)"
+    label: "Total of box 3 (social security wages) on this person's Forms W-2"
+    type: NonNegDollars
+    expr: {op: sum_over, collection: w2, field: w2.box3}
+  - id: person.h_box7
+    printed: "(helper)"
+    label: "Total of box 7 (social security tips) on this person's Forms W-2"
+    type: NonNegDollars
+    expr: {op: sum_over, collection: w2, field: w2.box7}
+  - id: person.h_ss_wages
+    printed: "(helper)"
+    label: "Total social security wages and tips (total of boxes 3 and 7 on Form(s) W-2) (Schedule SE line 8a)"
+    type: NonNegDollars
+    expr: {op: sum, of: [person.h_box3, person.h_box7]}
+  - id: person.h_sc_net
+    printed: "(helper)"
+    label: "Net profit or (loss) from Schedule C, line 31 (Schedule SE line 2), all of this person's businesses"
+    type: Dollars
+    expr: {op: sum_over, collection: sc, field: sc.line31}
+  - id: person.h_se4a
+    printed: "(helper)"
+    label: "Schedule SE line 4a for this person (net earnings from self-employment)"
+    type: Dollars
+    expr: {op: copy, from: {def: se, bind: {line2: person.h_sc_net, line8a: person.h_ss_wages}, line: line4a}}
+  - id: person.h_se13
+    printed: "(helper)"
+    label: "Schedule SE line 13, deduction for one-half of self-employment tax (Schedule 1 line 15) for this person"
+    type: NonNegDollars
+    expr: {op: copy, from: {def: se, bind: {line2: person.h_sc_net, line8a: person.h_ss_wages}, line: line13}}
+  - id: person.h_comp
+    printed: "(helper)"
+    label: "SIMPLE compensation: net earnings from self-employment (line 4 of Schedule SE) before subtracting any contributions made to the SIMPLE IRA plan for yourself"
+    type: NonNegDollars
+    expr: {op: subtract_floor0, from: person.h_se4a, take: person.zero}
+    note: "Pub. 560 refers to 'line 4 of Schedule SE'; the 2025 form has 4a, 4b and 4c. Optional methods (4b) are screened out, so line 4a is used, floored at zero."
+  - id: person.h_sep
+    printed: "(helper)"
+    label: "Enter your actual contribution, not to exceed your maximum deductible contribution (Deduction Worksheet for Self-Employed, step 21)"
+    type: NonNegDollars
+    expr: {op: smaller_of, of: [person.sep_contrib, person.sep_s21]}
+    refuses: [person.plan_screen]
+  - id: person.h_simple_base
+    printed: "(helper)"
+    label: "Salary reduction contribution limit for a SIMPLE IRA plan for 2025 ($16,500)"
+    type: NonNegDollars
+    expr: {op: param, ref: ret.simple_limit}
+  - id: person.h_catchup
+    printed: "(helper)"
+    label: "SIMPLE catch-up contribution limit for your age"
+    type: NonNegDollars
+    expr: {op: keyed_lookup, table: simple_catchup, keys: [person.simple_age]}
+  - id: person.h_simple_lim
+    printed: "(helper)"
+    label: "Salary reduction limit plus catch-up limit"
+    type: NonNegDollars
+    expr: {op: sum, of: [person.h_simple_base, person.h_catchup]}
+  - id: person.h_deferral_cap
+    printed: "(helper)"
+    label: "Salary reduction contributions (including catch-up) limited to the limits and to compensation"
+    type: NonNegDollars
+    expr: {op: smaller_of, of: [person.h_simple_lim, person.h_comp]}
+    note: "Pub. 560 limits catch-up contributions to the excess of compensation over non-catch-up deferrals; read as capping total deferrals at compensation."
+  - id: person.h_deferral
+    printed: "(helper)"
+    label: "Allowable salary reduction contributions to your SIMPLE IRA"
+    type: NonNegDollars
+    expr: {op: smaller_of, of: [person.simple_deferral, person.h_deferral_cap]}
+  - id: person.h_match_max
+    printed: "(helper)"
+    label: "3% of compensation"
+    type: NonNegDollars
+    expr: {op: multiply_rate, amount: person.h_comp, rate: {param: ret.match_rate}}
+  - id: person.h_match
+    printed: "(helper)"
+    label: "Employer matching contribution: dollar-for-dollar match of salary reduction contributions up to 3% of compensation"
+    type: NonNegDollars
+    expr: {op: smaller_of, of: [person.h_deferral, person.h_match_max]}
+  - id: person.h_comp_limit
+    printed: "(helper)"
+    label: "Compensation that can be taken into account ($350,000)"
+    type: NonNegDollars
+    expr: {op: param, ref: ret.comp_limit}
+  - id: person.h_comp_capped
+    printed: "(helper)"
+    label: "Compensation limited to $350,000"
+    type: NonNegDollars
+    expr: {op: smaller_of, of: [person.h_comp, person.h_comp_limit]}
+  - id: person.h_nonelective
+    printed: "(helper)"
+    label: "Nonelective contributions of 2% of compensation"
+    type: NonNegDollars
+    expr: {op: multiply_rate, amount: person.h_comp_capped, rate: {param: ret.nonelective_rate}}
+  - id: person.h_employer_max
+    printed: "(helper)"
+    label: "Maximum employer contribution under the plan's formula"
+    type: NonNegDollars
+    expr:
+      op: choose
+      alternatives:
+        - guard: {op: test, eq: [person.simple_kind, {const: "match"}]}
+          then: person.h_match
+        - guard: {op: test, eq: [person.simple_kind, {const: "nonelective"}]}
+          then: person.h_nonelective
+  - id: person.h_employer
+    printed: "(helper)"
+    label: "Employer contributions you made for yourself, not more than the plan formula allows"
+    type: NonNegDollars
+    expr: {op: smaller_of, of: [person.simple_employer, person.h_employer_max]}
+  - id: person.h_simple
+    printed: "(helper)"
+    label: "SIMPLE IRA contributions for yourself (salary reduction plus employer contributions)"
+    type: NonNegDollars
+    expr: {op: sum, of: [person.h_deferral, person.h_employer]}
+    refuses: [person.plan_screen]
+  - id: person.s16
+    printed: "(helper)"
+    label: "Self-employed SEP, SIMPLE, and qualified plans: contributions for yourself deducted on Schedule 1, line 16"
+    type: NonNegDollars
+    expr:
+      op: choose
+      alternatives:
+        - guard: {op: test, eq: [person.plan, {const: "none"}]}
+          then: person.zero
+        - guard: {op: test, eq: [person.plan, {const: "sep"}]}
+          then: person.h_sep
+        - guard: {op: test, eq: [person.plan, {const: "simple"}]}
+          then: person.h_simple
+  - id: person.h_ira_a
+    printed: "(helper)"
+    label: "Net earnings from self-employment minus Schedule 1, line 15"
+    type: Dollars
+    expr: {op: subtract, from: person.h_sc_net, take: person.h_se13}
+  - id: person.h_ira_b
+    printed: "(helper)"
+    label: "Minus Schedule 1, line 16"
+    type: Dollars
+    expr: {op: subtract, from: person.h_ira_a, take: person.s16}
+  - id: person.ira_se
+    printed: "(helper)"
+    label: "Enter the earned income you received as a self-employed individual: net earnings from self-employment, minus any deductions on Schedule 1, lines 15 and 16. If zero or less, enter -0- (IRA Deduction Worksheet line 9, this person's part)"
+    type: NonNegDollars
+    expr: {op: subtract_floor0, from: person.h_ira_b, take: person.zero}
+    note: "Net earnings read as the Schedule C net profit (line 31) of this person's businesses; material-participation of personal services is screened at return level (ira.se_capital)."
+```

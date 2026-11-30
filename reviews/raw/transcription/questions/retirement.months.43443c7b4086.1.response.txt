@@ -1,0 +1,12 @@
+verdict: "TYPE"
+findings:
+  - kind: "TYPE"
+    situation: "A filer types a count above 12 (for example a typo, or counting each payment rather than each month), and the tool accepts it even though line 5 only allows the months a single year's payments can cover."
+    source_text: "i1040gi p. 29, Simplified Method Worksheet, line 5: 'Multiply line 4 by the number of months for which this year's payments were made.'"
+    why: "This year's payments can only cover up to 12 months, but the accepted answer is 'a whole number, zero or more, with no upper bound'. A larger number would make line 5 too big and line 9 (Form 1040 line 5b) too small."
+    bound: "whole number from 0 to 12"
+  - kind: "UNCLEAR"
+    situation: "A pension pays monthly in arrears, so the payment received in January 2025 covers December 2024 and the December 2025 payment arrives in January 2026."
+    source_text: "i1040gi p. 29, line 5: 'the number of months for which this year's payments were made'; line 1: 'total pension or annuity payments from Form 1099-R, box 1'"
+    why: "The question 'Number of months in 2025 for which payments were made' can be read as calendar months of 2025 (leaving out the December 2024 month paid in 2025, or counting December 2025 even though it was paid in 2026). It can also be read as the months covered by payments received in 2025, which is what line 5 needs to match line 1. The two readings can give different counts."
+    bound: ""

@@ -1,0 +1,9 @@
+```yaml
+verdict: "NARROW"
+findings:
+  - kind: "NARROW"
+    situation: "A filer's Form 1095-A shows the same column B amount for all 12 months, so the gate routes them to this single-amount question, but they moved or their coverage family changed mid-year without telling the Marketplace, so the correct SLCSP differs by month."
+    source_text: "i8962 p. 14: \"you must determine the correct applicable SLCSP premium for every month. If the correct applicable SLCSP premium is not the same for every month of 2025, check “No” and continue to lines 12 through 23.\"; p. 15 Example 3: \"Mike and Susan enter $850 in Form 8962, lines 12 through 18, column (b); and $400 in lines 19 through 23, column (b).\""
+    why: "The gate tests only whether the printed Form 1095-A columns are uniform, not whether the corrected SLCSP is uniform. The question asks for one correct amount that is \"the same in every month\", so a truthful filer cannot give the different monthly amounts lines 12(b)–23(b) need (for example $850 for Jan–Jul and $400 for Aug–Dec), and the 12× total sent to line 11 would be wrong."
+    bound: ""
+```

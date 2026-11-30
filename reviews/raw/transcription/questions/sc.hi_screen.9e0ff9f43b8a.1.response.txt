@@ -1,0 +1,9 @@
+```yaml
+verdict: "UNCLEAR"
+findings:
+  - kind: "UNCLEAR"
+    situation: "On a joint return where this business and its health plan belong to the spouse, a filer cannot tell whether 'you' in 'you file Form 2555', 'you were a more-than-2% shareholder of an S corporation', 'you used an optional method' and 'you are a retired public safety officer' means the business owner or the person answering, because only the last item adds '(yours or your spouse's)'."
+    source_text: "i1040gi p. 95: 'Use Form 7206 instead of the Self-Employed Health Insurance Deduction Worksheet ... if any of the following applies ... • You file Form 2555.'; i7206 p. 1: 'You received wages in 2025 from an S corporation in which you were a more-than-2% shareholder.'"
+    why: "The conditions apply to the person whose business carries the insurance plan. A filer who reads 'you' as themselves rather than the spouse who owns the business could answer no when the spouse files Form 2555 or is the S corporation shareholder, or yes when only the non-owner meets a condition. The two readings give different gate results."
+    bound: ""
+```

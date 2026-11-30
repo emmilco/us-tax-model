@@ -138,15 +138,15 @@ open DeepSeek line reads either, so those lines are ruled by reading). Full ruli
 | deepseek | sd.to1040 | representation | not executable | f1040sd p. 2, line 16 | Its value equals the project's on every input. |
 | deepseek | 1a–10, columns (d)(e)(g)(h) (32 lines) | scope | not executable | f1040sd p. 1, lines 1a–10 | It adds the printed digital boxes, which the project refuses through `sales.digital`; the result is the same within scope (T-003). |
 
-Findings: sd.line18 and sd.line19 (worksheet results kept when line 17 is No), in the Claude log; see `.transcription/proposed/sd.findings.md`. No tax amount differs.
+Findings: sd.line18 and sd.line19 (worksheet results kept when line 17 is No), in the Claude log; see `reviews/raw/transcription/proposed/sd.findings.md`. No tax amount differs.
 
 ## Landing round (2026-11-14)
 
-Line-scoped pass da3c033dcfd8 (receipt `.transcription/sd.lines-33cef6d8af35`, 41 lines, 6 agree, 35 open) after the
+Line-scoped pass da3c033dcfd8 (receipt `reviews/raw/transcription/sd.lines-33cef6d8af35`, 41 lines, 6 agree, 35 open) after the
 interview redraft: `sd.other_forms` is now derived from plain-language source-form questions (`sd.sold_other`,
 `sd.business_property`, `sd.installment`, `sd.like_kind`, `sd.sec1256`, `sd.condemned`, `sd.small_business_stock`,
 `sd.trader_election`, `sd.f2439`, `sd.casualty`), and the line filters read `sales.route_if_chosen` (asked only after
-`sd.route_each`). Triage `.transcription/triage/2025/sd.json`, pass da3c033dcfd8 (executable-triage-v2;
+`sd.route_each`). Triage `reviews/raw/transcription/triage/2025/sd.json`, pass da3c033dcfd8 (executable-triage-v2;
 1,986 fixtures, 500 generated returns seed 20261026, 40 partial bases, 392 partial records; 2,878 comparisons per line).
 Full ruling text is in the log and its sidecar. Lane land3-adj2.
 
@@ -180,7 +180,7 @@ rulings in `/tmp/land3-adj9/sd.json`, applied with rule.py.
 
 ## Goal-1 round (2026-11-15)
 
-Lane b1-adj-a (claude-opus-5-5, judgment, tax year 2025, jurisdiction us), in the B1 integration worktree. Open lines of the Claude transcription log (line-scoped pass 847822bf2d2b, after F6 added `sd.qof` to `sd.other_forms`; triage `.transcription/triage/2025/sd.json`, 2,028 fixtures, 500 generated returns seed 20261026, 431 partial records) and render log (pass 2465ffb3826a). Full ruling text is in the logs and sidecars; rulings files `/tmp/b1-adj-a/<form>.json` (transcription) and `/tmp/b1-adj-a/render/<form>.json` (render), applied with rule.py. The deepseek family is dormant and not ruled.
+Lane b1-adj-a (claude-opus-5-5, judgment, tax year 2025, jurisdiction us), in the B1 integration worktree. Open lines of the Claude transcription log (line-scoped pass 847822bf2d2b, after F6 added `sd.qof` to `sd.other_forms`; triage `reviews/raw/transcription/triage/2025/sd.json`, 2,028 fixtures, 500 generated returns seed 20261026, 431 partial records) and render log (pass 2465ffb3826a). Full ruling text is in the logs and sidecars; rulings files `/tmp/b1-adj-a/<form>.json` (transcription) and `/tmp/b1-adj-a/render/<form>.json` (render), applied with rule.py. The deepseek family is dormant and not ruled.
 
 | family | kind | line | class | evidence | deciding source | reason |
 | --- | --- | --- | --- | --- | --- | --- |

@@ -1,0 +1,25 @@
+```yaml
+claims:
+  - item: "eic.check_27c"
+    sentences:
+      - quote: "Check the box on line 27c if you do not want to claim the earned income credit or if you have been instructed to check the box in the instructions for line 27a."
+        page: "i1040gi p. 43"
+    why_uncovered: "The helper states outright that the filer's own choice not to claim the EIC is not asked. The tool sets line 27c only when a STOP instruction applies. No question lets a filer decline the credit, and no refusal covers that choice. So line 27a is always filled for an eligible filer, and the line 27c box is never checked by election."
+    effect: "amount"
+  - item: "eic.step1_ssn"
+    sentences:
+      - quote: "However, if “Valid for Work Only With DHS Authorization” is printed on your social security card, your SSN is valid for EIC purposes only as long as the DHS authorization is still valid."
+        page: "i1040gi p. 45"
+      - quote: "However, if you or your spouse were issued an SSN that wasn't valid for the EIC, but by the due date of your 2025 return (including extensions) you or your spouse became eligible for a social security card without “Not valid for employment” printed on it, you may claim the EIC on an original or amended 2025 return even if the social security card wasn't updated by the due date of your 2025 return (including extensions)."
+        page: "p596 p. 5"
+      - quote: "If an SSN for you or your spouse is missing from your return because either you or your spouse didn't have a valid SSN on or before the due date of your 2025 return (including extensions) and you later get a valid SSN, you can't file an amended return to claim the EIC."
+        page: "p596 p. 5"
+    why_uncovered: "The Step 1, question 2 helper has no question text. It cites only the general 'Not Valid for Employment' definition. Nothing asks whether a card's DHS work authorization was still valid. Nothing asks whether a 'Not valid for employment' holder became eligible for an unrestricted card by the due date. Nothing refuses amended-return claims after an SSN is obtained late."
+    effect: "eligibility"
+  - item: "eic.wsb_se"
+    sentences:
+      - quote: "Don’t include on these lines any statutory employee income, any net profit from services performed as a notary public, any amount exempt from self-employment tax as the result of the filing and approval of Form 4029 or Form 4361, or any other amounts exempt from self-employment tax."
+        page: "i1040gi p. 47"
+    why_uncovered: "The Worksheet B lines 1e and 2c helper takes Schedule SE and Schedule C amounts directly. Schedule C is in scope through eic.sc_count. Nothing removes a notary public's net profit, Form 4029 or 4361 exempt amounts, or other SE-exempt amounts from Schedule C line 31 or the Schedule SE figures. No question or refusal addresses these amounts. Statutory employee income alone is refused."
+    effect: "amount"
+```

@@ -4,7 +4,7 @@ Method: `README.md` in this directory. Full ruling text is in each log and its s
 
 ## Landing round (2026-11-14)
 
-Interview redraft (landing worktree), Claude line-scoped pass 30019246ca23. Triage `.transcription/triage/2025/sli.json` (executable-triage-v2, regenerated 2026-11-14 on the fresh build; not rerun). Rulings applied with `rule.py`; full text in the log and sidecar.
+Interview redraft (landing worktree), Claude line-scoped pass 30019246ca23. Triage `reviews/raw/transcription/triage/2025/sli.json` (executable-triage-v2, regenerated 2026-11-14 on the fresh build; not rerun). Rulings applied with `rule.py`; full text in the log and sidecar.
 
 | family | kind | line | class | evidence | deciding source | reason |
 | --- | --- | --- | --- | --- | --- | --- |

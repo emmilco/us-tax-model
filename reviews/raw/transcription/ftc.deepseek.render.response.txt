@@ -1,0 +1,76 @@
+lines:
+  - key: "taxes"
+    status: MATCH
+    reason: "Restatement limits the input to total creditable foreign taxes after required reductions and excludes noncreditable taxes such as holding-period and related-payment taxes, consistent with the IRS text."
+  - key: "asked"
+    status: MATCH
+    reason: "The helper is a screening gate for when foreign tax may be entered; its broad indicators do not conflict with the IRS text."
+  - key: "taxes_if_asked"
+    status: MATCH
+    reason: "Uses the creditable foreign tax helper when the foreign-tax screen is true and zero otherwise, consistent with no foreign tax credit without foreign tax."
+  - key: "carryover"
+    status: MATCH
+    reason: "Asks whether unused foreign taxes are carried to 2025, matching the Form 1116 line 10 carryover concept."
+  - key: "carryover_ask"
+    status: MATCH
+    reason: "The gate asks the carryover question only when foreign-tax or prior-return indicators are present; no contrary IRS text is given."
+  - key: "carryover_if_asked"
+    status: MATCH
+    reason: "Returns the carryover answer only when asked and false otherwise, consistent with not assuming a carryover when the question is not asked."
+  - key: "all_passive"
+    status: MATCH
+    reason: "Tracks the IRS election condition that all foreign-source gross income be passive category income, including high-taxed income and certain export financing interest."
+  - key: "statements"
+    status: MATCH
+    reason: "Tracks the IRS election condition that all income and any foreign taxes be reported on qualified payee statements."
+  - key: "eligible"
+    status: MATCH
+    reason: "Tracks the IRS requirement to exclude noncreditable taxes and make required reductions before counting creditable foreign taxes."
+  - key: "elect"
+    status: MATCH
+    reason: "The helper encodes the no-carryover condition for the election; the other election conditions are checked by the program's later gates."
+  - key: "yes"
+    status: MATCH
+    reason: "Constant true used in the no-carryover branch; no IRS line conflicts with this helper value."
+  - key: "limit"
+    status: MATCH
+    reason: "Matches the IRS $300 limit, with $600 only for married filing jointly."
+  - key: "zero"
+    status: MATCH
+    reason: "Zero constant used where no foreign tax or credit applies, consistent with no credit without foreign tax."
+  - key: "has_tax"
+    status: MATCH
+    reason: "Positive creditable foreign taxes condition matches the need for foreign tax before a foreign tax credit can be claimed."
+  - key: "no"
+    status: MATCH
+    reason: "False constant used in carryover/no-tax branches; no IRS line conflicts with this helper value."
+  - key: "all_passive_if_tax"
+    status: MATCH
+    reason: "Asks the passive-income condition only when there is foreign tax and sets it false otherwise, consistent with no election or Form 1116 without foreign tax."
+  - key: "statements_if_tax"
+    status: MATCH
+    reason: "Asks the qualified-payee-statement condition only when there is foreign tax and sets it false otherwise."
+  - key: "eligible_if_tax"
+    status: MATCH
+    reason: "Asks the creditable-tax/reduction condition only when there is foreign tax and sets it false otherwise."
+  - key: "elect_if_tax"
+    status: MATCH
+    reason: "Asks the election/no-carryover condition only when there is foreign tax and sets it false otherwise."
+  - key: "needs1116"
+    status: MISMATCH
+    reason: "IRS allows the election with Form 2555 excluded income after required line 12 reductions ('You are still required to reduce the taxes available for credit by any amount you would have entered on line 12'); it does not make filing Form 2555 a condition requiring Form 1116."
+  - key: "carryover_no_tax"
+    status: MATCH
+    reason: "Identifies a carryover with no current foreign tax, which the program refuses to compute without Form 1116; the refusal names Form 1116."
+  - key: "regular_tax"
+    status: MISMATCH
+    reason: "IRS says to use Form 1040 line 16 plus Schedule 2 line 1z 'less any tax included on line 16 from Form 4972'; the restatement omits the Form 4972 subtraction."
+  - key: "limited"
+    status: MATCH
+    reason: "Computes the smaller of creditable foreign tax and regular tax, matching the election's smaller-of rule."
+  - key: "credit_tax"
+    status: MATCH
+    reason: "Chooses the election credit when no Form 1116 condition fails, otherwise Form 1116 line 35, matching the IRS structure."
+  - key: "credit"
+    status: MATCH
+    reason: "Returns the election credit when available, Form 1116 line 35 otherwise, zero without foreign tax, and refuses only for carryover-with-no-current-tax by naming Form 1116."

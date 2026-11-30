@@ -1,0 +1,6 @@
+```yaml
+lines:
+  - key: "11"
+    status: MATCH
+    reason: "The IRS text says: 'If line 10 is zero or more, enter the amount from line 9. If line 10 is a negative amount, add lines 9 and 10 and enter the result (but not less than zero).' The restatement does this. Positive 2024 taxable income gives line 9. Otherwise it subtracts the negative amount (2024 Form 1040 line 14 less line 11, zero when it is not more), so taxable income of exactly zero also yields line 9. The Form 172 NOL adjustment in footnote 4 and the 1040-NR cases are excluded by named refusals."
+```

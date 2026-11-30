@@ -1,0 +1,16 @@
+```yaml
+verdict: "WIDE"
+findings:
+  - kind: "WIDE"
+    situation: "A filer whose only government-plan income is periodic distributions from a New York State or local government IRC § 457 deferred compensation plan would read it as a distribution from a government plan and answer YES. Line 26 is correctly $0 for these payments."
+    irs_text: "ny_it201i p. 9, Line 26: \"You may not subtract the following: ... Periodic distributions from government (IRC § 457) deferred compensation plans.\""
+    why: "The question asks about any \"pension or other distribution ... from a New York State or local government pension plan\" and does not exclude 457 plans. So it refuses a case where the tool's line 26 value of $0 is correct."
+  - kind: "WIDE"
+    situation: "A filer receiving a TIAA annuity attributable to employment at a private university, or a payment from a supplemental annuity plan funded by salary reduction, could answer YES. The question names TIAA as an example and counts any distribution from the plan, but line 26 is $0 for these amounts."
+    irs_text: "ny_it201i p. 9, Line 26: \"You may not subtract ... Pension payments or return of contributions that were attributable to your employment by an employer other than a New York public employer, such as a private university, and any portion attributable to contributions you made to a supplemental annuity plan which was funded through a salary reduction program.\""
+    why: "The question's example \"(for example an annuity paid by TIAA)\" and its plan-based wording make non-qualifying TIAA or supplemental annuity recipients answer YES, even though the tool's $0 is correct for them."
+  - kind: "UNCLEAR"
+    situation: "A filer receiving a pension as an employee of a U.S. possession, a political subdivision of a territory or possession, a federal agency or instrumentality, or a public authority other than the three named may not know whether that counts."
+    irs_text: "ny_it201i p. 9, Line 26: \"Certain public authorities, including: ...\" and \"The United States, its territories, possessions (or political subdivisions thereof), or any agency or instrumentality of the United States (including the military)\""
+    why: "The question lists only \"a U.S. territory or the District of Columbia\" and three named authorities. A filer whose employer is a possession, a subdivision, an instrumentality or another public authority could reasonably read the list as closed and answer NO."
+```

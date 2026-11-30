@@ -1,0 +1,6 @@
+verdict: "NARROW"
+findings:
+  - kind: "NARROW"
+    situation: "A filer carries an ordinary post-2017 NOL into 2025, with no excess business loss component, but the 2025 NOL deduction is limited to 80% of taxable income computed without the NOL, QBI, or section 250 deductions."
+    irs_text: "i172 p. 1: 'your NOL deduction ... cannot exceed ... 80% of the excess ... of taxable income ... over the NOLs carried'; i172 p. 4: 'when carryforwards can be used, they can only offset 80% of taxable income in future years.'"
+    why: "The question asks only whether the carried NOL came from an excess business loss, so a filer with no such component can truthfully answer NO; the tool then computes line 8a as the full carried NOL instead of applying the 80% limitation."

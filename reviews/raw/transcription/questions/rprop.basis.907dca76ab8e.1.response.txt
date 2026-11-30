@@ -1,0 +1,19 @@
+```yaml
+verdict: "NARROW"
+findings:
+  - kind: "NARROW"
+    situation: "A filer who inherited, was given, or got the rental building in a like-kind exchange has no purchase cost, or a cost that differs from the basis the lines need, so a truthful answer to 'its cost' gives the wrong amount, possibly zero."
+    source_text: "i4562 p. 11, Column (c): \"multiply the cost or other basis of the property\"; i4562 p. 9: \"you must depreciate the carryover basis of property you acquire in a like-kind exchange\""
+    why: "Column (c) starts from cost OR other basis. The question and help speak only of cost and closing costs and never mention inherited (date-of-death value), gift, or exchange carryover basis, so these filers understate or misstate the basis."
+    bound: ""
+  - kind: "WIDE"
+    situation: "A filer who rents out one unit of a two-unit building they live in, or one room of their home, enters the full cost of the building because they own all of it."
+    source_text: "i4562 p. 11, Column (c): \"multiply the cost or other basis of the property by the percentage of business/investment use\"; i1040se p. 6: \"If you rent out only part of your home ... deduct the part of your expenses that applies to the rented part.\""
+    why: "The question asks for 'your share of its cost', which reads as ownership share. It never asks the filer to limit the amount to the rented or business-use percentage, so the personal-use part gets depreciated."
+    bound: ""
+  - kind: "WIDE"
+    situation: "A filer who elected the up-to-$15,000 deduction for removing barriers to the disabled and elderly, or took the disabled access credit, a 179D deduction, or a special depreciation allowance on an improvement, enters cost without subtracting it."
+    source_text: "i4562 p. 11, Column (c): \"subtract any credits and deductions allocable to the property ... Deduction for removal of barriers to the disabled and the elderly. • Disabled access credit ... • Any special depreciation allowance\"; i1040se p. 6: \"elect to deduct up to $15,000 of qualified costs ... to remove architectural or transportation barriers\""
+    why: "The question lists only casualty insurance or deductions, easement payments, and energy credits or subsidies as reductions. Other allocable credits and deductions stay in the basis, so the same cost is recovered twice."
+    bound: ""
+```

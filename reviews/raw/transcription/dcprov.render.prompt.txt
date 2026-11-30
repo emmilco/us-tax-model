@@ -1,0 +1,153 @@
+You are checking whether a program's plain-English restatement of each printed line of an IRS form
+or worksheet says what the IRS text says. Work ONLY from the IRS text provided below. Do not rely on
+memory of the tax law or of any software; if the text does not say it, it is not evidence.
+
+# The form
+
+Form id: dcprov
+Title: Form 2441, Part I — persons or organizations who provided the care, one entry per care provider
+Tax year: 2025
+
+# Restated lines
+
+Each line as the program restates it, with its value type and any refusal rule (a case the program
+declines to compute, naming the form the filer must use instead). Amounts are dollars; a "line N" is
+a line of this form unless another form's id precedes it. A value in quotes after the word helper is
+one of the program's intermediate values; helpers are not printed on the IRS form. Where a line to
+judge is itself a helper (keyed h1, h2, ...), its label states what the program means it to be and
+the restatement is how it is computed; judge both against the text. Other helpers are defined in
+the glossary. "Input" means the filer supplies the amount from the named record.
+
+- printed "1(c)" (Enum(dc_tin_kind)): Input — What do you enter in column (c), the provider's identifying number? tin (you have the provider's SSN, ITIN or EIN and enter it), tax_exempt (a tax-exempt organization: enter "Tax-Exempt"), lafcp (you live abroad and the foreign provider has no U.S. taxpayer identification number and is not required to get one: enter "LAFCP"), see_statement (the provider did not give you the information: enter "See Attached Statement" and attach a statement saying so), or employer (your employer furnished the care under its dependent care plan: enter "See W-2" in column (b), leave column (c) blank and enter -0- in column (e))
+- printed "1(d)" (Bool): Input — Was this care provider your household employee in 2025? (Someone you pay to care for your dependent or spouse in your home, controlling not only what work is done but how it is done, is probably a household employee; nannies generally are, daycare centers are not.)
+- printed "1(e)" (NonNegDollars): Input — The total amount you actually paid this provider in 2025, including amounts your employer paid to the provider on your behalf, whenever the care was provided and without reducing it by any reimbursement; zero if your employer furnished the care
+
+# Glossary of helper values and gates
+
+A gate named in a refusal ("when X is true") is listed by its id with its label and restatement.
+
+(none)
+
+# What to decide
+
+For each printed line, compare the restatement with what the IRS text says for that line: the line's
+own words on the form or worksheet, and any instruction text for it in the pages given. Decide:
+
+- MATCH: the restatement computes what the IRS line says, allowing for wording. A refusal or a
+  helper may narrow a line to the cases the program supports; that is still a MATCH when the
+  restatement is right within those cases and the refusal names what is excluded.
+- MISMATCH: the restatement computes something different from the IRS line: a different operand,
+  direction, rate, threshold, condition, rounding or omission that would change the value. Quote
+  the IRS words that differ.
+- UNCLEAR: the restatement cannot be judged from the IRS text given. Say what is missing.
+
+Judge every line listed above, in order, exactly once, keyed exactly as shown in quotes after
+"printed" (a printed number, or a marker qualified by a line id when rows share it) or by its helper name.
+
+# Output
+
+Return ONLY a YAML document of the form
+
+lines:
+  - key: "<printed number or helper name>"
+    status: MATCH | MISMATCH | UNCLEAR
+    reason: "<one or two sentences; for MISMATCH quote the IRS text that differs>"
+
+No prose before or after the YAML.
+
+# IRS text (archived snapshots; page markers show document, revision and page)
+
+===== i2441 (2025) page 2 of 7, in reading order =====
+work can be for others or in your own business and it can be either in or out of your home. Child support payments aren't qualified expenses. Also, expenses reimbursed by a state social service agency aren't qualified expenses.
+Generally, if you worked or actively looked for work during only part of the period in which you incurred the expenses, you must figure your expenses for each day. However, there are special rules for temporary absences or part-time work. Also, if part of an expense is work related (for either household services or the care of a qualifying person) and part is for other purposes, you have to divide the expense. However, you don't have to divide the expense if only a small part is for other purposes. See Pub. 503 for more details.
+Household services. These are services needed to care for the qualifying person as well as to run the home while you worked or looked for work. They include, for example, the services of a cook, maid, babysitter, housekeeper, or cleaning person if the services were partly for the care of the qualifying person. However, they don't include the services of a chauffeur, bartender, or gardener. You can also include your share of the employment taxes paid on wages for qualifying child and dependent care services.
+Care of the qualifying person. Expenses are for the care of a qualifying person while you worked or looked for work only if their main purpose is for the person's well-being and protection. It doesn't include the cost of food, lodging, education, clothing, or entertainment. You can include the cost of care provided outside your home for your dependent under age 13, or any other qualifying person who regularly spends at least 8 hours a day in your home. If the care was provided by a dependent care center, the center must meet all applicable state and local regulations. A dependent care center is a place that provides care for more than six persons (other than persons who live there) and receives a fee, payment, or grant for providing services for any of those persons, even if the center isn't run for profit. You can include amounts paid for items other than the care of your child (such as food and schooling) only if the items are incidental to the care of the child and can't be separated from the total cost. But don't include the cost of schooling for a child in kindergarten or above. You can include the cost of a day camp, even if it specializes in a particular activity, such as computers or soccer. But don't include any expenses for sending your child to an overnight camp, a summer school, or a tutoring program. See Pub. 503 for more details.
+Medical expenses. Some disabled spouse and dependent care expenses can qualify as medical expenses if you itemize deductions on Schedule A (Form 1040). However, you can't claim the same expense as both a dependent care expense and a medical expense. See Pub. 502, Medical and Dental Expenses, and Pub. 503 for details.
+Who Can Take the Credit or Exclude Dependent Care Benefits?
+You can take the credit or the exclusion if all five of the following apply. 1. Your filing status may be single, head of household, qualifying surviving spouse, or married filing jointly. If your filing status is married filing separately, see Married Persons Filing Separately, later. 2. The care was provided so you (or your spouse if filing jointly) could work or look for work. However, if you didn't find a job and have no earned income for the year, you can't take the credit or the exclusion. But if you or your spouse was a full-time student or disabled, see the instructions for lines 4 and 5, later.
+3. The care must be for one or more qualifying persons. See Qualifying Person(s), earlier. 4. The person who provided the care wasn't your spouse, the parent of your qualifying child, or a person whom you can claim as a dependent. If your child (including stepchild or foster child) provided the care, they must have been age 19 or older by the end of 2025 and they can't be your dependent. 5. You report the required information about the care provider on line 1 and, if taking the credit, the information about the qualifying person on line 2.
+Married Persons Filing Separately
+Generally, married persons must file a joint return to claim the credit. If your filing status is married filing separately and all of the following apply, you are considered unmarried for purposes of claiming the credit on Form 2441. • You lived apart from your spouse during the last 6 months of 2025. • Your home was the qualifying person's main home for more than half of 2025. • You paid more than half of the cost of keeping up that home for 2025.
+If you meet all of the requirements to be treated as unmarried and meet items 2 through 5 listed earlier, you can generally take the credit or the exclusion. If you don't meet all of the requirements to be treated as unmarried, you can’t generally take the credit. However, you can generally take the exclusion if you meet items 2 through 5.
+See Pub. 503 for examples of when married persons filing separately may claim the credit.
+Line Instructions
+Line A
+If your filing status is married filing separately and you meet the requirements to claim the credit for child and dependent care expenses, you must check the box on line A. By checking the box, you are confirming that you meet the requirements listed earlier under Married Persons Filing Separately.
+Line B
+If you or your spouse was a student or was disabled during the year and you're entering deemed income of $250 or $500 a month on Form 2441, line 4, 5, 18, or 19, based on the income rules listed later in the instructions under If You or Your Spouse Was a Student or Disabled, check the box on line B.
+Part I. Persons or Organizations Who Provided the Care
+Line 1
+Complete columns (a) through (e) for each person or organization that provided the care. You can use Form W-10, Dependent Care Provider's Identification and Certification, or any other source listed in its instructions to get the information from the care provider. If you don't give correct or complete information, your credit (and exclusion, if applicable) may be disallowed unless you can show you used due diligence in trying to get the required information.
+If you have more than three care providers, check the box above line 1 and attach a statement to your return with the required information. Be sure to put your name and social security number (SSN) on the statement. In this situation, all the lines on line 1 of Form 2441 must be completed with information for the three highest paid providers. The attached statement must provide the same information for the additional providers
+2
+Instructions for Form 2441 (2025)
+
+
+===== i2441 (2025) page 3 of 7, in reading order =====
+not listed on the form. The attached statement may optionally include the full list of providers including the ones already listed on the form, but you should indicate which providers listed on the statement are also listed on the form.
+If you had neither a qualifying person nor any care providers for 2025, and you are filing Form 2441 only to report taxable income in Part III, enter “none” on line 1, column (a).
+Due Diligence
+You can show a serious and earnest effort (due diligence) by getting and keeping the provider’s completed Form W-10 or one of the other sources of information listed in the instructions for Form W-10. If the provider doesn't give you the information, complete the entries you can on line 1. For example, enter the provider's name and address. Enter “See Attached Statement” in the columns for which you don't have the information. Then, attach a statement to your return explaining that the provider didn't give you the information you requested.
+Don't list an ineligible related individual as a care provider on line 1. No credit is allowed for any amount paid to your spouse, the parent of your qualifying child, or a person whom you can claim as a dependent. If your child (including stepchild or foster child) provided the care, they must have been age 19 or older by the end of the year and they can't be your dependent.
+!
+CAUTION
+Columns (a) and (b)
+Enter the care provider's name and address. If you were covered by your employer's dependent care plan and your employer furnished the care (either at your workplace or by hiring a care provider), enter your employer's name in column (a). Then, enter “See W-2” in column (b), leave column (c) blank, check the “No” box in column (d), and enter -0- in column (e). But if your employer paid a third party (not hired by your employer) on your behalf to provide the care, you must provide information on the third party in columns (a) through (e).
+Column (c)
+If the care provider is an individual, enter their SSN or individual taxpayer identification number (ITIN). Otherwise, enter the provider's employer identification number (EIN). If the provider is a tax-exempt organization, enter “Tax-Exempt” in column (c).
+U.S. citizens and resident aliens living abroad. If you are living abroad, your care provider may not have, and may not be required to get, a U.S. taxpayer identification number (for example, an SSN or EIN). If so, enter “LAFCP” (Living Abroad Foreign Care Provider) in the space for the care provider's taxpayer identification number.
+Column (d)
+You must check either the "Yes" or "No" box in column (d) to indicate whether or not the care provider listed in column (a) was your household employee during the year. If you pay someone to come to your home and care for your dependent or spouse and you can control not only what work is done but how it is done, that person is probably a household employee and you may need to file Schedule H (Form 1040), Household Employment Taxes, with your tax return and pay household employment taxes. For example, nannies are generally household employees, while daycare centers are not. For more information on a household employer's tax responsibilities, see Schedule H (Form 1040) and its instructions, and Pub. 926, Household Employer’s Tax Guide.
+Column (e)
+Enter the total amount you actually paid in 2025 to the care provider. Also, include amounts your employer paid to a third party on your behalf. It doesn't matter when the expenses were incurred. Don't reduce this amount by any reimbursement you received.
+Part II. Credit for Child and Dependent Care Expenses
+Line 2
+Complete columns (a) through (d) for each qualifying person. If you have more than three qualifying persons, check the box on line 2 and attach a statement to your return with the required information. Be sure to put your name and SSN on the statement. In this situation, all the lines on line 2 of Form 2441 must be completed with information for the three people with the highest qualifying expenses. The attached statement must provide the same information for the additional qualifying people not listed on the form. The attached statement may optionally include the full list of qualifying people including the ones already listed on the form, but you should indicate which qualifying people listed on the statement are also listed on the form.
+Don't list a person on line 2 unless they are listed as an eligible person under Qualifying Person(s), earlier.
+!
+CAUTION
+Column (b)
+You must enter the qualifying person's SSN. Be sure the name and SSN entered agree with the person's social security card. Otherwise, at the time we process your return, we may reduce or disallow your credit. If the child was born and died in 2025 and didn't have an SSN, enter “Died” in column (b) and attach a copy of the child's birth certificate, death certificate, or hospital medical records.
+To find out how to get an SSN, see Social Security Number (SSN) in the Instructions for Form 1040. If the name or SSN on the person's social security card isn't correct, call the Social Security Administration at 800-772-1213.
+If the qualifying person has an ITIN or adoption taxpayer identification number (ATIN), see Taxpayer identification number in Pub. 503.
+Column (c)
+Check the box in column (c) if the qualifying person listed in column (a) was over age 12 at the time the care was provided and was disabled. A person was disabled if they were physically or mentally incapable of caring for themselves. A person over age 12 at the time the care was provided must be physically or mentally incapable of caring for themselves to be listed on line 2. Don’t enter your spouse on line 2 unless they were physically or mentally incapable of caring for themselves. See Qualifying Person(s), earlier.
+Column (d)
+Enter the qualified expenses you incurred and paid in 2025 for the person listed in column (a). If you completed Part III, don't include in column (d) any benefits shown on line 28. Don't include in column (d) the following qualified expenses. • Expenses you incurred in 2024 but didn't pay until 2025. Instead, see the instructions for line 9b, later.
+3
+Instructions for Form 2441 (2025)
+
+
+===== p503 (For use in preparing 2025 returns) page 8 of 20, in reading order =====
+Expenses partly work related. If part of an expense is work related (for either household services or the care of a qualifying person) and part is for other purposes, you have to divide the expense. To figure your credit, count only the part that is work related. However, you don't have to divide the expense if only a small part is for other purposes.
+Example. You pay a housekeeper to care for your 9-year-old and 14-year-old children so you can work. The housekeeper spends most of the time doing normal household work and spends 30 minutes a day driving you to and from work. You don't have to divide the expenses. You can treat the entire expense of the housekeeper as work related because the time spent driving is minimal. Nor do you have to divide the expenses between the two children, even though the expenses are partly for the 14-year-old child who isn't a qualifying person, because the expense is also partly for the care of your 9-year-old child, who is a qualifying person. However, the dollar limit (discussed later) is based on one qualifying person, not two.
+Meals and lodging provided for housekeeper. If you have expenses for meals that your housekeeper eats in your home because of their employment, count these as work-related expenses. If you have extra expenses for providing lodging in your home to the housekeeper, count these as work-related expenses also.
+Example. To provide lodging to the housekeeper, you move to an apartment with an extra bedroom. You can count the extra rent and utility expenses for the housekeeper's bedroom as work related. However, if your housekeeper moves into an existing bedroom in your home, you can count only the extra utility expenses as work related.
+Taxes paid on wages. The taxes you pay on wages for qualifying child and dependent care services are work-related expenses. For more information on a household employer's tax responsibilities, see Do You Have Household Employees, later.
+Payments to Relatives or Dependents
+You can count work-related payments you make to relatives who aren't your dependents, even if they live in your home. However, don't count any amounts you pay to:
+1. A person for whom you (or your spouse if filing jointly) can claim as a dependent;
+2. Your child (including stepchild or foster child) who was under age 19 at the end of the year, even if they aren’t your dependent;
+3. A person who was your spouse any time during the year; or
+4. The parent of your qualifying person if your qualifying person is your child and under age 13.
+What’s Your Filing Status?
+Generally, married couples must file a joint return to take the credit. However, if you are legally separated or living apart from your spouse, you may be able to file a separate return and still take the credit.
+Legally separated. You aren't considered married if you are legally separated from your spouse under a decree of divorce or separate maintenance. You may be eligible to take the credit on your return using head of household filing status.
+Married and living apart. You aren't considered married and are eligible to take the credit if all the following apply.
+1. You file a return apart from your spouse.
+2. Your home is the home of a qualifying person for more than half the year.
+3. You pay more than half the cost of keeping up your home for the year.
+4. Your spouse doesn't live in your home for the last 6 months of the year.
+Example 1. Amy separated from her spouse in March. She isn't separated under a decree of divorce or separate maintenance agreement and uses the married filing separate filing status. Amy maintains a home for herself and Sam, her disabled father. Sam is permanently and totally disabled and unable to care for himself. Because Sam earns $6,600 in interest income, Amy can't claim him as a dependent (his gross income is greater than $5,200). And, because Amy isn't able to claim Sam as a dependent and she is still married as of the end of the year, she can't use the head of household filing status. Amy’s filing status is married filing separately and Sam qualifies as a qualifying person for the child and dependent care credit. Because of the following facts, Amy is able to claim the credit for child and dependent care expenses even though Amy uses the married filing separately filing status.
+• Amy didn't live with her spouse for the last 6 months of
+the year.
+• She has maintained a home for herself and Sam (a
+qualifying person) since she separated from her spouse in March.
+• She maintains her own household and provides more
+than half of the cost of maintaining that home for her and Sam.
+• Amy pays an adult daycare center to care for Sam to
+allow her to work.
+Example 2. Dean separated from his spouse in April. He isn't separated under a decree of divorce or separate maintenance agreement. He and his spouse haven't lived together since April, and Dean maintains his own home and provides more than half the cost of maintaining that home for himself and his daughter, Nicole, who is permanently and totally disabled.
+8
+Publication 503 (2025)
+

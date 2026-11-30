@@ -1,0 +1,291 @@
+```yaml
+lines:
+  - key: "A"
+    status: MATCH
+    reason: "Line A is checked when the filer is married filing separately, qualifies as a victim of domestic abuse or spousal abandonment, and has not used Exception 2 for 2022, 2023 and 2024. That matches the Exception 2 conditions and the 3-year limit in the instructions."
+  - key: "1"
+    status: MATCH
+    reason: "Tax family size is you, your spouse if filing jointly, and the dependents you claim. A filer who can be claimed as a dependent and the allocation (enter -0-) case are excluded by refusals."
+  - key: "2a"
+    status: MATCH
+    reason: "This adds Worksheet 1-1 lines 1 through 4: AGI, tax-exempt interest, Form 2555 amounts and the nontaxable part of social security (line 6a less line 6b if positive). Form 2555 filers are refused."
+  - key: "2b"
+    status: MISMATCH
+    reason: "It counts only dependents who must file because of income, and omits the Form 8814 case with no refusal. The IRS says: \"If you are filing Form 8814 ... and the amount on Form 8814, line 4, is more than $1,350, you must include on line 1 of Worksheet 1-2 the sum of the tax-exempt interest from Form 8814, line 1b; the lesser of Form 8814, line 4 or line 5; and any nontaxable social security benefits your child received.\""
+  - key: "3"
+    status: MATCH
+    reason: "Lines 2a and 2b are combined, and -0- is entered if the total is less than zero, as the instructions direct."
+  - key: "4"
+    status: MATCH
+    reason: "The amount is looked up in Table 1-1, 1-2 or 1-3 by family size. The table choice favors Alaska, then Hawaii, which is the higher table. Families over 20 are refused."
+  - key: "5"
+    status: MATCH
+    reason: "This follows Worksheet 2: enter 401 if line 3 is more than 4 times line 4; otherwise divide, multiply by 100 and drop the decimals."
+  - key: "7"
+    status: MATCH
+    reason: "The applicable figure is looked up in Table 2 using line 5."
+  - key: "8a"
+    status: MATCH
+    reason: "Line 3 is multiplied by line 7 and rounded to the nearest whole dollar."
+  - key: "8b"
+    status: MATCH
+    reason: "Multiplying line 8a by 1/12 is the same as dividing by 12, and the result is rounded to the nearest whole dollar."
+  - key: "9"
+    status: MATCH
+    reason: "Yes is checked for a policy allocation or a year-of-marriage case, and both are refused. Within supported cases line 9 is No, as the instructions require."
+  - key: "10"
+    status: MATCH
+    reason: "Yes requires every Form 1095-A to show 12 months of coverage with the same column A and the same correct column B every month. That is the line 10 test, including correcting a missing or wrong SLCSP premium."
+  - key: "11(a)"
+    status: MISMATCH
+    reason: "It is reported whenever line 11 is used, including for a married filing separately filer without Exception 2. The IRS says: \"If you are using filing status married filing separately and Exception 2, earlier, does not apply to you, skip columns (a) through (e), and complete only column (f).\""
+  - key: "11(b)"
+    status: MISMATCH
+    reason: "It is reported whenever line 11 is used, including for a married filing separately filer without Exception 2. The IRS says to \"skip columns (a) through (e), and complete only column (f)\" in that case."
+  - key: "11(c)"
+    status: MATCH
+    reason: "Enters line 8a."
+  - key: "11(d)"
+    status: MATCH
+    reason: "Column (c) is subtracted from column (b), with -0- entered if the result is zero or less."
+  - key: "11(e)"
+    status: MATCH
+    reason: "Enters the smaller of column (a) or column (d). QSEHRA cases are refused."
+  - key: "11(f)"
+    status: MATCH
+    reason: "Adds line 33, column C from all Forms 1095-A."
+  - key: "12(a)"
+    status: MISMATCH
+    reason: "There is no applicable-taxpayer gate, so a married filing separately filer without Exception 2 gets column (a). The IRS says such a filer should \"skip columns (a) through (e), and complete only column (f).\""
+  - key: "12(b)"
+    status: MISMATCH
+    reason: "There is no applicable-taxpayer gate, so column (b) is reported for a married filing separately filer without Exception 2. The IRS says to \"skip columns (a) through (e), and complete only column (f).\""
+  - key: "12(c)"
+    status: MATCH
+    reason: "Enters line 8b."
+  - key: "12(d)"
+    status: MATCH
+    reason: "Column (c) is subtracted from column (b), with -0- if zero or less."
+  - key: "12(e)"
+    status: MATCH
+    reason: "Enters the lesser of column (a) or column (d)."
+  - key: "12(f)"
+    status: MATCH
+    reason: "Adds the monthly column C advance payment from each Form 1095-A."
+  - key: "13(a)"
+    status: MISMATCH
+    reason: "This line has the same defect as 12(a): it is reported for a married filing separately filer without Exception 2, against the IRS instruction to \"skip columns (a) through (e), and complete only column (f).\""
+  - key: "13(b)"
+    status: MISMATCH
+    reason: "This line has the same defect as 12(b): it is reported for a married filing separately filer without Exception 2, against the IRS instruction to \"skip columns (a) through (e)\"."
+  - key: "13(c)"
+    status: MATCH
+    reason: "Enters line 8b."
+  - key: "13(d)"
+    status: MATCH
+    reason: "Column (b) less column (c), not below zero."
+  - key: "13(e)"
+    status: MATCH
+    reason: "Lesser of column (a) or column (d)."
+  - key: "13(f)"
+    status: MATCH
+    reason: "Adds the monthly column C amounts."
+  - key: "14(a)"
+    status: MISMATCH
+    reason: "This line has the same defect as 12(a): the IRS says to \"skip columns (a) through (e)\" for a married filing separately filer without Exception 2."
+  - key: "14(b)"
+    status: MISMATCH
+    reason: "This line has the same defect as 12(b): the IRS says to \"skip columns (a) through (e)\" for a married filing separately filer without Exception 2."
+  - key: "14(c)"
+    status: MATCH
+    reason: "Enters line 8b."
+  - key: "14(d)"
+    status: MATCH
+    reason: "Column (b) less column (c), not below zero."
+  - key: "14(e)"
+    status: MATCH
+    reason: "Lesser of column (a) or column (d)."
+  - key: "14(f)"
+    status: MATCH
+    reason: "Adds the monthly column C amounts."
+  - key: "15(a)"
+    status: MISMATCH
+    reason: "This line has the same defect as 12(a): the IRS says to \"skip columns (a) through (e)\" for a married filing separately filer without Exception 2."
+  - key: "15(b)"
+    status: MISMATCH
+    reason: "This line has the same defect as 12(b): the IRS says to \"skip columns (a) through (e)\" for a married filing separately filer without Exception 2."
+  - key: "15(c)"
+    status: MATCH
+    reason: "Enters line 8b."
+  - key: "15(d)"
+    status: MATCH
+    reason: "Column (b) less column (c), not below zero."
+  - key: "15(e)"
+    status: MATCH
+    reason: "Lesser of column (a) or column (d)."
+  - key: "15(f)"
+    status: MATCH
+    reason: "Adds the monthly column C amounts."
+  - key: "16(a)"
+    status: MISMATCH
+    reason: "This line has the same defect as 12(a): the IRS says to \"skip columns (a) through (e)\" for a married filing separately filer without Exception 2."
+  - key: "16(b)"
+    status: MISMATCH
+    reason: "This line has the same defect as 12(b): the IRS says to \"skip columns (a) through (e)\" for a married filing separately filer without Exception 2."
+  - key: "16(c)"
+    status: MATCH
+    reason: "Enters line 8b."
+  - key: "16(d)"
+    status: MATCH
+    reason: "Column (b) less column (c), not below zero."
+  - key: "16(e)"
+    status: MATCH
+    reason: "Lesser of column (a) or column (d)."
+  - key: "16(f)"
+    status: MATCH
+    reason: "Adds the monthly column C amounts."
+  - key: "17(a)"
+    status: MISMATCH
+    reason: "This line has the same defect as 12(a): the IRS says to \"skip columns (a) through (e)\" for a married filing separately filer without Exception 2."
+  - key: "17(b)"
+    status: MISMATCH
+    reason: "This line has the same defect as 12(b): the IRS says to \"skip columns (a) through (e)\" for a married filing separately filer without Exception 2."
+  - key: "17(c)"
+    status: MATCH
+    reason: "Enters line 8b."
+  - key: "17(d)"
+    status: MATCH
+    reason: "Column (b) less column (c), not below zero."
+  - key: "17(e)"
+    status: MATCH
+    reason: "Lesser of column (a) or column (d)."
+  - key: "17(f)"
+    status: MATCH
+    reason: "Adds the monthly column C amounts."
+  - key: "18(a)"
+    status: MISMATCH
+    reason: "This line has the same defect as 12(a): the IRS says to \"skip columns (a) through (e)\" for a married filing separately filer without Exception 2."
+  - key: "18(b)"
+    status: MISMATCH
+    reason: "This line has the same defect as 12(b): the IRS says to \"skip columns (a) through (e)\" for a married filing separately filer without Exception 2."
+  - key: "18(c)"
+    status: MATCH
+    reason: "Enters line 8b."
+  - key: "18(d)"
+    status: MATCH
+    reason: "Column (b) less column (c), not below zero."
+  - key: "18(e)"
+    status: MATCH
+    reason: "Lesser of column (a) or column (d)."
+  - key: "18(f)"
+    status: MATCH
+    reason: "Adds the monthly column C amounts."
+  - key: "19(a)"
+    status: MISMATCH
+    reason: "This line has the same defect as 12(a): the IRS says to \"skip columns (a) through (e)\" for a married filing separately filer without Exception 2."
+  - key: "19(b)"
+    status: MISMATCH
+    reason: "This line has the same defect as 12(b): the IRS says to \"skip columns (a) through (e)\" for a married filing separately filer without Exception 2."
+  - key: "19(c)"
+    status: MATCH
+    reason: "Enters line 8b."
+  - key: "19(d)"
+    status: MATCH
+    reason: "Column (b) less column (c), not below zero."
+  - key: "19(e)"
+    status: MATCH
+    reason: "Lesser of column (a) or column (d)."
+  - key: "19(f)"
+    status: MATCH
+    reason: "Adds the monthly column C amounts."
+  - key: "20(a)"
+    status: MISMATCH
+    reason: "This line has the same defect as 12(a): the IRS says to \"skip columns (a) through (e)\" for a married filing separately filer without Exception 2."
+  - key: "20(b)"
+    status: MISMATCH
+    reason: "This line has the same defect as 12(b): the IRS says to \"skip columns (a) through (e)\" for a married filing separately filer without Exception 2."
+  - key: "20(c)"
+    status: MATCH
+    reason: "Enters line 8b."
+  - key: "20(d)"
+    status: MATCH
+    reason: "Column (b) less column (c), not below zero."
+  - key: "20(e)"
+    status: MATCH
+    reason: "Lesser of column (a) or column (d)."
+  - key: "20(f)"
+    status: MATCH
+    reason: "Adds the monthly column C amounts."
+  - key: "21(a)"
+    status: MISMATCH
+    reason: "This line has the same defect as 12(a): the IRS says to \"skip columns (a) through (e)\" for a married filing separately filer without Exception 2."
+  - key: "21(b)"
+    status: MISMATCH
+    reason: "This line has the same defect as 12(b): the IRS says to \"skip columns (a) through (e)\" for a married filing separately filer without Exception 2."
+  - key: "21(c)"
+    status: MATCH
+    reason: "Enters line 8b."
+  - key: "21(d)"
+    status: MATCH
+    reason: "Column (b) less column (c), not below zero."
+  - key: "21(e)"
+    status: MATCH
+    reason: "Lesser of column (a) or column (d)."
+  - key: "21(f)"
+    status: MATCH
+    reason: "Adds the monthly column C amounts."
+  - key: "22(a)"
+    status: MISMATCH
+    reason: "This line has the same defect as 12(a): the IRS says to \"skip columns (a) through (e)\" for a married filing separately filer without Exception 2."
+  - key: "22(b)"
+    status: MISMATCH
+    reason: "This line has the same defect as 12(b): the IRS says to \"skip columns (a) through (e)\" for a married filing separately filer without Exception 2."
+  - key: "22(c)"
+    status: MATCH
+    reason: "Enters line 8b."
+  - key: "22(d)"
+    status: MATCH
+    reason: "Column (b) less column (c), not below zero."
+  - key: "22(e)"
+    status: MATCH
+    reason: "Lesser of column (a) or column (d)."
+  - key: "22(f)"
+    status: MATCH
+    reason: "Adds the monthly column C amounts."
+  - key: "23(a)"
+    status: MISMATCH
+    reason: "This line has the same defect as 12(a): the IRS says to \"skip columns (a) through (e)\" for a married filing separately filer without Exception 2."
+  - key: "23(b)"
+    status: MISMATCH
+    reason: "This line has the same defect as 12(b): the IRS says to \"skip columns (a) through (e)\" for a married filing separately filer without Exception 2."
+  - key: "23(c)"
+    status: MATCH
+    reason: "Enters line 8b."
+  - key: "23(d)"
+    status: MATCH
+    reason: "Column (b) less column (c), not below zero."
+  - key: "23(e)"
+    status: MATCH
+    reason: "Lesser of column (a) or column (d)."
+  - key: "23(f)"
+    status: MATCH
+    reason: "Adds the monthly column C amounts."
+  - key: "24"
+    status: MATCH
+    reason: "Line 24 is -0- for a filer who is not an applicable taxpayer. Otherwise it is line 11(e) or the total of lines 12(e) through 23(e). Unsupported cases are refused."
+  - key: "25"
+    status: MATCH
+    reason: "Enters line 11(f) or the total of lines 12(f) through 23(f)."
+  - key: "26"
+    status: MATCH
+    reason: "Line 25 is subtracted from line 24 when line 24 is at least line 25, giving -0- when they are equal. Year-of-marriage cases are refused."
+  - key: "27"
+    status: MATCH
+    reason: "Line 24 is subtracted from line 25 when line 25 is greater."
+  - key: "28"
+    status: MISMATCH
+    reason: "The Table 5 amounts match, but there is no handling or refusal for the self-employed case. The IRS says: \"If you are self-employed and are claiming the self-employed health insurance deduction, see Self-Employed Health Insurance Deduction and PTC in Pub. 974 for the amount to enter on line 28.\""
+  - key: "29"
+    status: MATCH
+    reason: "Enters the smaller of line 27 or line 28. At 400 or more, line 28 is not reported and the line 27 amount is used, as the instructions direct."
+```

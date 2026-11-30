@@ -1,0 +1,12 @@
+```yaml
+verdict: "NARROW"
+findings:
+  - kind: "NARROW"
+    situation: "Box 8c shows a dollar amount with no STMT entry or asterisk, but the corporation separately attaches a statement splitting that amount into partnership-interest or estate/trust/RIC/REIT unrecaptured section 1250 gain, which belongs on worksheet lines 10 or 11 instead of line 5."
+    irs_text: "If it reports the other two types of unrecaptured gain, it will provide an attached statement that shows the amount for each type of unrecaptured section 1250 gain. (i1120ssk p. 7, Box 8c)"
+    why: "The IRS text requires a statement but does not require box 8c itself to say STMT or carry a pointer. Box 8c also has no code column for the asterisk convention on p. 6. So a filer whose box shows an amount can truthfully answer NO, and the tool then reports all of it as business-asset gain on line 5."
+  - kind: "UNCLEAR"
+    situation: "All of the shareholder's box 8c gain is of a single non-business type, such as REIT or partnership-interest gain, and the corporation reports it on a statement."
+    irs_text: "If the corporation reports only unrecaptured section 1250 gain from the sale or exchange of its business assets, it will enter a dollar amount in box 8c. If it reports the other two types of unrecaptured gain, it will provide an attached statement (i1120ssk p. 7)"
+    why: "The help text says a statement is attached 'when the gain is of more than one type.' A filer with only one type that is not business-asset gain could conclude the statement does not apply to them and answer NO. Under the IRS text, any non-business type triggers the statement and a line other than line 5."
+```

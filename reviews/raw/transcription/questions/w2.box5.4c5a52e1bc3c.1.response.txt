@@ -1,0 +1,9 @@
+```yaml
+verdict: "NARROW"
+findings:
+  - kind: "NARROW"
+    situation: "A filer whose wage statement is Form 499R-2/W-2PR (Puerto Rico) reports Medicare wages and tips in box 22, but a truthful answer to 'Form W-2 box 5' gives that form's box 5 instead, so the Medicare wages line 1 needs are left out."
+    source_text: "i8959 p. 1: \"References to Form W-2 on Form 8959 and in these instructions also apply to Forms W-2AS, W-2CM, W-2GU, W-2VI, and 499R-2/W-2PR. However, for Form 499R-2/W-2PR, Medicare wages and tips are reported in box 22\""
+    why: "The question and its help name only box 5. They do not mention the territory forms or the box 22 alternative, so a filer with a 499R-2/W-2PR would leave out the Medicare wages line 1 requires."
+    bound: ""
+```

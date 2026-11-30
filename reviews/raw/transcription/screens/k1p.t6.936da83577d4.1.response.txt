@@ -1,0 +1,12 @@
+```yaml
+verdict: "WIDE"
+findings:
+  - kind: "WIDE"
+    situation: "A filer in a business where capital is a material income-producing factor, but not the major source of income, who materially participated in 3 earlier years would answer YES and be refused, although test 6 is not met and the tool computes the K-1 correctly."
+    irs_text: "i1065sk1 p. 9: \"A personal service activity involves the performance of personal services in the field of health, law, engineering, architecture, accounting, actuarial science, performing arts, or consulting, or any other trade or business in which capital isn't a material income-producing factor.\""
+    why: "The question asks whether \"capital is not a major source of income\", which is a looser test than the IRS's \"material income-producing factor\". A business where capital is material but not the main source of income passes the question's test and fails the IRS's."
+  - kind: "UNCLEAR"
+    situation: "A partnership that conducts several activities, only one of which is a personal service activity, could lead a filer to judge the partnership as a whole and answer NO, although test 6 is met for that one activity."
+    irs_text: "i1065sk1 p. 9: \"You must determine if you materially participated (a) in each trade or business activity held through the partnership\"; \"The activity was a personal service activity and you materially participated in the activity for any 3 tax years\""
+    why: "The question asks whether \"it\" (\"this business\" on this K-1) is a service business. A filer could read this as the whole partnership rather than each separate activity that the partnership's statement identifies."
+```

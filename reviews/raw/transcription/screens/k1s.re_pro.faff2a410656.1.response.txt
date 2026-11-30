@@ -1,0 +1,20 @@
+```yaml
+verdict: "WIDE"
+findings:
+  - kind: "WIDE"
+    situation: "A filer who meets the 750-hour and more-than-half tests but did not materially participate in this S corporation's rental real estate activity must answer YES, yet the box 2 amount stays passive and the tool computes it correctly."
+    irs_text: "i1120ssk p. 6, Box 2: \"the income (loss) in box 2 isn't from a passive activity if you were a real estate professional (defined earlier) and you materially participated in the activity\"; p. 7, item 3: \"If you were a real estate professional and you materially participated in the activity, report box 2 income (loss) in column (i) or (k)\""
+    why: "Box 2 becomes nonpassive only if the filer is a real estate professional and also materially participated in the activity. The question asks only about professional status, so filers whose box 2 is still passive are refused."
+  - kind: "WIDE"
+    situation: "A filer who worked over 750 hours, most of their working time, as a W-2 employee of a real estate company in which they owned 5% or less must answer YES, although they are not a real estate professional."
+    irs_text: "i1120ssk p. 4: \"Services you performed as an employee aren't treated as performed in a real property trade or business unless you owned more than 5% of the stock (or more than 5% of the capital or profits interest) in the employer.\""
+    why: "The question counts all work in real estate businesses. The IRS test excludes most employee hours, so this filer is not a professional and box 2 stays passive, which the tool computes."
+  - kind: "WIDE"
+    situation: "A filer whose real estate hours came from real property businesses in which they did not materially participate must answer YES, although those hours do not count toward either test."
+    irs_text: "i1120ssk p. 4: \"a. More than half of the personal services you performed in trades or businesses were performed in real property trades or businesses in which you materially participated. b. You performed more than 750 hours of services in real property trades or businesses in which you materially participated.\""
+    why: "The question's wording has no material-participation qualifier on the hours, so it counts hours the IRS definition excludes."
+  - kind: "UNCLEAR"
+    situation: "A filer who works full time in construction, development, or brokerage may read \"real estate businesses\" as meaning only renting property and answer NO, although they are a real estate professional."
+    irs_text: "i1120ssk p. 4: \"A real property trade or business is any real property development, redevelopment, construction, reconstruction, acquisition, conversion, rental, operation, management, leasing, or brokerage trade or business.\""
+    why: "The label \"real estate businesses\" does not state the IRS's broad list. A builder or developer could truthfully answer NO even though box 2 may be nonpassive, which the tool does not compute."
+```

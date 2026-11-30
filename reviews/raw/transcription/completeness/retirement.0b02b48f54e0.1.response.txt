@@ -1,0 +1,39 @@
+```yaml
+claims:
+  - item: "retirement.has_rollover"
+    sentences:
+      - quote: "If you rolled over the distribution into a qualified plan or you made the rollover in 2026, include a statement explaining what you did."
+        page: "i1040gi p. 27"
+      - quote: "If you rolled over the distribution into a qualified plan (other than an IRA) or you make the rollover in 2026, attach a statement explaining what you did."
+        page: "p590a p. 25"
+    why_uncovered: "The encoding asks for the amount rolled over and checks box 1 on line 4c or 5c. It has no item that produces or asks for the required explanatory statement when an IRA distribution goes into a qualified plan or the rollover is completed in 2026. It also asks nothing that identifies either case (the destination type or the year the rollover was completed)."
+    effect: "presentation"
+  - item: "retirement.rollover_second"
+    sentences:
+      - quote: "An IRA distribution made from a failed financial institution by the Federal Deposit Insurance Corporation as receiver is not treated as a rollover for purposes of the one-rollover-per-year limitation, provided:"
+        page: "p590a p. 25"
+    why_uncovered: "The one-rollover-per-year question exempts trustee-to-trustee transfers and conversions, but not an FDIC-receiver distribution from a failed institution. A filer whose earlier IRA rollover was such a distribution would answer Yes. The current rollover would then be wrongly treated as ineligible and taxed."
+    effect: "amount"
+  - item: "retirement.exception"
+    sentences:
+      - quote: "You won't have to pay the tax on these amounts if all of the following conditions apply."
+        page: "p590b p. 25"
+      - quote: "You received unemployment compensation paid under any federal or state law for 12 consecutive weeks because you lost your job."
+        page: "p590b p. 25"
+      - quote: "You receive the distributions during either the year you received the unemployment compensation or the following year."
+        page: "p590b p. 25"
+      - quote: "You receive the distributions no later than 60 days after you have been reemployed."
+        page: "p590b p. 25"
+      - quote: "However, it is not sufficient evidence for an IRA owner who is a physician to certify the physician's own terminal illness."
+        page: "p590b p. 25"
+      - quote: "Attach a statement that provides the name, age, and TIN of the child or eligible adoptee."
+        page: "i5329 p. 5"
+    why_uncovered: "The exception question spells out the qualifying conditions for exceptions 01, 02, 03, 04, 08, 09, 11 and 19. It states none for 07 (the unemployment conditions: 12 weeks of compensation, the timing, and the 60-day reemployment limit) and none for 20 (a physician may not certify their own terminal illness). These conditions appear only in Pub. 590-B, not in the Form 5329 table the filer is pointed to. The required statement for a birth or adoption distribution (exception 19) is not asked for or produced."
+    effect: "eligibility"
+  - item: "retirement.l2_e09"
+    sentences:
+      - quote: "When added to all your prior qualified first-time homebuyer distributions, if any, total qualifying distributions can't be more than $10,000."
+        page: "p590b p. 27"
+    why_uncovered: "The exception 09 share is capped at $10,000 per person. Nothing asks for first-time homebuyer distributions excluded in earlier years, so the lifetime limit is not reduced by prior use."
+    effect: "amount"
+```

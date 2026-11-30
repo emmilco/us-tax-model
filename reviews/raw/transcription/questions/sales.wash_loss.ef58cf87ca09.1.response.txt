@@ -1,0 +1,19 @@
+```yaml
+verdict: "NARROW"
+findings:
+  - kind: "NARROW"
+    situation: "A filer's sale was at a loss only because of unreported selling expenses or option premiums (code E, a negative column (g) adjustment). The question caps the entry at column (e) less column (d) after code B, so the filer enters less than the disallowed loss, or 0."
+    source_text: "i8949 p. 9, code E: 'In column (g), enter as a negative number (in parentheses) selling expenses ... and option premiums that you paid'; i8949 p. 8: 'If you entered more than one code in column (f) on the same row, enter the net adjustment in column (g).'"
+    why: "The real loss on the sale includes the code E adjustment. The cap 'column (e) less column (d), after any code B basis correction' leaves it out, so the filer understates the nondeductible loss that column (g) needs."
+    bound: ""
+  - kind: "NARROW"
+    situation: "A filer sold bonus-award stock at a loss and received another bonus award of substantially identical stock within 30 days. This is neither a purchase, a fully taxable trade, a contract or option, nor an IRA acquisition, so the filer would answer 0."
+    source_text: "p550 p. 87, Example 2: 'If you receive another bonus award of substantially identical stock within 30 days of the sale, you cannot deduct your loss on the sale.'"
+    why: "The question's closed list of triggers ('buy', 'acquire them in a fully taxable trade', 'acquire a contract or option', 'for your IRA or Roth IRA') leaves out an acquisition by compensation award, which the publication treats as a wash sale."
+    bound: ""
+  - kind: "NARROW"
+    situation: "A filer had a loss on the sale, exchange or termination of a securities futures contract to sell and, within 30 days, sold or shorted substantially identical stock. The question gives the short-sale test only for 'a loss on a short sale', so the filer would answer 0."
+    source_text: "p550 p. 88: 'This treatment also applies to losses from the sale, exchange, or termination of a securities futures contract to sell.'; p550 p. 87: 'Losses from ... a securities futures contract to sell are generally treated in the same manner as losses from the closing of a short sale'"
+    why: "The question never says that securities futures contracts to sell follow the short-sale wash-sale rule, so this disallowed loss would be missed."
+    bound: ""
+```

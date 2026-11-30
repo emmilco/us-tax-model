@@ -1,0 +1,64 @@
+lines:
+  - key: "1a"
+    status: MISMATCH
+    reason: "The IRS line asks 'Were you covered by a retirement plan' without requiring traditional IRA contributions; the restatement adds that condition and does not reflect the MFS spouse-plan deemed-coverage rule."
+  - key: "1b"
+    status: MISMATCH
+    reason: "The IRS line is 'If married filing jointly, was your spouse covered by a retirement plan?'; the restatement adds a contribution condition and does not condition the line on married filing jointly."
+  - key: "2a"
+    status: MISMATCH
+    reason: "For married filing separately and living apart from the spouse all year, the IRS says 'enter $89,000'; the program uses $10,000 for all married-filing-separately cases."
+  - key: "2b"
+    status: MATCH
+    reason: "For the spouse's column in supported joint-return cases, the $146,000/$246,000 computation matches the IRS line 2 instructions."
+  - key: "3"
+    status: MATCH
+    reason: "The restatement uses Form 1040 line 9, matching 'Enter the amount from Form 1040 or 1040-SR, line 9.'"
+  - key: "4"
+    status: MISMATCH
+    reason: "The IRS says to add Schedule 1 'lines 11 through 19a, plus 23 and 25'; the restatement omits Schedule 1 line 12, line 14, and line 23."
+  - key: "5"
+    status: MATCH
+    reason: "The restatement subtracts line 4 from line 3 as the IRS line directs."
+  - key: "6a"
+    status: MATCH
+    reason: "The restatement subtracts line 5 from line 2 for your column when line 5 is less, with a zero floor, matching line 6."
+  - key: "6b"
+    status: MATCH
+    reason: "The restatement subtracts line 5 from line 2 for the spouse's column when line 5 is less, with a zero floor, matching line 6."
+  - key: "7a"
+    status: MATCH
+    reason: "The restatement follows the line 7 percentage, threshold, rounding, and $200 minimum rules for your column."
+  - key: "7b"
+    status: MATCH
+    reason: "The restatement follows the line 7 percentage, threshold, rounding, and $200 minimum rules for the spouse's column."
+  - key: "8"
+    status: MISMATCH
+    reason: "The IRS line includes 'Nontaxable combat pay' in the total; the restatement adds only W-2 box 1 wages and Schedule 1 line 2a."
+  - key: "9"
+    status: MISMATCH
+    reason: "The IRS line includes earned income 'as a self-employed individual or a partner'; the restatement uses only Schedule C amounts and zeros anyone without a Schedule C."
+  - key: "10"
+    status: MATCH
+    reason: "The restatement adds line 8 and line 9 as the IRS line directs."
+  - key: "(screen) (ira.special)"
+    status: MATCH
+    reason: "The screen lists the nonqualified deferred compensation, fellowship/stipend, qualified reservist repayment, and difficulty-of-care special cases described in the IRS materials."
+  - key: "(screen) (ira.se_capital)"
+    status: MATCH
+    reason: "The screen matches the IRS rule that self-employment income counts only where personal services are a material income-producing factor."
+  - key: "11a"
+    status: MATCH
+    reason: "The restatement totals this person's traditional IRA contributions for your IRA, matching line 11a."
+  - key: "11b"
+    status: MATCH
+    reason: "The restatement totals this person's traditional IRA contributions for the spouse's IRA, matching line 11b."
+  - key: "12a"
+    status: MATCH
+    reason: "The restatement computes the smallest of line 7a, line 10, and line 11a for your column, as line 12 directs."
+  - key: "12b"
+    status: MATCH
+    reason: "The restatement computes the smallest of line 7b, line 10, and line 11b for the spouse's column, as line 12 directs."
+  - key: "(screen) (ira.deduct_less)"
+    status: MATCH
+    reason: "The screen matches the IRS line 12 option to deduct a smaller amount and treat the rest as a nondeductible contribution."

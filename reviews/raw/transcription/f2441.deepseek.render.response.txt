@@ -1,0 +1,109 @@
+lines:
+  - key: "1 (box)"
+    status: MATCH
+    reason: "The checkbox is for more than three care providers; the restatement uses that condition."
+  - key: "2 (box)"
+    status: MATCH
+    reason: "The checkbox is for more than three qualifying persons; the restatement uses that condition."
+  - key: "3"
+    status: MATCH
+    reason: "Uses line 31 when Part III applies and otherwise the capped line 2(d) total, as the form says."
+  - key: "4"
+    status: MISMATCH
+    reason: "The restatement computes earned income from W-2 box 1, the line 1e share, and Worksheet B, but the instructions start with 'the amount shown on Form 1040, 1040-SR, or 1040-NR, line 1z' and also include statutory employee Schedule C line 1; it omits other line 1z earned income."
+  - key: "5"
+    status: MISMATCH
+    reason: "The MFJ branch uses the same incomplete earned-income definition for the spouse; the instructions for lines 4 and 5 define earned income from Form 1040 line 1z and Schedule SE line 3 less Schedule 1 line 15, not just W-2 box 1 plus line 1e and Worksheet B."
+  - key: "6"
+    status: MATCH
+    reason: "Takes the smallest of lines 3, 4, and 5 and floors at zero, as the form says."
+  - key: "7"
+    status: MATCH
+    reason: "Line 7 is Form 1040 line 11a."
+  - key: "8"
+    status: MATCH
+    reason: "Chooses the line 8 decimal by the line 7 bracket, as the table says."
+  - key: "9a"
+    status: MATCH
+    reason: "Multiplies line 6 by line 8."
+  - key: "9b"
+    status: MATCH
+    reason: "Otherwise zero; prior-year Worksheet A is properly refused."
+  - key: "9c"
+    status: MATCH
+    reason: "Adds lines 9a and 9b."
+  - key: "CLW 1"
+    status: MATCH
+    reason: "Credit Limit Worksheet line 1 is Form 1040 line 18."
+  - key: "CLW 2"
+    status: MISMATCH
+    reason: "The program enters only Schedule 3 line 1, but the Credit Limit Worksheet line 2 is 'Schedule 3 (Form 1040), line 1 ... and line 6l (Form 8978, line 14).'"
+  - key: "CLW 3"
+    status: MATCH
+    reason: "Subtracts CLW 2 from CLW 1 and floors at zero."
+  - key: "10"
+    status: MATCH
+    reason: "Line 10 takes the Credit Limit Worksheet line 3 amount."
+  - key: "11"
+    status: MATCH
+    reason: "Takes the smaller of lines 9c and 10; the MFS case is named as outside the tool."
+  - key: "12"
+    status: MISMATCH
+    reason: "The restatement sums only W-2-derived benefits, but line 12 says 'If you were self-employed or a partner, include amounts you received under a dependent care assistance program from your sole proprietorship or partnership.'"
+  - key: "13"
+    status: MATCH
+    reason: "Line 13 is the carried-over grace-period amount used in 2025."
+  - key: "14"
+    status: MATCH
+    reason: "Line 14 is forfeitures and amounts carried forward, limited to line 12 amounts."
+  - key: "15"
+    status: MATCH
+    reason: "Adds lines 12 and 13 and subtracts line 14."
+  - key: "16"
+    status: MATCH
+    reason: "Totals 2025 incurred qualified expenses, combining per-person amounts and additional incurred expenses."
+  - key: "17"
+    status: MATCH
+    reason: "Takes the smaller of line 15 or line 16; the employer-care case is named as refused."
+  - key: "18"
+    status: MISMATCH
+    reason: "Line 18 uses the same incomplete earned-income base, W-2 box 1 plus Worksheet B, instead of Form 1040 line 1z; it also excludes only line 1e rather than implementing the instruction that earned income doesn't include dependent care benefits shown on line 12."
+  - key: "19"
+    status: MISMATCH
+    reason: "Besides inheriting the incomplete earned-income definition, it sends every non-MFJ filer to line 18; for married filing separately the IRS says 'No. Enter your spouse's earned income on line 19.'"
+  - key: "20"
+    status: MATCH
+    reason: "Takes the smallest of lines 17, 18, and 19 and floors at zero."
+  - key: "21"
+    status: MISMATCH
+    reason: "Uses a $5,000 cap only; the form says '$5,000 ($2,500 if married filing separately and you were required to enter your spouse's earned income on line 19).'"
+  - key: "22"
+    status: MISMATCH
+    reason: "The program always enters zero, but line 22 says 'Is any amount on line 12 or 13 from your sole proprietorship or partnership? ... Yes. Enter the amount here.'"
+  - key: "23"
+    status: MATCH
+    reason: "Subtracts line 22 from line 15."
+  - key: "24"
+    status: MATCH
+    reason: "Takes the smallest of lines 20, 21, and 22."
+  - key: "25"
+    status: MATCH
+    reason: "Subtracts line 24 from the smaller of lines 20 and 21, with the no-line-22 case equivalent."
+  - key: "26"
+    status: MATCH
+    reason: "Subtracts line 25 from line 23 and floors at zero; the MFS case is named as outside the tool."
+  - key: "27"
+    status: MATCH
+    reason: "Uses $3,000 for one qualifying person and $6,000 for two or more."
+  - key: "28"
+    status: MATCH
+    reason: "Adds lines 24 and 25."
+  - key: "29"
+    status: MATCH
+    reason: "Subtracts line 28 from line 27 and floors at zero."
+  - key: "30"
+    status: MATCH
+    reason: "Removes line 28 benefits from the line 2(d) expense total; employer-furnished care is named as refused."
+  - key: "31"
+    status: MATCH
+    reason: "Takes the smaller of lines 29 and 30."

@@ -1,0 +1,20 @@
+```yaml
+verdict: "WIDE"
+findings:
+  - kind: "WIDE"
+    situation: "A filer has grouped two rentals, or a rental with a business, but every grouped rental shows net income on line 21, so line 22 is blank and line 26 is just line 24 whatever the grouping."
+    irs_text: "Question: 'Do you (or, on a joint return, your spouse) treat a rental and another activity, such as another rental or a business, as one activity?' vs. f1040se p.1 line 22: 'Deductible rental real estate loss after limitation, if any, on Form 8582'; i8582 p.1: 'A PAL occurs when total losses ... from all your passive activities exceed the total income'"
+    why: "Grouping changes line 26 only through the Form 8582 loss limit on line 22. A filer with no rental losses must still answer YES and is refused, even though Add line 24 and line 25 gives the correct line 26."
+  - kind: "UNCLEAR"
+    situation: "A filer has combined several rental properties into one rental real estate enterprise under the QBI safe harbor (Rev. Proc. 2019-38) or the section 199A aggregation rules, but has made no passive activity grouping."
+    irs_text: "i8995 p.1: 'Rev. Proc. 2019-38 provides a safe harbor under which a rental real estate enterprise will be treated as a trade or business for purposes of the QBI deduction.'"
+    why: "The question does not say it means grouping under the passive activity rules (Form 8582 / section 469). A filer who treats rentals as one enterprise for QBI could reasonably answer YES and be refused for an arrangement that does not affect line 26."
+  - kind: "UNCLEAR"
+    situation: "A real estate professional (or, on a joint return, a spouse who is one) has elected to treat all interests in rental real estate as one activity."
+    irs_text: "i1040se p.3: 'each interest in rental real estate is a separate activity unless you elect to treat all your interests in rental real estate as one activity. To make this election, attach a statement to your original tax return'"
+    why: "This election is a statutory aggregation, not the i8582 grouping the refusal cites. Filers could read 'treat a rental and another activity ... as one activity' as including it or excluding it."
+  - kind: "UNCLEAR"
+    situation: "The filer's rentals are treated as one activity because the IRS regrouped them, or because a grouping chosen in an earlier year must be continued, and the filer does not think of this as something they currently 'treat' as one activity."
+    irs_text: "i8582 p.6: 'you must continue using that grouping in later tax years ... The IRS may regroup your activities if your grouping fails to reflect one or more appropriate economic units'"
+    why: "'Do you ... treat' suggests a choice the filer actively makes this year. A filer bound by an earlier grouping or by an IRS regrouping could truthfully read it as NO, even though Form 8582 must apply the grouping."
+```

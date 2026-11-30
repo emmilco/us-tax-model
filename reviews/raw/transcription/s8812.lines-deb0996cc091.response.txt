@@ -1,0 +1,28 @@
+lines:
+  - id: s8812.clw_a2
+    printed: "(CLW A 2)"
+    label: "Add the following amounts (if applicable) from: Schedule 3, line 1; Schedule 3, line 2; Schedule 3, line 3; Schedule 3, line 4; Schedule 3, line 5b; Schedule 3, line 6d; Schedule 3, line 6f; Schedule 3, line 6l; Schedule 3, line 6m. Enter the total."
+    type: Dollars
+    expr: {op: sum, of: [s3.line1, s3.line2, s3.line3, s3.line4, s3.line5b]}
+    refuses: [s3.credit_bond, s3.docs]
+    shown_when: s8812.show13
+    note: "The supplied interface has no lines for Schedule 3, lines 6d, 6f, 6l and 6m, and the closed input interface allows no new inputs, so only lines 1, 2, 3, 4 and 5b are added. The archived text does not say which credits lines 6d, 6f, 6l and 6m carry. I chose to refuse on the tax credit bond and Form 1097-BTC/Form 8986 screening inputs as the situations most likely to put an amount on those lines; that mapping is not determined by the text. Shown with the rest of Credit Limit Worksheet A (s8812.show13), since the worksheet is reached only when Schedule 8812 line 12 does not stop."
+  - id: s8812.h_zero
+    printed: "(helper)"
+    label: "Zero (-0-)"
+    type: NonNegDollars
+    expr: {op: param, ref: ss.zero}
+  - id: s8812.clw_a4
+    printed: "(CLW A 4)"
+    label: "If you are not completing Credit Limit Worksheet B, enter -0-; otherwise, enter the amount from Credit Limit Worksheet B."
+    type: NonNegDollars
+    expr:
+      op: choose
+      alternatives:
+        - guard: {op: test, eq: [s8812.show_clwb, {const: true}]}
+          then: s8812.clwb_15
+        - guard: {op: test, eq: [s8812.show_clwb, {const: false}]}
+          then: s8812.h_zero
+    refuses: [s3.mcc, s3.adoption, s3.prior_forms]
+    shown_when: s8812.show13
+    note: "The archived text does not say which line of Credit Limit Worksheet B is 'the amount from Credit Limit Worksheet B'; I chose its last listed line, 15 (s8812.clwb_15). Whether Worksheet B is completed (claiming a Form 8396, 8839, 5695 Part I or 8859 credit, not filing Form 2555, and Schedule 8812 line 4 more than zero) is read from s8812.show_clwb, which is reviewed separately. The mortgage interest credit (Form 8396), the adoption credit (Form 8839) and carryforwards on those forms or Form 8859 are outside what the tool computes, so their screening inputs are listed as refusals rather than treated as zero."

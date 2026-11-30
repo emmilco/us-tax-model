@@ -1,0 +1,14 @@
+```yaml
+verdict: "WIDE"
+findings:
+  - kind: "WIDE"
+    situation: "A married-filing-separately filer's spouse was born in 1960, had no income, isn't filing and can't be claimed as a dependent, but died in 2025 before reaching age 65; the filer may answer yes, but the line must not allow the age box."
+    source_text: "i1040gi 2025 p. 33, Line 12d: \"If your spouse was born before January 2, 1961, but died in 2025 before reaching age 65, don't check the box that says 'Spouse was born before January 2, 1961.'\""
+    why: "The question asks \"claiming age or blindness boxes for your spouse\" but does not give the qualifying test or the death rule. A filer going by year of birth would answer yes when the spouse does not qualify."
+    bound: ""
+  - kind: "UNCLEAR"
+    situation: "A filer whose spouse turned 65 in 2026, or whose spouse has impaired vision but was not legally blind at the end of 2025, cannot tell from the wording or help whether the spouse qualifies for an 'age or blindness box'."
+    source_text: "i1040gi 2025 p. 33, Line 12d: \"your spouse was born before January 2, 1961, or was blind at the end of 2025\""
+    why: "The question and help say only \"age or blindness boxes\". They omit the born-before-January 2, 1961 date and the end-of-2025 blindness test, so filers may apply different age or vision standards and give different answers."
+    bound: ""
+```

@@ -1,0 +1,14 @@
+```yaml
+verdict: "NARROW"
+findings:
+  - kind: "NARROW"
+    situation: "A filer sells depreciable property held for investment (not used in a trade or business) at a loss and reports it on Form 8949, or sells property on which they made capital improvements."
+    source_text: "i8949 p. 7, Adjustments to basis: \"Increase the basis of your property by capital improvements. Decrease it by depreciation, amortization, and depletion.\" (see also i8949 p. 5, Dispositions of depreciable property not used in a trade or business)"
+    why: "The question's list of adjustments covers wash sales, short-sale payments, options, nondividend distributions, splits, OID, market discount and bond premium. It never mentions capital improvements, depreciation, amortization or depletion. A filer working from that list would leave these out, so the basis entered in column (e) and the B-code difference would be wrong."
+    bound: ""
+  - kind: "NARROW"
+    situation: "A filer bought the property on a time-payment plan that charges little or no interest."
+    source_text: "p550 p. 59, Unstated interest: \"the basis of your property is your stated purchase price, minus the amount considered to be unstated interest.\""
+    why: "The question says basis is 'usually its cost, including costs of purchase such as commissions' and never mentions removing unstated interest. A filer in this situation would enter the full stated price, so the basis would be overstated."
+    bound: ""
+```

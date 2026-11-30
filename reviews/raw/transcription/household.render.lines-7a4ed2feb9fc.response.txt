@@ -1,0 +1,33 @@
+```yaml
+lines:
+  - key: "qss_claimed"
+    status: MATCH
+    reason: "It is true only when the filing status is qualifying surviving spouse and the filer answers Yes to the five tests, which follows \"if all of the following apply\" in the QSS instructions. It is false for every other filing status."
+  - key: "qss_no_child"
+    status: MATCH
+    reason: "QSS test 2 requires \"a child or stepchild (not a foster child)\". The flag is true when no son, daughter or stepchild is listed, which is consistent with that test."
+  - key: "qss_no_child_notice"
+    status: MATCH
+    reason: "The notice fires only when QSS is claimed and no son, daughter or stepchild is listed, matching tests 2 and 3. Its \"list that child (even one you cannot claim)\" follows \"If the child isn't claimed as your dependent, enter the child's name in the entry space.\""
+  - key: "qss_children_listed"
+    status: MATCH
+    reason: "It counts listed people who are the filer's son, daughter or stepchild, and only when QSS is claimed. That matches the \"child or stepchild (not a foster child)\" requirement."
+  - key: "qss_children_all_year"
+    status: MATCH
+    reason: "It counts listed sons, daughters or stepchildren who lived with the filer for all of 2025. That matches test 3, \"This child lived in your home for all of 2025\"; the exceptions for time lived with you are carried by the answers."
+  - key: "qss_child_conflict"
+    status: MATCH
+    reason: "It flags that a qualifying-type child is listed but none meets \"This child lived in your home for all of 2025\". This consistency check agrees with test 3."
+  - key: "qss_child_conflict_if_claimed"
+    status: MATCH
+    reason: "It is gated on the five-test answer and is false when that answer is No, as the label says. The underlying counts are themselves limited to a QSS claim, so it is consistent with the QSS tests."
+  - key: "spouse_died_this_year"
+    status: MATCH
+    reason: "It is a direct Yes/No input for a spouse's death in 2025. That fact is relevant under \"Your spouse died in 2025 and you didn't remarry in 2025\" (married filing jointly) and \"If your spouse died in 2025, you can't file as qualifying surviving spouse.\""
+  - key: "spouse_died_this_year_if_ever_married"
+    status: MATCH
+    reason: "It reads the spouse-death answer only where a marriage is possible and is false otherwise. Without a marriage the spouse-died rules cannot apply, so this is consistent with the text."
+  - key: "rdp_community_property"
+    status: MISMATCH
+    reason: "Pub. 555 limits the rule to \"RDPs who are domiciled in Nevada, Washington, or California\", and says \"The law of the state ... where you are domiciled will determine if you have community property, community income, or both.\" The restatement instead applies it to any registered partner in those states \"wherever you lived\", dropping the domicile condition."
+```

@@ -1,0 +1,20 @@
+```yaml
+verdict: "NARROW"
+findings:
+  - kind: "NARROW"
+    situation: "A filer, or a spouse on a joint return, gets disability payments from a government program paid as a substitute for unemployment compensation, and the payments are not shown in box 1 of a Form 1099-G."
+    irs_text: "p525 p. 29: unemployment compensation includes \"Disability payments from a government program paid as a substitute for unemployment compensation.\""
+    why: "The gate asks only about unemployment benefits and paid family leave. Its help points to box 1 of a Form 1099-G. A filer who thinks of these payments as disability benefits could truthfully answer no, which drops an amount the text puts on line 7."
+  - kind: "WIDE"
+    situation: "A state employee not covered by the state's unemployment law receives payments similar to unemployment compensation from the state."
+    irs_text: "p525 p. 29: \"Although the payments are fully taxable, don't report them as unemployment compensation. Report these payments on Schedule 1 (Form 1040), line 8z.\""
+    why: "The filer would likely answer yes to 'unemployment benefits', but these payments do not belong on line 7."
+  - kind: "WIDE"
+    situation: "A filer receives unemployment benefits from a private fund or a union fund."
+    irs_text: "p525 p. 29: \"Private unemployment fund... Report the taxable amount on Schedule 1 (Form 1040), line 8z\"; \"Payments by a union... included in your income on Schedule 1 (Form 1040), line 8z.\""
+    why: "The gate question says 'unemployment benefits' without limiting them to government programs, so these filers answer yes even though line 7 gets nothing."
+  - kind: "WIDE"
+    situation: "A filer receives only state paid family and medical leave program medical leave benefits that are attributable to the employee's own contributions."
+    irs_text: "rr-2025-4 p. 27: medical leave benefits \"attributable to the employee's contribution... are excluded from the employee's gross income under § 104(a)(3).\""
+    why: "The filer may answer yes because the benefits came from a paid family leave program, but no amount is includible on line 7."
+```

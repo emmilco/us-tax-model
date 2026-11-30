@@ -1,0 +1,14 @@
+```yaml
+verdict: "WIDE"
+findings:
+  - kind: "WIDE"
+    situation: "A filer whose box 3 distribution exceeded basis has reduced basis to zero but has not reported the excess as capital gain, and still answers yes."
+    source_text: "f1099div p. 5, Box 3: \"To the extent of your cost (or other basis) in the stock, the distribution reduces your basis and is not taxable. Any amount received in excess of your basis is taxable to you as capital gain.\""
+    why: "The question \"have basis reductions been applied to records with no distribution exceeding basis?\" asks only about basis reductions. The line would show box 3 as reconciled even though the excess still has to be reported as capital gain."
+    bound: ""
+  - kind: "UNCLEAR"
+    situation: "A filer has one box 3 distribution that exceeded basis and others whose basis reductions were applied, and could answer either yes or no."
+    source_text: "f1099div p. 5, Box 3: \"the distribution reduces your basis ... Any amount received in excess of your basis is taxable to you as capital gain.\""
+    why: "The phrase \"records with no distribution exceeding basis\" has two readings. It could limit the question to records where no distribution exceeded basis, which gives yes. It could also ask the filer to confirm that no distribution exceeded basis, which gives no. \"Records\" is also unclear: it could mean the filer's own basis records or the payer's."
+    bound: ""
+```

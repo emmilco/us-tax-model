@@ -1,0 +1,13 @@
+lines:
+  - key: "13"
+    status: MATCH
+    reason: "Schedule D line 13 is capital gain distributions; the restatement uses the Form 1099-DIV box 2a capital gain distributions helper subject to distribution screening."
+  - key: "15"
+    status: MATCH
+    reason: "The IRS text says to combine lines 8a through 14 in column (h), and the restatement adds the same lines, with line 14 treated as a negative loss."
+  - key: "20"
+    status: MATCH
+    reason: "The IRS text asks whether lines 18 and 19 are both zero or blank and whether Form 4952 is not being filed, which is what the restatement checks."
+  - key: "22"
+    status: MATCH
+    reason: "The IRS text asks whether there are qualified dividends on Form 1040 line 3a, and the restatement checks whether qualified dividends are greater than zero."

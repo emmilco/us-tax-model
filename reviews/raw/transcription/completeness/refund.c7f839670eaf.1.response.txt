@@ -1,0 +1,13 @@
+claims:
+  - item: "refund.taxable"
+    sentences:
+      - quote: "2. You received a refund other than an income tax refund, such as a general sales tax or real property tax refund, in 2025 of an amount deducted or credit claimed in an earlier year."
+        page: "i1040gi p. 89"
+      - quote: "2. You received a refund other than an income tax refund, such as a general sales tax or real property tax refund, in 2025 of an amount deducted or credit claimed in an earlier year."
+        page: "p525 p. 24"
+      - quote: "Enter your state or local income tax refund on Schedule 1 (Form 1040), line 1, and the total of all other recoveries as other income on Schedule 1 (Form 1040), line 8z."
+        page: "p525 p. 25"
+      - quote: "If you aren’t required to include all of your recoveries in your income, and you have both a state income tax refund and other itemized deduction recoveries, you must allocate the taxable recoveries between the state income tax refund you report on Schedule 1 (Form 1040 or 1040-NR), line 1, and the amount you report as other income on Schedule 1 (Form 1040 or 1040-NR), line 8z."
+        page: "p525 p. 25"
+    why_uncovered: "The encoding asks only about state or local income tax refunds and has a trade-or-business income tax refund gate, but it never asks whether any refund is a non-income-tax refund (such as general sales or real property tax) or whether the filer has other itemized deduction recoveries. It also has no refusal for those situations, so Pub. 525 Worksheet 2 and the required allocation between Schedule 1 line 1 and line 8z are never invoked; refund.taxable simply uses the single-refund worksheet."
+    effect: "amount"

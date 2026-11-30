@@ -1,0 +1,9 @@
+```yaml
+verdict: "WIDE"
+findings:
+  - kind: "WIDE"
+    situation: "A filer who claims the low-income housing credit (section 42) on the building, which does not reduce depreciable basis, would truthfully answer Yes to 'a credit ... for part of its cost' and be screened out even though no basis reduction applies."
+    source_text: "i4562 p. 11, Column (c): \"From that result, subtract any credits and deductions allocable to the property. The following are examples of some credits and deductions that reduce the basis for depreciation.\""
+    why: "The question asks 'Did you take a credit or special deduction for part of its cost' without limiting it to credits that reduce the basis for depreciation. The line needs a Yes only for credits or deductions that reduce basis, so a cost-based credit that leaves basis unchanged produces a Yes the line must not have."
+    bound: ""
+```

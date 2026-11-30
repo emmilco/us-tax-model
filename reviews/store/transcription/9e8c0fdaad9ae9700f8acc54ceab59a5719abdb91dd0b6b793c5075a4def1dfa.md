@@ -54,7 +54,7 @@ One pass of a review, stored once (tools/transcription/review_store.py); the for
 | output token budget | transport default (65536 for DeepSeek) |
 | interface normalization | a definition's own namespace prefix may be removed from exact published ids; raw response unchanged |
 | subject sha256 | 6315fc0ef176ca9697ff774da90ac32e32342375daa1699e8aeb8c7874e54dfc |
-| receipt | .transcription/household.lines-ce94e78ba6d9 |
+| receipt | reviews/raw/transcription/household.lines-ce94e78ba6d9 |
 | printed lines compared | 5 |
 | agree / disagree / missing | 1 / 4 / 0 |
 | extra printed lines in second | none |

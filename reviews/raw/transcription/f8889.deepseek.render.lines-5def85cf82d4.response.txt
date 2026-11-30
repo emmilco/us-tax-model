@@ -1,0 +1,10 @@
+lines:
+  - key: "13"
+    status: MATCH
+    reason: "The IRS instructions say generally to enter the smaller of line 2 or line 12; the program uses that figure when HSA contributions exist and $0 otherwise, within the cases its refusals exclude."
+  - key: "16"
+    status: MATCH
+    reason: "The IRS line says subtract line 15 from line 14c, and if zero or less enter -0-; the helper does exactly that, with zero when there are no distributions."
+  - key: "17b"
+    status: MATCH
+    reason: "The IRS line says enter 20% (0.20) of the distributions included on line 16 that are subject to the additional 20% tax; the program multiplies the subject amount by 20% and returns zero when line 16 is zero."

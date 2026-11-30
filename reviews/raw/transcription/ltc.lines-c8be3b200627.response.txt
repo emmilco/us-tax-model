@@ -1,0 +1,11 @@
+```yaml
+lines:
+  - id: ltc.amount
+    printed: "(helper)"
+    label: "For coverage under a qualified long-term care insurance contract, enter for each person covered the smaller of (a) or (b). (a) Total payments made for that person during the year. (b) The amount shown below. Use the person's age at the end of the tax year."
+    type: NonNegDollars
+    expr:
+      op: smaller_of
+      of: [ltc.payments, ltc.limit]
+    note: "Per-person amount for Form 7206 line 2 is the smaller of 2(a) (ltc.payments) and 2(b) (ltc.limit, the age-based limit reviewed separately). The line 2 total over persons is outside this slice. The instruction that the line 2 amounts for one person on all Forms 7206 together can't exceed that person's limit is not computed here. The screening question sc.hi_screen excludes long-term care coverage entered for more than one business."
+```

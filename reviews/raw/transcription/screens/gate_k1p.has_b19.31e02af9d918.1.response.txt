@@ -1,0 +1,16 @@
+```yaml
+verdict: "NARROW"
+findings:
+  - kind: "NARROW"
+    situation: "The partner's share of partnership liabilities falls (item K) by more than their basis, but box 19 is blank because no cash, securities or property was actually distributed. The filer truthfully answers no, so dist_over is never asked and the section 731 gain is silently dropped."
+    irs_text: "i1065sk1 p. 25, Box 19: \"Code A, however, doesn't include deemed distributions of money under section 752(b); see Code D, later.\" and \"To the extent the cash and the FMV of the securities ... received exceed the adjusted basis of your partnership interest immediately before the distribution, the excess is treated as gain from the sale or exchange of your partnership interest.\""
+    why: "A decrease in liability share is a deemed distribution of money under section 752(b), and the gated question itself counts 'any fall in your share of its debts (item K)'. Yet the gate only asks whether box 19 shows an amount, so a filer whose deemed distribution appears only in item K answers no and the gain is never reached."
+  - kind: "UNCLEAR"
+    situation: "The partnership reports a section 752(b) deemed distribution under box 19 code D, or the filer is unsure whether a liability decrease shown in item K counts as a box 19 distribution."
+    irs_text: "i1065sk1 p. 25, Box 19: \"Code A, however, doesn't include deemed distributions of money under section 752(b); see Code D, later.\""
+    why: "A filer could read 'Does box 19 (distributions) show an amount?' as covering only actual distributions. Whether a deemed distribution from reduced debt share shows up in box 19 depends on how the partnership reported it, which the gate question does not address."
+  - kind: "WIDE"
+    situation: "Box 19 shows only code A cash that is less than basis."
+    irs_text: "i1065sk1 p. 25, Box 19, Code A: \"To the extent the cash ... exceed the adjusted basis ... the excess is treated as gain\""
+    why: "Both gated questions are asked even though neither line gets an amount. This is acceptable because gates lean to yes."
+```

@@ -1,0 +1,522 @@
+lines:
+  - id: ira.line1a
+    printed: "1a"
+    label: "Were you covered by a retirement plan (see Were You Covered by a Retirement Plan)?"
+    type: Bool
+    expr: {op: test, gt: [ira.h_you_covered_count, {const: 0, type: Count}]}
+  - id: ira.line1b
+    printed: "1b"
+    label: "If married filing jointly, was your spouse covered by a retirement plan?"
+    type: Bool
+    expr: {op: test, gt: [ira.h_spouse_covered_count, {const: 0, type: Count}]}
+  - id: ira.line2a
+    printed: "2a"
+    label: "Enter the amount shown below that applies to you."
+    type: NonNegDollars
+    expr:
+      op: choose
+      alternatives:
+        - guard: {op: test, all: [ira.joint, {op: test, eq: [ira.line1a, {const: false}]}]}
+          then: ira.h_line2_not_covered
+        - guard: {op: test, not: {op: test, all: [ira.joint, {op: test, eq: [ira.line1a, {const: false}]}]}}
+          then: ira.h_line2
+    note: "The IRS text gives $89,000 for married filing separately who lived apart all year, but the supplied parameter catalog has no such amount; the parameter ira.line2 returns $10,000 for MFS. This limitation is recorded rather than inventing a parameter."
+  - id: ira.line2b
+    printed: "2b"
+    label: "Enter the amount shown below that applies to you."
+    type: NonNegDollars
+    expr:
+      op: choose
+      alternatives:
+        - guard: {op: test, eq: [ira.joint, {const: false}]}
+          then: ira.h_zero
+        - guard: {op: test, all: [ira.joint, {op: test, eq: [ira.line1b, {const: false}]}]}
+          then: ira.h_line2_not_covered
+        - guard: {op: test, all: [ira.joint, {op: test, eq: [ira.line1b, {const: true}]}]}
+          then: ira.h_line2
+    note: "The IRS text gives $89,000 for married filing separately who lived apart all year, but the supplied parameter catalog has no such amount; the parameter ira.line2 returns $10,000 for MFS. This limitation is recorded rather than inventing a parameter."
+  - id: ira.line3
+    printed: "3"
+    label: "Enter the amount from Form 1040 or 1040-SR, line 9."
+    type: Dollars
+    expr: {op: copy, from: f1040.line9}
+  - id: ira.line4
+    printed: "4"
+    label: "Enter the total of the amounts from Schedule 1, lines 11 through 19a, plus 23 and 25."
+    type: NonNegDollars
+    expr: {op: sum, of: [s1.line11, s1.line13, s1.line15, s1.line16, s1.line17, s1.line18, s1.line19a, s1.line25]}
+    refuses: [scope.schedule1]
+  - id: ira.line5
+    printed: "5"
+    label: "Subtract line 4 from line 3. If married filing jointly, enter the result in both columns."
+    type: Dollars
+    expr: {op: subtract, from: ira.line3, take: ira.line4}
+  - id: ira.line6a
+    printed: "6a"
+    label: "Is the amount on line 5 less than the amount on line 2? If Yes, subtract line 5 from line 2 in each column."
+    type: NonNegDollars
+    expr: {op: subtract_floor0, from: ira.line2a, take: ira.line5}
+  - id: ira.line6b
+    printed: "6b"
+    label: "Is the amount on line 5 less than the amount on line 2? If Yes, subtract line 5 from line 2 in each column."
+    type: NonNegDollars
+    expr: {op: subtract_floor0, from: ira.line2b, take: ira.line5}
+  - id: ira.line7a
+    printed: "7a"
+    label: "Multiply lines 6a and 6b by the percentage below that applies to you. If the result isn't a multiple of $10, increase it to the next multiple of $10. If the result is $200 or more, enter the result. But if it is less than $200, enter $200."
+    type: NonNegDollars
+    expr:
+      op: choose
+      alternatives:
+        - guard: {op: test, eq: [ira.anyone_covered, {const: false}]}
+          then: ira.h_limit_you
+        - guard: {op: test, all: [ira.anyone_covered, {op: test, ge: [ira.line5, ira.line2a]}]}
+          then: ira.h_zero
+        - guard: {op: test, all: [ira.anyone_covered, {op: test, lt: [ira.line5, ira.line2a]}]}
+          then: ira.h_reduced_a
+  - id: ira.line7b
+    printed: "7b"
+    label: "Multiply lines 6a and 6b by the percentage below that applies to you. If the result isn't a multiple of $10, increase it to the next multiple of $10. If the result is $200 or more, enter the result. But if it is less than $200, enter $200."
+    type: NonNegDollars
+    expr:
+      op: choose
+      alternatives:
+        - guard: {op: test, eq: [ira.joint, {const: false}]}
+          then: ira.h_zero
+        - guard: {op: test, all: [ira.joint, {op: test, eq: [ira.anyone_covered, {const: false}]}]}
+          then: ira.h_limit_spouse
+        - guard: {op: test, all: [ira.joint, ira.anyone_covered, {op: test, ge: [ira.line5, ira.line2b]}]}
+          then: ira.h_zero
+        - guard: {op: test, all: [ira.joint, ira.anyone_covered, {op: test, lt: [ira.line5, ira.line2b]}]}
+          then: ira.h_reduced_b
+  - id: ira.line8
+    printed: "8"
+    label: "Enter the total of your (and your spouse's) wages, salaries, tips, etc., alimony and separate maintenance payments reported on Schedule 1, line 2a, and nontaxable combat pay."
+    type: NonNegDollars
+    expr: {op: sum, of: [ira.h_wages_total, s1.line2a]}
+    refuses: [ira.special, ira.combat_gate]
+    note: "Nontaxable combat pay is included in the IRS line but no amount is provided; the line refuses when combat pay is indicated."
+  - id: ira.line9
+    printed: "9"
+    label: "Enter the earned income you (and your spouse if filing jointly) received as a self-employed individual or a partner. Generally, this is your net earnings from self-employment if your personal services were a material income-producing factor, minus any deductions on Schedule 1, lines 15 and 16. If zero or less, enter -0-."
+    type: NonNegDollars
+    expr: {op: subtract_floor0, from: ira.h_se_after15, take: s1.line16}
+    refuses: [ira.se_capital]
+  - id: ira.line10
+    printed: "10"
+    label: "Add lines 8 and 9."
+    type: NonNegDollars
+    expr: {op: sum, of: [ira.line8, ira.line9]}
+  - id: ira.line11a
+    printed: "11a"
+    label: "Enter traditional IRA contributions made, or that will be made by the due date of your 2025 return not counting extensions (April 15, 2026, for most people), for 2025 to your IRA."
+    type: NonNegDollars
+    expr: {op: sum_over, collection: person, field: person.ira_trad, where: {op: test, eq: [person.role, {const: "taxpayer"}]}}
+  - id: ira.line11b
+    printed: "11b"
+    label: "Enter traditional IRA contributions made, or that will be made by the due date of your 2025 return not counting extensions (April 15, 2026, for most people), for 2025 to your spouse's IRA."
+    type: NonNegDollars
+    expr: {op: sum_over, collection: person, field: person.ira_trad, where: {op: test, eq: [person.role, {const: "spouse"}]}}
+  - id: ira.line12a
+    printed: "12a"
+    label: "On line 12a, enter the smallest of line 7a, 10, or 11a. This is the most you can deduct."
+    type: NonNegDollars
+    expr: {op: smaller_of, of: [ira.h_smaller_a1, ira.line11a]}
+  - id: ira.line12b
+    printed: "12b"
+    label: "On line 12b, enter the smallest of line 7b, 10, or 11b. This is the most you can deduct."
+    type: NonNegDollars
+    expr: {op: smaller_of, of: [ira.h_smaller_b1, ira.line11b]}
+
+  - id: ira.h_zero
+    printed: "(helper)"
+    label: "Zero"
+    type: NonNegDollars
+    expr: {op: param, ref: sales.zero}
+  - id: ira.h_min
+    printed: "(helper)"
+    label: "Minimum deductible amount"
+    type: NonNegDollars
+    expr: {op: param, ref: ira.min}
+  - id: ira.h_limit
+    printed: "(helper)"
+    label: "IRA limit under age 50"
+    type: NonNegDollars
+    expr: {op: param, ref: ira.limit}
+  - id: ira.h_limit_50
+    printed: "(helper)"
+    label: "IRA limit age 50 or older"
+    type: NonNegDollars
+    expr: {op: param, ref: ira.limit_50}
+  - id: ira.h_line2
+    printed: "(helper)"
+    label: "Line 2 amount from filing status parameter"
+    type: NonNegDollars
+    expr: {op: param, ref: ira.line2}
+  - id: ira.h_line2_not_covered
+    printed: "(helper)"
+    label: "Line 2 amount for person not covered by a plan"
+    type: NonNegDollars
+    expr: {op: param, ref: ira.line2_not_covered}
+  - id: ira.h_kbh_none
+    printed: "(helper)"
+    label: "Kay Bailey Hutchison threshold, no spouse age 50"
+    type: NonNegDollars
+    expr: {op: param, ref: ira.kbh_none}
+  - id: ira.h_kbh_one
+    printed: "(helper)"
+    label: "Kay Bailey Hutchison threshold, one spouse age 50"
+    type: NonNegDollars
+    expr: {op: param, ref: ira.kbh_one}
+  - id: ira.h_kbh_both
+    printed: "(helper)"
+    label: "Kay Bailey Hutchison threshold, both spouses age 50"
+    type: NonNegDollars
+    expr: {op: param, ref: ira.kbh_both}
+  - id: ira.joint
+    printed: "(helper)"
+    label: "Filing status is married filing jointly"
+    type: Bool
+    expr: {op: test, eq: [f1040.status, {const: "mfj"}]}
+  - id: ira.qss
+    printed: "(helper)"
+    label: "Filing status is qualifying surviving spouse"
+    type: Bool
+    expr: {op: test, eq: [f1040.status, {const: "qss"}]}
+  - id: ira.joint_type
+    printed: "(helper)"
+    label: "Filing status is married filing jointly or qualifying surviving spouse"
+    type: Bool
+    expr: {op: test, any: [ira.joint, ira.qss]}
+  - id: ira.mfs
+    printed: "(helper)"
+    label: "Filing status is married filing separately"
+    type: Bool
+    expr: {op: test, eq: [f1040.status, {const: "mfs"}]}
+  - id: ira.single
+    printed: "(helper)"
+    label: "Filing status is single"
+    type: Bool
+    expr: {op: test, eq: [f1040.status, {const: "single"}]}
+  - id: ira.hoh
+    printed: "(helper)"
+    label: "Filing status is head of household"
+    type: Bool
+    expr: {op: test, eq: [f1040.status, {const: "hoh"}]}
+  - id: ira.h_you_covered_count
+    printed: "(helper)"
+    label: "Count of taxpayer covered by a retirement plan"
+    type: Count
+    expr:
+      op: sum_over
+      collection: person
+      field: person.one
+      where:
+        op: test
+        all:
+          - {op: test, eq: [person.role, {const: "taxpayer"}]}
+          - {op: test, eq: [person.ira_work_plan, {const: true}]}
+  - id: ira.h_spouse_covered_count
+    printed: "(helper)"
+    label: "Count of spouse covered by a retirement plan"
+    type: Count
+    expr:
+      op: sum_over
+      collection: person
+      field: person.one
+      where:
+        op: test
+        all:
+          - {op: test, eq: [person.role, {const: "spouse"}]}
+          - {op: test, eq: [person.ira_work_plan, {const: true}]}
+  - id: ira.anyone_covered
+    printed: "(helper)"
+    label: "Either taxpayer or spouse (if joint) was covered by a retirement plan"
+    type: Bool
+    expr: {op: test, any: [ira.line1a, {op: test, all: [ira.joint, ira.line1b]}]}
+  - id: ira.cov_gate
+    printed: "(helper)"
+    label: "Coverage gate"
+    type: Bool
+    expr: {op: copy, from: ira.anyone_covered}
+  - id: ira.h_you_age50_count
+    printed: "(helper)"
+    label: "Count of taxpayer age 50 or older"
+    type: Count
+    expr:
+      op: sum_over
+      collection: person
+      field: person.one
+      where:
+        op: test
+        all:
+          - {op: test, eq: [person.role, {const: "taxpayer"}]}
+          - {op: test, eq: [person.ira_age50, {const: true}]}
+  - id: ira.h_spouse_age50_count
+    printed: "(helper)"
+    label: "Count of spouse age 50 or older"
+    type: Count
+    expr:
+      op: sum_over
+      collection: person
+      field: person.one
+      where:
+        op: test
+        all:
+          - {op: test, eq: [person.role, {const: "spouse"}]}
+          - {op: test, eq: [person.ira_age50, {const: true}]}
+  - id: ira.you_age50
+    printed: "(helper)"
+    label: "Taxpayer is age 50 or older"
+    type: Bool
+    expr: {op: test, gt: [ira.h_you_age50_count, {const: 0, type: Count}]}
+  - id: ira.spouse_age50
+    printed: "(helper)"
+    label: "Spouse is age 50 or older"
+    type: Bool
+    expr: {op: test, gt: [ira.h_spouse_age50_count, {const: 0, type: Count}]}
+  - id: ira.h_age50_count
+    printed: "(helper)"
+    label: "Total count of persons age 50 or older"
+    type: Count
+    expr:
+      op: sum_over
+      collection: person
+      field: person.one
+      where: {op: test, eq: [person.ira_age50, {const: true}]}
+  - id: ira.kbh_threshold
+    printed: "(helper)"
+    label: "Kay Bailey Hutchison spousal IRA threshold"
+    type: NonNegDollars
+    expr:
+      op: choose
+      alternatives:
+        - guard: {op: test, eq: [ira.h_age50_count, {const: 0, type: Count}]}
+          then: ira.h_kbh_none
+        - guard: {op: test, eq: [ira.h_age50_count, {const: 1, type: Count}]}
+          then: ira.h_kbh_one
+        - guard: {op: test, ge: [ira.h_age50_count, {const: 2, type: Count}]}
+          then: ira.h_kbh_both
+  - id: ira.kbh_short
+    printed: "(helper)"
+    label: "Joint return with line 10 below the Kay Bailey Hutchison threshold"
+    type: Bool
+    expr: {op: test, all: [ira.joint, {op: test, lt: [ira.line10, ira.kbh_threshold]}]}
+  - id: ira.h_trad_count
+    printed: "(helper)"
+    label: "Count of persons with traditional IRA contributions"
+    type: Count
+    expr:
+      op: sum_over
+      collection: person
+      field: person.one
+      where: {op: test, eq: [person.sav_trad, {const: true}]}
+  - id: ira.h_roth_total
+    printed: "(helper)"
+    label: "Total Roth IRA contributions"
+    type: NonNegDollars
+    expr: {op: sum_over, collection: person, field: person.sav_roth}
+  - id: ira.h_both_kinds_count
+    printed: "(helper)"
+    label: "Count of persons with both traditional and Roth IRA contributions"
+    type: Count
+    expr:
+      op: sum_over
+      collection: person
+      field: person.one
+      where:
+        op: test
+        all:
+          - {op: test, eq: [person.sav_trad, {const: true}]}
+          - {op: test, gt: [person.sav_roth, {const: 0}]}
+  - id: ira.both_kinds
+    printed: "(helper)"
+    label: "Joint return with both traditional and Roth IRA contributions"
+    type: Bool
+    expr: {op: test, all: [ira.joint, {op: test, gt: [ira.h_both_kinds_count, {const: 0, type: Count}]}]}
+  - id: ira.special_gate
+    printed: "(helper)"
+    label: "Special income or repayment screening gate"
+    type: Bool
+    expr: {op: copy, from: ira.special}
+  - id: ira.combat_gate
+    printed: "(helper)"
+    label: "Nontaxable combat pay screening gate"
+    type: Bool
+    expr: {op: copy, from: s8812.combat_pay}
+    note: "Uses s8812.combat_pay as the only available combat-pay indicator; the amount is not provided."
+  - id: ira.excl_gate
+    printed: "(helper)"
+    label: "Excluded income screening gate"
+    type: Bool
+    expr: {op: copy, from: sa.excluded_income}
+    note: "The IRS text also mentions Form 8815 and employer-provided adoption benefits, which are not separately modeled."
+  - id: ira.h_wages_total
+    printed: "(helper)"
+    label: "Total wages, salaries, tips"
+    type: NonNegDollars
+    expr: {op: sum_over, collection: person, field: person.wages}
+  - id: ira.h_se_total
+    printed: "(helper)"
+    label: "Total net earnings from self-employment"
+    type: NonNegDollars
+    expr: {op: sum_over, collection: person, field: person.se_line6}
+  - id: ira.h_se_after15
+    printed: "(helper)"
+    label: "Self-employment earned income after Schedule 1 line 15"
+    type: NonNegDollars
+    expr: {op: subtract_floor0, from: ira.h_se_total, take: s1.line15}
+  - id: ira.h_total_contrib
+    printed: "(helper)"
+    label: "Total traditional IRA contributions"
+    type: NonNegDollars
+    expr: {op: sum, of: [ira.line11a, ira.line11b]}
+  - id: ira.over_comp
+    printed: "(helper)"
+    label: "Total contributions exceed earned income"
+    type: Bool
+    expr: {op: test, gt: [ira.h_total_contrib, ira.line10]}
+  - id: ira.h_p70_a
+    printed: "(helper)"
+    label: "Product at 70% for taxpayer"
+    type: NonNegDollars
+    expr: {op: multiply_rate, amount: ira.line6a, rate: {param: ira.rate_70}}
+  - id: ira.h_p80_a
+    printed: "(helper)"
+    label: "Product at 80% for taxpayer"
+    type: NonNegDollars
+    expr: {op: multiply_rate, amount: ira.line6a, rate: {param: ira.rate_80}}
+  - id: ira.h_p35_a
+    printed: "(helper)"
+    label: "Product at 35% for taxpayer"
+    type: NonNegDollars
+    expr: {op: multiply_rate, amount: ira.line6a, rate: {param: ira.rate_35}}
+  - id: ira.h_p40_a
+    printed: "(helper)"
+    label: "Product at 40% for taxpayer"
+    type: NonNegDollars
+    expr: {op: multiply_rate, amount: ira.line6a, rate: {param: ira.rate_40}}
+  - id: ira.h_use_70_80_a
+    printed: "(helper)"
+    label: "Taxpayer uses 70%/80% rates"
+    type: Bool
+    expr:
+      op: test
+      any:
+        - {op: test, not: {op: test, eq: [ira.joint_type, {const: true}]}}
+        - {op: test, all: [ira.joint, {op: test, eq: [ira.line1a, {const: false}]}]}
+  - id: ira.h_product_a
+    printed: "(helper)"
+    label: "Taxpayer product before rounding"
+    type: NonNegDollars
+    expr:
+      op: choose
+      alternatives:
+        - guard: {op: test, all: [ira.h_use_70_80_a, ira.you_age50]}
+          then: ira.h_p80_a
+        - guard: {op: test, all: [ira.h_use_70_80_a, {op: test, eq: [ira.you_age50, {const: false}]}]}
+          then: ira.h_p70_a
+        - guard: {op: test, all: [{op: test, eq: [ira.h_use_70_80_a, {const: false}]}, ira.you_age50]}
+          then: ira.h_p40_a
+        - guard: {op: test, all: [{op: test, eq: [ira.h_use_70_80_a, {const: false}]}, {op: test, eq: [ira.you_age50, {const: false}]}]}
+          then: ira.h_p35_a
+  - id: ira.h_round10_a
+    printed: "(helper)"
+    label: "Taxpayer product rounded up to next $10"
+    type: NonNegDollars
+    expr: {op: round, of: ira.h_product_a, unit: 1000, rule: up}
+  - id: ira.h_reduced_a
+    printed: "(helper)"
+    label: "Taxpayer reduced amount with $200 floor"
+    type: NonNegDollars
+    expr: {op: larger_of, of: [ira.h_round10_a, ira.h_min]}
+  - id: ira.h_limit_you
+    printed: "(helper)"
+    label: "Taxpayer applicable IRA limit"
+    type: NonNegDollars
+    expr:
+      op: choose
+      alternatives:
+        - guard: {op: test, eq: [ira.you_age50, {const: true}]}
+          then: ira.h_limit_50
+        - guard: {op: test, eq: [ira.you_age50, {const: false}]}
+          then: ira.h_limit
+  - id: ira.h_p70_b
+    printed: "(helper)"
+    label: "Product at 70% for spouse"
+    type: NonNegDollars
+    expr: {op: multiply_rate, amount: ira.line6b, rate: {param: ira.rate_70}}
+  - id: ira.h_p80_b
+    printed: "(helper)"
+    label: "Product at 80% for spouse"
+    type: NonNegDollars
+    expr: {op: multiply_rate, amount: ira.line6b, rate: {param: ira.rate_80}}
+  - id: ira.h_p35_b
+    printed: "(helper)"
+    label: "Product at 35% for spouse"
+    type: NonNegDollars
+    expr: {op: multiply_rate, amount: ira.line6b, rate: {param: ira.rate_35}}
+  - id: ira.h_p40_b
+    printed: "(helper)"
+    label: "Product at 40% for spouse"
+    type: NonNegDollars
+    expr: {op: multiply_rate, amount: ira.line6b, rate: {param: ira.rate_40}}
+  - id: ira.h_use_70_80_b
+    printed: "(helper)"
+    label: "Spouse uses 70%/80% rates"
+    type: Bool
+    expr: {op: test, eq: [ira.line1b, {const: false}]}
+  - id: ira.h_product_b
+    printed: "(helper)"
+    label: "Spouse product before rounding"
+    type: NonNegDollars
+    expr:
+      op: choose
+      alternatives:
+        - guard: {op: test, eq: [ira.joint, {const: false}]}
+          then: ira.h_zero
+        - guard: {op: test, all: [ira.joint, ira.h_use_70_80_b, ira.spouse_age50]}
+          then: ira.h_p80_b
+        - guard: {op: test, all: [ira.joint, ira.h_use_70_80_b, {op: test, eq: [ira.spouse_age50, {const: false}]}]}
+          then: ira.h_p70_b
+        - guard: {op: test, all: [ira.joint, {op: test, eq: [ira.h_use_70_80_b, {const: false}]}, ira.spouse_age50]}
+          then: ira.h_p40_b
+        - guard: {op: test, all: [ira.joint, {op: test, eq: [ira.h_use_70_80_b, {const: false}]}, {op: test, eq: [ira.spouse_age50, {const: false}]}]}
+          then: ira.h_p35_b
+  - id: ira.h_round10_b
+    printed: "(helper)"
+    label: "Spouse product rounded up to next $10"
+    type: NonNegDollars
+    expr: {op: round, of: ira.h_product_b, unit: 1000, rule: up}
+  - id: ira.h_reduced_b
+    printed: "(helper)"
+    label: "Spouse reduced amount with $200 floor"
+    type: NonNegDollars
+    expr: {op: larger_of, of: [ira.h_round10_b, ira.h_min]}
+  - id: ira.h_limit_spouse
+    printed: "(helper)"
+    label: "Spouse applicable IRA limit"
+    type: NonNegDollars
+    expr:
+      op: choose
+      alternatives:
+        - guard: {op: test, eq: [ira.spouse_age50, {const: true}]}
+          then: ira.h_limit_50
+        - guard: {op: test, eq: [ira.spouse_age50, {const: false}]}
+          then: ira.h_limit
+  - id: ira.h_smaller_a1
+    printed: "(helper)"
+    label: "Smaller of line 7a and line 10"
+    type: NonNegDollars
+    expr: {op: smaller_of, of: [ira.line7a, ira.line10]}
+  - id: ira.h_smaller_b1
+    printed: "(helper)"
+    label: "Smaller of line 7b and line 10"
+    type: NonNegDollars
+    expr: {op: smaller_of, of: [ira.line7b, ira.line10]}
+  - id: ira.line20
+    printed: "(helper)"
+    label: "IRA deduction (Schedule 1, line 20)."
+    type: NonNegDollars
+    expr: {op: sum, of: [ira.line12a, ira.line12b]}
+    refuses: [ira.special, ira.combat_gate, ira.excl_gate, ira.both_kinds, ira.kbh_short, ira.deduct_less, scope.schedule1, ira.se_capital]

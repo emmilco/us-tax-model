@@ -1,0 +1,94 @@
+```yaml
+claims:
+  - item: "rental.line22"
+    sentences:
+      - quote: "If you were a real estate professional for 2025, any rental real estate activity in which you materially participated is not a passive activity."
+        page: "i1040se p. 3"
+      - quote: "You were a real estate professional for the year only if you met both of the following conditions."
+        page: "i1040se p. 3"
+      - quote: "If you are married filing jointly, either you or your spouse must meet both of the above conditions without taking into account services performed by the other spouse."
+        page: "i1040se p. 3"
+      - quote: "A rental activity is a passive activity even if you materially participated in the activity (unless it’s a rental real estate activity in which you materially participated and you were a real estate professional)."
+        page: "i8582 p. 3"
+      - quote: "If you were a real estate professional for 2025, complete Schedule E, line 43."
+        page: "i1040se p. 4"
+    why_uncovered: "No question asks whether the filer was a real estate professional who materially participated. No refusal covers that case. The encoding always routes a loss through Form 8582 Parts IV/V–VIII and limits line 22, which is wrong for a nonpassive real estate professional's loss. Line 43 is never prompted."
+    effect: "amount"
+  - item: "rental.line12"
+    sentences:
+      - quote: "If your rental real estate activity is a trade or business, you must file Form 8990 to deduct any interest expenses of that rental real estate activity unless you meet one of the filing exceptions in the Instructions for Form 8990."
+        page: "i1040se p. 7"
+      - quote: "Follow the instructions under How to report, later, but report the reduced interest on lines 12 and 13."
+        page: "i1040se p. 7"
+    why_uncovered: "No question asks whether the rental is a trade or business subject to the section 163(j) limit. No Form 8990 refusal exists. Interest on lines 12 and 13 is always taken in full."
+    effect: "amount"
+  - item: "rental.line13"
+    sentences:
+      - quote: "Certain expenses you pay to obtain a mortgage on your rental property can’t be deducted as interest."
+        page: "p527 p. 5"
+      - quote: "Attach a statement to your return showing the name and address of the person who received Form 1098."
+        page: "i1040se p. 7"
+    why_uncovered: "The other-interest question tells the filer to spread 'points or loan fees' over the loan. It does not exclude mortgage commissions, abstract fees and recording fees, which must be added to basis instead. Nothing produces the required statement (and 'See attached' notation) when a co-borrower received the Form 1098."
+    effect: "amount"
+  - item: "rental.line10"
+    sentences:
+      - quote: "Do not deduct legal fees paid or incurred to defend or protect title to property, to recover property, or to develop or improve property."
+        page: "i1040se p. 6"
+      - quote: "Instead, you must capitalize these fees and add them to the property’s basis."
+        page: "i1040se p. 6"
+    why_uncovered: "The legal and professional fees question asks for all legal fees paid in 2025. It does not exclude title-defense, recovery or improvement legal fees, which must be capitalized."
+    effect: "amount"
+  - item: "rental.line19"
+    sentences:
+      - quote: "Do not deduct the value of your own labor or amounts paid for capital investments or capital improvements."
+        page: "i1040se p. 6"
+      - quote: "If you are a cash basis taxpayer, don’t deduct uncollected rent."
+        page: "p527 p. 5"
+      - quote: "If so, you can’t deduct these payments."
+        page: "p527 p. 5"
+      - quote: "You can also elect to deduct up to $15,000 of qualified costs paid or incurred in 2025 to remove architectural or transportation barriers to individuals with disabilities and the elderly."
+        page: "i1040se p. 6"
+    why_uncovered: "The 'Other costs of renting it' question excludes only depreciation. It does not tell the filer to leave out:
+      - their own labor;
+      - capital investments or improvements;
+      - uncollected rent;
+      - equipment lease payments that are really purchases.
+      It also does not cap barrier-removal costs at $15,000."
+    effect: "amount"
+  - item: "rental.line16"
+    sentences:
+      - quote: "If your mortgage payments include your real estate taxes, you can include only the amount the mortgage company actually paid to the taxing authority in 2025."
+        page: "i1040sca p. 6"
+      - quote: "Only taxes paid in 2025 and assessed prior to 2026 can be deducted for 2025."
+        page: "i1040sca p. 6"
+      - quote: "If you received a refund or rebate in 2025 of real estate taxes you paid in 2025, reduce your deduction by the amount of the refund or rebate."
+        page: "i1040sca p. 6"
+      - quote: "Don't include the following amounts on line 5b."
+        page: "i1040sca p. 6"
+    why_uncovered: "The taxes question excludes only charges for streets, sidewalks and water or sewer lines. It does not:
+      - limit escrowed taxes to amounts actually paid to the taxing authority;
+      - exclude 2026-assessed prepayments;
+      - net same-year refunds.
+      The personal part carried to Schedule A line 5b (rental.tax_personal) also does not strip itemized service charges, which are not deductible there."
+    effect: "amount"
+  - item: "rental.days_personal"
+    sentences:
+      - quote: "Donation of use of the property. You use a dwelling unit for personal purposes if:"
+        page: "p527 p. 26"
+    why_uncovered: "The personal-use questions list:
+      - owners and relatives;
+      - rent-free or below-fair-rent stays;
+      - home swaps.
+      They do not mention days used by a purchaser of the unit's use donated to a charity, which count as personal use. Those days could change the home test and the expense division."
+    effect: "eligibility"
+  - item: "rental.kind"
+    sentences:
+      - quote: "Report farm rental income and expenses on Form 4835 if: • You are an individual, • You received rental income based on crops or livestock produced by the tenant, and • You did not materially participate in the management or operation of the farm."
+        page: "i1040se p. 6"
+      - quote: "To make this election for your rental real estate business, check the “QJV” box on line 2 for each property that is part of the QJV."
+        page: "i1040se p. 2"
+      - quote: "Although you and your spouse will not each file your own Schedule E as part of the QJV, each of you must report your interest as separate properties on line 1 of Schedule E."
+        page: "i1040se p. 2"
+    why_uncovered: "The property-type question does not ask whether land rent is a crop or livestock share, which belongs on Form 4835 rather than Schedule E. No question or refusal handles the QJV election, its line 2 checkbox, or the required split into separate property entries for each spouse."
+    effect: "presentation"
+```

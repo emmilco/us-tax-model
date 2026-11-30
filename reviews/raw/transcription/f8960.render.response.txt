@@ -1,0 +1,78 @@
+```yaml
+lines:
+  - key: "1"
+    status: MATCH
+    reason: "The instructions say to include 'Form 1040 or 1040-SR, line 2b'. The unsupported refusal covers the interest adjustments that belong on line 7, such as interest from a non-section 1411 trade or business and self-charged interest."
+  - key: "2"
+    status: MATCH
+    reason: "The instructions say to include 'Form 1040 or 1040-SR, line 3b'. Section 404(k) dividends and other line 7 dividend adjustments fall under the unsupported refusal."
+  - key: "3"
+    status: MATCH
+    reason: "The line is zero because annuity income is refused under f8960.unsupported. That leaves no annuity gross income to enter."
+  - key: "4a"
+    status: MATCH
+    reason: "Rental, royalty, business and pass-through income is refused, so the line is zero within the supported cases."
+  - key: "4b"
+    status: MATCH
+    reason: "A non-section 1411 trade or business adjustment can only arise with business income, which is refused. Zero is correct within scope."
+  - key: "5b"
+    status: MATCH
+    reason: "The excluded dispositions (NUA, business property, former passive activities) are refused. A prior-year worksheet line 2(i) carryforward adjustment (lines 2(h)/2(i)) is refused by carryforward_adj, so zero is correct for the supported cases."
+  - key: "5c"
+    status: MATCH
+    reason: "The line is zero because dispositions of partnership interests or S corporation stock are refused as unsupported."
+  - key: "6"
+    status: MATCH
+    reason: "The line is zero because CFC and PFIC holdings are refused under f8960.unsupported."
+  - key: "7"
+    status: MATCH
+    reason: "Line 7 items are all refused, including section 1411 NOLs, 404(k) dividends and other NII adjustments. Prior-deduction recoveries are refused by f8960.refund, so zero is correct within scope."
+  - key: "9c"
+    status: MATCH
+    reason: "The instructions say miscellaneous investment expenses are 'generally no longer deductible'. Any other deductible investment expense is refused, so zero is correct."
+  - key: "10"
+    status: MATCH
+    reason: "The instructions say 'Early withdrawal penalty (Schedule 1 (Form 1040), line 18) is reported on Form 8960, line 10'. Other line 10 modifications, such as trader expenses, are refused."
+  - key: "4c"
+    status: MATCH
+    reason: "The form says 'Combine lines 4a and 4b'."
+  - key: "5a"
+    status: MISMATCH
+    reason: "The instructions say to combine 'Form 1040 or 1040-SR, line 7a, and Schedule 1 (Form 1040), line 4'. The restatement uses only line 7a, and no refusal covers every Schedule 1 line 4 gain or loss (for example a Form 4797 section 1244 stock loss)."
+  - key: "5d"
+    status: MATCH
+    reason: "The form says 'Combine lines 5a through 5c'."
+  - key: "8"
+    status: MATCH
+    reason: "The form says 'Combine lines 1, 2, 3, 4c, 5d, 6, and 7'."
+  - key: "9a"
+    status: MATCH
+    reason: "The instructions say to enter 'interest expense ... deducted on Schedule A (Form 1040), line 9'. That is Schedule A line 9 when itemizing and zero when no Schedule A deduction is taken."
+  - key: "9b"
+    status: MATCH
+    reason: "The line takes the allowable state and local income, real property and personal property taxes attributable to NII under a reasonable allocation, capped at Schedule A line 5e. Foreign tax deductions and the sales-tax election are refused through Schedule A, and the line is zero when the filer does not itemize."
+  - key: "9d"
+    status: MATCH
+    reason: "The form says 'Add lines 9a, 9b, and 9c'."
+  - key: "11"
+    status: MATCH
+    reason: "The form says 'Add lines 9d and 10'."
+  - key: "12"
+    status: MATCH
+    reason: "The form says 'Subtract Part II, line 11, from Part I, line 8. ... If zero or less, enter -0-'."
+  - key: "13"
+    status: MATCH
+    reason: "The instructions say that without a section 911 exclusion or CFC/PFIC ownership, 'your MAGI is your AGI as reported on Form 1040'. Those cases and K-1 MAGI adjustments are refused."
+  - key: "14"
+    status: MATCH
+    reason: "The thresholds match the instructions: $250,000 for MFJ and QSS, $125,000 for MFS, and $200,000 for single and HOH."
+  - key: "15"
+    status: MATCH
+    reason: "The form says 'Subtract line 14 from line 13. If zero or less, enter -0-'."
+  - key: "16"
+    status: MATCH
+    reason: "The form says 'Enter the smaller of line 12 or line 15'. When MAGI is not over the threshold, line 15 is zero, so entering zero gives the same value."
+  - key: "17"
+    status: MATCH
+    reason: "The form says 'Multiply line 16 by 3.8% (0.038)', which equals 38/1000."
+```

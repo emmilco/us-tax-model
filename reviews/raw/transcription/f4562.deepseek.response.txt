@@ -1,0 +1,136 @@
+lines:
+  - id: f4562.line12
+    printed: "12"
+    label: "Section 179 expense deduction. Add lines 9 and 10, but don’t enter more than line 11."
+    type: NonNegDollars
+    expr: {op: copy, from: sc.s179_allowed}
+    cite: "f4562 (2025) page 1 line 12; i4562 (2025) page 5"
+    note: "The per-business section 179 amount is taken from the catalog field sc.s179_allowed; the form’s internal lines 9 through 11 are outside this slice."
+  - id: f4562.line14
+    printed: "14"
+    label: "Special depreciation allowance for qualified property (other than listed property) placed in service during the tax year."
+    type: NonNegDollars
+    expr: {op: copy, from: sc.f14}
+    cite: "f4562 (2025) page 1 line 14; i4562 (2025) page 5"
+  - id: f4562.line17
+    printed: "17"
+    label: "MACRS deductions for assets placed in service in tax years beginning before 2025."
+    type: NonNegDollars
+    expr: {op: copy, from: sc.f17}
+    cite: "f4562 (2025) page 1 line 17; i4562 (2025) page 9"
+  - id: f4562.line19a
+    printed: "19a(g)"
+    label: "3-year property — depreciation deduction (column (g))."
+    type: NonNegDollars
+    expr: {op: copy, from: sc.f19_y3}
+    cite: "f4562 (2025) page 1 line 19a column (g); i4562 (2025) page 10"
+  - id: f4562.line19b
+    printed: "19b(g)"
+    label: "5-year property — depreciation deduction (column (g))."
+    type: NonNegDollars
+    expr: {op: copy, from: sc.f19_y5}
+    cite: "f4562 (2025) page 1 line 19b column (g); i4562 (2025) page 10"
+  - id: f4562.line19c
+    printed: "19c(g)"
+    label: "7-year property — depreciation deduction (column (g))."
+    type: NonNegDollars
+    expr: {op: copy, from: sc.f19_y7}
+    cite: "f4562 (2025) page 1 line 19c column (g); i4562 (2025) page 10"
+  - id: f4562.line19d
+    printed: "19d(g)"
+    label: "10-year property — depreciation deduction (column (g))."
+    type: NonNegDollars
+    expr: {op: copy, from: sc.f19_y10}
+    cite: "f4562 (2025) page 1 line 19d column (g); i4562 (2025) page 10"
+  - id: f4562.line19f
+    printed: "19f(g)"
+    label: "20-year property — depreciation deduction (column (g))."
+    type: NonNegDollars
+    expr: {op: copy, from: sc.f19_y20}
+    cite: "f4562 (2025) page 1 line 19f column (g); i4562 (2025) page 10"
+  - id: f4562.line19e
+    printed: "19e(g)"
+    label: "15-year property — depreciation deduction (column (g))."
+    type: NonNegDollars
+    expr: {op: copy, from: sc.f19_y15}
+    cite: "f4562 (2025) page 1 line 19e column (g); i4562 (2025) page 10"
+  - id: f4562.line21
+    printed: "21"
+    label: "Listed property. Enter amount from line 28."
+    type: NonNegDollars
+    expr: {op: copy, from: f4562.line28}
+    cite: "f4562 (2025) page 2 line 21"
+  - id: f4562.line22
+    printed: "22"
+    label: "Total. Add amounts from line 12, lines 14 through 17, lines 19 and 20 in column (g), and line 21."
+    type: NonNegDollars
+    expr:
+      op: sum
+      of:
+        - f4562.line12
+        - f4562.line14
+        - f4562.h_line15
+        - f4562.h_line16
+        - f4562.line17
+        - f4562.line19a
+        - f4562.line19b
+        - f4562.line19c
+        - f4562.line19d
+        - f4562.line19f
+        - f4562.line19e
+        - f4562.h_line19_rest
+        - f4562.h_line20
+        - f4562.line21
+    cite: "f4562 (2025) page 2 line 22; i4562 (2025) page 13"
+    note: "Lines 15, 19g through 19j, and 20a through 20e are represented as zero within the screened scope; line 16 is taken from sc.dep_other."
+  - id: f4562.line25
+    printed: "25"
+    label: "Special depreciation allowance for qualified listed property placed in service during the tax year and used more than 50% in a qualified business use."
+    type: NonNegDollars
+    expr: {op: copy, from: sc.f25}
+    cite: "f4562 (2025) page 2 line 25; i4562 (2025) page 13"
+  - id: f4562.line26h
+    printed: "26(h)"
+    label: "Property used more than 50% in a qualified business use — depreciation deduction (column (h))."
+    type: NonNegDollars
+    expr: {op: copy, from: sc.f26h}
+    cite: "f4562 (2025) page 2 line 26 column (h); i4562 (2025) page 15"
+  - id: f4562.line28
+    printed: "28"
+    label: "Add amounts in column (h), lines 25 through 27. Enter here and on line 21."
+    type: NonNegDollars
+    expr: {op: copy, from: sc.f28}
+    cite: "f4562 (2025) page 2 line 28"
+  - id: f4562.line29
+    printed: "29"
+    label: "Add amounts in column (i), line 26. Enter here and on line 7."
+    type: NonNegDollars
+    expr: {op: copy, from: sc.f29}
+    cite: "f4562 (2025) page 2 line 29"
+  - id: f4562.h_line15
+    printed: "(helper)"
+    label: "Property subject to section 168(f)(1) election (zero within the screened scope)."
+    type: NonNegDollars
+    expr: {op: param, ref: sales.zero}
+    cite: "f4562 (2025) page 1 line 15"
+    note: "The asset screening input excludes property depreciated by a method other than the MACRS percentage tables, so no section 168(f)(1) election amount is in scope."
+  - id: f4562.h_line16
+    printed: "(helper)"
+    label: "Other depreciation (including ACRS)."
+    type: NonNegDollars
+    expr: {op: copy, from: sc.dep_other}
+    cite: "f4562 (2025) page 1 line 16"
+  - id: f4562.h_line19_rest
+    printed: "(helper)"
+    label: "Lines 19g through 19j, column (g), zero within the screened scope."
+    type: NonNegDollars
+    expr: {op: param, ref: sales.zero}
+    cite: "f4562 (2025) page 1 lines 19g through 19j; i4562 (2025) page 10"
+    note: "Real property and other classes outside the asset collection are screened out, so these rows are zero in this slice."
+  - id: f4562.h_line20
+    printed: "(helper)"
+    label: "Lines 20a through 20e, column (g), zero within the screened scope."
+    type: NonNegDollars
+    expr: {op: param, ref: sales.zero}
+    cite: "f4562 (2025) page 1 lines 20a through 20e; i4562 (2025) page 12"
+    note: "ADS property is screened out of the asset collection, so these rows are zero in this slice."

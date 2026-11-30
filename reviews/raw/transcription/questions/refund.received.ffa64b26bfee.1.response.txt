@@ -1,0 +1,19 @@
+```yaml
+verdict: "WIDE"
+findings:
+  - kind: "WIDE"
+    situation: "A filer receives a Form 1099-G with box 8 checked, so the box 2 refund is of a tax that applies only to trade or business income, and the question tells them to include that box 2 amount in the total that feeds Schedule 1, line 1."
+    source_text: "f1099g p. 5: \"Box 8. If this box is checked, the amount in box 2 is attributable to an income tax that applies exclusively to income from a trade or business ... If taxable, report the amount in box 2 on Schedule C or F (Form 1040), as appropriate.\" Question: \"the total of box 2 of your Forms 1099-G (or a similar statement)\""
+    why: "The box 8 amount belongs on Schedule C or F, not on Schedule 1, line 1. The question does not tell the filer to leave it out, so it flows through worksheet line 1 to s1.line1 and may also be reported on Schedule C or F."
+    bound: ""
+  - kind: "WIDE"
+    situation: "A filer receives a state income tax refund in 2025 for tax year 2022 or 2023 (Form 1099-G box 3 shows a year other than 2024), and the question has them include it in the amount the worksheet tests against their 2024 Schedule A."
+    source_text: "i1040gi p. 88: \"If the refund was for a tax you paid in 2024 and you deducted state and local income taxes on your 2024 Schedule A, use the State and Local Income Tax Refund Worksheet\"; p. 89 Exception 1: \"You received a refund in 2025 that is for a tax year other than 2024.\" Question: \"State or local income tax refunds, credits or offsets you received in 2025\""
+    why: "Worksheet line 1 is meant only for a refund of 2024 tax, limited by the 2024 Schedule A, line 5d. The question counts refunds for any tax year, and no listed refusal sends other-year refunds to Pub. 525."
+    bound: ""
+  - kind: "WIDE"
+    situation: "A filer receives a refund from a jointly filed 2024 state return but is not filing a joint 2025 Form 1040 with the same person, and enters the full box 2 amount."
+    source_text: "i1040gi p. 89 Exception 9: \"You received a refund because of a jointly filed state or local income tax return, but you aren’t filing a joint 2025 Form 1040 or 1040-SR with the same person\"; p525 p. 24: \"any refund ... must be allocated to the person that paid the expense\""
+    why: "The worksheet needs only the filer's allocated share of the refund. The question asks for the whole box 2 total, and no listed refusal handles this case."
+    bound: ""
+```

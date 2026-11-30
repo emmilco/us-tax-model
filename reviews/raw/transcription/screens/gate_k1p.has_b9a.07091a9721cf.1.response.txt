@@ -1,0 +1,16 @@
+```yaml
+verdict: "NARROW"
+findings:
+  - kind: "NARROW"
+    situation: "The partnership sold depreciable real property used in its business, so the gain is net section 1231 gain reported in box 10 and its unrecaptured section 1250 portion is reported in box 9c, while box 9a is blank."
+    irs_text: "i1065sk1 p. 16, Box 9c: \"Report unrecaptured section 1250 gain from the sale or exchange of the partnership's business assets on line 5. ... If the partnership reports only unrecaptured section 1250 gain from the sale or exchange of its business assets, it'll enter a dollar amount in box 9c.\" Box 10: \"If the amount is ... a gain, report it in column (g) of Form 4797, line 2.\""
+    why: "Unrecaptured section 1250 gain from the sale of business assets comes from section 1231 gain, which the partnership reports in box 10, not box 9a. So box 9c can show an amount when box 9a is empty. A filer who truthfully answers no to the box 9a question never reaches the 9b/9c question, and the box 9c amount the Unrecaptured Section 1250 Gain Worksheet needs is dropped."
+  - kind: "NARROW"
+    situation: "The partnership's collectibles gain is exactly offset by other long-term capital losses, so box 9a nets to zero or is blank while box 9b shows the collectibles gain."
+    irs_text: "i1065sk1 p. 16, Box 9b: \"Report collectibles gain or loss on line 4 of the 28% Rate Gain Worksheet—Line 18 in the Instructions for Schedule D (Form 1040).\""
+    why: "Box 9a is a net figure across all long-term items, so it can be zero while the collectibles component in box 9b is not. The 28% Rate Gain Worksheet still uses the box 9b amount when the filer has other capital gains, so gating on box 9a drops it."
+  - kind: "UNCLEAR"
+    situation: "A filer reads the help text \"Both are parts of the gain in box 9a\" while box 9c reflects section 1231 gain shown in box 10."
+    irs_text: "i1065sk1 pp. 15-16: \"The information reported in boxes 9b and 9c relates to collectibles (28%) gain (loss) and unrecaptured section 1250 gain flowing through the partnership.\""
+    why: "The IRS text does not say 9b and 9c are parts of box 9a. The help text tells the filer otherwise, which can lead them to assume 9b and 9c don't matter when 9a is blank, and would wrongly support the gate."
+```

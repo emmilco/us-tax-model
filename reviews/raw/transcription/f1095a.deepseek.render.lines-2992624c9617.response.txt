@@ -1,0 +1,85 @@
+lines:
+  - key: "Does this Form 1095-A show coverage in all 12 months of 2025, with the same amount in column A every month and the same amount in column B every month?"
+    status: MATCH
+    reason: "Matches the Form 8962 line 10 test and the missing or incorrect SLCSP rules: all 12 months, column A unchanged, and corrected column B unchanged; otherwise No."
+  - key: "a_jan"
+    status: MATCH
+    reason: "Computes January column A; when the uniform helper is true the identical monthly column A amount is January, and otherwise it uses the January input per the monthly premium rules."
+  - key: "a_feb"
+    status: MATCH
+    reason: "Computes February column A; when the uniform helper is true the identical monthly column A amount is February, and otherwise it uses the February input per the monthly premium rules."
+  - key: "a_mar"
+    status: MATCH
+    reason: "Computes March column A; when the uniform helper is true the identical monthly column A amount is March, and otherwise it uses the March input per the monthly premium rules."
+  - key: "a_apr"
+    status: MATCH
+    reason: "Computes April column A; when the uniform helper is true the identical monthly column A amount is April, and otherwise it uses the April input per the monthly premium rules."
+  - key: "a_may"
+    status: MATCH
+    reason: "Computes May column A; when the uniform helper is true the identical monthly column A amount is May, and otherwise it uses the May input per the monthly premium rules."
+  - key: "a_jun"
+    status: MATCH
+    reason: "Computes June column A; when the uniform helper is true the identical monthly column A amount is June, and otherwise it uses the June input per the monthly premium rules."
+  - key: "a_jul"
+    status: MATCH
+    reason: "Computes July column A; when the uniform helper is true the identical monthly column A amount is July, and otherwise it uses the July input per the monthly premium rules."
+  - key: "a_aug"
+    status: MATCH
+    reason: "Computes August column A; when the uniform helper is true the identical monthly column A amount is August, and otherwise it uses the August input per the monthly premium rules."
+  - key: "a_sep"
+    status: MATCH
+    reason: "Computes September column A; when the uniform helper is true the identical monthly column A amount is September, and otherwise it uses the September input per the monthly premium rules."
+  - key: "a_oct"
+    status: MATCH
+    reason: "Computes October column A; when the uniform helper is true the identical monthly column A amount is October, and otherwise it uses the October input per the monthly premium rules."
+  - key: "a_nov"
+    status: MATCH
+    reason: "Computes November column A; when the uniform helper is true the identical monthly column A amount is November, and otherwise it uses the November input per the monthly premium rules."
+  - key: "a_dec"
+    status: MATCH
+    reason: "Computes December column A; when the uniform helper is true the identical monthly column A amount is December, and otherwise it uses the December input per the monthly premium rules."
+  - key: "b_jan"
+    status: MATCH
+    reason: "Computes January column B; the uniform identical monthly SLCSP amount equals January when uniform, and otherwise the January input includes the supported corrected-SLCSP adjustment."
+  - key: "b_feb"
+    status: MATCH
+    reason: "Computes February column B; the uniform identical monthly SLCSP amount equals February when uniform, and otherwise the February input includes the supported corrected-SLCSP adjustment."
+  - key: "b_mar"
+    status: MATCH
+    reason: "Computes March column B; the uniform identical monthly SLCSP amount equals March when uniform, and otherwise the March input includes the supported corrected-SLCSP adjustment."
+  - key: "b_apr"
+    status: MATCH
+    reason: "Computes April column B; the uniform identical monthly SLCSP amount equals April when uniform, and otherwise the April input includes the supported corrected-SLCSP adjustment."
+  - key: "b_may"
+    status: MATCH
+    reason: "Computes May column B; the uniform identical monthly SLCSP amount equals May when uniform, and otherwise the May input includes the supported corrected-SLCSP adjustment."
+  - key: "b_jun"
+    status: MATCH
+    reason: "Computes June column B; the uniform identical monthly SLCSP amount equals June when uniform, and otherwise the June input includes the supported corrected-SLCSP adjustment."
+  - key: "b_jul"
+    status: MATCH
+    reason: "Computes July column B; the uniform identical monthly SLCSP amount equals July when uniform, and otherwise the July input includes the supported corrected-SLCSP adjustment."
+  - key: "b_aug"
+    status: MATCH
+    reason: "Computes August column B; the uniform identical monthly SLCSP amount equals August when uniform, and otherwise the August input includes the supported corrected-SLCSP adjustment."
+  - key: "b_sep"
+    status: MATCH
+    reason: "Computes September column B; the uniform identical monthly SLCSP amount equals September when uniform, and otherwise the September input includes the supported corrected-SLCSP adjustment."
+  - key: "b_oct"
+    status: MATCH
+    reason: "Computes October column B; the uniform identical monthly SLCSP amount equals October when uniform, and otherwise the October input includes the supported corrected-SLCSP adjustment."
+  - key: "b_nov"
+    status: MATCH
+    reason: "Computes November column B; the uniform identical monthly SLCSP amount equals November when uniform, and otherwise the November input includes the supported corrected-SLCSP adjustment."
+  - key: "b_dec"
+    status: MATCH
+    reason: "Computes December column B; the uniform identical monthly SLCSP amount equals December when uniform, and otherwise the December input includes the supported corrected-SLCSP adjustment."
+  - key: "line33a"
+    status: MATCH
+    reason: "Computes line 33 column A by either 12 times the identical monthly amount or the sum of monthly column A amounts, matching the instruction to total lines 21 through 32."
+  - key: "line33b"
+    status: MATCH
+    reason: "Computes line 33 column B by either 12 times the identical monthly amount or the sum of monthly column B amounts, matching the instruction to total lines 21 through 32."
+  - key: "line33c"
+    status: MATCH
+    reason: "Computes line 33 column C as the annual APTC on the uniform path and as the sum of monthly APTC amounts otherwise, consistent with the line 33 total."

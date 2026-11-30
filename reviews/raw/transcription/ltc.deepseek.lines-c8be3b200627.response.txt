@@ -1,0 +1,10 @@
+lines:
+  - id: ltc.amount
+    printed: "(helper)"
+    label: "Qualified long-term care insurance amount for this person: the smaller of the premiums paid (line 2(a)) and the age-based limit (line 2(b))"
+    type: NonNegDollars
+    expr:
+      op: smaller_of
+      of:
+        - ltc.payments
+        - ltc.limit

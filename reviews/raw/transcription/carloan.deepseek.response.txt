@@ -1,0 +1,120 @@
+lines:
+  - id: carloan.h_zero
+    printed: "(helper)"
+    label: "Zero."
+    type: NonNegDollars
+    expr: {op: param, ref: ss.zero}
+    cite: "i1040gi (2025) p. 110"
+  - id: carloan.h_is_refi
+    printed: "(helper)"
+    label: "Whether this loan is a refinancing of an earlier loan."
+    type: Bool
+    expr: {op: test, eq: [carloan.kind, {const: "refinanced"}]}
+    cite: "i1040gi (2025) p. 110; Proposed Regulations section 1.163-16(d)(4)"
+  - id: carloan.h_refi_partial
+    printed: "(helper)"
+    label: "Whether this is a refinanced loan whose prior loan was not wholly a qualifying vehicle loan."
+    type: Bool
+    expr:
+      op: test
+      all:
+        - {op: test, eq: [carloan.h_is_refi, {const: true}]}
+        - {op: test, eq: [carloan.refi_whole, {const: false}]}
+    cite: "i1040gi (2025) p. 110; Proposed Regulations section 1.163-16(d)(4)"
+  - id: carloan.h_eligible
+    printed: "(helper)"
+    label: "Whether the loan requirements and vehicle tests are both met."
+    type: Bool
+    expr:
+      op: test
+      all:
+        - {op: test, eq: [carloan.requirements, {const: true}]}
+        - {op: test, eq: [carloan.vehicle, {const: true}]}
+    cite: "i1040gi (2025) pp. 109-110; Proposed Regulations section 1.163-16(c), (d), (e)"
+  - id: carloan.h_nonqual_after_down
+    printed: "(helper)"
+    label: "Nonqualifying amounts remaining after applying the down payment."
+    type: NonNegDollars
+    expr: {op: subtract_floor0, from: carloan.nonqualifying, take: carloan.down}
+    cite: "Proposed Regulations section 1.163-16(d)(2)(iii)(B)"
+  - id: carloan.h_qualifying_before_cap
+    printed: "(helper)"
+    label: "Financed indebtedness not attributable to nonqualifying amounts."
+    type: NonNegDollars
+    expr: {op: subtract_floor0, from: carloan.financed, take: carloan.h_nonqual_after_down}
+    cite: "Proposed Regulations section 1.163-16(d)(2)(iii)"
+  - id: carloan.h_cap
+    printed: "(helper)"
+    label: "Cap on qualifying indebtedness: the refinanced balance for a refinanced loan, otherwise the amount financed."
+    type: NonNegDollars
+    expr:
+      op: choose
+      alternatives:
+        - guard: {op: test, eq: [carloan.h_is_refi, {const: true}]}
+          then: carloan.refi_balance
+        - guard: {op: test, eq: [carloan.h_is_refi, {const: false}]}
+          then: carloan.financed
+    cite: "i1040gi (2025) p. 110; Proposed Regulations section 1.163-16(d)(4)"
+  - id: carloan.h_qualifying_amount
+    printed: "(helper)"
+    label: "Qualifying indebtedness on this loan."
+    type: NonNegDollars
+    expr: {op: smaller_of, of: [carloan.h_qualifying_before_cap, carloan.h_cap]}
+    cite: "i1040gi (2025) p. 110; Proposed Regulations section 1.163-16(d)(2), (d)(4)"
+  - id: carloan.h_financed_zero
+    printed: "(helper)"
+    label: "Whether the amount financed is zero."
+    type: Bool
+    expr: {op: test, eq: [carloan.financed, {const: 0}]}
+    cite: "i1040gi (2025) p. 110"
+  - id: carloan.h_qpvli_prorated
+    printed: "(helper)"
+    label: "Interest on the loan times the qualifying share of the indebtedness."
+    type: NonNegDollars
+    expr: {op: prorate, amount: carloan.interest, part: carloan.h_qualifying_amount, whole: carloan.financed, places: 9}
+    cite: "i1040gi (2025) p. 110; Proposed Regulations section 1.163-16(c)(2), (d)(2)(iii)"
+    note: "The IRS text does not state a rounding rule for the pro rata allocation of interest between the SPVL and the rest of the indebtedness; I round the ratio to 9 decimal places (the maximum the prorate atom allows) before multiplying."
+  - id: carloan.h_qpvli_ratio
+    printed: "(helper)"
+    label: "QPVLI on this loan, before the eligibility gate."
+    type: NonNegDollars
+    expr:
+      op: choose
+      alternatives:
+        - guard: {op: test, eq: [carloan.h_financed_zero, {const: true}]}
+          then: carloan.h_zero
+        - guard: {op: test, eq: [carloan.h_financed_zero, {const: false}]}
+          then: carloan.h_qpvli_prorated
+    cite: "i1040gi (2025) p. 110"
+  - id: carloan.h_qpvli_total
+    printed: "(helper)"
+    label: "Total QPVLI paid or accrued on this loan for 2025."
+    type: NonNegDollars
+    expr:
+      op: choose
+      alternatives:
+        - guard: {op: test, eq: [carloan.h_eligible, {const: false}]}
+          then: carloan.h_zero
+        - guard: {op: test, eq: [carloan.h_eligible, {const: true}]}
+          then: carloan.h_qpvli_ratio
+    cite: "i1040gi (2025) pp. 109-110; Proposed Regulations section 1.163-16(c), (d), (e)"
+  - id: carloan.col_ii
+    printed: "22(ii)"
+    label: "Enter the amount of the QPVLI, if any, that was deducted elsewhere on your return (for example, on Schedule C, Schedule E, or Schedule F)."
+    type: NonNegDollars
+    expr:
+      op: choose
+      alternatives:
+        - guard: {op: test, eq: [carloan.h_eligible, {const: false}]}
+          then: carloan.h_zero
+        - guard: {op: test, eq: [carloan.h_eligible, {const: true}]}
+          then: carloan.col_ii_input
+    cite: "i1040gi (2025) p. 110"
+  - id: carloan.col_iii
+    printed: "22(iii)"
+    label: "Enter the total amount of the QPVLI paid or accrued on the loan during the taxable year minus the amount on line 22, column (ii)."
+    type: NonNegDollars
+    expr: {op: subtract_floor0, from: carloan.h_qpvli_total, take: carloan.col_ii}
+    cite: "i1040gi (2025) p. 110; Proposed Regulations section 1.163-16(c)(2), (d)(2)(iii), (d)(4)"
+    refuses: [carloan.h_refi_partial]
+    note: "If the refinanced loan was not wholly a qualifying vehicle loan, the amount of the prior balance that was qualifying is not supplied; the line refuses that case rather than guessing the split."

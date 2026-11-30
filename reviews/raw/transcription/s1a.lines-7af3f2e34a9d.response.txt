@@ -1,0 +1,469 @@
+```yaml
+lines:
+  - id: s1a.h_zero
+    printed: "(helper)"
+    label: "Zero amount (enter -0-)"
+    type: NonNegDollars
+    expr: {op: param, ref: ss.zero}
+
+  - id: s1a.h_tip_employers
+    printed: "(helper)"
+    label: "Number of employers from which qualified tips were received as an employee, by persons with a valid SSN"
+    type: Count
+    expr:
+      op: sum_over
+      collection: person
+      field: person.tip_employers
+      where: {op: test, eq: [person.work_ssn, {const: true}]}
+    note: "The IRS text says the spouse who received qualified tips must have a valid SSN, meaning one valid for employment and issued before the due date. Only persons who answered yes to person.work_ssn are counted. Each tipjob entry is read as one employer."
+
+  - id: s1a.h_tip_total
+    printed: "(helper)"
+    label: "Qualified tips received as an employee (Qualified Tips From More Than One Employer Worksheet, line 2), persons with a valid SSN"
+    type: NonNegDollars
+    expr:
+      op: sum_over
+      collection: person
+      field: person.tip_total
+      where: {op: test, eq: [person.work_ssn, {const: true}]}
+    note: "person.tip_total is read as the person's total of worksheet column (d). Only persons with a valid SSN are counted. The catalog does not give its computation."
+
+  - id: s1a.h_tips_one_employer
+    printed: "(helper)"
+    label: "Qualified tips received as an employee from one employer only"
+    type: Bool
+    expr:
+      op: test
+      all:
+        - {op: test, eq: [s1a.tips, {const: true}]}
+        - {op: test, le: [s1a.h_tip_employers, {const: 1, type: Count}]}
+
+  - id: s1a.line4a
+    printed: "4a"
+    label: "Enter qualified tips included on Form W-2, box 7, but see the instructions if Form W-2, box 5 is more than $176,100 or you received tips that are not subject to social security and Medicare taxes"
+    type: NonNegDollars
+    shown_when: s1a.tips
+    expr:
+      op: choose
+      alternatives:
+        - guard: {op: test, eq: [s1a.h_tips_one_employer, {const: true}]}
+          then: s1a.h_tip_total
+        - guard: {op: test, eq: [s1a.h_tips_one_employer, {const: false}]}
+          then: s1a.h_zero
+    note: "With more than one employer the form says to enter -0- on line 4a. With one employer, the employer's amount comes from the tipjob entry (column (b)), whichever method the filer chose. Form 4137 amounts are treated as outside this tool, so the employer's column (d) equals column (b)."
+
+  - id: s1a.line4b
+    printed: "4b"
+    label: "Qualified tips included on Form 4137, line 1, row A, column (c). If Form 4137 is not filed, enter -0-"
+    type: NonNegDollars
+    shown_when: s1a.tips
+    expr: {op: param, ref: ss.zero}
+    note: "The closed interface has no Form 4137 input, and tips on Form 4137 are screened out elsewhere (person.se_screen item 9; f8959.unsupported). So this tool does not file Form 4137 and enters -0-. With more than one employer the form also says to enter -0-."
+
+  - id: s1a.h_line4c_one
+    printed: "(helper)"
+    label: "Larger of line 4a or line 4b"
+    type: NonNegDollars
+    expr: {op: larger_of, of: [s1a.line4a, s1a.line4b]}
+
+  - id: s1a.line4c
+    printed: "4c"
+    label: "If you only received qualified tips as an employee with respect to employment with one employer, enter the larger of line 4a or line 4b. Otherwise, see the instructions to determine the amount to enter on line 4c."
+    type: NonNegDollars
+    shown_when: s1a.tips
+    expr:
+      op: choose
+      alternatives:
+        - guard: {op: test, eq: [s1a.tips, {const: false}]}
+          then: s1a.h_zero
+        - guard:
+            op: test
+            all:
+              - {op: test, eq: [s1a.tips, {const: true}]}
+              - {op: test, le: [s1a.h_tip_employers, {const: 1, type: Count}]}
+          then: s1a.h_line4c_one
+        - guard:
+            op: test
+            all:
+              - {op: test, eq: [s1a.tips, {const: true}]}
+              - {op: test, gt: [s1a.h_tip_employers, {const: 1, type: Count}]}
+          then: s1a.h_tip_total
+    note: "With more than one employer, the amount is line 2 of the Qualified Tips From More Than One Employer Worksheet, the sum of column (d), totaled per person."
+
+  - id: s1a.h_sc_1a_count
+    printed: "(helper)"
+    label: "Number of Schedule C businesses whose income includes qualified tips or qualified overtime on Form 1099-NEC/1099-MISC to be deducted on Schedule 1-A"
+    type: Count
+    expr: {op: sum_over, collection: person, field: person.sc_1a}
+    note: "person.sc_1a is read as the person's count of Schedule C entries that answered yes to sc.tips_ot. The catalog does not give its computation."
+
+  - id: s1a.h_business_tips_ot
+    printed: "(helper)"
+    label: "Qualified tips or overtime received in the course of a trade or business (outside this tool)"
+    type: Bool
+    expr: {op: test, gt: [s1a.h_sc_1a_count, {const: 0, type: Count}]}
+
+  - id: s1a.line5
+    printed: "5"
+    label: "Qualified tips received in the course of a trade or business. Qualified tip amount included in Form 1099-NEC, box 1; Form 1099-MISC, box 3; or Form 1099-K, box 1a. Do not enter more than the net profit from the trade or business."
+    type: NonNegDollars
+    shown_when: s1a.tips
+    expr: {op: param, ref: ss.zero}
+    refuses: [s1a.h_business_tips_ot]
+    note: "Business tips, which are subject to the net income limitation, are screened by sc.tips_ot. The tool computes only the case of no such tips (-0-) and refuses otherwise."
+
+  - id: s1a.line6
+    printed: "6"
+    label: "Add lines 4c and 5"
+    type: NonNegDollars
+    shown_when: s1a.tips
+    expr: {op: sum, of: [s1a.line4c, s1a.line5]}
+
+  - id: s1a.h_tips_max
+    printed: "(helper)"
+    label: "$25,000"
+    type: NonNegDollars
+    expr: {op: param, ref: s1a.tips_max}
+
+  - id: s1a.line7
+    printed: "7"
+    label: "Enter the smaller of the amount on line 6 or $25,000"
+    type: NonNegDollars
+    shown_when: s1a.tips
+    expr: {op: smaller_of, of: [s1a.line6, s1a.h_tips_max]}
+
+  - id: s1a.line8
+    printed: "8"
+    label: "Enter the amount from line 3"
+    type: Dollars
+    shown_when: s1a.tips
+    expr: {op: copy, from: s1a.line3}
+
+  - id: s1a.h_base_joint
+    printed: "(helper)"
+    label: "$300,000"
+    type: NonNegDollars
+    expr: {op: param, ref: s1a.base_joint}
+
+  - id: s1a.h_base_other
+    printed: "(helper)"
+    label: "$150,000"
+    type: NonNegDollars
+    expr: {op: param, ref: s1a.base_other}
+
+  - id: s1a.line9
+    printed: "9"
+    label: "Enter $150,000 ($300,000 if married filing jointly)"
+    type: NonNegDollars
+    shown_when: s1a.tips
+    expr:
+      op: choose
+      alternatives:
+        - guard: {op: test, eq: [f1040.status, {const: "mfj"}]}
+          then: s1a.h_base_joint
+        - guard: {op: test, ne: [f1040.status, {const: "mfj"}]}
+          then: s1a.h_base_other
+
+  - id: s1a.line10
+    printed: "10"
+    label: "Subtract line 9 from line 8. If zero or less, enter the amount from line 7 on line 13"
+    type: Dollars
+    shown_when: s1a.tips
+    expr: {op: subtract, from: s1a.line8, take: s1a.line9}
+
+  - id: s1a.h_show12
+    printed: "(helper)"
+    label: "Part II completed and line 10 more than zero (lines 11 and 12 are completed)"
+    type: Bool
+    expr:
+      op: test
+      all:
+        - {op: test, eq: [s1a.tips, {const: true}]}
+        - {op: test, gt: [s1a.line10, {const: 0}]}
+
+  - id: s1a.h_line10_pos
+    printed: "(helper)"
+    label: "Line 10, if more than zero (otherwise zero)"
+    type: NonNegDollars
+    expr: {op: subtract_floor0, from: s1a.line10, take: {const: 0}}
+
+  - id: s1a.h_line11_thousands
+    printed: "(helper)"
+    label: "Line 10 decreased to the next lower multiple of $1,000 (line 11 times $1,000)"
+    type: NonNegDollars
+    expr: {op: round, of: s1a.h_line10_pos, unit: 100000, rule: down}
+
+  - id: s1a.line12
+    printed: "12"
+    label: "Multiply line 11 by $100"
+    type: NonNegDollars
+    shown_when: s1a.h_show12
+    expr: {op: multiply_rate, amount: s1a.h_line11_thousands, rate: {param: s1a.hundred_per_thousand}}
+    note: "Line 11 (line 10 divided by $1,000, decreased to a whole number) is not transcribed here. Line 12 is figured as line 10 rounded down to a multiple of $1,000, times 1/10, which is exact. When line 10 is zero or less, line 12 is skipped and computes as zero."
+
+  - id: s1a.h_ot_total
+    printed: "(helper)"
+    label: "Qualified overtime compensation included in Form W-2, box 1 (Qualified Overtime Compensation From More Than One Employer Worksheet, line 2), persons with a valid SSN"
+    type: NonNegDollars
+    expr:
+      op: sum_over
+      collection: person
+      field: person.ot_total
+      where: {op: test, eq: [person.work_ssn, {const: true}]}
+    note: "person.ot_total is read as the person's total of otjob column (b). The IRS text requires the person who received the overtime to have a valid SSN (valid for employment, issued before the due date)."
+
+  - id: s1a.line14a
+    printed: "14a"
+    label: "Qualified overtime compensation included in Form W-2, box 1. If you received qualified overtime compensation not reported on Form W-2, box 1, see instructions"
+    type: NonNegDollars
+    shown_when: s1a.overtime
+    expr:
+      op: choose
+      alternatives:
+        - guard: {op: test, eq: [s1a.overtime, {const: true}]}
+          then: s1a.h_ot_total
+        - guard: {op: test, eq: [s1a.overtime, {const: false}]}
+          then: s1a.h_zero
+
+  - id: s1a.line14b
+    printed: "14b"
+    label: "Qualified overtime compensation included in Form 1099-NEC, box 1, or Form 1099-MISC, box 3 (see instructions)"
+    type: NonNegDollars
+    shown_when: s1a.overtime
+    expr: {op: param, ref: ss.zero}
+    refuses: [s1a.h_business_tips_ot]
+    note: "Overtime reported on Form 1099-NEC/1099-MISC is screened by sc.tips_ot. The tool computes only the case of none (-0-) and refuses otherwise."
+
+  - id: s1a.line14c
+    printed: "14c"
+    label: "Add lines 14a and 14b"
+    type: NonNegDollars
+    shown_when: s1a.overtime
+    expr: {op: sum, of: [s1a.line14a, s1a.line14b]}
+
+  - id: s1a.h_ot_max_joint
+    printed: "(helper)"
+    label: "$25,000"
+    type: NonNegDollars
+    expr: {op: param, ref: s1a.ot_max_joint}
+
+  - id: s1a.h_ot_max_other
+    printed: "(helper)"
+    label: "$12,500"
+    type: NonNegDollars
+    expr: {op: param, ref: s1a.ot_max_other}
+
+  - id: s1a.h_ot_max
+    printed: "(helper)"
+    label: "$12,500 ($25,000 if married filing jointly)"
+    type: NonNegDollars
+    expr:
+      op: choose
+      alternatives:
+        - guard: {op: test, eq: [f1040.status, {const: "mfj"}]}
+          then: s1a.h_ot_max_joint
+        - guard: {op: test, ne: [f1040.status, {const: "mfj"}]}
+          then: s1a.h_ot_max_other
+
+  - id: s1a.line15
+    printed: "15"
+    label: "Enter the smaller of the amount on line 14c or $12,500 ($25,000 if married filing jointly)"
+    type: NonNegDollars
+    shown_when: s1a.overtime
+    expr: {op: smaller_of, of: [s1a.line14c, s1a.h_ot_max]}
+
+  - id: s1a.line16
+    printed: "16"
+    label: "Enter the amount from line 3"
+    type: Dollars
+    shown_when: s1a.overtime
+    expr: {op: copy, from: s1a.line3}
+
+  - id: s1a.line17
+    printed: "17"
+    label: "Enter $150,000 ($300,000 if married filing jointly)"
+    type: NonNegDollars
+    shown_when: s1a.overtime
+    expr:
+      op: choose
+      alternatives:
+        - guard: {op: test, eq: [f1040.status, {const: "mfj"}]}
+          then: s1a.h_base_joint
+        - guard: {op: test, ne: [f1040.status, {const: "mfj"}]}
+          then: s1a.h_base_other
+
+  - id: s1a.line18
+    printed: "18"
+    label: "Subtract line 17 from line 16. If zero or less, enter the amount from line 15 on line 21"
+    type: Dollars
+    shown_when: s1a.overtime
+    expr: {op: subtract, from: s1a.line16, take: s1a.line17}
+
+  - id: s1a.h_show20
+    printed: "(helper)"
+    label: "Part III completed and line 18 more than zero (lines 19 and 20 are not skipped)"
+    type: Bool
+    expr:
+      op: test
+      all:
+        - {op: test, eq: [s1a.overtime, {const: true}]}
+        - {op: test, gt: [s1a.line18, {const: 0}]}
+
+  - id: s1a.h_line18_pos
+    printed: "(helper)"
+    label: "Line 18, if more than zero (otherwise zero)"
+    type: NonNegDollars
+    expr: {op: subtract_floor0, from: s1a.line18, take: {const: 0}}
+
+  - id: s1a.h_line19_thousands
+    printed: "(helper)"
+    label: "Line 18 decreased to the next lower multiple of $1,000 (line 19 times $1,000)"
+    type: NonNegDollars
+    expr: {op: round, of: s1a.h_line18_pos, unit: 100000, rule: down}
+
+  - id: s1a.line20
+    printed: "20"
+    label: "Multiply line 19 by $100"
+    type: NonNegDollars
+    shown_when: s1a.h_show20
+    expr: {op: multiply_rate, amount: s1a.h_line19_thousands, rate: {param: s1a.hundred_per_thousand}}
+    note: "Line 19 is not transcribed. The instructions say that when line 18 is zero or less, lines 19 and 20 are skipped; the line then computes as zero."
+
+  - id: s1a.h_senior_count
+    printed: "(helper)"
+    label: "Number of persons born before January 2, 1961, with a valid SSN, who did not die in 2025 before reaching age 65"
+    type: Count
+    expr:
+      op: sum_over
+      collection: person
+      field: person.one
+      where:
+        op: test
+        all:
+          - {op: test, eq: [person.age65, {const: true}]}
+          - {op: test, eq: [person.work_ssn, {const: true}]}
+          - {op: test, eq: [person.not_died_before_65, {const: true}]}
+    note: "A valid SSN for this deduction is one valid for employment and issued before the due date (person.work_ssn). person.not_died_before_65 is read as the negation of the death-before-65 rule. The catalog does not give its computation."
+
+  - id: s1a.h_part5
+    printed: "(helper)"
+    label: "Part V is filled out (you and/or your spouse were born before January 2, 1961, and have a valid SSN)"
+    type: Bool
+    expr: {op: test, ge: [s1a.h_senior_count, {const: 1, type: Count}]}
+
+  - id: s1a.line31
+    printed: "31"
+    label: "Enter the amount from line 3"
+    type: Dollars
+    shown_when: s1a.h_part5
+    expr: {op: copy, from: s1a.line3}
+
+  - id: s1a.h_senior_base_joint
+    printed: "(helper)"
+    label: "$150,000"
+    type: NonNegDollars
+    expr: {op: param, ref: s1a.senior_base_joint}
+
+  - id: s1a.h_senior_base_other
+    printed: "(helper)"
+    label: "$75,000"
+    type: NonNegDollars
+    expr: {op: param, ref: s1a.senior_base_other}
+
+  - id: s1a.line32
+    printed: "32"
+    label: "Enter $75,000 ($150,000 if married filing jointly)"
+    type: NonNegDollars
+    shown_when: s1a.h_part5
+    expr:
+      op: choose
+      alternatives:
+        - guard: {op: test, eq: [f1040.status, {const: "mfj"}]}
+          then: s1a.h_senior_base_joint
+        - guard: {op: test, ne: [f1040.status, {const: "mfj"}]}
+          then: s1a.h_senior_base_other
+
+  - id: s1a.line33
+    printed: "33"
+    label: "Subtract line 32 from line 31. If zero or less, enter $6,000 on line 35"
+    type: Dollars
+    shown_when: s1a.h_part5
+    expr: {op: subtract, from: s1a.line31, take: s1a.line32}
+
+  - id: s1a.h_show34
+    printed: "(helper)"
+    label: "Part V filled out and line 33 more than zero (line 34 is completed)"
+    type: Bool
+    expr:
+      op: test
+      all:
+        - {op: test, eq: [s1a.h_part5, {const: true}]}
+        - {op: test, gt: [s1a.line33, {const: 0}]}
+
+  - id: s1a.h_line33_pos
+    printed: "(helper)"
+    label: "Line 33, if more than zero (otherwise zero)"
+    type: NonNegDollars
+    expr: {op: subtract_floor0, from: s1a.line33, take: {const: 0}}
+
+  - id: s1a.line34
+    printed: "34"
+    label: "Multiply line 33 by 6% (0.06)"
+    type: NonNegDollars
+    shown_when: s1a.h_show34
+    expr: {op: multiply_rate, amount: s1a.h_line33_pos, rate: {param: s1a.senior_rate}}
+    note: "When line 33 is zero or less, the form sends $6,000 directly to line 35, so line 34 is skipped; it computes as zero here. The product is rounded half-up to the cent."
+
+  - id: s1a.h_senior_amount
+    printed: "(helper)"
+    label: "$6,000"
+    type: NonNegDollars
+    expr: {op: param, ref: s1a.senior_amount}
+
+  - id: s1a.line35
+    printed: "35"
+    label: "Subtract line 34 from $6,000. If zero or less, enter -0-"
+    type: NonNegDollars
+    shown_when: s1a.h_part5
+    expr: {op: subtract_floor0, from: s1a.h_senior_amount, take: s1a.line34}
+
+  - id: s1a.h_spouse_senior_count
+    printed: "(helper)"
+    label: "Number of spouse entries with a valid SSN, born before January 2, 1961, who did not die in 2025 before reaching age 65"
+    type: Count
+    expr:
+      op: sum_over
+      collection: person
+      field: person.one
+      where:
+        op: test
+        all:
+          - {op: test, eq: [person.role, {const: "spouse"}]}
+          - {op: test, eq: [person.age65, {const: true}]}
+          - {op: test, eq: [person.work_ssn, {const: true}]}
+          - {op: test, eq: [person.not_died_before_65, {const: true}]}
+
+  - id: s1a.h_36b_applies
+    printed: "(helper)"
+    label: "Married filing jointly, and your spouse has a valid SSN and was born before January 2, 1961"
+    type: Bool
+    expr:
+      op: test
+      all:
+        - {op: test, eq: [f1040.status, {const: "mfj"}]}
+        - {op: test, ge: [s1a.h_spouse_senior_count, {const: 1, type: Count}]}
+
+  - id: s1a.line36b
+    printed: "36b"
+    label: "If you are married filing jointly, your spouse has a valid social security number (see instructions), and your spouse was born before January 2, 1961, enter the amount from line 35"
+    type: NonNegDollars
+    shown_when: s1a.h_part5
+    expr:
+      op: choose
+      alternatives:
+        - guard: {op: test, eq: [s1a.h_36b_applies, {const: true}]}
+          then: s1a.line35
+        - guard: {op: test, eq: [s1a.h_36b_applies, {const: false}]}
+          then: s1a.h_zero
+    note: "Otherwise the amount is -0-. The death-before-65 rule in the Part V instructions is applied through person.not_died_before_65."
+```

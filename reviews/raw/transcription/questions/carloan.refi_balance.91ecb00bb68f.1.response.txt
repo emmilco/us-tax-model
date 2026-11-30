@@ -1,0 +1,9 @@
+```yaml
+verdict: "WIDE"
+findings:
+  - kind: "WIDE"
+    situation: "The loan being refinanced was only partly an SPVL, for example because it rolled in $6,000 of trade-in negative equity or a trailer, so its full outstanding balance at refinancing includes a portion that was never an SPVL."
+    source_text: "fr-2025-24154 p. 21, Proposed § 1.163-16(d)(4): \"If a taxpayer refinances an SPVL (refinanced loan) ... The amount of the new loan that is an SPVL is limited to the outstanding balance of the refinanced loan\"; p. 21, (d)(2)(ii)-(iii)(A): indebtedness \"for the repayment of negative equity on a loan secured by a trade-in vehicle ... is not an SPVL\" and \"Only the portion of the indebtedness allocated to the indebtedness described in paragraph (d)(2)(i) of this section is an SPVL\""
+    why: "The question asks for \"The outstanding balance of the loan this loan refinanced,\" so a truthful filer enters the whole balance, including the non-SPVL portion. The lines need only the SPVL portion of that balance, which (d)(2)(iii)(A) allocates pro rata, so the qualifying part of the new loan and the QPVLI in 22(ii) and 22(iii) are overstated."
+    bound: ""
+```

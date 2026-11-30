@@ -1,0 +1,12 @@
+```yaml
+verdict: "COVERS"
+findings:
+  - kind: "WIDE"
+    situation: "A filer whose only Medicaid waiver payments not in box 1 appear on a Form W-2 in box 12 with code II passes the gate but has no Form 1099-MISC or 1099-NEC amount."
+    irs_text: "i1040gi p. 24, Line 1d: \"Your nontaxable Medicaid waiver payments may have been reported to you on Form(s) W-2, box 12, with Code II.\""
+    why: "The condition holds, but the gated line is zero. This costs one extra question, which is acceptable because gates lean to yes."
+  - kind: "WIDE"
+    situation: "A sole proprietor in a home care services business receives Medicaid waiver payments on a Form 1099-NEC, which pass the gate but go on Schedule C, not on line 1d."
+    irs_text: "i1040gi p. 24, Line 1d: \"If you are a sole proprietor in a business of providing home care services, see the Schedule C instructions for how to report these amounts. If you do not have a separate trade or business of providing these services, enter on Form 1040, line 1d, your Medicaid waiver payments reported on Form 1099-MISC or Form 1099-NEC.\""
+    why: "The gate holds but this payment does not belong on the 1099 line. That is a wide gate, not a missed amount. Payments reported on a 1099-MISC or 1099-NEC are never in W-2 box 1, so any filer with such payments makes the computed condition true."
+```

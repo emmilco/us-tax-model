@@ -1,0 +1,9 @@
+```yaml
+verdict: "NARROW"
+findings:
+  - kind: "NARROW"
+    situation: "A filer donates securities that are not listed on an exchange or regularly traded over the counter but still qualify under Regulations section 1.170A-13(c)(7)(xi)(B). Told to answer No, the filer makes `gift.not_public` true and the gift is treated as Section B property, although the instructions put it in Section A."
+    source_text: "i8283 p. 3, Section A: \"2. The following items even if the claimed value was more than $5,000 ... d. Certain other securities even though the securities do not meet any of the criteria described in paragraphs 2.a through 2.c above (for more information, see Regulations section 1.170A-13(c)(7)(xi)(B))\"; f8283 p. 1: \"Also list publicly traded securities and certain other property even if the deduction is more than $5,000\""
+    why: "The question admits only the three tests a–c and tells the filer to answer No for any stock that is neither listed nor regularly traded over the counter. That leaves out the 2.d securities, which the cited Section A text keeps out of Section B."
+    bound: ""
+```

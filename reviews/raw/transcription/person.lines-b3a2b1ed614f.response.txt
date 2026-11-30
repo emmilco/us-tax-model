@@ -1,0 +1,238 @@
+```yaml
+lines:
+  - id: person.edu_adj_sum
+    printed: "(helper)"
+    label: "Total adjustments (Adjusted Qualified Education Expenses Worksheet, line 3): tax-free educational assistance received in 2025 (line 2a), tax-free educational assistance received in 2026 before you file (line 2b), and refunds of qualified education expenses (line 2c)"
+    type: NonNegDollars
+    expr:
+      op: sum
+      of: [person.edu_a_this_year, person.edu_a_next_year, person.edu_refunds]
+    cite: "i8863 (2025) p. 9, Adjusted Qualified Education Expenses Worksheet, lines 2a-2c and 3"
+
+  - id: person.edu_student
+    printed: "(helper)"
+    label: "This person is a student for whom a Part III of Form 8863 is completed (qualified education expenses were paid for the student and the Form 1098-T requirement is met)"
+    type: Bool
+    expr:
+      op: test
+      all:
+        - {op: test, eq: [person.edu, {const: true}]}
+        - {op: test, eq: [person.edu_1098t, {const: true}]}
+    cite: "i8863 (2025) p. 1, Form 1098-T requirement; p. 2, Who Can Claim an Education Credit; f8863 (2025) p. 2, Part III"
+    note: "The pages do not define this interface. I read it as 'a Part III is completed for this person as a student': expenses were paid for the person (person.edu) and the Form 1098-T requirement is met (person.edu_1098t). I left the TIN and the dependency tests to Form 8863."
+
+  - id: person.edu_aoc_rules
+    printed: "(helper)"
+    label: "Lines 23 through 26 permit the American opportunity credit for this student (line 23 No, line 24 Yes, line 25 No, line 26 No)"
+    type: Bool
+    expr:
+      op: test
+      all:
+        - {op: test, eq: [person.edu_line23, {const: false}]}
+        - {op: test, eq: [person.edu_line24, {const: true}]}
+        - {op: test, eq: [person.edu_line25, {const: false}]}
+        - {op: test, eq: [person.edu_line26, {const: false}]}
+    cite: "f8863 (2025) p. 2, lines 23-26; i8863 (2025) p. 8, lines 23-26"
+    note: "This covers only the Part III line 23-26 tests. The TIN-by-due-date requirement and the EIN requirement (student qualifications 5 and 7) are left to the Form 8863 lines that read this interface. Line 24 is asked only after a No on line 23, and lines 25 and 26 only after the answers that lead to them. I assume the `all` stops at the first failing test, so a question that was not asked does not block the result."
+
+  - id: person.h_aoc_applies
+    printed: "(helper)"
+    label: "Lines 27 through 30 are completed for this student"
+    type: Bool
+    expr:
+      op: test
+      all:
+        - {op: test, eq: [person.edu_student, {const: true}]}
+        - {op: test, eq: [person.edu_aoc_rules, {const: true}]}
+    cite: "f8863 (2025) p. 2, line 26 ('No—Complete lines 27 through 30 for this student')"
+
+  - id: person.h_llc_applies
+    printed: "(helper)"
+    label: "Line 31 is completed for this student (one of lines 23-26 sent the student to line 31)"
+    type: Bool
+    expr:
+      op: test
+      all:
+        - {op: test, eq: [person.edu_student, {const: true}]}
+        - {op: test, eq: [person.edu_aoc_rules, {const: false}]}
+    cite: "f8863 (2025) p. 2, lines 23-26 ('Go to line 31 for this student') and caution before line 27"
+
+  - id: person.h_edu_over_refused
+    printed: "(helper)"
+    label: "Adjustments exceed the expenses of some academic period, so the worksheet must be completed separately for each academic period"
+    type: Bool
+    expr:
+      op: test
+      all:
+        - {op: test, gt: [person.edu_adj_sum, {const: 0}]}
+        - {op: test, eq: [person.edu_over, {const: true}]}
+    cite: "i8863 (2025) p. 9, Adjusted Qualified Education Expenses Worksheet ('Complete a separate worksheet for each student for each academic period'); p. 4, Tax-free educational assistance"
+    note: "The tool figures one aggregate worksheet per student. That gives the same result as a separate worksheet for each academic period only when no period's adjustments exceed that period's expenses. When one does, I refuse instead of computing."
+
+  - id: person.h_zero
+    printed: "(helper)"
+    label: "Zero"
+    type: NonNegDollars
+    expr: {op: param, ref: ss.zero}
+    cite: "f8863 (2025) p. 2, lines 27-31 (lines not completed for this student)"
+
+  - id: person.h_aoc_qee
+    printed: "(helper)"
+    label: "Qualified education expenses for the American opportunity credit: tuition, required fees and course materials needed for a course of study (worksheet line 1)"
+    type: NonNegDollars
+    expr:
+      op: sum
+      of: [person.edu_inst, person.edu_mat]
+    cite: "i8863 (2025) p. 4, Qualified Education Expenses (American opportunity credit); p. 9, worksheet line 1"
+
+  - id: person.h_aoc_aqee
+    printed: "(helper)"
+    label: "Adjusted qualified education expenses for the American opportunity credit. Subtract line 3 from line 1. If zero or less, enter -0- (worksheet line 4)"
+    type: NonNegDollars
+    expr:
+      op: subtract_floor0
+      from: person.h_aoc_qee
+      take: person.edu_adj_sum
+    cite: "i8863 (2025) p. 9, Adjusted Qualified Education Expenses Worksheet, line 4"
+
+  - id: person.h_aoc_cap
+    printed: "(helper)"
+    label: "$4,000"
+    type: NonNegDollars
+    expr: {op: param, ref: aoc.expense_cap}
+    cite: "f8863 (2025) p. 2, line 27 ('Don't enter more than $4,000')"
+
+  - id: person.h_line27_figured
+    printed: "(helper)"
+    label: "Adjusted qualified education expenses, not more than $4,000"
+    type: NonNegDollars
+    expr:
+      op: smaller_of
+      of: [person.h_aoc_aqee, person.h_aoc_cap]
+    cite: "f8863 (2025) p. 2, line 27; i8863 (2025) p. 9, line 27"
+
+  - id: person.edu_line27
+    printed: "27"
+    label: "Adjusted qualified education expenses (see instructions). Don't enter more than $4,000"
+    type: NonNegDollars
+    expr:
+      op: choose
+      alternatives:
+        - guard: {op: test, eq: [person.h_aoc_applies, {const: true}]}
+          then: person.h_line27_figured
+        - guard: {op: test, eq: [person.h_aoc_applies, {const: false}]}
+          then: person.h_zero
+    refuses: [person.h_edu_over_refused]
+    shown_when: person.h_aoc_applies
+    cite: "f8863 (2025) p. 2, line 27; i8863 (2025) p. 9, line 27"
+    note: "Lines 27-30 are completed only when lines 23-26 permit the credit. I set the line to zero otherwise, so that a total of line 30 over all students needs no further test."
+
+  - id: person.h_band
+    printed: "(helper)"
+    label: "$2,000"
+    type: NonNegDollars
+    expr: {op: param, ref: aoc.full_band}
+    cite: "f8863 (2025) p. 2, lines 28 and 30"
+
+  - id: person.edu_line28
+    printed: "28"
+    label: "Subtract $2,000 from line 27. If zero or less, enter -0-"
+    type: NonNegDollars
+    expr:
+      op: subtract_floor0
+      from: person.edu_line27
+      take: person.h_band
+    shown_when: person.h_aoc_applies
+    cite: "f8863 (2025) p. 2, line 28"
+
+  - id: person.edu_line29
+    printed: "29"
+    label: "Multiply line 28 by 25% (0.25)"
+    type: NonNegDollars
+    expr:
+      op: multiply_rate
+      amount: person.edu_line28
+      rate: {param: aoc.second_rate}
+    shown_when: person.h_aoc_applies
+    cite: "f8863 (2025) p. 2, line 29"
+
+  - id: person.h_line29_plus
+    printed: "(helper)"
+    label: "Add $2,000 to the amount on line 29"
+    type: NonNegDollars
+    expr:
+      op: sum
+      of: [person.edu_line29, person.h_band]
+    cite: "f8863 (2025) p. 2, line 30"
+
+  - id: person.h_line28_zero
+    printed: "(helper)"
+    label: "Line 28 is zero"
+    type: Bool
+    expr:
+      op: test
+      eq: [person.edu_line28, {const: 0}]
+    cite: "f8863 (2025) p. 2, line 30"
+
+  - id: person.edu_line30
+    printed: "30"
+    label: "If line 28 is zero, enter the amount from line 27. Otherwise, add $2,000 to the amount on line 29 and enter the result. Skip line 31. Include the total of all amounts from all Parts III, line 30, on Part I, line 1"
+    type: NonNegDollars
+    expr:
+      op: choose
+      alternatives:
+        - guard: {op: test, eq: [person.h_line28_zero, {const: true}]}
+          then: person.edu_line27
+        - guard: {op: test, eq: [person.h_line28_zero, {const: false}]}
+          then: person.h_line29_plus
+    shown_when: person.h_aoc_applies
+    cite: "f8863 (2025) p. 2, line 30"
+
+  - id: person.h_llc_aqee
+    printed: "(helper)"
+    label: "Adjusted qualified education expenses for the lifetime learning credit: tuition and required fees, including course materials only if they must be paid to the institution, less total adjustments; if zero or less, -0-"
+    type: NonNegDollars
+    expr:
+      op: subtract_floor0
+      from: person.edu_inst
+      take: person.edu_adj_sum
+    cite: "i8863 (2025) p. 4, Qualified Education Expenses (lifetime learning credit); p. 9, Adjusted Qualified Education Expenses Worksheet, line 4"
+
+  - id: person.edu_line31
+    printed: "31"
+    label: "Adjusted qualified education expenses (see instructions). Include the total of all amounts from all Parts III, line 31, on Part II, line 10"
+    type: NonNegDollars
+    expr:
+      op: choose
+      alternatives:
+        - guard: {op: test, eq: [person.h_llc_applies, {const: true}]}
+          then: person.h_llc_aqee
+        - guard: {op: test, eq: [person.h_llc_applies, {const: false}]}
+          then: person.h_zero
+    refuses: [person.h_edu_over_refused]
+    shown_when: person.h_llc_applies
+    cite: "f8863 (2025) p. 2, line 31 and caution before line 27; i8863 (2025) p. 9, line 31"
+    note: "Line 31 is completed only for a student sent there by lines 23-26 ('If you complete lines 27 through 30 for this student, don't complete line 31'). I set it to zero otherwise."
+
+  - id: person.hsa_step1
+    printed: "(helper)"
+    label: "This person's Form 8889 line 6 Step 1: the contribution limit refigured with line 3 counting only the months treated as having family coverage"
+    type: NonNegDollars
+    expr:
+      op: sum_over
+      collection: f8889
+      field: f8889.step1
+    cite: "i8889 (2025) p. 7, Line 6, Step 1"
+    note: "I read this interface as the person-level total of the Step 1 amount from this person's Form 8889 (at most one entry)."
+
+  - id: person.x_tax
+    printed: "(helper)"
+    label: "This person's additional tax on IRAs or other tax-favored accounts from Form 5329 (Schedule 2, line 8)"
+    type: NonNegDollars
+    expr:
+      op: sum_over
+      collection: f5329
+      field: f5329.tax
+    cite: "f1040s2 (2025) p. 1, line 8 ('Additional tax on IRAs or other tax-favored accounts. Attach Form 5329 if required')"
+    note: "The supplied pages do not define this interface. I read it as this person's total Form 5329 tax, the per-person part of Schedule 2 line 8, summed from the person's f5329 entry."
+```

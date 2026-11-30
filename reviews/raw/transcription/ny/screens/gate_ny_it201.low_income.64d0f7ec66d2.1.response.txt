@@ -1,0 +1,10 @@
+verdict: "SOURCE"
+findings:
+  - kind: "SOURCE"
+    situation: "The gate tests only federal AGI and dependency, while Form IT-214's qualification test also requires six months' occupancy of the same New York residence and full-year New York residency."
+    irs_text: "ny_it214i p. 1: 'To qualify ... you must meet all of these conditions ... You occupied the same New York residence for six months or more. You were a New York State resident for all of 2025.'"
+    why: "The gate condition is only 'Federal adjusted gross income of $18,000 or less and not claimable as another's dependent'; it omits the cited six-month and full-year-residency conditions, so it is not the same condition."
+  - kind: "WIDE"
+    situation: "A part-year New York resident with federal AGI of $18,000 or less, not claimable as a dependent, and rent or property value within the limits."
+    irs_text: "ny_it214i p. 1: 'You were a New York State resident for all of 2025.'"
+    why: "The two-test gate can be true, but the cited text gives no real property tax credit to a part-year resident."

@@ -1,0 +1,141 @@
+```yaml
+lines:
+  - id: ira.line8
+    printed: "8"
+    label: "Enter the total of your (and your spouse's if filing jointly): Wages, salaries, tips, etc. Generally, this is the amount reported in box 1 of Form W-2. Exceptions are explained earlier in these instructions for line 20. Alimony and separate maintenance payments reported on Schedule 1, line 2a. Nontaxable combat pay. This amount should be reported in box 12 of Form W-2 with code Q or reported on Form 1040, line 1i."
+    type: NonNegDollars
+    expr:
+      op: sum
+      of: [f1040.line1a, s1.line2a]
+    refuses: [ira.deferred_comp, s8812.combat_pay]
+    note: "Wages are read as Form 1040 line 1a (the total of Form W-2 box 1). Exception 5 of the line 20 instructions says to leave out nonqualified deferred compensation and nongovernmental section 457 income that is in box 1. The interface has no amount for that income or for nontaxable combat pay. Either one is therefore refused through its screening input (ira.deferred_comp, s8812.combat_pay), not entered as zero."
+
+  - id: ira.h_age50_count
+    printed: "(helper)"
+    label: "Number of persons on the return who are age 50 or older at the end of 2025"
+    type: Count
+    expr:
+      op: sum_over
+      collection: person
+      field: person.one
+      where: {op: test, eq: [person.ira_age50, {const: true}]}
+
+  - id: ira.h_kbh_none
+    printed: "(helper)"
+    label: "$14,000"
+    type: NonNegDollars
+    expr: {op: param, ref: ira.kbh_none}
+
+  - id: ira.h_kbh_one
+    printed: "(helper)"
+    label: "$15,000 if one spouse is age 50 or older at the end of 2025"
+    type: NonNegDollars
+    expr: {op: param, ref: ira.kbh_one}
+
+  - id: ira.h_kbh_both
+    printed: "(helper)"
+    label: "$16,000 if both spouses are age 50 or older at the end of 2025"
+    type: NonNegDollars
+    expr: {op: param, ref: ira.kbh_both}
+
+  - id: ira.h_kbh_threshold
+    printed: "(helper)"
+    label: "$14,000 ($15,000 if one spouse is age 50 or older at the end of 2025; $16,000 if both spouses are age 50 or older at the end of 2025)"
+    type: NonNegDollars
+    expr:
+      op: choose
+      alternatives:
+        - guard: {op: test, eq: [ira.h_age50_count, {const: 0, type: Count}]}
+          then: ira.h_kbh_none
+        - guard: {op: test, eq: [ira.h_age50_count, {const: 1, type: Count}]}
+          then: ira.h_kbh_one
+        - guard: {op: test, ge: [ira.h_age50_count, {const: 2, type: Count}]}
+          then: ira.h_kbh_both
+
+  - id: ira.kbh_short
+    printed: "(helper)"
+    label: "If married filing jointly and line 10 is less than $14,000 ($15,000 if one spouse is age 50 or older at the end of 2025; $16,000 if both spouses are age 50 or older at the end of 2025), stop here and use the worksheet in Pub. 590-A to figure your IRA deduction."
+    type: Bool
+    expr:
+      op: test
+      all:
+        - {op: test, eq: [f1040.status, {const: "mfj"}]}
+        - {op: test, lt: [ira.line10, ira.h_kbh_threshold]}
+
+  - id: ira.h_contrib_total
+    printed: "(helper)"
+    label: "Traditional IRA contributions for 2025 to your IRA (line 11a) and your spouse's IRA (line 11b)"
+    type: NonNegDollars
+    expr:
+      op: sum
+      of: [ira.line11a, ira.line11b]
+
+  - id: ira.over_comp
+    printed: "(helper)"
+    label: "Traditional IRA contributions are more than the compensation on line 10"
+    type: Bool
+    expr:
+      op: test
+      gt: [ira.h_contrib_total, ira.line10]
+    note: "The IRS pages do not define this interface. It is read from the rule in Pub. 590-A that the contribution limit is the smaller of $7,000/$8,000 or taxable compensation, and that this limit 'applies whether your contributions are deductible or nondeductible'. The chosen reading: the traditional IRA contributions entered on lines 11a and 11b, added together, are more than the compensation on line 10."
+
+  - id: ira.roth_reduced
+    printed: "(helper)"
+    label: "Your Roth IRA contribution limit is reduced (phased out) by modified AGI"
+    type: Bool
+    expr:
+      op: test
+      any:
+        - op: test
+          all:
+            - op: test
+              any:
+                - {op: test, eq: [f1040.status, {const: "mfj"}]}
+                - {op: test, eq: [f1040.status, {const: "qss"}]}
+            - {op: test, ge: [ira.line5, {param: ira.roth_start_joint}]}
+        - op: test
+          all:
+            - op: test
+              any:
+                - {op: test, eq: [f1040.status, {const: "single"}]}
+                - {op: test, eq: [f1040.status, {const: "hoh"}]}
+                - op: test
+                  all:
+                    - {op: test, eq: [f1040.status, {const: "mfs"}]}
+                    - {op: test, eq: [household.mfs_apart_all_year, {const: true}]}
+            - {op: test, ge: [ira.line5, {param: ira.roth_start_other}]}
+        - op: test
+          all:
+            - {op: test, eq: [f1040.status, {const: "mfs"}]}
+            - {op: test, eq: [household.mfs_apart_all_year, {const: false}]}
+            - {op: test, gt: [ira.line5, {const: 0}]}
+    note: "The thresholds come from Pub. 590-A, What's New: at least $236,000 if MFJ or QSS; at least $150,000 if single, HOH, or MFS and you didn't live with your spouse at any time in 2025; more than zero if MFS and you lived with your spouse. Modified AGI is approximated by worksheet line 5. Line 5 does not subtract Roth conversions or rollovers on lines 4b and 5b. It also does not add back the Form 8815, 8839 or 2555 exclusions that the Form 8606 definition of Roth modified AGI adds. Those adjustments have no interface here."
+
+  - id: ira.dist_4a_sum
+    printed: "(helper)"
+    label: "Total amount of IRA distributions reported on Form 1040, line 4a"
+    type: NonNegDollars
+    expr:
+      op: sum_over
+      collection: person
+      field: person.ira_amount_a
+    note: "This interface is read as the line 4a total ('Enter the total amount of those distributions on line 4a'), added up from each person's IRA amount for line 4a."
+
+  - id: ira.dist_4a_any
+    printed: "(helper)"
+    label: "An amount is entered on Form 1040, line 4a"
+    type: Bool
+    expr:
+      op: test
+      gt: [ira.dist_4a_sum, {const: 0}]
+
+  - id: ira.dist_box1_total
+    printed: "(helper)"
+    label: "Total gross IRA distributions (Form 1099-R, box 1)"
+    type: NonNegDollars
+    expr:
+      op: sum_over
+      collection: person
+      field: person.ira_box1
+    note: "This interface is read as the total of Form 1099-R box 1 for IRA distributions, added up from each person's IRA box 1 total."
+```

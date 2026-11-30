@@ -1,0 +1,6 @@
+verdict: "NARROW"
+findings:
+  - kind: "NARROW"
+    situation: "An S corporation whose main business is not trading but which has a separate activity of trading personal property for its owners could truthfully answer NO because the question asks whether its business is trading."
+    irs_text: "i1120ssk p. 5: 'Activities of trading personal property for the account of owners of interests in the activities.'"
+    why: "The IRS rule applies to an activity of trading personal property for owners, not only to a corporation whose business is trading; the screen's 'business' wording lets the filer answer NO and the tool then ignores that nonpassive trading activity."

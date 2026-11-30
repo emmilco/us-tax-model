@@ -1,0 +1,20 @@
+```yaml
+verdict: "NARROW"
+findings:
+  - kind: "NARROW"
+    situation: "A recipient born January through June 1966 turns 59½ during 2025 and qualifies for the exclusion on amounts received after that date, but the computed condition 'born in 1965 or earlier' is false."
+    irs_text: "ny_it201i p. 9, Line 29: \"If you became 59½ during 2025, enter only the amount you received after you became 59½, but not more than $20,000.\""
+    why: "Anyone born on or before June 30, 1966 reaches 59½ during 2025, so the birth-year cutoff of 1965 drops these filers. The gate then never asks the question, and the exclusion becomes zero."
+  - kind: "NARROW"
+    situation: "A recipient under 59½ received pension or IRA income as the beneficiary of a decedent, so the condition is false and the question is never asked."
+    irs_text: "ny_it201i p. 9, Line 29: \"If you received pension and annuity income ... as a beneficiary, see Married taxpayers or Beneficiaries below.\""
+    why: "A beneficiary can qualify through the decedent regardless of the beneficiary's own age. The gated question asks about this case, but the age-based gate prevents it from ever being asked."
+  - kind: "NARROW"
+    situation: "When the condition holds, the gated line always resolves to 'No'. The gated question appears only in the branch where the condition is false, and that branch is unreachable behind this gate, so the question is never asked."
+    irs_text: "ny_it201i p. 9, Line 29: \"Did you enter an amount of pension income or annuity income, or both ... that was not from a New York State or local government pension plan or federal government pension plan?\""
+    why: "The line is designed for younger recipients, such as those turning 59½ in 2025 or beneficiaries. This gate requires the opposite condition, so every situation where the line matters is excluded."
+  - kind: "SOURCE"
+    situation: "The gate tests birth in 1965 or earlier, while the cited text tests reaching 59½ before January 1, 2025, with partial relief for those reaching 59½ during 2025."
+    irs_text: "ny_it201i p. 9, Line 29: \"If Yes, and you were 59½ before January 1, 2025 ...\"; \"If you became 59½ during 2025 ...\""
+    why: "Being born in 1965 is not the same as being 59½ before 2025: those born July through December 1965 reach 59½ in 2025. The text's 2025 window also extends to births through June 30, 1966. The helper's label ('59½ or older at some time in 2025') does not match its computation either."
+```

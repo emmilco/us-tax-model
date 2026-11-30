@@ -1,0 +1,15 @@
+```yaml
+lines:
+  - key: "box3"
+    status: MATCH
+    reason: "Box 3 is labeled \"Nondividend distributions,\" and the instructions say it \"Shows a return of capital.\" Totaling the box across the filer's Forms 1099-DIV restates that amount."
+  - key: "box12"
+    status: MATCH
+    reason: "Box 12 \"Shows exempt-interest dividends from a mutual fund or other RIC paid to you.\" The note on box 13 matches the IRS text: \"This amount is included in box 12.\""
+  - key: "box3_if_dividends"
+    status: MATCH
+    reason: "The form does not describe this screening gate, but it only zeroes box 3 when no listed box (box 3 included) has an amount. In that case box 3 would be $0 anyway, so the value equals box 3 whenever box 3 has an amount, as the IRS box text describes."
+  - key: "box12_if_dividends"
+    status: MATCH
+    reason: "The gate is the program's own screening question and is not on the form. It returns the box 12 amount whenever the filer owned shares or received a Form 1099-DIV, and $0 only when there is no Form 1099-DIV to report from, which agrees with the box 12 text."
+```

@@ -1,0 +1,16 @@
+```yaml
+verdict: "NARROW"
+findings:
+  - kind: "NARROW"
+    situation: "A partnership sells depreciable real property used in its business, reports the gain as net section 1231 gain in box 10, and enters the unrecaptured portion in box 9c, leaving box 9a blank because it has no net long-term capital gain."
+    irs_text: "i1065sk1 p. 16, Box 9c: \"Report unrecaptured section 1250 gain from the sale or exchange of the partnership's business assets on line 5\" and \"If the partnership reports only unrecaptured section 1250 gain from the sale or exchange of its business assets, it'll enter a dollar amount in box 9c.\""
+    why: "Unrecaptured section 1250 gain from business assets normally comes through section 1231 gain (box 10), not box 9a. So box 9c can carry an amount while box 9a is blank, and the computed condition is false and drops the box 9c amount."
+  - kind: "NARROW"
+    situation: "A partnership's collectibles gain in box 9b is exactly offset by other long-term capital losses, so box 9a nets to zero or blank while box 9b shows an amount."
+    irs_text: "i1065sk1 p. 16, Box 9b: \"Report collectibles gain or loss on line 4 of the 28% Rate Gain Worksheet—Line 18 in the Instructions for Schedule D (Form 1040).\""
+    why: "Nothing in the cited text makes box 9b depend on box 9a. Box 9a is a net figure that can be zero while box 9b is not, and in that case the gate drops an amount that belongs on line 4 of the worksheet."
+  - kind: "UNCLEAR"
+    situation: "The gated lines are labeled \"asked only when box 9b or 9c shows an amount\", but the computed condition also requires box 9a to show an amount."
+    irs_text: "i1065sk1 p. 16, Box 9b/9c (no text conditions boxes 9b or 9c on box 9a)"
+    why: "The description of the gate and its computation differ, and the extra box 9a requirement has no basis in the cited text. The box 9b/9c helper alone would be the right gate."
+```

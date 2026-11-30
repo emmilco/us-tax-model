@@ -1,0 +1,83 @@
+```yaml
+lines:
+  - id: ny_it201.line1
+    printed: "1"
+    label: "Wages, salaries, tips, etc."
+    type: NonNegDollars
+    expr: {op: copy, from: f1040.line1z}
+    note: "The instructions say the line 1 amount should be the same as federal Form 1040, line 1z. The source asks for whole dollars only; this line copies the federal line as it stands."
+
+  - id: ny_it201.h_zero
+    printed: "(helper)"
+    label: "Zero (no entry)"
+    type: NonNegDollars
+    expr: {op: param, ref: ny.zero}
+
+  - id: ny_it201.line23
+    printed: "23"
+    label: "Other (Form IT-225, line 9)"
+    type: NonNegDollars
+    expr: {op: copy, from: ny_it201.h_zero}
+    refuses: [ny_it201.ask.it225, ny_it201.ask.special_accrual, ny_it201.ask.alimony_later, ny_it201.ask.nyc_flex, ny_it201.ask.suv_carryover, ny_it201.ask.prior_168k]
+    note: "Form IT-225 is not in this slice. The tool computes only the case with no IT-225 addition modifications, where line 23 is zero. It refuses when a screening question shows an IT-225 addition applies: A-101 NYC flexible benefits, A-115 special accruals, A-119 alimony, A-208 SUV section 179 deduction, A-209 section 168(k) depreciation, or any other modification."
+
+  - id: ny_it201.line31
+    printed: "31"
+    label: "Other (Form IT-225, line 18)"
+    type: NonNegDollars
+    expr: {op: copy, from: ny_it201.h_zero}
+    refuses: [ny_it201.ask.it225, ny_it201.ask.special_accrual, ny_it201.ask.alimony_later, ny_it201.ask.prior_168k, ny_it201.ask.railroad_uc]
+    note: "Form IT-225 is not in this slice. The tool computes only the case with no IT-225 subtraction modifications, where line 31 is zero. It refuses when a screening question shows an IT-225 subtraction applies: S-122 railroad unemployment benefits, S-129 special accruals, S-136 alimony paid, S-213/S-214 section 168(k) depreciation, or any other modification."
+
+  - id: ny_it201.line40
+    printed: "40"
+    label: "NYS household credit"
+    type: NonNegDollars
+    expr:
+      op: choose
+      alternatives:
+        - guard: {op: test, eq: [ny_it201.item_c, {const: true}]}
+          then: ny_it201.h_zero
+        - guard: {op: test, eq: [ny_it201.item_c, {const: false}]}
+          then: ny_it201.hh_state_by_status
+    note: "If item C is marked Yes, the filer does not qualify and line 40 is zero. If item C is No, the amount comes from household credit table 1, 2 or 3 by filing status, which is the interface line ny_it201.hh_state_by_status."
+
+  - id: ny_it201.h_city_hh_eligible
+    printed: "(helper)"
+    label: "Full-year NYC resident(s) who cannot be claimed as a dependent (item C No)"
+    type: Bool
+    expr:
+      op: test
+      all:
+        - {op: test, eq: [ny_it201.ask.city_resident, {const: true}]}
+        - {op: test, eq: [ny_it201.item_c, {const: false}]}
+
+  - id: ny_it201.line48
+    printed: "48"
+    label: "NYC household credit"
+    type: NonNegDollars
+    expr:
+      op: choose
+      alternatives:
+        - guard: {op: test, eq: [ny_it201.h_city_hh_eligible, {const: true}]}
+          then: ny_it201.hh_city_by_status
+        - guard: {op: test, eq: [ny_it201.h_city_hh_eligible, {const: false}]}
+          then: ny_it201.h_zero
+    note: "The credit is for NYC residents only, and item C Yes gives no credit. On a joint return where only one spouse was a full-year NYC resident, the instructions say to make no entry here (see line 51). This line reads ny_it201.ask.city_resident, which asks about both spouses on a joint return, as the residency test; when it is No the entry is zero. A part-year resident is handled on line 50."
+
+  - id: ny_it201.line72
+    printed: "72"
+    label: "Total New York State tax withheld"
+    type: NonNegDollars
+    expr: {op: sum_over, collection: ny_it2, field: ny_it2.state_whole}
+    refuses: [ny_it201.ask.other_withholding]
+    note: "Totals New York State tax withheld from the Form IT-2 W-2 records, in whole dollars. Withholding reported on Form IT-1099-R or Form 1099-G is not in this slice, so the line refuses when ask.other_withholding is Yes."
+
+  - id: ny_it201.line73
+    printed: "73"
+    label: "Total New York City tax withheld"
+    type: NonNegDollars
+    expr: {op: sum_over, collection: ny_it2, field: ny_it2.city_whole}
+    refuses: [ny_it201.ask.other_withholding]
+    note: "Totals New York City tax withheld from the Form IT-2 W-2 records, in whole dollars. Withholding reported on Form IT-1099-R or Form 1099-G is not in this slice, so the line refuses when ask.other_withholding is Yes."
+```

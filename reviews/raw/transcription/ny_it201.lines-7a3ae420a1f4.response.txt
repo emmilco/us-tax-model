@@ -1,0 +1,28 @@
+```yaml
+lines:
+  - id: ny_it201.line12
+    printed: "12"
+    label: "Rental real estate included in line 11"
+    type: Dollars
+    expr: {op: param, ref: ny.zero}
+    note: "Open point: the supplied text gives no instruction for line 12, and no input or federal line in the catalog supplies the rental real estate part of line 11 (federal Schedule E is not listed). The input interface is closed, so no input was added. Line 12 is informational only: line 17 adds lines 1 through 11 and 13 through 16, so line 12 feeds no computation here. Chosen: the zero-valued parameter ny.zero. This limitation should be resolved by giving the line a source."
+  - id: ny_it201.line19
+    printed: "19"
+    label: "Federal adjusted gross income (subtract line 18 from line 17)"
+    type: Dollars
+    expr: {op: subtract, from: ny_it201.line17, take: ny_it201.line18}
+  - id: ny_it201.line23
+    printed: "23"
+    label: "Other (Form IT-225, line 9)"
+    type: NonNegDollars
+    expr: {op: param, ref: ny.zero}
+    refuses: [ny_it201.ask.it225, ny_it201.ask.nyc_flex, ny_it201.ask.alimony_later, ny_it201.ask.prior_168k, ny_it201.ask.special_accrual]
+    note: "The instructions say to enter the amount from Form IT-225, line 9. Form IT-225 is not in the catalog. The addition situations it covers are screened by the listed questions: A-101 NYC flexible benefits, A-119 alimony received, A-209 IRC 168(k) depreciation, A-115 special accruals, and other IT-225 additions. When none of them applies, there is no IT-225 addition and line 23 is zero. Otherwise the tool refuses and names Form IT-225."
+  - id: ny_it201.line31
+    printed: "31"
+    label: "Other (Form IT-225, line 18)"
+    type: NonNegDollars
+    expr: {op: param, ref: ny.zero}
+    refuses: [ny_it201.ask.it225, ny_it201.ask.alimony_later, ny_it201.ask.prior_168k, ny_it201.ask.special_accrual]
+    note: "The instructions say to enter the amount from Form IT-225, line 18. Form IT-225 is not in the catalog. The subtraction situations it covers are screened by the listed questions: S-136 alimony paid, S-213/S-214 IRC 168(k) depreciation, S-129 special accruals, and other IT-225 subtractions such as S-124, S-118 and ES-901. When none of them applies, there is no IT-225 subtraction and line 31 is zero. Otherwise the tool refuses and names Form IT-225."
+```

@@ -1,0 +1,194 @@
+You are checking whether a program's plain-English restatement of each printed line of an IRS form
+or worksheet says what the IRS text says. Work ONLY from the IRS text provided below. Do not rely on
+memory of the tax law or of any software; if the text does not say it, it is not evidence.
+
+# The form
+
+Form id: sli
+Title: Student Loan Interest Deduction Worksheet—Schedule 1, Line 21
+Tax year: 2025
+
+# Restated lines
+
+Each line as the program restates it, with its value type and any refusal rule (a case the program
+declines to compute, naming the form the filer must use instead). Amounts are dollars; a "line N" is
+a line of this form unless another form's id precedes it. A value in quotes after the word helper is
+one of the program's intermediate values; helpers are not printed on the IRS form. Where a line to
+judge is itself a helper (keyed h1, h2, ...), its label states what the program means it to be and
+the restatement is how it is computed; judge both against the text. Other helpers are defined in
+the glossary. "Input" means the filer supplies the amount from the named record.
+
+- printed "1" (NonNegDollars): Enter the smaller of helper "Total interest you paid in 2025 on qualified student loans" or helper "Year parameter sli.max ($2,500)".
+    refusal: when sa.excluded_income is true, cannot complete Pub. 970 (student loan interest with Form 2555 or 4563, or excluded Puerto Rico income). Use Pub. 970 instead of the worksheet; it is outside this tool.
+- printed "2" (Dollars): Enter the amount from f1040 line 9.
+- printed "3" (NonNegDollars): Add s1 line 11, s1 line 13, s1 line 15, s1 line 16, s1 line 17, s1 line 18, s1 line 19a, s1 line 20, and s1 line 25.
+- printed "4" (Dollars): Subtract line 3 from line 2.
+- printed "5" (NonNegDollars): Choose — [f1040 line Filing Status = 'single' → helper "Year parameter sli.base_other ($85,000)"] [f1040 line Filing Status = 'mfj' → helper "Year parameter sli.base_joint ($170,000)"] [f1040 line Filing Status = 'mfs' → helper "Year parameter sales.zero"] [f1040 line Filing Status = 'hoh' → helper "Year parameter sli.base_other ($85,000)"] [f1040 line Filing Status = 'qss' → helper "Year parameter sli.base_other ($85,000)"]
+- printed "6" (Dollars): Subtract line 5 from line 4.
+- printed "8" (NonNegDollars): Choose — [helper "Is the amount on line 4 more than the amount on line 5?" = true → helper "Divide line 6 by $15,000 ($30,000 if married filing jointly), rounded to three places, not more than 1.000; multiply line 1 by the result"] [helper "Is the amount on line 4 more than the amount on line 5?" = false → helper "Year parameter sales.zero"]
+- printed "9" (NonNegDollars): Subtract line 8 from line 1. If zero or less, enter -0-.
+
+# Glossary of helper values and gates
+
+A gate named in a refusal ("when X is true") is listed by its id with its label and restatement.
+
+- sli.interest "Total interest you paid in 2025 on qualified student loans" (NonNegDollars): Input — Total interest you paid in 2025 on qualified student loans (generally Form 1098-E box 1), not counting any amount paid from tax-free qualified tuition program earnings; zero if none
+- sli.max "Year parameter sli.max ($2,500)" (NonNegDollars): Enter $2,500 (sli.max).
+- sa.excluded_income "Are you filing Form 2555 or Form 4563, or do you have income excluded as a bona fide resident of Puerto Rico?" (on sa) (Bool): Input — Are you filing Form 2555 or Form 4563, or do you have income excluded as a bona fide resident of Puerto Rico?
+- sli.base_other "Year parameter sli.base_other ($85,000)" (NonNegDollars): Enter $85,000 (sli.base_other).
+- sli.base_joint "Year parameter sli.base_joint ($170,000)" (NonNegDollars): Enter $170,000 (sli.base_joint).
+- sli.zero "Year parameter sales.zero" (NonNegDollars): Enter $0 (sales.zero).
+- sli.over "Is the amount on line 4 more than the amount on line 5?" (Bool): line 4 > line 5
+- sli.line8_figured "Divide line 6 by $15,000 ($30,000 if married filing jointly), rounded to three places, not more than 1.000; multiply line 1 by the result" (NonNegDollars): Divide line 6 by helper "$15,000 ($30,000 if married filing jointly)", rounded to 3 decimal places; if the result is 1 or more, use 1 (and 0 if it is less than 0). Multiply line 1 by the result.
+- sli.divisor "$15,000 ($30,000 if married filing jointly)" (NonNegDollars): Choose — [f1040 line Filing Status = 'single' → helper "Year parameter sli.divisor_other ($15,000)"] [f1040 line Filing Status = 'mfj' → helper "Year parameter sli.divisor_joint ($30,000)"] [f1040 line Filing Status = 'mfs' → helper "Year parameter sli.divisor_other ($15,000)"] [f1040 line Filing Status = 'hoh' → helper "Year parameter sli.divisor_other ($15,000)"] [f1040 line Filing Status = 'qss' → helper "Year parameter sli.divisor_other ($15,000)"]
+- sli.divisor_other "Year parameter sli.divisor_other ($15,000)" (NonNegDollars): Enter $15,000 (sli.divisor_other).
+- sli.divisor_joint "Year parameter sli.divisor_joint ($30,000)" (NonNegDollars): Enter $30,000 (sli.divisor_joint).
+
+Lines of other forms named above, with the IRS wording of each:
+- f1040 line Filing Status: "Single. Married filing jointly (even if only one had income). Married filing separately. Head of household (HOH). Qualifying surviving spouse (QSS)."
+- f1040 line 9: "Add lines 1z, 2b, 3b, 4b, 5b, 6b, 7a, and 8. This is your total income"
+- s1 line 1: "Taxable refunds, credits, or offsets of state and local income taxes"
+- s1 line 11: "Educator expenses"
+- s1 line 13: "Health savings account deduction. Attach Form 8889"
+- s1 line 15: "Deductible part of self-employment tax. Attach Schedule SE"
+- s1 line 16: "Self-employed SEP, SIMPLE, and qualified plans"
+- s1 line 17: "Self-employed health insurance deduction"
+- s1 line 18: "Penalty on early withdrawal of savings"
+- s1 line 19a: "Alimony paid"
+- s1 line 20: "IRA deduction"
+- s1 line 25: "Total other adjustments. Add lines 24a through 24z"
+
+# What to decide
+
+For each printed line, compare the restatement with what the IRS text says for that line: the line's
+own words on the form or worksheet, and any instruction text for it in the pages given. Decide:
+
+- MATCH: the restatement computes what the IRS line says, allowing for wording. A refusal or a
+  helper may narrow a line to the cases the program supports; that is still a MATCH when the
+  restatement is right within those cases and the refusal names what is excluded.
+- MISMATCH: the restatement computes something different from the IRS line: a different operand,
+  direction, rate, threshold, condition, rounding or omission that would change the value. Quote
+  the IRS words that differ.
+- UNCLEAR: the restatement cannot be judged from the IRS text given. Say what is missing.
+
+Judge every line listed above, in order, exactly once, keyed exactly as shown in quotes after
+"printed" (a printed number, or a marker qualified by a line id when rows share it) or by its helper name.
+
+# Output
+
+Return ONLY a YAML document of the form
+
+lines:
+  - key: "<printed number or helper name>"
+    status: MATCH | MISMATCH | UNCLEAR
+    reason: "<one or two sentences; for MISMATCH quote the IRS text that differs>"
+
+No prose before or after the YAML.
+
+# IRS text (archived snapshots; page markers show document, revision and page)
+
+===== i1040gi (2025; printed date 2026-02-25) page 98 of 126, in reading order =====
+IRA Deduction Worksheet—Continued
+7.
+Multiply lines 6a and 6b by the percentage below that applies to you. If the result isn’t a multiple of $10, increase it to the next multiple of $10 (for example, increase $490.30 to $500). If the result is $200 or more, enter the result. But if it is less than $200, enter $200. • Single, head of household, or married filing separately, multiply by 70% (0.70) (or by 80% (0.80) in the column for the IRA of a person who is age 50 or older at the end of 2025). • Married filing jointly or qualifying surviving spouse, multiply by 35% (0.35) (or by 40% (0.40) in the column for the IRA of a person who is age 50 or older at the end of 2025). But if you checked “No” on either line 1a or 1b, then in the column for the IRA of the person who wasn’t covered by a retirement plan, multiply by 70% (0.70) (or by 80% (0.80) if age 50 or older at the end of 2025). Enter the total of your (and your spouse’s if filing jointly): • Wages, salaries, tips, etc. Generally, this is the amount reported in box 1 of Form W-2. Exceptions are explained earlier in these instructions for line 20. 8. • Alimony and separate maintenance payments reported on Schedule 1, line 2a. • Nontaxable combat pay. This amount should be reported in box 12 of Form W-2 with code Q or reported on Form 1040, line 1i. Enter the earned income you (and your spouse if filing jointly) received as a self-employed individual or a partner. Generally, this is your (and your spouse’s if filing jointly) net earnings from self-employment if your personal services were a material income-producing factor, minus any deductions on Schedule 1, lines 15 and 16. If zero or less, enter -0-. For more details, see Pub. 590-A . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 9. Add lines 8 and 9 . . . . . . . . . . . . . . . . . . . . . . . . . 10.
+7a.
+8.
+9.
+10.
+If married filing jointly and line 10 is less than $14,000 ($15,000 if one spouse is age 50 or older at the end of 2025; $16,000 if both spouses are age 50 or older at the end of 2025), stop here and use the worksheet in Pub. 590-A to figure your IRA deduction.
+!
+CAUTION
+Enter traditional IRA contributions made, or that will be made by the due date of your 2025 return not counting extensions (April 15, 2026, for most people), for 2025 to your IRA on line 11a and to your spouse’s IRA on line 11b . . . . . 11a. On line 12a, enter the smallest of line 7a, 10, or 11a. On line 12b, enter the smallest of line 7b, 10, or 11b. This is the most you can deduct. Add the amounts on lines 12a and 12b and enter the total on Schedule 1, line 20. Or, if you want, you can deduct a smaller amount and treat the rest as a nondeductible contribution (see Form 8606) . . . . . . . . . . . . . . . . . . . . . . . . . . 12a.
+11.
+12.
+surviving spouse; $200,000 if married filing jointly. Use lines 2 through 4 of the worksheet in these instructions to figure your modified AGI. • You, or your spouse if filing jointly, aren’t claimed as a dependent on someone else's (such as your parent’s) 2025 tax return.
+Line 21
+Student Loan Interest Deduction
+You can take this deduction only if all of the following apply. • You paid interest in 2025 on a qualified student loan (defined later). • Your filing status is any status except married filing separately. • Your modified adjusted gross income (AGI) is less than $100,000 if single, head of household, or qualifying
+Don’t include any amount paid from a distribution of earnings made from a qualified tuition program (QTP) after 2018 to the extent the earnings are treated as tax free because they were used to pay student loan interest.
+Your IRA
+Spouse’s IRA
+7b.
+11b.
+12b.
+Use the worksheet in these instructions to figure your student loan interest deduction. Exception. Use Pub. 970 instead of the worksheet in these instructions to figure your student loan interest deduction if you file Form 2555 or 4563, or you exclude income from sources within Puerto Rico. Qualified student loan. A qualified student loan is any loan you took out to pay the qualified higher education expenses for any of the following individuals who were eligible students. 1. Yourself or your spouse.
+98
+
+
+===== i1040gi (2025; printed date 2026-02-25) page 99 of 126, as laid out =====
+Student Loan Interest Deduction Worksheet—Schedule 1, Line 21
+
+ Before you begin:                      If the instructions for Schedule 1, line 24z, have you enter a write-in adjustment on line 24z, figure that
+                                        write-in before completing this worksheet (see the instructions for Schedule 1, line 24z).
+                                        Be sure you have read the Exception in the instructions for this line to see if you can use this worksheet
+                                        instead of Pub. 970 to figure your deduction.
+  1.   Enter the total interest you paid in 2025 on qualified student loans (see the instructions for line 21). Don’t
+       enter more than $2,500 . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 1.
+  2.   Enter the amount from Form 1040 or 1040-SR, line 9 . . . . . . . . . . . . . . . . . . . . . . . . . 2.
+  3.   Enter the total of the amounts from Schedule 1, lines 11 through 20, and 23 and
+       25 . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 3.
+  4.   Subtract line 3 from line 2 . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 4.
+  5.   Enter the amount shown below for your filing status.
+       • Single, head of household, or qualifying
+        surviving spouse—$85,000                                                                                       ...........
+                                                                                                                                               5.
+       • Married filing jointly—$170,000
+  6.   Is the amount on line 4 more than the amount on line 5?
+             No. Skip lines 6 and 7, enter -0- on line 8, and go to line 9.
+             Yes. Subtract line 5 from line 4 . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 6.
+  7.   Divide line 6 by $15,000 ($30,000 if married filing jointly). Enter the result as a decimal (rounded to at
+       least three places). If the result is 1.000 or more, enter 1.000 . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 7.                                 .
+  8.   Multiply line 1 by line 7 . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 8.
+  9.   Student loan interest deduction. Subtract line 8 from line 1. Enter the result here and on Schedule 1,
+       line 21.
+       Don’t include this amount in figuring any other deduction on your return (such as on Schedule A, C,
+       E, etc.) . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 9.
+
+
+
+   2. Any person who was your de-                                   books and supplies. The expenses must                                      Line 24b
+pendent when the loan was taken out.                                be for education in a degree, certificate,
+                                                                    or similar program at an eligible educa-                                   Enter the deductible expenses related to
+   3. Any person you could have
+                                                                    tional institution. An eligible education-                                 income reported on line 8l from the rent-
+claimed as a dependent for the year the
+                                                                    al institution includes most colleges,                                     al of personal property you engaged in
+loan was taken out except that:
+                                                                    universities, and certain vocational                                       for profit but were not in the business of
+   a. The person filed a joint return;                                                                                                         renting such property.
+                                                                    schools. For details, see Pub. 970.
+   b. The person had gross income that
+                                                                                                                                               Line 24c
+was equal to or more than the exemption
+amount for that year or $5,200 for 2025;
+                                                                    Line 22
+                                                                    Line 22 has been reserved for future use.                                  Enter the nontaxable amount of the val-
+or                                                                                                                                             ue of Olympic and Paralympic medals
+   c. You, or your spouse if filing
+                                                                    Line 23
+                                                                                                                                               and USOC prize money reported on
+jointly, could be claimed as a dependent                                                                                                       line 8m.
+on someone else’s return.
+                                                                    Archer MSA Deduction
+   However, a loan isn’t a qualified stu-                                                                                                      Line 24d
+                                                                    See Form 8853.
+dent loan if (a) any of the proceeds were                                                                                                      Enter reforestation amortization and ex-
+used for other purposes, or (b) the loan
+                                                                    Lines 24a Through 24z                                                      penses (see the Instructions for Form
+was from either a related person or a                                                                                                          4562).
+person who borrowed the proceeds un-                                Line 24a
+der a qualified employer plan or a con-
+                                                                    Jury duty pay. Enter your jury duty                                        Line 24e
+tract purchased under such a plan. For
+                                                                    pay if you gave the pay to your employ-                                    Enter repayment of supplemental unem-
+details, see Pub. 970.
+                                                                    er because your employer paid your sal-                                    ployment benefits under the Trade Act
+Qualified higher education expenses.                                ary while you served on the jury.                                          of 1974 (see Pub. 525).
+Qualified higher education expenses
+generally include tuition, fees, room and
+board, and related expenses such as
+
+
+
+                                                                                                                                                                                       99
+

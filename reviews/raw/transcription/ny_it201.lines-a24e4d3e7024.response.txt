@@ -1,0 +1,126 @@
+```yaml
+lines:
+  - id: ny_it201.line1
+    printed: "1"
+    label: "Wages, salaries, tips, etc."
+    type: NonNegDollars
+    expr: {op: copy, from: f1040.line1z}
+    note: "The instructions say line 1 should be the same as federal Form 1040, line 1z."
+
+  - id: ny_it201.line20
+    printed: "20"
+    label: "Interest income on state and local bonds and obligations (but not those of NYS or its local governments)"
+    type: NonNegDollars
+    expr: {op: param, ref: ny.zero}
+    refuses: [ny_it201.ask.out_of_state_bond_interest]
+    note: "If the answer is No, the instructions say go to line 21, so no amount is entered. If Yes, the amount is outside this slice's closed inputs, so the line refuses."
+
+  - id: ny_it201.line21
+    printed: "21"
+    label: "Public employee 414(h) retirement contributions from your wage and tax statements"
+    type: NonNegDollars
+    expr: {op: param, ref: ny.zero}
+    refuses: [ny_it201.ask.414h]
+    note: "If the filer is not a member public employee, the instructions say go to line 22. The W-2 414(h) amount is not among the provided inputs, so the line refuses."
+
+  - id: ny_it201.line22
+    printed: "22"
+    label: "New York's 529 college savings program distributions"
+    type: NonNegDollars
+    expr: {op: param, ref: ny.zero}
+    refuses: [ny_it201.ask.529_nonqualified]
+    note: "With no nonqualified withdrawal, the instructions say go to line 23. Otherwise the Line 22 worksheet needs amounts that are not provided, so the line refuses."
+
+  - id: ny_it201.line23
+    printed: "23"
+    label: "Other (Form IT-225, line 9)"
+    type: NonNegDollars
+    expr: {op: param, ref: ny.zero}
+    refuses: [ny_it201.ask.it225, ny_it201.ask.special_accrual]
+    note: "This amount comes from Form IT-225, line 9. Special accruals go through IT-225 addition A-115, so that question also refuses."
+
+  - id: ny_it201.line25
+    printed: "25"
+    label: "Taxable refunds, credits, or offsets of state and local income taxes (from line 4)"
+    type: NonNegDollars
+    expr: {op: param, ref: ny.zero}
+    refuses: [ny_it201.ask.inflation_check]
+    note: "The 2025 instructions put only an inflation refund check included in federal AGI on line 25. Its amount is not a provided input, so the line refuses when one was received."
+
+  - id: ny_it201.line28
+    printed: "28"
+    label: "Interest income on U.S. government bonds"
+    type: NonNegDollars
+    expr: {op: param, ref: ny.zero}
+    refuses: [ny_it201.ask.us_obligation_interest]
+    note: "If the answer is No, the instructions say go to line 29. The U.S. obligation interest amount is not provided, so the line refuses."
+
+  - id: ny_it201.line30
+    printed: "30"
+    label: "New York's 529 college savings program deduction/earnings"
+    type: NonNegDollars
+    expr: {op: param, ref: ny.zero}
+    refuses: [ny_it201.ask.529_owner]
+    note: "With no NY 529 contribution or withdrawal (as owner or beneficiary), the instructions say go to line 31. The Line 30 worksheet amounts are not provided, so the line refuses."
+
+  - id: ny_it201.line31
+    printed: "31"
+    label: "Other (Form IT-225, line 18)"
+    type: NonNegDollars
+    expr: {op: param, ref: ny.zero}
+    refuses: [ny_it201.ask.it225, ny_it201.ask.special_accrual]
+    note: "This amount comes from Form IT-225, line 18. Special accruals go through IT-225 subtraction S-129, so that question also refuses."
+
+  - id: ny_it201.line41
+    printed: "41"
+    label: "Resident credit"
+    type: NonNegDollars
+    expr: {op: param, ref: ny.zero}
+    refuses: [ny_it201.ask.resident_credit]
+    note: "If the answer is No, the instructions say go to line 42. Form IT-112-R and IT-112-C are not computed here, so the line refuses."
+
+  - id: ny_it201.line45
+    printed: "45"
+    label: "Net other NYS taxes (Form IT-201-ATT, line 30)"
+    type: NonNegDollars
+    expr: {op: param, ref: ny.zero}
+    refuses: [ny_it201.ask.other_taxes]
+
+  - id: ny_it201.h_line51_split
+    printed: "(helper)"
+    label: "Married filing a joint New York State return and only one spouse was a New York City resident for all of 2025"
+    type: Bool
+    expr:
+      op: test
+      all:
+        - {op: test, eq: [f1040.status, {const: "mfj"}]}
+        - {op: test, eq: [ny_it201.ask.spouse_resident, {const: false}]}
+
+  - id: ny_it201.line51
+    printed: "51"
+    label: "Other NYC taxes (Form IT-201-ATT, line 34)"
+    type: NonNegDollars
+    expr: {op: param, ref: ny.zero}
+    refuses: [ny_it201.ask.other_taxes, ny_it201.h_line51_split]
+    note: "This amount comes from Form IT-201-ATT, Part 3, line 34, which is refused through other_taxes. On a joint return where only one spouse was a full-year NYC resident, the combined separate-sheet and IT-360.1 tax goes on line 51. That is not computed, so it refuses. I read filing status from f1040.status, since item A follows the federal status."
+
+  - id: ny_it201.h_zero
+    printed: "(helper)"
+    label: "Zero (no sales or use tax owed)"
+    type: NonNegDollars
+    expr: {op: param, ref: ny.zero}
+
+  - id: ny_it201.line59
+    printed: "59"
+    label: "Sales or use tax (do not leave blank)"
+    type: NonNegDollars
+    expr:
+      op: choose
+      alternatives:
+        - guard: {op: test, eq: [ny_it201.ask.owes_use_tax, {const: false}]}
+          then: ny_it201.h_zero
+        - guard: {op: test, eq: [ny_it201.ask.owes_use_tax, {const: true}]}
+          then: ny_it201.sut.chart
+    refuses: [ny_it201.ask.use_tax_st141, ny_it201.ask.abode_part_year]
+    note: "If no sales or use tax is owed, enter 0. Otherwise use the sales and use tax chart amount from the separately reviewed ny_it201.sut.chart. Form ST-141 cases (items of $1,000 or more, business, rental or royalty purchases, or choosing to compute the exact amount) refuse. A part-year permanent place of abode needs a months-maintained count that is not provided, so it also refuses."
+```

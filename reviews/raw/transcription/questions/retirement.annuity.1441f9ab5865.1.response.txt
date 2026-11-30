@@ -1,0 +1,9 @@
+```yaml
+verdict: "NARROW"
+findings:
+  - kind: "NARROW"
+    situation: "A filer's annuity starting date is after July 1, 1986 but before November 19, 1996, and they used the Simplified Method last year; they truthfully answer No, so the lines take box 1 less box 5 instead of Simplified Method Worksheet line 9."
+    source_text: "i1040gi p. 30, Simplified Method: 'You must use the Simplified Method if either of the following applies. 1. Your annuity starting date was after July 1, 1986, and you used this method last year to figure the taxable part. 2. Your annuity starting date was after November 18, 1996, and both of the following apply.'"
+    why: "The question requires a starting date after November 18, 1996, which covers only condition 2 and drops condition 1, even though it cites both. The worksheet also expects these older annuities: Table 1 has a 'before November 19, 1996' column, and line 5 handles starting dates before 1987."
+    bound: ""
+```

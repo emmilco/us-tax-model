@@ -52,7 +52,7 @@ Findings: none new; round-1 F1 is fixed.
 
 ## Landing round (2026-11-14)
 
-Claude transcription of 2026-11-14 (redraft over main 83c7d1c0), 13 open lines, all ruled by the land3-adj4 lane (claude-opus-5-5, judgment). Triage `.transcription/triage/2025/clcw_next_year.json` (log sha matches; 1,986 fixtures, 500 generated returns seed 20261026, 40 partial bases, 2,504 comparisons per line). Rulings applied with `rule.py`; full text in the sidecar.
+Claude transcription of 2026-11-14 (redraft over main 83c7d1c0), 13 open lines, all ruled by the land3-adj4 lane (claude-opus-5-5, judgment). Triage `reviews/raw/transcription/triage/2025/clcw_next_year.json` (log sha matches; 1,986 fixtures, 500 generated returns seed 20261026, 40 partial bases, 2,504 comparisons per line). Rulings applied with `rule.py`; full text in the sidecar.
 
 | family | kind | line | class | evidence | deciding source | reason |
 | --- | --- | --- | --- | --- | --- | --- |

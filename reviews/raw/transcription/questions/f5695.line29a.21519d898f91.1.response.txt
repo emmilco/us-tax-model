@@ -1,0 +1,9 @@
+```yaml
+verdict: "WIDE"
+findings:
+  - kind: "WIDE"
+    situation: "A filer who installed a qualifying geothermal (ground-source) heat pump in 2025, which is an electric heat pump that can meet a CEE tier, would truthfully enter its cost here even though that cost belongs on Part I, line 4."
+    source_text: "Question: 'The cost of the most expensive electric or natural gas heat pump that achieves the highest efficiency tier established by the CEE...'; f5695 (2025) p. 1, line 4: 'Qualified geothermal heat pump property costs'"
+    why: "Nothing in the wording or help excludes geothermal heat pump property. Its cost can therefore reach line 29g as well as line 4 of the residential clean energy credit, so the same cost is counted twice."
+    bound: ""
+```

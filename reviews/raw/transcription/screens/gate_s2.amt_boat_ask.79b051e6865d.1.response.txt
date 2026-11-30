@@ -1,0 +1,10 @@
+verdict: "NARROW"
+findings:
+  - kind: "NARROW"
+    situation: "A filer’s main home is a houseboat or recreational vehicle and they deduct mortgage interest on it; the gated question asks only about a boat or RV that is not the main home."
+    irs_text: "i6251 p. 8: “A qualified dwelling for AMT doesn’t include house boats and recreational vehicles”; “If you deducted home mortgage interest ... for a dwelling that isn’t ... qualified dwelling for AMT, include that deducted interest on line 3.”"
+    why: "The IRS text excludes houseboats and RVs from qualified dwellings without requiring that they be non-main homes, but the question’s “not your main home” limitation lets a truthful no drop the line."
+  - kind: "NARROW"
+    situation: "A filer deducts mortgage interest on a house, apartment, condominium, or mobile home rented out on a transient basis, and that interest alone could make AMT apply, but the computed helper maximizes only private activity bond and boat/camper interest."
+    irs_text: "i6251 p. 8: “A qualified dwelling for AMT is a house, apartment, condominium, or mobile home not used on a transient basis”; include deducted interest on line 3 if the dwelling is not a qualified dwelling for AMT."
+    why: "The helper condition does not put transient-home mortgage interest at its largest, so it can be false even though adding that interest would make line 7 exceed line 10; the gated question is then not asked."

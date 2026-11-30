@@ -1,0 +1,9 @@
+```yaml
+verdict: "NARROW"
+findings:
+  - kind: "NARROW"
+    situation: "On a joint return, the spouse's employer plan let the spouse carry forward unused 2024 benefits that the spouse used during the 2025 grace period, but the filer answers zero because the question asks only about 'your employer's dependent care plan'."
+    source_text: "i2441 p. 5, Line 13: \"If you had an employer-provided dependent care plan, your employer may have permitted you to carry forward any unused amount from 2024 ... Enter on line 13 the amount you carried forward and used in 2025 during the grace period.\" Line 12: \"Enter the total amount of dependent care benefits you received in 2025 ... Form(s) W-2\""
+    why: "Lines 12 through 15 combine both spouses' benefits on a joint return, so line 13 needs both spouses' grace-period carryforwards. The singular 'your employer's' wording leads a joint filer to leave out the spouse's carryforward. The help text does not say to include the spouse's plan."
+    bound: ""
+```

@@ -1,0 +1,545 @@
+You are checking whether a program's plain-English restatement of each printed line of an IRS form
+or worksheet says what the IRS text says. Work ONLY from the IRS text provided below. Do not rely on
+memory of the tax law or of any software; if the text does not say it, it is not evidence.
+
+# The form
+
+Form id: refund
+Title: State and Local Income Tax Refund Worksheet—Schedule 1, Line 1
+Tax year: 2025
+
+# Restated lines
+
+Each line as the program restates it, with its value type and any refusal rule (a case the program
+declines to compute, naming the form the filer must use instead). Amounts are dollars; a "line N" is
+a line of this form unless another form's id precedes it. A value in quotes after the word helper is
+one of the program's intermediate values; helpers are not printed on the IRS form. Where a line to
+judge is itself a helper (keyed h1, h2, ...), its label states what the program means it to be and
+the restatement is how it is computed; judge both against the text. Other helpers are defined in
+the glossary. "Input" means the filer supplies the amount from the named record.
+
+- printed "1" (NonNegDollars): Enter the smaller of helper "State or local income tax refunds, credits or offsets received in 2025 (zero when you did not itemize deductions for 2024 or deducted general sales taxes, since none of the refund is then taxable)" or helper "The amount on your 2024 Schedule A, line 5d".
+    refusal: when refund.exc_tax is true, cannot complete Pub. 525, Itemized Deduction Recoveries (Worksheet 2). Your 2024 alternative minimum tax, unused credits, 0% capital gain rate or sales tax choice means the refund is figured with Pub. 525 instead of the Form 1040 worksheet; that is outside this tool.
+    refusal: when refund.exc_who is true, cannot complete Pub. 525, Itemized Deduction Recoveries (Worksheet 2). A 2024 return on which you could be claimed as a dependent, a 2024 Form 1040-NR, or a refund from a joint state or local return with someone you are not filing jointly with for 2025 is figured with Pub. 525 instead of the Form 1040 worksheet; that is outside this tool.
+- printed "2" (NonNegDollars): Subtract helper "The amount on your 2024 Schedule A, line 5e" from helper "The amount on your 2024 Schedule A, line 5d". If zero or less, enter -0-.
+    refusal: when refund.line5e_bad is true, cannot complete State and Local Income Tax Refund Worksheet, line 2 (2024 Schedule A lines 5d and 5e). The amount on 2024 Schedule A line 5e cannot be more than line 5d, since line 5e is the smaller of line 5d and the limit. Check both amounts against your 2024 Schedule A.
+- printed "3" (NonNegDollars): Subtract line 2 from line 1. If zero or less, enter -0-.
+- printed "4" (NonNegDollars): Enter the amount from helper "Your total itemized deductions from your 2024 Schedule A, line 17".
+- printed "5" (NonNegDollars): Choose — [helper "The filing status claimed on your 2024 Form 1040 or 1040-SR" = 'single' → helper "Year parameter refund.std_single ($14,600)"] [helper "The filing status claimed on your 2024 Form 1040 or 1040-SR" = 'mfj' → helper "Year parameter refund.std_joint ($29,200)"] [helper "The filing status claimed on your 2024 Form 1040 or 1040-SR" = 'mfs' → helper "Year parameter refund.std_single ($14,600)"] [helper "The filing status claimed on your 2024 Form 1040 or 1040-SR" = 'hoh' → helper "Year parameter refund.std_hoh ($21,900)"] [helper "The filing status claimed on your 2024 Form 1040 or 1040-SR" = 'qss' → helper "Year parameter refund.std_joint ($29,200)"]
+- printed "6" (NonNegDollars): Add helper "The amount for the box "You were born before January 2, 1960" (zero if not checked)", helper "The amount for the box "You are blind" (zero if not checked)", helper "The amount for the box "Spouse was born before January 2, 1960" (zero if not checked, and when your 2024 filing status was not married filing jointly or married filing separately)", and helper "The amount for the box "Spouse is blind" (zero if not checked, and when your 2024 filing status was not married filing jointly or married filing separately)".
+- printed "7" (NonNegDollars): Add line 5 and line 6.
+- printed "8" (NonNegDollars): Choose — [helper "The filing status claimed on your 2024 Form 1040 or 1040-SR" = 'single' → helper "Is the amount on line 7 less than the amount on line 4? Subtract line 7 from line 4 (zero if not)"] [helper "The filing status claimed on your 2024 Form 1040 or 1040-SR" = 'mfj' → helper "Is the amount on line 7 less than the amount on line 4? Subtract line 7 from line 4 (zero if not)"] [helper "The filing status claimed on your 2024 Form 1040 or 1040-SR" = 'mfs' → helper "Married filing separately in 2024: the amount from line 4 if your spouse itemized deductions in 2024 (lines 5 through 7 skipped), otherwise line 4 less line 7"] [helper "The filing status claimed on your 2024 Form 1040 or 1040-SR" = 'hoh' → helper "Is the amount on line 7 less than the amount on line 4? Subtract line 7 from line 4 (zero if not)"] [helper "The filing status claimed on your 2024 Form 1040 or 1040-SR" = 'qss' → helper "Is the amount on line 7 less than the amount on line 4? Subtract line 7 from line 4 (zero if not)"]
+- printed "9" (NonNegDollars): Choose — [helper "Is the amount on line 1 more than the amount on line 2?" = false → helper "Year parameter sales.zero"] [helper "Is the amount on line 1 more than the amount on line 2?" = true → helper "The smaller of line 3 or line 8"]
+
+# Glossary of helper values and gates
+
+A gate named in a refusal ("when X is true") is listed by its id with its label and restatement.
+Within a glossary entry, an unqualified line name belongs to the form named on that entry.
+
+- refund.received_if_worksheet "State or local income tax refunds, credits or offsets received in 2025 (zero when you did not itemize deductions for 2024 or deducted general sales taxes, since none of the refund is then taxable)" (NonNegDollars): Choose — [helper "The worksheet is used for one 2024 return on which you itemized deductions and deducted state and local income taxes (not when the refunds are of both spouses' 2024 tax on separate 2024 returns)" = true → helper "State or local income tax refunds, credits or offsets you received in 2025"] [helper "The worksheet is used for one 2024 return on which you itemized deductions and deducted state and local income taxes (not when the refunds are of both spouses' 2024 tax on separate 2024 returns)" = false → helper "Year parameter sales.zero"]
+- refund.line5d_prior_year "The amount on your 2024 Schedule A, line 5d" (NonNegDollars): Input — The amount on your 2024 Schedule A, line 5d (your state and local income or general sales taxes, real estate taxes and personal property taxes, added together)
+- refund.exc_tax "For 2024: did you owe alternative minimum tax; were you unable to use the full amount of credits you were entitled to because the total credits were more than the amount on your 2024 Form 1040 or 1040-SR, line 18; did you have taxable income on your 2024 Form 1040 or 1040-SR, line 15, but no tax on line 16 because of the 0% tax rate on net capital gain and qualified dividends; or is your 2024 state and local income tax refund more than your 2024 state and local income tax deduction minus the amount you could have deducted as your 2024 state and local general sales taxes?" (Bool): Input — For 2024: did you owe alternative minimum tax; were you unable to use the full amount of credits you were entitled to because the total credits were more than the amount on your 2024 Form 1040 or 1040-SR, line 18; did you have taxable income on your 2024 Form 1040 or 1040-SR, line 15, but no tax on line 16 because of the 0% tax rate on net capital gain and qualified dividends; or is your 2024 state and local income tax refund more than your 2024 state and local income tax deduction minus the amount you could have deducted as your 2024 state and local general sales taxes?
+- refund.exc_who "Could you be claimed as a dependent by someone else in 2024; were you a nonresident alien filing Form 1040-NR for 2024; or did you receive any of these refunds because of a jointly filed state or local income tax return when you are not filing a joint 2025 Form 1040 or 1040-SR with the same person?" (Bool): Input — Could you be claimed as a dependent by someone else in 2024; were you a nonresident alien filing Form 1040-NR for 2024; or did you receive any of these refunds because of a jointly filed state or local income tax return when you are not filing a joint 2025 Form 1040 or 1040-SR with the same person?
+- refund.line5e_prior_year "The amount on your 2024 Schedule A, line 5e" (NonNegDollars): Input — The amount on your 2024 Schedule A, line 5e
+- refund.line5e_bad "The amount entered for 2024 Schedule A line 5e is more than the amount entered for line 5d" (Bool): helper "The amount on your 2024 Schedule A, line 5e" > helper "The amount on your 2024 Schedule A, line 5d"
+- refund.line17_prior_year "Your total itemized deductions from your 2024 Schedule A, line 17" (NonNegDollars): Input — Your total itemized deductions from your 2024 Schedule A, line 17
+- refund.status "The filing status claimed on your 2024 Form 1040 or 1040-SR" (Enum(filing_status)): Input — The filing status claimed on your 2024 Form 1040 or 1040-SR
+- refund.std_single "Year parameter refund.std_single ($14,600)" (NonNegDollars): Enter $14,600 (refund.std_single).
+- refund.std_joint "Year parameter refund.std_joint ($29,200)" (NonNegDollars): Enter $29,200 (refund.std_joint).
+- refund.std_hoh "Year parameter refund.std_hoh ($21,900)" (NonNegDollars): Enter $21,900 (refund.std_hoh).
+- refund.line8_figured "Is the amount on line 7 less than the amount on line 4? Subtract line 7 from line 4 (zero if not)" (NonNegDollars): Subtract line 7 from line 4. If zero or less, enter -0-.
+- refund.line8_mfs "Married filing separately in 2024: the amount from line 4 if your spouse itemized deductions in 2024 (lines 5 through 7 skipped), otherwise line 4 less line 7" (NonNegDollars): Choose — [helper "Did your spouse itemize deductions in 2024?" = true → line 4] [helper "Did your spouse itemize deductions in 2024?" = false → helper "Is the amount on line 7 less than the amount on line 4? Subtract line 7 from line 4 (zero if not)"]
+- refund.line3_more "Is the amount on line 1 more than the amount on line 2?" (Bool): line 1 > line 2
+- refund.zero "Year parameter sales.zero" (NonNegDollars): Enter $0 (sales.zero).
+- refund.line9_figured "The smaller of line 3 or line 8" (NonNegDollars): Enter the smaller of line 3 or line 8.
+- refund.worksheet "The worksheet is used for one 2024 return on which you itemized deductions and deducted state and local income taxes (not when the refunds are of both spouses' 2024 tax on separate 2024 returns)" (Bool): Choose — [helper "Asked only on a joint 2025 return (refund.two_returns)" = true → helper "Year parameter sa.no (no)"] [helper "Asked only on a joint 2025 return (refund.two_returns)" = false → helper "You itemized deductions for 2024 and deducted state and local income taxes, so the worksheet is used"]
+- refund.received "State or local income tax refunds, credits or offsets you received in 2025" (NonNegDollars): Input — State or local income tax refunds, credits or offsets you (or, on a joint return, your spouse) received in 2025: the total of box 2 of your (or, on a joint return, your spouse's) Forms 1099-G (or a similar statement), including any part you chose to apply to your 2025 estimated state or local income tax and any part offset against a debt, and any refund for which you received no Form 1099-G; zero if none
+- refund.mfs_spouse_itemized "Did your spouse itemize deductions in 2024?" (Bool): Input — Did your spouse itemize deductions in 2024?
+- refund.two_returns_if_joint "Asked only on a joint 2025 return (refund.two_returns)" (Bool): Choose — [helper "Married filing jointly for 2025" = true → helper "Were these refunds for 2024 tax of both of you, when each of you filed your own 2024 federal return (for example, before you married, or as married filing separately)?"] [helper "Married filing jointly for 2025" = false → helper "Year parameter sa.no (no)"]
+- refund.no "Year parameter sa.no (no)" (Bool): Enter false (sa.no).
+- refund.worksheet_one "You itemized deductions for 2024 and deducted state and local income taxes, so the worksheet is used" (Bool): helper "Did you itemize deductions on Schedule A for 2024?" = true and helper "On your 2024 Schedule A, did you deduct state and local general sales taxes instead of state and local income taxes (the box on line 5a checked)?" = false
+- refund.joint "Married filing jointly for 2025" (Bool): f1040 line Filing Status = 'mfj'
+- refund.two_returns "Were these refunds for 2024 tax of both of you, when each of you filed your own 2024 federal return (for example, before you married, or as married filing separately)?" (Bool): Input — Were these refunds for 2024 tax of both of you, when each of you filed your own 2024 federal return (for example, before you married, or as married filing separately)?
+- refund.itemized "Did you itemize deductions on Schedule A for 2024?" (Bool): Input — Did you itemize deductions on Schedule A for 2024?
+- refund.sales "On your 2024 Schedule A, did you deduct state and local general sales taxes instead of state and local income taxes (the box on line 5a checked)?" (Bool): Input — On your 2024 Schedule A, did you deduct state and local general sales taxes instead of state and local income taxes (the box on line 5a checked)?
+
+Lines of other forms named above, with the IRS wording of each:
+- f1040 line Filing Status: "Single. Married filing jointly (even if only one had income). Married filing separately. Head of household (HOH). Qualifying surviving spouse (QSS)."
+
+# What to decide
+
+For each printed line, compare the restatement with what the IRS text says for that line: the line's
+own words on the form or worksheet, and any instruction text for it in the pages given. Decide:
+
+- MATCH: the restatement computes what the IRS line says, allowing for wording. A refusal or a
+  helper may narrow a line to the cases the program supports; that is still a MATCH when the
+  restatement is right within those cases and the refusal names what is excluded.
+- MISMATCH: the restatement computes something different from the IRS line: a different operand,
+  direction, rate, threshold, condition, rounding or omission that would change the value. Quote
+  the IRS words that differ.
+- UNCLEAR: the restatement cannot be judged from the IRS text given. Say what is missing.
+
+Judge every line listed above, in order, exactly once, keyed exactly as shown in quotes after
+"printed" (a printed number, or a marker qualified by a line id when rows share it) or by its helper name.
+
+# Output
+
+Return ONLY a YAML document of the form
+
+lines:
+  - key: "<printed number or helper name>"
+    status: MATCH | MISMATCH | UNCLEAR
+    reason: "<one or two sentences; for MISMATCH quote the IRS text that differs>"
+
+No prose before or after the YAML.
+
+# IRS text (archived snapshots; page markers show document, revision and page)
+
+===== i1040gi (2025; printed date 2026-02-25) page 33 of 126, in reading order =====
+investment in a qualified opportunity fund, and your only capital gains and losses are: • Capital gain distributions; • A capital loss carryover from 2024; • A gain from Form 2439 or 6252 or Part I of Form 4797; • A gain or loss from Form 4684, 6781, or 8824; • A gain or loss from a partnership, S corporation, estate, or trust; or • Gains and losses from transactions for which you received a Form 1099-B or 1099-DA (or substitute statement) that shows basis was reported to the IRS, the QOF box in box 3 of Form 1099-B or box 3b of Form 1099-DA isn’t checked, and you don’t need to make any adjustments in column (g) of Form 8949 or enter any codes in column (f) of Form 8949. If Exception 1 applies, enter your total capital gain distributions (from box 2a of Form(s) 1099-DIV) on line 7a and check the box “Schedule D not required” on line 7b. If you received capital gain distributions as a nominee (that is, they were paid to you but actually belong to someone else), report on line 7a only the amount that belongs to you. Include a statement showing the full amount you received and the amount you received as a nominee. See the Schedule B instructions for filing requirements for Forms 1099-DIV and 1096.
+If you don’t have to file Schedule D, use the Qualified Dividends and Capital Gain Tax Worksheet in the line 16 instructions to figure your tax.
+TIP
+Line 7b
+If Exception 1 applies, check the “Schedule D not required” box on line 7b.
+If you are including your child’s capital gain or (loss) in the total on line 7a, check the “includes child’s capital gain or (loss)” box on line 7b and enter the amount from Form 8814, line 10, in the entry space. For more information, see the Instructions for Form 8814.
+Total Income and Adjusted Gross Income
+Line 10
+Enter any adjustments to income from Schedule 1, line 26, on line 10.
+Tax and Credits
+Line 12a
+If you or your spouse (if you are married and filing a joint return) can be claimed as a dependent on someone else’s return, check the appropriate box(es) on line 12a.
+If you are married and filing a joint return, you can be claimed on someone else’s return if you file the joint return only to claim a refund of withheld income tax or estimated tax paid.
+Line 12b
+If your filing status is married filing separately and your spouse itemizes deductions on their return, check the box on line 12b.
+Line 12c
+If you were a dual-status alien, check the box on line 12c. If you were a dual-status alien and you file a joint return with your spouse who was a U.S. citizen or resident alien at the end of 2025 and you and your spouse agree to be taxed on your combined worldwide income, don’t check the box. See Nonresident aliens and dual-status aliens, earlier, for more information on making the election for you and your spouse to be taxed on your combined worldwide income.
+Line 12d
+If you or your spouse (if you are married and filing a joint return) were born before January 2, 1961, or were blind at the end of 2025, check the appropriate box(es) on line 12d.
+Don’t check any boxes for your spouse if your filing status is head of household.
+If your filing status is married filing separately and your spouse was born before January 2, 1961, or was blind at the end of 2025, you can check the appropriate box(es) on line 12d if your spouse had no income, isn’t filing a return, and can’t be claimed as a dependent on another person’s return. Death of spouse in 2025. If your spouse was born before January 2, 1961, but died in 2025 before reaching age 65, don’t check the box that says “Spouse was born before January 2, 1961.” A person is considered to reach age 65 on the day before the person’s 65th birthday.
+Example. Your spouse was born on February 14, 1960, and died on February 13, 2025. Your spouse is considered age 65 at the time of death. Check the appropriate box for your spouse. However, if your spouse died on February 12, 2025, your spouse isn’t considered age 65. Don’t check the box. Death of taxpayer in 2025. If you are preparing a return for someone who died in 2025, see Pub. 501 before completing the standard deduction information.
+Blindness
+If you weren’t totally blind as of December 31, 2025, you must get a statement certified by your eye doctor (ophthalmologist or optometrist) that: • You can't see better than 20/200 in your better eye with glasses or contact lenses, or • Your field of vision is 20 degrees or less.
+If your eye condition isn’t likely to improve beyond the conditions listed above, you can get a statement certified by your eye doctor (ophthalmologist or optometrist) to this effect instead. You must keep the statement for your records.
+If you receive a notice or letter but you would prefer to have it in Braille-ready or large print, you can use Form 9000, Alternative Media Preference, to request notices in an alternative format including Braille-ready, large print, audio, or electronic. You can attach Form 9000 to your return or mail it separately. • You can download, or view online, tax forms and publications in a variety
+33
+Need more information or forms? Visit IRS.gov.
+
+
+===== i1040gi (2025; printed date 2026-02-25) page 88 of 126, in reading order =====
+Instructions for Schedule 1 Additional Income and Adjustments to Income
+General Instructions
+Use Schedule 1 to report income or adjustments to income that can’t be entered directly on Form 1040, 1040-SR, or 1040-NR.
+Additional income is entered on Schedule 1, Part I. The amount on line 10 of Schedule 1 is entered on Form 1040, 1040-SR, or 1040-NR, line 8.
+Adjustments to income are entered on Schedule 1, Part II. The amount on line 26 is entered on Form 1040, 1040-SR, or 1040-NR, line 10.
+Form(s) 1099-K
+If, for tax year 2025, you received a Form(s) 1099-K that shows payments that were included in error (for example, money for gifts or reimbursements) or for personal items that you sold at a loss (for example, an old refrigerator), enter the amount that was included in error or for personal items sold at a loss in the entry space at the top of Schedule 1. • If the entire amount reported to you on Form(s) 1099-K was in error or for personal items sold at a loss, enter the total amount from Form(s) 1099-K, box 1(a), in the entry space at the top of Schedule 1. • If only some of the amount reported to you on Form(s) 1099-K in box 1(a) was in error or for personal items sold at a loss, only enter the amount that was in error or for personal items sold at a loss in the entry space at the top of Schedule 1. The remaining amounts reported to you on Form(s) 1099-K should be reported elsewhere on your return depending on the nature of the transactions. • If you received more than one incorrect Form(s) 1099-K, with amounts reported in error or for personal items sold at a loss, add the incorrect amounts together and enter the total incorrect amount in the entry space at the top of Schedule 1. The remaining amounts reported to you on Form(s) 1099-K in
+box 1(a) should be reported elsewhere on your return depending on the nature of the transactions.
+If you received a Form 1099-K
+for a personal item that you
+TIP
+sold at a gain, don’t report this amount in the entry space at the top of Schedule 1; instead, report it as you would report any other capital gain on Form 8949 and Schedule D.
+For 2025, payment card com-
+panies, payment apps, and on-
+TIP
+line marketplaces will be required to send you a Form 1099-K only if the amount of your business transactions during the year is more than $20,000 and the total number of your transactions is more than 200.
+Example–Incorrect Form 1099-K. You received a Form 1099-K that incorrectly showed $800 of payments to you in box 1(a). You would enter $800 in the entry space at the top of Schedule 1.
+Example–Personal item sold at a loss. You bought a couch for $1,000 and sold it through a third-party vendor for $700, which was reported in box 1(a) of your Form 1099-K. You would enter $700 in the entry space at the top of Schedule 1.
+Example–Personal items sold at a loss and a gain. In addition to selling your couch for $700, you also sold a handbag that you bought for $800 and sold for $1,200. Your Form 1099-K shows $1,900 in box 1(a). You would enter $700 in the entry space at the top of Schedule 1 for your loss on selling the couch, and the remaining $400 of gain from the sale of the handbag would be reported as capital gain on Form 8949 and Schedule D.
+Example–Multiple incorrect Form(s) 1099-K. You received a Form 1099-K that incorrectly showed $800 of payments to you in box 1(a). You also received a Form 1099-K that reported $6,000 in box 1(a) but $700 of that amount was reported in error. You
+would enter $1,500 in the entry space at the top of Schedule 1. The remaining $5,300 should be reported elsewhere on your return depending on the nature of the transactions.
+Additional Income
+Line 1
+Taxable Refunds, Credits, or Offsets of State and Local Income Taxes
+None of your refund is taxable
+if, in the year you paid the tax,
+TIP
+you either (a) didn’t itemize deductions, or (b) elected to deduct state and local general sales taxes instead of state and local income taxes.
+If you received a refund, credit, or offset of state or local income taxes in 2025, you may be required to report this amount. If you didn’t receive a Form 1099-G, check with the government agency that made the payments to you. Your 2025 Form 1099-G may have been made available to you only in an electronic format, and you will need to get instructions from the agency to retrieve this document. Report any taxable refund you received even if you didn’t receive Form 1099-G.
+If you chose to apply part or all of the refund to your 2025 estimated state or local income tax, the amount applied is treated as received in 2025. If the refund was for a tax you paid in 2024 and you deducted state and local income taxes on your 2024 Schedule A, use the State and Local Income Tax Refund Worksheet in these instructions to see if any of your refund is taxable. Exception. See Itemized Deduction Recoveries in Pub. 525 instead of using the State and Local Income Tax Refund Worksheet in these instructions if any of the following applies.
+88
+
+
+===== i1040gi (2025; printed date 2026-02-25) page 89 of 126, in reading order =====
+1. You received a refund in 2025 that is for a tax year other than 2024. 2. You received a refund other than an income tax refund, such as a general sales tax or real property tax refund, in 2025 of an amount deducted or credit claimed in an earlier year. 3. You had taxable income on your 2024 Form 1040 or 1040-SR, line 15, but no tax on your Form 1040 or 1040-SR, line 16, because of the 0% tax rate on net capital gain and qualified dividends in certain situations. 4. Your 2024 state and local income tax refund is more than your 2024 state and local income tax deduction minus the amount you could have deducted as your 2024 state and local general sales taxes. 5. You made your last payment of 2024 estimated state or local income tax in 2025. 6. You owed alternative minimum tax in 2024. 7. You couldn’t use the full amount of credits you were entitled to in 2024 because the total credits were more than the amount shown on your 2024 Form 1040 or 1040-SR, line 18. 8. You could be claimed as a dependent by someone else in 2024. 9. You received a refund because of a jointly filed state or local income tax return, but you aren’t filing a joint 2025 Form 1040 or 1040-SR with the same person.
+Lines 2a and 2b
+Alimony Received
+Line 2a
+Enter amounts received as alimony or separate maintenance pursuant to a divorce or separation agreement entered into on or before December 31, 2018, unless that agreement was changed after December 31, 2018, to expressly provide that alimony received isn’t included in your income. Alimony received is not included in your income if you entered into a divorce or separation agreement after December 31, 2018. If you are including alimony in your income, you must let the person who made the payments know your social security num-
+ber. If you don’t, you may have to pay a penalty. For more details, see Pub. 504. If you are including alimony payments from more than one divorce or separation agreement in your income, enter the total of all alimony received on line 2a.
+Line 2b
+On line 2b, enter the month and year of your original divorce or separation agreement that relates to the alimony payment, if any, reported on line 2a. If you have alimony payments from more than one divorce or separation agreement, on line 2b enter the month and year of the divorce or separation agreement for which you received the most income. Attach a statement listing the month and year of the other agreements.
+Line 3
+Business Income or (Loss)
+If you operated a business or practiced your profession as a sole proprietor, report your income and expenses on Schedule C.
+Line 4
+Other Gains or (Losses)
+If you sold or exchanged assets used in a trade or business, and are filing Form 4797, include the amount from Form 4797, line 18b, on line 4 and check the “4797” box. For more information, see the Instructions for Form 4797.
+If Form 4797 isn’t otherwise required, include the amount from Form 4684, line 31, on line 4 and check the “4684” box. For more information, see the Instructions for Form 4684.
+Line 7
+Unemployment Compensation
+You should receive a Form 1099-G showing in box 1 the total unemployment compensation paid to you in 2025. Report this amount on line 7.
+If the amount reported in box 1 of your Form(s) 1099-G is incorrect, report on line 7 only the actual amount of unemployment compensation paid to you in 2025.
+!
+CAUTION
+If you made contributions to a governmental unemployment compensation program and you aren't itemizing deductions, reduce the amount you report on line 7 by those contributions. If you are itemizing deductions, see the instructions on Form 1099-G.
+If you received an overpayment of unemployment compensation in 2025, subtract the amount you repaid from the total amount you received. Enter the result on line 7. Also, check the box on line 7 and enter the amount you repaid in the entry space. If, in 2025, you repaid more than $3,000 of unemployment compensation that you included in gross income in an earlier year, see Repayments in Pub. 525 for details on how to report the payment.
+Beginning in 2025, if you made
+contributions to a governmen-
+TIP
+tal paid family leave program, you will now include the full amount of those contributions in your income. If you itemize your deductions on Schedule A, you can include the amounts contributed as part of the state and local taxes that you paid.
+If you received unemployment
+compensation in 2025, your
+TIP
+state may issue an electronic Form 1099-G instead of it being mailed to you. Check your state’s unemployment compensation website for more information.
+Lines 8a Through 8z
+Other Income
+Do not report on lines 8a through 8z any income from self-employment or fees re- ceived as a notary public. Instead, you must use Schedule C, even if you don’t have any business expenses. Also don’t report on lines 8a through 8z any nonemployee compensation shown on Form 1099-MISC, 1099-NEC, or 1099-K (unless it isn’t self-employment income, such as income from a hobby or a
+!
+CAUTION
+89
+
+
+===== i1040gi (2025; printed date 2026-02-25) page 90 of 126, as laid out =====
+State and Local Income Tax Refund Worksheet—Schedule 1, Line 1
+ Before you begin:                Be sure you have read the Exception in the instructions for this line to see if you can use this worksheet instead of
+                                  Pub. 525 to figure if any of your refund is taxable.
+ 1.    Enter the income tax refund from Form(s) 1099-G (or similar statement). But don’t enter more than the amount
+       of your state and local income taxes shown on your 2024 Schedule A, line 5d . . . . . . . . . . . . . . . . . . . . . . . . . .                           1.
+ 2.    Is the amount of state and local income taxes (or general sales taxes), real estate taxes, and personal property
+       taxes paid in 2024 (generally, this is the amount reported on your 2024 Schedule A, line 5d) more than the
+       amount on your 2024 Schedule A, line 5e?
+            No. Enter the amount from line 1 on line 3 and go to line 4.
+            Yes. Subtract the amount on your 2024 Schedule A, line 5e,
+                 from the amount of state and local income taxes (or
+                 general sales taxes), real estate taxes, and personal
+                 property taxes paid in 2024 (generally, this is the amount
+                 reported on your 2024 Schedule A, line 5d).                                                          2.
+ 3.     Is the amount on line 1 more than the amount on line 2?
+
+            No.       STOP
+                               None of your refund is taxable.
+            Yes. Subtract line 2 from line 1.                                                                         3.
+ 4.    Enter your total itemized deductions from your 2024 Schedule A, line 17.                                       4.
+       Note. If the filing status on your 2024 Form 1040 or 1040-SR was married filing separately and
+       your spouse itemized deductions in 2024, skip lines 5 through 7, enter the amount from line 4
+       on line 8, and go to line 9.
+ 5.    Enter the amount shown below for the filing status claimed on your
+       2024 Form 1040 or 1040-SR.
+           • Single or married filing separately—$14,600
+           • Married filing jointly or qualifying surviving spouse—$29,200
+           • Head of household—$21,900                                                                                5.
+ 6.    Check any boxes that apply.*
+             You were born before January 2, 1960.                                                                  You are blind.
+             Spouse was born before January 2, 1960.                                                                Spouse is blind.
+                     No boxes checked. Enter -0-.
+                     Multiply the number of boxes checked by $1,550 ($1,950
+                     if your 2024 filing status was single or head of household).                                     6.
+       *If your filing status is married filing separately, you can check the boxes for your spouse only
+       if your spouse had no income, isn’t filing a return, and can’t be claimed as a dependent on
+       another person’s return.
+ 7.    Add lines 5 and 6 . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 7.
+ 8.    Is the amount on line 7 less than the amount on line 4?
+            No.       STOP
+                               None of your refund is taxable.
+            Yes. Subtract line 7 from line 4 . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .   8.
+ 9.    Taxable part of your refund. Enter the smaller of line 3 or line 8 here and on Schedule 1, line 1 . . . . . . . . . . .                                   9.
+
+
+
+
+90
+
+
+===== f1099g (Rev. March 2024 (continuous-use form for calendar year 2025; the December 2026 revision is first used for 2026)) page 1 of 6, as laid out =====
+                                         Attention:
+Copy A of this form is provided for informational purposes only. Copy A appears in red,
+similar to the official IRS form. The official printed version of Copy A of this IRS form is
+scannable, but the online version of it, printed from this website, is not. Do not print and file
+copy A downloaded from this website; a penalty may be imposed for filing with the IRS
+information return forms that can’t be scanned. See part O in the current General
+Instructions for Certain Information Returns, available at IRS.gov/Form1099, for more
+information about penalties.
+Please note that Copy B and other copies of this form, which appear in black, may be
+downloaded and printed and used to satisfy the requirement to provide the information to
+the recipient.
+If you have 10 or more information returns to file, you may be required to file e-file. Go to
+IRS.gov/InfoReturn for e-file options.
+If you have fewer than 10 information returns to file, we strongly encourage you to e-file. If
+you want to file them on paper, you can place an order for the official IRS information
+returns, which include a scannable Copy A for filing with the IRS and all other applicable
+copies of the form, at IRS.gov/EmployerForms. We’ll mail you the forms you request and
+their instructions, as well as any publications you may order.
+See Publications 1141, 1167, and 1179 for more information about printing these forms.
+
+
+===== f1099g (Rev. March 2024 (continuous-use form for calendar year 2025; the December 2026 revision is first used for 2026)) page 2 of 6, as laid out =====
+                     8686                       VOID               CORRECTED
+ PAYER’S name, street address, city or town, state or province, country, ZIP     1 Unemployment compensation OMB No. 1545-0120
+ or foreign postal code, and telephone no.
+                                                                                                                  Form    1099-G                         Certain
+                                                                                $
+                                                                                 2 State or local income tax          (Rev. March 2024)
+                                                                                                                                                     Government
+                                                                                   refunds, credits, or offsets
+                                                                                                                      For calendar year                Payments
+                                                                                $
+ PAYER’S TIN                            RECIPIENT’S TIN                          3 Box 2 amount is for tax year   4 Federal income tax withheld                 Copy A
+                                                                                                                  $                                              For
+ RECIPIENT’S name                                                                5 RTAA payments                  6 Taxable grants                  Internal Revenue
+                                                                                $                                 $                                   Service Center
+                                                                                 7 Agriculture payments           8 Check if box 2 is                 File with Form 1096.
+                                                                                                                    trade or business
+ Street address (including apt. no.)                                           $                                    income                                  For Privacy Act
+                                                                                                                                                            and Paperwork
+                                                                                9 Market gain
+                                                                                                                                                             Reduction Act
+ City or town, state or province, country, and ZIP or foreign postal code      $                                                                            Notice, see the
+                                                                               10a State    10b State identification no. 11 State income tax withheld      current General
+                                                                                                                                                           Instructions for
+ Account number (see instructions)                                2nd TIN not.                                           $                            Certain Information
+                                                                                                                         $                                        Returns.
+Form 1099-G (Rev. 3-2024)                      Cat. No. 14438M                      www.irs.gov/Form1099G             Department of the Treasury - Internal Revenue Service
+Do Not Cut or Separate Forms on This Page — Do Not Cut or Separate Forms on This Page
+
+
+===== f1099g (Rev. March 2024 (continuous-use form for calendar year 2025; the December 2026 revision is first used for 2026)) page 3 of 6, as laid out =====
+                                                VOID               CORRECTED
+ PAYER’S name, street address, city or town, state or province, country, ZIP   1 Unemployment compensation OMB No. 1545-0120
+ or foreign postal code, and telephone no.
+                                                                                                                 Form    1099-G                             Certain
+                                                                               $
+                                                                               2 State or local income tax           (Rev. March 2024)
+                                                                                                                                                        Government
+                                                                                 refunds, credits, or offsets
+                                                                                                                     For calendar year                    Payments
+                                                                               $
+ PAYER’S TIN                            RECIPIENT’S TIN                        3 Box 2 amount is for tax year     4 Federal income tax withheld
+                                                                                                                                                               Copy 1
+                                                                                                                 $
+ RECIPIENT’S name                                                              5 RTAA payments                    6 Taxable grants                        For State Tax
+                                                                               $                                 $                                         Department
+                                                                               7 Agriculture payments             8 Check if box 2 is
+                                                                                                                    trade or business
+ Street address (including apt. no.)                                           $                                    income
+                                                                               9 Market gain
+ City or town, state or province, country, and ZIP or foreign postal code      $
+                                                                               10a State    10b State identification no. 11 State income tax withheld
+ Account number (see instructions)                                                                                       $
+                                                                                                                         $
+Form 1099-G (Rev. 3-2024)                                   www.irs.gov/Form1099G                                    Department of the Treasury - Internal Revenue Service
+
+
+===== f1099g (Rev. March 2024 (continuous-use form for calendar year 2025; the December 2026 revision is first used for 2026)) page 4 of 6, as laid out =====
+                                                                      CORRECTED (if checked)
+ PAYER’S name, street address, city or town, state or province, country, ZIP   1 Unemployment compensation OMB No. 1545-0120
+ or foreign postal code, and telephone no.
+                                                                                                                  Form    1099-G                              Certain
+                                                                               $
+                                                                               2 State or local income tax            (Rev. March 2024)
+                                                                                                                                                          Government
+                                                                                 refunds, credits, or offsets
+                                                                                                                      For calendar year                     Payments
+                                                                               $
+ PAYER’S TIN                            RECIPIENT’S TIN                        3 Box 2 amount is for tax year      4 Federal income tax withheld                       Copy B
+                                                                                                                  $                                            For Recipient
+ RECIPIENT’S name                                                              5 RTAA payments                     6 Taxable grants
+                                                                                                                                                             This is important tax
+                                                                               $                                  $                                            information and is
+                                                                                                                                                           being furnished to the
+                                                                               7 Agriculture payments              8 If checked, box 2 is
+                                                                                                                     trade or business                    IRS. If you are required
+ Street address (including apt. no.)                                           $                                     income                                       to file a return, a
+                                                                                                                                                            negligence penalty or
+                                                                               9 Market gain
+                                                                                                                                                           other sanction may be
+ City or town, state or province, country, and ZIP or foreign postal code      $                                                                           imposed on you if this
+                                                                                                                                                           income is taxable and
+                                                                               10a State     10b State identification no. 11 State income tax withheld
+                                                                                                                                                         the IRS determines that
+ Account number (see instructions)                                                                                        $                                         it has not been
+                                                                                                                                                                           reported.
+                                                                                                                          $
+Form 1099-G (Rev. 3-2024)                   (keep for your records)                www.irs.gov/Form1099G              Department of the Treasury - Internal Revenue Service
+
+
+===== f1099g (Rev. March 2024 (continuous-use form for calendar year 2025; the December 2026 revision is first used for 2026)) page 5 of 6, in reading order =====
+Instructions for Recipient
+Recipient’s taxpayer identification number (TIN). For your protection, this form may show only the last four digits of your TIN (SSN, ITIN, ATIN, or EIN). However, the issuer has reported your complete TIN to the IRS. Account number. May show an account or other unique number the payer has assigned to distinguish your account. Caution: Identity Theft (IDT). If you suspect that you are a victim of IDT, do not report the incorrect amount shown in box 1 of Form(s) 1099-G on your tax return. Go to www.irs.gov/idtheftunemployment for more information. Box 1. Shows the total unemployment compensation (UC) paid to you in the calendar year reported. Combine the box 1 amounts from all Forms 1099-G and report the total as income on the UC line of your tax return. Except as explained below, this is your taxable amount. If you made contributions to a governmental UC program or to a governmental paid family leave program and received a payment from that program, the payer must issue a separate Form 1099-G to report this amount to you. If you itemize deductions, you may deduct your contributions on Schedule A (Form 1040) as taxes paid. If you do not itemize, only include in income the amount that is in excess of your contributions. Box 2. Shows refunds, credits, or offsets of state or local income tax you received. It may be taxable to you if you deducted the state or local income tax paid on Schedule A (Form 1040). Even if you did not receive the amount shown, for example, because (a) it was credited to your state or local estimated tax, (b) it was offset against federal or state debts, (c) it was offset against other offsets, or (d) you made a charitable contribution from your refund, it is still taxable if it was deducted. If you received interest on this amount, you may receive Form 1099-INT for the interest. However, the payer may include interest of less than $600 in the blank box next to box 9 on Form 1099-G. Regardless of whether the interest is reported to you, report it as interest income on your tax return. See your tax return instructions. Box 3. Identifies the tax year for which the box 2 refunds, credits, or offsets shown were made.
+Box 4. Shows backup withholding or withholding you requested on unemployment compensation, Commodity Credit Corporation (CCC) loans, or certain crop disaster payments. Generally, a payer must backup withhold on certain payments if you did not give your TIN to the payer. See Form W-9 for information on backup withholding. Include this amount on your income tax return as tax withheld. Box 5. Shows reemployment trade adjustment assistance (RTAA) payments you received. Include on the “Other income” line of Schedule 1 (Form 1040). Box 6. Shows taxable grants you received from a federal, state, or local government. Box 7. Shows your taxable Department of Agriculture payments. If the payer shown is anyone other than the Department of Agriculture, it means the payer has received a payment, as a nominee, that is taxable to you. This may represent the entire agricultural subsidy payment received on your behalf by the nominee, or it may be your pro rata share of the original payment. See Pub. 225 and the Schedule F (Form 1040) instructions for information about where to report this income. Partnerships, see Form 8825 for how to report. Box 8. If this box is checked, the amount in box 2 is attributable to an income tax that applies exclusively to income from a trade or business and is not a tax of general application. If taxable, report the amount in box 2 on Schedule C or F (Form 1040), as appropriate. Box 9. Shows market gain on CCC loans whether repaid using cash or CCC certificates. See the Schedule F (Form 1040) instructions. Boxes 10a–11. State income tax withheld reporting boxes. Future developments. For the latest information about developments related to Form 1099-G and its instructions, such as legislation enacted after they were published, go to www.irs.gov/Form1099G. Free File Program. Go to www.irs.gov/FreeFile to see if you qualify for no-cost online federal tax preparation, e-filing, and direct deposit or payment options.
+
+
+===== f1099g (Rev. March 2024 (continuous-use form for calendar year 2025; the December 2026 revision is first used for 2026)) page 6 of 6, as laid out =====
+                                                VOID               CORRECTED
+ PAYER’S name, street address, city or town, state or province, country, ZIP   1 Unemployment compensation OMB No. 1545-0120
+ or foreign postal code, and telephone no.
+                                                                                                                 Form    1099-G                             Certain
+                                                                               $
+                                                                               2 State or local income tax           (Rev. March 2024)
+                                                                                                                                                        Government
+                                                                                 refunds, credits, or offsets
+                                                                                                                     For calendar year                    Payments
+                                                                               $
+ PAYER’S TIN                            RECIPIENT’S TIN                        3 Box 2 amount is for tax year     4 Federal income tax withheld
+                                                                                                                                                                Copy 2
+                                                                                                                 $
+ RECIPIENT’S name                                                              5 RTAA payments                    6 Taxable grants                       To be filed with
+                                                                                                                                                        recipient’s state
+                                                                               $                                 $
+                                                                                                                                                             income tax
+                                                                               7 Agriculture payments             8 Check if box 2 is
+                                                                                                                    trade or business                      return, when
+ Street address (including apt. no.)                                           $                                    income                                     required.
+                                                                               9 Market gain
+ City or town, state or province, country, and ZIP or foreign postal code      $
+                                                                               10a State    10b State identification no. 11 State income tax withheld
+ Account number (see instructions)                                                                                       $
+                                                                                                                         $
+Form 1099-G (Rev. 3-2024)                                   www.irs.gov/Form1099G                                    Department of the Treasury - Internal Revenue Service
+
+
+===== i1040sca (2025; printed date 2025-12-08) page 7 of 18, as laid out =====
+Prepayment of next year's property taxes. Only taxes paid                                                            You may want to take a credit for the foreign tax instead
+in 2025 and assessed prior to 2026 can be deducted for 2025.                                              TIP of a deduction. See the instructions for Schedule 3
+State or local law determines whether and when a property tax is                                                     (Form 1040), line 1, for details.
+assessed, which is generally when the taxpayer becomes liable
+for the property tax imposed.                                                                              Don't include taxes you paid to a U.S. territory on this line;
+                                                                                                        instead, include U.S. territory taxes on the appropriate state and
+Line 5e                                                                                                 local tax line.
+                                                                                                          Don't include federal estate tax on income in respect of a
+State and Local Tax Deduction                                                                           decedent on this line; instead, include it on line 16.
+If Form 1040 or 1040-SR, line 11b is equal to or less than
+$500,000 ($250,000 if married filing separately), and you didn’t
+complete Form 2555 or Form 4563, or you didn’t exclude income
+                                                                                                        Interest You Paid
+from Puerto Rico, enter the smaller of line 5d or $40,000                                               The rules for deducting interest vary, depending on whether the
+($20,000 if married filing separately). If Form 1040 or 1040-SR,                                        loan proceeds are used for business, personal, or investment
+line 11b is more than $500,000 ($250,000 if married filing                                              activities. See Instructions for Form 8990 for more information
+separately), or if you completed Form 2555, Form 4563, or                                               about deducting business interest expenses. See Pub. 550 for
+excluded income from Puerto Rico, complete the State and                                                more information about deducting investment interest expenses.
+Local Tax Deduction Worksheet to figure the amount to enter on                                          You can't deduct personal interest. However, you can deduct
+line 5e.                                                                                                qualified home mortgage interest (on your Schedule A) and
+                                                                                                        interest on certain student loans (on Schedule 1 (Form 1040),
+                                                                                                        line 21), as explained in Pub. 936 and Pub. 970.
+Line 6
+                                                                                                            If you use the proceeds of a loan for more than one purpose
+Other Taxes                                                                                             (for example, personal and business), you must allocate the
+                                                                                                        interest on the loan to each use.
+Enter only one total on line 6 but list the type and amount of each
+tax included. Include on this line income taxes you paid to a                                               You allocate interest on a loan in the same way as the loan is
+foreign country and generation-skipping tax (GST) imposed on                                            allocated. You do this by tracing disbursements of the debt
+certain income distributions.                                                                           proceeds to specific uses. For more information on allocating
+                                                                                                        mortgage interest, see Pub. 936.
+
+
+
+
+State and Local Tax Deduction Worksheet
+ Before you begin:                      If the amount on Schedule A, line 5d is $10,000 ($5,000 if married filing separately) or less, enter the amount from
+                                        Schedule A, line 5d on Schedule A, line 5e. You don’t have to complete this worksheet.
+
+
+
+  1.   Is the amount on Schedule A, line 5d more than $10,000 ($5,000 if married filing separately)?
+
+            No.           Your deduction isn't limited. Enter the amount from Schedule A, line 5d on
+                       STOP
+
+
+                      Schedule A, line 5e. Don't complete the rest of this worksheet.
+                                                                                                                                                                            1.
+            Yes.      Enter $40,000 . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .
+  2.   Enter the amount from Form 1040 or 1040-SR, line 11b . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .                       2.
+ 3a.   Enter any income from Puerto Rico that you excluded . . . . . . . . . . . . . . . . . . . . . . . . . . . . .                         3a.
+  b.   Enter the amount from Form 2555, line 45 . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .                  3b.
+  c.   Enter the amount from Form 2555, line 50 . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .                  3c.
+  d.   Enter the amount from Form 4563, line 15 . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .                  3d.
+  e.   Add lines 3a through 3d . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 3e.
+  4.   Add lines 2 and 3e . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .   4.
+  5.   Enter $500,000 ($250,000 if married filing separately) . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .                   5.
+  6.   Is the amount on line 4 more than the amount on line 5?
+
+            No.       Skip lines 7 and 8 and enter the amount from line 1 on line 9.
+
+            Yes.      Subtract line 5 from line 4 . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .         6.
+  7.   Multiply line 6 by 30% (0.30) . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .          7.
+  8.   Subtract line 7 from line 1 . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .    8.
+  9.   Enter the larger of the amount on line 8 or $10,000                       ...............................................                                            9.
+ 10.   State and local tax deduction. Enter the smaller of the amount on line 9 (half the amount on line 9 if married filing
+       separately) or the amount from Schedule A, line 5d here and on Schedule A, line 5e . . . . . . . . . . . . . . . . . . . . . . . . 10.
+
+
+
+                                                                                                                                                                                 7
+
+
+===== p525 (2025) page 24 of 42, in reading order =====
+Form 8853. To claim an exclusion for accelerated death benefits made on a per diem or other periodic basis, you must file Form 8853 with your return. You don’t have to file Form 8853 to exclude accelerated death benefits paid on the basis of actual expenses incurred.
+Recoveries
+A recovery is a return of an amount you deducted or took a credit for in an earlier year. The most common recoveries are refunds, reimbursements, and rebates of itemized deductions. You may also have recoveries of nonitemized deductions (such as payments on previously deducted bad debts) and recoveries of items for which you previously claimed a tax credit.
+Tax benefit rule. You must include a recovery in your income in the year you receive it up to the amount by which the deduction or credit you took for the recovered amount reduced your tax in the earlier year. For this purpose, any increase to an amount carried over to the current year that resulted from the deduction or credit is considered to have reduced your tax in the earlier year.
+Federal income tax refund. Refunds of federal income taxes aren’t included in your income because they’re never allowed as a deduction from income.
+State tax refund. If you received a state or local income tax refund (or credit or offset) in 2025, you must generally include it in income if you deducted the tax in an earlier year. The payer should send Form 1099-G to you by January 31, 2026. The IRS will also receive a copy of the Form 1099-G. If you file Form 1040 or 1040-SR, use the State and Local Income Tax Refund Worksheet under Instructions for Schedule 1 in the Instructions for Form 1040 to figure the amount (if any) to include in your income. See Itemized Deduction Recoveries, later, for when you must use Worksheet 2, later in this publication. If you could choose to deduct for a tax year either: • State and local income taxes, or • State and local general sales taxes, then
+the maximum refund that you may have to include in income is limited to the excess of the tax you chose to deduct for that year over the tax you didn’t choose to deduct for that year.
+Example 26. For 2024, you can choose a $10,000 state income tax deduction or a $9,000 state general sales tax deduction. You choose to deduct the state income tax. In 2025, you receive a $2,500 state income tax refund. The maximum refund that you may have to include in income is $1,000 because you could have deducted $9,000 in state general sales tax.
+Example 27. For 2024, you can choose a $9,500 state general sales tax deduction based on actual expenses or a $9,200 state income tax deduction. You choose to deduct the general sales tax deduction. In 2025, you return an item you had purchased and receive a $500 sales tax refund. In 2025, you also receive a
+$1,500 state income tax refund. The maximum refund that you may have to include in income is $500 because it’s less than the excess of the tax deducted ($9,500) over the tax you didn’t choose to deduct ($9,200 − $1,500 = $7,700). Because you didn’t choose to deduct the state income tax, you don’t include the state income tax refund in income.
+Mortgage interest refund. If you received a refund or credit in 2025 of mortgage interest paid in an earlier year, the amount should be shown in box 4 of Form 1098. Don’t subtract the refund amount from the interest you paid in 2025. You may have to include it in your income under the rules explained in the following discussions.
+Interest on recovery. If you receive interest on any of the amounts you recover, this interest must be reported as interest income in the year received. For example, report any interest you received on state or local income tax refunds on Form 1040, 1040-SR, or 1040-NR, line 2b.
+Recovery and expense in same year. If the refund or other recovery and the expense occur in the same year, the recovery reduces the deduction or credit and isn’t reported as income.
+Recovery for 2 or more years. If you receive a refund or other recovery that is for amounts you paid in 2 or more separate years, you must allocate, on a pro rata basis, the recovered amount between the years in which you paid it. This allocation is necessary to determine the amount of recovery from any earlier years and to determine the amount, if any, of your allowable deduction for this item for the current year.
+Example 28. You paid 2024 estimated state income tax of $4,000 in four equal payments. You made your fourth payment in January 2025. You had no state income tax withheld during 2024. In 2025, you received a $400 tax refund based on your 2024 state income tax return. You claimed itemized deductions each year on Schedule A (Form 1040). You must allocate the $400 refund between 2024 and 2025, the years in which you paid the tax on which the refund is based. You paid 75% ($3,000 ÷ $4,000) of the estimated tax in 2024, so 75% of the $400 refund, or $300, is for amounts you paid in 2024 and is a recovery item. If all of the $300 is a taxable recovery item, you’ll include $300 on Schedule 1 (Form 1040), line 1, for 2025, and attach a copy of your calculation showing why that amount is less than the amount shown on the Form 1099-G you received from the state. The balance ($100) of the $400 refund is for your January 2025 estimated tax payment. When you figure your deduction for state and local income taxes paid during 2025, you’ll reduce the $1,000 paid in January by $100. Your deduction for state and local income taxes paid during 2025 will include the January net amount of $900 ($1,000 − $100), plus any estimated state income taxes paid in 2025 for 2025, and any state income tax withheld during 2025.
+Joint state or local income tax return. If you filed a joint state or local income tax return in an earlier year and you aren’t filing a joint Form
+1040 or 1040-SR with the same person for 2025, any refund of a deduction claimed on that state or local income tax return must be allocated to the person that paid the expense. If both persons paid a portion of the expense, allocate the refund based on your individual portion. For example, if you paid 25% of the expense, then you would use 25% of the refund to figure if you must include any portion of the refund in your income.
+Registered domestic partners (RDPs) domiciled in community property states. For the rules that apply to RDPs who are domiciled in community property states, see Pub. 555 and Form 8958.
+Deductions not itemized. If you didn’t itemize deductions for the year for which you received the recovery of an expense that was deductible only if you itemized, don’t include any of the recovery amount in your income.
+Example 29. You claimed the standard deduction on your 2024 federal income tax return. In 2025, you received a refund of your 2024 state income tax. Don’t report any of the refund as income because you didn’t itemize deductions for 2024.
+Itemized Deduction Recoveries
+The following discussion explains how to determine the amount to include in your income from a recovery of an amount deducted in an earlier year as an itemized deduction. However, you generally don’t need to use this discussion if you file Form 1040 or 1040-SR and the recovery is for state or local income taxes paid in 2024. Instead, use the State and Local Income Tax Refund Worksheet under Instructions for Schedule 1 in the Instructions for Form 1040 to figure the amount (if any) to include in your income.
+You can’t use the State and Local Income Tax Refund Worksheet—Schedule 1, Line 1, and must use this discussion if you’re a nonresident alien (discussed later) or any of the following statements are true.
+1. You received a refund in 2025 that is for a tax year other than 2024.
+2. You received a refund other than an income tax refund, such as a general sales tax or real property tax refund, in 2025 of an amount deducted or credit claimed in an earlier year.
+3. You had taxable income on your 2024 Form 1040, line 15, but no tax on your Form 1040, line 16, because of the 0% tax rate on net capital gains and qualified dividends in certain situations. See Capital gains, later.
+4. Your 2024 state and local income tax refund is more than your 2024 state and local income tax deduction minus the amount you could have deducted as your 2024 state and local general sales taxes.
+5. You made your last payment of 2024 estimated state or local income tax in 2025.
+6. You owed AMT in 2024.
+24
+Publication 525 (2025)
+
+
+===== p525 (2025) page 25 of 42, in reading order =====
+7. You couldn’t use the full amount of credits you were entitled to in 2024 because the total credits were more than the amount shown on your 2024 Form 1040, line 18.
+8. You could be claimed as a dependent by someone else in 2024.
+9. You received a refund because of a jointly filed state or local income tax return, but you aren’t filing a joint 2025 Form 1040 or 1040-SR with the same person.
+Caution: If you also recovered an amount deducted as a nonitemized deduction, figure the amount of that recovery to include in your income and add it to your adjusted gross income (AGI) before applying the rules explained here. See Nonitemized Deduction Recoveries, later.
+Nonresident aliens. If you’re a nonresident alien and file Form 1040-NR, you can’t claim the standard deduction. If you recover an itemized deduction that you claimed in an earlier year, you must generally include the full amount of the recovery in your income in the year you receive it. However, if you had no taxable income in that earlier year (see Negative taxable income, later), you should complete Worksheet 2 to determine the amount you must include in income. If any other statement under Total recovery included in income, later, isn’t true, see the discussion referenced in the applicable statement to determine the amount to include in income.
+Capital gains. If you determined your tax in the earlier year by using the Schedule D Tax Worksheet, or the Qualified Dividends and Capital Gain Tax Worksheet, and you receive a refund in 2025 of a deduction claimed in that year, you’ll have to refigure your tax for the earlier year to determine if the recovery must be included in your income. If inclusion of the recovery doesn’t change your total tax, you don’t include the recovery in income. However, if your total tax increases by any amount, you must include the recovery in your income up to the amount of the deduction that reduced your tax in the earlier year.
+Total recovery included in income. If you recover any itemized deduction that you claimed in an earlier year, you must generally include the full amount of the recovery in your income in the year you receive it. This rule applies if, for the earlier year, all of the following statements are true.
+1. Your itemized deductions exceeded the standard deduction by at least the amount of the recovery. (If your itemized deductions didn’t exceed the standard deduction by at least the amount of the recovery, see Standard deduction limit, later.)
+2. You had taxable income. (If you had no taxable income, see Negative taxable income, later.)
+3. Your deduction for the item recovered equals or exceeds the amount recovered. (If your deduction was less than the amount recovered, see Recovery limited to deduction, later.)
+4. You had no unused tax credits. (If you had unused tax credits, see Unused tax credits, later.)
+5. You weren’t subject to AMT. (If you were subject to AMT, see Subject to AMT, later.)
+If any of the earlier statements aren’t true, see Total recovery not included in income, later.
+State tax refund. In addition to the previous five items, you must include in your income the full amount of a refund of state or local income tax or general sales tax if the excess of the tax you deducted over the tax you didn’t deduct is more than the refund of the tax deducted. If the refund is more than the excess, see Total recovery not included in income, later.
+Where to report. Enter your state or local income tax refund on Schedule 1 (Form 1040), line 1, and the total of all other recoveries as other income on Schedule 1 (Form 1040), line 8z.
+Example 30. For 2024, you filed a joint return on Form 1040. Your taxable income was $60,000 and you weren’t entitled to any tax credits. Your standard deduction was $29,200, and you had itemized deductions of $30,700. In 2025, you received the following recoveries for amounts deducted on your 2024 return.
+Medical expenses . . . . . . . . . . . . . . . . . . . State and local income tax refund . . . . . . . . . Refund of mortgage interest . . . . . . . . . . . .
+$200 400 325
+Total recoveries . . . . . . . . . . . . . . .
+$925
+None of the recoveries were more than the deductions taken for 2024. The difference between the state and local income tax you deducted and your local general sales tax you could have deducted was more than $400. Your total recoveries are less than the amount by which your itemized deductions exceeded the standard deduction ($30,700 − $29,200 = $1,500), so you must include your total recoveries in your income for 2025. Report the state and local income tax refund of $400 on Schedule 1 (Form 1040), line 1, and the balance of your recoveries, $525, on Schedule 1 (Form 1040), line 8z.
+Total recovery not included in income. If one or more of the five statements listed earlier under Total recovery included in income isn’t true, you may be able to exclude at least part of the recovery from your income. See the discussion referenced in the applicable statement. You may be able to use Worksheet 2 to determine the part of your recovery to include in your income. You can also use Worksheet 2 to determine the part of a state tax refund (discussed earlier) to include in income.
+Allocating the included part. If you aren’t required to include all of your recoveries in your income, and you have both a state income tax refund and other itemized deduction recoveries, you must allocate the taxable recoveries between the state income tax refund you report on Schedule 1 (Form 1040 or 1040-NR), line 1, and the amount you report as other income on Schedule 1 (Form 1040 or 1040-NR), line 8z. If
+you don’t use Worksheet 2, make the allocation as follows.
+1. Divide your state income tax refund by the total of all your itemized deduction recoveries.
+2. Multiply the amount of taxable recoveries by the percentage in (1). This is the amount you report as a state income tax refund.
+3. Subtract the result in (2) above from the amount of taxable recoveries. This is the amount you report as other income.
+Example 31. In 2025, you recovered $2,500 of your 2024 itemized deductions claimed on Schedule A (Form 1040), but the recoveries you must include in your 2025 income are only $1,500. Of the $2,500 you recovered, $500 was due to your state income tax refund. Your state income tax was more than your state general sales tax by $600. The amount you report as a state tax refund on Schedule 1 (Form 1040), line 1, is $300 [($500 ÷ $2,500) × $1,500]. The balance of the taxable recoveries, $1,200, is reported as other income on Schedule 1 (Form 1040), line 8z.
+Standard deduction limit. You’re generally allowed to claim the standard deduction if you don’t itemize your deductions. Only your itemized deductions that are more than your standard deduction are subject to the recovery rule (unless you’re required to itemize your deductions). If your total deductions on the earlier year return weren’t more than your income for that year, include in your income this year the lesser of: • Your recoveries, or • The amount by which your itemized deductions exceeded the standard deduction.
+Standard deduction for earlier years. To determine if amounts recovered in the current year must be included in your income, you must know the standard deduction for your filing status for the year the deduction was claimed. Look in the instructions for your tax return from prior years to locate the standard deduction for the filing status for that prior year. If you filed Form 1040-NR, you couldn’t claim the standard deduction except for certain nonresident aliens from India; see Pub. 519.
+Example 32. You filed a joint return on Form 1040 for 2024 with taxable income of $45,000. Your itemized deductions were $29,450. The standard deduction that you could have claimed was $29,200. In 2025, you recovered $2,100 of your 2024 itemized deductions. None of the recoveries were more than the actual deductions for 2024. Include $250 of the recoveries in your 2025 income. This is the smaller of your recoveries ($2,100) or the amount by which your itemized deductions were more than the standard deduction ($29,450 − $29,200 = $250).
+Negative taxable income. If your taxable income for the prior year (Worksheet 2, line 10) was a negative amount, the recovery you must include in income is reduced by that amount.
+Publication 525 (2025)
+25
+

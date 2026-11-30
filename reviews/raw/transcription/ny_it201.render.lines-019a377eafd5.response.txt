@@ -1,0 +1,12 @@
+```yaml
+lines:
+  - key: "23"
+    status: MATCH
+    reason: "The form says line 23 is 'Other (Form IT-225, line 9)', and the instructions say to 'Enter on line 23 the amount from Form IT-225, line 9.' The program enters $0 only when no IT-225 addition applies. The A-119, A-208, A-209 and A-101 refusals and the catch-all IT-225 question exclude every case with an addition, so the result is right within the cases it handles."
+  - key: "31"
+    status: MATCH
+    reason: "The form says line 31 is 'Other (Form IT-225, line 18)', and the instructions say to 'Enter on line 31 the amount from Form IT-225, line 18.' The program enters $0 only after refusing the S-136, S-213, S-122 and S-201 cases and any other IT-225 subtraction through the catch-all question, so IT-225 line 18 is zero in every case it computes."
+  - key: "32"
+    status: MATCH
+    reason: "The form says 'Add lines 25 through 31', which is exactly the sum of lines 25, 26, 27, 28, 29, 30 and 31 in the restatement."
+```

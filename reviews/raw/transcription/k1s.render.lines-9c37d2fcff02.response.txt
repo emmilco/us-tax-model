@@ -1,0 +1,24 @@
+```yaml
+lines:
+  - key: "(screen) (k1s.fiscal)"
+    status: MATCH
+    reason: "The K-1 header reads \"For calendar year 2025, or tax year beginning / / 2025 ending / /\". The screen asks whether the K-1 is for a fiscal year, and the k1s.fiscal refusal excludes that case."
+  - key: "14"
+    status: MATCH
+    reason: "Box 14 reads \"Schedule K-3 is attached if checked\". The instructions add that a shareholder whose box is unchecked gets a K-3 only on request, so asking about either case is faithful, and k1s.box14 refuses it."
+  - key: "(screen) (k1s.credit_carry)"
+    status: MATCH
+    reason: "The instructions say passive activity credits are figured on Form 8582-CR. The screen asks about a credit carried from an earlier year under those rules, and the case is refused."
+  - key: "(screen) (k1s.prior_not_active)"
+    status: MATCH
+    reason: "The Form 8582 instructions say \"Don't enter a prior-year unallowed loss in column (c) of Part IV unless you actively participated in the activity in both the year the loss arose and the current tax year\". Active participation means making management decisions and fails if your interest \"at any time during the tax year ... was less than 10%\"; the question tracks both."
+  - key: "28 (k)"
+    status: MATCH
+    reason: "Box 1 income from activities \"in which you materially participated\" goes in \"column (i) or (k) of Schedule E (Form 1040), line 28\". The gambling instructions show (k) holds income and (i) holds losses. The restatement enters box 1 income in (k) when material participation is met, and the unsupported cases are refused."
+  - key: "28 (i)"
+    status: MATCH
+    reason: "A nonpassive box 1 loss is reported in column (i) after \"applying the basis and at-risk limitations on losses\". The restatement uses the loss allowed by stock basis from Form 7203 column (c) as a positive amount. At-risk and other carryover cases are refused."
+  - key: "28 (h)"
+    status: MATCH
+    reason: "The instructions put passive income in \"column (h) of Schedule E (Form 1040), line 28\" for box 1 without material participation, box 2 income from a passive activity, and box 3 income. The restatement sums those positive amounts. Real estate professional and personal-use dwelling exceptions are refused."
+```

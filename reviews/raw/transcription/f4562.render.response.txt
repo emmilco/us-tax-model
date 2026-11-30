@@ -1,0 +1,48 @@
+```yaml
+lines:
+  - key: "12"
+    status: MATCH
+    reason: "The instructions say to enter on each business's Form 4562 'the amount allocated to the business or activity from the \"Summary.\"' The restatement takes the Schedule C section 179 deduction for this business (sc.s179_allowed), which is that allocation."
+  - key: "14"
+    status: MATCH
+    reason: "Line 14 is the 'Special depreciation allowance for qualified property (other than listed property) placed in service during the tax year.' The restatement sums the 2025 special allowance over assets that are not listed property."
+  - key: "17"
+    status: MATCH
+    reason: "Line 17 is 'MACRS deductions for assets placed in service in tax years beginning before 2025,' meaning 'the deductions for the current year.' The restatement sums the current-year MACRS on earlier, non-listed assets (asset.dep_prior)."
+  - key: "19a(g)"
+    status: MATCH
+    reason: "Line 19a(g) is the depreciation deduction for 3-year property placed in service in 2025 under GDS, excluding listed property. The restatement sums 2025 depreciation of non-listed 3-year (y3) assets."
+  - key: "19b(g)"
+    status: MATCH
+    reason: "Line 19b(g) is the depreciation deduction for 5-year property placed in service in 2025, excluding listed property. The restatement sums 2025 depreciation of non-listed y5 assets."
+  - key: "19c(g)"
+    status: MATCH
+    reason: "Line 19c(g) is the depreciation deduction for 7-year property placed in service in 2025, excluding listed property. The restatement sums 2025 depreciation of non-listed y7 assets."
+  - key: "19d(g)"
+    status: MATCH
+    reason: "Line 19d(g) is the depreciation deduction for 10-year property placed in service in 2025, excluding listed property. The restatement sums 2025 depreciation of non-listed y10 assets."
+  - key: "19f(g)"
+    status: MATCH
+    reason: "Line 19f(g) is the depreciation deduction for 20-year property placed in service in 2025, excluding listed property. The restatement sums 2025 depreciation of non-listed y20 assets."
+  - key: "19e(g)"
+    status: MATCH
+    reason: "Line 19e is '15-year property,' which includes property depreciated straight-line, such as qualified improvement property. Combining the y15 and y15sl non-listed 2025 depreciation gives the line's column (g) total."
+  - key: "21"
+    status: MATCH
+    reason: "Line 21 says 'Listed property. Enter amount from line 28.' The restatement uses the business's line 28 value."
+  - key: "22"
+    status: MISMATCH
+    reason: "The IRS text says 'Add amounts from line 12, lines 14 through 17, lines 19 and 20 in column (g), and line 21.' The restatement leaves out lines 15 and 16, lines 19g through 19j, and lines 20a through 20e, and no refusal names those exclusions."
+  - key: "25"
+    status: MATCH
+    reason: "Line 25 is the 'Special depreciation allowance for qualified listed property placed in service during the tax year.' The restatement sums the special allowance on listed assets and vehicles. The instructions say property used 50% or less does not qualify for the allowance, so it should contribute nothing here."
+  - key: "26(h)"
+    status: MISMATCH
+    reason: "Line 26 covers only 'Property used more than 50% in a qualified business use'; property used '50% or less' goes on line 27. The helper sums column (h) over all listed assets and vehicles without that test, so line 27 amounts would be included."
+  - key: "28"
+    status: MATCH
+    reason: "Line 28 says 'Add amounts in column (h), lines 25 through 27.' The restatement adds line 25 to a helper that sums column (h) for all listed property, so lines 26 and 27 are both covered."
+  - key: "29"
+    status: MATCH
+    reason: "Line 29 says 'Add amounts in column (i), line 26,' the elected section 179 cost of listed property. The restatement sums section 179 on listed assets and vehicles. The instructions say property used 50% or less does not qualify for section 179, so only line 26 property should contribute."
+```

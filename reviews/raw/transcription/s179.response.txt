@@ -1,0 +1,131 @@
+```yaml
+lines:
+  - id: s179.line2
+    printed: "2"
+    label: "Total cost of section 179 property placed in service (see instructions)"
+    type: NonNegDollars
+    expr: {op: sum_over, collection: person, field: person.cost179}
+    note: "Line 2 includes the cost of property placed in service by your spouse, even on a separate return. The person collection holds only the people on this return. On a married-filing-separately return, a spouse's costs that appear on no person entry cannot be added, because the input interface is closed. Chosen: the sum of person.cost179 over the people on the return, which covers both spouses on a joint return. The worksheet's 'total cost of section 179 property' (Worksheet 1 line 1) is taken as the same amount (Worksheet 1 line 5)."
+  - id: s179.h_max
+    printed: "(helper)"
+    label: "The maximum section 179 deduction limitation for 2025 (Worksheet 1, line 2)"
+    type: NonNegDollars
+    expr: {op: param, ref: s179.max}
+  - id: s179.line1
+    printed: "1"
+    label: "Maximum amount (see instructions)"
+    type: NonNegDollars
+    expr: {op: smaller_of, of: [s179.line2, s179.h_max]}
+    note: "Worksheet 1: line 3 is the smaller of line 1 (total cost, which is Form 4562 line 2) or line 2 ($2,500,000). Line 4 enters that amount on Form 4562, line 1."
+  - id: s179.line3
+    printed: "3"
+    label: "Threshold cost of section 179 property before reduction in limitation (see instructions)"
+    type: NonNegDollars
+    expr: {op: param, ref: s179.threshold}
+  - id: s179.line4
+    printed: "4"
+    label: "Reduction in limitation. Subtract line 3 from line 2. If zero or less, enter -0-"
+    type: NonNegDollars
+    expr: {op: subtract_floor0, from: s179.line2, take: s179.line3}
+  - id: s179.h_line5_full
+    printed: "(helper)"
+    label: "Dollar limitation before the married-filing-separately allocation. Subtract line 4 from line 1. If zero or less, enter -0-"
+    type: NonNegDollars
+    expr: {op: subtract_floor0, from: s179.line1, take: s179.line4}
+  - id: s179.h_line5_mfs
+    printed: "(helper)"
+    label: "Multiply the total limitation that you would otherwise enter on line 5 by 50% (0.50)"
+    type: NonNegDollars
+    expr: {op: multiply_rate, amount: s179.h_line5_full, rate: {param: s179.mfs_share}}
+  - id: s179.line5
+    printed: "5"
+    label: "Dollar limitation for tax year. Subtract line 4 from line 1. If zero or less, enter -0-. If married filing separately, see instructions"
+    type: NonNegDollars
+    expr:
+      op: choose
+      alternatives:
+        - guard: {op: test, eq: [f1040.status, {const: "mfs"}]}
+          then: s179.h_line5_mfs
+        - guard: {op: test, ne: [f1040.status, {const: "mfs"}]}
+          then: s179.h_line5_full
+    note: "For married filing separately, the spouses may both elect an allocation other than 50%. The interface supplies no input for an elected percentage, so the 50% default allocation is used."
+  - id: s179.h_line5_pos
+    printed: "(helper)"
+    label: "Line 5 is more than zero (if line 5 is zero, skip lines 6 through 11)"
+    type: Bool
+    expr: {op: test, gt: [s179.line5, {const: 0}]}
+  - id: s179.line6
+    printed: "6(c)"
+    label: "Elected cost (column (c)) of section 179 property other than listed property"
+    type: NonNegDollars
+    expr: {op: sum_over, collection: person, field: person.s179_nonlisted}
+    shown_when: s179.h_line5_pos
+  - id: s179.line7
+    printed: "7"
+    label: "Listed property. Enter the amount from line 29"
+    type: NonNegDollars
+    expr: {op: sum_over, collection: person, field: person.s179_listed}
+    shown_when: s179.h_line5_pos
+  - id: s179.line8
+    printed: "8"
+    label: "Total elected cost of section 179 property. Add amounts in column (c), lines 6 and 7"
+    type: NonNegDollars
+    expr: {op: sum, of: [s179.line6, s179.line7]}
+    shown_when: s179.h_line5_pos
+  - id: s179.line9
+    printed: "9"
+    label: "Tentative deduction. Enter the smaller of line 5 or line 8"
+    type: NonNegDollars
+    expr: {op: smaller_of, of: [s179.line5, s179.line8]}
+    shown_when: s179.h_line5_pos
+  - id: s179.h_income
+    printed: "(helper)"
+    label: "Total taxable income from any trade or business you actively conducted, including wages from Form 1040, line 1a (combined for both spouses on a joint return)"
+    type: Dollars
+    expr: {op: sum_over, collection: person, field: person.income179}
+  - id: s179.h_income_pos
+    printed: "(helper)"
+    label: "Business income (not less than zero)"
+    type: NonNegDollars
+    expr: {op: subtract_floor0, from: s179.h_income, take: {const: 0}}
+  - id: s179.line11
+    printed: "11"
+    label: "Business income limitation. Enter the smaller of business income (not less than zero) or line 5. See instructions"
+    type: NonNegDollars
+    expr: {op: smaller_of, of: [s179.h_income_pos, s179.line5]}
+    shown_when: s179.h_line5_pos
+  - id: s179.h_9_10
+    printed: "(helper)"
+    label: "Add lines 9 and 10"
+    type: NonNegDollars
+    expr: {op: sum, of: [s179.line9, s179.line10]}
+  - id: s179.line12
+    printed: "12"
+    label: "Section 179 expense deduction. Add lines 9 and 10, but don't enter more than line 11"
+    type: NonNegDollars
+    expr: {op: smaller_of, of: [s179.h_9_10, s179.line11]}
+    note: "If line 5 is zero, the instructions say to enter zero on line 12. Line 11 is then zero, so this formula already gives zero."
+  - id: s179.line13
+    printed: "13"
+    label: "Carryover of disallowed deduction to 2026. Add lines 9 and 10, less line 12"
+    type: NonNegDollars
+    expr: {op: subtract_floor0, from: s179.h_9_10, take: s179.line12}
+    note: "Line 12 is never more than lines 9 plus 10, so the zero floor never applies; it only establishes that the result is not negative. If line 5 is zero, line 9 is zero and this equals line 10, the 2024 carryover, as the line 5 instructions direct."
+  - id: s179.differs
+    printed: "(helper)"
+    label: "The section 179 expense deduction allowed (line 12) differs from the total elected cost (line 8)"
+    type: Bool
+    expr: {op: test, ne: [s179.line12, s179.line8]}
+    note: "The IRS pages do not define this interface. Chosen reading: the allowable deduction on line 12 is not the same as the total elected cost on line 8. In that case the amounts allocated to each business on its own line 12 cannot simply equal what it elected, and must be allocated from the Summary (line 12 instructions). This reading is uncertain."
+  - id: s179.h_sc_count
+    printed: "(helper)"
+    label: "Number of businesses or activities (Schedules C) on the return"
+    type: Count
+    expr: {op: sum_over, collection: person, field: person.sc_count}
+  - id: s179.multi
+    printed: "(helper)"
+    label: "You have more than one business or activity (enter 'Summary' at the top of Part I of a separate Form 4562 for the totals)"
+    type: Bool
+    expr: {op: test, gt: [s179.h_sc_count, {const: 1, type: Count}]}
+    note: "The IRS pages do not define this interface. Chosen reading: the line 12 instruction's case 'if you have more than one business or activity', which calls for a separate Summary Form 4562. Businesses are counted as Schedule C entries over all people on the return."
+```

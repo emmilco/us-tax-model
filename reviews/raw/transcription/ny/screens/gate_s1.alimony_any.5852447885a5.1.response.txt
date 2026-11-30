@@ -1,0 +1,12 @@
+```yaml
+verdict: "COVERS"
+findings:
+  - kind: "WIDE"
+    situation: "A filer whose only alimony in 2023 or later was under a divorce or separation agreement signed on or before December 31, 2018 and never changed to adopt Tax Law § 612(w) answers yes to the gate, but has no applicable alimony for New York."
+    irs_text: "ny_it225i p. 10, A-119: \"An applicable alimony or separate maintenance payment is a payment made under an alimony or separation instrument ... that was executed after December 31, 2018. This also applies to any divorce or separation instrument executed on or before December 31, 2018, and modified after December 31, 2018, if the modification to the instrument expressly provides that the addition and subtraction modifications contained in Tax Law § 612(w) apply.\""
+    why: "The gate asks about any alimony paid or received since 2023, whatever the agreement date, so it holds in cases where A-119 and S-136 give no amount. This only costs one extra question, which the filer can truthfully answer no."
+  - kind: "WIDE"
+    situation: "A filer who paid or received alimony only in 2023 or 2024, and none in 2025, answers yes to the gate but has no 2025 amount."
+    irs_text: "ny_it225i p. 10, A-119: \"If you received any applicable alimony or separate maintenance payments during the tax year, then enter the amount received.\"; p. 18, S-136: \"If you made any applicable alimony or separate maintenance payments during the tax year, then enter the amount paid.\""
+    why: "Both modifications cover only payments in the tax year (2025). The gate's 2023-or-later window is wider than that, but it still includes every 2025 payment."
+```

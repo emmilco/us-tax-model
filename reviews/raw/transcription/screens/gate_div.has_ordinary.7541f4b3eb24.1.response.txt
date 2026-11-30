@@ -1,0 +1,12 @@
+```yaml
+verdict: "NARROW"
+findings:
+  - kind: "NARROW"
+    situation: "A filer or spouse receives qualified dividends that no Form 1099-DIV reports (for example, from a payer that issued no form), so the box 1a total the gate sums is zero and line 3a is never asked."
+    irs_text: "i1040gi p. 25, Line 3a: \"Enter your total qualified dividends on line 3a... Generally, these dividends are shown in box 1b of Form(s) 1099-DIV.\"; p. 26: \"See Pub. 550 for the definition of qualified dividends if you received dividends not reported on Form 1099-DIV.\""
+    why: "Line 3a takes all qualified dividends, not only those on a 1099-DIV. The computed condition looks only at 1099-DIV box 1a, so it is false when the dividends were not reported on that form."
+  - kind: "NARROW"
+    situation: "A parent with no Form 1099-DIV of their own elects to include a child's qualified dividends on line 3a (Form 8814), so the gate's box 1a total is zero and line 3a is never asked."
+    irs_text: "i1040gi p. 25, Line 3a: \"If you are including your child's qualified dividends in the total on line 3a, check box 1 on line 3c. For more information, see the Instructions for Form 8814.\""
+    why: "The child's qualified dividends give line 3a an amount, but they are not on the filer's or spouse's Form 1099-DIV box 1a, so the computed condition is false."
+```

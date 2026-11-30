@@ -1,0 +1,10 @@
+lines:
+  - key: "1"
+    status: UNCLEAR
+    reason: "The form only labels line 1 'Wages, salaries, tips, etc.' under 'Federal income and adjustments'; the line 1 instruction page that would name the federal source line (Form 1040 line 1z) is not among the pages given. The whole-dollar, half-up rounding and the refusals are consistent with the text provided, but the operand cannot be confirmed."
+  - key: "22"
+    status: MATCH
+    reason: "The instructions say that if you made no nonqualified withdrawal from a New York 529 account in 2025, 'go to line 23', so no addition is entered. The program enters $0 in that case and refuses the Yes case that requires the Line 22 worksheet, and the gate's definition of nonqualified tracks the instruction's list."
+  - key: "41"
+    status: MATCH
+    reason: "The instructions say that if you did not have income from outside New York State and pay income tax to another state, a local government of another state, the District of Columbia or a province of Canada, 'go to line 42', so no credit is entered. The program enters $0 in that case and refuses the Yes case that requires Form IT-112-R or IT-112-C."

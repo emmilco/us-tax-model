@@ -1,0 +1,33 @@
+```yaml
+lines:
+  - key: "1"
+    status: MATCH
+    reason: "Restates the instructions: amounts paid for qualified solar electric property for a U.S. home, which need not be the main home, including labor and net of subsidies. Solar roofing tiles and shingles qualify, roof decking and rafters do not, and storage-medium costs are excluded."
+  - key: "2"
+    status: MATCH
+    reason: "Restates the instructions: at least half of the energy must come from the sun, the property must be certified by the Solar Rating Certification Corporation or a comparable state-endorsed entity, and the home need not be the main home."
+  - key: "3"
+    status: MATCH
+    reason: "Restates the instructions: amounts paid for small wind energy property for a U.S. home, which need not be the main home, including labor."
+  - key: "4"
+    status: MATCH
+    reason: "Restates the instructions: geothermal heat pump property for a U.S. home that meets the Energy Star requirements in effect at the time of purchase; the home need not be the main home."
+  - key: "5b"
+    status: MATCH
+    reason: "The form says 'If you checked the \"Yes\" box, enter the qualified battery technology costs'. The restatement enters the battery costs when line 5a is Yes and $0 otherwise."
+  - key: "6a"
+    status: MATCH
+    reason: "The form says 'Add lines 1 through 5b'. Each line is zero when its property was not installed. The refusals name what is excluded: items used less than 80% for nonbusiness purposes, which the instructions allocate, and construction costs whose original use did not begin in 2025."
+  - key: "12"
+    status: MATCH
+    reason: "The form says 'Enter the amount, if any, from your 2024 Form 5695, line 16'. The restatement enters that amount, totaled when there is more than one such form, and zero if none."
+  - key: "13"
+    status: MATCH
+    reason: "The form says 'Add lines 6b, 11, and 12'. The restatement adds them, each zero when its case does not apply; the fuel cell case behind line 11 is refused and named."
+  - key: "14"
+    status: MATCH
+    reason: "Worksheet line 3 subtracts line 2 from line 1 (Form 1040, line 18) and enters -0- if zero or less. Line 2 includes Schedule 3 lines 1-4, Form 5695 line 32 and the child tax credit (Credit Limit Worksheet B line 14 when directed); the other worksheet items are refused and named."
+  - key: "31"
+    status: MATCH
+    reason: "Worksheet line 3 subtracts line 2 (Schedule 3 lines 6l, 1, 2, 6d, 3 and 4) from line 1 (Form 1040, line 18) and enters -0- if zero or less. Lines 6l and 6d are refused and named."
+```

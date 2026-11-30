@@ -1,0 +1,10 @@
+lines:
+  - key: "(e)"
+    status: MISMATCH
+    reason: "The helper treats only boxes A and D as basis-reported, but the form note says for box A or box G with incorrect reported basis, enter the basis as reported in column (e), and the instructions likewise say box D or box J; G/J would wrongly use the correct-basis branch."
+  - key: "(g)"
+    status: MISMATCH
+    reason: "Because the basis-reported gate omits box G and box J, no code B adjustment is made for those reported-basis transactions; the IRS code B instruction says for box A or box G (and box D or box J) enter the reported basis in column (e) and 'Correct the error by entering an adjustment in column (g).'"
+  - key: "(h)"
+    status: MATCH
+    reason: "The form and Schedule D instructions say to subtract column (e) from column (d) and combine the result with column (g); the restatement does that by adding 'Proceeds less column (e)' and column (g)."

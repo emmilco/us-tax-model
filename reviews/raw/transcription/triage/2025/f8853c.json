@@ -1,0 +1,2957 @@
+{
+ "bank": {
+  "evaluation_failures": 0,
+  "fixtures": 2569,
+  "generated": 500,
+  "partial_bases": 40,
+  "partial_records": 39,
+  "return_states": {
+   "completed": 1492,
+   "incomplete": 416,
+   "refused": 1200
+  },
+  "seed": 20261026
+ },
+ "errors": [
+  {
+   "line": "f8853c.line25",
+   "message": "f8853c.f8853c.__type_gate_3: reference 'f8853c.pre1996' does not resolve"
+  },
+  {
+   "line": "f8853c.line25",
+   "message": "f8853c.f8853c.__type_gate_3: comparison operands have incompatible types"
+  }
+ ],
+ "failures": [],
+ "family": "claude",
+ "form": "f8853c",
+ "invalid_lines": [
+  "f8853c.line25",
+  "f8853c.line26"
+ ],
+ "lines": [
+  {
+   "absent": 0,
+   "agree": 40,
+   "candidate": "f8853c.line18",
+   "candidate_shown_when": "f8853c.periodic",
+   "compared": 54,
+   "completed_witnesses": [
+    {
+     "candidate": {
+      "input": "f8853c[p0].nonqualified",
+      "kind": "unknown",
+      "reason": "no input supplied for f8853c[p0].nonqualified"
+     },
+     "candidate_operands": [
+      {
+       "ref": "f8853c[p0].nonqualified",
+       "value": {
+        "input": "f8853c[p0].nonqualified",
+        "kind": "unknown",
+        "reason": "no input supplied for f8853c[p0].nonqualified"
+       }
+      }
+     ],
+     "instance": "f8853c[p0]",
+     "kind": "candidate-unknown",
+     "project": {
+      "cents": 0,
+      "kind": "money"
+     },
+     "project_operands": [
+      {
+       "ref": "f8853c[p0].line17_if_periodic",
+       "value": {
+        "cents": 0,
+        "kind": "money"
+       }
+      }
+     ],
+     "project_return": "completed",
+     "source": {
+      "id": "mint.f8853c.adb_only.nonqualified_not_asked",
+      "kind": "fixture"
+     }
+    },
+    {
+     "candidate": {
+      "input": "f8853c[p0].nonqualified",
+      "kind": "unknown",
+      "reason": "no input supplied for f8853c[p0].nonqualified"
+     },
+     "candidate_operands": [
+      {
+       "ref": "f8853c[p0].nonqualified",
+       "value": {
+        "input": "f8853c[p0].nonqualified",
+        "kind": "unknown",
+        "reason": "no input supplied for f8853c[p0].nonqualified"
+       }
+      }
+     ],
+     "instance": "f8853c[p0]",
+     "kind": "candidate-unknown",
+     "project": {
+      "cents": 0,
+      "kind": "money"
+     },
+     "project_operands": [
+      {
+       "ref": "f8853c[p0].line17_if_periodic",
+       "value": {
+        "cents": 0,
+        "kind": "money"
+       }
+      }
+     ],
+     "project_return": "completed",
+     "source": {
+      "base": "x2s1o.f8853c.adb",
+      "kind": "partial",
+      "withheld": "f8853c[p0].nonqualified"
+     }
+    }
+   ],
+   "differ": 14,
+   "handle": "18",
+   "in_scope": 45,
+   "in_scope_agree": 40,
+   "invalid": 0,
+   "kinds": {
+    "candidate-refuses": 9,
+    "candidate-unknown": 5
+   },
+   "kinds_by_return": {
+    "completed": {
+     "candidate-unknown": 2
+    },
+    "incomplete": {
+     "candidate-refuses": 1,
+     "candidate-unknown": 3
+    },
+    "refused": {
+     "candidate-refuses": 8
+    }
+   },
+   "open_at_triage": false,
+   "project": "f8853c.line18",
+   "shown_when": null,
+   "sources": {
+    "fixture": 15,
+    "partial": 39
+   },
+   "status": "DISAGREE",
+   "triage": "differs",
+   "witnesses": [
+    {
+     "candidate": {
+      "cite": null,
+      "form": "model-declared refusal",
+      "gate": "f8853c[p0].nonqualified",
+      "kind": "refusal",
+      "remedy": "Outside candidate scope"
+     },
+     "candidate_operands": [
+      {
+       "ref": "f8853c[p0].nonqualified",
+       "value": {
+        "kind": "bool",
+        "value": true
+       }
+      }
+     ],
+     "instance": "f8853c[p0]",
+     "kind": "candidate-refuses",
+     "project": {
+      "cents": 16060000,
+      "kind": "money"
+     },
+     "project_operands": [
+      {
+       "ref": "f8853c[p0].line17_if_periodic",
+       "value": {
+        "cents": 16060000,
+        "kind": "money"
+       }
+      }
+     ],
+     "project_return": "refused",
+     "source": {
+      "id": "x2s1o.f8853c.refuse.nonqualified",
+      "kind": "fixture"
+     }
+    },
+    {
+     "candidate": {
+      "input": "f8853c[p0].nonqualified",
+      "kind": "unknown",
+      "reason": "no input supplied for f8853c[p0].nonqualified"
+     },
+     "candidate_operands": [
+      {
+       "ref": "f8853c[p0].nonqualified",
+       "value": {
+        "input": "f8853c[p0].nonqualified",
+        "kind": "unknown",
+        "reason": "no input supplied for f8853c[p0].nonqualified"
+       }
+      }
+     ],
+     "instance": "f8853c[p0]",
+     "kind": "candidate-unknown",
+     "project": {
+      "cents": 0,
+      "kind": "money"
+     },
+     "project_operands": [
+      {
+       "ref": "f8853c[p0].line17_if_periodic",
+       "value": {
+        "cents": 0,
+        "kind": "money"
+       }
+      }
+     ],
+     "project_return": "completed",
+     "source": {
+      "id": "mint.f8853c.adb_only.nonqualified_not_asked",
+      "kind": "fixture"
+     }
+    },
+    {
+     "candidate": {
+      "input": "f8853c[p0].nonqualified",
+      "kind": "unknown",
+      "reason": "no input supplied for f8853c[p0].nonqualified"
+     },
+     "candidate_operands": [
+      {
+       "ref": "f8853c[p0].nonqualified",
+       "value": {
+        "input": "f8853c[p0].nonqualified",
+        "kind": "unknown",
+        "reason": "no input supplied for f8853c[p0].nonqualified"
+       }
+      }
+     ],
+     "instance": "f8853c[p0]",
+     "kind": "candidate-unknown",
+     "project": {
+      "cents": 16060000,
+      "kind": "money"
+     },
+     "project_operands": [
+      {
+       "ref": "f8853c[p0].line17_if_periodic",
+       "value": {
+        "cents": 16060000,
+        "kind": "money"
+       }
+      }
+     ],
+     "project_return": "incomplete",
+     "source": {
+      "base": "classm.s1.12",
+      "kind": "partial",
+      "withheld": "f8853c[p0].nonqualified"
+     }
+    },
+    {
+     "candidate": {
+      "input": "f8853c[p0].nonqualified",
+      "kind": "unknown",
+      "reason": "no input supplied for f8853c[p0].nonqualified"
+     },
+     "candidate_operands": [
+      {
+       "ref": "f8853c[p0].nonqualified",
+       "value": {
+        "input": "f8853c[p0].nonqualified",
+        "kind": "unknown",
+        "reason": "no input supplied for f8853c[p0].nonqualified"
+       }
+      }
+     ],
+     "instance": "f8853c[p0]",
+     "kind": "candidate-unknown",
+     "project": {
+      "cents": 16060000,
+      "kind": "money"
+     },
+     "project_operands": [
+      {
+       "ref": "f8853c[p0].line17_if_periodic",
+       "value": {
+        "cents": 16060000,
+        "kind": "money"
+       }
+      }
+     ],
+     "project_return": "incomplete",
+     "source": {
+      "base": "x2s1o.f8853c.per_diem_excess",
+      "kind": "partial",
+      "withheld": "f8853c[p0].nonqualified"
+     }
+    },
+    {
+     "candidate": {
+      "input": "f8853c[p0].nonqualified",
+      "kind": "unknown",
+      "reason": "no input supplied for f8853c[p0].nonqualified"
+     },
+     "candidate_operands": [
+      {
+       "ref": "f8853c[p0].nonqualified",
+       "value": {
+        "input": "f8853c[p0].nonqualified",
+        "kind": "unknown",
+        "reason": "no input supplied for f8853c[p0].nonqualified"
+       }
+      }
+     ],
+     "instance": "f8853c[p0]",
+     "kind": "candidate-unknown",
+     "project": {
+      "cents": 0,
+      "kind": "money"
+     },
+     "project_operands": [
+      {
+       "ref": "f8853c[p0].line17_if_periodic",
+       "value": {
+        "cents": 0,
+        "kind": "money"
+       }
+      }
+     ],
+     "project_return": "completed",
+     "source": {
+      "base": "x2s1o.f8853c.adb",
+      "kind": "partial",
+      "withheld": "f8853c[p0].nonqualified"
+     }
+    },
+    {
+     "candidate": {
+      "cite": null,
+      "form": "model-declared refusal",
+      "gate": "f8853c[p0].nonqualified",
+      "kind": "refusal",
+      "remedy": "Outside candidate scope"
+     },
+     "candidate_operands": [
+      {
+       "ref": "f8853c[p0].nonqualified",
+       "value": {
+        "kind": "bool",
+        "value": true
+       }
+      }
+     ],
+     "instance": "f8853c[p0]",
+     "kind": "candidate-refuses",
+     "project": {
+      "input": "f8853c[p0].line17",
+      "kind": "unknown",
+      "reason": "no input supplied for f8853c[p0].line17"
+     },
+     "project_operands": [
+      {
+       "ref": "f8853c[p0].line17_if_periodic",
+       "value": {
+        "input": "f8853c[p0].line17",
+        "kind": "unknown",
+        "reason": "no input supplied for f8853c[p0].line17"
+       }
+      }
+     ],
+     "project_return": "incomplete",
+     "source": {
+      "base": "x2s1o.f8853c.refuse.nonqualified",
+      "kind": "partial",
+      "withheld": "f8853c[p0].line17"
+     }
+    },
+    {
+     "candidate": {
+      "cite": null,
+      "form": "model-declared refusal",
+      "gate": "f8853c[p0].nonqualified",
+      "kind": "refusal",
+      "remedy": "Outside candidate scope"
+     },
+     "candidate_operands": [
+      {
+       "ref": "f8853c[p0].nonqualified",
+       "value": {
+        "kind": "bool",
+        "value": true
+       }
+      }
+     ],
+     "instance": "f8853c[p0]",
+     "kind": "candidate-refuses",
+     "project": {
+      "cents": 16060000,
+      "kind": "money"
+     },
+     "project_operands": [
+      {
+       "ref": "f8853c[p0].line17_if_periodic",
+       "value": {
+        "cents": 16060000,
+        "kind": "money"
+       }
+      }
+     ],
+     "project_return": "refused",
+     "source": {
+      "base": "x2s1o.f8853c.refuse.nonqualified",
+      "kind": "partial",
+      "withheld": "f8853c[p0].days"
+     }
+    },
+    {
+     "candidate": {
+      "input": "f8853c[p0].nonqualified",
+      "kind": "unknown",
+      "reason": "no input supplied for f8853c[p0].nonqualified"
+     },
+     "candidate_operands": [
+      {
+       "ref": "f8853c[p0].nonqualified",
+       "value": {
+        "input": "f8853c[p0].nonqualified",
+        "kind": "unknown",
+        "reason": "no input supplied for f8853c[p0].nonqualified"
+       }
+      }
+     ],
+     "instance": "f8853c[p0]",
+     "kind": "candidate-unknown",
+     "project": {
+      "cents": 16060000,
+      "kind": "money"
+     },
+     "project_operands": [
+      {
+       "ref": "f8853c[p0].line17_if_periodic",
+       "value": {
+        "cents": 16060000,
+        "kind": "money"
+       }
+      }
+     ],
+     "project_return": "incomplete",
+     "source": {
+      "base": "x2s1o.f8853c.refuse.nonqualified",
+      "kind": "partial",
+      "withheld": "f8853c[p0].nonqualified"
+     }
+    },
+    {
+     "candidate": {
+      "cite": null,
+      "form": "model-declared refusal",
+      "gate": "f8853c[p0].nonqualified",
+      "kind": "refusal",
+      "remedy": "Outside candidate scope"
+     },
+     "candidate_operands": [
+      {
+       "ref": "f8853c[p0].nonqualified",
+       "value": {
+        "kind": "bool",
+        "value": true
+       }
+      }
+     ],
+     "instance": "f8853c[p0]",
+     "kind": "candidate-refuses",
+     "project": {
+      "cents": 16060000,
+      "kind": "money"
+     },
+     "project_operands": [
+      {
+       "ref": "f8853c[p0].line17_if_periodic",
+       "value": {
+        "cents": 16060000,
+        "kind": "money"
+       }
+      }
+     ],
+     "project_return": "refused",
+     "source": {
+      "base": "x2s1o.f8853c.refuse.nonqualified",
+      "kind": "partial",
+      "withheld": "f8853c[p0].line19"
+     }
+    },
+    {
+     "candidate": {
+      "cite": null,
+      "form": "model-declared refusal",
+      "gate": "f8853c[p0].nonqualified",
+      "kind": "refusal",
+      "remedy": "Outside candidate scope"
+     },
+     "candidate_operands": [
+      {
+       "ref": "f8853c[p0].nonqualified",
+       "value": {
+        "kind": "bool",
+        "value": true
+       }
+      }
+     ],
+     "instance": "f8853c[p0]",
+     "kind": "candidate-refuses",
+     "project": {
+      "cents": 16060000,
+      "kind": "money"
+     },
+     "project_operands": [
+      {
+       "ref": "f8853c[p0].line17_if_periodic",
+       "value": {
+        "cents": 16060000,
+        "kind": "money"
+       }
+      }
+     ],
+     "project_return": "refused",
+     "source": {
+      "base": "x2s1o.f8853c.refuse.nonqualified",
+      "kind": "partial",
+      "withheld": "f8853c[p0].others_paid"
+     }
+    },
+    {
+     "candidate": {
+      "cite": null,
+      "form": "model-declared refusal",
+      "gate": "f8853c[p0].nonqualified",
+      "kind": "refusal",
+      "remedy": "Outside candidate scope"
+     },
+     "candidate_operands": [
+      {
+       "ref": "f8853c[p0].nonqualified",
+       "value": {
+        "kind": "bool",
+        "value": true
+       }
+      }
+     ],
+     "instance": "f8853c[p0]",
+     "kind": "candidate-refuses",
+     "project": {
+      "cents": 16060000,
+      "kind": "money"
+     },
+     "project_operands": [
+      {
+       "ref": "f8853c[p0].line17_if_periodic",
+       "value": {
+        "cents": 16060000,
+        "kind": "money"
+       }
+      }
+     ],
+     "project_return": "refused",
+     "source": {
+      "base": "x2s1o.f8853c.refuse.nonqualified",
+      "kind": "partial",
+      "withheld": "f8853c[p0].rate_changed"
+     }
+    }
+   ]
+  },
+  {
+   "absent": 0,
+   "agree": 40,
+   "candidate": "f8853c.line20",
+   "candidate_shown_when": "f8853c.periodic",
+   "compared": 54,
+   "completed_witnesses": [
+    {
+     "candidate": {
+      "input": "f8853c[p0].nonqualified",
+      "kind": "unknown",
+      "reason": "no input supplied for f8853c[p0].nonqualified"
+     },
+     "candidate_operands": [
+      {
+       "ref": "f8853c[p0].line18",
+       "value": {
+        "input": "f8853c[p0].nonqualified",
+        "kind": "unknown",
+        "reason": "no input supplied for f8853c[p0].nonqualified"
+       }
+      },
+      {
+       "ref": "f8853c[p0].line19",
+       "value": {
+        "cents": 2000000,
+        "kind": "money"
+       }
+      }
+     ],
+     "instance": "f8853c[p0]",
+     "kind": "candidate-unknown",
+     "project": {
+      "cents": 2000000,
+      "kind": "money"
+     },
+     "project_operands": [
+      {
+       "ref": "f8853c[p0].line18",
+       "value": {
+        "cents": 0,
+        "kind": "money"
+       }
+      },
+      {
+       "ref": "f8853c[p0].line19_if_periodic",
+       "value": {
+        "cents": 2000000,
+        "kind": "money"
+       }
+      }
+     ],
+     "project_return": "completed",
+     "source": {
+      "id": "mint.f8853c.adb_only.nonqualified_not_asked",
+      "kind": "fixture"
+     }
+    },
+    {
+     "candidate": {
+      "input": "f8853c[p0].nonqualified",
+      "kind": "unknown",
+      "reason": "no input supplied for f8853c[p0].nonqualified"
+     },
+     "candidate_operands": [
+      {
+       "ref": "f8853c[p0].line18",
+       "value": {
+        "input": "f8853c[p0].nonqualified",
+        "kind": "unknown",
+        "reason": "no input supplied for f8853c[p0].nonqualified"
+       }
+      },
+      {
+       "ref": "f8853c[p0].line19",
+       "value": {
+        "cents": 2000000,
+        "kind": "money"
+       }
+      }
+     ],
+     "instance": "f8853c[p0]",
+     "kind": "candidate-unknown",
+     "project": {
+      "cents": 2000000,
+      "kind": "money"
+     },
+     "project_operands": [
+      {
+       "ref": "f8853c[p0].line18",
+       "value": {
+        "cents": 0,
+        "kind": "money"
+       }
+      },
+      {
+       "ref": "f8853c[p0].line19_if_periodic",
+       "value": {
+        "cents": 2000000,
+        "kind": "money"
+       }
+      }
+     ],
+     "project_return": "completed",
+     "source": {
+      "base": "x2s1o.f8853c.adb",
+      "kind": "partial",
+      "withheld": "f8853c[p0].nonqualified"
+     }
+    }
+   ],
+   "differ": 14,
+   "handle": "20",
+   "in_scope": 45,
+   "in_scope_agree": 40,
+   "invalid": 0,
+   "kinds": {
+    "candidate-refuses": 9,
+    "candidate-unknown": 5
+   },
+   "kinds_by_return": {
+    "completed": {
+     "candidate-unknown": 2
+    },
+    "incomplete": {
+     "candidate-refuses": 1,
+     "candidate-unknown": 3
+    },
+    "refused": {
+     "candidate-refuses": 8
+    }
+   },
+   "open_at_triage": false,
+   "project": "f8853c.line20",
+   "shown_when": null,
+   "sources": {
+    "fixture": 15,
+    "partial": 39
+   },
+   "status": "DISAGREE",
+   "triage": "differs",
+   "witnesses": [
+    {
+     "candidate": {
+      "cite": null,
+      "form": "model-declared refusal",
+      "gate": "f8853c[p0].nonqualified",
+      "kind": "refusal",
+      "remedy": "Outside candidate scope"
+     },
+     "candidate_operands": [
+      {
+       "ref": "f8853c[p0].line18",
+       "value": {
+        "cite": null,
+        "form": "model-declared refusal",
+        "gate": "f8853c[p0].nonqualified",
+        "kind": "refusal",
+        "remedy": "Outside candidate scope"
+       }
+      }
+     ],
+     "instance": "f8853c[p0]",
+     "kind": "candidate-refuses",
+     "project": {
+      "cents": 16060000,
+      "kind": "money"
+     },
+     "project_operands": [
+      {
+       "ref": "f8853c[p0].line18",
+       "value": {
+        "cents": 16060000,
+        "kind": "money"
+       }
+      },
+      {
+       "ref": "f8853c[p0].line19_if_periodic",
+       "value": {
+        "cents": 0,
+        "kind": "money"
+       }
+      }
+     ],
+     "project_return": "refused",
+     "source": {
+      "id": "x2s1o.f8853c.refuse.nonqualified",
+      "kind": "fixture"
+     }
+    },
+    {
+     "candidate": {
+      "input": "f8853c[p0].nonqualified",
+      "kind": "unknown",
+      "reason": "no input supplied for f8853c[p0].nonqualified"
+     },
+     "candidate_operands": [
+      {
+       "ref": "f8853c[p0].line18",
+       "value": {
+        "input": "f8853c[p0].nonqualified",
+        "kind": "unknown",
+        "reason": "no input supplied for f8853c[p0].nonqualified"
+       }
+      },
+      {
+       "ref": "f8853c[p0].line19",
+       "value": {
+        "cents": 2000000,
+        "kind": "money"
+       }
+      }
+     ],
+     "instance": "f8853c[p0]",
+     "kind": "candidate-unknown",
+     "project": {
+      "cents": 2000000,
+      "kind": "money"
+     },
+     "project_operands": [
+      {
+       "ref": "f8853c[p0].line18",
+       "value": {
+        "cents": 0,
+        "kind": "money"
+       }
+      },
+      {
+       "ref": "f8853c[p0].line19_if_periodic",
+       "value": {
+        "cents": 2000000,
+        "kind": "money"
+       }
+      }
+     ],
+     "project_return": "completed",
+     "source": {
+      "id": "mint.f8853c.adb_only.nonqualified_not_asked",
+      "kind": "fixture"
+     }
+    },
+    {
+     "candidate": {
+      "input": "f8853c[p0].nonqualified",
+      "kind": "unknown",
+      "reason": "no input supplied for f8853c[p0].nonqualified"
+     },
+     "candidate_operands": [
+      {
+       "ref": "f8853c[p0].line18",
+       "value": {
+        "input": "f8853c[p0].nonqualified",
+        "kind": "unknown",
+        "reason": "no input supplied for f8853c[p0].nonqualified"
+       }
+      },
+      {
+       "ref": "f8853c[p0].line19",
+       "value": {
+        "cents": 0,
+        "kind": "money"
+       }
+      }
+     ],
+     "instance": "f8853c[p0]",
+     "kind": "candidate-unknown",
+     "project": {
+      "cents": 16060000,
+      "kind": "money"
+     },
+     "project_operands": [
+      {
+       "ref": "f8853c[p0].line18",
+       "value": {
+        "cents": 16060000,
+        "kind": "money"
+       }
+      },
+      {
+       "ref": "f8853c[p0].line19_if_periodic",
+       "value": {
+        "cents": 0,
+        "kind": "money"
+       }
+      }
+     ],
+     "project_return": "incomplete",
+     "source": {
+      "base": "classm.s1.12",
+      "kind": "partial",
+      "withheld": "f8853c[p0].nonqualified"
+     }
+    },
+    {
+     "candidate": {
+      "input": "f8853c[p0].nonqualified",
+      "kind": "unknown",
+      "reason": "no input supplied for f8853c[p0].nonqualified"
+     },
+     "candidate_operands": [
+      {
+       "ref": "f8853c[p0].line18",
+       "value": {
+        "input": "f8853c[p0].nonqualified",
+        "kind": "unknown",
+        "reason": "no input supplied for f8853c[p0].nonqualified"
+       }
+      },
+      {
+       "ref": "f8853c[p0].line19",
+       "value": {
+        "cents": 0,
+        "kind": "money"
+       }
+      }
+     ],
+     "instance": "f8853c[p0]",
+     "kind": "candidate-unknown",
+     "project": {
+      "cents": 16060000,
+      "kind": "money"
+     },
+     "project_operands": [
+      {
+       "ref": "f8853c[p0].line18",
+       "value": {
+        "cents": 16060000,
+        "kind": "money"
+       }
+      },
+      {
+       "ref": "f8853c[p0].line19_if_periodic",
+       "value": {
+        "cents": 0,
+        "kind": "money"
+       }
+      }
+     ],
+     "project_return": "incomplete",
+     "source": {
+      "base": "x2s1o.f8853c.per_diem_excess",
+      "kind": "partial",
+      "withheld": "f8853c[p0].nonqualified"
+     }
+    },
+    {
+     "candidate": {
+      "input": "f8853c[p0].nonqualified",
+      "kind": "unknown",
+      "reason": "no input supplied for f8853c[p0].nonqualified"
+     },
+     "candidate_operands": [
+      {
+       "ref": "f8853c[p0].line18",
+       "value": {
+        "input": "f8853c[p0].nonqualified",
+        "kind": "unknown",
+        "reason": "no input supplied for f8853c[p0].nonqualified"
+       }
+      },
+      {
+       "ref": "f8853c[p0].line19",
+       "value": {
+        "cents": 2000000,
+        "kind": "money"
+       }
+      }
+     ],
+     "instance": "f8853c[p0]",
+     "kind": "candidate-unknown",
+     "project": {
+      "cents": 2000000,
+      "kind": "money"
+     },
+     "project_operands": [
+      {
+       "ref": "f8853c[p0].line18",
+       "value": {
+        "cents": 0,
+        "kind": "money"
+       }
+      },
+      {
+       "ref": "f8853c[p0].line19_if_periodic",
+       "value": {
+        "cents": 2000000,
+        "kind": "money"
+       }
+      }
+     ],
+     "project_return": "completed",
+     "source": {
+      "base": "x2s1o.f8853c.adb",
+      "kind": "partial",
+      "withheld": "f8853c[p0].nonqualified"
+     }
+    },
+    {
+     "candidate": {
+      "cite": null,
+      "form": "model-declared refusal",
+      "gate": "f8853c[p0].nonqualified",
+      "kind": "refusal",
+      "remedy": "Outside candidate scope"
+     },
+     "candidate_operands": [
+      {
+       "ref": "f8853c[p0].line18",
+       "value": {
+        "cite": null,
+        "form": "model-declared refusal",
+        "gate": "f8853c[p0].nonqualified",
+        "kind": "refusal",
+        "remedy": "Outside candidate scope"
+       }
+      }
+     ],
+     "instance": "f8853c[p0]",
+     "kind": "candidate-refuses",
+     "project": {
+      "input": "f8853c[p0].line17",
+      "kind": "unknown",
+      "reason": "no input supplied for f8853c[p0].line17"
+     },
+     "project_operands": [
+      {
+       "ref": "f8853c[p0].line18",
+       "value": {
+        "input": "f8853c[p0].line17",
+        "kind": "unknown",
+        "reason": "no input supplied for f8853c[p0].line17"
+       }
+      },
+      {
+       "ref": "f8853c[p0].line19_if_periodic",
+       "value": {
+        "cents": 0,
+        "kind": "money"
+       }
+      }
+     ],
+     "project_return": "incomplete",
+     "source": {
+      "base": "x2s1o.f8853c.refuse.nonqualified",
+      "kind": "partial",
+      "withheld": "f8853c[p0].line17"
+     }
+    },
+    {
+     "candidate": {
+      "cite": null,
+      "form": "model-declared refusal",
+      "gate": "f8853c[p0].nonqualified",
+      "kind": "refusal",
+      "remedy": "Outside candidate scope"
+     },
+     "candidate_operands": [
+      {
+       "ref": "f8853c[p0].line18",
+       "value": {
+        "cite": null,
+        "form": "model-declared refusal",
+        "gate": "f8853c[p0].nonqualified",
+        "kind": "refusal",
+        "remedy": "Outside candidate scope"
+       }
+      }
+     ],
+     "instance": "f8853c[p0]",
+     "kind": "candidate-refuses",
+     "project": {
+      "cents": 16060000,
+      "kind": "money"
+     },
+     "project_operands": [
+      {
+       "ref": "f8853c[p0].line18",
+       "value": {
+        "cents": 16060000,
+        "kind": "money"
+       }
+      },
+      {
+       "ref": "f8853c[p0].line19_if_periodic",
+       "value": {
+        "cents": 0,
+        "kind": "money"
+       }
+      }
+     ],
+     "project_return": "refused",
+     "source": {
+      "base": "x2s1o.f8853c.refuse.nonqualified",
+      "kind": "partial",
+      "withheld": "f8853c[p0].days"
+     }
+    },
+    {
+     "candidate": {
+      "input": "f8853c[p0].nonqualified",
+      "kind": "unknown",
+      "reason": "no input supplied for f8853c[p0].nonqualified"
+     },
+     "candidate_operands": [
+      {
+       "ref": "f8853c[p0].line18",
+       "value": {
+        "input": "f8853c[p0].nonqualified",
+        "kind": "unknown",
+        "reason": "no input supplied for f8853c[p0].nonqualified"
+       }
+      },
+      {
+       "ref": "f8853c[p0].line19",
+       "value": {
+        "cents": 0,
+        "kind": "money"
+       }
+      }
+     ],
+     "instance": "f8853c[p0]",
+     "kind": "candidate-unknown",
+     "project": {
+      "cents": 16060000,
+      "kind": "money"
+     },
+     "project_operands": [
+      {
+       "ref": "f8853c[p0].line18",
+       "value": {
+        "cents": 16060000,
+        "kind": "money"
+       }
+      },
+      {
+       "ref": "f8853c[p0].line19_if_periodic",
+       "value": {
+        "cents": 0,
+        "kind": "money"
+       }
+      }
+     ],
+     "project_return": "incomplete",
+     "source": {
+      "base": "x2s1o.f8853c.refuse.nonqualified",
+      "kind": "partial",
+      "withheld": "f8853c[p0].nonqualified"
+     }
+    },
+    {
+     "candidate": {
+      "cite": null,
+      "form": "model-declared refusal",
+      "gate": "f8853c[p0].nonqualified",
+      "kind": "refusal",
+      "remedy": "Outside candidate scope"
+     },
+     "candidate_operands": [
+      {
+       "ref": "f8853c[p0].line18",
+       "value": {
+        "cite": null,
+        "form": "model-declared refusal",
+        "gate": "f8853c[p0].nonqualified",
+        "kind": "refusal",
+        "remedy": "Outside candidate scope"
+       }
+      }
+     ],
+     "instance": "f8853c[p0]",
+     "kind": "candidate-refuses",
+     "project": {
+      "input": "f8853c[p0].line19",
+      "kind": "unknown",
+      "reason": "no input supplied for f8853c[p0].line19"
+     },
+     "project_operands": [
+      {
+       "ref": "f8853c[p0].line18",
+       "value": {
+        "cents": 16060000,
+        "kind": "money"
+       }
+      },
+      {
+       "ref": "f8853c[p0].line19_if_periodic",
+       "value": {
+        "input": "f8853c[p0].line19",
+        "kind": "unknown",
+        "reason": "no input supplied for f8853c[p0].line19"
+       }
+      }
+     ],
+     "project_return": "refused",
+     "source": {
+      "base": "x2s1o.f8853c.refuse.nonqualified",
+      "kind": "partial",
+      "withheld": "f8853c[p0].line19"
+     }
+    },
+    {
+     "candidate": {
+      "cite": null,
+      "form": "model-declared refusal",
+      "gate": "f8853c[p0].nonqualified",
+      "kind": "refusal",
+      "remedy": "Outside candidate scope"
+     },
+     "candidate_operands": [
+      {
+       "ref": "f8853c[p0].line18",
+       "value": {
+        "cite": null,
+        "form": "model-declared refusal",
+        "gate": "f8853c[p0].nonqualified",
+        "kind": "refusal",
+        "remedy": "Outside candidate scope"
+       }
+      }
+     ],
+     "instance": "f8853c[p0]",
+     "kind": "candidate-refuses",
+     "project": {
+      "cents": 16060000,
+      "kind": "money"
+     },
+     "project_operands": [
+      {
+       "ref": "f8853c[p0].line18",
+       "value": {
+        "cents": 16060000,
+        "kind": "money"
+       }
+      },
+      {
+       "ref": "f8853c[p0].line19_if_periodic",
+       "value": {
+        "cents": 0,
+        "kind": "money"
+       }
+      }
+     ],
+     "project_return": "refused",
+     "source": {
+      "base": "x2s1o.f8853c.refuse.nonqualified",
+      "kind": "partial",
+      "withheld": "f8853c[p0].others_paid"
+     }
+    },
+    {
+     "candidate": {
+      "cite": null,
+      "form": "model-declared refusal",
+      "gate": "f8853c[p0].nonqualified",
+      "kind": "refusal",
+      "remedy": "Outside candidate scope"
+     },
+     "candidate_operands": [
+      {
+       "ref": "f8853c[p0].line18",
+       "value": {
+        "cite": null,
+        "form": "model-declared refusal",
+        "gate": "f8853c[p0].nonqualified",
+        "kind": "refusal",
+        "remedy": "Outside candidate scope"
+       }
+      }
+     ],
+     "instance": "f8853c[p0]",
+     "kind": "candidate-refuses",
+     "project": {
+      "cents": 16060000,
+      "kind": "money"
+     },
+     "project_operands": [
+      {
+       "ref": "f8853c[p0].line18",
+       "value": {
+        "cents": 16060000,
+        "kind": "money"
+       }
+      },
+      {
+       "ref": "f8853c[p0].line19_if_periodic",
+       "value": {
+        "cents": 0,
+        "kind": "money"
+       }
+      }
+     ],
+     "project_return": "refused",
+     "source": {
+      "base": "x2s1o.f8853c.refuse.nonqualified",
+      "kind": "partial",
+      "withheld": "f8853c[p0].rate_changed"
+     }
+    }
+   ]
+  },
+  {
+   "absent": 0,
+   "agree": 36,
+   "candidate": "f8853c.line21",
+   "candidate_shown_when": "f8853c.periodic",
+   "compared": 54,
+   "completed_witnesses": [],
+   "differ": 18,
+   "handle": "21",
+   "in_scope": 52,
+   "in_scope_agree": 36,
+   "invalid": 0,
+   "kinds": {
+    "candidate-refuses": 2,
+    "candidate-unknown": 8,
+    "project-unknown": 8
+   },
+   "kinds_by_return": {
+    "incomplete": {
+     "candidate-unknown": 6,
+     "project-unknown": 7
+    },
+    "refused": {
+     "candidate-refuses": 2,
+     "candidate-unknown": 2,
+     "project-unknown": 1
+    }
+   },
+   "open_at_triage": false,
+   "project": "f8853c.line21",
+   "shown_when": null,
+   "sources": {
+    "fixture": 15,
+    "partial": 39
+   },
+   "status": "DISAGREE",
+   "triage": "differs",
+   "witnesses": [
+    {
+     "candidate": {
+      "cite": null,
+      "form": "model-declared refusal",
+      "gate": "f8853c[p0].others_paid",
+      "kind": "refusal",
+      "remedy": "Outside candidate scope"
+     },
+     "candidate_operands": [
+      {
+       "ref": "f8853c[p0].others_paid",
+       "value": {
+        "kind": "bool",
+        "value": true
+       }
+      }
+     ],
+     "instance": "f8853c[p0]",
+     "kind": "candidate-refuses",
+     "project": {
+      "cents": 15330000,
+      "kind": "money"
+     },
+     "project_operands": [
+      {
+       "ref": "f8853c[p0].has_periodic",
+       "value": {
+        "kind": "bool",
+        "value": true
+       }
+      },
+      {
+       "ref": "true",
+       "value": {
+        "kind": "bool",
+        "value": true
+       }
+      },
+      {
+       "ref": "f8853c[p0].line21_figured",
+       "value": {
+        "cents": 15330000,
+        "kind": "money"
+       }
+      }
+     ],
+     "project_return": "refused",
+     "source": {
+      "id": "x2s1o.f8853c.refuse.others_paid",
+      "kind": "fixture"
+     }
+    },
+    {
+     "candidate": {
+      "cite": null,
+      "form": "model-declared refusal",
+      "gate": "f8853c[p0].rate_changed",
+      "kind": "refusal",
+      "remedy": "Outside candidate scope"
+     },
+     "candidate_operands": [
+      {
+       "ref": "f8853c[p0].others_paid",
+       "value": {
+        "kind": "bool",
+        "value": false
+       }
+      },
+      {
+       "ref": "f8853c[p0].rate_changed",
+       "value": {
+        "kind": "bool",
+        "value": true
+       }
+      }
+     ],
+     "instance": "f8853c[p0]",
+     "kind": "candidate-refuses",
+     "project": {
+      "cents": 15330000,
+      "kind": "money"
+     },
+     "project_operands": [
+      {
+       "ref": "f8853c[p0].has_periodic",
+       "value": {
+        "kind": "bool",
+        "value": true
+       }
+      },
+      {
+       "ref": "true",
+       "value": {
+        "kind": "bool",
+        "value": true
+       }
+      },
+      {
+       "ref": "f8853c[p0].line21_figured",
+       "value": {
+        "cents": 15330000,
+        "kind": "money"
+       }
+      }
+     ],
+     "project_return": "refused",
+     "source": {
+      "id": "x2s1o.f8853c.refuse.rate_changed",
+      "kind": "fixture"
+     }
+    },
+    {
+     "candidate": {
+      "cents": 15330000,
+      "kind": "money"
+     },
+     "candidate_operands": [
+      {
+       "ref": "f8853c[p0].others_paid",
+       "value": {
+        "kind": "bool",
+        "value": false
+       }
+      },
+      {
+       "ref": "f8853c[p0].rate_changed",
+       "value": {
+        "kind": "bool",
+        "value": false
+       }
+      },
+      {
+       "ref": "f8853c[p0].periodic",
+       "value": {
+        "kind": "bool",
+        "value": true
+       }
+      },
+      {
+       "ref": "true",
+       "value": {
+        "kind": "bool",
+        "value": true
+       }
+      },
+      {
+       "ref": "f8853c[p0].h_per_diem_days",
+       "value": {
+        "cents": 15330000,
+        "kind": "money"
+       }
+      }
+     ],
+     "instance": "f8853c[p0]",
+     "kind": "project-unknown",
+     "project": {
+      "input": "f8853c[p0].line17",
+      "kind": "unknown",
+      "reason": "no input supplied for f8853c[p0].line17"
+     },
+     "project_operands": [
+      {
+       "ref": "f8853c[p0].has_periodic",
+       "value": {
+        "input": "f8853c[p0].line17",
+        "kind": "unknown",
+        "reason": "no input supplied for f8853c[p0].line17"
+       }
+      },
+      {
+       "ref": "true",
+       "value": {
+        "kind": "bool",
+        "value": true
+       }
+      },
+      {
+       "ref": "f8853c[p0].line21_figured",
+       "value": {
+        "cents": 15330000,
+        "kind": "money"
+       }
+      },
+      {
+       "ref": "f8853c[p0].has_periodic",
+       "value": {
+        "input": "f8853c[p0].line17",
+        "kind": "unknown",
+        "reason": "no input supplied for f8853c[p0].line17"
+       }
+      },
+      {
+       "ref": "false",
+       "value": {
+        "kind": "bool",
+        "value": false
+       }
+      },
+      {
+       "ref": "f8853c[p0].zero",
+       "value": {
+        "cents": 0,
+        "kind": "money"
+       }
+      }
+     ],
+     "project_return": "incomplete",
+     "source": {
+      "base": "classm.s1.12",
+      "kind": "partial",
+      "withheld": "f8853c[p0].line17"
+     }
+    },
+    {
+     "candidate": {
+      "cents": 15330000,
+      "kind": "money"
+     },
+     "candidate_operands": [
+      {
+       "ref": "f8853c[p0].others_paid",
+       "value": {
+        "kind": "bool",
+        "value": false
+       }
+      },
+      {
+       "ref": "f8853c[p0].rate_changed",
+       "value": {
+        "kind": "bool",
+        "value": false
+       }
+      },
+      {
+       "ref": "f8853c[p0].periodic",
+       "value": {
+        "kind": "bool",
+        "value": true
+       }
+      },
+      {
+       "ref": "true",
+       "value": {
+        "kind": "bool",
+        "value": true
+       }
+      },
+      {
+       "ref": "f8853c[p0].h_per_diem_days",
+       "value": {
+        "cents": 15330000,
+        "kind": "money"
+       }
+      }
+     ],
+     "instance": "f8853c[p0]",
+     "kind": "project-unknown",
+     "project": {
+      "input": "f8853c[p0].line19",
+      "kind": "unknown",
+      "reason": "no input supplied for f8853c[p0].line19"
+     },
+     "project_operands": [
+      {
+       "ref": "f8853c[p0].has_periodic",
+       "value": {
+        "input": "f8853c[p0].line19",
+        "kind": "unknown",
+        "reason": "no input supplied for f8853c[p0].line19"
+       }
+      },
+      {
+       "ref": "true",
+       "value": {
+        "kind": "bool",
+        "value": true
+       }
+      },
+      {
+       "ref": "f8853c[p0].line21_figured",
+       "value": {
+        "cents": 15330000,
+        "kind": "money"
+       }
+      },
+      {
+       "ref": "f8853c[p0].has_periodic",
+       "value": {
+        "input": "f8853c[p0].line19",
+        "kind": "unknown",
+        "reason": "no input supplied for f8853c[p0].line19"
+       }
+      },
+      {
+       "ref": "false",
+       "value": {
+        "kind": "bool",
+        "value": false
+       }
+      },
+      {
+       "ref": "f8853c[p0].zero",
+       "value": {
+        "cents": 0,
+        "kind": "money"
+       }
+      }
+     ],
+     "project_return": "incomplete",
+     "source": {
+      "base": "classm.s1.12",
+      "kind": "partial",
+      "withheld": "f8853c[p0].line19"
+     }
+    },
+    {
+     "candidate": {
+      "input": "f8853c[p0].others_paid",
+      "kind": "unknown",
+      "reason": "no input supplied for f8853c[p0].others_paid"
+     },
+     "candidate_operands": [
+      {
+       "ref": "f8853c[p0].others_paid",
+       "value": {
+        "input": "f8853c[p0].others_paid",
+        "kind": "unknown",
+        "reason": "no input supplied for f8853c[p0].others_paid"
+       }
+      }
+     ],
+     "instance": "f8853c[p0]",
+     "kind": "candidate-unknown",
+     "project": {
+      "cents": 15330000,
+      "kind": "money"
+     },
+     "project_operands": [
+      {
+       "ref": "f8853c[p0].has_periodic",
+       "value": {
+        "kind": "bool",
+        "value": true
+       }
+      },
+      {
+       "ref": "true",
+       "value": {
+        "kind": "bool",
+        "value": true
+       }
+      },
+      {
+       "ref": "f8853c[p0].line21_figured",
+       "value": {
+        "cents": 15330000,
+        "kind": "money"
+       }
+      }
+     ],
+     "project_return": "incomplete",
+     "source": {
+      "base": "classm.s1.12",
+      "kind": "partial",
+      "withheld": "f8853c[p0].others_paid"
+     }
+    },
+    {
+     "candidate": {
+      "input": "f8853c[p0].rate_changed",
+      "kind": "unknown",
+      "reason": "no input supplied for f8853c[p0].rate_changed"
+     },
+     "candidate_operands": [
+      {
+       "ref": "f8853c[p0].others_paid",
+       "value": {
+        "kind": "bool",
+        "value": false
+       }
+      },
+      {
+       "ref": "f8853c[p0].rate_changed",
+       "value": {
+        "input": "f8853c[p0].rate_changed",
+        "kind": "unknown",
+        "reason": "no input supplied for f8853c[p0].rate_changed"
+       }
+      }
+     ],
+     "instance": "f8853c[p0]",
+     "kind": "candidate-unknown",
+     "project": {
+      "cents": 15330000,
+      "kind": "money"
+     },
+     "project_operands": [
+      {
+       "ref": "f8853c[p0].has_periodic",
+       "value": {
+        "kind": "bool",
+        "value": true
+       }
+      },
+      {
+       "ref": "true",
+       "value": {
+        "kind": "bool",
+        "value": true
+       }
+      },
+      {
+       "ref": "f8853c[p0].line21_figured",
+       "value": {
+        "cents": 15330000,
+        "kind": "money"
+       }
+      }
+     ],
+     "project_return": "incomplete",
+     "source": {
+      "base": "classm.s1.12",
+      "kind": "partial",
+      "withheld": "f8853c[p0].rate_changed"
+     }
+    },
+    {
+     "candidate": {
+      "cents": 15330000,
+      "kind": "money"
+     },
+     "candidate_operands": [
+      {
+       "ref": "f8853c[p0].others_paid",
+       "value": {
+        "kind": "bool",
+        "value": false
+       }
+      },
+      {
+       "ref": "f8853c[p0].rate_changed",
+       "value": {
+        "kind": "bool",
+        "value": false
+       }
+      },
+      {
+       "ref": "f8853c[p0].periodic",
+       "value": {
+        "kind": "bool",
+        "value": true
+       }
+      },
+      {
+       "ref": "true",
+       "value": {
+        "kind": "bool",
+        "value": true
+       }
+      },
+      {
+       "ref": "f8853c[p0].h_per_diem_days",
+       "value": {
+        "cents": 15330000,
+        "kind": "money"
+       }
+      }
+     ],
+     "instance": "f8853c[p0]",
+     "kind": "project-unknown",
+     "project": {
+      "input": "f8853c[p0].line17",
+      "kind": "unknown",
+      "reason": "no input supplied for f8853c[p0].line17"
+     },
+     "project_operands": [
+      {
+       "ref": "f8853c[p0].has_periodic",
+       "value": {
+        "input": "f8853c[p0].line17",
+        "kind": "unknown",
+        "reason": "no input supplied for f8853c[p0].line17"
+       }
+      },
+      {
+       "ref": "true",
+       "value": {
+        "kind": "bool",
+        "value": true
+       }
+      },
+      {
+       "ref": "f8853c[p0].line21_figured",
+       "value": {
+        "cents": 15330000,
+        "kind": "money"
+       }
+      },
+      {
+       "ref": "f8853c[p0].has_periodic",
+       "value": {
+        "input": "f8853c[p0].line17",
+        "kind": "unknown",
+        "reason": "no input supplied for f8853c[p0].line17"
+       }
+      },
+      {
+       "ref": "false",
+       "value": {
+        "kind": "bool",
+        "value": false
+       }
+      },
+      {
+       "ref": "f8853c[p0].zero",
+       "value": {
+        "cents": 0,
+        "kind": "money"
+       }
+      }
+     ],
+     "project_return": "incomplete",
+     "source": {
+      "base": "x2s1o.f8853c.per_diem_excess",
+      "kind": "partial",
+      "withheld": "f8853c[p0].line17"
+     }
+    },
+    {
+     "candidate": {
+      "cents": 15330000,
+      "kind": "money"
+     },
+     "candidate_operands": [
+      {
+       "ref": "f8853c[p0].others_paid",
+       "value": {
+        "kind": "bool",
+        "value": false
+       }
+      },
+      {
+       "ref": "f8853c[p0].rate_changed",
+       "value": {
+        "kind": "bool",
+        "value": false
+       }
+      },
+      {
+       "ref": "f8853c[p0].periodic",
+       "value": {
+        "kind": "bool",
+        "value": true
+       }
+      },
+      {
+       "ref": "true",
+       "value": {
+        "kind": "bool",
+        "value": true
+       }
+      },
+      {
+       "ref": "f8853c[p0].h_per_diem_days",
+       "value": {
+        "cents": 15330000,
+        "kind": "money"
+       }
+      }
+     ],
+     "instance": "f8853c[p0]",
+     "kind": "project-unknown",
+     "project": {
+      "input": "f8853c[p0].line19",
+      "kind": "unknown",
+      "reason": "no input supplied for f8853c[p0].line19"
+     },
+     "project_operands": [
+      {
+       "ref": "f8853c[p0].has_periodic",
+       "value": {
+        "input": "f8853c[p0].line19",
+        "kind": "unknown",
+        "reason": "no input supplied for f8853c[p0].line19"
+       }
+      },
+      {
+       "ref": "true",
+       "value": {
+        "kind": "bool",
+        "value": true
+       }
+      },
+      {
+       "ref": "f8853c[p0].line21_figured",
+       "value": {
+        "cents": 15330000,
+        "kind": "money"
+       }
+      },
+      {
+       "ref": "f8853c[p0].has_periodic",
+       "value": {
+        "input": "f8853c[p0].line19",
+        "kind": "unknown",
+        "reason": "no input supplied for f8853c[p0].line19"
+       }
+      },
+      {
+       "ref": "false",
+       "value": {
+        "kind": "bool",
+        "value": false
+       }
+      },
+      {
+       "ref": "f8853c[p0].zero",
+       "value": {
+        "cents": 0,
+        "kind": "money"
+       }
+      }
+     ],
+     "project_return": "incomplete",
+     "source": {
+      "base": "x2s1o.f8853c.per_diem_excess",
+      "kind": "partial",
+      "withheld": "f8853c[p0].line19"
+     }
+    },
+    {
+     "candidate": {
+      "input": "f8853c[p0].others_paid",
+      "kind": "unknown",
+      "reason": "no input supplied for f8853c[p0].others_paid"
+     },
+     "candidate_operands": [
+      {
+       "ref": "f8853c[p0].others_paid",
+       "value": {
+        "input": "f8853c[p0].others_paid",
+        "kind": "unknown",
+        "reason": "no input supplied for f8853c[p0].others_paid"
+       }
+      }
+     ],
+     "instance": "f8853c[p0]",
+     "kind": "candidate-unknown",
+     "project": {
+      "cents": 15330000,
+      "kind": "money"
+     },
+     "project_operands": [
+      {
+       "ref": "f8853c[p0].has_periodic",
+       "value": {
+        "kind": "bool",
+        "value": true
+       }
+      },
+      {
+       "ref": "true",
+       "value": {
+        "kind": "bool",
+        "value": true
+       }
+      },
+      {
+       "ref": "f8853c[p0].line21_figured",
+       "value": {
+        "cents": 15330000,
+        "kind": "money"
+       }
+      }
+     ],
+     "project_return": "incomplete",
+     "source": {
+      "base": "x2s1o.f8853c.per_diem_excess",
+      "kind": "partial",
+      "withheld": "f8853c[p0].others_paid"
+     }
+    },
+    {
+     "candidate": {
+      "input": "f8853c[p0].rate_changed",
+      "kind": "unknown",
+      "reason": "no input supplied for f8853c[p0].rate_changed"
+     },
+     "candidate_operands": [
+      {
+       "ref": "f8853c[p0].others_paid",
+       "value": {
+        "kind": "bool",
+        "value": false
+       }
+      },
+      {
+       "ref": "f8853c[p0].rate_changed",
+       "value": {
+        "input": "f8853c[p0].rate_changed",
+        "kind": "unknown",
+        "reason": "no input supplied for f8853c[p0].rate_changed"
+       }
+      }
+     ],
+     "instance": "f8853c[p0]",
+     "kind": "candidate-unknown",
+     "project": {
+      "cents": 15330000,
+      "kind": "money"
+     },
+     "project_operands": [
+      {
+       "ref": "f8853c[p0].has_periodic",
+       "value": {
+        "kind": "bool",
+        "value": true
+       }
+      },
+      {
+       "ref": "true",
+       "value": {
+        "kind": "bool",
+        "value": true
+       }
+      },
+      {
+       "ref": "f8853c[p0].line21_figured",
+       "value": {
+        "cents": 15330000,
+        "kind": "money"
+       }
+      }
+     ],
+     "project_return": "incomplete",
+     "source": {
+      "base": "x2s1o.f8853c.per_diem_excess",
+      "kind": "partial",
+      "withheld": "f8853c[p0].rate_changed"
+     }
+    },
+    {
+     "candidate": {
+      "cents": 1260000,
+      "kind": "money"
+     },
+     "candidate_operands": [
+      {
+       "ref": "f8853c[p0].others_paid",
+       "value": {
+        "kind": "bool",
+        "value": false
+       }
+      },
+      {
+       "ref": "f8853c[p0].rate_changed",
+       "value": {
+        "kind": "bool",
+        "value": false
+       }
+      },
+      {
+       "ref": "f8853c[p0].periodic",
+       "value": {
+        "kind": "bool",
+        "value": true
+       }
+      },
+      {
+       "ref": "true",
+       "value": {
+        "kind": "bool",
+        "value": true
+       }
+      },
+      {
+       "ref": "f8853c[p0].h_per_diem_days",
+       "value": {
+        "cents": 1260000,
+        "kind": "money"
+       }
+      }
+     ],
+     "instance": "f8853c[p0]",
+     "kind": "project-unknown",
+     "project": {
+      "input": "f8853c[p0].line19",
+      "kind": "unknown",
+      "reason": "no input supplied for f8853c[p0].line19"
+     },
+     "project_operands": [
+      {
+       "ref": "f8853c[p0].has_periodic",
+       "value": {
+        "input": "f8853c[p0].line19",
+        "kind": "unknown",
+        "reason": "no input supplied for f8853c[p0].line19"
+       }
+      },
+      {
+       "ref": "true",
+       "value": {
+        "kind": "bool",
+        "value": true
+       }
+      },
+      {
+       "ref": "f8853c[p0].line21_figured",
+       "value": {
+        "cents": 1260000,
+        "kind": "money"
+       }
+      },
+      {
+       "ref": "f8853c[p0].has_periodic",
+       "value": {
+        "input": "f8853c[p0].line19",
+        "kind": "unknown",
+        "reason": "no input supplied for f8853c[p0].line19"
+       }
+      },
+      {
+       "ref": "false",
+       "value": {
+        "kind": "bool",
+        "value": false
+       }
+      },
+      {
+       "ref": "f8853c[p0].zero",
+       "value": {
+        "cents": 0,
+        "kind": "money"
+       }
+      }
+     ],
+     "project_return": "incomplete",
+     "source": {
+      "base": "x2s1o.f8853c.adb",
+      "kind": "partial",
+      "withheld": "f8853c[p0].line19"
+     }
+    },
+    {
+     "candidate": {
+      "cents": 1260000,
+      "kind": "money"
+     },
+     "candidate_operands": [
+      {
+       "ref": "f8853c[p0].others_paid",
+       "value": {
+        "kind": "bool",
+        "value": false
+       }
+      },
+      {
+       "ref": "f8853c[p0].rate_changed",
+       "value": {
+        "kind": "bool",
+        "value": false
+       }
+      },
+      {
+       "ref": "f8853c[p0].periodic",
+       "value": {
+        "kind": "bool",
+        "value": true
+       }
+      },
+      {
+       "ref": "true",
+       "value": {
+        "kind": "bool",
+        "value": true
+       }
+      },
+      {
+       "ref": "f8853c[p0].h_per_diem_days",
+       "value": {
+        "cents": 1260000,
+        "kind": "money"
+       }
+      }
+     ],
+     "instance": "f8853c[p0]",
+     "kind": "project-unknown",
+     "project": {
+      "input": "f8853c[p0].line17",
+      "kind": "unknown",
+      "reason": "no input supplied for f8853c[p0].line17"
+     },
+     "project_operands": [
+      {
+       "ref": "f8853c[p0].has_periodic",
+       "value": {
+        "input": "f8853c[p0].line17",
+        "kind": "unknown",
+        "reason": "no input supplied for f8853c[p0].line17"
+       }
+      },
+      {
+       "ref": "true",
+       "value": {
+        "kind": "bool",
+        "value": true
+       }
+      },
+      {
+       "ref": "f8853c[p0].line21_figured",
+       "value": {
+        "cents": 1260000,
+        "kind": "money"
+       }
+      },
+      {
+       "ref": "f8853c[p0].has_periodic",
+       "value": {
+        "input": "f8853c[p0].line17",
+        "kind": "unknown",
+        "reason": "no input supplied for f8853c[p0].line17"
+       }
+      },
+      {
+       "ref": "false",
+       "value": {
+        "kind": "bool",
+        "value": false
+       }
+      },
+      {
+       "ref": "f8853c[p0].zero",
+       "value": {
+        "cents": 0,
+        "kind": "money"
+       }
+      }
+     ],
+     "project_return": "incomplete",
+     "source": {
+      "base": "x2s1o.f8853c.adb",
+      "kind": "partial",
+      "withheld": "f8853c[p0].line17"
+     }
+    },
+    {
+     "candidate": {
+      "input": "f8853c[p0].others_paid",
+      "kind": "unknown",
+      "reason": "no input supplied for f8853c[p0].others_paid"
+     },
+     "candidate_operands": [
+      {
+       "ref": "f8853c[p0].others_paid",
+       "value": {
+        "input": "f8853c[p0].others_paid",
+        "kind": "unknown",
+        "reason": "no input supplied for f8853c[p0].others_paid"
+       }
+      }
+     ],
+     "instance": "f8853c[p0]",
+     "kind": "candidate-unknown",
+     "project": {
+      "cents": 1260000,
+      "kind": "money"
+     },
+     "project_operands": [
+      {
+       "ref": "f8853c[p0].has_periodic",
+       "value": {
+        "kind": "bool",
+        "value": true
+       }
+      },
+      {
+       "ref": "true",
+       "value": {
+        "kind": "bool",
+        "value": true
+       }
+      },
+      {
+       "ref": "f8853c[p0].line21_figured",
+       "value": {
+        "cents": 1260000,
+        "kind": "money"
+       }
+      }
+     ],
+     "project_return": "incomplete",
+     "source": {
+      "base": "x2s1o.f8853c.adb",
+      "kind": "partial",
+      "withheld": "f8853c[p0].others_paid"
+     }
+    },
+    {
+     "candidate": {
+      "input": "f8853c[p0].rate_changed",
+      "kind": "unknown",
+      "reason": "no input supplied for f8853c[p0].rate_changed"
+     },
+     "candidate_operands": [
+      {
+       "ref": "f8853c[p0].others_paid",
+       "value": {
+        "kind": "bool",
+        "value": false
+       }
+      },
+      {
+       "ref": "f8853c[p0].rate_changed",
+       "value": {
+        "input": "f8853c[p0].rate_changed",
+        "kind": "unknown",
+        "reason": "no input supplied for f8853c[p0].rate_changed"
+       }
+      }
+     ],
+     "instance": "f8853c[p0]",
+     "kind": "candidate-unknown",
+     "project": {
+      "cents": 1260000,
+      "kind": "money"
+     },
+     "project_operands": [
+      {
+       "ref": "f8853c[p0].has_periodic",
+       "value": {
+        "kind": "bool",
+        "value": true
+       }
+      },
+      {
+       "ref": "true",
+       "value": {
+        "kind": "bool",
+        "value": true
+       }
+      },
+      {
+       "ref": "f8853c[p0].line21_figured",
+       "value": {
+        "cents": 1260000,
+        "kind": "money"
+       }
+      }
+     ],
+     "project_return": "incomplete",
+     "source": {
+      "base": "x2s1o.f8853c.adb",
+      "kind": "partial",
+      "withheld": "f8853c[p0].rate_changed"
+     }
+    }
+   ]
+  },
+  {
+   "absent": 0,
+   "agree": 48,
+   "candidate": "f8853c.line23",
+   "candidate_shown_when": "f8853c.h_complete_all",
+   "compared": 54,
+   "completed_witnesses": [
+    {
+     "candidate": {
+      "kind": "unknown"
+     },
+     "candidate_operands": [
+      {
+       "ref": "f8853c[p0].others_paid",
+       "value": {
+        "input": "f8853c[p0].others_paid",
+        "kind": "unknown",
+        "reason": "no input supplied for f8853c[p0].others_paid"
+       }
+      }
+     ],
+     "instance": "f8853c[p0]",
+     "kind": "candidate-unknown",
+     "project": {
+      "cents": 0,
+      "kind": "money"
+     },
+     "project_operands": [
+      {
+       "ref": "f8853c[p0].line21",
+       "value": {
+        "cents": 0,
+        "kind": "money"
+       }
+      },
+      {
+       "ref": "f8853c[p0].line22_if_periodic",
+       "value": {
+        "cents": 0,
+        "kind": "money"
+       }
+      }
+     ],
+     "project_return": "completed",
+     "source": {
+      "id": "classm.f8853c.2",
+      "kind": "fixture"
+     }
+    }
+   ],
+   "differ": 6,
+   "handle": "23",
+   "in_scope": 53,
+   "in_scope_agree": 48,
+   "invalid": 0,
+   "kinds": {
+    "candidate-refuses": 1,
+    "candidate-unknown": 5
+   },
+   "kinds_by_return": {
+    "completed": {
+     "candidate-unknown": 1
+    },
+    "incomplete": {
+     "candidate-unknown": 3
+    },
+    "refused": {
+     "candidate-refuses": 1,
+     "candidate-unknown": 1
+    }
+   },
+   "open_at_triage": true,
+   "pass": "ca2aad295009",
+   "project": "f8853c.line23",
+   "shown_when": null,
+   "sources": {
+    "fixture": 15,
+    "partial": 39
+   },
+   "status": "DISAGREE",
+   "triage": "differs",
+   "witnesses": [
+    {
+     "candidate": {
+      "kind": "unknown"
+     },
+     "candidate_operands": [
+      {
+       "ref": "f8853c[p0].others_paid",
+       "value": {
+        "input": "f8853c[p0].others_paid",
+        "kind": "unknown",
+        "reason": "no input supplied for f8853c[p0].others_paid"
+       }
+      }
+     ],
+     "instance": "f8853c[p0]",
+     "kind": "candidate-unknown",
+     "project": {
+      "cents": 0,
+      "kind": "money"
+     },
+     "project_operands": [
+      {
+       "ref": "f8853c[p0].line21",
+       "value": {
+        "cents": 0,
+        "kind": "money"
+       }
+      },
+      {
+       "ref": "f8853c[p0].line22_if_periodic",
+       "value": {
+        "cents": 0,
+        "kind": "money"
+       }
+      }
+     ],
+     "project_return": "completed",
+     "source": {
+      "id": "classm.f8853c.2",
+      "kind": "fixture"
+     }
+    },
+    {
+     "candidate": {
+      "cite": null,
+      "form": "model-declared refusal",
+      "gate": "f8853c[p0].others_paid",
+      "kind": "refusal",
+      "remedy": "Outside candidate scope"
+     },
+     "candidate_operands": [
+      {
+       "ref": "f8853c[p0].others_paid",
+       "value": {
+        "kind": "bool",
+        "value": true
+       }
+      }
+     ],
+     "instance": "f8853c[p0]",
+     "kind": "candidate-refuses",
+     "project": {
+      "cents": 15330000,
+      "kind": "money"
+     },
+     "project_operands": [
+      {
+       "ref": "f8853c[p0].line21",
+       "value": {
+        "cents": 15330000,
+        "kind": "money"
+       }
+      },
+      {
+       "ref": "f8853c[p0].line22_if_periodic",
+       "value": {
+        "cents": 0,
+        "kind": "money"
+       }
+      }
+     ],
+     "project_return": "refused",
+     "source": {
+      "id": "x2s1o.f8853c.refuse.others_paid",
+      "kind": "fixture"
+     }
+    },
+    {
+     "candidate": {
+      "input": "f8853c[p0].others_paid",
+      "kind": "unknown",
+      "reason": "no input supplied for f8853c[p0].others_paid"
+     },
+     "candidate_operands": [
+      {
+       "ref": "f8853c[p0].others_paid",
+       "value": {
+        "input": "f8853c[p0].others_paid",
+        "kind": "unknown",
+        "reason": "no input supplied for f8853c[p0].others_paid"
+       }
+      }
+     ],
+     "instance": "f8853c[p0]",
+     "kind": "candidate-unknown",
+     "project": {
+      "cents": 15330000,
+      "kind": "money"
+     },
+     "project_operands": [
+      {
+       "ref": "f8853c[p0].line21",
+       "value": {
+        "cents": 15330000,
+        "kind": "money"
+       }
+      },
+      {
+       "ref": "f8853c[p0].line22_if_periodic",
+       "value": {
+        "cents": 12000000,
+        "kind": "money"
+       }
+      }
+     ],
+     "project_return": "incomplete",
+     "source": {
+      "base": "classm.s1.12",
+      "kind": "partial",
+      "withheld": "f8853c[p0].others_paid"
+     }
+    },
+    {
+     "candidate": {
+      "input": "f8853c[p0].others_paid",
+      "kind": "unknown",
+      "reason": "no input supplied for f8853c[p0].others_paid"
+     },
+     "candidate_operands": [
+      {
+       "ref": "f8853c[p0].others_paid",
+       "value": {
+        "input": "f8853c[p0].others_paid",
+        "kind": "unknown",
+        "reason": "no input supplied for f8853c[p0].others_paid"
+       }
+      }
+     ],
+     "instance": "f8853c[p0]",
+     "kind": "candidate-unknown",
+     "project": {
+      "cents": 15330000,
+      "kind": "money"
+     },
+     "project_operands": [
+      {
+       "ref": "f8853c[p0].line21",
+       "value": {
+        "cents": 15330000,
+        "kind": "money"
+       }
+      },
+      {
+       "ref": "f8853c[p0].line22_if_periodic",
+       "value": {
+        "cents": 12000000,
+        "kind": "money"
+       }
+      }
+     ],
+     "project_return": "incomplete",
+     "source": {
+      "base": "x2s1o.f8853c.per_diem_excess",
+      "kind": "partial",
+      "withheld": "f8853c[p0].others_paid"
+     }
+    },
+    {
+     "candidate": {
+      "input": "f8853c[p0].others_paid",
+      "kind": "unknown",
+      "reason": "no input supplied for f8853c[p0].others_paid"
+     },
+     "candidate_operands": [
+      {
+       "ref": "f8853c[p0].others_paid",
+       "value": {
+        "input": "f8853c[p0].others_paid",
+        "kind": "unknown",
+        "reason": "no input supplied for f8853c[p0].others_paid"
+       }
+      }
+     ],
+     "instance": "f8853c[p0]",
+     "kind": "candidate-unknown",
+     "project": {
+      "cents": 1260000,
+      "kind": "money"
+     },
+     "project_operands": [
+      {
+       "ref": "f8853c[p0].line21",
+       "value": {
+        "cents": 1260000,
+        "kind": "money"
+       }
+      },
+      {
+       "ref": "f8853c[p0].line22_if_periodic",
+       "value": {
+        "cents": 0,
+        "kind": "money"
+       }
+      }
+     ],
+     "project_return": "incomplete",
+     "source": {
+      "base": "x2s1o.f8853c.adb",
+      "kind": "partial",
+      "withheld": "f8853c[p0].others_paid"
+     }
+    },
+    {
+     "candidate": {
+      "input": "f8853c[p0].others_paid",
+      "kind": "unknown",
+      "reason": "no input supplied for f8853c[p0].others_paid"
+     },
+     "candidate_operands": [
+      {
+       "ref": "f8853c[p0].others_paid",
+       "value": {
+        "input": "f8853c[p0].others_paid",
+        "kind": "unknown",
+        "reason": "no input supplied for f8853c[p0].others_paid"
+       }
+      }
+     ],
+     "instance": "f8853c[p0]",
+     "kind": "candidate-unknown",
+     "project": {
+      "cents": 15330000,
+      "kind": "money"
+     },
+     "project_operands": [
+      {
+       "ref": "f8853c[p0].line21",
+       "value": {
+        "cents": 15330000,
+        "kind": "money"
+       }
+      },
+      {
+       "ref": "f8853c[p0].line22_if_periodic",
+       "value": {
+        "cents": 0,
+        "kind": "money"
+       }
+      }
+     ],
+     "project_return": "refused",
+     "source": {
+      "base": "x2s1o.f8853c.refuse.nonqualified",
+      "kind": "partial",
+      "withheld": "f8853c[p0].others_paid"
+     }
+    }
+   ]
+  },
+  {
+   "absent": 0,
+   "agree": 0,
+   "candidate": "f8853c.line25",
+   "candidate_shown_when": "f8853c.periodic",
+   "compared": 0,
+   "completed_witnesses": [
+    {
+     "candidate_error": "f8853c.f8853c.__type_gate_3: reference 'f8853c.pre1996' does not resolve",
+     "instance": "f8853c[p0]",
+     "kind": "candidate-invalid",
+     "project": {
+      "cents": 15330000,
+      "kind": "money"
+     },
+     "project_return": "completed",
+     "source": {
+      "id": "classm.s1.12",
+      "kind": "fixture"
+     }
+    },
+    {
+     "candidate_error": "f8853c.f8853c.__type_gate_3: reference 'f8853c.pre1996' does not resolve",
+     "instance": "f8853c[p0]",
+     "kind": "candidate-invalid",
+     "project": {
+      "cents": 14330000,
+      "kind": "money"
+     },
+     "project_return": "completed",
+     "source": {
+      "id": "classm.f8853c.1",
+      "kind": "fixture"
+     }
+    },
+    {
+     "candidate_error": "f8853c.f8853c.__type_gate_3: reference 'f8853c.pre1996' does not resolve",
+     "instance": "f8853c[p0]",
+     "kind": "candidate-invalid",
+     "project": {
+      "cents": 0,
+      "kind": "money"
+     },
+     "project_return": "completed",
+     "source": {
+      "id": "classm.f8853c.2",
+      "kind": "fixture"
+     }
+    },
+    {
+     "candidate_error": "f8853c.f8853c.__type_gate_3: reference 'f8853c.pre1996' does not resolve",
+     "instance": "f8853c[p0]",
+     "kind": "candidate-invalid",
+     "project": {
+      "cents": 15800000,
+      "kind": "money"
+     },
+     "project_return": "completed",
+     "source": {
+      "id": "classm.f8853c.3",
+      "kind": "fixture"
+     }
+    },
+    {
+     "candidate_error": "f8853c.f8853c.__type_gate_3: reference 'f8853c.pre1996' does not resolve",
+     "instance": "f8853c[p0]",
+     "kind": "candidate-invalid",
+     "project": {
+      "cents": 15330000,
+      "kind": "money"
+     },
+     "project_return": "completed",
+     "source": {
+      "id": "x2s1o.f8853c.per_diem_excess",
+      "kind": "fixture"
+     }
+    },
+    {
+     "candidate_error": "f8853c.f8853c.__type_gate_3: reference 'f8853c.pre1996' does not resolve",
+     "instance": "f8853c[p0]",
+     "kind": "candidate-invalid",
+     "project": {
+      "cents": 15800000,
+      "kind": "money"
+     },
+     "project_return": "completed",
+     "source": {
+      "id": "x2s1o.f8853c.costs_larger",
+      "kind": "fixture"
+     }
+    }
+   ],
+   "differ": 0,
+   "handle": "25",
+   "in_scope": 0,
+   "in_scope_agree": 0,
+   "invalid": 54,
+   "kinds": {
+    "candidate-invalid": 54
+   },
+   "kinds_by_return": {
+    "completed": {
+     "candidate-invalid": 14
+    },
+    "incomplete": {
+     "candidate-invalid": 29
+    },
+    "refused": {
+     "candidate-invalid": 11
+    }
+   },
+   "open_at_triage": false,
+   "project": "f8853c.line25",
+   "shown_when": null,
+   "sources": {},
+   "status": "DISAGREE",
+   "triage": "candidate invalid",
+   "witnesses": [
+    {
+     "candidate_error": "f8853c.f8853c.__type_gate_3: reference 'f8853c.pre1996' does not resolve",
+     "instance": "f8853c[p0]",
+     "kind": "candidate-invalid",
+     "project": {
+      "cents": 15330000,
+      "kind": "money"
+     },
+     "project_return": "completed",
+     "source": {
+      "id": "classm.s1.12",
+      "kind": "fixture"
+     }
+    },
+    {
+     "candidate_error": "f8853c.f8853c.__type_gate_3: reference 'f8853c.pre1996' does not resolve",
+     "instance": "f8853c[p0]",
+     "kind": "candidate-invalid",
+     "project": {
+      "cents": 14330000,
+      "kind": "money"
+     },
+     "project_return": "completed",
+     "source": {
+      "id": "classm.f8853c.1",
+      "kind": "fixture"
+     }
+    },
+    {
+     "candidate_error": "f8853c.f8853c.__type_gate_3: reference 'f8853c.pre1996' does not resolve",
+     "instance": "f8853c[p0]",
+     "kind": "candidate-invalid",
+     "project": {
+      "cents": 0,
+      "kind": "money"
+     },
+     "project_return": "completed",
+     "source": {
+      "id": "classm.f8853c.2",
+      "kind": "fixture"
+     }
+    },
+    {
+     "candidate_error": "f8853c.f8853c.__type_gate_3: reference 'f8853c.pre1996' does not resolve",
+     "instance": "f8853c[p0]",
+     "kind": "candidate-invalid",
+     "project": {
+      "cents": 15800000,
+      "kind": "money"
+     },
+     "project_return": "completed",
+     "source": {
+      "id": "classm.f8853c.3",
+      "kind": "fixture"
+     }
+    },
+    {
+     "candidate_error": "f8853c.f8853c.__type_gate_3: reference 'f8853c.pre1996' does not resolve",
+     "instance": "f8853c[p0]",
+     "kind": "candidate-invalid",
+     "project": {
+      "cents": 15330000,
+      "kind": "money"
+     },
+     "project_return": "completed",
+     "source": {
+      "id": "x2s1o.f8853c.per_diem_excess",
+      "kind": "fixture"
+     }
+    },
+    {
+     "candidate_error": "f8853c.f8853c.__type_gate_3: reference 'f8853c.pre1996' does not resolve",
+     "instance": "f8853c[p0]",
+     "kind": "candidate-invalid",
+     "project": {
+      "cents": 15800000,
+      "kind": "money"
+     },
+     "project_return": "completed",
+     "source": {
+      "id": "x2s1o.f8853c.costs_larger",
+      "kind": "fixture"
+     }
+    }
+   ]
+  }
+ ],
+ "log_sha256_at_triage": "8b35f76d98d11b59bda295e9ef95d1b71696fdedb01a382aa2b06ab68ad4fa4c",
+ "passes": {
+  "ca2aad295009": {
+   "bank": {
+    "evaluation_failures": 0,
+    "fixtures": 2569,
+    "generated": 500,
+    "partial_bases": 40,
+    "partial_records": 39,
+    "return_states": {
+     "completed": 1492,
+     "incomplete": 416,
+     "refused": 1200
+    },
+    "seed": 20261026
+   },
+   "errors": [],
+   "failures": [],
+   "invalid_lines": [],
+   "receipt": ".transcription/f8853c.lines-535fa30d7e25",
+   "response_sha256": "d304d0df2007b2afda0dba6ffda1463333f6ea37c0ee8858756d21bf6888645f",
+   "review_scope": [
+    "23"
+   ],
+   "state": "evaluated"
+  }
+ },
+ "policy": "executable-triage-v2",
+ "response_sha256": "a4753496d2f717cd6d12c16e0e9d2377c67f0f1c0e07a1a2f2ad27477d50801e",
+ "scope": "host-only executable triage; evidence for adjudication, no qualification or scoreboard credit",
+ "state": "evaluated",
+ "subject_sha256": "ca056d4e6190d198301405f2160f014f6dc2d49d198fc24b1b03f5abe508c489"
+}

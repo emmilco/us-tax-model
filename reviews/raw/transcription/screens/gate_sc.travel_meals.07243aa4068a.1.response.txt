@@ -1,0 +1,20 @@
+```yaml
+verdict: "NARROW"
+findings:
+  - kind: "NARROW"
+    situation: "An accrual-method business incurred 2025 lodging, airfare or business-meal expenses but did not pay them until 2026, so the owner truthfully answers no to 'did this business pay for' in 2025."
+    irs_text: "i1040sc p. 9, Line 24a: 'You can't deduct expenses paid or incurred in connection with employment away from home...'; '...only if you did not pay or incur meal expenses on a day you were traveling'"
+    why: "The IRS text treats expenses as deductible when 'paid or incurred', but the gate asks only whether the business paid in 2025. An accrual filer with incurred but unpaid 2025 travel or meal costs is dropped. The helper wording 'had expenses' would cover this, but the asked question does not."
+  - kind: "NARROW"
+    situation: "An owner traveled overnight on business in their own car (deducted on line 9), stayed free with relatives, bought no meals, and claims the optional $5-a-day incidental expense amount on line 24a."
+    irs_text: "i1040sc p. 9, Line 24a: 'you can use an optional method for deducting incidental expenses only if you did not pay or incur meal expenses on a day you were traveling away from your tax home. The amount of the deduction is $5 a day.'"
+    why: "The $5-a-day amount is allowed in place of records of actual spending. A filer who paid nothing for lodging, transport or meals on line 24a could truthfully answer no to 'pay for overnight travel' and lose the deduction."
+  - kind: "UNCLEAR"
+    situation: "A filer drove their own vehicle on an overnight business trip and paid for gas but no lodging or airfare."
+    irs_text: "i1040sc p. 9, Line 24a: 'Enter your expenses for lodging and transportation connected with overnight travel for business while away from your tax home.'"
+    why: "A filer could read 'pay for overnight travel' to mean only tickets and hotels, not car costs or incidentals. The filer might then answer no even though the trip had overnight travel that can carry incidental or standard-meal-allowance amounts."
+  - kind: "WIDE"
+    situation: "An owner bought only their own non-travel lunches or food for their family, which no gated line allows."
+    irs_text: "p587 p. 13, Meals: 'You can never deduct the cost of food consumed by you or your family.'"
+    why: "The gate's 'any meals, food or drink' produces a yes here, though every gated line is zero. This is acceptable by design."
+```

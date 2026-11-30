@@ -1,0 +1,6 @@
+verdict: "COVERS"
+findings:
+  - kind: "WIDE"
+    situation: "A filer bought a clean vehicle and acquired it before October 1, 2025, but no credit is allowed because another requirement fails, such as the price cap, the income limit, final assembly or original use."
+    irs_text: "i8936 (2025) p. 2: \"Your modified adjusted gross income (AGI) for 2024 or 2025 is not more than $150,000 ($300,000 if married filing jointly or a qualifying surviving spouse; $225,000 if head of household)\"; p. 1: \"Has a manufacturer's suggested retail price of not more than $55,000 ($80,000 for a van, sport utility vehicle (SUV), or pickup truck)\""
+    why: "The condition is true and the credit question is asked even though the IRS text allows no credit. This is the intended lean to yes and does not change the verdict."

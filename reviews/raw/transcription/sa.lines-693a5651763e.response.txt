@@ -1,0 +1,331 @@
+```yaml
+lines:
+  - id: sa.line2
+    printed: "2 (sa.line2)"
+    label: "Enter amount from Form 1040 or 1040-SR, line 11b"
+    type: NonNegDollars
+    expr: {op: subtract_floor0, from: f1040.line11b, take: {const: 0}}
+    note: "Form 1040 line 11b is Dollars and may be negative, but this line must be NonNegDollars. The text does not say what to enter when AGI is negative. Chosen reading: a negative AGI is entered as zero, so line 3 is zero and the medical floor is never negative."
+  - id: sa.line3
+    printed: "3 (sa.line3)"
+    label: "Multiply line 2 by 7.5% (0.075)"
+    type: NonNegDollars
+    expr: {op: multiply_rate, amount: sa.line2, rate: {param: sa.medical_rate}}
+  - id: sa.line6
+    printed: "6"
+    label: "Other taxes. List type and amount"
+    type: NonNegDollars
+    expr: {op: copy, from: sa.h_zero}
+    refuses: [sa.foreign_tax_deduct]
+    note: "Line 6 holds foreign income taxes and generation-skipping tax on certain income distributions. The closed interface supplies no amount for either; the only input is the foreign-tax election, sa.foreign_tax_deduct. The supported case is zero, and the line refuses when foreign tax is taken as a deduction. The interface has no screening input for generation-skipping tax, so that case is not covered."
+  - id: sa.line8b
+    printed: "8b"
+    label: "Home mortgage interest not reported to you on Form 1098. See instructions if limited. If paid to the person from whom you bought the home, see instructions and show that person's name, identifying no., and address"
+    type: NonNegDollars
+    expr: {op: copy, from: sa.h_zero}
+    refuses: [sa.mortgage_unreported, sa.home_other]
+    note: "No amount input exists for interest not reported on your own Form 1098. That includes interest on another person's Form 1098 and seller-financed interest. The supported case is zero; the line refuses when such interest exists (sa.mortgage_unreported), or when there is a mortgage in another person's name or a similar home loan (sa.home_other)."
+  - id: sa.line8c
+    printed: "8c"
+    label: "Points not reported to you on Form 1098. See instructions for special rules"
+    type: NonNegDollars
+    expr: {op: copy, from: sa.h_zero}
+    refuses: [sa.mortgage_unreported]
+    note: "No amount input exists for unreported points, which Pub. 936 amortizes. The supported case is zero; the line refuses when interest or points were paid that are not on Form 1098."
+  - id: sa.line13
+    printed: "13"
+    label: "Carryover from prior year"
+    type: NonNegDollars
+    expr: {op: copy, from: sa.h_zero}
+    refuses: [sa.gift_carryover]
+    note: "The carryover amount and its limits come from Pub. 526, and no amount input is supplied. The supported case is no carryover (zero); the line refuses otherwise."
+  - id: sa.line15
+    printed: "15"
+    label: "Casualty and theft loss(es) from a federally declared disaster (other than net qualified disaster losses). Attach Form 4684 and enter the amount from line 18 of that form. See instructions"
+    type: NonNegDollars
+    expr: {op: copy, from: sa.h_zero}
+    refuses: [sd.casualty]
+    note: "Form 4684 is not supported, and no amount is supplied. The supported case is no casualty or theft loss (zero). The line refuses on the Schedule D casualty question, which is the only catalog input that asks about damaged, destroyed or stolen property."
+  - id: sa.line16
+    printed: "16"
+    label: "Other—from list in instructions. List type and amount"
+    type: NonNegDollars
+    expr: {op: smaller_of, of: [sa.gambling_losses, s1.line8b]}
+    refuses: [sa.estate_tax_income, sa.bond_premium, sa.debt_instrument_loss, sa.pension_unrecovered, sa.impairment_work, s3.repaid_income, sd.casualty]
+    note: "Gambling losses are deductible only up to the gambling winnings on Schedule 1, line 8b. The other listed items have no amount inputs, so the line refuses when any of them applies: estate tax on income in respect of a decedent, bond premium, debt-instrument losses, unrecovered pension investment, impairment-related work expenses, claim-of-right repayments over $3,000, and casualty losses of income-producing property or a net qualified disaster loss."
+  - id: sa.line12
+    printed: "12"
+    label: "Other than by cash or check. If you made any gift of $250 or more, see instructions. You must attach Form 8283 if over $500"
+    type: NonNegDollars
+    expr:
+      op: choose
+      alternatives:
+        - guard: {op: test, eq: [sa.gifts, {const: true}]}
+          then: sa.h_gift_total
+        - guard: {op: test, eq: [sa.gifts, {const: false}]}
+          then: sa.h_zero
+    refuses: [sa.charity_limited]
+    note: "The line is the total of the deductible noncash gift groups (gift.allowed) when any charitable gift was made, and zero otherwise. It refuses when an income limit applies; the text then sends the filer to Pub. 526."
+  - id: sa.line17
+    printed: "17"
+    label: "Add the amounts in the far right column for lines 4 through 16. Also, enter this amount on Form 1040 or 1040-SR, line 12e"
+    type: NonNegDollars
+    expr: {op: sum, of: [sa.line4, sa.line7, sa.line10, sa.line14, sa.line15, sa.line16]}
+  - id: sa.dep_line2
+    printed: "2 (sa.dep_line2)"
+    label: "Is your earned income more than $900? Yes. Add $450 to your earned income. Enter the total. No. Enter $1,350."
+    type: NonNegDollars
+    expr:
+      op: choose
+      alternatives:
+        - guard: {op: test, gt: [sa.h_dep_earned, {const: 90000}]}
+          then: sa.h_dep_plus_floor
+        - guard: {op: test, le: [sa.h_dep_earned, {const: 90000}]}
+          then: sa.h_dep_min
+    shown_when: sa.dependent
+    note: "Earned income follows the footnote: Form 1040 line 1z plus Schedule 1 lines 3, 8r and 8u, minus Schedule 1 line 15. Schedule 1 lines 6 (farm income) and 8t (nonqualified deferred compensation) are not in the catalog. They are assumed to be outside scope and screened elsewhere."
+  - id: sa.dep_line3
+    printed: "3 (sa.dep_line3)"
+    label: "Enter the amount shown below for your filing status. Single or married filing separately—$15,750; Married filing jointly—$31,500; Head of household—$23,625"
+    type: NonNegDollars
+    expr: {op: param, ref: sa.standard_base}
+    shown_when: sa.dependent
+    note: "The worksheet does not list qualifying surviving spouse. The parameter's QSS value ($31,500, the joint amount) is used for that status."
+  - id: sa.dep_line4a
+    printed: "4a"
+    label: "Enter the smaller of line 2 or line 3. If born after January 1, 1961, and not blind, stop here and enter this amount on Form 1040 or 1040-SR, line 12e. Otherwise, go to line 4b"
+    type: NonNegDollars
+    expr: {op: smaller_of, of: [sa.dep_line2, sa.dep_line3]}
+    shown_when: sa.dependent
+  - id: sa.dep_line4b
+    printed: "4b"
+    label: "If born before January 2, 1961, or blind, multiply the number on line 1 by $1,600 ($2,000 if single or head of household)"
+    type: NonNegDollars
+    expr: {op: copy, from: sa.h_extra_total}
+    shown_when: sa.h_dep_show4b
+  - id: sa.dep_line4c
+    printed: "4c"
+    label: "Add lines 4a and 4b. Enter the total here and on Form 1040 or 1040-SR, line 12e"
+    type: NonNegDollars
+    expr: {op: sum, of: [sa.dep_line4a, sa.dep_line4b]}
+    shown_when: sa.h_dep_show4b
+    note: "When no box on line 1 is checked, the worksheet stops at line 4a. Line 4b is then zero, so 4c equals 4a, and sa.deduction can read 4c in every case."
+  - id: sa.itemizes
+    printed: "(helper)"
+    label: "Itemized deductions are taken (Schedule A, line 17 entered on Form 1040, line 12e)"
+    type: Bool
+    expr:
+      op: test
+      any:
+        - {op: test, eq: [sa.elect_itemize, {const: true}]}
+        - {op: test, eq: [sa.mfs_spouse_itemizes, {const: true}]}
+        - {op: test, gt: [sa.line17, sa.h_std]}
+    note: "Reading of the instructions: itemize when total itemized deductions are more than the standard deduction, when the line 18 election is made, or when filing separately with a spouse who itemizes. On a tie, the standard deduction is taken."
+  - id: sa.deduction
+    printed: "(helper)"
+    label: "Standard deduction or itemized deductions (Form 1040, line 12e)"
+    type: NonNegDollars
+    expr:
+      op: choose
+      alternatives:
+        - guard: {op: test, eq: [sa.itemizes, {const: true}]}
+          then: sa.line17
+        - guard: {op: test, eq: [sa.itemizes, {const: false}]}
+          then: sa.h_std
+    note: "Two cases are not covered. The dual-status alien exception (standard deduction zero) has no input here and is assumed screened by scope.nonresident. The increased standard deduction for a net qualified disaster loss is likewise not supported."
+  - id: sa.mfs_spouse_itemizes
+    printed: "(helper)"
+    label: "Filing status is married filing separately and your spouse itemizes deductions on their return (Form 1040, line 12b)"
+    type: Bool
+    expr:
+      op: test
+      all:
+        - {op: test, eq: [f1040.status, {const: "mfs"}]}
+        - {op: test, eq: [sa.spouse_itemizes, {const: true}]}
+  - id: sa.h_zero
+    printed: "(helper)"
+    label: "Zero"
+    type: NonNegDollars
+    expr: {op: param, ref: ss.zero}
+  - id: sa.h_gift_total
+    printed: "(helper)"
+    label: "Total deductible value of gifts of property other than by cash or check"
+    type: NonNegDollars
+    expr: {op: sum_over, collection: gift, field: gift.allowed}
+  - id: sa.h_dep_earned_sum
+    printed: "(helper)"
+    label: "Form 1040 line 1z plus Schedule 1 lines 3, 8r and 8u"
+    type: Dollars
+    expr: {op: sum, of: [f1040.line1z, s1.line3, s1.line8r, s1.line8u]}
+  - id: sa.h_dep_earned
+    printed: "(helper)"
+    label: "Earned income for the standard deduction worksheet for dependents (minus Schedule 1, line 15)"
+    type: Dollars
+    expr: {op: subtract, from: sa.h_dep_earned_sum, take: s1.line15}
+  - id: sa.h_dep_add
+    printed: "(helper)"
+    label: "$450"
+    type: NonNegDollars
+    expr: {op: param, ref: sa.dep_add}
+  - id: sa.h_dep_min
+    printed: "(helper)"
+    label: "$1,350"
+    type: NonNegDollars
+    expr: {op: param, ref: sa.dep_min}
+  - id: sa.h_dep_plus
+    printed: "(helper)"
+    label: "Earned income plus $450"
+    type: Dollars
+    expr: {op: sum, of: [sa.h_dep_earned, sa.h_dep_add]}
+  - id: sa.h_dep_plus_floor
+    printed: "(helper)"
+    label: "Earned income plus $450 (not below zero)"
+    type: NonNegDollars
+    expr: {op: subtract_floor0, from: sa.h_dep_plus, take: {const: 0}}
+  - id: sa.h_box_extra
+    printed: "(helper)"
+    label: "Amount per box checked: $1,600 ($2,000 if single or head of household)"
+    type: NonNegDollars
+    expr: {op: param, ref: sa.standard_extra}
+  - id: sa.h_tp_age
+    printed: "(helper)"
+    label: "Box checked: You were born before January 2, 1961"
+    type: Count
+    expr:
+      op: sum_over
+      collection: person
+      field: person.one
+      where:
+        op: test
+        all:
+          - {op: test, eq: [person.role, {const: "taxpayer"}]}
+          - {op: test, eq: [person.age65_box, {const: true}]}
+  - id: sa.h_tp_blind
+    printed: "(helper)"
+    label: "Box checked: You are blind"
+    type: Count
+    expr:
+      op: sum_over
+      collection: person
+      field: person.one
+      where:
+        op: test
+        all:
+          - {op: test, eq: [person.role, {const: "taxpayer"}]}
+          - {op: test, eq: [person.blind, {const: true}]}
+  - id: sa.h_sp_age
+    printed: "(helper)"
+    label: "Box checked: Spouse was born before January 2, 1961"
+    type: Count
+    expr:
+      op: sum_over
+      collection: person
+      field: person.one
+      where:
+        op: test
+        all:
+          - {op: test, eq: [person.role, {const: "spouse"}]}
+          - {op: test, eq: [person.age65_box, {const: true}]}
+  - id: sa.h_sp_blind
+    printed: "(helper)"
+    label: "Box checked: Spouse is blind"
+    type: Count
+    expr:
+      op: sum_over
+      collection: person
+      field: person.one
+      where:
+        op: test
+        all:
+          - {op: test, eq: [person.role, {const: "spouse"}]}
+          - {op: test, eq: [person.blind, {const: true}]}
+  - id: sa.h_amt_tp_age
+    printed: "(helper)"
+    label: "Additional amount for your age box"
+    type: NonNegDollars
+    expr: {op: multiply_count, amount: sa.h_box_extra, count: sa.h_tp_age}
+  - id: sa.h_amt_tp_blind
+    printed: "(helper)"
+    label: "Additional amount for your blindness box"
+    type: NonNegDollars
+    expr: {op: multiply_count, amount: sa.h_box_extra, count: sa.h_tp_blind}
+  - id: sa.h_amt_sp_age
+    printed: "(helper)"
+    label: "Additional amount for your spouse's age box"
+    type: NonNegDollars
+    expr: {op: multiply_count, amount: sa.h_box_extra, count: sa.h_sp_age}
+  - id: sa.h_amt_sp_blind
+    printed: "(helper)"
+    label: "Additional amount for your spouse's blindness box"
+    type: NonNegDollars
+    expr: {op: multiply_count, amount: sa.h_box_extra, count: sa.h_sp_blind}
+  - id: sa.h_amt_tp
+    printed: "(helper)"
+    label: "Additional amount for your boxes"
+    type: NonNegDollars
+    expr: {op: sum, of: [sa.h_amt_tp_age, sa.h_amt_tp_blind]}
+  - id: sa.h_amt_sp
+    printed: "(helper)"
+    label: "Additional amount for your spouse's boxes"
+    type: NonNegDollars
+    expr: {op: sum, of: [sa.h_amt_sp_age, sa.h_amt_sp_blind]}
+  - id: sa.h_amt_sp_joint
+    printed: "(helper)"
+    label: "Additional amount for spouse's boxes (joint return only)"
+    type: NonNegDollars
+    expr:
+      op: choose
+      alternatives:
+        - guard: {op: test, eq: [f1040.status, {const: "mfj"}]}
+          then: sa.h_amt_sp
+        - guard: {op: test, ne: [f1040.status, {const: "mfj"}]}
+          then: sa.h_zero
+    note: "Spouse boxes count here only on a joint return. Head of household checks no spouse box, and the qualifying surviving spouse chart allows at most 2 boxes. A married-filing-separately spouse box (spouse with no income, not filing and not a dependent) has no supplied count, so it is refused through sa.spouse_extra on sa.h_extra_total."
+  - id: sa.h_extra_total
+    printed: "(helper)"
+    label: "Number of boxes checked multiplied by $1,600 ($2,000 if single or head of household)"
+    type: NonNegDollars
+    expr: {op: sum, of: [sa.h_amt_tp, sa.h_amt_sp_joint]}
+    refuses: [sa.spouse_extra]
+  - id: sa.h_dep_show4b
+    printed: "(helper)"
+    label: "Dependent worksheet continues past line 4a (born before January 2, 1961, or blind)"
+    type: Bool
+    expr:
+      op: test
+      all:
+        - {op: test, eq: [sa.dependent, {const: true}]}
+        - {op: test, gt: [sa.h_extra_total, {const: 0}]}
+  - id: sa.h_std_base
+    printed: "(helper)"
+    label: "Standard deduction for your filing status"
+    type: NonNegDollars
+    expr: {op: param, ref: sa.standard_base}
+  - id: sa.h_std_regular
+    printed: "(helper)"
+    label: "Standard deduction (amounts to the left of line 12e, or the chart for people born before January 2, 1961, or blind)"
+    type: NonNegDollars
+    expr: {op: sum, of: [sa.h_std_base, sa.h_extra_total]}
+    note: "The chart amounts equal the base amount plus $2,000 per box for single or head of household, and $1,600 per box otherwise. Example: single with 1 box is $17,750; joint with 1 box is $33,100."
+  - id: sa.h_std
+    printed: "(helper)"
+    label: "Standard deduction"
+    type: NonNegDollars
+    expr:
+      op: choose
+      alternatives:
+        - guard: {op: test, eq: [sa.mfs_spouse_itemizes, {const: true}]}
+          then: sa.h_zero
+        - guard:
+            op: test
+            all:
+              - {op: test, eq: [sa.mfs_spouse_itemizes, {const: false}]}
+              - {op: test, eq: [sa.dependent, {const: true}]}
+          then: sa.dep_line4c
+        - guard:
+            op: test
+            all:
+              - {op: test, eq: [sa.mfs_spouse_itemizes, {const: false}]}
+              - {op: test, eq: [sa.dependent, {const: false}]}
+          then: sa.h_std_regular
+```

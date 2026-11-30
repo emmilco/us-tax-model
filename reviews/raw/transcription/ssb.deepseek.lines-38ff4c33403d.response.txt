@@ -1,0 +1,160 @@
+lines:
+  - id: ssb.line8
+    printed: "8"
+    label: "If you are: • Married filing jointly, enter $32,000 • Single, head of household, qualifying surviving spouse, or married filing separately and you lived apart from your spouse for all of 2025, enter $25,000 • Married filing separately and you lived with your spouse at any time in 2025, skip lines 8 through 15; multiply line 7 by 85% (0.85) and enter the result on line 16. Then, go to line 17"
+    type: NonNegDollars
+    expr:
+      op: choose
+      alternatives:
+        - guard: {op: test, eq: [f1040.status, {const: "mfj"}]}
+          then: ssb.h_base_joint
+        - guard: {op: test, ne: [f1040.status, {const: "mfj"}]}
+          then: ssb.h_base_single
+    shown_when: ssb.h_use_8_15
+    note: "For married filing separately who lived with their spouse at any time in 2025, the worksheet skips lines 8 through 15; this line is not shown and its value is not used by line 16 in that case. The expression still assigns the single/lived-apart amount for computation only."
+  - id: ssb.line9
+    printed: "9"
+    label: "Is the amount on line 8 less than the amount on line 7? No. STOP None of your social security benefits are taxable. Enter -0- on Form 1040 or 1040-SR, line 6b. If you are married filing separately and you lived apart from your spouse for all of 2025, be sure you checked the box on line 6d. Yes. Subtract line 8 from line 7"
+    type: NonNegDollars
+    expr:
+      op: subtract_floor0
+      from: ssb.line7
+      take: ssb.line8
+    shown_when: ssb.h_use_8_15
+    note: "When line 8 is not less than line 7, the worksheet stops and taxable benefits are zero; subtract_floor0 yields zero, which propagates to line 18."
+  - id: ssb.line10
+    printed: "10"
+    label: "Enter $12,000 if married filing jointly; $9,000 if single, head of household, qualifying surviving spouse, or married filing separately and you lived apart from your spouse for all of 2025"
+    type: NonNegDollars
+    expr:
+      op: choose
+      alternatives:
+        - guard: {op: test, eq: [f1040.status, {const: "mfj"}]}
+          then: ssb.h_adjust_joint
+        - guard: {op: test, ne: [f1040.status, {const: "mfj"}]}
+          then: ssb.h_adjust_single
+    shown_when: ssb.h_use_8_15
+  - id: ssb.line11
+    printed: "11"
+    label: "Subtract line 10 from line 9. If zero or less, enter -0-"
+    type: NonNegDollars
+    expr:
+      op: subtract_floor0
+      from: ssb.line9
+      take: ssb.line10
+    shown_when: ssb.h_use_8_15
+  - id: ssb.line12
+    printed: "12"
+    label: "Enter the smaller of line 9 or line 10"
+    type: NonNegDollars
+    expr:
+      op: smaller_of
+      of: [ssb.line9, ssb.line10]
+    shown_when: ssb.h_use_8_15
+  - id: ssb.line13
+    printed: "13"
+    label: "Enter one-half of line 12"
+    type: NonNegDollars
+    expr:
+      op: multiply_rate
+      amount: ssb.line12
+      rate: {param: ssb.half}
+    shown_when: ssb.h_use_8_15
+  - id: ssb.line14
+    printed: "14"
+    label: "Enter the smaller of line 2 or line 13"
+    type: NonNegDollars
+    expr:
+      op: smaller_of
+      of: [ssb.line2, ssb.line13]
+    shown_when: ssb.h_use_8_15
+  - id: ssb.line15
+    printed: "15"
+    label: "Multiply line 11 by 85% (0.85). If line 11 is zero, enter -0-"
+    type: NonNegDollars
+    expr:
+      op: multiply_rate
+      amount: ssb.line11
+      rate: {param: ssb.rate85}
+    shown_when: ssb.h_use_8_15
+  - id: ssb.line16
+    printed: "16"
+    label: "Add lines 14 and 15"
+    type: NonNegDollars
+    expr:
+      op: choose
+      alternatives:
+        - guard: {op: test, eq: [ssb.h_mfs_live, {const: true}]}
+          then: ssb.h_line7_85
+        - guard: {op: test, eq: [ssb.h_mfs_live, {const: false}]}
+          then: ssb.h_sum_14_15
+  - id: ssb.line17
+    printed: "17"
+    label: "Multiply line 1 by 85% (0.85)"
+    type: NonNegDollars
+    expr:
+      op: multiply_rate
+      amount: ssb.line1
+      rate: {param: ssb.rate85}
+  - id: ssb.line18
+    printed: "18"
+    label: "Taxable social security benefits. Enter the smaller of line 16 or line 17. Also enter this amount on Form 1040 or 1040-SR, line 6b"
+    type: NonNegDollars
+    expr:
+      op: smaller_of
+      of: [ssb.line16, ssb.line17]
+    refuses: [ssb.pub915, ssb.lump_sum]
+    note: "The worksheet is not used when the line 6a/6b exception applies (ssb.pub915); if the taxpayer elects the lump-sum method (ssb.lump_sum), the taxable amount may be reduced by Pub. 915 and is outside this worksheet's arithmetic."
+  - id: ssb.h_base_joint
+    printed: "(helper)"
+    label: "Base amount for married filing jointly"
+    type: NonNegDollars
+    expr: {op: param, ref: ssb.base_joint}
+  - id: ssb.h_base_single
+    printed: "(helper)"
+    label: "Base amount for single, head of household, qualifying surviving spouse, or married filing separately lived apart"
+    type: NonNegDollars
+    expr: {op: param, ref: ssb.base_single}
+  - id: ssb.h_adjust_joint
+    printed: "(helper)"
+    label: "Adjustment amount for married filing jointly"
+    type: NonNegDollars
+    expr: {op: param, ref: ssb.adjust_joint}
+  - id: ssb.h_adjust_single
+    printed: "(helper)"
+    label: "Adjustment amount for single, head of household, qualifying surviving spouse, or married filing separately lived apart"
+    type: NonNegDollars
+    expr: {op: param, ref: ssb.adjust_single}
+  - id: ssb.h_mfs_live
+    printed: "(helper)"
+    label: "Married filing separately and lived with spouse at any time in 2025"
+    type: Bool
+    expr:
+      op: test
+      all:
+        - {op: test, eq: [f1040.status, {const: "mfs"}]}
+        - {op: test, not: {op: test, eq: [ssb.lived_apart, {const: true}]}}
+  - id: ssb.h_use_8_15
+    printed: "(helper)"
+    label: "Lines 8 through 15 are used (not married filing separately who lived with spouse)"
+    type: Bool
+    expr:
+      op: test
+      not:
+        op: test
+        eq: [ssb.h_mfs_live, {const: true}]
+  - id: ssb.h_line7_85
+    printed: "(helper)"
+    label: "Line 7 multiplied by 85% for married filing separately who lived with spouse"
+    type: NonNegDollars
+    expr:
+      op: multiply_rate
+      amount: ssb.line7
+      rate: {param: ssb.rate85}
+  - id: ssb.h_sum_14_15
+    printed: "(helper)"
+    label: "Sum of lines 14 and 15"
+    type: NonNegDollars
+    expr:
+      op: sum
+      of: [ssb.line14, ssb.line15]

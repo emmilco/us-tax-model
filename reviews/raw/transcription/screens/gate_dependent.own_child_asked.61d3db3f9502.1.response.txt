@@ -1,0 +1,8 @@
+```yaml
+verdict: "COVERS"
+findings:
+  - kind: "WIDE"
+    situation: "A filer filing as qualifying surviving spouse lists several children, and test 2 is already met by one of them, yet the own-child question is asked for each listed child."
+    irs_text: "i1040gi p. 15: \"2. You have a child or stepchild (not a foster child) whom you can claim as a dependent or could claim as a dependent\""
+    why: "Test 2 needs only one qualifying child, so the gated line for the other children does not change the filing status. This costs a few extra questions and drops no amount."
+```

@@ -1,0 +1,16 @@
+```yaml
+verdict: "NARROW"
+findings:
+  - kind: "NARROW"
+    situation: "A filer paid foreign income tax that is not creditable, for example because the shares were held too briefly, a related payment is required or the tax is boycott-related, so creditable foreign taxes after reductions are $0, the gate is false, and the Schedule A deduction question is never asked."
+    irs_text: "i1116 p. 2: \"even if you take the credit for eligible foreign taxes for the year, you can take a deduction for the following. ... Taxes on income or gain that aren't creditable because you don't meet the holding period requirement\"; i1040sca p. 7, Line 6: \"Include on this line income taxes you paid to a foreign country\""
+    why: "Schedule A line 6 can take any foreign income tax paid, including tax that is not creditable. A gate that is true only when creditable tax after reductions is positive drops the deduction choice whenever all of the foreign tax fails the credit rules."
+  - kind: "NARROW"
+    situation: "A filer's only foreign tax was paid through a partnership or S corporation (Schedule K-3) or passed through from an estate or trust (Schedule K-1), and the filer owned no shares in the usual sense, received no 1099-DIV and no taxable interest, so they may truthfully answer that they never paid income tax to another country, and the helper's foreign-tax amount is zero."
+    irs_text: "i1116 p. 1: \"Qualified payee statements include Form 1099-DIV, Form 1099-INT, Schedule K-1 (Form 1041), Schedule K-3 (Form 1065), Schedule K-3 (Form 1120-S), or similar substitute statements.\"; p. 2: \"You paid or accrued certain foreign taxes to a foreign country or U.S. territory.\""
+    why: "Foreign tax that a pass-through entity paid is treated as paid by the owner, but the helper's screening wording ('owned shares', 'Form 1099-DIV', 'paid taxable interest', 'ever paid income tax to another country') does not clearly reach K-1 or K-3 foreign taxes. All of the gated lines can then go unasked."
+  - kind: "WIDE"
+    situation: "The gate is true for a filer whose positive creditable foreign tax comes from wages or business income taxed abroad, a case where the election is unavailable no matter how the passive or statements questions are answered."
+    irs_text: "i1116 p. 1: \"This election is available only if you meet all of the following conditions.\""
+    why: "This only adds questions whose answers will be no. That costs the filer a little time but drops no amount."
+```

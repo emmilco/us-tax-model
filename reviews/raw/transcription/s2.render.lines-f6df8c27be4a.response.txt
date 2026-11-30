@@ -1,0 +1,12 @@
+```yaml
+lines:
+  - key: "1z"
+    status: MATCH
+    reason: "The IRS line says 'Add lines 1a through 1y'. Lines 1b–1f and 1y are additions the program does not compute. The s2.other gate refuses whenever any other Schedule 2 amount applies: credit repayments and recaptures, and 'any other additional tax for Schedule 2 that has not been asked about … or any other tax to be written in on line 1y'. Within the supported cases, line 1z therefore equals line 1a."
+  - key: "2"
+    status: MATCH
+    reason: "Line 2 is the AMT from Form 6251 line 11, which is 'line 9 less line 10, if zero or less, enter -0-'. The program refuses (s2.amt) when Who Must File statement 1 or 4 could hold, using the largest possible line 7 and the smallest possible line 10, and also for ISO and unseen AMT items. Otherwise line 9 ≤ line 7 ≤ line 10, so line 11 is zero, and entering $0 is correct. The other line 10 terms (Form 4972, Form 8978, Schedule J) are refused elsewhere."
+  - key: "21"
+    status: MATCH
+    reason: "The IRS line says 'Add lines 4, 7 through 16, 18, and 19'. Line 10 is reserved. Lines 9, 13, 14, 15, 16 and 19 are covered by the s2.other refusal: household employment taxes, W-2 box 12 codes A/B/M/N, low-income housing and energy credit recapture, and any other tax not asked about. Within the supported cases those lines are zero, so the sum of lines 4, 7, 8, 11, 12 and 18 equals line 21."
+```

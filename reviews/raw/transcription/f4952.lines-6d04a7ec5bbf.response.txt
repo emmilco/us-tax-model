@@ -1,0 +1,68 @@
+```yaml
+lines:
+  - id: f4952.h_zero
+    printed: "(helper)"
+    label: "Zero (no carryover from 2024)"
+    type: NonNegDollars
+    expr: {op: param, ref: ss.zero}
+  - id: f4952.line2
+    printed: "2"
+    label: "Disallowed investment interest expense from 2024 Form 4952, line 7"
+    type: NonNegDollars
+    expr:
+      op: choose
+      alternatives:
+        - guard: {op: test, eq: [f4952.carryover, {const: true}]}
+          then: f4952.prior_7
+        - guard: {op: test, eq: [f4952.carryover, {const: false}]}
+          then: f4952.h_zero
+    refuses: [f4952.unsupported]
+  - id: f4952.line4h
+    printed: "4h"
+    label: "Investment income. Add lines 4c, 4f, and 4g"
+    type: Dollars
+    expr: {op: sum, of: [f4952.line4c, f4952.line4f, f4952.line4g]}
+  - id: f4952.line8
+    printed: "8"
+    label: "Investment interest expense deduction. Enter the smaller of line 3 or line 6. See instructions"
+    type: NonNegDollars
+    expr: {op: smaller_of, of: [f4952.line3, f4952.line6]}
+    refuses: [f4952.unsupported]
+    note: "The line 8 instructions send any part attributable to royalties, a trade or business, or an activity for which you aren't at risk (Form 6198) somewhere other than Schedule A, line 9. The tool does not compute those cases, so they are refused through f4952.unsupported. In the supported case the whole amount is the Schedule A, line 9 amount."
+  - id: f4952.h_income_exceeds
+    printed: "(helper)"
+    label: "Investment income from interest and ordinary dividends minus any qualified dividends is more than your investment interest expense"
+    type: Bool
+    expr: {op: test, gt: [f4952.line4c, f4952.line1_if_interest]}
+    note: "The exception compares 'investment income from interest and ordinary dividends minus any qualified dividends' with the investment interest expense. Line 4a can also hold annuities and royalties. Within the supported scope, f4952.unsupported excludes any other investment income, so line 4c (line 4a minus line 4b) is used as that amount. The expense compared is line 1, read as the year's interest paid or accrued. The carryover is tested separately by the third condition."
+  - id: f4952.h_no_other_expenses
+    printed: "(helper)"
+    label: "You don't have any other deductible investment expenses"
+    type: Bool
+    expr: {op: test, eq: [f4952.line5, {const: 0}]}
+  - id: f4952.h_no_carryover
+    printed: "(helper)"
+    label: "You don't have any carryover of disallowed investment interest expense from 2024"
+    type: Bool
+    expr: {op: test, eq: [f4952.carryover, {const: false}]}
+  - id: f4952.h_exception
+    printed: "(helper)"
+    label: "Exception: you don't have to file Form 4952 if all of the following apply"
+    type: Bool
+    expr:
+      op: test
+      all:
+        - {op: test, eq: [f4952.h_income_exceeds, {const: true}]}
+        - {op: test, eq: [f4952.h_no_other_expenses, {const: true}]}
+        - {op: test, eq: [f4952.h_no_carryover, {const: true}]}
+  - id: f4952.required
+    printed: "(helper)"
+    label: "You must file Form 4952 to claim a deduction for your investment interest expense, unless the exception applies"
+    type: Bool
+    expr:
+      op: test
+      all:
+        - {op: test, eq: [f4952.has_interest, {const: true}]}
+        - {op: test, not: {op: test, eq: [f4952.h_exception, {const: true}]}}
+    note: "The text says the form must be filed 'to claim a deduction for your investment interest expense', unless all three exception conditions hold. It does not say whether a filer who does not itemize must still file. Reading chosen: the form is required when f4952.has_interest is true (interest paid or accrued, or a carryover) and the exception does not apply. Whether the deduction is actually claimed on Schedule A is left to the forms that read this result."
+```

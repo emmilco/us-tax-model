@@ -12,7 +12,7 @@
      "model": "claude-opus-5-5",
      "cost": 0.023031999999999997,
      "date": "2026-11-10",
-     "response": ".transcription/questions/dcprov.household.9670788b2841.1.response.txt"
+     "response": "reviews/raw/transcription/questions/dcprov.household.9670788b2841.1.response.txt"
     }
    ],
    "type": "Bool",
@@ -57,7 +57,7 @@
      "model": "claude-opus-5-5",
      "cost": 0.031087999999999998,
      "date": "2026-11-10",
-     "response": ".transcription/questions/dcprov.paid.1cdc1468de7f.1.response.txt"
+     "response": "reviews/raw/transcription/questions/dcprov.paid.1cdc1468de7f.1.response.txt"
     }
    ],
    "type": "NonNegDollars",
@@ -94,7 +94,7 @@
      "model": "claude-opus-5-5",
      "cost": 0.02164,
      "date": "2026-11-10",
-     "response": ".transcription/questions/dcprov.related.dc28911c7b32.1.response.txt"
+     "response": "reviews/raw/transcription/questions/dcprov.related.dc28911c7b32.1.response.txt"
     }
    ],
    "type": "Bool",
@@ -131,7 +131,7 @@
      "model": "claude-opus-5-5",
      "cost": 0.027536,
      "date": "2026-11-10",
-     "response": ".transcription/questions/dcprov.tin_kind.4abab27e59ec.1.response.txt"
+     "response": "reviews/raw/transcription/questions/dcprov.tin_kind.4abab27e59ec.1.response.txt"
     }
    ],
    "type": "Enum(dc_tin_kind)",

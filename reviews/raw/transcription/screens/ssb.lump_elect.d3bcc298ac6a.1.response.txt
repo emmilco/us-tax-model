@@ -1,0 +1,10 @@
+verdict: "NARROW"
+findings:
+  - kind: "NARROW"
+    situation: "On a joint return, only the spouse received the earlier-year lump-sum payment and wants to make the lump-sum election, but the question asks only whether 'you' want to use it, so the filer can truthfully answer NO and the tool computes line 2 without the spouse's election."
+    irs_text: "i1040gi p. 31, Line 6c: 'Check the box on line 6c if you elect to use the lump-sum election method for your benefits. If any of your benefits are taxable for 2025 and they include a lump-sum benefit payment that was for an earlier year...'"
+    why: "The gate expressly covers a spouse's prior-year payment, but the screening question's 'you' does not say 'you or your spouse'; a NO answer lets the tool compute a joint line 2 that ignores the spouse's election."
+  - kind: "WIDE"
+    situation: "A filer has an earlier-year lump-sum payment in 2025 benefits but none of the 2025 benefits are taxable, yet answers YES because the question does not condition the election on benefits being taxable; the tool refuses although the standard worksheet would correctly produce no taxable benefits."
+    irs_text: "i1040gi p. 32, worksheet TIP: 'If any of your benefits are taxable for 2025 and they include a lump-sum benefit payment that was for an earlier year, you may be able to reduce the taxable amount.'"
+    why: "The IRS text makes the election relevant only when some benefits are taxable; the question omits that condition, so it can force a refusal in a case the tool computes correctly."

@@ -1,0 +1,12 @@
+```yaml
+verdict: "UNCLEAR"
+findings:
+  - kind: "UNCLEAR"
+    situation: "A filer who owns a small business buys a group health plan through that business and could have enrolled in it while on Marketplace insurance."
+    irs_text: "i8962 p. 5: 'MEC includes: ... Most types of employer-sponsored coverage; and • Other health coverage the Department of Health and Human Services designates as MEC.'"
+    why: "The gate's help says 'Insurance you bought on your own outside the Marketplace does not count,' so a business owner could read a plan their own company bought as insurance they bought themselves and answer no. The gated question f8962.mec_other names exactly this case ('a plan from a business they own'), and the gate's examples ('a job's plan') do not clearly reach it."
+  - kind: "WIDE"
+    situation: "Someone on the return was offered COBRA or retiree coverage and did not enroll, or could only get an employer plan after a waiting period. That person may answer yes because they 'could have had' that coverage."
+    irs_text: "i8962 p. 6: 'you are not considered eligible for that post-employment coverage unless you actually enroll in the coverage.' and 'you are not treated as eligible for that coverage during the waiting period.'"
+    why: "The gate holds in these cases, but none of the gated lines carries an amount for them. The help on the job-offer question excludes them, so the only cost is a few extra questions."
+```

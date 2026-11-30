@@ -1,0 +1,6 @@
+verdict: "NARROW"
+findings:
+  - kind: "NARROW"
+    situation: "The Code V statement shows a section 199A(g) deduction from a specified cooperative or patron reduction but no section 199A dividends or qualified PTP income, so the filer answers NO even though Form 8995-A is required."
+    irs_text: "i1120ssk (2025) p. 18: 'Patrons of specified agricultural and horticultural cooperatives. If the S corporation was a patron of an agricultural or horticultural cooperative (specified cooperative), you must use Form 8995-A to figure your QBI deduction.' Also p. 18: 'Section 199A(g) deduction from specified cooperatives. The amount reported reflects your pro rata share of the S corporation’s net section 199A(g) deduction.'"
+    why: "The question asks only about section 199A dividends and qualified PTP income; it does not ask about the section 199A(g)/patron items that the Code V instructions say require Form 8995-A, so the tool would ignore them when the answer is NO."

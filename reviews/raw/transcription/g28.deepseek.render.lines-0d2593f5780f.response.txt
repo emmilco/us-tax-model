@@ -1,0 +1,7 @@
+lines:
+  - key: "4"
+    status: MISMATCH
+    reason: "IRS line 4 says to enter the total of collectibles gain reported on Form 1099-DIV box 2d, Form 2439 box 1d, and Schedule K-1; the restatement takes only the Form 1099-DIV box 2d amount and omits the other two sources."
+  - key: "7"
+    status: MATCH
+    reason: "IRS line 7 says 'Combine lines 1 through 6. If zero or less, enter -0-'; the restatement adds lines 1 through 6 and subtracts the zero helper, which is equivalent, and the omitted line 18 instruction does not change the line 7 value."

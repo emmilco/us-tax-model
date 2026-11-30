@@ -1,0 +1,9 @@
+```yaml
+verdict: "NARROW"
+findings:
+  - kind: "NARROW"
+    situation: "A spouse took a distribution from an ABLE account in 2023 or 2024, a year the couple filed jointly, and the filer leaves it out because ABLE accounts are not in the question's list of sources."
+    source_text: "f8880 p. 2, Line 4: \"from any of the following types of plans. • Traditional or Roth IRAs, or ABLE accounts.\""
+    why: "Line 4 counts ABLE account distributions, but the question lists only IRAs, employer plans, the TSP and other qualified plans. A truthful answer would leave out ABLE distributions that lines 4(a) and 4(b) need to subtract."
+    bound: ""
+```

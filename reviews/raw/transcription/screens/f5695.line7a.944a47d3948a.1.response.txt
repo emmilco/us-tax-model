@@ -1,0 +1,10 @@
+verdict: "WIDE"
+findings:
+  - kind: "WIDE"
+    situation: "The filer has a fuel cell at their main home that does not meet the qualified fuel cell property requirements, such as nameplate capacity under 0.5 kW or electricity-only generation efficiency of 30% or less."
+    irs_text: "Qualified fuel cell property ... must have a nameplate capacity of at least one-half kilowatt ... and an electricity-only generation efficiency greater than 30% (i5695 (2025), p. 2)."
+    why: "The screen asks only about 'a fuel cell,' not 'qualified fuel cell property'; a truthful YES stops the tool even though line 11 should be zero and the tool's NO computation would be correct."
+  - kind: "WIDE"
+    situation: "The filer has a fuel cell at a main home located outside the United States."
+    irs_text: "Qualified fuel cell property costs are costs for qualified fuel cell property installed on or in connection with your main home located in the United States (i5695 (2025), p. 2)."
+    why: "The question omits the U.S.-location condition, so a filer with a foreign main home answers YES although line 11 should be zero."

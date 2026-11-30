@@ -1,0 +1,324 @@
+```yaml
+lines:
+  - id: f1116col.h_zero
+    printed: "(helper)"
+    label: "Zero"
+    type: NonNegDollars
+    expr: {op: copy, from: f1116.zero}
+
+  - id: f1116col.h_has_div
+    printed: "(helper)"
+    label: "This column's foreign income includes dividends"
+    type: Bool
+    expr:
+      op: test
+      any:
+        - {op: test, eq: [f1116col.kind, {const: "dividends"}]}
+        - {op: test, eq: [f1116col.kind, {const: "both"}]}
+
+  - id: f1116col.h_has_int
+    printed: "(helper)"
+    label: "This column's foreign income includes interest"
+    type: Bool
+    expr:
+      op: test
+      any:
+        - {op: test, eq: [f1116col.kind, {const: "interest"}]}
+        - {op: test, eq: [f1116col.kind, {const: "both"}]}
+
+  - id: f1116col.div_income_if_div
+    printed: "(helper)"
+    label: "Foreign source dividends of this column (zero if the column has no dividends)"
+    type: NonNegDollars
+    expr:
+      op: choose
+      alternatives:
+        - guard: {op: test, eq: [f1116col.h_has_div, {const: true}]}
+          then: f1116col.div_income
+        - guard: {op: test, eq: [f1116col.h_has_div, {const: false}]}
+          then: f1116col.h_zero
+
+  - id: f1116col.int_income_if_int
+    printed: "(helper)"
+    label: "Foreign source interest of this column (zero if the column has no interest)"
+    type: NonNegDollars
+    expr:
+      op: choose
+      alternatives:
+        - guard: {op: test, eq: [f1116col.h_has_int, {const: true}]}
+          then: f1116col.int_income
+        - guard: {op: test, eq: [f1116col.h_has_int, {const: false}]}
+          then: f1116col.h_zero
+
+  - id: f1116col.line1a
+    printed: "1a"
+    label: "Gross income from sources within country shown above and of the type checked above"
+    type: NonNegDollars
+    expr: {op: sum, of: [f1116col.div_income_if_div, f1116col.int_income_if_int]}
+    note: "The instructions require adjusting foreign source qualified dividends (x 0.4054 at 15%, x 0.5405 at 20%, excluded at 0%) unless the adjustment exception is elected or no adjustment is required. The closed interface gives no split of qualified dividends or of their rate. Chose the unadjusted amount, which is correct when no adjustment is required or the adjustment exception is elected. The adjustment case must be screened at form level, for example by the f1116.must_adjust gate; it is not encoded here."
+
+  - id: f1116col.line3d
+    printed: "3d"
+    label: "Gross foreign source income"
+    type: NonNegDollars
+    expr: {op: copy, from: f1116col.line1a}
+    note: "Line 3d is the gross foreign source income of this category and column, without regard to dividend adjustments. With only unadjusted dividends and interest in scope, it equals line 1a."
+
+  - id: f1116col.line3g
+    printed: "3g"
+    label: "Multiply line 3c by line 3f"
+    type: NonNegDollars
+    expr: {op: prorate, amount: f1116.line3c, part: f1116col.line3d, whole: f1116.line3e, places: 4}
+    note: "Line 3f is folded into this line: line 3d divided by line 3e, 'round off the result to at least four decimal places', and not more than 1. The number of places is open; chose exactly four, as in the instructions' example."
+
+  - id: f1116col.h_hmi_figured
+    printed: "(helper)"
+    label: "Worksheet for Home Mortgage Interest, line 5: multiply line 4 by line 3"
+    type: NonNegDollars
+    expr: {op: prorate, amount: sa.line8e, part: f1116col.line3d, whole: f1116.line3e, places: 4}
+    note: "Worksheet line 1 is this column's gross foreign source income; line 2 is gross income from all sources (taken as line 3e); line 3 is their ratio, 'rounded to at least four places'; line 4 is Schedule A line 8e. Chose four places."
+
+  - id: f1116col.h_hmi_applies
+    printed: "(helper)"
+    label: "Itemizing, and gross foreign source income exceeds $5,000"
+    type: Bool
+    expr:
+      op: test
+      all:
+        - {op: test, eq: [sa.itemizes, {const: true}]}
+        - {op: test, gt: [f1116.line3d_total, {param: f1116.interest_threshold}]}
+
+  - id: f1116col.line4a
+    printed: "4a"
+    label: "Home mortgage interest (use the Worksheet for Home Mortgage Interest in the instructions)"
+    type: NonNegDollars
+    expr:
+      op: choose
+      alternatives:
+        - guard: {op: test, eq: [f1116col.h_hmi_applies, {const: true}]}
+          then: f1116col.h_hmi_figured
+        - guard: {op: test, eq: [f1116col.h_hmi_applies, {const: false}]}
+          then: f1116col.h_zero
+    note: "If gross foreign source income does not exceed $5,000, the filer 'can' allocate all interest expense to U.S. source income. Chose to take that option, so line 4a is zero. Without itemized deductions there is no deductible home mortgage interest. The $5,000 test uses the total of line 3d over all columns."
+
+  - id: f1116col.line6
+    printed: "6"
+    label: "Add lines 2, 3g, 4a, 4b, and 5"
+    type: NonNegDollars
+    expr: {op: sum, of: [f1116col.line3g, f1116col.line4a]}
+    refuses: [f1116.foreign_gain]
+    note: "Line 2 (definitely related expenses) has no amount in the closed interface; taken as none. Line 4b (other interest expense, apportioned by the asset method) is outside this slice; that case is left to the form-level gate f1116.asset_method. Line 5 (foreign capital losses) is refused through f1116.foreign_gain."
+
+  - id: f1116col.line7
+    printed: "7"
+    label: "Subtract line 6 from line 1a. Enter the result here and on line 15, page 2"
+    type: Dollars
+    expr: {op: subtract, from: f1116col.line1a, take: f1116col.line6}
+
+  - id: f1116col.tax_div_if_div
+    printed: "(q)"
+    label: "Taxes withheld at source on: (q) Dividends (in U.S. dollars)"
+    type: NonNegDollars
+    expr:
+      op: choose
+      alternatives:
+        - guard: {op: test, eq: [f1116col.h_has_div, {const: true}]}
+          then: f1116col.tax_div
+        - guard: {op: test, eq: [f1116col.h_has_div, {const: false}]}
+          then: f1116col.h_zero
+
+  - id: f1116col.tax_int_if_int
+    printed: "(s)"
+    label: "Taxes withheld at source on: (s) Interest (in U.S. dollars)"
+    type: NonNegDollars
+    expr:
+      op: choose
+      alternatives:
+        - guard: {op: test, eq: [f1116col.h_has_int, {const: true}]}
+          then: f1116col.tax_int
+        - guard: {op: test, eq: [f1116col.h_has_int, {const: false}]}
+          then: f1116col.h_zero
+
+  - id: f1116col.line8u
+    printed: "(u)"
+    label: "Total foreign taxes paid or accrued (add cols. (q) through (t))"
+    type: NonNegDollars
+    expr: {op: sum, of: [f1116col.tax_div_if_div, f1116col.tax_int_if_int]}
+    note: "Columns (r) rents and royalties and (t) other foreign taxes are not in the closed interface; taken as none."
+
+  - id: f1116col.h_div_15
+    printed: "(helper)"
+    label: "Fifteen percent of the dividends"
+    type: NonNegDollars
+    expr: {op: multiply_rate, amount: f1116col.div_income_if_div, rate: {param: f1116.withholding_split}}
+    note: "The product is rounded half up to the cent before the comparison with the tax withheld. This can differ from the exact 15% test by up to half a cent."
+
+  - id: f1116col.h_div_hi
+    printed: "(helper)"
+    label: "Dividends subject to a withholding tax of fifteen percent or greater"
+    type: Bool
+    expr:
+      op: test
+      all:
+        - {op: test, gt: [f1116col.tax_div_if_div, {const: 0}]}
+        - {op: test, ge: [f1116col.tax_div_if_div, f1116col.h_div_15]}
+    note: "Regs. 1.904-4(c)(3) groups passive income by the withholding rate on each item. The interface gives only column totals, so the rate is taken as the column's dividend tax divided by its dividends."
+
+  - id: f1116col.h_div_lo
+    printed: "(helper)"
+    label: "Dividends subject to a withholding tax of less than fifteen percent (but greater than zero)"
+    type: Bool
+    expr:
+      op: test
+      all:
+        - {op: test, gt: [f1116col.tax_div_if_div, {const: 0}]}
+        - {op: test, lt: [f1116col.tax_div_if_div, f1116col.h_div_15]}
+
+  - id: f1116col.h_int_15
+    printed: "(helper)"
+    label: "Fifteen percent of the interest"
+    type: NonNegDollars
+    expr: {op: multiply_rate, amount: f1116col.int_income_if_int, rate: {param: f1116.withholding_split}}
+
+  - id: f1116col.h_int_hi
+    printed: "(helper)"
+    label: "Interest subject to a withholding tax of fifteen percent or greater"
+    type: Bool
+    expr:
+      op: test
+      all:
+        - {op: test, gt: [f1116col.tax_int_if_int, {const: 0}]}
+        - {op: test, ge: [f1116col.tax_int_if_int, f1116col.h_int_15]}
+
+  - id: f1116col.h_int_lo
+    printed: "(helper)"
+    label: "Interest subject to a withholding tax of less than fifteen percent (but greater than zero)"
+    type: Bool
+    expr:
+      op: test
+      all:
+        - {op: test, gt: [f1116col.tax_int_if_int, {const: 0}]}
+        - {op: test, lt: [f1116col.tax_int_if_int, f1116col.h_int_15]}
+
+  - id: f1116col.h_div_gross_hi
+    printed: "(helper)"
+    label: "Dividends in the fifteen-percent-or-greater group"
+    type: NonNegDollars
+    expr:
+      op: choose
+      alternatives:
+        - guard: {op: test, eq: [f1116col.h_div_hi, {const: true}]}
+          then: f1116col.div_income_if_div
+        - guard: {op: test, eq: [f1116col.h_div_hi, {const: false}]}
+          then: f1116col.h_zero
+
+  - id: f1116col.h_div_tax_hi
+    printed: "(helper)"
+    label: "Tax on dividends in the fifteen-percent-or-greater group"
+    type: NonNegDollars
+    expr:
+      op: choose
+      alternatives:
+        - guard: {op: test, eq: [f1116col.h_div_hi, {const: true}]}
+          then: f1116col.tax_div_if_div
+        - guard: {op: test, eq: [f1116col.h_div_hi, {const: false}]}
+          then: f1116col.h_zero
+
+  - id: f1116col.h_div_gross_lo
+    printed: "(helper)"
+    label: "Dividends in the less-than-fifteen-percent group"
+    type: NonNegDollars
+    expr:
+      op: choose
+      alternatives:
+        - guard: {op: test, eq: [f1116col.h_div_lo, {const: true}]}
+          then: f1116col.div_income_if_div
+        - guard: {op: test, eq: [f1116col.h_div_lo, {const: false}]}
+          then: f1116col.h_zero
+
+  - id: f1116col.h_div_tax_lo
+    printed: "(helper)"
+    label: "Tax on dividends in the less-than-fifteen-percent group"
+    type: NonNegDollars
+    expr:
+      op: choose
+      alternatives:
+        - guard: {op: test, eq: [f1116col.h_div_lo, {const: true}]}
+          then: f1116col.tax_div_if_div
+        - guard: {op: test, eq: [f1116col.h_div_lo, {const: false}]}
+          then: f1116col.h_zero
+
+  - id: f1116col.h_int_gross_hi
+    printed: "(helper)"
+    label: "Interest in the fifteen-percent-or-greater group"
+    type: NonNegDollars
+    expr:
+      op: choose
+      alternatives:
+        - guard: {op: test, eq: [f1116col.h_int_hi, {const: true}]}
+          then: f1116col.int_income_if_int
+        - guard: {op: test, eq: [f1116col.h_int_hi, {const: false}]}
+          then: f1116col.h_zero
+
+  - id: f1116col.h_int_tax_hi
+    printed: "(helper)"
+    label: "Tax on interest in the fifteen-percent-or-greater group"
+    type: NonNegDollars
+    expr:
+      op: choose
+      alternatives:
+        - guard: {op: test, eq: [f1116col.h_int_hi, {const: true}]}
+          then: f1116col.tax_int_if_int
+        - guard: {op: test, eq: [f1116col.h_int_hi, {const: false}]}
+          then: f1116col.h_zero
+
+  - id: f1116col.h_int_gross_lo
+    printed: "(helper)"
+    label: "Interest in the less-than-fifteen-percent group"
+    type: NonNegDollars
+    expr:
+      op: choose
+      alternatives:
+        - guard: {op: test, eq: [f1116col.h_int_lo, {const: true}]}
+          then: f1116col.int_income_if_int
+        - guard: {op: test, eq: [f1116col.h_int_lo, {const: false}]}
+          then: f1116col.h_zero
+
+  - id: f1116col.h_int_tax_lo
+    printed: "(helper)"
+    label: "Tax on interest in the less-than-fifteen-percent group"
+    type: NonNegDollars
+    expr:
+      op: choose
+      alternatives:
+        - guard: {op: test, eq: [f1116col.h_int_lo, {const: true}]}
+          then: f1116col.tax_int_if_int
+        - guard: {op: test, eq: [f1116col.h_int_lo, {const: false}]}
+          then: f1116col.h_zero
+
+  - id: f1116col.gross_hi
+    printed: "(helper)"
+    label: "Passive income of this column subject to a withholding tax of fifteen percent or greater (Regs. 1.904-4(c)(3)(i))"
+    type: NonNegDollars
+    expr: {op: sum, of: [f1116col.h_div_gross_hi, f1116col.h_int_gross_hi]}
+    note: "Read as this column's share of the 1.904-4(c)(3)(i) group. Expenses are not allocated here; that is left to the form-level high-tax test."
+
+  - id: f1116col.tax_hi
+    printed: "(helper)"
+    label: "Foreign tax withheld on the fifteen-percent-or-greater group of this column"
+    type: NonNegDollars
+    expr: {op: sum, of: [f1116col.h_div_tax_hi, f1116col.h_int_tax_hi]}
+
+  - id: f1116col.gross_lo
+    printed: "(helper)"
+    label: "Passive income of this column subject to a withholding tax of less than fifteen percent but greater than zero (Regs. 1.904-4(c)(3)(ii))"
+    type: NonNegDollars
+    expr: {op: sum, of: [f1116col.h_div_gross_lo, f1116col.h_int_gross_lo]}
+    note: "Income with no withholding tax (group (iii)) bears no foreign tax. It is left out of both groups, since it cannot be high-taxed."
+
+  - id: f1116col.tax_lo
+    printed: "(helper)"
+    label: "Foreign tax withheld on the less-than-fifteen-percent group of this column"
+    type: NonNegDollars
+    expr: {op: sum, of: [f1116col.h_div_tax_lo, f1116col.h_int_tax_lo]}
+```

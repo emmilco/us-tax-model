@@ -1,0 +1,6 @@
+```yaml
+lines:
+  - key: "1(b)"
+    status: MATCH
+    reason: "Column (b) is the 'Amount of qualified tips reported by this employer on Form W-2, or reported by you to this employer on Form(s) 4070'. The instructions allow W-2 box 7 for column 1(b) (method 1), or box 14 or a separate statement from the employer (method 3), and say 'Do not include tips received in occupations that are not included on this list in line 4a, 4b, or 4c', so entering the tips for a listed occupation and $0 otherwise is right. The cases where only part of the tips qualify (other occupations, service charges or non-cash amounts, unlawful work) are refused. The program does not offer the optional Form 4070 total (method 2), but it is optional ('can use'), so leaving it out does not make the amounts the program accepts wrong."
+```

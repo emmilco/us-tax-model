@@ -1,0 +1,20 @@
+```yaml
+verdict: "NARROW"
+findings:
+  - kind: "NARROW"
+    situation: "A filer (or spouse) has an ordinary loss on the sale, exchange or worthlessness of section 1244 small business stock or section 1242 SBIC stock, and sold no real estate or business property."
+    irs_text: "i1040sd p. 1, Use Form 4797 to report the following: \"4. Ordinary loss on the sale, exchange, or worthlessness of small business investment company (section 1244) stock. 5. Ordinary loss on the sale, exchange, or worthlessness of small business (section 1244) stock.\""
+    why: "Stock held as an investment is neither real estate nor business property, and worthlessness is not a sale or trade. Neither the question nor its help mentions such stock, so a truthful filer answers no and the Form 4797 line is never reached."
+  - kind: "NARROW"
+    situation: "A trader who made a mark-to-market election has ordinary gain or loss on securities or commodities held in the trading business, and sold no real estate or other business property."
+    irs_text: "i1040sd p. 1, Use Form 4797 to report the following: \"6. Ordinary gain or loss on securities or commodities held in connection with your trading business, if you previously made a mark-to-market election.\""
+    why: "A filer would not reasonably call securities sold in a trading account \"real estate or business property\" (equipment, a vehicle or a building). The help does not mention them, so the filer answers no and the Form 4797 line is skipped."
+  - kind: "WIDE"
+    situation: "A filer sells a personal vacation home or investment land outright for cash, with no installment payments and no exchange."
+    irs_text: "i1040sd p. 1, \"Use Form 8949 to report the sale or exchange of a capital asset (defined later) not reported on another form or schedule\""
+    why: "The gate holds because this is a real estate sale, but the sale goes on Form 8949. None of the gated lines (Form 4797, main home, Form 6252, Form 8824) gets an amount."
+  - kind: "WIDE"
+    situation: "A filer sold publicly traded stock and receives part of the proceeds in a later year."
+    irs_text: "i1040sd p. 6, \"If you sold property (other than publicly traded stocks or securities) at a gain and you will receive a payment in a tax year after the year of sale, you must generally report the sale on the installment method\""
+    why: "The gate's \"payment ... comes in a year after the year of the sale\" clause covers any property, but publicly traded securities cannot use the installment method, so no gated line gets an amount."
+```

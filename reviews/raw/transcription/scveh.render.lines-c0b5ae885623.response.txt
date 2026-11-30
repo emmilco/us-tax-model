@@ -1,0 +1,126 @@
+```yaml
+lines:
+  - key: "(screen) (scveh.smr_always)"
+    status: MATCH
+    reason: "Asks whether the standard mileage rate was used every year the vehicle was in business use. For a leased vehicle this matches the line 9 condition 'using the standard mileage rate for the entire lease period'; for an owned vehicle it implies first-year use."
+  - key: "(screen) (scveh.smr_first)"
+    status: MATCH
+    reason: "Matches the line 9 condition 'Owned the vehicle and used the standard mileage rate for the first year you placed the vehicle in service.'"
+  - key: "(screen) (scveh.fleet)"
+    status: MATCH
+    reason: "Matches 'You must use actual expenses if you used five or more vehicles simultaneously in your business.'"
+  - key: "(screen) (scveh.smr_ok)"
+    status: MATCH
+    reason: "The rate is available when the vehicle is not one of five or more used simultaneously, and it was either owned with the rate used in the first year or leased with the rate used for the entire lease. The every-year answer covers the lease case."
+  - key: "9 (scveh.line9)"
+    status: MATCH
+    reason: "Standard: business miles × 0.70 plus parking fees and tolls, as the line 9 instructions direct. Actual: 'the business portion of expenses for gasoline, oil, repairs, insurance, license plates, etc.' plus business parking and tolls, with depreciation and lease payments left to lines 13 and 20a."
+  - key: "20a"
+    status: MISMATCH
+    reason: "The restatement enters the business portion of the lease payments with no reduction. The instructions say 'But if you leased a vehicle for a term of 30 days or more, you may have to reduce your deduction by the inclusion amount,' and no inclusion amount or refusal covers that case."
+  - key: "(screen) (scveh.records)"
+    status: MATCH
+    reason: "Screens on Pub. 946's rule that no depreciation is allowed 'unless you can prove your business/investment use with adequate records or with sufficient evidence.' Answering No sends the vehicle outside the tool, which only narrows its scope."
+  - key: "(screen) (scveh.got_other)"
+    status: MATCH
+    reason: "Screens out trade-ins, like-kind exchanges, involuntary conversions and related-person acquisitions, which carry the special basis and recovery rules described in the i4562 line 26/27 caution and Pub. 946; this only narrows the tool."
+  - key: "(screen) (scveh.acquired_before_bonus_date)"
+    status: MATCH
+    reason: "Screens out vehicles acquired before September 28, 2017, which use different limits and allowance rules (Table 1 and the pre-September 28, 2017 tables). This narrows the tool."
+  - key: "(screen) (scveh.used_before)"
+    status: MATCH
+    reason: "Screens out used property when a special allowance is claimed. The text allows 'certain used property' to qualify, so excluding it only narrows the tool."
+  - key: "(screen) (scveh.bonus_excluded)"
+    status: MATCH
+    reason: "Screens out 'Property described in section 168(k)(9)(A) or 168(k)(9)(B),' which i4562 excludes from qualified property. Any over-inclusion by the question only narrows the tool."
+  - key: "(screen) (scveh.prior_bonus)"
+    status: MATCH
+    reason: "A special allowance taken in an earlier year would reduce the unadjusted basis, which the worksheet's later-year lines do not reflect. Screening it out narrows the tool."
+  - key: "(screen) (scveh.prior_smr)"
+    status: MATCH
+    reason: "Pub. 463: after using the standard mileage rate 'you can't depreciate your car under the MACRS rules.' Screening this case out is consistent with that rule."
+  - key: "(screen) (scveh.prior_low_use)"
+    status: MATCH
+    reason: "Business use of 50% or less in an earlier year forces the straight line method and recapture (Pub. 463, i4562). Screening it out narrows the tool."
+  - key: "(screen) (scveh.converted)"
+    status: MATCH
+    reason: "A conversion changes the placed-in-service date, the basis and the use percentage (i4562 column (b) and (c); Pub. 463). Screening it out narrows the tool."
+  - key: "(screen) (scveh.disposed)"
+    status: MATCH
+    reason: "A disposition requires disposition-year conventions and recapture (Pub. 946). Screening it out narrows the tool."
+  - key: "(screen) (scveh.basis_changed)"
+    status: MATCH
+    reason: "Pub. 946 says 'You must stop using the tables if you adjust the basis,' citing casualty and clean-fuel items, and Pub. 463 treats major improvements separately. Screening these out narrows the tool."
+  - key: "(screen) (scveh.short_year)"
+    status: MATCH
+    reason: "Pub. 946: 'You cannot use the percentage tables for a short tax year,' and the limits are reduced for a short year. Screening it out narrows the tool."
+  - key: "(screen) (scveh.for_hire)"
+    status: MATCH
+    reason: "Ambulances, hearses and vehicles used for hire are not passenger automobiles or listed property (i4562). Screening them out narrows the tool."
+  - key: "(screen) (scveh.investment)"
+    status: MATCH
+    reason: "Investment use is not qualified business use, which changes the percentage tests (i4562 lines 26 and 27). Screening it out narrows the tool."
+  - key: "(screen) (scveh.method_other)"
+    status: MATCH
+    reason: "ADS, straight line and 150% DB require rates other than the GDS 200% DB tables. Screening them out narrows the tool."
+  - key: "(screen) (scveh.others_use)"
+    status: MATCH
+    reason: "This gate asks the follow-up questions about leasing, exempt users and qualified business use, consistent with the qualified-business-use definition in i4562 and Pub. 463."
+  - key: "(screen) (scveh.leasing)"
+    status: MATCH
+    reason: "Matches the Pub. 946 leased-property rule (manufacture/produce, lease term under 50% of class life, and the 15% test) and the exception for anyone 'regularly engaged in the business of leasing passenger automobiles.'"
+  - key: "(screen) (scveh.exempt_use)"
+    status: MATCH
+    reason: "Matches the Pub. 946 excepted property: tax-exempt use except for income subject to the unrelated business income tax, and governmental or foreign use except under a lease of less than 6 months."
+  - key: "(screen) (scveh.qbu_low)"
+    status: MATCH
+    reason: "The list of excluded uses matches the i4562 definition of qualified business use: investment use, 5% owner or related-person leasing and compensation, other compensation without inclusion and withholding, and section 274 use."
+  - key: "(screen) (scveh.screen)"
+    status: MATCH
+    reason: "An OR of the screen items above, each of which only narrows the tool to cases the worksheet handles."
+  - key: "(d)"
+    status: MATCH
+    reason: "Matches 'actual cost (including sales tax) or other basis (unadjusted for prior years' depreciation)' and the converted-property rule, with Pub. 463's destination, dealer preparation and gas guzzler tax items. Vehicle credits and the other excluded cases are covered by the refusals."
+  - key: "13"
+    status: MATCH
+    reason: "Worksheet line 13: 'Multiply line 12 by line 8.' The use percentage is business miles divided by total miles, as in the column (c) instructions."
+  - key: "7"
+    status: MATCH
+    reason: "Uses the Pub. 946 maximum depreciation table by year placed in service and year of recovery. For 2025 that is $20,200 with the special allowance and $12,200 under footnote 1 without it."
+  - key: "9 (scveh.line9w)"
+    status: MATCH
+    reason: "Worksheet line 9: 'Multiply line 7 by line 8.'"
+  - key: "10"
+    status: MATCH
+    reason: "Worksheet line 10: 'Section 179 deduction claimed this year (not more than line 9). Enter -0- if this is not the year you placed the car in service.'"
+  - key: "11"
+    status: MATCH
+    reason: "Worksheet line 11: 'Subtract line 10 from line 9.'"
+  - key: "14"
+    status: MATCH
+    reason: "Worksheet line 14: 'Section 179 deduction claimed in the year you placed the car in service.' For a 2025 vehicle that is line 10."
+  - key: "15"
+    status: MATCH
+    reason: "Worksheet line 15: 'Subtract line 14 from line 13.'"
+  - key: "16"
+    status: MATCH
+    reason: "Line 15 times the applicable percentage: 100% if acquired after January 19, 2025, 40% if elected or if acquired earlier, and zero if elected out or not placed in 2025, as worksheet line 16 and i4562 line 14 direct."
+  - key: "25"
+    status: MATCH
+    reason: "The worksheet notes that the depreciation deduction including the special allowance 'is limited to the amount on line 11,' so the special allowance entered is the smaller of line 16 or line 11."
+  - key: "17"
+    status: MATCH
+    reason: "Worksheet line 17: 'Subtract line 16 from line 11.'"
+  - key: "18"
+    status: MATCH
+    reason: "Worksheet line 18: 'Subtract line 16 from line 15.'"
+  - key: "19"
+    status: MATCH
+    reason: "Worksheet line 19: 'Multiply line 18 by line 6,' using the 5-year GDS table rate for the convention. The mid-quarter test (Q4 bases over 40%, after section 179 and before the special allowance) follows Pub. 946. Zero after the recovery period applies only where the worksheet is not used."
+  - key: "20"
+    status: MATCH
+    reason: "Worksheet line 20: 'Enter the lesser of line 17 or line 19.'"
+  - key: "(i)"
+    status: MATCH
+    reason: "Column (i) is the elected section 179 cost 'subject to the limits for passenger automobiles,' which is line 10 for an owned vehicle on actual expenses."
+```

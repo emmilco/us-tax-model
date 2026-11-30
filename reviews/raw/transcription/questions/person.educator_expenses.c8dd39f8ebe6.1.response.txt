@@ -1,0 +1,14 @@
+```yaml
+verdict: "WIDE"
+findings:
+  - kind: "WIDE"
+    situation: "A filer who bought classroom supplies but is not an eligible educator (for example a college instructor, a preschool teacher, or a K-12 aide who worked fewer than 900 hours in the school year) would truthfully enter those costs, and they would flow to Schedule 1 line 11."
+    source_text: "i1040gi p. 93: 'If you were an eligible educator in 2025, you can deduct on line 11 up to $300 ... An eligible educator is a kindergarten through grade 12 teacher, instructor, counselor, principal, or aide who worked in a school for at least 900 hours during a school year.'"
+    why: "The question and its help never ask whether the person was a K-12 eligible educator with at least 900 hours, and no gate or refusal covers this. Expenses of non-eligible people would be deducted when the line needs zero."
+    bound: ""
+  - kind: "WIDE"
+    situation: "A K-12 teacher who paid for a professional development course unrelated to the curriculum or students they teach, or for items that are not ordinary and necessary, would include that cost because the question lists 'professional development courses' without limits."
+    source_text: "i1040gi p. 93: 'Qualified expenses include ordinary and necessary expenses paid: • For professional development courses you have taken related to the curriculum you teach or to the students you teach'"
+    why: "The question drops both the 'related to the curriculum you teach or to the students you teach' limit and the 'ordinary and necessary' requirement, so expenses that don't qualify can be counted."
+    bound: ""
+```

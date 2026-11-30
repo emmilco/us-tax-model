@@ -1,0 +1,14 @@
+```yaml
+verdict: "WIDE"
+findings:
+  - kind: "WIDE"
+    situation: "A filer whose loan also financed comprehensive (theft, fire, weather) coverage on the new vehicle reports that premium as nonqualifying, because the question names 'other car insurance'."
+    source_text: "fr-2026-18219 p. 24, § 1.163-16(d)(2)(i): items customarily financed 'include, but are not limited to ... guaranteed asset protection (GAP) waiver or insurance ... credit insurance products'; (d)(2)(ii) excludes only indebtedness 'to purchase collision and liability insurance that is not a credit insurance product'"
+    why: "The recorded reading chooses the final regulations, and they exclude only collision and liability insurance. They leave other vehicle insurance within the open-ended list of directly related, customarily financed items. Asking for 'collision, liability or other car insurance' sweeps that coverage into the nonqualifying amount, which shrinks the QPVLI on lines 22(ii) and 22(iii)."
+    bound: ""
+  - kind: "UNCLEAR"
+    situation: "A filer whose contract finances a dealer document fee could count it under 'other goods or services' because the help mentions only sales tax and 'vehicle fees'."
+    source_text: "fr-2026-18219 p. 25, (d)(6) Example 1: amount financed includes 'title and registration fees, and a dealer document fee' and 'All of the amount financed ... is incurred for the purchase of an APV and for other items ... customarily financed'"
+    why: "The rule excludes only property or services 'unrelated to an APV' (for example, a trailer or a boat). The question's bare 'other goods or services' can reasonably be read to cover dealer charges that the regulation treats as qualifying, and the two readings give different amounts."
+    bound: ""
+```

@@ -1,0 +1,155 @@
+```yaml
+lines:
+  - id: scope.h_w2_count
+    printed: "(helper)"
+    label: "Number of Forms W-2 on the return (all persons)"
+    type: Count
+    expr: {op: sum_over, collection: person, field: person.employers}
+    note: "The pages do not define a 'has W-2' question. Read as: at least one Form W-2 is entered for anyone on the return. Uses the published per-person count person.employers, summed over persons."
+  - id: scope.has_w2
+    printed: "(helper)"
+    label: "A Form W-2 (box 1 wages, line 1a) is reported on the return"
+    type: Bool
+    expr: {op: test, gt: [scope.h_w2_count, {const: 0, type: Count}]}
+  - id: scope.reservist_repaid_if_armed_forces
+    printed: "(helper)"
+    label: "Repayment of qualified reservist distributions (asked only of a filer who served in the armed forces, reserves or National Guard)"
+    type: Bool
+    expr:
+      op: test
+      all:
+        - {op: test, eq: [scope.armed_forces, {const: true}]}
+        - {op: test, eq: [scope.reservist_repaid, {const: true}]}
+  - id: scope.excess_deferral_if_w2
+    printed: "(helper)"
+    label: "Excess elective deferrals (line 1h), asked only when a Form W-2 is reported"
+    type: Bool
+    expr:
+      op: test
+      all:
+        - {op: test, eq: [scope.has_w2, {const: true}]}
+        - {op: test, eq: [scope.excess_deferral, {const: true}]}
+  - id: scope.h_reservist_expenses
+    printed: "(helper)"
+    label: "Reservist travel expenses (Schedule 1, line 12), asked only of armed forces members"
+    type: Bool
+    expr:
+      op: test
+      all:
+        - {op: test, eq: [scope.armed_forces, {const: true}]}
+        - {op: test, eq: [scope.reservist_expenses, {const: true}]}
+  - id: scope.h_military_move
+    printed: "(helper)"
+    label: "Military moving expenses (Schedule 1, line 14), asked only of armed forces members"
+    type: Bool
+    expr:
+      op: test
+      all:
+        - {op: test, eq: [scope.armed_forces, {const: true}]}
+        - {op: test, eq: [scope.military_move, {const: true}]}
+  - id: scope.h_performer_expenses
+    printed: "(helper)"
+    label: "Performing-artist or fee-basis official expenses (Schedule 1, line 12)"
+    type: Bool
+    expr:
+      op: test
+      all:
+        - {op: test, eq: [scope.artist_official, {const: true}]}
+        - {op: test, eq: [scope.performer_expenses, {const: true}]}
+  - id: scope.h_nol
+    printed: "(helper)"
+    label: "Net operating loss deduction (Schedule 1, line 8a), asked only of a filer who had a business before 2025"
+    type: Bool
+    expr:
+      op: test
+      all:
+        - {op: test, eq: [scope.business_before, {const: true}]}
+        - {op: test, eq: [scope.nol, {const: true}]}
+  - id: scope.schedule1
+    printed: "(helper)"
+    label: "Schedule 1 items outside the tool's scope (lines 8a, 12, 14, 16, 23, 24d, 24h, 24i)"
+    type: Bool
+    expr:
+      op: test
+      any:
+        - {op: test, eq: [scope.h_reservist_expenses, {const: true}]}
+        - {op: test, eq: [scope.h_military_move, {const: true}]}
+        - {op: test, eq: [scope.h_performer_expenses, {const: true}]}
+        - {op: test, eq: [scope.archer_msa, {const: true}]}
+        - {op: test, eq: [scope.reforestation, {const: true}]}
+        - {op: test, eq: [scope.attorney_fees, {const: true}]}
+        - {op: test, eq: [scope.h_nol, {const: true}]}
+        - {op: test, eq: [scope.se_plan_other, {const: true}]}
+    note: "The pages do not define this interface. Read as: any Schedule 1 adjustment or line 8a item that the screening questions mark as unsupported. These are reservist, performing-artist and fee-basis expenses (line 12), military moving (14), qualified plans other than SEP or SIMPLE (16), Archer MSA (23), reforestation (24d), attorney fees (24h/24i) and NOL (8a)."
+  - id: scope.h_clergy
+    printed: "(helper)"
+    label: "Clergy or religious-order earnings, asked only when paid by a religious body"
+    type: Bool
+    expr:
+      op: test
+      all:
+        - {op: test, eq: [scope.religious_work, {const: true}]}
+        - {op: test, eq: [scope.clergy, {const: true}]}
+  - id: scope.h_cfc
+    printed: "(helper)"
+    label: "Controlled foreign corporation shares (Schedule 1, lines 8n/8o), asked only when foreign shares are owned"
+    type: Bool
+    expr:
+      op: test
+      all:
+        - {op: test, eq: [scope.foreign_shares, {const: true}]}
+        - {op: test, eq: [scope.cfc, {const: true}]}
+  - id: scope.other_income
+    printed: "(helper)"
+    label: "Income items outside the tool's scope (Form 1040 lines 1b-1h, Schedules C, E, F, SE, Form 8915-F, Schedule 1 lines 8n/8o)"
+    type: Bool
+    expr:
+      op: test
+      any:
+        - {op: test, eq: [scope.pay_no_w2, {const: true}]}
+        - {op: test, eq: [scope.medicaid_waiver, {const: true}]}
+        - {op: test, eq: [scope.adoption_benefits, {const: true}]}
+        - {op: test, eq: [scope.excess_deferral_if_w2, {const: true}]}
+        - {op: test, eq: [scope.w2_marks, {const: true}]}
+        - {op: test, eq: [scope.rental, {const: true}]}
+        - {op: test, eq: [scope.k1, {const: true}]}
+        - {op: test, eq: [scope.farm, {const: true}]}
+        - {op: test, eq: [scope.passive, {const: true}]}
+        - {op: test, eq: [scope.h_clergy, {const: true}]}
+        - {op: test, eq: [scope.church_exempt_wages, {const: true}]}
+        - {op: test, eq: [scope.h_cfc, {const: true}]}
+        - {op: test, eq: [scope.disaster_distribution, {const: true}]}
+    note: "The pages do not define this interface. Read as: any income item the screening questions mark as unsupported. These are lines 1b/1c/1h (pay not on a W-2, strike benefits), 1d (Medicaid waiver), 1f (adoption benefits), 1h (excess deferrals), statutory employee or code H W-2s, rental, K-1, farm and passive activity, clergy and church employee income, CFC inclusions and Form 8915-F disaster distributions. scope.recovery is not included, because Schedule 1 line 8z recoveries have their own gate (oi8z.recovery). That choice is open."
+  - id: scope.h_f8615
+    printed: "(helper)"
+    label: "Form 8615 kiddie tax applies (unearned income over $2,700 and the age and parent conditions)"
+    type: Bool
+    expr:
+      op: test
+      all:
+        - {op: test, eq: [scope.unearned_2700, {const: true}]}
+        - {op: test, eq: [scope.f8615, {const: true}]}
+  - id: scope.h_pfic
+    printed: "(helper)"
+    label: "PFIC (section 1291 fund, Form 8621) shares, asked only when foreign shares are owned"
+    type: Bool
+    expr:
+      op: test
+      all:
+        - {op: test, eq: [scope.foreign_shares, {const: true}]}
+        - {op: test, eq: [scope.pfic, {const: true}]}
+  - id: scope.other_line16
+    printed: "(helper)"
+    label: "Taxes on Form 1040 line 16 other than tax on taxable income from the Tax Table, Tax Computation Worksheet or capital gain worksheets"
+    type: Bool
+    expr:
+      op: test
+      any:
+        - {op: test, eq: [scope.h_f8615, {const: true}]}
+        - {op: test, eq: [scope.f8814, {const: true}]}
+        - {op: test, eq: [scope.income_averaging, {const: true}]}
+        - {op: test, eq: [scope.h_pfic, {const: true}]}
+        - {op: test, eq: [scope.f8978, {const: true}]}
+        - {op: test, eq: [scope.education_recapture, {const: true}]}
+    note: "Line 16 instructions list these: Form 8814, Form 4972, section 962, education credit recapture, Form 8621 line 16e, Form 8978 line 14, section 965(i), Form 8615 and Schedule J. Encoded from the available screening inputs. No input covers Form 4972, section 962 or section 965(i), so they are not represented."
+```

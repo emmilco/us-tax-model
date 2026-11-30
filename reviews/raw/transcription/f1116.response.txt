@@ -1,0 +1,452 @@
+```yaml
+lines:
+  - id: f1116.line1a_total
+    printed: "1a (Total)"
+    label: "Gross income from sources within country shown above and of the type checked above (Total: add cols. A, B, and C)"
+    type: NonNegDollars
+    expr: {op: sum_over, collection: f1116col, field: f1116col.line1a}
+    refuses: [f1116.foreign_gain]
+    note: "The tool covers passive dividends and interest only. Foreign capital gains and losses, including foreign-source capital gain distributions, need the line 1a and line 5 adjustments and Worksheets A and B, so they are refused here."
+
+  - id: f1116.h_line3d_total
+    printed: "(helper)"
+    label: "Gross foreign source income, all columns (line 3d totals)"
+    type: NonNegDollars
+    expr: {op: sum_over, collection: f1116col, field: f1116col.line3d}
+
+  - id: f1116.hmi_applies
+    printed: "(helper)"
+    label: "Gross foreign source income exceeds $5,000, so interest expense is apportioned (Worksheet for Home Mortgage Interest, line 4a; line 4b)"
+    type: Bool
+    expr: {op: test, gt: [f1116.h_line3d_total, {param: f1116.interest_threshold}]}
+    note: "Read as the line 4a and 4b rule: 'If your gross foreign source income ... doesn't exceed $5,000, you can allocate all of your interest expense to U.S. source income.' The option is treated as always taken when the threshold is not exceeded. Only passive income is in scope, so the line 3d total is the gross foreign source income."
+
+  - id: f1116.h_salt_items
+    printed: "(helper)"
+    label: "Real estate taxes and state and local personal property taxes (Schedule A, lines 5b and 5c)"
+    type: NonNegDollars
+    expr: {op: sum, of: [sa.line5b_net, sa.line5c_if_taxed]}
+    note: "Schedule A line 5b covers all nonbusiness real estate; the text names 'real estate taxes for your home'. Line 5b is used whole. The text also names general sales taxes, but the catalog has no separate sales-tax amount, so they are not added."
+
+  - id: f1116.h_salt_capped
+    printed: "(helper)"
+    label: "State and local taxes for line 3a, not more than Schedule A, line 5e"
+    type: NonNegDollars
+    expr: {op: smaller_of, of: [sa.line5e, f1116.h_salt_items]}
+    note: "Applies the caution: 'Don't include more state and local taxes on Form 1116, lines 2 and 3a, than the amount reported on Schedule A (Form 1040), line 5e.' Line 2 holds no state tax in this slice."
+
+  - id: f1116.h_line3a_itemized
+    printed: "(helper)"
+    label: "Itemized deductions for line 3a: medical expenses (line 4) and taxes"
+    type: NonNegDollars
+    expr: {op: sum, of: [sa.line4, f1116.h_salt_capped]}
+
+  - id: f1116.line3a
+    printed: "3a"
+    label: "Certain itemized deductions or standard deduction (see instructions)"
+    type: NonNegDollars
+    expr:
+      op: choose
+      alternatives:
+        - guard: {op: test, eq: [sa.itemizes, {const: true}]}
+          then: f1116.h_line3a_itemized
+        - guard: {op: test, eq: [sa.itemizes, {const: false}]}
+          then: sa.standard
+
+  - id: f1116.line3b
+    printed: "3b"
+    label: "Other deductions (attach statement)"
+    type: NonNegDollars
+    expr: {op: subtract_floor0, from: s1.line26, take: s1.line21}
+    note: "The text gives Schedule 1 Part II adjustments as the example. Student loan interest (Schedule 1, line 21) is taken out because the line 4b instructions list it as other interest expense. All other Part II adjustments are kept, and no Schedule 1-A deduction is added."
+
+  - id: f1116.line3c
+    printed: "3c"
+    label: "Add lines 3a and 3b"
+    type: NonNegDollars
+    expr: {op: sum, of: [f1116.line3a, f1116.line3b]}
+
+  - id: f1116.line3e
+    printed: "3e"
+    label: "Gross income from all sources (see instructions)"
+    type: Dollars
+    expr: {op: copy, from: f1040.line9}
+    note: "Gross income here means gross receipts less cost of goods sold, gains before losses, and other income before deductions. The catalog exposes no return-level gross amounts, so Form 1040 line 9 (total income) is used. Netted business or capital losses therefore are not grossed up."
+
+  - id: f1116.has_gross
+    printed: "(helper)"
+    label: "Gross income from all sources (line 3e) is more than zero"
+    type: Bool
+    expr: {op: test, gt: [f1116.line3e, {const: 0}]}
+    note: "Read as whether the line 3f divisor (and the home mortgage interest worksheet line 2 divisor) is positive. The pages do not name this result."
+
+  - id: f1116.line6_total
+    printed: "6 (Total)"
+    label: "Add lines 2, 3g, 4a, 4b, and 5 (Total)"
+    type: NonNegDollars
+    expr: {op: sum_over, collection: f1116col, field: f1116col.line6}
+
+  - id: f1116.line7_total
+    printed: "7 (Total)"
+    label: "Subtract line 6 from line 1a. Enter the result here and on line 15, page 2"
+    type: Dollars
+    expr: {op: sum_over, collection: f1116col, field: f1116col.line7}
+
+  - id: f1116.line8
+    printed: "8"
+    label: "Add lines A through C, column (u). Enter the total here and on line 9, page 2"
+    type: NonNegDollars
+    expr: {op: sum_over, collection: f1116col, field: f1116col.line8u}
+
+  - id: f1116.line9
+    printed: "9"
+    label: "Enter the amount from line 8. These are your total foreign taxes paid or accrued for the category of income checked above Part I"
+    type: NonNegDollars
+    expr: {op: copy, from: f1116.line8}
+
+  - id: f1116.line10
+    printed: "10"
+    label: "Enter the sum of any carryover of foreign taxes (from Schedule B, line 3, column (xiv)) plus any carrybacks to the current tax year"
+    type: NonNegDollars
+    expr: {op: copy, from: f1116sb.l3_xiv}
+    refuses: [f1116.redetermination]
+    note: "A foreign tax redetermination of an earlier year needs Schedule C (Form 1116) and Schedule B line 2b adjustments, so it is refused. Carrybacks to 2025 come only from an amended later-year return and are not modeled."
+
+  - id: f1116.line11
+    printed: "11"
+    label: "Add lines 9 and 10"
+    type: NonNegDollars
+    expr: {op: sum, of: [f1116.line9, f1116.line10]}
+
+  - id: f1116.h_zero
+    printed: "(helper)"
+    label: "Zero"
+    type: NonNegDollars
+    expr: {op: param, ref: ss.zero}
+
+  - id: f1116.line12
+    printed: "12"
+    label: "Reduction in foreign taxes (see instructions)"
+    type: NonNegDollars
+    expr: {op: copy, from: f1116.h_zero}
+    refuses: [f1116.reduction]
+
+  - id: f1116.h_gross_hi
+    printed: "(helper)"
+    label: "Passive income subject to withholding tax of 15% or greater (one item, Regs. 1.904-4(c)(3)(i))"
+    type: NonNegDollars
+    expr: {op: sum_over, collection: f1116col, field: f1116col.gross_hi}
+
+  - id: f1116.h_tax_hi
+    printed: "(helper)"
+    label: "Foreign taxes on passive income subject to withholding tax of 15% or greater"
+    type: NonNegDollars
+    expr: {op: sum_over, collection: f1116col, field: f1116col.tax_hi}
+
+  - id: f1116.h_gross_lo
+    printed: "(helper)"
+    label: "Passive income subject to withholding tax of less than 15% (one item, Regs. 1.904-4(c)(3)(ii))"
+    type: NonNegDollars
+    expr: {op: sum_over, collection: f1116col, field: f1116col.gross_lo}
+
+  - id: f1116.h_tax_lo
+    printed: "(helper)"
+    label: "Foreign taxes on passive income subject to withholding tax of less than 15%"
+    type: NonNegDollars
+    expr: {op: sum_over, collection: f1116col, field: f1116col.tax_lo}
+
+  - id: f1116.h_gross_groups
+    printed: "(helper)"
+    label: "Gross passive income of both withholding groups"
+    type: NonNegDollars
+    expr: {op: sum, of: [f1116.h_gross_hi, f1116.h_gross_lo]}
+
+  - id: f1116.h_has_groups
+    printed: "(helper)"
+    label: "There is gross passive income in the withholding groups"
+    type: Bool
+    expr: {op: test, gt: [f1116.h_gross_groups, {const: 0}]}
+
+  - id: f1116.h_ded_hi_raw
+    printed: "(helper)"
+    label: "Deductions apportioned to the 15%-or-greater group"
+    type: NonNegDollars
+    expr: {op: prorate, amount: f1116.line6_total, part: f1116.h_gross_hi, whole: f1116.h_gross_groups, places: 4}
+    note: "Regs. 1.904-4(c)(2)(i) allow passive interest expense to be apportioned among the groups on a gross income basis. All line 6 deductions are apportioned that way, with the ratio rounded to four places as for line 3f."
+
+  - id: f1116.h_ded_hi
+    printed: "(helper)"
+    label: "Deductions apportioned to the 15%-or-greater group"
+    type: NonNegDollars
+    expr:
+      op: choose
+      alternatives:
+        - guard: {op: test, eq: [f1116.h_has_groups, {const: true}]}
+          then: f1116.h_ded_hi_raw
+        - guard: {op: test, eq: [f1116.h_has_groups, {const: false}]}
+          then: f1116.h_zero
+
+  - id: f1116.h_ded_lo_raw
+    printed: "(helper)"
+    label: "Deductions apportioned to the less-than-15% group"
+    type: NonNegDollars
+    expr: {op: prorate, amount: f1116.line6_total, part: f1116.h_gross_lo, whole: f1116.h_gross_groups, places: 4}
+
+  - id: f1116.h_ded_lo
+    printed: "(helper)"
+    label: "Deductions apportioned to the less-than-15% group"
+    type: NonNegDollars
+    expr:
+      op: choose
+      alternatives:
+        - guard: {op: test, eq: [f1116.h_has_groups, {const: true}]}
+          then: f1116.h_ded_lo_raw
+        - guard: {op: test, eq: [f1116.h_has_groups, {const: false}]}
+          then: f1116.h_zero
+
+  - id: f1116.h_net_hi
+    printed: "(helper)"
+    label: "Passive income of the 15%-or-greater group after deductions"
+    type: NonNegDollars
+    expr: {op: subtract_floor0, from: f1116.h_gross_hi, take: f1116.h_ded_hi}
+
+  - id: f1116.h_net_lo
+    printed: "(helper)"
+    label: "Passive income of the less-than-15% group after deductions"
+    type: NonNegDollars
+    expr: {op: subtract_floor0, from: f1116.h_gross_lo, take: f1116.h_ded_lo}
+
+  - id: f1116.h_limit_hi
+    printed: "(helper)"
+    label: "Highest section 1 rate times the 15%-or-greater group's income"
+    type: NonNegDollars
+    expr: {op: multiply_rate, amount: f1116.h_net_hi, rate: {param: f1116.high_tax_rate}}
+
+  - id: f1116.h_limit_lo
+    printed: "(helper)"
+    label: "Highest section 1 rate times the less-than-15% group's income"
+    type: NonNegDollars
+    expr: {op: multiply_rate, amount: f1116.h_net_lo, rate: {param: f1116.high_tax_rate}}
+
+  - id: f1116.h_htko_hi
+    printed: "(helper)"
+    label: "The 15%-or-greater group is high-taxed income"
+    type: Bool
+    expr: {op: test, gt: [f1116.h_tax_hi, f1116.h_limit_hi]}
+
+  - id: f1116.h_htko_lo
+    printed: "(helper)"
+    label: "The less-than-15% group is high-taxed income"
+    type: Bool
+    expr: {op: test, gt: [f1116.h_tax_lo, f1116.h_limit_lo]}
+
+  - id: f1116.h_htko
+    printed: "(helper)"
+    label: "Passive income is high-taxed income (high tax kickout)"
+    type: Bool
+    expr:
+      op: test
+      any:
+        - {op: test, eq: [f1116.h_htko_hi, {const: true}]}
+        - {op: test, eq: [f1116.h_htko_lo, {const: true}]}
+
+  - id: f1116.line13
+    printed: "13"
+    label: "Taxes reclassified under high tax kickout (see instructions)"
+    type: NonNegDollars
+    expr: {op: copy, from: f1116.h_zero}
+    refuses: [f1116.h_htko]
+    note: "High-taxed passive income moves to another category's Form 1116, which this one-form tool does not prepare. The tool refuses when either withholding group is high-taxed and otherwise enters zero. On the passive form the amount would be a negative number; it is held here as a magnitude and subtracted on line 14."
+
+  - id: f1116.h_line11_less_12
+    printed: "(helper)"
+    label: "Line 11 reduced by line 12"
+    type: Dollars
+    expr: {op: subtract, from: f1116.line11, take: f1116.line12}
+
+  - id: f1116.line14
+    printed: "14"
+    label: "Combine lines 11, 12, and 13. This is the total amount of foreign taxes available for credit"
+    type: Dollars
+    expr: {op: subtract, from: f1116.h_line11_less_12, take: f1116.line13}
+
+  - id: f1116.line15
+    printed: "15"
+    label: "Enter the amount from line 7. This is your taxable income or (loss) from sources outside the United States (before adjustments) for the category of income checked above Part I"
+    type: Dollars
+    expr: {op: copy, from: f1116.line7_total}
+
+  - id: f1116.h_us_loss
+    printed: "(helper)"
+    label: "Net loss from U.S. sources allocable to this category (excess of line 15 over the line 18 amount)"
+    type: NonNegDollars
+    expr: {op: subtract_floor0, from: f1116.line15, take: f1116.line18}
+    note: "Adjustment 3 (allocation of U.S. losses) is read as the excess of line 15 over the line 18 amount. With one category, the whole U.S. loss falls on this form. It is zero when line 15 is zero or a loss, because the numerator of the allocation fraction is then not positive."
+
+  - id: f1116.line16
+    printed: "16"
+    label: "Adjustments to line 15 (see instructions)"
+    type: Dollars
+    expr: {op: subtract, from: f1116.h_zero, take: f1116.h_us_loss}
+    refuses: [f1116.loss_accounts]
+    note: "Adjustment 1 (section 461(l)) concerns business losses, which are not passive category. Adjustment 2 (allocation of foreign losses) needs more than one category. Recapture of overall foreign, separate limitation and overall domestic loss accounts is refused. Only adjustment 3 is computed."
+
+  - id: f1116.line17
+    printed: "17"
+    label: "Combine the amounts on lines 15 and 16. This is your net foreign source taxable income"
+    type: Dollars
+    expr: {op: sum, of: [f1116.line15, f1116.line16]}
+
+  - id: f1116.h_line17_pos
+    printed: "(helper)"
+    label: "Line 17 is more than zero"
+    type: Bool
+    expr: {op: test, gt: [f1116.line17, {const: 0}]}
+
+  - id: f1116.h_foreign_div
+    printed: "(helper)"
+    label: "Foreign source dividends, all columns"
+    type: NonNegDollars
+    expr: {op: sum_over, collection: f1116col, field: f1116col.div_income_if_div}
+
+  - id: f1116.h_exc_q
+    printed: "(helper)"
+    label: "Adjustment exception met (Qualified Dividends and Capital Gain Tax Worksheet filers)"
+    type: Bool
+    expr:
+      op: test
+      all:
+        - {op: test, le: [qdcg.line5, {param: f1116.exception_ceiling}]}
+        - {op: test, lt: [f1116.h_foreign_div, {param: f1116.exception_qd_limit}]}
+    note: "The test should use foreign source qualified dividends plus foreign source net capital gain. Foreign gains are refused, and qualified dividends are not separated per column, so all foreign dividends (an upper bound) are used. This may refuse some returns that do qualify."
+
+  - id: f1116.h_exc_s
+    printed: "(helper)"
+    label: "Adjustment exception met (Schedule D Tax Worksheet filers)"
+    type: Bool
+    expr:
+      op: test
+      all:
+        - {op: test, le: [sdtw.line18, {param: f1116.exception_ceiling}]}
+        - {op: test, lt: [f1116.h_foreign_div, {param: f1116.exception_qd_limit}]}
+
+  - id: f1116.h_line18_ws
+    printed: "(helper)"
+    label: "The Worksheet for Line 18 must be used (adjustments required and the adjustment exception not met)"
+    type: Bool
+    expr:
+      op: test
+      any:
+        - op: test
+          all:
+            - {op: test, eq: [f1040.gate.qdcg_applies, {const: true}]}
+            - {op: test, gt: [qdcg.line5, {const: 0}]}
+            - {op: test, lt: [qdcg.line23, qdcg.line24]}
+            - {op: test, not: {op: test, eq: [f1116.h_exc_q, {const: true}]}}
+        - op: test
+          all:
+            - {op: test, eq: [f1040.gate.sdtw, {const: true}]}
+            - {op: test, gt: [sdtw.line18, {const: 0}]}
+            - {op: test, lt: [sdtw.line45, sdtw.line46]}
+            - {op: test, not: {op: test, eq: [f1116.h_exc_s, {const: true}]}}
+    note: "The parameter catalog has none of the worksheet multipliers (0.4054, 0.5405, 0.2432, 0.3243, 0.4595, 0.5946). The tool therefore always elects the adjustment exception when the return qualifies, and refuses when adjustments are required and it does not qualify."
+
+  - id: f1116.h_line18_raw
+    printed: "(helper)"
+    label: "Form 1040, line 11b, minus Form 1040, line 14"
+    type: Dollars
+    expr: {op: subtract, from: f1040.line11b, take: f1040.line14}
+
+  - id: f1116.h_line18_sum
+    printed: "(helper)"
+    label: "Sum of (i) Form 1040, line 11b, minus line 14, and (ii) Schedule 1-A (Form 1040), line 37"
+    type: Dollars
+    expr: {op: sum, of: [f1116.h_line18_raw, s1a.line37]}
+
+  - id: f1116.line18
+    printed: "18"
+    label: "Individuals: Enter the sum of (i) Form 1040, 1040-SR, or 1040-NR, line 11b, minus Form 1040, 1040-SR, or 1040-NR, line 14, and (ii) Schedule 1-A (Form 1040), line 37"
+    type: NonNegDollars
+    expr: {op: subtract_floor0, from: f1116.h_line18_sum, take: {const: 0}}
+    refuses: [f1116.h_line18_ws]
+    shown_when: f1116.h_line17_pos
+    note: "Line 17 says that if the result is zero or less, skip line 18. The value is still computed, because the line 16 U.S. loss allocation uses it."
+
+  - id: f1116.line20
+    printed: "20"
+    label: "Individuals: Enter the total of Form 1040, 1040-SR, or 1040-NR, line 16, and Schedule 2 (Form 1040), line 1z"
+    type: Dollars
+    expr: {op: sum, of: [f1040.line16, s2.line1z]}
+    note: "Form 4972 tax and Form 8978 adjustments are outside this tool's scope, so they are not subtracted."
+
+  - id: f1116.h_line21_prod
+    printed: "(helper)"
+    label: "Line 20 multiplied by line 19 (line 17 divided by line 18, not more than 1)"
+    type: Dollars
+    expr: {op: prorate, amount: f1116.line20, part: f1116.line17, whole: f1116.line18, places: 9}
+    note: "Line 19 is not a requested line, so it is folded into this product. The text says only 'Divide line 17 by line 18' with no rounding, so the ratio is kept to nine places, the most the atom allows. A ratio of zero or less gives zero, and one above 1 gives 1."
+
+  - id: f1116.line21
+    printed: "21"
+    label: "Multiply line 20 by line 19 (maximum amount of credit)"
+    type: Dollars
+    expr:
+      op: choose
+      alternatives:
+        - guard: {op: test, gt: [f1116.line18, {const: 0}]}
+          then: f1116.h_line21_prod
+        - guard: {op: test, le: [f1116.line18, {const: 0}]}
+          then: f1116.h_zero
+    note: "Line 19 instructions: 'If line 18 is zero, enter 0.'"
+
+  - id: f1116.line22
+    printed: "22"
+    label: "Increase in limitation (section 960(c)) (see instructions)"
+    type: NonNegDollars
+    expr: {op: copy, from: f1116.h_zero}
+    refuses: [s3.section960c_if_foreign]
+
+  - id: f1116.line23
+    printed: "23"
+    label: "Add lines 21 and 22"
+    type: Dollars
+    expr: {op: sum, of: [f1116.line21, f1116.line22]}
+
+  - id: f1116.line24
+    printed: "24"
+    label: "Enter the smaller of line 14 or line 23. Enter here and on the appropriate line of Part IV"
+    type: Dollars
+    expr: {op: smaller_of, of: [f1116.line14, f1116.line23]}
+
+  - id: f1116.line27
+    printed: "27"
+    label: "Credit for taxes on passive category income"
+    type: Dollars
+    expr: {op: copy, from: f1116.line24}
+
+  - id: f1116.line32
+    printed: "32"
+    label: "Add lines 25 through 31"
+    type: Dollars
+    expr: {op: copy, from: f1116.line27}
+    note: "With one passive category form, lines 25, 26 and 28 through 31 are empty."
+
+  - id: f1116.line33
+    printed: "33"
+    label: "Enter the smaller of line 20 or line 32"
+    type: Dollars
+    expr: {op: smaller_of, of: [f1116.line20, f1116.line32]}
+
+  - id: f1116.line34
+    printed: "34"
+    label: "Reduction of credit for international boycott operations. See instructions for line 12"
+    type: NonNegDollars
+    expr: {op: copy, from: f1116.h_zero}
+    refuses: [f1116.reduction]
+
+  - id: f1116.line35
+    printed: "35"
+    label: "Subtract line 34 from line 33. This is your foreign tax credit. Enter here and on Schedule 3 (Form 1040), line 1"
+    type: Dollars
+    expr: {op: subtract, from: f1116.line33, take: f1116.line34}
+```

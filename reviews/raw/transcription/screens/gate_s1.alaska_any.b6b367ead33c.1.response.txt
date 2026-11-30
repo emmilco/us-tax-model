@@ -1,0 +1,6 @@
+verdict: "COVERS"
+findings:
+  - kind: "WIDE"
+    situation: "A filer receives only a child’s Alaska Permanent Fund dividend that was paid to the filer, with no Alaska Permanent Fund dividend of the filer’s own."
+    irs_text: "i8814 p. 1: \"The child’s only income was from interest and dividends, including capital gain distributions and Alaska Permanent Fund dividends.\""
+    why: "The gate is answered yes because the filer got a child’s PFD, but that PFD is the child’s income, so the gated question’s help says to leave it out of the filer’s line 8g."

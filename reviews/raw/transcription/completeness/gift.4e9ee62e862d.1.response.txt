@@ -1,0 +1,33 @@
+```yaml
+claims:
+  - item: "gift.special"
+    sentences:
+      - quote: "You choose the 50%-limit instead of the 30% limit for capital gain property given to 50% limit organizations, discussed later;"
+        page: "p526 p. 19"
+    why_uncovered: "gift.special lists several cases that force the capital gain property reduction to basis: private nonoperating foundations, the more-than-10% stock rule, intellectual property, taxidermy and unrelated use. It leaves out the election to use the 50% limit instead of the 30% limit, which also requires reducing FMV to basis. The Schedule A refusal covers income-limited and carryover deductions. It does not cover a filer who makes this election, which reduces the amount before any limit applies."
+    effect: "amount"
+  - item: "gift.deduction"
+    sentences:
+      - quote: "Attach a statement to your tax return showing how you figured the reduction."
+        page: "i8283 p. 3"
+    why_uncovered: "gift.deduction asks for the amount after the required valuation and basis reductions. Nothing produces or asks for the statement that must be attached showing how the reduction was figured."
+    effect: "presentation"
+  - item: "gift.allowed"
+    sentences:
+      - quote: "the taxpayer shall maintain written records that include the following information with respect to such item of donated property, and shall state such information in his or her income tax return if required by the return form or its instructions:"
+        page: "cfr-26-1-170a-13 p. 3"
+      - quote: "If the return form or its instructions require the taxpayer to provide information on either the acquisition date of the property or the cost basis as described in paragraph (b)(3)(i) (A) and (B), respectively, of this section, and the taxpayer has reasonable cause for not being able to provide such information, the taxpayer shall attach an explanatory statement to the return."
+        page: "cfr-26-1-170a-13 p. 3"
+      - quote: "Provide all information required by the Form 8283 and its instructions."
+        page: "i8283 p. 2"
+      - quote: "If a box is provided for entry of a number, Form 8283 will not be considered complete unless a number is entered in the box."
+        page: "i8283 p. 2"
+      - quote: "You may not indicate that the information is “available upon request.”"
+        page: "i8283 p. 2"
+      - quote: "If you are electronically filing your tax return, you must include the Form 8283 data in the electronic submission."
+        page: "i8283 p. 2"
+      - quote: "Filers must fully complete Section A if they are reporting a noncash charitable contribution of more than $500 but not more than $5,000."
+        page: "i8283 p. 1"
+    why_uncovered: "The encoding only carries the deduction amount into gift.allowed. It does not ask for or produce the Section A entries: donee, description, how and when acquired, cost or basis, FMV and method. It has no question about lacking acquisition-date or basis information and nothing that produces the reasonable-cause explanatory statement. No refusal covers an incomplete Section A either."
+    effect: "eligibility"
+```

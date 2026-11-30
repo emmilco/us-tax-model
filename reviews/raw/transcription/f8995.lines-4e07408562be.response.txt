@@ -1,0 +1,14 @@
+```yaml
+lines:
+  - id: f8995.h_zero
+    printed: "(helper)"
+    label: "Zero, from which the carryforward is subtracted so that line 3 is entered as a loss"
+    type: NonNegDollars
+    expr: {op: param, ref: ss.zero}
+  - id: f8995.line3
+    printed: "3"
+    label: "Qualified business net (loss) carryforward from the prior year"
+    type: Dollars
+    expr: {op: subtract, from: f8995.h_zero, take: qbi.carryforward_if_prior_form}
+    note: "Line 3 is printed in parentheses as a loss, and line 4 says to combine lines 2 and 3. The supplied carryforward (qbi.carryforward_if_prior_form, the 2024 Form 8995 line 16 amount, asked only when the 2024 return includes Form 8995 or 8995-A) is entered as a positive amount, so line 3 is that amount subtracted from zero. Open point: the instructions also put on line 3 the qualified portion of losses that other Code provisions suspended earlier and that are allowed this year. The interface supplies no input for that amount. This transcription takes the prior-year Form 8995 carryforward only, and leaves suspended losses to the screening gate qbi.suspended_if_business, which is not listed as a screening input here and so is not placed under refuses."
+```

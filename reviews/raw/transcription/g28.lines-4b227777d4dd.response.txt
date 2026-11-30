@@ -1,0 +1,10 @@
+```yaml
+lines:
+  - id: g28.line4
+    printed: "4"
+    label: "Enter the total of any collectibles gain reported to you on: Form 1099-DIV, box 2d; Form 2439, box 1d; and Schedule K-1 from a partnership, S corporation, estate, or trust."
+    type: NonNegDollars
+    expr: {op: copy, from: div.box2d}
+    refuses: [sd.other_forms]
+    note: "Two points were open. (1) The IRS line totals three sources. The closed interface supplies only Form 1099-DIV box 2d (div.box2d). Form 2439 and Schedule K-1 capital gains are covered by the sd.other_forms screening question, so the line refuses when that answer is yes and does not invent inputs for those sources. (2) The text does not say whether div.box2d is one form's box or a total. I read div.box2d as the total of box 2d across all of the filer's Forms 1099-DIV, as the other div box inputs are described."
+```

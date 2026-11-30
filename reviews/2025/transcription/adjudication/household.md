@@ -22,7 +22,7 @@ seed 20261026, 200 partial records). Full ruling text is in each log and its sid
 | deepseek | household.ctc_ssn | model error | 1,759/1,783 agree; 17 value, 7 candidate-unknown | i1040gi p. 17, Before you begin | Requires person.tin beside a work-valid SSN and accepts an applied-for ITIN; value differences are contradictory answers. |
 | deepseek | household.hoh_fails | model error | 425/1,783 agree; 1,216 value, 46 candidate-unknown, 93 candidate-refuses, 3 project-refuses | i1040gi p. 14, Head of Household | Ignores f1040.status, failing every non-HOH return, and requires your own home cost for Test 1. |
 
-Findings: one — household.hoh_fails (via dependent.months and dependent.parent_home_paid): the death-year rule of p501 p. 9 is defaulted, so a head of household whose qualifying parent or relative died in 2025 is refused at Form 1040 line 12e. Details in `.transcription/proposed/household.findings.md`.
+Findings: one — household.hoh_fails (via dependent.months and dependent.parent_home_paid): the death-year rule of p501 p. 9 is defaulted, so a head of household whose qualifying parent or relative died in 2025 is refused at Form 1040 line 12e. Details in `reviews/raw/transcription/proposed/household.findings.md`.
 
 ## Round 2 (superseded subject)
 
@@ -136,7 +136,7 @@ single, head of household and qss returns, and computes when either answer is no
 (RDPs domiciled in community property states) and p501 p. 6 (RDPs are not married for federal tax). It is neither
 too wide nor too narrow, apart from "at any time in 2025" standing in for domicile.
 
-Findings: one, F1 (low), in `.transcription/proposed/fixr2/household.findings.md`.
+Findings: one, F1 (low), in `reviews/raw/transcription/proposed/fixr2/household.findings.md`.
 
 ## Fix round 4 (superseded subject)
 
@@ -417,7 +417,7 @@ Counts:
 | deepseek | render | qss_eligible | scope | render MISMATCH; stage21.pending1.qss_valid_computes yes $31,500, no refused | p501 p. 11, Kidnapped child | The No is BUG-0273's cited refusal with a remedy naming the case. |
 | deepseek | render | qss_fails | scope | render MISMATCH | p501 p. 11 | As qss_eligible. |
 
-Findings (`.transcription/proposed/hhpass/household.findings.md`):
+Findings (`reviews/raw/transcription/proposed/hhpass/household.findings.md`):
 - **Introduced by the household pass** (reported whatever their severity):
   - F1, low: `household.unmarried` drops the exception to time lived with you (BUG-0272).
   - F2, low: `household.unmarried` has "claims" for "can claim" (BUG-0272).
@@ -584,7 +584,7 @@ Triage: `../triage/<stem>.json`, executable-triage-v2, rerun today with `tools/t
 | deepseek | render | ctc_disallowed_claim | scope | render MISMATCH | i1040s8812 p. 2, Form 8862 may be required | Post-fix rerun. Line 12 positive need not mean a claimed credit (line 14, line 27); refusal only, the residual over-refusal accepted (low) in BUG-0350's review correction; household.findings.md L3. |
 | deepseek | render | qss_eligible | scope | render MISMATCH | p501 p. 11, Kidnapped child | Post-fix rerun. As the Claude ruling: owner kept the kidnapped-child exception outside the tool (BUG-0273, BUG-0276); f1040.line12e refuses through household.qss_fails. |
 
-Counts: Claude transcription model error 5, representation 4, scope 3 (12); deepseek transcription model error 14, representation 1 (15); gpt transcription model error 4, scope 3, representation 1 (8); Claude render scope 1; deepseek render scope 2, model error 1. All three families copy `household.credit_disallowed` for both new gates (the pre-package over-refusal); the project's narrowing matches i1040s8812 p. 2 and i1040gi p. 43, and the only completed-return difference is the package's regression `f2.t101.credit_disallowed_no_credit_claimed`. Reclassified: `household.taxpayer_work_ssn` (Claude and deepseek, representation to model error: either spouse counted). Errors introduced: none. Findings: none of medium or higher; lows in `.transcription/proposed/bklg/household.findings.md`.
+Counts: Claude transcription model error 5, representation 4, scope 3 (12); deepseek transcription model error 14, representation 1 (15); gpt transcription model error 4, scope 3, representation 1 (8); Claude render scope 1; deepseek render scope 2, model error 1. All three families copy `household.credit_disallowed` for both new gates (the pre-package over-refusal); the project's narrowing matches i1040s8812 p. 2 and i1040gi p. 43, and the only completed-return difference is the package's regression `f2.t101.credit_disallowed_no_credit_claimed`. Reclassified: `household.taxpayer_work_ssn` (Claude and deepseek, representation to model error: either spouse counted). Errors introduced: none. Findings: none of medium or higher; lows in `reviews/raw/transcription/proposed/bklg/household.findings.md`.
 
 Post-fix rerun (household.eic_disallowed_claim now also requires eic.line6 above zero, BUG-0350 review correction): 2 open deepseek render sections ruled from `.transcription/proposed/bklg/fx.render.household.deepseek.json`, scope 2. Triage rerun today for all three families (264 partial records, 2,259 comparisons): the gate's completed-return differences are the regressions f2.t101.credit_disallowed_no_credit_claimed and f2.t101.credit_disallowed_eic_zero (project false). The fix introduced no error (eic.line6 is the credit of Worksheet A and B, i1040gi p. 43); no finding.
 
@@ -662,7 +662,7 @@ Findings: none. No line left open.
 
 ## Goal-1 round (2026-11-15)
 
-Lane b1-adj-d (claude-opus-5-5, judgment, tax year 2025, jurisdiction us), in the B1 integration worktree (nx-b1, uncommitted). Open lines of the Claude transcription log (pass de16cc0a21be), ruled on `.transcription/triage/2025/household.json` (which predates this reply: its passes end at 219699d4eb98, so both lines are ruled by reading), the reply, the archived sources and `forms/2025/household.yaml`. Rulings `/tmp/b1-adj-d/household.json`, applied with rule.py; full text in the log and sidecar.
+Lane b1-adj-d (claude-opus-5-5, judgment, tax year 2025, jurisdiction us), in the B1 integration worktree (nx-b1, uncommitted). Open lines of the Claude transcription log (pass de16cc0a21be), ruled on `reviews/raw/transcription/triage/2025/household.json` (which predates this reply: its passes end at 219699d4eb98, so both lines are ruled by reading), the reply, the archived sources and `forms/2025/household.yaml`. Rulings `/tmp/b1-adj-d/household.json`, applied with rule.py; full text in the log and sidecar.
 
 | family | kind | line | class | evidence | deciding source | reason |
 | --- | --- | --- | --- | --- | --- | --- |

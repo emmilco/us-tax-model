@@ -1,0 +1,13 @@
+lines:
+  - key: "27"
+    status: MATCH
+    reason: "The form says 'Adjusted qualified education expenses (see instructions). Don't enter more than $4,000', and the worksheet's line 4 subtracts line 3 from line 1, entering -0- if zero or less. Splitting worksheet line 1 into institution-paid expenses plus other course materials fits the AOC definition: 'books, supplies, and equipment needed for a course of study, whether or not the materials are purchased from the educational institution.'"
+  - key: "28"
+    status: MATCH
+    reason: "This follows the form text 'Subtract $2,000 from line 27. If zero or less, enter -0-.'"
+  - key: "29"
+    status: MATCH
+    reason: "This follows the form text 'Multiply line 28 by 25% (0.25).'"
+  - key: "30"
+    status: MATCH
+    reason: "This follows the form text 'If line 28 is zero, enter the amount from line 27. Otherwise, add $2,000 to the amount on line 29 and enter the result.'"

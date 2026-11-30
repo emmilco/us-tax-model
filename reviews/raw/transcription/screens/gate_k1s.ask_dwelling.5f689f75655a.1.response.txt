@@ -1,0 +1,14 @@
+verdict: "NARROW"
+findings:
+  - kind: "NARROW"
+    situation: "A rental dwelling is used personally by a shareholder beyond the threshold, but the corporation reports the special-rule activity only on an attached statement and not in box 2 or box 3."
+    irs_text: "If you have net income (loss), deductions, or credits from any activity to which special rules apply, the corporation will identify the activity and all amounts relating to it on Schedule K-1 or on an attached statement." (i1120ssk (2025) p. 5)
+    why: "The cited special rule can matter even when no box 2 or box 3 amount appears, but the gate is false in that case and the question is skipped."
+  - kind: "SOURCE"
+    situation: "The gate uses whether box 2 or box 3 shows an amount, while the cited condition is shareholder personal use of a rental dwelling for more than the greater of 14 days or 10% of fair-rental days."
+    irs_text: "The rental of a dwelling unit any shareholder used for personal purposes during the year for more than the greater of 14 days or 10% of the number of days that the residence was rented at fair rental value." (i1120ssk (2025) p. 5)
+    why: "The gate condition is a rental-income box threshold, not the personal-use threshold stated in the cited text."
+  - kind: "WIDE"
+    situation: "An S corporation reports an amount in box 2 or box 3 for a rental activity, but no shareholder used any dwelling personally beyond the 14-day/10% threshold."
+    irs_text: "The rental of a dwelling unit any shareholder used for personal purposes during the year for more than the greater of 14 days or 10% of the number of days that the residence was rented at fair rental value." (i1120ssk (2025) p. 5)
+    why: "The gate asks the personal-use question whenever there is a rental amount, even though the cited special rule applies only with qualifying personal use."

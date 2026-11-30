@@ -26,14 +26,14 @@
    "key": "sc.line31_pre179",
    "record": "349d2d7162e0e34c963584d58ec1c11f02ef3ef6c9f5a4c920e7489e617b669c",
    "status": "DISAGREE",
-   "ruling": "Ruling: representation; i4562 p. 5, Line 11, and p946, Business Income Limit, \"without regard to the section 179 deduction\": both rebuild line 31 without Form 4562 line 12. The reply reads line 14 and the other expense inputs unconditionally where the project asks them behind their gates (sc.employees), so it is unknown where the project gives zero. Triage executable-triage-v2 (.transcription/triage/2025/sc.json, pass 1d75c67a2294; 2,745 fixtures, 500 generated returns seed 20261026, partial records): 3,194 of 3,750 agree; no value difference (188 candidate-unknown, 351 project-unknown, 17 project-refuses), none a completed-return value. The reviewed change (wording of sc.at_risk and sc.special) does not reach this line's expression.",
+   "ruling": "Ruling: representation; i4562 p. 5, Line 11, and p946, Business Income Limit, \"without regard to the section 179 deduction\": both rebuild line 31 without Form 4562 line 12. The reply reads line 14 and the other expense inputs unconditionally where the project asks them behind their gates (sc.employees), so it is unknown where the project gives zero. Triage executable-triage-v2 (reviews/raw/transcription/triage/2025/sc.json, pass 1d75c67a2294; 2,745 fixtures, 500 generated returns seed 20261026, partial records): 3,194 of 3,750 agree; no value difference (188 candidate-unknown, 351 project-unknown, 17 project-refuses), none a completed-return value. The reviewed change (wording of sc.at_risk and sc.special) does not reach this line's expression.",
    "subject_key": "3b2da0e7234049b945a6aac3bcff6e1af40953f23335dd3951e709037cf56f8f"
   },
   {
    "key": "sc.result",
    "record": "349d2d7162e0e34c963584d58ec1c11f02ef3ef6c9f5a4c920e7489e617b669c",
    "status": "DISAGREE",
-   "ruling": "Ruling: representation; i1040sc p. 15, Line 31 and Line 32. The same line 31 on both sides; every difference is unknown or refused on one side (the reply asks gated expense inputs without their gates and refuses through its own Form 4562 terms on incomplete records). Triage executable-triage-v2 (.transcription/triage/2025/sc.json, pass 1d75c67a2294; 2,745 fixtures, 500 generated returns seed 20261026, partial records): 3,127 of 3,750 agree; no value difference (138 candidate-unknown, 36 candidate-refuses, 33 project-refuses, 416 project-unknown).",
+   "ruling": "Ruling: representation; i1040sc p. 15, Line 31 and Line 32. The same line 31 on both sides; every difference is unknown or refused on one side (the reply asks gated expense inputs without their gates and refuses through its own Form 4562 terms on incomplete records). Triage executable-triage-v2 (reviews/raw/transcription/triage/2025/sc.json, pass 1d75c67a2294; 2,745 fixtures, 500 generated returns seed 20261026, partial records): 3,127 of 3,750 agree; no value difference (138 candidate-unknown, 36 candidate-refuses, 33 project-refuses, 416 project-unknown).",
    "subject_key": "68e2f5374095028a62774f3a52d05ab0147bc73f6315e769e3345644b8ccf16d"
   },
   {
@@ -270,7 +270,7 @@
    "key": "sc.profit_pos",
    "record": "349d2d7162e0e34c963584d58ec1c11f02ef3ef6c9f5a4c920e7489e617b669c",
    "status": "DISAGREE",
-   "ruling": "Ruling: representation; line 31 when positive and zero otherwise on both sides, as in the earlier rulings on this line. Triage executable-triage-v2 (.transcription/triage/2025/sc.json, pass 1d75c67a2294; 2,745 fixtures, 500 generated returns seed 20261026, partial records): 3,127 of 3,750 agree; no value difference, only unknown or refused records (the reply's ungated expense inputs).",
+   "ruling": "Ruling: representation; line 31 when positive and zero otherwise on both sides, as in the earlier rulings on this line. Triage executable-triage-v2 (reviews/raw/transcription/triage/2025/sc.json, pass 1d75c67a2294; 2,745 fixtures, 500 generated returns seed 20261026, partial records): 3,127 of 3,750 agree; no value difference, only unknown or refused records (the reply's ungated expense inputs).",
    "subject_key": "ddb0d19c592e9e7031d64bef10ea973b86f267ce5b97d34146081dde9b8837d7"
   },
   {
@@ -401,7 +401,7 @@
    "key": "5 (sc.ho_line5)",
    "record": "349d2d7162e0e34c963584d58ec1c11f02ef3ef6c9f5a4c920e7489e617b669c",
    "status": "DISAGREE",
-   "ruling": "Ruling: representation; as the earlier rulings on this line: the smaller of worksheet lines 1 and 4 on both sides (Pub. 587 simplified method; the project refuses where the two limits interact, sc.ho_both_limits). Triage executable-triage-v2 (.transcription/triage/2025/sc.json, pass 1d75c67a2294; 2,745 fixtures, 500 generated returns seed 20261026, partial records): 2,920 of 3,750 agree; no value difference; 157 candidate-refuses (the reply's Form 4562 screen on returns the project also refuses or zeroes, stage14.asset.refuse_class), 434 candidate-unknown, 17 project-refuses, 222 project-unknown.",
+   "ruling": "Ruling: representation; as the earlier rulings on this line: the smaller of worksheet lines 1 and 4 on both sides (Pub. 587 simplified method; the project refuses where the two limits interact, sc.ho_both_limits). Triage executable-triage-v2 (reviews/raw/transcription/triage/2025/sc.json, pass 1d75c67a2294; 2,745 fixtures, 500 generated returns seed 20261026, partial records): 2,920 of 3,750 agree; no value difference; 157 candidate-refuses (the reply's Form 4562 screen on returns the project also refuses or zeroes, stage14.asset.refuse_class), 434 candidate-unknown, 17 project-refuses, 222 project-unknown.",
    "subject_key": "e8b90045a3c93ab4fd5d6e826101810c22e5d901291d39ff96ed61717a2f8d8a"
   },
   {
@@ -420,7 +420,7 @@
    "key": "40",
    "record": "307217503d2ea8e198cef2a5e048161bcc4d75cc11ff08611c86fe2003a5908a",
    "status": "DISAGREE",
-   "ruling": "Ruling: representation; equivalent. f1040sc line 40, \"Add lines 35 through 39\". The project zeroes each of lines 35 to 39 when the business sells no goods (sc.goods false) and adds them; the reply zeroes the sum. Same arithmetic. executable triage (.transcription/triage/2025/sc.json, executable-triage-v2): 3,746 of 3,749 agree; 2 project-unknown (incomplete), 1 project-refuses (refused); no value difference. Project stands.",
+   "ruling": "Ruling: representation; equivalent. f1040sc line 40, \"Add lines 35 through 39\". The project zeroes each of lines 35 to 39 when the business sells no goods (sc.goods false) and adds them; the reply zeroes the sum. Same arithmetic. executable triage (reviews/raw/transcription/triage/2025/sc.json, executable-triage-v2): 3,746 of 3,749 agree; 2 project-unknown (incomplete), 1 project-refuses (refused); no value difference. Project stands.",
    "subject_key": "7875605527c08bae066914426be26fa4bcdc66dfd4089f5c11b214b5df7ea41a"
   },
   {
@@ -463,7 +463,7 @@
    "key": "4 (sc.f7206_line4)",
    "record": "349d2d7162e0e34c963584d58ec1c11f02ef3ef6c9f5a4c920e7489e617b669c",
    "status": "DISAGREE",
-   "ruling": "Ruling: representation; i7206 line 4, the net profit of the business under which the plan is established (line 31 if a profit, else zero) on both sides; the reply asks sc.hi_screen on records the project does not need it. Triage executable-triage-v2 (.transcription/triage/2025/sc.json, pass 1d75c67a2294; 2,745 fixtures, 500 generated returns seed 20261026, partial records): 3,121 of 3,750 agree; no value difference (276 candidate-unknown, 37 candidate-refuses, 42 project-refuses, 274 project-unknown).",
+   "ruling": "Ruling: representation; i7206 line 4, the net profit of the business under which the plan is established (line 31 if a profit, else zero) on both sides; the reply asks sc.hi_screen on records the project does not need it. Triage executable-triage-v2 (reviews/raw/transcription/triage/2025/sc.json, pass 1d75c67a2294; 2,745 fixtures, 500 generated returns seed 20261026, partial records): 3,121 of 3,750 agree; no value difference (276 candidate-unknown, 37 candidate-refuses, 42 project-refuses, 274 project-unknown).",
    "subject_key": "58ab98b7af310e9422297421f4af0d05f46a9d68d77169cf15165e362bd779a6"
   },
   {
@@ -519,7 +519,7 @@
    "key": "1(c)",
    "record": "349d2d7162e0e34c963584d58ec1c11f02ef3ef6c9f5a4c920e7489e617b669c",
    "status": "DISAGREE",
-   "ruling": "Ruling: model error; i8995 p. 2, QBI must consider \"all items that are attributable to the trade or business\", including the \"deductible part of self-employment tax, self-employment health insurance deduction\" and retirement plan contributions, so line 1(c) of each business is reduced by its share (the project's sc.qbi_se, sc.qbi_plan and health insurance terms; amb.2025.qbi_attribution). The reply gives line 31 unreduced and defers the reductions to a person total, so its per-business amount is too large: Triage executable-triage-v2 (.transcription/triage/2025/sc.json, pass 1d75c67a2294; 2,745 fixtures, 500 generated returns seed 20261026, partial records): 2,472 of 3,750 agree; 636 value differences, e.g. stage14.asset.hy_5yr project $45,910.00, reply $49,400.00, by $3,490.00, the deductible part of the self-employment tax on $49,400 ($49,400 x 0.9235 x 15.3% / 2).",
+   "ruling": "Ruling: model error; i8995 p. 2, QBI must consider \"all items that are attributable to the trade or business\", including the \"deductible part of self-employment tax, self-employment health insurance deduction\" and retirement plan contributions, so line 1(c) of each business is reduced by its share (the project's sc.qbi_se, sc.qbi_plan and health insurance terms; amb.2025.qbi_attribution). The reply gives line 31 unreduced and defers the reductions to a person total, so its per-business amount is too large: Triage executable-triage-v2 (reviews/raw/transcription/triage/2025/sc.json, pass 1d75c67a2294; 2,745 fixtures, 500 generated returns seed 20261026, partial records): 2,472 of 3,750 agree; 636 value differences, e.g. stage14.asset.hy_5yr project $45,910.00, reply $49,400.00, by $3,490.00, the deductible part of the self-employment tax on $49,400 ($49,400 x 0.9235 x 15.3% / 2).",
    "subject_key": "eadabae8c267c29f97d81f47cfe2abaaab61bdc8b0a2ee27a6abe09c5623ce0d"
   }
  ],

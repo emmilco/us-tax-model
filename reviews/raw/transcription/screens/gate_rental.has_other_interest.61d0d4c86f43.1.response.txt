@@ -1,0 +1,10 @@
+verdict: "UNCLEAR"
+findings:
+  - kind: "UNCLEAR"
+    situation: "A filer borrowed on a home equity loan secured by another home, or on a personal loan, and spent the money on this rental, then sees a gate that reads only 'Other interest' with help about points or loan fees."
+    irs_text: "i1040se p. 6, Lines 12 and 13: \"In general, you allocate interest on a loan the same way you allocate the loan proceeds. You allocate loan proceeds by tracing disbursements to specific uses.\""
+    why: "The gate is a bare label, and its only help talks about points or loan fees, so a filer can reasonably think interest on a loan secured by other property is not interest 'for this rental property.' That filer could truthfully answer no, and the line 13 interest the text assigns to the rental would be dropped."
+  - kind: "UNCLEAR"
+    situation: "A filer pays ordinary interest, not points or loan fees, on a rental loan that has no Form 1098 in their name, such as a seller-financed mortgage."
+    irs_text: "i1040se p. 6, Lines 12 and 13 (heading covering both line 12 mortgage interest and line 13 other interest); gated question: \"such as a home equity loan on another home or a loan with no Form 1098 in your name\""
+    why: "The gate's help mentions 'no Form 1098 in your name' only for points or loan fees. A filer could read that interest on such a loan counts as mortgage interest (line 12) rather than 'other interest' and answer no, even though the gated question shows it belongs on line 13."

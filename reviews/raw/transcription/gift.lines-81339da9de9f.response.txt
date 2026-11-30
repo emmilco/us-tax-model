@@ -1,0 +1,32 @@
+```yaml
+lines:
+  - id: gift.h_over_5000
+    printed: "(helper)"
+    label: "Deduction claimed for this item or group of similar items is more than $5,000"
+    type: Bool
+    expr:
+      op: test
+      gt: ["gift.deduction", {const: 500000}]
+    note: "i8283 'Which Sections To Complete': Section B is for an item or group of similar items with a claimed deduction of more than $5,000, counting all items in the group even if given to more than one donee. gift.deduction is already the across-donee group total."
+
+  - id: gift.h_section_b
+    printed: "(helper)"
+    label: "Item or group reportable in Section B (deduction over $5,000, other than publicly traded securities), requiring a written qualified appraisal by a qualified appraiser"
+    type: Bool
+    expr:
+      op: test
+      all:
+        - {op: test, eq: ["gift.h_over_5000", {const: true}]}
+        - {op: test, eq: ["gift.public_securities", {const: false}]}
+    note: "i8283: 'Items reportable in Section B require a written qualified appraisal by a qualified appraiser.' Reg. 1.170A-13(c)(1)(i): no deduction is allowed for such a contribution unless the substantiation requirements are met. Publicly traded securities go in Section A in any amount. Vehicles, intellectual property and inventory, the other Section A exceptions, are covered by gift.special. This line therefore applies only to groups not already screened out."
+
+  - id: gift.allowed
+    printed: "(helper)"
+    label: "Deduction allowed for this item or group of similar noncash items (before income limits)"
+    type: NonNegDollars
+    expr:
+      op: copy
+      from: gift.deduction
+    refuses: [gift.special, gift.h_section_b]
+    note: "Several points are open. The supplied pages give no computation beyond the deduction figured before income limits after the required reductions (gift.deduction). Form 8283 says 'do not use Form 8283 to figure your charitable contribution deduction'. The closed interface has no input recording whether a qualified appraisal was obtained. I chose to refuse two kinds of group. The first is groups needing special treatment or an appraisal (gift.special). The second is Section B groups (over $5,000 and not publicly traded securities), because their deduction depends on an appraisal that the interface cannot confirm. Otherwise the allowed amount is the deduction as entered. Income limits (Schedule A, 30%/60% of AGI) are applied elsewhere, not here."
+```

@@ -1,0 +1,17 @@
+```yaml
+claims:
+  - item: "qdcg.line2"
+    sentences:
+      - quote: "If you are filing Form 2555, see the footnote in the Foreign Earned Income Tax Worksheet before completing this line."
+        page: "i1040gi p. 38"
+    why_uncovered: "The asterisk on line 2 attaches this footnote. qdcg.line2 always enters Form 1040 line 3a. No question asks whether Form 2555 is filed, and no refusal applies the Foreign Earned Income Tax Worksheet footnote that changes this line. Only line 1 and line 25 encode a Form 2555 branch. No listed refusal names Form 2555, unless it falls under the general Schedule 1 refusal."
+    effect: "amount"
+  - item: "qdcg.line3"
+    sentences:
+      - quote: "If you are filing Form 2555, see the footnote in the Foreign Earned Income Tax Worksheet before completing this line."
+        page: "i1040gi p. 38"
+      - quote: "If you don’t have to file Schedule D and you received capital gain distributions, be sure you checked the box on Form 1040 or 1040-SR, line 7b."
+        page: "i1040gi p. 38"
+    why_uncovered: "The asterisk on line 3 attaches the Form 2555 footnote. qdcg.line3 takes the Schedule D smaller-of amount or Form 1040 line 7a with no adjustment for Form 2555 filers, and no question or refusal covers that adjustment. The encoding also never requires or checks the line 7b box when the filer has capital gain distributions and no Schedule D."
+    effect: "amount"
+```

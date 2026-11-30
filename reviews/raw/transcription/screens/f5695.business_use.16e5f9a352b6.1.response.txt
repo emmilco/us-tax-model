@@ -1,0 +1,10 @@
+verdict: "NARROW"
+findings:
+  - kind: "NARROW"
+    situation: "An item is 30% allocable to business use by output or capacity but is not used for business more than 20% of the time, so a filer can answer No and the tool computes the full cost."
+    irs_text: "i5695 (2025), p. 1, Costs: “If less than 80% of the use of an item is for nonbusiness purposes, only that portion of the costs that is allocable to the nonbusiness use can be used to determine either credit.”"
+    why: "The IRS allocation test turns on allocable use, not elapsed time; measuring only time lets a filer answer No even though part of the cost is business-allocable and must be removed."
+  - kind: "UNCLEAR"
+    situation: "An item is 10% business and 15% rental use, so no single listed use exceeds 20% but total nonpersonal use exceeds 20%."
+    irs_text: "i5695 (2025), p. 1, Costs: “If less than 80% of the use of an item is for nonbusiness purposes...”"
+    why: "The question’s list can be read as requiring more than 20% for one category, while the IRS rule aggregates all nonbusiness use and asks whether nonbusiness use is less than 80%."

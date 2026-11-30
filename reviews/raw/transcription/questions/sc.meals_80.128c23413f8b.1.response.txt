@@ -1,0 +1,9 @@
+```yaml
+verdict: "NARROW"
+findings:
+  - kind: "NARROW"
+    situation: "A sole proprietor running a trucking business reimburses its employee interstate drivers' on-duty meals under an accountable plan, not as wages; the filer was not personally subject to the DOT limits, so a truthful answer leaves these meals out."
+    source_text: "i1040sc p. 10: \"for individuals subject to the Department of Transportation (DOT) hours of service limits, the percentage is increased to 80% for business meals consumed during or incident to any period of duty for which those limits are in effect\""
+    why: "The text ties the 80% rate to meals consumed by any individual subject to the DOT limits, including the business's employees. The question asks only about duty periods \"for which you were subject to\" the limits, so these meals drop to the 50% rate or are left out."
+    bound: ""
+```

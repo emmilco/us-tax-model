@@ -1,0 +1,16 @@
+```yaml
+verdict: "NARROW"
+findings:
+  - kind: "NARROW"
+    situation: "A partner's box 1 loss alone fits within basis, but the loss plus separately stated deductions (box 12 section 179, box 13 charitable contributions or other deductions, box 21 foreign taxes, or box 10/11 losses) exceeds basis. The partner truthfully answers NO because their 'losses' did not exceed basis."
+    irs_text: "i1065sk1 p. 3: \"a partner's share of the adjusted basis in partnership charitable contributions (defined in section 170(c)) and taxes, described in section 901, paid or accrued to foreign countries and to U.S. territories is subject to this basis limitation\"; \"Any losses and deductions not allowed can be carried forward.\" p. 32: \"Foreign taxes paid or accrued reduce a partner's basis and are limited to basis.\""
+    why: "The basis limitation applies to the total of losses and deductions, but the question asks only about 'losses'. A filer would not count section 179, charitable, foreign tax or other deduction items, so the tool would allow deductions above basis."
+  - kind: "NARROW"
+    situation: "A partner has losses suspended by the basis limitation in prior years and carried into 2025. The partner answers NO because only '2025 losses' are asked about, and the tool ignores the carryover."
+    irs_text: "i1065sk1 p. 13: \"If you have losses, deductions, or credits from a prior year that weren't deductible or usable because of certain limitations, such as the basis limitations or the at-risk limitations, take them into account in determining your net income, loss, or credits for this year.\""
+    why: "Prior-year basis-suspended losses must be tested against current basis and reported on a separate line. The question's restriction to 2025 losses lets this filer answer NO."
+  - kind: "UNCLEAR"
+    situation: "A partner's basis before this year's loss covers the loss, but the partner follows the question's parenthetical and subtracts the 2025 loss from basis before comparing. Because basis net of the loss is smaller than the loss, the partner answers YES."
+    irs_text: "i1065sk1 p. 3: \"a partner may only claim their share of a partnership loss ... to the extent it doesn't exceed their adjusted basis in the partnership at the end of the partnership's tax year\""
+    why: "The question defines basis as including 'less losses' without saying whether the current-year losses being tested are excluded. Read one way, it double-counts them, so filers whose loss is fully allowed answer YES and are wrongly refused."
+```

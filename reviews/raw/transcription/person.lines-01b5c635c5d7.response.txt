@@ -1,0 +1,122 @@
+```yaml
+lines:
+  - id: person.h_aoc
+    printed: "(helper)"
+    label: "This student qualifies for the American opportunity credit: qualified expenses were paid; Form 1098-T was received (or its procedures followed); line 23 No; line 24 Yes; line 25 No; line 26 No; the institution's EIN is provided; and the student was issued a TIN by the due date of the return"
+    type: Bool
+    expr:
+      op: test
+      all:
+        - {op: test, eq: [person.edu, {const: true}]}
+        - {op: test, eq: [person.edu_1098t, {const: true}]}
+        - {op: test, eq: [person.edu_line23, {const: false}]}
+        - {op: test, eq: [person.edu_line24, {const: true}]}
+        - {op: test, eq: [person.edu_line25, {const: false}]}
+        - {op: test, eq: [person.edu_line26, {const: false}]}
+        - {op: test, eq: [person.edu_ein, {const: true}]}
+        - {op: test, eq: [person.tin, {const: true}]}
+    note: "Open point: requirements 5 to 7 (TIN, Form 1098-T, EIN) are not part of the line 23-26 flow on the form. The instructions' Tip says that if any requirement is not met, the lifetime learning credit may be claimed instead. The filer-side conditions (dependent status, filing status, MAGI, filer TIN) are left to Form 8863 Parts I and II. This line tests only the student's own TIN (person.tin)."
+  - id: person.h_llc
+    printed: "(helper)"
+    label: "This student's expenses go to line 31 (lifetime learning credit): qualified expenses were paid; Form 1098-T was received (or its procedures followed); the student was issued a TIN by the due date; and the American opportunity credit is not taken for this student"
+    type: Bool
+    expr:
+      op: test
+      all:
+        - {op: test, eq: [person.edu, {const: true}]}
+        - {op: test, eq: [person.edu_1098t, {const: true}]}
+        - {op: test, eq: [person.tin, {const: true}]}
+        - {op: test, eq: [person.h_aoc, {const: false}]}
+  - id: person.h_qe_aoc
+    printed: "(helper)"
+    label: "AQEE Worksheet line 1 (American opportunity credit): total qualified education expenses, including course materials needed for a course of study"
+    type: NonNegDollars
+    expr: {op: sum, of: [person.edu_inst, person.edu_mat]}
+  - id: person.h_adj
+    printed: "(helper)"
+    label: "AQEE Worksheet line 3: total adjustments (add lines 2a, 2b, and 2c)"
+    type: NonNegDollars
+    expr: {op: sum, of: [person.edu_a2025, person.edu_a2026, person.edu_refunds]}
+  - id: person.h_aqee_aoc
+    printed: "(helper)"
+    label: "AQEE Worksheet line 4 (American opportunity credit): subtract line 3 from line 1. If zero or less, enter -0-"
+    type: NonNegDollars
+    expr: {op: subtract_floor0, from: person.h_qe_aoc, take: person.h_adj}
+  - id: person.h_aqee_llc
+    printed: "(helper)"
+    label: "AQEE Worksheet line 4 (lifetime learning credit; expenses required to be paid to the institution only): subtract line 3 from line 1. If zero or less, enter -0-"
+    type: NonNegDollars
+    expr: {op: subtract_floor0, from: person.edu_inst, take: person.h_adj}
+  - id: person.h_cap
+    printed: "(helper)"
+    label: "$4,000"
+    type: NonNegDollars
+    expr: {op: param, ref: aoc.expense_cap}
+  - id: person.h_aoc_capped
+    printed: "(helper)"
+    label: "Adjusted qualified education expenses, not more than $4,000"
+    type: NonNegDollars
+    expr: {op: smaller_of, of: [person.h_aqee_aoc, person.h_cap]}
+  - id: person.edu_line27
+    printed: "27"
+    label: "Adjusted qualified education expenses (see instructions). Don't enter more than $4,000"
+    type: NonNegDollars
+    expr:
+      op: choose
+      alternatives:
+        - guard: {op: test, eq: [person.h_aoc, {const: true}]}
+          then: person.h_aoc_capped
+        - guard: {op: test, eq: [person.h_aoc, {const: false}]}
+          then: person.zero
+    refuses: [person.edu_over]
+    shown_when: person.h_aoc
+    note: "The worksheet is completed for each academic period. This line nets the totals across all periods, which is correct only when no period's assistance and refunds exceed that period's expenses. When they do (person.edu_over), the line refuses."
+  - id: person.h_band
+    printed: "(helper)"
+    label: "$2,000"
+    type: NonNegDollars
+    expr: {op: param, ref: aoc.full_band}
+  - id: person.edu_line28
+    printed: "28"
+    label: "Subtract $2,000 from line 27. If zero or less, enter -0-"
+    type: NonNegDollars
+    expr: {op: subtract_floor0, from: person.edu_line27, take: person.h_band}
+    shown_when: person.h_aoc
+  - id: person.edu_line29
+    printed: "29"
+    label: "Multiply line 28 by 25% (0.25)"
+    type: NonNegDollars
+    expr: {op: multiply_rate, amount: person.edu_line28, rate: {param: aoc.second_rate}}
+    shown_when: person.h_aoc
+  - id: person.h_line29_plus
+    printed: "(helper)"
+    label: "Add $2,000 to the amount on line 29"
+    type: NonNegDollars
+    expr: {op: sum, of: [person.edu_line29, person.h_band]}
+  - id: person.edu_line30
+    printed: "30"
+    label: "If line 28 is zero, enter the amount from line 27. Otherwise, add $2,000 to the amount on line 29 and enter the result. Skip line 31. Include the total of all amounts from all Parts III, line 30, on Part I, line 1"
+    type: NonNegDollars
+    expr:
+      op: choose
+      alternatives:
+        - guard: {op: test, eq: [person.edu_line28, {const: 0}]}
+          then: person.edu_line27
+        - guard: {op: test, gt: [person.edu_line28, {const: 0}]}
+          then: person.h_line29_plus
+    shown_when: person.h_aoc
+  - id: person.edu_line31
+    printed: "31"
+    label: "Adjusted qualified education expenses (see instructions). Include the total of all amounts from all Parts III, line 31, on Part II, line 10"
+    type: NonNegDollars
+    expr:
+      op: choose
+      alternatives:
+        - guard: {op: test, eq: [person.h_llc, {const: true}]}
+          then: person.h_aqee_llc
+        - guard: {op: test, eq: [person.h_llc, {const: false}]}
+          then: person.zero
+    refuses: [person.edu_over]
+    shown_when: person.h_llc
+    note: "For the lifetime learning credit, qualified expenses include books, supplies and equipment only if they must be paid to the institution. This line therefore uses person.edu_inst only. The per-period netting is handled as on line 27 (refuses on person.edu_over)."
+```

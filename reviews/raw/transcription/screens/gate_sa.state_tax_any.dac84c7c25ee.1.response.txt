@@ -1,0 +1,12 @@
+```yaml
+verdict: "COVERS"
+findings:
+  - kind: "WIDE"
+    situation: "A filer elects to deduct general sales taxes instead of income taxes, yet had state income tax withheld from pay, so the gate holds but line 5a takes no withheld income tax."
+    irs_text: "i1040sca p. 3, Line 5a: \"You can elect to deduct state and local general sales taxes instead of state and local income taxes. You can't deduct both.\""
+    why: "Under the sales-tax election the withheld income tax gets no amount, but the gate still asks. This only costs a question."
+  - kind: "WIDE"
+    situation: "A statutory employee's only W-2 withholding (box 17/19) was already deducted on Schedule C, so the gate holds but the line amount is zero."
+    irs_text: "i1040sca p. 3, Line 5a: \"don't include on line 5a any withheld taxes you deducted on other forms, such as Schedule C, E, or F\""
+    why: "The filer truthfully answers yes, but every withheld dollar is excluded from the line. This only costs a question."
+```

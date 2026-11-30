@@ -1,0 +1,10 @@
+verdict: "NARROW"
+findings:
+  - kind: "NARROW"
+    situation: "On a joint return, the filer (or spouse) used kerosene in the home but also has another Form 4136 fuel credit, such as an off-highway business-use credit for other fuel, and therefore truthfully answers No to wanting the credit for that home kerosene."
+    irs_text: "i1040gi p. 117, Line 12: \"Enter any credit for federal excise taxes paid on fuels that are ultimately used for a nontaxable purpose (for example, an off-highway business use). Attach Form 4136.\""
+    why: "The question asks only about 'that kerosene' used in the home; it does not ask about other fuels or uses reported on the same line 12/Form 4136, so a No answer lets the tool zero the line and ignore the other fuel credit."
+  - kind: "WIDE"
+    situation: "A filer used dyed kerosene, or kerosene bought from a blocked pump, in the home and wants to claim a fuel-tax refund, so answers Yes even though the IRS allows the home-kerosene credit only for undyed kerosene purchased other than from a blocked pump."
+    irs_text: "i4136 p. 2, Part I—Information About Your Business: \"If you are claiming a credit for the tax on undyed kerosene you purchased (other than from a blocked pump) and used in your home during the tax period for heating, lighting, or cooking.\""
+    why: "The question omits the undyed/blocked-pump conditions and asks about wanting to claim, so it can force a refusal although the correct line 12 amount is zero."

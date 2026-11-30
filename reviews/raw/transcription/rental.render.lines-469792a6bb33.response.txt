@@ -1,0 +1,9 @@
+```yaml
+lines:
+  - key: "VIII (c)"
+    status: MATCH
+    reason: "For an activity listed in Part VII, column (c) is column (a) (net loss plus prior-year unallowed loss, columns (b) and (c) of Part IV/V) less column (b) (Part VII column (c)), as the Form 8582 instructions direct. The restatement computes exactly that. An activity not listed in Part VII has no Part VIII row, so zero is consistent."
+  - key: "22"
+    status: MISMATCH
+    reason: "The restatement reports a loss only when the activity is listed in Part VII, so line 22 is zero whenever the loss is not carried into Part VII. That case covers a loss fully absorbed by the special allowance in Part VI, an 8582 line 3 that is zero or more, and a filer who meets the filing exception. The IRS text says otherwise: 'If ... you meet the exception for certain rental real estate activities ... Enter the (loss) from line 21 on line 22.' Form 8582 line 3 says 'all losses are allowed, including any prior year unallowed losses.' Part VI adds that such losses 'are allowed in full and aren't carried over to Part VII. Report all amounts ... on the proper forms and schedules.'"
+```

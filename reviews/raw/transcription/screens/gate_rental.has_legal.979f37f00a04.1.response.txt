@@ -1,0 +1,20 @@
+```yaml
+verdict: "UNCLEAR"
+findings:
+  - kind: "UNCLEAR"
+    situation: "A filer whose only line 10 expense is a tax preparer's fee or tax advice related to the rental may answer no, reading 'Legal and other professional fees' as lawyers' fees only."
+    irs_text: "i1040se p. 6, Line 10: \"Include on line 10 fees for tax advice and the preparation of tax forms related to your rental real estate or royalty properties.\""
+    why: "Tax advice and preparation are the only items the cited text names for line 10, but the gate never mentions them; only the gated question that follows it does. A truthful no would drop a deductible amount."
+  - kind: "UNCLEAR"
+    situation: "The gate is a bare label, not a question, and does not say what period counts or whose fees count on a joint return."
+    irs_text: "i1040se p. 6, Line 10: \"Include on line 10 fees for tax advice and the preparation of tax forms related to your rental real estate or royalty properties.\""
+    why: "Without 'Did you or your spouse pay any ... in 2025?', a filer could take it as asking about the property's history or only their own payments. The gated question uses 'paid in 2025 (your share)', but the gate is the only prompt the filer answers before it."
+  - kind: "UNCLEAR"
+    situation: "A filer with a royalty property who pays for tax advice on it may answer no because the gate says 'this rental property'."
+    irs_text: "i1040se p. 6, Line 10: \"...related to your rental real estate or royalty properties.\""
+    why: "Line 10 also covers royalty properties. If this rental document also handles royalty columns, 'rental property' could lead a royalty filer to answer no."
+  - kind: "WIDE"
+    situation: "A filer whose only professional fees were legal fees to defend title, recover, or develop the property answers yes, but those fees get no line 10 amount."
+    irs_text: "i1040se p. 6, Line 10: \"Do not deduct legal fees paid or incurred to defend or protect title to property, to recover property, or to develop or improve property. Instead, you must capitalize these fees...\""
+    why: "The gate catches fees the IRS text sends to basis. This costs only an extra question, and the help shown with the gated question excludes them."
+```

@@ -1,0 +1,45 @@
+```yaml
+lines:
+  - id: sa.h_zero
+    printed: "(helper)"
+    label: "Zero"
+    type: NonNegDollars
+    expr: {op: param, ref: ss.zero}
+  - id: sa.h_medical_asked
+    printed: "(helper)"
+    label: "Medical and dental expenses were reported as possibly deductible or premiums were paid"
+    type: Bool
+    expr:
+      op: test
+      any:
+        - {op: test, eq: [sa.medical_any, {const: true}]}
+        - {op: test, eq: [sa.medical_premiums, {const: true}]}
+    note: "The source does not say how the screening questions sa.medical_any and sa.medical_premiums govern line 1. This transcription reads them as deciding whether the expense amount sa.line1 is asked at all. When both are No, the entered expenses are taken as zero instead of being left unknown."
+  - id: sa.h_line1_entered
+    printed: "(helper)"
+    label: "Medical and dental expenses entered (other than self-employed health insurance premiums)"
+    type: NonNegDollars
+    expr:
+      op: choose
+      alternatives:
+        - guard: {op: test, eq: [sa.h_medical_asked, {const: true}]}
+          then: sa.line1
+        - guard: {op: test, eq: [sa.h_medical_asked, {const: false}]}
+          then: sa.h_zero
+  - id: sa.h_sehi_unused
+    printed: "(helper)"
+    label: "Medical insurance payments not deductible on Schedule 1 (Form 1040), line 17"
+    type: NonNegDollars
+    expr: {op: sum_over, collection: person, field: person.sehi_unused}
+    note: "i7206 p.2 says: 'any medical insurance payments not deductible on Schedule 1 (Form 1040), line 17, can be included as medical expenses on Schedule A'. The sa.line1 input leaves these payments out and says they are added separately. This line totals them over each person with the published per-person aggregate person.sehi_unused."
+  - id: sa.line1_total
+    printed: "1"
+    label: "Medical and dental expenses (see instructions)"
+    type: NonNegDollars
+    expr: {op: sum, of: [sa.h_line1_entered, sa.h_sehi_unused]}
+  - id: sa.line4
+    printed: "4"
+    label: "Subtract line 3 from line 1. If line 3 is more than line 1, enter -0-"
+    type: NonNegDollars
+    expr: {op: subtract_floor0, from: sa.line1_total, take: sa.line3}
+```

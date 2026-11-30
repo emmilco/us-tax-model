@@ -1,0 +1,10 @@
+verdict: "NARROW"
+findings:
+  - kind: "NARROW"
+    situation: "A filer whose 2024 return was Form 1040-NR and who is not covered by either spouse clause answers No."
+    irs_text: "i1040sd p. 10, Capital Loss Carryover Worksheet—Lines 6 and 14, line 1: Enter the amount from your 2024 Form 1040, 1040-SR, or 1040-NR, line 15."
+    why: "The screen only asks about joint/spouse situations, so this filer can answer No, but the tool computes line 1 using only 2024 Form 1040 or 1040-SR lines 11 and 14, ignoring the 1040-NR that the IRS text includes."
+  - kind: "WIDE"
+    situation: "On a 2025 joint return, both spouses filed separate 2024 returns with Schedule D line 21 losses, but only one spouse actually has a carryover because the other's line 21 loss was not smaller than line 16 and line 15 would not have been negative."
+    irs_text: "i1040sd p. 10: Use this worksheet to figure your capital loss carryovers from 2024 to 2025 if your 2024 Schedule D, line 21, is a loss and (a) that loss is a smaller loss than the loss on your 2024 Schedule D, line 16; or (b) if the amount on your 2024 Form 1040... line 15 would be less than zero... Otherwise, you don’t have any carryovers."
+    why: "The question says Yes merely because each 2024 Schedule D line 21 showed a loss, but the IRS text requires an actual carryover; with only one carryover the tool could use that return's figures rather than refuse."

@@ -1,0 +1,9 @@
+```yaml
+verdict: "WIDE"
+findings:
+  - kind: "WIDE"
+    situation: "A filer whose annuity starting date was before 1987 truthfully reports the cost they have excluded tax free in 1987 and later years, which is a positive amount, but the worksheet skips line 6 for that filer, so the line needs no amount (zero)."
+    source_text: "i1040gi p. 29, SMW line 5: \"If your annuity starting date was before 1987, skip lines 6 and 7 and enter this amount on line 8.\"; line 10: \"Was your annuity starting date before 1987? Yes. STOP\"; p575 p. 12: \"If your annuity starting date is before 1987, you can continue to take your monthly exclusion for as long as you receive your annuity.\""
+    why: "The question \"Amount, if any, recovered tax free in years after 1986\" carries no instruction to enter zero or skip when the annuity starting date was before 1987, and its pointer to last year's line 10 does not apply to that filer. A truthful nonzero answer feeds SMW 6, then line 7 (line 2 minus line 6) and line 8 (smaller of 5 or 7). That can cut the exclusion the text says continues without a cost limit, and overstate line 5b."
+    bound: ""
+```

@@ -1,0 +1,10 @@
+verdict: "FALSE_NO"
+findings:
+  - kind: "FALSE_NO"
+    pattern: "6"
+    who: "A farmer who operates a sole proprietorship on Schedule F and holds Build America Bonds in the farm's brokerage account, with the interest reported as other farm income on Schedule F so it is included in federal AGI on IT-201 line 12, while lines 2, 3, 6 and 11 are zero."
+    why_no: "The gate lists only lines 2, 3, 6 and 11 and calls line 6 'business income'; the farmer's farm business income is on line 12, not in the list, so the computed condition is false and the tool never asks about Build America Bonds."
+    line: "ny_it201.bab_if_interest"
+    irs_text: "ny_it201i p. 5, Item G, Code A6: 'Enter this code if you included Build America Bond interest in your federal adjusted gross income.'"
+    severity: "high"
+    fix: "Broaden the BAB gate to include line 12 (farm income) and other federal AGI lines, or ask directly whether Build America Bond interest was included in federal AGI."

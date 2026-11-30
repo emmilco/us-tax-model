@@ -1,0 +1,35 @@
+```yaml
+lines:
+  - id: ny_it201.item_c
+    printed: "C"
+    label: "Can you be claimed as a dependent on another taxpayer's federal return?"
+    type: Bool
+    expr: {op: copy, from: ny_it201.ask.item_c}
+  - id: ny_it201.line16
+    printed: "16"
+    label: "Other income Identify:"
+    type: Dollars
+    expr: {op: copy, from: s1.line8z}
+    note: "Open point: the supplied pages include no instructions for line 16, so its federal source is not stated. Chosen reading: copy federal Schedule 1 line 8z (other income). It is the only other-income line in the supplied catalog. No new input is added because the interface is closed."
+  - id: ny_it201.line25
+    printed: "25"
+    label: "Taxable refunds, credits, or offsets of state and local income taxes (from line 4)"
+    type: NonNegDollars
+    expr: {op: copy, from: ny_it201.line4}
+    refuses: [ny_it201.ask.inflation_check]
+    note: "The form says to take line 25 from line 4. The instructions also say to enter the amount of an inflation refund check included in federal adjusted gross income, but no input supplies that amount, and the text does not say whether it is already in line 4. Chosen reading: copy line 4, and refuse the return when ny_it201.ask.inflation_check is true."
+  - id: ny_it201.line72
+    printed: "72"
+    label: "Total New York State tax withheld"
+    type: NonNegDollars
+    expr: {op: sum_over, collection: ny_it2, field: ny_it2.state_whole}
+    refuses: [ny_it201.ask.other_withholding]
+    note: "The instructions say to include withholding from Form IT-2, Form IT-1099-R and Form 1099-G. Only the IT-2 (Form W-2) records are available, so other withholding is refused. The IT-2 whole-dollar field is used because the form reports whole dollars only."
+  - id: ny_it201.line73
+    printed: "73"
+    label: "Total New York City tax withheld"
+    type: NonNegDollars
+    expr: {op: sum_over, collection: ny_it2, field: ny_it2.city_whole}
+    refuses: [ny_it201.ask.other_withholding]
+    note: "The instructions say to include withholding from Form IT-2, Form IT-1099-R and Form 1099-G. Only the IT-2 (Form W-2) records are available, so other withholding is refused. The IT-2 whole-dollar field is used because the form reports whole dollars only."
+```

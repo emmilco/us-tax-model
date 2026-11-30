@@ -1,0 +1,9 @@
+```yaml
+verdict: "WIDE"
+findings:
+  - kind: "WIDE"
+    situation: "A filer installed some other qualifying item in 2025 but completed a more expensive Energy Star exterior door in 2024 or 2026, and reports that door because neither the question nor its help limits the doors to 2025."
+    source_text: "i5695 p. 6: \"Line 19d. Enter the QMID(s) and amount(s) you paid for the two next most expensive qualifying exterior doors in 2025.\"; i5695 p. 1: \"costs are treated as being paid when the original installation of the item is completed\""
+    why: "Line 19a must rank only doors whose installation was completed in 2025. The question asks for \"the most expensive exterior door\" with no year, and the door gate (\"Exterior doors were installed\") names no year either, so a door finished in another year can come in."
+    bound: ""
+```

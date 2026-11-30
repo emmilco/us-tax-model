@@ -1,0 +1,22 @@
+lines:
+  - key: "1z"
+    status: MATCH
+    reason: "Within the supported slice, line 1a is the only addition to tax; the refusal excludes other Schedule 2 additions, so entering line 1a matches the IRS total line 1z when no other additions apply."
+  - key: "2"
+    status: MISMATCH
+    reason: "The IRS line says “Alternative minimum tax. Attach Form 6251” and the instructions say “Enter the amount from Form 6251, line 11, on line 2,” but the restatement enters zero unless s2.amt is true; s2.amt does not screen all AMT adjustments and filing triggers that can make Form 6251 line 11 positive."
+  - key: "3"
+    status: MATCH
+    reason: "The IRS line says to add lines 1z and 2, which is exactly what the restatement does."
+  - key: "5"
+    status: MATCH
+    reason: "The IRS line and instructions require the total taxes from Form 4137; the restatement sums each person’s Form 4137 line 13 tax across the return."
+  - key: "6"
+    status: MATCH
+    reason: "The IRS line requires the total taxes from Form 8919; the restatement sums each person’s Form 8919 line 13 tax across the return."
+  - key: "7"
+    status: MATCH
+    reason: "The IRS line says to add lines 5 and 6, which is exactly what the restatement does."
+  - key: "21"
+    status: MISMATCH
+    reason: "The IRS line says “Add lines 4, 7 through 16, 18, and 19,” but the restatement adds only lines 4, 7, 8, 11, 12, and 18; it omits line 14, “Interest on tax due on installment income from the sale of certain residential lots and timeshares,” without a refusal condition naming that exclusion."

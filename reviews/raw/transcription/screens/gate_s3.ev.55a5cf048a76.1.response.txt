@@ -1,0 +1,10 @@
+verdict: "NARROW"
+findings:
+  - kind: "NARROW"
+    situation: "A filer's home charger was physically installed in late 2024 but only became operational (energized, inspected) in 2025, and the filer got no clean vehicle in 2025."
+    irs_text: "i8911 p. 4, Line 5: \"Generally, property is placed in service when it is ready and available for a specific use... For example, an EV charger installed at an individual taxpayer's principal residence will be placed in service when it is operational.\" i8911 p. 1, Purpose of Form: \"alternative fuel vehicle refueling property you placed in service during your tax year\""
+    why: "The IRS test is the date the equipment is placed in service (operational), not the date it is installed, so this filer can truthfully answer no to \"In 2025, did you... install home equipment\". The refueling-credit question (s3.ev_equipment) is then never asked and the 2025 credit is silently dropped."
+  - kind: "WIDE"
+    situation: "A filer who only leased an electric vehicle in 2025 (the help says to count leased vehicles) and installed no equipment answers yes, though no gated line has an amount."
+    irs_text: "i8936 p. 2: \"If the vehicle is leased, only the lessor and not the lessee is entitled to the credit.\""
+    why: "The gate holds but the lessee has no clean vehicle credit, no dealer transfer and no refueling credit. This is by design and costs only a few extra questions."

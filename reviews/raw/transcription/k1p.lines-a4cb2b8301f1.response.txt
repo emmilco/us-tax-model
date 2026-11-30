@@ -1,0 +1,110 @@
+```yaml
+lines:
+  - id: k1p.h_zero
+    printed: "(helper)"
+    label: "Zero (no amount in the box)"
+    type: NonNegDollars
+    expr: {op: param, ref: ss.zero}
+
+  - id: k1p.box9b_if_any
+    printed: "(helper)"
+    label: "Box 9b. Collectibles (28%) gain (loss). Report collectibles gain or loss on line 4 of the 28% Rate Gain Worksheet—Line 18 in the Instructions for Schedule D (Form 1040)."
+    type: Dollars
+    expr:
+      op: choose
+      alternatives:
+        - guard: {op: test, eq: [k1p.has_b9bc, {const: true}]}
+          then: k1p.box9b
+        - guard: {op: test, eq: [k1p.has_b9bc, {const: false}]}
+          then: k1p.h_zero
+    note: "The interface name says 'if any'. The pages say to report the box 9b amount when the box shows one. I read the line as the box 9b amount when box 9b or 9c shows an amount (k1p.has_b9bc), and zero otherwise, so the box 9b input is not needed when both boxes are blank."
+
+  - id: k1p.box9c_if_any
+    printed: "(helper)"
+    label: "Box 9c. Unrecaptured section 1250 gain. Report unrecaptured section 1250 gain from the sale or exchange of the partnership's business assets on line 5 of the Unrecaptured Section 1250 Gain Worksheet—Line 19 in the Instructions for Schedule D (Form 1040)."
+    type: NonNegDollars
+    expr:
+      op: choose
+      alternatives:
+        - guard: {op: test, eq: [k1p.has_b9bc, {const: true}]}
+          then: k1p.box9c
+        - guard: {op: test, eq: [k1p.has_b9bc, {const: false}]}
+          then: k1p.h_zero
+    note: "Read as the box 9c dollar amount when box 9b or 9c shows an amount, and zero otherwise. Two other types of unrecaptured gain are reported on an attached statement and go to worksheet lines 10 and 11: gain from the sale of a partnership interest, and gain from an estate, trust, RIC or REIT. Neither is captured by any input here. A statement of that kind can arise only together with a sale (k1p.r_disposed) or other box 20 codes (k1p.r_b20), and both of those are screened."
+
+  - id: k1p.h_loss
+    printed: "(helper)"
+    label: "Is any current-year amount from this partnership a loss (box 1, 2, 3, 8, 9a or 9b)?"
+    type: Bool
+    expr:
+      op: test
+      any:
+        - op: test
+          all:
+            - {op: test, eq: [k1p.has_b1, {const: true}]}
+            - {op: test, lt: [k1p.box1, {const: 0}]}
+        - op: test
+          all:
+            - {op: test, eq: [k1p.has_b2, {const: true}]}
+            - {op: test, lt: [k1p.box2, {const: 0}]}
+        - op: test
+          all:
+            - {op: test, eq: [k1p.has_b3, {const: true}]}
+            - {op: test, lt: [k1p.box3, {const: 0}]}
+        - op: test
+          all:
+            - {op: test, eq: [k1p.has_b8, {const: true}]}
+            - {op: test, lt: [k1p.box8, {const: 0}]}
+        - op: test
+          all:
+            - {op: test, eq: [k1p.has_b9a, {const: true}]}
+            - {op: test, lt: [k1p.box9a, {const: 0}]}
+        - op: test
+          all:
+            - {op: test, eq: [k1p.has_b9bc, {const: true}]}
+            - {op: test, lt: [k1p.box9b, {const: 0}]}
+    note: "The basis limitation applies to a partner's share of a partnership loss, including a capital loss. The at-risk limitation applies to a loss from an activity. I read both as needing a current-year loss on this K-1. Prior-year unallowed passive losses are not counted here."
+
+  - id: k1p.screened
+    printed: "(helper)"
+    label: "Does this Schedule K-1 report an item, or a situation, that the tool does not compute?"
+    type: Bool
+    expr:
+      op: test
+      any:
+        - {op: test, eq: [k1p.ptp, {const: true}]}
+        - {op: test, eq: [k1p.r_b4b, {const: true}]}
+        - {op: test, eq: [k1p.r_b7, {const: true}]}
+        - {op: test, eq: [k1p.r_b10, {const: true}]}
+        - {op: test, eq: [k1p.r_b11, {const: true}]}
+        - {op: test, eq: [k1p.r_b12, {const: true}]}
+        - {op: test, eq: [k1p.r_b13, {const: true}]}
+        - {op: test, eq: [k1p.r_b14bc, {const: true}]}
+        - {op: test, eq: [k1p.r_b15, {const: true}]}
+        - {op: test, eq: [k1p.r_b16, {const: true}]}
+        - {op: test, eq: [k1p.r_b17, {const: true}]}
+        - {op: test, eq: [k1p.r_b20, {const: true}]}
+        - {op: test, eq: [k1p.r_b21, {const: true}]}
+        - {op: test, eq: [k1p.r_b2223, {const: true}]}
+        - {op: test, eq: [k1p.r_foreign, {const: true}]}
+        - {op: test, eq: [k1p.r_disposed, {const: true}]}
+        - op: test
+          all:
+            - {op: test, eq: [k1p.has_b19, {const: true}]}
+            - op: test
+              any:
+                - {op: test, eq: [k1p.b19_other, {const: true}]}
+                - {op: test, eq: [k1p.dist_over, {const: true}]}
+        - op: test
+          all:
+            - {op: test, eq: [k1p.has_b20z, {const: true}]}
+            - {op: test, eq: [k1p.z_other, {const: true}]}
+        - op: test
+          all:
+            - {op: test, eq: [k1p.h_loss, {const: true}]}
+            - op: test
+              any:
+                - {op: test, eq: [k1p.basis_short, {const: true}]}
+                - {op: test, eq: [k1p.not_at_risk, {const: true}]}
+    note: "The pages do not define this interface. I read it as true when this K-1 needs treatment the tool does not compute: (1) any of the declared k1p screening inputs (PTP item D; boxes 4b, 7, 10 to 13, 14 B/C, 15 other than O, 16, 17, 20 other codes, 21, 22/23; a foreign partnership; a disposition); (2) box 19 with codes other than A, or money distributed beyond basis (gain reported on Form 8949 / section 737 worksheet); (3) code Z showing section 199A dividends or cooperative payments (Form 8995-A / Form 8995 line 6, not captured by k1p.box20z); (4) a current-year loss limited by basis (section 704(d)) or by the at-risk rules (Form 6198). The inputs k1p.trader and k1p.prior_not_active only affect passive/nonpassive classification and Part IV versus Part V placement, so they are not treated as screens. Gated inputs are read only under their gate, assuming known-false short-circuiting in all/any."
+```

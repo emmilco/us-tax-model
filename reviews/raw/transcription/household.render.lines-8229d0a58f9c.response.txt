@@ -1,0 +1,21 @@
+```yaml
+lines:
+  - key: "eic_above_zero"
+    status: MATCH
+    reason: "Worksheet A line 6 is 'This is your earned income credit', and a credit above zero is what is claimed on line 27a. Testing eic line 6 > $0 matches the label. Worksheet B line 11 is not among the pages given, but the restatement only compares whichever line-6 credit the program figures with zero."
+  - key: "eic_claimed"
+    status: MATCH
+    reason: "The IRS flow lets the credit be figured in Step 6 only after Steps 1 to 5 are passed in order. Choosing the above-zero test when eic.eligible is true, and false otherwise, matches that flow. The Step 1 q4, Step 2 q3/Form 4797 and Step 5 clergy branches are excluded by named refusals."
+  - key: "claims_8862_credit"
+    status: MATCH
+    reason: "Schedule 8812 line 12 asks 'Is the amount on line 8 more than the amount on line 11?' and, if No, says 'You cannot take the child tax credit, credit for other dependents, or additional child tax credit.' So line 8 > line 11, or an EIC claim, identifies a return claiming one of these credits."
+  - key: "credit_disallowed_if_claimed"
+    status: MATCH
+    reason: "The input combines the two IRS Form 8862 triggers. One is 'EIC for a year after 1996 was reduced or disallowed for any reason other than a math or clerical error'. The other is 'child tax credit..., additional child tax credit, or credit for other dependents for a year after 2015 was denied or reduced', together with the 2- and 10-year bans. Asking it only when such a credit is claimed, and false otherwise, matches the label."
+  - key: "ctc_disallowed_claim"
+    status: MATCH
+    reason: "The line is computed as its label states: a CTC/ODC figured (line 8 > line 11) and the combined disallowance answer is yes. The combined question is broader than the IRS CTC rule, which only counts CTC, ACTC or ODC history after 2015. It can therefore only over-include cases, which is acceptable if the line is used as a refusal gate."
+  - key: "eic_disallowed_claim"
+    status: MATCH
+    reason: "The line is computed as its label states: EIC claimed and the combined disallowance answer is yes. The combined question is broader than the IRS EIC rule, which only counts EIC reduced or disallowed after 1996 or an EIC disallowance period. It can therefore only over-include cases, which is acceptable if the line is used as a refusal gate."
+```

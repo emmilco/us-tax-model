@@ -1,0 +1,10 @@
+verdict: "NARROW"
+findings:
+  - kind: "NARROW"
+    situation: "A fee-basis state or local government official is paid in fees reported on a Form 1099 or not reported on any form, so the return lists no Form W-2."
+    irs_text: "i1040gi p. 93, Line 12: 'Include the following deductions on line 12. ... • Business expenses of fee-basis state or local government officials. For more details, see Form 2106.'"
+    why: "The cited text allows the fee-basis official deduction without requiring a Form W-2, but the computed condition is false whenever no W-2 is listed. The artist/official question is never asked, so the refusal for this deduction is silently skipped."
+  - kind: "WIDE"
+    situation: "A filer with a W-2 who did some performing-arts work but does not meet the 'qualified performing artist' rules answers yes to the artist/official question."
+    irs_text: "i1040gi p. 93, Line 12: 'Performing-arts-related expenses as a qualified performing artist.'"
+    why: "The broad question 'work as a performing artist' covers filers who don't qualify, which costs only an extra question."

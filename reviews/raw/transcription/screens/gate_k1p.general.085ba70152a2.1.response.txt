@@ -1,0 +1,20 @@
+```yaml
+verdict: "NARROW"
+findings:
+  - kind: "NARROW"
+    situation: "A partner who was a general partner with a working interest in oil or gas wells for only part of 2025, and whose item G shows the limited partner box at year end, answers No under the help text and never reaches the oil-and-gas question."
+    irs_text: "i1065sk1 (2025) p. 8: \"Passive activities don't include the following. ... 3. Working interests in oil or gas wells if you were a general partner.\""
+    why: "The IRS text says only \"if you were a general partner\" and sets no full-year requirement. The help adds Yes only for a general partner's share held \"all through 2025\" and otherwise points to the year-end box, so a part-year general partner truthfully answers No."
+  - kind: "NARROW"
+    situation: "A member-manager of an LLC classified as a partnership checks item G's first box, so the gate is true and the LLC question is never asked, even though the IRS text covers members of LLCs without regard to management role."
+    irs_text: "i1065sk1 (2025) p. 2: \"Some members of other entities, such as ... limited liability companies (LLCs) that are classified as partnerships, may be treated as limited partners for certain purposes\""
+    why: "The is_llc question is asked only when the first box is not checked. Its 'interview ends' check for LLC members with box 1 or 2 amounts therefore never reaches LLC member-managers, who are also members the cited text covers."
+  - kind: "UNCLEAR"
+    situation: "A K-1 has neither box in item G checked, or the partner's status changed during the year."
+    irs_text: "i1065sk1 (2025) p. 2: \"A general partner is a partner who is personally liable for partnership debts.\""
+    why: "The help says to answer No only \"if the second box ... is checked\" and gives no instruction when neither box is checked. A filer could answer either way, and the answer decides which of the two gated questions is reached."
+  - kind: "WIDE"
+    situation: "An LLC member-manager who is not personally liable for partnership debts answers Yes to the gate and is asked the oil-and-gas general-partner question."
+    irs_text: "i1065sk1 (2025) p. 2: \"A general partner is a partner who is personally liable for partnership debts.\""
+    why: "Item G's first box combines general partners with LLC member-managers, so the gate also holds for members who are not general partners under the IRS definition. This costs only an extra question."
+```

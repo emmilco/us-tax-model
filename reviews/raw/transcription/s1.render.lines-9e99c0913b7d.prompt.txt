@@ -1,0 +1,695 @@
+You are checking whether a program's plain-English restatement of each printed line of an IRS form
+or worksheet says what the IRS text says. Work ONLY from the IRS text provided below. Do not rely on
+memory of the tax law or of any software; if the text does not say it, it is not evidence.
+
+# The form
+
+Form id: s1
+Title: Schedule 1 — Additional Income and Adjustments to Income (the lines this tool computes)
+Tax year: 2025
+
+# Restated lines
+
+Each line as the program restates it, with its value type and any refusal rule (a case the program
+declines to compute, naming the form the filer must use instead). Amounts are dollars; a "line N" is
+a line of this form unless another form's id precedes it. A value in quotes after the word helper is
+one of the program's intermediate values; helpers are not printed on the IRS form. Where a line to
+judge is itself a helper (keyed h1, h2, ...), its label states what the program means it to be and
+the restatement is how it is computed; judge both against the text. Other helpers are defined in
+the glossary. "Input" means the filer supplies the amount from the named record.
+
+This is a line-scoped review: only the lines listed here are judged in it; the form's other lines are judged separately.
+
+- printed "8g" (NonNegDollars): Choose — [helper "Did you (or, on a joint return, your spouse) receive an Alaska Permanent Fund dividend in 2025?" = true → helper "Alaska Permanent Fund dividends"] [helper "Did you (or, on a joint return, your spouse) receive an Alaska Permanent Fund dividend in 2025?" = false → helper "Year parameter sales.zero"]
+- printed "8i" (NonNegDollars): Choose — [helper "Did you (or, on a joint return, your spouse) have gambling winnings, or receive a prize or an award, in 2025?" = true → helper "Prizes and awards"] [helper "Did you (or, on a joint return, your spouse) have gambling winnings, or receive a prize or an award, in 2025?" = false → helper "Year parameter sales.zero"]
+- printed "8r" (NonNegDollars): Choose — [helper "Did you (or, on a joint return, your spouse) receive a scholarship or fellowship grant in 2025?" = true → helper "Scholarship and fellowship grants not reported on Form W-2"] [helper "Did you (or, on a joint return, your spouse) receive a scholarship or fellowship grant in 2025?" = false → helper "Year parameter sales.zero"]
+- printed "8c" (NonNegDollars): Choose — [helper "Was any of your debt canceled or forgiven in 2025?" = true → helper "Cancellation of debt, when a debt was canceled"] [helper "Was any of your debt canceled or forgiven in 2025?" = false → helper "Year parameter sales.zero"]
+
+# Glossary of helper values and gates
+
+A gate named in a refusal ("when X is true") is listed by its id with its label and restatement.
+Within a glossary entry, an unqualified line name belongs to the form named on that entry.
+
+- s1.alaska_any "Did you (or, on a joint return, your spouse) receive an Alaska Permanent Fund dividend in 2025?" (Bool): Input — Did you (or, on a joint return, your spouse) receive an Alaska Permanent Fund dividend in 2025?
+- s1.alaska_dividend "Alaska Permanent Fund dividends" (NonNegDollars): Input — Alaska Permanent Fund dividends paid to you (and, on a joint return, your spouse) in 2025, as shown on the document the state of Alaska sends with the payment, without reducing them by any energy relief payment, and not counting a child's dividend, even one paid to you, which is the child's income; zero if none
+- s1.zero "Year parameter sales.zero" (NonNegDollars): Enter $0 (sales.zero).
+- s1.winnings_any "Did you (or, on a joint return, your spouse) have gambling winnings, or receive a prize or an award, in 2025?" (Bool): Input — Did you (or, on a joint return, your spouse) have gambling winnings, or receive a prize or an award, in 2025?
+- s1.prizes "Prizes and awards" (NonNegDollars): Input — Prizes and awards you (and, on a joint return, your spouse) received in 2025 that are not gambling winnings, not wages from an employer and not Olympic or Paralympic medals or USOC prize money (for example a contest, quiz or drawing prize, or a scholarship prize you need not use for education), goods or services at their fair market value; leave out a prize you refused, a prize transferred under the section 74(b) rules and a prize related to a business whose income is reported on Schedule C; count prize points in the year they are paid or made available; zero if none
+- s1.scholarship_any "Did you (or, on a joint return, your spouse) receive a scholarship or fellowship grant in 2025?" (Bool): Input — Did you (or, on a joint return, your spouse) receive a scholarship or fellowship grant in 2025?
+- s1.scholarship_taxable "Scholarship and fellowship grants not reported on Form W-2" (NonNegDollars): Input — Scholarship and fellowship grants you (and, on a joint return, your spouse) received in 2025 that are not reported on a Form W-2; if you were a degree candidate, only the part used for expenses other than tuition and course-related expenses (for example room, board and travel), plus any part that is payment for teaching, research or other services required as a condition for receiving the grant; zero if none
+- s1.cod_any "Was any of your debt canceled or forgiven in 2025?" (Bool): Input — Was any of your (or, on a joint return, your spouse's) debt canceled or forgiven in 2025 (for example, you received a Form 1099-C, a lender forgave a debt you owed without one, a lender took a discount off a loan you paid off early, or a loan modification reduced what you owed)?
+- s1.cod_figured "Cancellation of debt, when a debt was canceled" (NonNegDollars): Choose — [helper "Any canceled nonbusiness debt" = true → helper "Canceled nonbusiness debt, before the screen for exceptions, exclusions and other debts"] [helper "Any canceled nonbusiness debt" = false → helper "Year parameter sales.zero"]
+- s1.has_cod "Any canceled nonbusiness debt" (Bool): helper "Canceled nonbusiness debt (Form 1099-C box 2, and any canceled nonbusiness debt with no Form 1099-C)" > $0 (sales.zero)
+- s1.cod_refused "Canceled nonbusiness debt, before the screen for exceptions, exclusions and other debts" (NonNegDollars): Enter the amount from helper "Canceled nonbusiness debt (Form 1099-C box 2, and any canceled nonbusiness debt with no Form 1099-C)".
+    refusal: when s1.cod_unsupported is true, cannot complete Form 982, Pub. 4681 exceptions, business or farm debt, foreclosures and repossessions. Canceled debt that is excluded from income or excepted, business, rental or farm debt, debt canceled in a foreclosure, repossession or abandonment, deductible interest, nonrecourse debt and debt owed jointly with another person are outside this tool; only fully taxable canceled nonbusiness debt is computed.
+- s1.cod_amount "Canceled nonbusiness debt (Form 1099-C box 2, and any canceled nonbusiness debt with no Form 1099-C)" (NonNegDollars): Input — Canceled nonbusiness debt: the total of box 2 of your (or, on a joint return, your spouse's) Forms 1099-C, plus any canceled nonbusiness debt for which you received no Form 1099-C; zero if none. On a joint return, count a debt both spouses owed once, even if each received a Form 1099-C for the whole amount. Count a debt in the year it was actually canceled, whatever year a Form 1099-C reports it in
+- s1.cod_unsupported "Does any of these apply to a canceled debt: an exception or exclusion (Form 982), a business, rental or farm debt, a foreclosure, repossession or abandonment, deductible interest or other deductible debt, a debt you were not personally liable for, or a debt owed jointly with someone who is not on this return?" (Bool): Input — Does any of these apply to a canceled debt?
+
+    - it was canceled in a bankruptcy case or while you (or, on a joint return, your spouse) were insolvent, or is otherwise excluded from income (Form 982, for example qualified principal residence indebtedness)
+    - it was a student loan, was canceled as a gift or inheritance, was a reduction of the price of property you bought from the seller, or was owed to a corporation in which you hold stock
+    - it was a business, rental or farm debt
+    - it was canceled in connection with a foreclosure, repossession or abandonment of property (Form 1099-C box 7, or a Form 1099-A)
+    - it includes interest (Form 1099-C box 3) or any other amount (for example an unpaid medical bill) that would have been deductible if you had paid it
+    - you (or, on a joint return, your spouse) were not personally liable for it (box 5)
+    - you (or, on a joint return, your spouse) were liable for it together with someone who is not on this return
+
+# What to decide
+
+For each printed line, compare the restatement with what the IRS text says for that line: the line's
+own words on the form or worksheet, and any instruction text for it in the pages given. Decide:
+
+- MATCH: the restatement computes what the IRS line says, allowing for wording. A refusal or a
+  helper may narrow a line to the cases the program supports; that is still a MATCH when the
+  restatement is right within those cases and the refusal names what is excluded.
+- MISMATCH: the restatement computes something different from the IRS line: a different operand,
+  direction, rate, threshold, condition, rounding or omission that would change the value. Quote
+  the IRS words that differ.
+- UNCLEAR: the restatement cannot be judged from the IRS text given. Say what is missing.
+
+Judge every line listed above, in order, exactly once, keyed exactly as shown in quotes after
+"printed" (a printed number, or a marker qualified by a line id when rows share it) or by its helper name.
+
+# Output
+
+Return ONLY a YAML document of the form
+
+lines:
+  - key: "<printed number or helper name>"
+    status: MATCH | MISMATCH | UNCLEAR
+    reason: "<one or two sentences; for MISMATCH quote the IRS text that differs>"
+
+No prose before or after the YAML.
+
+# IRS text (archived snapshots; page markers show document, revision and page)
+
+===== f1040s1 (2025; created 2025-07-25) page 1 of 2, as laid out =====
+SCHEDULE 1                                                                                                                    OMB No. 1545-0074
+                                Additional Income and Adjustments to Income
+(Form 1040)
+Department of the Treasury
+                                               Attach to Form 1040, 1040-SR, or 1040-NR.                                       2025
+                                                                                                                              Attachment
+Internal Revenue Service          Go to www.irs.gov/Form1040 for instructions and the latest information.                     Sequence No. 01
+Name(s) shown on Form 1040, 1040-SR, or 1040-NR                                                             Your social security number
+
+
+For 2025, enter the amount reported to you on Form(s) 1099-K that was included in error or for personal items
+sold at a loss . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .
+Note: The remaining amounts reported to you on Form(s) 1099-K should be reported elsewhere on your return depending on the
+nature of the transaction. See www.irs.gov/1099k.
+  Part I       Additional Income
+  1   Taxable refunds, credits, or offsets of state and local income taxes . . . . . . . . . .               .   .        1
+  2a  Alimony received . . . . . . . . . . . . . . . . . . . . . . . . . .                                   .   .       2a
+    b Date of original divorce or separation agreement (see instructions):
+  3   Business income or (loss). Attach Schedule C . . . . . . . . . . . . . . . . .                         . .         3
+  4   Other gains or (losses). Check if any from Form(s):       4797          4684     . . . . . . .         . .         4
+  5   Rental real estate, royalties, partnerships, S corporations, trusts, etc. Attach Schedule E . . .      .  .        5
+  6   Farm income or (loss). Attach Schedule F . . . . . . . . . . . . . . . . . .                           . .         6
+  7   Unemployment compensation. If you repaid a 2025 overpayment (see instructions), check here              and
+      enter amount repaid:                          . . . . . . . . . . . . . . . . . .                      . .         7
+  8   Other income:
+    a Net operating loss . . . . . . . . . . . . . . . . . . . .                           8a (                      )
+    b Gambling . . . . . . . . . . . . . . . . . . . . . . .                               8b
+    c Cancellation of debt . . . . . . . . . . . . . . . . . . .                           8c
+    d Foreign earned income exclusion from Form 2555 . . . . . . . . .                     8d (                      )
+    e Income from Form 8853 . . . . . . . . . . . . . . . . . .                            8e
+    f Income from Form 8889 . . . . . . . . . . . . . . . . . .                             8f
+    g Alaska Permanent Fund dividends         . . . . . . . . . . . . . .                  8g
+    h Jury duty pay . . . . . . . . . . . . . . . . . . . . .                              8h
+    i Prizes and awards . . . . . . . . . . . . . . . . . . . .                             8i
+    j Activity not engaged in for profit income     . . . . . . . . . . . .                 8j
+    k Stock options . . . . . . . . . . . . . . . . . . . . .                              8k
+    l Income from the rental of personal property if you engaged in the rental for
+      profit but were not in the business of renting such property . . . . . .              8l
+    m Olympic and Paralympic medals and USOC prize money (see instructions) .              8m
+    n Section 951(a) inclusion (see instructions) . . . . . . . . . . . .                  8n
+    o Section 951A(a) inclusion (see instructions) . . . . . . . . . . . .                 8o
+    p Section 461(l) excess business loss adjustment . . . . . . . . . .                   8p
+    q Taxable distributions from an ABLE account (see instructions) . . . . .              8q
+    r Scholarship and fellowship grants not reported on Form W-2 . . . . . .                8r
+    s Nontaxable amount of Medicaid waiver payments included on Form 1040, line
+      1a or 1d . . . . . . . . . . . . . . . . . . . . . . .                               8s (                      )
+    t Pension or annuity from a nonqualifed deferred compensation plan or a
+      nongovernmental section 457 plan . . . . . . . . . . . . . .                          8t
+    u Wages earned while incarcerated . . . . . . . . . . . . . . .                        8u
+    v Digital assets received as ordinary income not reported elsewhere. See
+      instructions . . . . . . . . . . . . . . . . . . . . . .                             8v
+    z Other income. List type and amount:
+
+                                                                                    8z
+  9     Total other income. Add lines 8a through 8z . . . . . . . . . . . . . . . . . . .                                9
+ 10     Combine lines 1 through 7 and 9. This is your additional income. Enter here and on Form 1040,
+        1040-SR, or 1040-NR, line 8 . . . . . . . . . . . . . . . . . . . . . . . .                                      10
+For Paperwork Reduction Act Notice, see your tax return instructions.        Cat. No. 71479F         Schedule 1 (Form 1040) 2025 Created 7/25/25
+
+
+===== f1040s1 (2025; created 2025-07-25) page 2 of 2, as laid out =====
+Schedule 1 (Form 1040) 2025                                                                                                            Page 2
+  Part II     Adjustments to Income
+ 11     Educator expenses       . . . . . . . . . . . . . . . . . . . . . . . . . . .                                11
+ 12     Certain business expenses of reservists, performing artists, and fee-basis government officials. Attach
+        Form 2106 . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .                                        12
+ 13     Health savings account deduction. Attach Form 8889 . . . . . . . . . . . . . . . .                           13
+ 14     Moving expenses for members of the Armed Forces. Attach Form 3903. If claiming only storage fees
+        (see instructions), check here      . . . . . . . . . . . . . . . . . . . . . . .                            14
+ 15     Deductible part of self-employment tax. Attach Schedule SE . . . . . . . . . . . . . .                       15
+ 16     Self-employed SEP, SIMPLE, and qualified plans . . . . . . . . . . . . . . . . . .                           16
+ 17     Self-employed health insurance deduction . . . . . . . . . . . . . . . . . . . .                             17
+ 18     Penalty on early withdrawal of savings . . . . . . . . . . . . . . . . . . . . .                             18
+ 19a    Alimony paid . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .                                    19a
+    b   Recipient’s SSN      . . . . . . . . . . . . . . . . . . . . . .
+    c   Date of original divorce or separation agreement (see instructions):
+ 20     IRA deduction. If you are married filing separately and lived apart from your spouse for the entire year
+        (see instructions), check here      . . . . . . . . . . . . . . . . . . . . . . .                            20
+ 21     Student loan interest deduction . . . . . . . . . . . . . . . . . . . . . . .                                21
+ 22     Reserved for future use . . . . . . . . . . . . . . . . . . . . . . . . . .                                  22
+ 23     Archer MSA deduction . . . . . . . . . . . . . . . . . . . . . . . . . .                                     23
+ 24     Other adjustments:
+    a   Jury duty pay (see instructions)    . . . . . . . . . . . . . . .                 24a
+    b   Deductible expenses related to income reported on line 8l from the rental of
+        personal property engaged in for profit . . . . . . . . . . . . .                 24b
+    c   Nontaxable amount of the value of Olympic and Paralympic medals and USOC
+        prize money reported on line 8m . . . . . . . . . . . . . . .                     24c
+    d   Reforestation amortization and expenses . . . . . . . . . . . .                   24d
+    e   Repayment of supplemental unemployment benefits under the Trade Act of
+        1974 . . . . . . . . . . . . . . . . . . . . . . . .                              24e
+    f   Contributions to section 501(c)(18)(D) pension plans . . . . . . . . .            24f
+    g   Contributions by certain chaplains to section 403(b) plans . . . . . . .          24g
+    h   Attorney fees and court costs for actions involving certain unlawful
+        discrimination claims (see instructions) . . . . . . . . . . . . .                24h
+    i   Attorney fees and court costs you paid in connection with an award from the
+        IRS for information you provided that helped the IRS detect tax law violations 24i
+    j   Housing deduction from Form 2555 . . . . . . . . . . . . . .                      24j
+    k   Excess deductions of section 67(e) expenses from Schedule K-1 (Form 1041)         24k
+    z   Other adjustments. List type and amount:
+
+                                                                                  24z
+ 25     Total other adjustments. Add lines 24a through 24z . . . . . . . . . . . . . . . . .                         25
+ 26     Add lines 11 through 23 and 25. These are your adjustments to income. Enter here and on Form
+        1040, 1040-SR, or 1040-NR, line 10 . . . . . . . . . . . . . . . . . . . . . .                               26
+                                                                                                                   Schedule 1 (Form 1040) 2025
+
+
+===== i1040gi (2025; printed date 2026-02-25) page 91 of 126, in reading order =====
+sporadic activity). Instead, see the Instructions for Recipient included on Form 1099-MISC, or 1099-NEC, to find out where to report that income. For more information about what is being reported on Form 1099-K, see the Instructions for Payee included on that form and visit IRS.gov/1099K.
+Line 8a
+Net operating loss (NOL) deduction. Enter any deduction for an NOL from an earlier year. Enter the amount in the preprinted parentheses (as a negative number). The amount of your deduction will be subtracted from the other amounts of income listed on lines 8b through 8z. See the Instructions for Form 172 for details.
+Line 8b
+Gambling. Enter gambling winnings not attributable to a trade or business. Gambling winnings include lotteries, raffles, a lump-sum payment from the sale of a right to receive future lottery payments, etc. For details on gambling losses, see the instructions for Schedule A, line 16.
+Attach Form(s) W-2G to Form
+1040 or 1040-SR if any federal
+TIP
+income tax was withheld.
+Line 8c
+Cancellation of debt. Enter any canceled debt. Canceled debt may be shown in box 2 of Form 1099-C. However, part or all of your income from cancellation of debt may be nontaxable. See Pub. 4681 or go to IRS.gov and enter “canceled debt” or “foreclosure” in the search box.
+Line 8d
+Foreign earned income exclusion and housing exclusion from Form 2555. Enter the amount of your foreign earned income and housing exclusion from Form 2555, line 45. Enter the amount in the preprinted parentheses (as a negative number). The amount from Form 2555, line 45, will be subtracted from the other amounts of income listed on lines 8a through 8c and lines 8e through 8z.
+Complete the Foreign Earned Income Tax Worksheet if you enter an amount on Form 2555, line 45.
+Line 8e
+Income from Form 8853. Enter the total of the amounts from Form 8853, lines 8, 12, and 26. See Pub. 969.
+You may have to pay an additional tax if you received a taxable distribution from an Archer MSA or Medicare Advantage MSA. See the Instructions for Form 8853.
+!
+CAUTION
+Line 8f
+Income from Form 8889. Enter the total of the amounts from Form 8889, lines 16 and 20.
+You may have to pay an additional tax if you received a taxable distribution from a health savings account. See the Instructions for Form 8889.
+!
+CAUTION
+Line 8h
+Jury duty pay. Enter any jury duty pay and see the instructions for line 24a.
+Line 8i
+Prizes and awards. Enter prizes and awards but see the instructions for line 8m, Olympic and Paralympic medals and USOC prize money, later.
+Line 8j
+Activity not engaged in for profit income. See Pub. 525.
+Line 8k
+Stock options. Enter any income from the exercise of stock options not otherwise reported on Form 1040 or 1040-SR, line 1h.
+Line 8l
+Income from the rental of personal property if you engaged in the rental for profit but were not in the business of renting such property. Also see the instructions for line 24b, later.
+Line 8m
+Olympic and Paralympic medals and USOC prize money. The value of Olympic and Paralympic medals and the amount of United States Olympic Committee (USOC) prize money you receive on account of your participation in the Olympic or Paralympic Games may be nontaxable. These amounts should be reported to you in box 3 of Form 1099-MISC. To see if these amounts are nontaxable, first figure your adjusted gross income, including the amount of your medals and prize money. If your adjusted gross income is not more than $1,000,000 ($500,000 if married filing separately), these amounts are nontaxable and you should include the amount in box 3 of Form 1099-MISC on line 8m, then subtract it by including it on line 24c.
+Line 8n
+Section 951(a) inclusion. Section 951 generally requires that a U.S. shareholder of a controlled foreign corporation include in income its pro rata share of the corporation’s subpart F income and its amount determined under section 956. Enter on line 8n the sum of any amounts reported on lines 1a through 1h and line 2 of your Forms 5471, Schedule(s) I.
+Line 8o
+Section 951A(a) inclusion. Section 951A generally requires that a U.S. shareholder of a controlled foreign corporation include in income its global intangible low-taxed income (GILTI). Enter on line 8o from your Forms 8992 the sum of any amounts reported on Part II, line 5. Remember to attach copies of your Forms 8992.
+If you made a section 962 election and have an income inclusion under section 951 or 951A, do not report that income on line 8n or 8o, as applicable. Instead, report the tax with respect to the section 962 election on Form 1040 or 1040-SR, line 16, and attach a statement showing how you figured the tax that includes the gross amounts of section 951 and section 951A income.
+!
+CAUTION
+91
+
+
+===== i1040gi (2025; printed date 2026-02-25) page 92 of 126, in reading order =====
+Line 8p
+461(l) excess business loss adjustment. Enter the amount of your excess business loss from Form 461, line 16.
+Line 8q
+Taxable distributions from an ABLE account. Distributions from this type of account may be taxable if (a) they are more than the designated beneficiary’s qualified disability expenses, and (b) they were not included in a qualified rollover. See Pub. 907 for more information.
+You may have to pay an additional tax if you received a taxable distribution from an ABLE account. See the Instructions for Form 5329.
+!
+CAUTION
+Line 8r
+Scholarship and fellowship grants not reported on Form W-2. Enter the amount of scholarship and fellowship grants not reported on Form W-2. However, if you were a degree candidate, include on line 8r only the amounts you used for expenses other than tuition and course-related expenses. For example, amounts used for room, board, and travel must be reported on line 8r.
+Line 8s
+Nontaxable amount of Medicaid waiver payments included on Form 1040, line 1a or 1d. Certain Medicaid waiver payments you received for caring for someone living in your home with you may be nontaxable. Your nontaxable Medicaid waiver payments should be reported to you on Form(s) W-2 in box 12, Code II. If nontaxable payments were reported to you in box 1 of Form(s) W-2, report the amount on Form 1040 or 1040-SR, line 1a. If you did not receive a Form W-2 for nontaxable payments, or you received nontaxable payments that you didn’t report on line 1a, and choose to include nontaxable amounts in earned income for purposes of claiming a credit or other tax benefit, report the amount on Form 1040 or 1040-SR, line 1d. Then, on line 8s, enter the total amount of the nontaxable payments reported on Form 1040 or 1040-SR, line 1a or 1d, in
+the entry space in the preprinted parentheses (as a negative number). For more information about these payments, see Pub. 525. If you do not have a separate trade or business of providing these services, enter any nontaxable Medicaid waiver payments on Schedule 1, line 8s. Also, enter your Medicaid waiver payments reported on Form 1099-MISC or Form 1099-NEC on Form 1040, line 1d.
+Line 8t
+Pension or annuity from a nonqualified deferred compensation plan or a nongovernmental section 457 plan. Enter the amount that you received as a pension or annuity from a nonqualified deferred compensation plan or a nongovernmental 457 plan. This may be shown in box 11 of Form W-2. If you received such an amount but box 11 is blank, contact your employer or the payer for the amount received.
+Line 8u
+Wages earned while incarcerated. Enter the amount that you received for services performed while an inmate in a penal institution. You may receive Form(s) W-2 or Form(s) 1099.
+Line 8v
+Digital assets not reported elsewhere. If, in 2025, you received ordinary income in connection with digital assets that isn’t reported elsewhere on your return (for example, digital assets, such as income from forks, staking, or mining, which aren’t wages reported on line 1a or capital gain or loss reported on Form 8949 and Schedule D), report this income on line 8v. Don’t report a gift or inheritance of digital assets on line 8v. For more information, go to IRS.gov/ Digital-Assets If you used a broker to effect the sale of a digital asset, your broker should send you Form 1099-DA. You must answer the digital asset question on Form 1040 whether or not you received a Form 1099-DA.
+Line 8z
+Other income. Use line 8z to report any taxable income not reported else-
+where on your return or other schedules. List the type and amount of income. If necessary, include a statement showing the required information. For more details, see Miscellaneous Income in Pub. 525. Examples of income to report on line 8z include the following. • Reimbursements or other amounts received for items deducted in an earlier year, such as medical expenses, real estate taxes, general sales taxes, or home mortgage interest. See Recoveries in Pub. 525 for details on how to figure the amount to report. • Reemployment trade adjustment assistance (RTAA) payments. These payments should be shown in box 5 of Form 1099-G. • Loss on certain corrective distributions of excess deferrals. See Retirement Plan Contributions in Pub. 525. • Dividends on insurance policies if they exceed the total of all net premiums you paid for the contract. • Recapture of a charitable contribution deduction relating to the contribution of a fractional interest in tangible personal property. See Fractional Interest in Tangible Personal Property in Pub. 526. Interest and an additional 10% tax apply to the amount of the recapture. See the instructions for Schedule 2, line 17g. • Recapture of a charitable contribution deduction if the charitable organization disposes of the donated property within 3 years of the contribution. See Recapture if no exempt use in Pub. 526. • Taxable part of disaster relief payments. See Pub. 525 to figure the taxable part, if any. If any of your disaster relief payment is taxable, attach a statement showing the total payment received and how you figured the taxable part. • Taxable distributions from a Coverdell education savings account (ESA) or a qualified tuition program (QTP). Distributions from these accounts may be taxable if (a) in the case of distributions from a QTP, they are more than the qualified higher education expenses of the designated beneficiary in 2025 or, in the case of distributions from an ESA, they are more than the qualified education expenses of the designated beneficiary in 2025; and (b) they were not included in a qualified rollover. Nontaxa-
+92
+
+
+===== p4681 (2025) page 3 of 18, in reading order =====
+Principal Residence Indebtedness under Exclusions in chapter 1 to see if you can exclude part or all of the canceled debt from income. If you can exclude part or all of the canceled debt from income, you should also read Qualified Principal Residence Indebtedness under Reduction of Tax Attributes in chapter 1.
+1.
+Canceled Debts
+This chapter discusses the tax treatment of canceled debts.
+General Rules
+Generally, if a debt for which you are personally liable is forgiven or discharged for less than the full amount owed, the debt is considered canceled in whatever amount it remained unpaid. There are exceptions to this rule, discussed under Exceptions, later. Generally, you must include the canceled debt in your income. However, you may be able to exclude the canceled debt. See Exclusions, later.
+Example. You owed your friend $1,000. Your friend agreed to accept and you paid $400 in satisfaction of the entire debt. You have canceled debt of $600.
+Example. You owed your friend $1,000. You both agreed that you would provide your friend with services (instead of money) in full satisfaction of the debt. You don’t have canceled debt. Instead, you have income from services.
+A debt includes any indebtedness:
+• For which you are liable, or • Subject to which you hold property.
+Debt for which you are personally liable is recourse debt. All other debt is nonrecourse debt.
+If you aren’t personally liable for the debt, you don’t have ordinary income from the cancellation of debt unless you retain the collateral and either: • The lender offers a discount for the early payment of the debt, or • The lender agrees to a loan modification that results in the reduction of the principal balance of the debt.
+See Discounts and Loan Modifications, later.
+However, upon the disposition of the property securing a nonrecourse debt, the amount realized includes the entire unpaid amount of the debt, not just the FMV of the property. As a result, you may realize a gain or loss if the outstanding debt immediately before the disposition is more or less than your adjusted basis in the property. For more details on figuring your gain or loss, see chapter 2 of this publication or see Pub. 544.
+There are several exceptions and exclusions that may result in part or all of a canceled debt being nontaxable. See Exceptions and Exclusions, later. You must report any taxable canceled debt as ordinary income on: • Schedule 1 (Form 1040), line 8c, if the debt is a nonbusiness debt; • Schedule C (Form 1040), line 6, if the debt is related to a nonfarm sole proprietorship; • Schedule E (Form 1040), line 3, if the debt is related to nonfarm rental of real property; • Form 4835, line 6, if the debt is related to a farm rental activity for which you use Form 4835 to report farm rental income based on crops or livestock produced by a tenant; or • Schedule F (Form 1040), line 8, if the debt is farm debt and you are a farmer.
+Form 1099-C
+If you receive a Form 1099-C, that means an applicable entity has reported an identifiable event to the IRS regarding a debt you owe. For information on the reasons an applicable entity files Form 1099-C, see Identifiable event codes, later. Unless you meet one of the exceptions or exclusions discussed later, this canceled debt is ordinary income and must be reported on the appropriate form discussed above.
+If you had a student loan that was discharged after December 31, 2020, and the amount of the discharged loan is nontaxable, you won’t receive a Form 1099-C from the lender or servicer of your student loan.
+TIP
+An applicable entity includes the following.
+1. A financial institution.
+2. A credit union.
+3. Any of the following, its successor, or subunit of one of the following.
+a. The Federal Deposit Insurance Corporation (FDIC).
+b. The Resolution Trust Corporation (RTC).
+c. The National Credit Union Administration (NCUA).
+d. Any other federal executive agency, including government corporations, any military department, the U.S. Postal Service, or the Postal Rate Commission.
+4. A corporate subsidiary of a financial institution or credit union (if the affiliation subjects the subsidiary to federal or state regulation).
+5. A federal government agency, including a department, an agency, a court or court administrative office, or a judicial or legislative instrumentality.
+6. Any organization of which lending money is a significant trade or business.
+For more information on the applicable entities that must file a Form 1099-C, see the Instructions for Forms 1099-A and 1099-C, available at irs.gov/instructions/i1099ac.
+Identifiable event codes. Box 6 of Form 1099-C should indicate the reason the creditor filed this form. The codes shown in box 6 are explained next. Also, see the chart after the explanation for a quick reference guide for the codes used in box 6.
+Code A—Bankruptcy. Code A is used to identify cancellation of debt as a result of a title 11 bankruptcy case. See Bankruptcy, later.
+Code B—Other judicial debt relief. Code B is used to identify cancellation of debt as a result of a receivership, foreclosure, or similar federal or state court proceeding other than bankruptcy.
+Code C—Statute of limitations or expiration of deficiency period. Code C is used to identify cancellation of debt either when the statute of limitations for collecting the debt expires or when the statutory period for filing a claim or beginning a deficiency judgment proceeding expires. In the case of the expiration of a statute of limitations, an identifiable event occurs only if and when your affirmative defense of the statute of limitations is upheld in a final judgment or decision in a judicial proceeding, and the period for appealing the judgment or decision has expired.
+Code D—Foreclosure election. Code D is used to identify cancellation of debt when the creditor elects foreclosure remedies that statutorily end or bar the creditor’s right to pursue collection of the debt. This event applies to a mortgage lender or holder who is barred from pursuing debt collection after a power of sale in the mortgage or deed of trust is exercised.
+Code E—Debt relief from probate or similar proceeding. Code E is used to identify cancellation of debt as a result of a probate court or similar legal proceeding.
+Code F—By agreement. Code F is used to identify cancellation of debt as a result of an agreement between the creditor and the debtor to cancel the debt at less than full consideration.
+Code G—Decision or policy to discontinue collection. Code G is used to identify cancellation of debt as a result of a decision or a defined policy of the creditor to discontinue collection activity and cancel the debt. For purposes of this identifiable event, a defined policy includes both a written policy and the creditor’s established business practice.
+Code H—Other actual discharge before identifiable event. Code H is used to identify an actual cancellation of debt that occurs before any of the identifiable events described in codes A through G.
+Publication 4681 (2025)
+Chapter 1
+Canceled Debts
+3
+
+
+===== p4681 (2025) page 4 of 18, in reading order =====
+Form 1099-C Reference Guide for Box 6 Identifiable Event Codes
+A Bankruptcy
+B Other judicial debt relief
+C Statute of limitations or expiration of deficiency period
+D Foreclosure election
+E Debt relief from probate or similar proceeding
+F By agreement
+G Decision or policy to discontinue collection
+H Other actual discharge before identifiable event
+Even if you didn’t receive a Form 1099-C, you must report canceled debt as gross income on your tax return unless one of the exceptions or exclusions described later applies.
+!
+CAUTION
+Amount of canceled debt. The amount in box 2 of Form 1099-C may represent some or all of the debt that has been canceled. The amount in box 2 will include principal and may include interest and other nonprincipal amounts (such as fees or penalties). Unless you meet one of the exceptions or exclusions discussed later, the amount of the debt that has been canceled is ordinary income and must be reported on the appropriate form, as discussed earlier.
+Interest included in canceled debt. If any interest is included in the amount of canceled debt in box 2, it will be shown in box 3. Whether the interest portion of the canceled debt must be included in your income depends on whether the interest would be deductible if you paid it. See Deductible Debt under Exceptions, later.
+Persons who each receive a Form 1099-C showing the full amount of debt. If you and another person were jointly and severally liable for a canceled debt, each of you may get a Form 1099-C showing the entire amount of the canceled debt. However, you may not have to report that entire amount as income. The amount, if any, you must report depends on all the facts and circumstances, including: • State law, • The amount of debt proceeds each person received, • How much of any interest deduction from the debt was claimed by each person, • How much of the basis of any co-owned property bought with the debt proceeds was allocated to each co-owner, and • Whether the canceled debt qualifies for any of the exceptions or exclusions described in this publication.
+See Example 3 under Insolvency, later.
+Discounts and Loan Modifications
+If a lender discounts (reduces) the principal balance of a loan because you pay it off early, or agrees to a loan modification (a “workout”) that includes a reduction in the principal balance of a loan, the amount of the discount or the amount of principal reduction is canceled debt. However, if the debt is nonrecourse and you didn’t retain the collateral, you don’t have cancellation of debt income. The amount of the canceled debt must be included in income
+unless one of the exceptions or exclusions described later applies. For more details, see Exceptions and Exclusions, later.
+Sales or Other Dispositions (Such as Foreclosures and Repossessions)
+Recourse debt. If you owned property that was subject to a recourse debt in excess of the FMV of the property, the lender’s foreclosure or repossession of the property is treated as a sale or disposition of the property by you and may result in your realization of gain or loss. The gain or loss on the disposition of the property is measured by the difference between the FMV of the property at the time of the disposition and your adjusted basis (usually your cost) in the property. The character of the gain or loss (such as ordinary or capital) is determined by the character of the property. If the lender forgives all or part of the amount of the debt in excess of the FMV of the property, the cancellation of the excess debt may result in ordinary income. The ordinary income from the cancellation of debt (the excess of the canceled debt over the FMV of the property) must be included in your gross income reported on your tax return unless one of the exceptions or exclusions described later applies. For more details, see Exceptions and Exclusions, later.
+Nonrecourse debt. If you owned property that was subject to a nonrecourse debt in excess of the FMV of the property, the lender’s foreclosure on the property doesn’t result in ordinary income from the cancellation of debt. The entire amount of the nonrecourse debt is treated as an amount realized on the disposition of the property. The gain or loss on the disposition of the property is measured by the difference between the total amount realized (the entire amount of the nonrecourse debt plus the amount of cash and the FMV of any property received) and your adjusted basis in the property. The character of the gain or loss is determined by the character of the property.
+More information. See chapter 2 of this publication and Pubs. 523, 544, and 551 for more details.
+Abandonments
+Recourse debt. If you abandon property that secures a debt for which you are personally liable (recourse debt) and the debt is canceled, you will realize ordinary income equal to the canceled debt. You must report this income on your tax return unless one of the exceptions or exclusions described later applies. For more details, see Exceptions and Exclusions, later. This income is separate from any amount realized from the abandonment of the property. For more details, see chapter 3.
+Nonrecourse debt. If you abandon property that secures a debt for which you aren’t personally liable (nonrecourse debt), you may realize gain or loss but won’t have cancellation of indebtedness income.
+Stockholder Debt
+If you are a stockholder in a corporation and the corporation cancels or forgives your debt to it, the canceled debt is a constructive distribution. For more information, see Pub. 542.
+Exceptions
+There are several exceptions to the requirement that you include canceled debt in income. These exceptions apply before the exclusions discussed later and don’t require you to reduce your tax attributes.
+Gifts, Bequests, Devises, and Inheritances
+In most cases, you don’t have income from canceled debt if the debt is canceled as a gift, bequest, devise, or inheritance.
+Student Loans
+Generally, if you are responsible for making loan payments, and the loan is canceled or repaid by someone else, you must include the amount that was canceled or paid on your behalf in your gross income for tax purposes. However, in certain circumstances, you may be able to exclude amounts from gross income as a result of the cancellation or repayment of certain student loans. These exclusions are for: • Student loan cancellation due to meeting certain work requirements; • Student loan repayment assistance programs; • Cancellation due to death or total and permanent disability of the student; or • Cancellation of certain other loans after December 31, 2020, and before January 1, 2026.
+Exclusion for student loan cancellation due to meeting certain work requirements. If your student loan is canceled in part or in whole in 2025 due to meeting certain work requirements, you may not have to include the canceled debt in your income. To qualify for this work-related exclusion, your loan must have been made by a qualified lender to assist you in attending an eligible educational organization described in section 170(b)(1)(A)(ii). In addition, the cancellation must be pursuant to a provision in the student loan that all or part of the debt will be canceled if you work: • For a certain period of time,
+• In certain professions, and • For any of a broad class of employers.
+The cancellation of your loan won’t qualify for tax-free treatment if it was made by an educational organization or tax-exempt section 501(c)(3) organization and was canceled because of the services you performed for either organization. See Exception, later.
+!
+CAUTION
+Educational organization described in section 170(b)(1)(A)(ii). This is an educational organization that maintains a regular
+4
+Publication 4681 (2025)
+
+
+===== p4681 (2025) page 6 of 18, in reading order =====
+made under a program of the refinancing organization that is designed to encourage students to serve in occupations with unmet needs or in areas with unmet needs where the services required of the students are for or under the direction of a governmental unit or a tax-exempt section 501(c)(3) organization.
+Deductible Debt
+If you use the cash method of accounting, you don’t realize income from the cancellation of debt if the payment of the debt would have been a deductible expense. This exception applies before the price reduction exception discussed next.
+Example. In December 2024, you get accounting services for your farm on credit. In early 2025, you have trouble paying your farm debts and your accountant forgives part of the amount you owe for the accounting services. How you treat the canceled debt depends on your method of accounting. • Cash method. You don’t include the canceled debt in income because payment of the debt would have been deductible as a business expense in 2025. • Accrual method. Unless another exception or exclusion applies, you must include the canceled debt in ordinary income because the expense was deductible in 2024 when you incurred the debt.
+Price Reduced After Purchase
+If debt you owe the seller for the purchase of property is reduced by the seller at a time when you aren’t insolvent and the reduction doesn’t occur in a title 11 bankruptcy case, the reduction doesn’t result in cancellation of debt income. However, you must reduce your basis in the property by the amount of the reduction of your debt to the seller. The rules that apply to bankruptcy and insolvency are explained in Exclusions next.
+Exclusions
+After you have applied any exceptions to the general rule that a canceled debt is included in your income, there are several reasons why you might still be able to exclude a canceled debt from your income. These exclusions are explained next. If a canceled debt is excluded from your income, it is nontaxable. In most cases, however, if you exclude canceled debt from income under one of these provisions, you must also reduce your tax attributes (certain credits, losses, and basis of assets) as explained later under Reduction of Tax Attributes.
+Bankruptcy
+Debt canceled in a title 11 bankruptcy case isn’t included in your income. A title 11 bankruptcy case is a case under title 11 of the United States Code (including all chapters in title 11 such as chapters 7, 11, and 13). You must be a debtor under the jurisdiction of the court and the
+cancellation of the debt must be granted by the court or occur as a result of a plan approved by the court.
+You don’t qualify for the bankruptcy exclusion by being an owner of, or a partner in a partnership that owns, a grantor trust or disregarded entity that is a debtor in a title 11 bankruptcy case. You must be a debtor in a title 11 bankruptcy case to qualify for this exclusion.
+How to report the bankruptcy exclusion. To show that your debt was canceled in a bankruptcy case and is excluded from income, attach Form 982 to your federal income tax return and check the box on line 1a. Lines 1b through 1e don’t apply to a cancellation that occurs in a title 11 bankruptcy case. Enter the total amount of debt canceled in your title 11 bankruptcy case on line 2. You must also reduce your tax attributes in Part II of Form 982, as explained under Reduction of Tax Attributes, later.
+Insolvency
+Don’t include a canceled debt in income to the extent that you were insolvent immediately before the cancellation. You don’t qualify for the insolvency exclusion by being an owner of, or a partner in a partnership that owns, a grantor trust or disregarded entity that is insolvent. You must be insolvent to qualify for this exclusion. You were insolvent immediately before the cancellation to the extent that the total of all of your liabilities was more than the FMV of all of your assets immediately before the cancellation. For purposes of determining insolvency, assets include the value of everything you own (including assets that serve as collateral for debt and exempt assets, which are beyond the reach of your creditors under the law, such as your interest in a pension plan and the value of your retirement account). Liabilities include: • The entire amount of recourse debt; • The amount of nonrecourse debt that isn’t in excess of the FMV of the property that is security for the debt; and • The amount of nonrecourse debt in excess of the FMV of the property subject to the nonrecourse debt, to the extent nonre- course debt in excess of the FMV of the property subject to the debt is forgiven.
+You can use the Insolvency Worksheet
+to help calculate the extent that you
+TIP
+were insolvent immediately before the cancellation.
+Other exclusions must be applied before the insolvency exclusion. This exclusion doesn’t apply to a cancellation of debt that occurs in a title 11 bankruptcy case. It also doesn’t apply if the debt is qualified principal residence indebtedness (defined in this section under Qualified Principal Residence Indebtedness, later) unless you elect to apply the insolvency exclusion instead of the qualified principal residence indebtedness exclusion.
+How to report the insolvency exclusion. To show that you are excluding canceled debt from income under the insolvency exclusion, attach Form 982 to your federal income tax return and check the box on line 1b. On line 2, include the
+smaller of the amount of the debt canceled or the amount by which you were insolvent immediately before the cancellation. You can use the Insolvency Worksheet to help calculate the extent that you were insolvent immediately before the cancellation. You must also reduce your tax attributes in Part II of Form 982, as explained under Reduction of Tax Attributes, later.
+Example 1—amount of insolvency more than canceled debt. In 2025, you were released from an obligation to pay a personal credit card debt in the amount of $5,000. You received a 2025 Form 1099-C from the credit card lender showing the entire amount of discharged debt of $5,000 in box 2. None of the exceptions to the general rule that canceled debt is included in income apply. You use the Insolvency Worksheet to determine that the total liabilities immediately before the cancellation were $15,000 and the FMV of the total assets immediately before the cancellation was $7,000. This means that immediately before the cancellation, you were insolvent to the extent of $8,000 ($15,000 total liabilities minus $7,000 FMV of the total assets). Because the amount by which you were insolvent immediately before the cancellation was more than the amount of debt canceled, you can exclude the entire $5,000 canceled debt from income. When completing the tax return, you check the box on line 1b of Form 982 and enter $5,000 on line 2. You complete Part II to reduce the tax attributes, as explained under Reduction of Tax Attributes, later. You don’t include any of the $5,000 canceled debt on Schedule 1 (Form 1040), line 8c. None of the canceled debt is included in income.
+Example 2—amount of insolvency less than canceled debt. The facts are the same as in Example 1, except that your total liabilities immediately before the cancellation were $10,000 and the FMV of the total assets immediately before the cancellation was $7,000. In this case, you are insolvent to the extent of $3,000 ($10,000 total liabilities minus $7,000 FMV of the total assets) immediately before the cancellation. Because the amount of the canceled debt was more than the amount by which you were insolvent immediately before the cancellation, you can exclude only $3,000 of the $5,000 canceled debt from income under the insolvency exclusion. You check the box on line 1b of Form 982 and include $3,000 on line 2. Also, you complete Part II to reduce the tax attributes, as explained under Reduction of Tax Attributes, later. Additionally, you must include $2,000 of canceled debt on Schedule 1 (Form 1040), line 8c (unless another exclusion applies).
+Example 3—joint debt and separate returns. In 2025, you and your spouse were released from an obligation to pay a debt of $10,000 for which you were jointly and severally liable. None of the exceptions to the general rule that canceled debt is included in income apply. The debt (originally $12,000) was incurred to finance your purchase of a $9,000 motorcycle and your spouse’s purchase of a laptop computer and software for personal use for $3,000. You each received a 2025 Form 1099-C from the bank showing the entire canceled debt
+6
+Publication 4681 (2025)
+
+
+===== p525 (2025) page 20 of 42, in reading order =====
+• Disability benefits you receive for loss of in-
+come or earning capacity as a result of injuries under a no-fault car insurance policy.
+• Compensation you receive for permanent loss or loss of use of a part or function of your body, or for your permanent disfigurement. This compensation must be based only on the injury and not on the period of your absence from work. These benefits aren’t taxable even if your employer pays for the accident and health plan that provides these benefits.
+Reimbursement for medical care. A reimbursement for medical care is generally not taxable. However, it may reduce your medical expense deduction. If you receive reimbursement for an expense you deducted in an earlier year, see Recoveries, later. If you receive an advance reimbursement or loan for future medical expenses from your employer without regard to whether you suffered a personal injury or sickness or incurred medical expenses, that amount is included in your income, whether or not you incur uninsured medical expenses during the year. Reimbursements received under your employer’s plan for expenses incurred before the plan was established are included in income. Amounts you receive under a reimbursement plan that provides for the payment of unused reimbursement amounts in cash or other benefits are included in your income. For details, see Pub. 969.
+Miscellaneous Income
+This section discusses various types of income. You may have taxable income from certain transactions even if no money changes hands. For example, you may have taxable income if you lend money at a below-market interest rate or have a debt you owe canceled.
+Bartering
+Bartering is an exchange of property or services. You must include in your income, at the time received, the FMV of property or services you receive in bartering. If you exchange services with another person and you both have agreed ahead of time on the value of the services, that value will be accepted as FMV unless the value can be shown to be otherwise.
+Generally, you report this income on Schedule C (Form 1040). However, if the barter involves an exchange of something other than services, such as in Example 23, later, you may have to use another form or schedule instead.
+Example 20. You’re a self-employed attorney who performs legal services for a client, a small corporation. The corporation gives you shares of its stock as payment for your services. You must include the FMV of the shares in your income on Schedule C (Form 1040) in the year you receive them.
+Example 21. You’re a self-employed ac- countant. You and a house painter are members of a barter club. Members contact each other
+directly and bargain for the value of the services to be performed. In return for accounting services you provided, the house painter painted your home. You must report as your income on Schedule C (Form 1040) the FMV of the house painting services you received. The house painter must include in income the FMV of the accounting services you provided.
+Example 22. You’re self-employed and a member of a barter club. The club uses credit units as a means of exchange. It adds credit units to your account for goods or services you provide to members, which you can use to purchase goods or services offered by other members of the barter club. The club subtracts credit units from your account when you receive goods or services from other members. You must include in your income the value of the credit units that are added to your account, even though you may not actually receive goods or services from other members until a later tax year.
+Example 23. You own a small apartment building. In return for 6 months rent-free use of an apartment, an artist gives you a work of art she created. You must report as rental income on Schedule E (Form 1040) the FMV of the artwork, and the artist must report as income on Schedule C (Form 1040) the fair rental value of the apartment.
+Form 1099-B from barter exchange. If you exchanged property or services through a barter exchange, Form 1099-B or a similar statement from the barter exchange should be sent to you by February 15, 2026. It should show the value of cash, property, services, credits, or scrip you received from exchanges during 2025. The IRS will also receive a copy of Form 1099-B.
+Backup withholding. In most cases, the income you receive from bartering isn’t subject to regular income tax withholding. However, backup withholding will apply in certain circumstances to ensure that income tax is collected on this income. Under backup withholding, the barter exchange must withhold, as income tax, 24% of the income if: • You don’t give the barter exchange your TIN, or • The IRS notifies the barter exchange that you gave it an incorrect TIN.
+If you join a barter exchange, you must certify under penalties of perjury that your TIN is correct and that you aren’t subject to backup withholding. If you don’t make this certification, backup withholding may begin immediately. The barter exchange will give you a Form W-9, or a similar form, for you to make this certification. The barter exchange will withhold tax only up to the amount of any cash paid to you or deposited in your account and any scrip or credit issued to you (and converted to cash).
+Tip: If tax is withheld from your barter income, the barter exchange will report the amount of tax withheld on Form 1099-B or similar statement.
+Canceled Debts
+In most cases, if a debt you owe is canceled or forgiven, other than as a gift or bequest, you must include the canceled amount in your income. You have no income from the canceled debt if it’s intended as a gift to you. A debt includes any indebtedness for which you’re liable or which attaches to property you hold.
+If the debt is a nonbusiness debt, report the canceled amount on Schedule 1 (Form 1040), line 8c. If it’s a business debt, report the amount on Schedule C (Form 1040), or on Schedule F (Form 1040) if the debt is farm debt and you’re a farmer.
+Form 1099-C. If a federal government agency, financial institution, or credit union cancels or forgives a debt you owe, you may receive a Form 1099-C. Box 2 of Form 1099-C shows the amount of debt either actually or deemed discharged. If you don’t agree with the amount reported in box 2, contact your creditor.
+Interest included in canceled debt. If any interest is forgiven and included in the amount of canceled debt in box 2, the amount of interest will also be shown in box 3. Whether or not you must include the interest portion of the canceled debt in your income depends on whether the interest would be deductible if you paid it. See Deductible debt under Exceptions, later. If the interest would not be deductible (such as interest on a personal loan), include in your income the amount from box 2 of Form 1099-C. If the interest would be deductible (such as on a business loan), include in your income the net amount of the canceled debt (the amount shown in box 2 less the interest amount shown in box 3).
+Discounted mortgage loan. If your financial institution offers a discount for the early payment of your mortgage loan, the amount of the discount is canceled debt. You must include the canceled amount in your income.
+Mortgage relief upon sale or other disposition. If you’re personally liable for a mortgage (recourse debt), and you’re relieved of the mortgage when you dispose of the property, you may realize gain or loss up to the FMV of the property. To the extent the mortgage discharge exceeds the FMV of the property, it’s income from discharge of indebtedness unless it qualifies for exclusion under Excluded debt, later. Report any income from discharge of indebtedness on nonbusiness debt that doesn’t qualify for exclusion as other income on Schedule 1 (Form 1040), line 8c.
+Tip: You may be able to exclude part of the mortgage relief on your principal residence. See Excluded debt, later.
+If you aren’t personally liable for a mortgage (nonrecourse debt), and you’re relieved of the mortgage when you dispose of the property (such as through foreclosure), that relief is included in the amount you realize. You may have a taxable gain if the amount you realize exceeds your adjusted basis in the property. Report any gain on nonbusiness property as a capital gain. See Pub. 4681 for more information.
+20
+Publication 525 (2025)
+
+
+===== p525 (2025) page 31 of 42, in reading order =====
+For an explanation of the information found on your Form RRB-1099, see Pub. 915.
+Joint return. If you’re married and file a joint return, you and your spouse must combine your incomes and your social security and equivalent railroad retirement benefits when figuring whether any of your combined benefits are taxable. Even if your spouse didn’t receive any benefits, you must add your spouse’s income to yours when figuring if any of your benefits are taxable.
+Taxable amount. Use the worksheet in the Instructions for Form 1040 to determine the amount of your benefits to include in your income. Pub. 915 also has worksheets you can use. However, you must use the worksheets in Pub. 915 if any of the following situations apply. • You received a lump-sum benefit payment during the year that is for one or more earlier years. • You exclude employer-provided adoption benefits or interest from qualified U.S. savings bonds. • You take the foreign earned income exclusion, the foreign housing exclusion or deduction, the exclusion of income from American Samoa, or the exclusion of income from Puerto Rico by bona fide residents of Puerto Rico.
+Benefits may affect your IRA deduction. You must use the special worksheets in Appendix B of Pub. 590-A to figure your taxable benefits and your IRA deduction if all of the following conditions apply. • You receive social security or equivalent railroad retirement benefits. • You have taxable compensation. • You contribute to your IRA. • You or your spouse is covered by a retirement plan at work.
+How to report. If any of your benefits are taxable, you must use Form 1040 or 1040-SR to report the taxable part. Report your net benefits (as shown on your Forms SSA-1099 and RRB-1099) on line 6a of Form 1040 or 1040-SR. Report the taxable part on line 6b of Form 1040 or 1040-SR. If you elect to use the lump-sum election method, check the box on line 6c of Form 1040 or 1040-SR and see the instructions.
+Nutrition Program for the Elderly. Food benefits you receive under the Nutrition Program for the Elderly aren’t taxable. If you prepare and serve free meals for the program, include in your income as wages the cash pay you receive, even if you’re also eligible for food benefits.
+Payments to reduce cost of winter energy. Payments made by a state to qualified people to reduce their cost of winter energy use aren’t taxable.
+Other Income
+The following brief discussions are arranged in alphabetical order. Other income items briefly discussed below can be found in other publications that provide more information.
+Activity not for profit. You must include on your return income from an activity, even if you don’t expect to make a profit from that activity. An example of this type of activity is a hobby or a farm you operate mostly for recreation and pleasure. Enter this income on Schedule 1 (Form 1040), line 8j. Deductions for expenses related to the activity are limited. They can’t total more than the income you report from the activity and can be taken only if you itemize deductions on Schedule A (Form 1040).
+Alaska Permanent Fund dividend. If you received a payment from Alaska’s mineral income fund (Alaska Permanent Fund dividend), report it as income on Schedule 1 (Form 1040), line 8g. The 2024 Alaska Permanent Fund dividend payment included an energy relief payment as part of the total dividend payment. Do not reduce the amount on line 8g by the energy relief payment portion of the 2024 Alaska Permanent Fund dividend payment; the entire $1,702 Alaska Permanent Fund dividend payment for 2024 is taxable for federal income tax purposes. The state of Alaska sends each recipient a document that shows the amount of the payment with the check. The amount is also reported to the IRS.
+Alimony. Include in your income on Schedule 1 (Form 1040), line 2a, any taxable alimony payments you receive. Amounts you receive for child support aren’t income to you. For complete information, see Pub. 504 and the Instructions for Form 1040.
+Caution: Don’t include alimony payments you receive under a divorce or separation instrument (1) executed after 2018, or (2) executed before 2019 but modified after 2018 if the modification expressly states the alimony isn’t deductible to the payer or includible in your income.
+Below-market loans. A below-market loan is a loan on which no interest is charged or on which the interest is charged at a rate below the applicable federal rate. If you make a below-market gift or demand loan, you must include the forgone interest (at the federal rate) as interest income on your return. These loans are considered a transaction in which you, the lender, are treated as having made: • A loan to the borrower in exchange for a note that requires the payment of interest at the applicable federal rate; and • An additional payment to the borrower, which the borrower transfers back to you as interest.
+Depending on the transaction, the additional payment to the borrower is treated as a: • Gift, • Dividend, • Contribution to capital, • Payment of compensation, or • Another type of payment.
+The borrower may have to report this payment as income, depending on its classification. For more information on below-market loans, see chapter 1 of Pub. 550.
+Bribes. If you receive a bribe, include it in your income.
+Campaign contributions. These contributions aren’t income to a candidate unless they’re diverted to the candidate’s personal use. To be exempt from tax, the contributions must be spent for campaign purposes or kept in a fund for use in future campaigns. However, interest earned on bank deposits, dividends received on contributed securities, and net gains realized on sales of contributed securities are taxable and must be reported on Form 1120-POL. Excess campaign funds transferred to an office account must be included in the officeholder’s income on Schedule 1 (Form 1040), line 8z, in the year transferred.
+Canceled sales contract. If you sell property (such as land or a residence) under a contract, but the contract is canceled and you return the buyer’s money in the same tax year as the original sale, you have no income from the sale. If the contract is canceled and you return the buyer’s money in a later tax year, you must include your gain in your income for the year of the sale. When you return the money and take back the property in the later year, you treat the transaction as a purchase that gives you a new basis in the property equal to the funds you return to the buyer. Special rules apply to the reacquisition of real property where a secured indebtedness (mortgage) to the original seller is involved. For further information, see Repossession in Pub. 537.
+Carpools. Don’t include in your income amounts you receive from the passengers for driving a car in a carpool to and from work. These amounts are considered reimbursement for your expenses. However, this rule doesn’t apply if you have developed carpool arrangements into a profit-making business of transporting workers for hire.
+Cash rebates. A cash rebate you receive from a dealer or manufacturer of an item you buy isn’t income, but you must reduce your basis by the amount of the rebate.
+Example 36. You buy a new car for $24,000 cash and receive a $2,000 rebate check from the manufacturer. The $2,000 isn’t income to you. Your basis in the car is $22,000. This is the basis on which you figure gain or loss if you sell the car, and figure depreciation if you use it for business.
+Casualty insurance and other reimbursements. You generally shouldn’t report these reimbursements on your return unless you’re figuring gain or loss from the casualty or theft. See Pub. 547.
+Charitable gift annuities. If you’re the beneficiary of a charitable gift annuity, you must include the yearly annuity or fixed percentage payment in your income. The payer will report the types of income you received on Form 1099-R. Report the gross distribution from box 1 on Form 1040 or 1040-SR, line 5a, and the part taxed as ordinary income (box 2a minus box 3) on Form 1040 or 1040-SR, line 5b. Report the portion taxed as capital gain as explained in the Instructions for Schedule D (Form 1040).
+Publication 525 (2025)
+31
+
+
+===== p525 (2025) page 35 of 42, in reading order =====
+overtime compensation. Your deduction will be limited if your modified adjusted gross income is more than $150,000 ($300,000 if married filing jointly). To be eligible, you and/or your spouse who received the overtime must have a valid SSN. If you are married, you must file a joint return.
+Prizes and awards. If you win a prize in a lucky number drawing, television or radio quiz program, beauty contest, or other event, you must include it in your income. For example, if you win a $50 prize in a photography contest, you must report this income on Schedule 1 (Form 1040), line 8i. If you refuse to accept a prize, don’t include its value in your income. Prizes and awards in goods or services must be included in your income at their FMV.
+Employee awards or bonuses. Cash awards or bonuses given to you by your employer for good work or suggestions must generally be included in your income as wages. However, certain noncash employee achievement awards can be excluded from income. See Bonuses and awards under Miscellaneous Compensation, earlier.
+Prize points. If you’re a salesperson and receive prize points redeemable for merchandise that are awarded by a distributor or manufacturer to employees of dealers, you must include their FMV in your income. The prize points are taxable in the year they’re paid or made available to you, rather than in the year you redeem them for merchandise.
+Pulitzer, Nobel, and similar prizes. If you were awarded a prize in recognition of accomplishments in religious, charitable, scientific, artistic, educational, literary, or civic fields, you must generally include the value of the prize in your income. However, you don’t include this prize in your income if you meet all of the following requirements.
+1. You were selected without any action on your part to enter the contest or proceeding.
+2. You aren’t required to perform substantial future services as a condition for receiving the prize or award.
+3. The prize or award is transferred by the payer directly to a governmental unit or tax-exempt charitable organization as designated by you. The following conditions apply to the transfer.
+a. You can’t use the prize or award before it’s transferred.
+b. You should provide the designation before the prize or award is presented to prevent a disqualifying use. The designation should contain:
+i. The purpose of the designation by making a reference to section 74(b)(3);
+ii. A description of the prize or award;
+iii. The name and address of the organization to receive the prize or award;
+iv. Your name, address, and TIN; and
+v. Your signature and the date signed.
+c. In the case of an unexpected presentation, you must return the prize or award before using it (or spending, depositing, or investing it, etc., in the case of money) and then prepare the statement as described in (b) above.
+d. After the transfer, you should receive from the payer a written response stating when and to whom the designated amounts were transferred.
+These rules don’t apply to scholarship or fellowship awards. See Scholarships and fellowships, later.
+Qualified opportunity fund (QOF). Effective December 22, 2017, section 1400Z-2 provides a temporary deferral of inclusion in gross income for eligible gains invested in QOFs, and a stepped-up basis to FMV of the investment in the QOF at time of sale or exchange if the investment is held for at least 10 years. See the Form 8949 instructions on how to report your election to defer eligible gains invested in a QOF. See Form 8997, Initial and Annual Statement of Qualified Opportunity Fund (QOF) Investments, and its instructions, for reporting information. For additional information, see Opportunity Zones Frequently Asked Questions, available at IRS.gov/Newsroom/ Opportunity-Zones-Frequently-Asked- Questions.
+Qualified tuition program (QTP). A QTP (also known as a 529 program) is a program set up to allow you to either prepay or contribute to an account established for paying a student’s qualified higher education expenses at an eligible educational institution. A program can be established and maintained by a state, an agency or instrumentality of a state, or an eligible educational institution. The part of a distribution representing the amount paid or contributed to a QTP isn’t included in income. This is a return of the investment in the program. In most cases, the beneficiary doesn’t include in income any earnings distributed from a QTP if the total distribution is less than or equal to adjusted qualified higher education expenses. See Pub. 970 for more information. For distributions made after 2023, amounts may be rolled over in a direct trustee-to-trustee transfer from a long-term qualified tuition program to a Roth IRA, subject to certain restrictions.
+Railroad retirement annuities. The following types of payments are treated as pension or annuity income and are taxable under the rules explained in Pub. 575. • Tier 1 railroad retirement benefits that are more than the social security equivalent benefit. • Tier 2 benefits. • Vested dual benefits.
+Rewards. If you receive a reward for providing information, include it in your income.
+Sale of home. You may be able to exclude from income all or part of any gain from the sale or exchange of your main home. See Pub. 523.
+Sale of personal items. If you sold an item you owned for personal use, such as a car, refrigerator, furniture, stereo, jewelry, or silverware, your gain is taxable as a capital gain. Report it as explained in the Instructions for Schedule D (Form 1040). You can’t deduct a loss. However, if you sold an item you held for investment, such as gold or silver bullion, coins, or gems, any gain is taxable as a capital gain and any loss is deductible as a capital loss.
+Example 39. You sold a painting on an online auction website for $100. You bought the painting for $20 at a garage sale years ago. Report your $80 gain as a capital gain as explained in the Instructions for Schedule D (Form 1040).
+Scholarships and fellowships. A candidate for a degree can exclude amounts received as a qualified scholarship or fellowship. A qualified scholarship or fellowship is any amount you receive that is for: • Tuition and fees required to enroll at or attend an eligible educational institution; or • Course-related expenses, such as fees, books, and equipment that are required for courses at the eligible educational institution. These items must be required of all students in your course of instruction.
+Amounts used for room and board don’t qualify for the exclusion. See Pub. 970 for more information on qualified scholarships and fellowship grants.
+Payment for services. Generally, you can’t exclude from your gross income the part of any scholarship or fellowship that represents payment for teaching, research, or other services required as a condition for receiving the scholarship. This applies even if all candidates for a degree must perform the services to receive the degree.
+Exceptions. You don’t have to include in income the part of any scholarship or fellowship that represents payment for teaching, research, or other services if you receive the amount under: • The National Health Services Corps Scholarship Program, • The Armed Forces Health Professions Scholarship and Financial Assistance Program, or
+• A comprehensive student work-learn-
+ing-service program (as defined in section 448(e) of the Higher Education Act of 1965) operated by a work college (as defined in that section).
+For information about the rules that apply to a tax-free qualified tuition reduction provided to employees and their families by an educational institution, see Pub. 970.
+VA payments. Allowances paid by the VA for education, training, or subsistence under any law administered by the Department of Veterans Affairs aren’t included in your income.
+Publication 525 (2025)
+35
+
+
+===== i8814 (2025 (the revision for tax year 2025, archived from irs-prior after irs.gov posted a later revision)) page 1 of 4, in reading order =====
+2025
+Instructions for Form 8814
+Parents’ Election To Report Child’s Interest and Dividends
+Section references are to the Internal Revenue Code unless otherwise noted.
+Future Developments
+For the latest information about developments related to Form 8814 and its instructions, such as legislation enacted after they were published, go to IRS.gov/Form8814.
+General Instructions
+Purpose of Form
+Use this form if you elect to report your child’s income on your return. If you do, your child will not have to file a return. You can make this election if your child meets all of the following conditions. • The child was under age 19 (or under age 24 if a full-time student) at the end of 2025. Full-time student is defined below. • The child’s only income was from interest and dividends, including capital gain distributions and Alaska Permanent Fund dividends. • The child’s gross income for 2025 was less than $13,500. • The child is required to file a 2025 return. • The child does not file a joint return for 2025. • There were no estimated tax payments for the child for 2025 (including any overpayment of tax from his or her 2024 return applied to 2025 estimated tax). • There was no federal income tax withheld from the child’s income.
+You must also qualify. See Parents who qualify to make the election, below.
+Note: The amounts at $1,350 and below are not taxed when using this election. See Rate may be higher for more information.
+Full-time student. A full-time student is your child who for some part of each of 5 calendar months during the year was enrolled as a full-time student at a school, or took a full-time on-farm training course given by a school or a state, county, or local government agency. A school includes a technical, trade, or mechanical school. It does not include an on-the-job training course, correspondence school, or school offering courses only through the Internet.
+Certain January 1 birthdays. A child born on January 1, 2007, is considered to be age 19 at the end of 2025. You cannot make this election for such a child unless the child was a full-time student. A child born on January 1, 2002, is considered to be age 24 at the end of 2025. You cannot make this election for such a child.
+How to make the election. To make the election, complete and attach Form(s) 8814 to your tax return and file your return by the due date (including extensions). A separate Form 8814 must be filed for each child whose income you choose to report on your return. You can make the election for one or more children and not for others.
+Parents who qualify to make the election. You qualify to make this election if you file Form 1040, 1040-SR, or 1040-NR and any of the following apply. • You are filing a joint return for 2025 with the child’s other parent. • You and the child’s other parent were married to each other but file separate returns for 2025 and you had the higher taxable income. • You were unmarried, treated as unmarried for federal income tax purposes, or separated from the child’s other parent by a divorce or separate maintenance decree. The child must have lived with you for most of the year (you were the custodial parent). If you were the custodial parent and you remarried, you can make the election on a joint return with your new spouse. But if you and your new spouse don’t file a joint return, you qualify to make the election only if you had higher taxable income than your new spouse.
+See Which Parent's Return To Use below for more information about which parent’s return to use.
+Note: If you and the child’s other parent were not married but lived together during the year with the child, you qualify to make the election only if you are the parent with the higher taxable income.
+Which Parent’s Return To Use
+If a child’s parents are married to each other and file a joint return, use the joint return when electing to report the child’s interest and dividend income on their return. For other situations when the parents do not file a joint return, see Parents Who Don't File a Joint Return, next.
+Parents Who Don’t File a Joint Return
+For parents who don’t file a joint return and are electing to report the child’s interest and dividend income on their return, the following discussions explain which parent’s tax return must be used to figure the tax.
+Only the parent whose tax return is used can make the election described earlier under Parents who qualify to make the election.
+Parents are married. If the child’s parents file separate returns, use the return of the parent with the greater taxable income. Parents not living together. If the child’s parents are married to each other but not living together, and the parent with whom the child lives (the custodial parent) is considered unmarried, use the return of the custodial parent. If the custodial parent isn’t considered unmarried, use the return of the parent with the greater taxable income. For an explanation of when a married person living apart from his or her spouse is considered unmarried, see Head of Household in Pub. 501.
+Parents are divorced. If the child’s parents are divorced or legally separated, and the parent who had custody of the child for the greater part of the year (the custodial parent) hasn’t remarried, use the return of the custodial parent.
+Instructions for Form 8814 (2025) Catalog Number 92918Z
+Oct 8, 2025
+Department of the Treasury Internal Revenue Service www.irs.gov
+
+
+===== i8814 (2025 (the revision for tax year 2025, archived from irs-prior after irs.gov posted a later revision)) page 2 of 4, in reading order =====
+Custodial parent remarried. If the custodial parent has remarried, the stepparent (rather than the noncustodial parent) is treated as the child’s other parent. Therefore, if the custodial parent and the stepparent file a joint return, use that joint return. Don’t use the return of the noncustodial parent. If the custodial parent and the stepparent are married, but file separate returns, use the return of the one with the greater taxable income. If the custodial parent and the stepparent are married but not living together, the earlier discussion under Parents not living together applies.
+Parents never married. If a child’s parents have never been married to each other, but lived together all year, use the return of the parent with the greater taxable income. If the parents didn’t live together all year, the rules explained earlier under Parents are divorced apply.
+Surviving parent remarried. If a surviving parent remarries, the new spouse is treated as the child’s other parent. The rules explained earlier under Custodial parent remarried apply.
+Tax benefits you cannot take. If you elect to report your child’s income on your return, you cannot take certain deductions that your child could take on his or her own return such as: • Additional standard deduction of $2,000 if the child is blind, • Penalty on early withdrawal of child’s savings, and • Itemized deductions such as the child’s charitable contributions.
+Reduced deductions or credits. If you use Form 8814, your increased adjusted gross income may reduce certain deductions or credits on your return, including the following. • Deduction for contributions to a traditional IRA. • Deduction for student loan interest. • Deduction for qualified tips. • Deduction for qualified overtime compensation. • Deduction for seniors. • Deduction for qualified passenger vehicle loan interest. • Itemized deductions for medical expenses, state and local taxes, and casualty and theft losses. • Credit for child and dependent care expenses. • Child tax credit. • Education tax credits. • Earned income credit.
+Penalty for underpayment of estimated tax. If you make this election for 2025 and didn’t have enough tax withheld or pay enough estimated tax to cover the tax you owe, you may be subject to a penalty. If you plan to make this election for 2026, you may need to increase your federal income tax withholding or your estimated tax payments to avoid the penalty. See Pub. 505, Tax Withholding and Estimated Tax, for more information.
+Rate may be higher. If your child received qualified dividends or capital gain distributions, you may pay up to $135 more tax if you make this election instead of filing a separate tax return for the child. This is because the tax rate on the child’s income between $1,350 and $2,700 is 10% if you make this election. However, if you file a separate return for the child, the tax rate may be as low as 0% because of the preferential tax rates for qualified dividends and capital gain distributions. To figure the most beneficial tax on your child’s income, first figure the tax on your child’s income as if they are filing a return. Next, figure the tax as if you are electing to report your child’s income on your return. Then, compare the methods to determine which results in the lower tax.
+Alternative minimum tax (AMT). If your child received tax-exempt interest (or exempt-interest dividends paid by a regulated investment company) from certain private activity bonds, you must take this into account in determining if you owe the AMT. This type of interest should be shown in box 9 of Form
+1099-INT. See Form 6251, Alternative Minimum Tax—Individuals, and its instructions for details.
+Net Investment Income Tax (NIIT). For purposes of figuring any NIIT liability of the parents on Form 8960, the following rules apply.
+1. All income reported on line 12 is included in the parents’ modified adjusted gross income.
+2. All net investment income included on line 12 (except for Alaska Permanent Fund dividends) is included in the parents’ net investment income.
+For more information on NIIT, go to IRS.gov/NIIT.
+Investment interest expense. Your child’s income (other than qualified dividends, Alaska Permanent Fund dividends, and capital gain distributions) that you report on your return is considered to be your investment income for purposes of figuring your investment interest expense deduction. If your child received qualified dividends, Alaska Permanent Fund dividends, or capital gain distributions, see Pub. 550, Investment Income and Expenses, to figure the amount you can treat as your investment income.
+Foreign accounts and trusts. You must complete Schedule B (Form 1040), Part III, and file it with your tax return if your child:
+1. Had a foreign financial account; or
+2. Received a distribution from, or was the grantor of, or transferor to, a foreign trust.
+Enter “Form 8814” on the dotted line next to line 7a or line 8, whichever applies. Complete line 7b if applicable.
+Note: If you file Form 8814 with your income tax return to report your child’s foreign financial account, you have an interest in the assets from that account and may be required to file Form 8938, Statement of Specified Foreign Financial Assets. See the Form 8938 instructions for details.
+Change of address. If your child filed a return for a previous year and the address shown on the last return filed is not your child’s current address, be sure to notify the IRS, in writing, of the new address. To do this, use Form 8822, Change of Address.
+Specific Instructions
+Name and social security number (SSN). If you are filing a joint return, enter both names but enter the SSN of the person whose name is shown first on the return.
+Taxable and Tax-Exempt Interest
+Line 1a. Enter all taxable interest income your child received in 2025. Do not include tax-exempt interest in the total for line 1a, but be sure to include it on line 1b. If your child received, as a nominee, interest that actually belongs to another person, enter the amount and “ND” (nominee distribution) on the dotted line next to line 1a. Do not include amounts received as a nominee in the total for line 1a. If your child had accrued interest that was paid to the seller of a bond, amortizable bond premium (ABP) allowed as a reduction to interest income, or if any original issue discount (OID) is less than the amount shown on your child’s Form 1099-OID, enter the nontaxable amount on the dotted line next to line 1a and “Accrued interest,” “ABP adjustment,” or “OID adjustment,” whichever applies. Do not include any nontaxable amounts in the total for line 1a.
+Line 1b. If your child received any tax-exempt interest income, such as from certain state and municipal bonds, report it on line 1b. Tax-exempt interest, including any exempt-interest
+2
+Instructions for Form 8814
+
+
+===== i8814 (2025 (the revision for tax year 2025, archived from irs-prior after irs.gov posted a later revision)) page 3 of 4, in reading order =====
+dividends your child received as a shareholder in a mutual fund or other regulated investment company, should be shown in box 8 of Form 1099-INT.
+Note: If line 1b includes tax-exempt interest or exempt-interest dividends paid by a regulated investment company from private activity bonds, see Alternative minimum tax, earlier.
+Ordinary Dividends
+Line 2a. Enter the ordinary dividends your child received in 2025. Ordinary dividends should be shown in box 1a of Form 1099-DIV. Also include ordinary dividends your child received through a partnership, an S corporation, or an estate or trust.
+Ordinary dividends received as nominee. If your child received, as a nominee, ordinary dividends that actually belong to another person, enter the amount and “ND” on the dotted line next to line 2a. Do not include amounts received as a nominee in the total for line 2a.
+Qualified Dividends
+Line 2b. Enter all qualified dividends your child received in 2025. Qualified dividends are those dividends normally reported on Form 1040, 1040-SR, or 1040-NR, line 3a. They are the ordinary dividends that are eligible for the same lower tax rate as a net capital gain. Qualified dividends should be shown in box 1b of Form 1099-DIV. For detailed information about qualified dividends, see Pub. 550. Enter the child’s qualified dividends on Form 8814, line 2b. But don’t include this amount on the parent’s Form 1040, 1040-SR, or 1040-NR, line 3a. Instead, include the amount from Form 8814, line 9, on Form 1040, 1040-SR, or 1040-NR, line 3a. (The amount on Form 8814, line 9, may be less than the amount on Form 8814, line 2b, because lines 7 through 12 of the form divide the $2,700 base amount on Form 8814, line 5, between the child’s qualified dividends, capital gain distributions, and other interest and dividend income, reducing each of those amounts.)
+Note: Don‘t include these dividends on Form 8814, line 12; or Schedule 1 (Form 1040), line 8z.
+Capital Gain Distributions
+Line 3. Enter the capital gain distributions your child received in 2025. Capital gain distributions should be shown in box 2a of Form 1099-DIV. The amount of these distributions that is added to your income must be reported on Schedule D (Form 1040), Capital Gains and Losses, line 13, or, if you aren’t required to file Schedule D, on Form 1040, 1040-SR, or 1040-NR, line 7a, whichever applies. This is the amount on Form 8814, line 10. (The amount on Form 8814, line 10, may be less than the amount on Form 8814, line 3, because lines 7 through 12 of the form divide the $2,700 base amount on Form 8814, line 5, between the child’s qualified dividends, capital gain distributions, and other interest and dividend income, reducing each of those amounts.)
+Note: Don’t include these dividends on Form 8814, line 12; or Schedule 1 (Form 1040), line 8z.
+Types of capital gain distributions. Capital gain distributions are organized into the following three subcategories. • Collectibles (28% rate) gain distributions. • Unrecaptured section 1250 gain distributions. • Section 1202 gain distributions.
+Collectibles (28% rate) gain distributions. If any of the child’s capital gain distributions are reported on Form 1099-DIV
+as collectibles (28% rate) gain, you must determine how much to also include on line 4 of the 28% Rate Gain Worksheet in the instructions for Schedule D, line 18. Multiply the child’s capital gain distribution included on Schedule D, line 13, by a fraction. The numerator is the part of the child’s total capital gain distribution that is collectibles (28% rate) gain. The denominator is the child’s total capital gain distribution. Enter the result on line 4 of the 28% Rate Gain Worksheet.
+Unrecaptured section 1250 gain distributions. If any of the child’s capital gain distributions are reported on Form 1099-DIV as unrecaptured section 1250 gain, you must determine how much to include on line 11 of the Unrecaptured Section 1250 Gain Worksheet in the instructions for Schedule D, line 19. Multiply the child’s capital gain distribution included on Schedule D, line 13, by a fraction. The numerator is the part of the child’s total capital gain distribution that is unrecaptured section 1250 gain. The denominator is the child’s total capital gain distribution. Enter the result on the Unrecaptured Section 1250 Gain Worksheet, line 11.
+Section 1202 gain distributions. If any of the child’s capital gain distributions are reported as section 1202 gain (gain on qualified small business stock) on Form 1099-DIV, part or all of that gain may be eligible for the section 1202 exclusion. (For information about the exclusion, see chapter 4 of Pub. 550.) To figure that part, multiply the child's capital gain distribution included on Schedule D, line 13, by a fraction. The numerator is the part of the child’s total capital gain distribution that is section 1202 gain. The denominator is the child’s total capital gain distribution. Your section 1202 exclusion is generally 50% of the result, but may be subject to a limit. In some cases, the exclusion is more than 50%. See the Instructions for Schedule D for details and information on how to report the exclusion amount.) Capital gain distributions received as nominee. If your child received, as a nominee, capital gain distributions that actually belong to another person, enter the amount and “ND” on the dotted line next to line 3. Do not include amounts received as a nominee in the total for line 3.
+Example. Fred is 6 years old. In 2025, he received dividend income of $2,800, which included $2,190 of ordinary dividends and a $610 capital gain distribution from a mutual fund. (None of the distributions were reported on Form 1099-DIV as unrecaptured section 1250 gain, section 1202 gain, or collectibles (28% rate) gain.) All of the ordinary dividends are qualified dividends. He has no other income and isn’t subject to backup withholding. No estimated tax payments were made under his name and SSN. Fred’s parents elect to include Fred’s income on their tax return instead of filing a return for him. They figure the amount to report on Form 1040, lines 3a and 3b, and the amount to report on their Schedule D, line 13, as follows. They leave lines 1a and 1b of Form 8814 blank because Fred doesn’t have any interest income. They enter his ordinary dividends of $2,190 on lines 2a and 2b because all of Fred’s ordinary dividends are qualified dividends. They enter the amount of Fred’s capital gain distributions, $610, on line 3. Next, they add the amounts on lines 1a, 2a, and 3 and enter the result, $2,800, on line 4. They subtract the base amount on line 5, $2,700, from the amount on line 4, $2,800, and enter the result, $100, on line 6. This is the total amount from Form 8814 to be reported on their return. Next, they figure how much of this amount is qualified dividends and how much is capital gain distributions. • They divide the amount on line 2b, $2,190, by the amount on line 4, $2,800. They enter the result, 0.78, on line 7. • They divide the amount on line 3, $610, by the amount on line 4, $2,800. They enter the result, 0.22, on line 8.
+3
+Instructions for Form 8814
+
+
+===== i8814 (2025 (the revision for tax year 2025, archived from irs-prior after irs.gov posted a later revision)) page 4 of 4, in reading order =====
+• They multiply the amount on line 6, $100, by the decimal on
+line 7, 0.78, and enter the result, $78, on line 9. They multiply the amount on line 6, $100, by the decimal on line 8, 0.22, and enter the result, $22, on line 10. They include the amount from line 9, $78, on lines 3a and 3b of their Form 1040 and enter “Form 8814 — $78” on the dotted lines next to lines 3a and 3b. They include the amount from line 10, $22, on line 13 of their Schedule D (Form 1040) and enter “Form 8814 — $22” on the dotted line next to Schedule D, line 13.
+•
+•
+Additional Instructions
+Line 9. Include this amount on Form 1040, 1040-SR, or 1040-NR, lines 3a and 3b. Enter “Form 8814” and this amount on the dotted line next to those lines unless you file Schedule B (Form 1040). If you file Schedule B, include this amount on line 5 and identify it as from “Form 8814.” Complete Schedule B as instructed. Also include this amount on Form 1040, 1040-SR, or 1040-NR, line 3a. You must file Schedule B if this amount plus the parents’ dividends is more than $1,500.
+Line 10. Include this amount on Schedule D (Form 1040), line 13; or Form 1040, 1040-SR, or 1040-NR, line 7a. Enter “Form 8814” and this amount on the dotted line next to line 13 of Schedule D or in the space to the left of line 7a of Form 1040, 1040-SR, or 1040-NR. Check the box on line 7b, “Schedule D not required”, if applicable. If any of the child’s capital gain distributions were reported on Form 1099-DIV as unrecaptured section 1250 gain, section 1202 gain, or collectibles (28% rate) gain, see Types of capital gain distributions, earlier, to locate the instructions for the type(s) of capital gain distributions your child has and for details on the amount(s) to report on Schedule D.
+Line 12. If you checked the box on line C, add the amounts from line 12 of all your Forms 8814. Include the result on Schedule 1 (Form 1040), line 8z. Enter “Form 8814” and the total of the line 12 amounts in the space on that line.
+Line 15. If you checked the box on line C, add the amounts from line 15 of all your Forms 8814. Include the total on Form 1040, 1040-SR, or 1040-NR, line 16. Be sure to check box 1 on Form 1040, 1040-SR, or 1040-NR, line 16.
+4
+Instructions for Form 8814
+
+
+===== i1040sc (2025) page 6 of 19, in reading order =====
+Qualified joint ventures should report rental real estate income not subject to self-employment tax on Schedule E (Form 1040). See Qualified Joint Venture, earlier, and the Instructions for Schedule E (Form 1040).
+!
+CAUTION
+Name, image, likeness (NIL) income. If you are a student-athlete, any monetary or financial gain, including non-cash compensation like merchandise or gift cards, you receive from a transaction in which you benefit from the use of your name, image, or likeness is NIL income. Generally, student-athletes are considered independent contractors for tax purposes and report NIL income and related expenses as self-employment income on Schedule C. However, report royalties and other NIL income that is not self-employment income on Schedule E instead.
+Medicaid waiver payments. If you are a sole proprietor in a business of providing home care services, certain Medicaid waiver payments you receive may be nontaxable. If you receive Medicaid waiver payments on a Form 1099-MISC or Form 1099-NEC that are excludable from gross income under Notice 2014-7, report the full amount of the payments as income on Schedule C, line 1. Then report the nontaxable and excludable amount as an expense in Part V, Other Expenses, and write “Notice 2014-7” next to the amount. These payments are nontaxable and excludable from income. Notice 2014-7 is available at IRS.gov/irb/2014-04_IRB#NOT-2014-7. For more information about these payments see the related questions and answers at Certain Medicaid Waiver Payments May Be Excludable From Income, available at IRS.gov/individuals/ certain-medicaid-waiver-payments-may-be-excludable-fromincome
+Installment sales. Generally, the installment method can’t be used to report income from the sale of (a) personal property regularly sold under the installment method, or (b) real property held for resale to customers. But the installment method can be used to report income from sales of certain residential lots and timeshares if you elect to pay interest on the tax due on that income after the year of sale. See section 453(l)(2)(B) for details. If you make this election, include the interest in the total on Schedule 2 (Form 1040), line 14, and enter the amount of interest and “453(l)(3)” on the line next to the entry space. If you use the installment method, attach a statement to your return. Show separately for 2025 and the 3 preceding years: gross sales, cost of goods sold, gross profit, percentage of gross profit to gross sales, amounts collected, and gross profit on amounts collected.
+Line 2
+Report your sales returns and allowances as a positive number on line 2. A sales return is a cash or credit refund you gave to customers who returned defective, damaged, or unwanted products. A sales allowance is a reduction in the selling price of products, instead of a cash or credit refund.
+Line 6
+Report on line 6 business income not reported elsewhere in Part I. Be sure to include amounts from the following. • Finance reserve income. • Scrap sales. • Bad debts you recovered. • Interest (such as on notes and accounts receivable). • State gasoline or fuel tax refunds you received in 2025. • Any amount of credit for biofuel claimed on line 3 of Form 6478. • Any amount of credit for biodiesel, renewable diesel, and sustainable aviation fuel claimed on line 11 of Form 8864.
+• Credit for federal tax paid on fuels claimed on your 2024 Form 1040 or 1040-SR. • Prizes and awards related to your trade or business. • Amounts you received in your trade or business as shown on Form 1099-PATR. • Other kinds of miscellaneous business income.
+If the business use percentage of any listed property (defined under Line 13, later) dropped to 50% or less in 2025, report on this line any recapture of excess depreciation, including any section 179 expense deduction. Use Part IV of Form 4797 to figure the recapture. Also, if the business use percentage drops to 50% or less on leased listed property (other than a vehicle), include on this line any inclusion amount. See chapter 5 of Pub. 946 to figure the amount.
+Part II. Expenses
+Capitalizing costs of producing property and acquiring property for resale. If you produced real or tangible personal property or acquired real or personal property for resale, you must generally capitalize certain expenses in inventory or other property. These expenses include the direct costs of the property and any indirect costs properly allocable to that property. Reduce the amounts on lines 8 through 27a and Part V by amounts capitalized. See Pub. 538 for a discussion of the uniform capitalization rules. Exception for a small business taxpayer. A small business taxpayer (defined later under Part III) is not required to capitalize certain expenses to inventory or other property. See Pub. 538 for more details. Exception for creative property. If you are a freelance artist, author, or photographer, you may be exempt from the capitalization rules. However, your personal efforts must have created (or reasonably be expected to create) the property. This exception does not apply to any expense related to printing, photographic plates, motion picture films, videotapes, or similar items. These expenses are subject to the capitalization rules. For details, see Uniform Capitalization Rules in Pub. 538.
+Line 9
+You can deduct the actual expenses of operating your car or truck or take the standard mileage rate. This is true even if you used your vehicle for hire (such as a taxicab). You must use actual expenses if you used five or more vehicles simultaneously in your business (such as in fleet operations). You can’t use actual expenses for a leased vehicle if you previously used the standard mileage rate for that vehicle.
+You can take the standard mileage rate for 2025 only if you:
+• Owned the vehicle and used the standard mileage rate for the
+first year you placed the vehicle in service, or • Leased the vehicle and are using the standard mileage rate for the entire lease period.
+If you take the standard mileage rate:
+• Multiply the number of business miles driven by 0.70. For
+example, 1,250 business miles driven × 0.70 = $875.00; • Add to this amount your parking fees and tolls; and • Enter the total on line 9. Do not deduct depreciation, rent or lease payments, or your actual operating expenses.
+If you use your vehicle for both business and personal purposes and you claimed a deduction in 2025 on Schedule 1-A (Form 1040) for the vehicle loan interest allocable to your personal use, then you can’t claim a deduction for that same interest on Schedule C. See Schedule 1-A (Form 1040) and its instructions for more information.
+!
+CAUTION
+If you deduct actual expenses:
+6
+
+
+===== f1099c (Rev. April 2025) page 1 of 4, as laid out =====
+                                         Attention:
+Copy A of this form is provided for informational purposes only. Copy A appears in red,
+similar to the official IRS form. The official printed version of Copy A of this IRS form is
+scannable, but the online version of it, printed from this website, is not. Do not print and file
+copy A downloaded from this website; a penalty may be imposed for filing with the IRS
+information return forms that can’t be scanned. See part O in the current General
+Instructions for Certain Information Returns, available at IRS.gov/Form1099, for more
+information about penalties.
+Please note that Copy B and other copies of this form, which appear in black, may be
+downloaded and printed and used to satisfy the requirement to provide the information to
+the recipient.
+If you have 10 or more information returns to file, you may be required to file e-file. Go to
+IRS.gov/InfoReturn for e-file options.
+If you have fewer than 10 information returns to file, we strongly encourage you to e-file. If
+you want to file them on paper, you can place an order for the official IRS information
+returns, which include a scannable Copy A for filing with the IRS and all other applicable
+copies of the form, at IRS.gov/EmployerForms. We’ll mail you the forms you request and
+their instructions, as well as any publications you may order.
+See Publications 1141, 1167, and 1179 for more information about printing these forms.
+
+
+===== f1099c (Rev. April 2025) page 2 of 4, as laid out =====
+                     8585                       VOID               CORRECTED
+ CREDITOR’S name, street address, city or town, state or province, country,   1 Date of identifiable event       OMB No. 1545-1424
+ ZIP or foreign postal code, and telephone no.
+
+                                                                              2 Amount of debt discharged
+                                                                                                                 Form   1099-C                      Cancellation
+                                                                              $                                      (Rev. April 2025)                  of Debt
+                                                                              3 Interest, if included in box 2     For calendar year
+                                                                              $
+ CREDITOR’S TIN                         DEBTOR’S TIN                          4 Debt description                                                                Copy A
+                                                                                                                                                                 For
+ DEBTOR’S name                                                                                                                                      Internal Revenue
+                                                                                                                                                      Service Center
+                                                                                                                                                    For filing information,
+                                                                                                                                                         Privacy Act, and
+ Street address (including apt. no.)                                          5 Check here if the debtor was personally liable for
+                                                                                repayment of the debt . . . . . . .                      .          Paperwork Reduction
+                                                                                                                                                      Act Notice, see the
+ City or town, state or province, country, and ZIP or foreign postal code                                                                                          General
+                                                                                                                                                         Instructions for
+                                                                                                                                                     Certain Information
+ Account number (see instructions)                                            6 Identifiable event code          7 Fair market value of property                  Returns.
+                                                                                                                 $                                 www.irs.gov/Form1099
+Form 1099-C (Rev. 4-2025)                   Cat. No. 26280W                   www.irs.gov/Form1099C                  Department of the Treasury - Internal Revenue Service
+Do Not Cut or Separate Forms on This Page — Do Not Cut or Separate Forms on This Page
+
+
+===== f1099c (Rev. April 2025) page 3 of 4, as laid out =====
+                                                                   CORRECTED (if checked)
+ CREDITOR’S name, street address, city or town, state or province, country,   1 Date of identifiable event       OMB No. 1545-1424
+ ZIP or foreign postal code, and telephone no.
+
+                                                                              2 Amount of debt discharged
+                                                                                                                 Form   1099-C                     Cancellation
+                                                                              $                                      (Rev. April 2025)                 of Debt
+                                                                              3 Interest, if included in box 2    For calendar year
+                                                                              $
+ CREDITOR’S TIN                         DEBTOR’S TIN                          4 Debt description                                                               Copy B
+                                                                                                                                                           For Debtor
+ DEBTOR’S name                                                                                                                                   This is important tax
+                                                                                                                                             information and is being
+                                                                                                                                               furnished to the IRS. If
+                                                                                                                                             you are required to file a
+ Street address (including apt. no.)                                          5 If checked, the debtor was personally liable for                  return, a negligence
+                                                                                repayment of the debt . . . . . . . .                                  penalty or other
+                                                                                                                                                      sanction may be
+                                                                                                                                                     imposed on you if
+ City or town, state or province, country, and ZIP or foreign postal code                                                                      taxable income results
+                                                                                                                                                 from this transaction
+                                                                                                                                              and the IRS determines
+ Account number (see instructions)                                            6 Identifiable event code      7 Fair market value of property       that it has not been
+                                                                                                                                                              reported.
+                                                                                                                 $
+Form 1099-C (Rev. 4-2025)              (keep for your records)                www.irs.gov/Form1099C                  Department of the Treasury - Internal Revenue Service
+
+
+===== f1099c (Rev. April 2025) page 4 of 4, in reading order =====
+Instructions for Debtor
+You received this form because a federal government agency or an applicable financial entity (a creditor) has discharged (canceled or forgiven) a debt you owed, or because an identifiable event has occurred that either is or is deemed to be a discharge of a debt of $600 or more. If a creditor has discharged a debt you owed, you are required to include the discharged amount in your income, even if it is less than $600, on the “Other income” line of your Form 1040 or 1040-SR. However, you may not have to include all of the canceled debt in your income. There are exceptions and exclusions, such as bankruptcy and insolvency. See Pub. 4681, available at www.irs.gov/Pub4681, for more details. If an identifiable event has occurred but the debt has not actually been discharged, then include any discharged debt in your income in the year that it is actually discharged, unless an exception or exclusion applies to you in that year. Debtor’s taxpayer identification number (TIN). For your protection, this form may show only the last four digits of your TIN (social security number (SSN), individual taxpayer identification number (ITIN), adoption taxpayer identification number (ATIN), or employer identification number (EIN)). However, the creditor has reported your complete TIN to the IRS. Account number. May show an account or other unique number the creditor assigned to distinguish your account. Box 1. Shows the date the earliest identifiable event occurred or, at the creditor’s discretion, the date of an actual discharge that occurred before an identifiable event. See the code in box 6. Box 2. Shows the amount of debt either actually or deemed discharged. Note: If you don’t agree with the amount, contact your creditor. Box 3. Shows interest if included in the debt reported in box 2. See Pub. 4681 to
+see if you must include the interest in gross income. Box 4. Shows a description of the debt. If box 7 is completed, box 4 also shows a description of the property. Box 5. Shows whether you were personally liable for repayment of the debt when the debt was created or, if modified, at the time of the last modification. See Pub. 4681 for reporting instructions. Box 6. Shows the reason your creditor has filed this form. The codes in this box are described in more detail in Pub. 4681. A—Bankruptcy; B—Other judicial debt relief; C—Statute of limitations or expiration of deficiency period; D— Foreclosure election; E—Debt relief from probate or similar proceeding; F—By agreement; G—Decision or policy to discontinue collection; or H—Other actual discharge before identifiable event. Box 7. If, in the same calendar year, a foreclosure or abandonment of property occurred in connection with the cancellation of the debt, the fair market value (FMV) of the property will be shown, or you will receive a separate Form 1099-A. Generally, the gross foreclosure bid price is considered to be the FMV. For an abandonment or voluntary conveyance in lieu of foreclosure, the FMV is generally the appraised value of the property. You may have income or loss because of the acquisition or abandonment. See Pub. 4681 for information about foreclosures and abandonments. If the property was your main home, see Pub. 523, available at www.irs.gov/Pub523, to figure any taxable gain or ordinary income. Future developments. For the latest information about developments related to Form 1099-C and its instructions, such as legislation enacted after they were published, go to www.irs.gov/Form1099C. Free File Program. Go to www.irs.gov/FreeFile to see if you qualify for no-cost online federal tax preparation, e-filing, and direct deposit or payment options.
+

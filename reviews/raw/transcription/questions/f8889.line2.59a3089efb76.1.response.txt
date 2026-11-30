@@ -1,0 +1,7 @@
+verdict: "WIDE"
+findings:
+  - kind: "WIDE"
+    situation: "The filer put in more than their limit for 2025 and then withdrew the excess (with earnings) by the due date of the return, but truthfully answers \"How much did you put into your HSA for 2025 yourself\" with the full amount deposited, since neither the question nor the help mentions withdrawn contributions."
+    source_text: "i5329 p. 8, Line 47: \"Enter the excess of your contributions (made by you or on your behalf) to your HSAs for 2025 from Form 8889, line 2 (unless withdrawn—discussed next), over your contribution limit\"; i8889 p. 8, Excess Contributions You Make: \"you can withdraw some or all of your excess contributions for 2025 and they will be treated as if they had not been contributed\""
+    why: "The answer feeds line 2 less line 13 straight into Form 5329 line 47, so a timely withdrawn excess that the text treats as never contributed would still be counted as an excess contribution, unless a later step not shown here removes it. Leaving the withdrawn excess out of the answer would not change line 13."
+    bound: ""

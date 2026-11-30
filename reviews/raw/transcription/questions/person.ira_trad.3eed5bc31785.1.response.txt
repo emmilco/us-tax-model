@@ -1,0 +1,14 @@
+```yaml
+verdict: "NARROW"
+findings:
+  - kind: "NARROW"
+    situation: "A filer in a federally declared disaster area whose 2025 IRA contribution deadline was postponed makes a contribution designated for 2025 after April 15, 2026, but before the postponed due date."
+    source_text: "i1040gi p. 98, line 11: \"Enter traditional IRA contributions made, or that will be made by the due date of your 2025 return not counting extensions (April 15, 2026, for most people), for 2025\""
+    why: "The worksheet ties the cutoff to the return's due date and notes that April 15, 2026 applies only \"for most people.\" The question fixes the cutoff at April 15, 2026, so a contribution made by a later postponed due date would be left out."
+    bound: ""
+  - kind: "WIDE"
+    situation: "A reservist repays a qualified reservist distribution into a traditional IRA in 2025 and counts the repayment as a 2025 contribution."
+    source_text: "i1040gi p. 95, Line 20, item 9: \"Don't include any repayments of qualified reservist distributions. You can't deduct them.\"; question: \"Your contributions to your traditional IRAs for 2025, made in 2025 or made by April 15, 2026, and designated for 2025; do not include rollover contributions, ...\""
+    why: "The question's list of exclusions leaves out repayments of qualified reservist distributions. A filer who truthfully reports amounts paid into the IRA could include them on worksheet line 11 and on Form 8880 line 1, but the instructions say these repayments don't count."
+    bound: ""
+```

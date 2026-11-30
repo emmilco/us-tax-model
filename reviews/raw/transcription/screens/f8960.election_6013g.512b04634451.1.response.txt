@@ -1,0 +1,6 @@
+verdict: "NARROW"
+findings:
+  - kind: "NARROW"
+    situation: "A dual-status filer who did not make a section 6013(g) or 6013(h) election and has taxable interest for the U.S. residency period reported on Form 1040-NR."
+    irs_text: "i8960 p. 7: \"Form 1040-NR, taxable interest received for period of U.S. residency shown on attached statement.\""
+    why: "The question asks only about choosing to be treated as a U.S. resident so as to file jointly, so this filer can truthfully answer NO; the tool then uses only Form 1040 line 2b and ignores the Form 1040-NR residency-period interest that line 1 requires."

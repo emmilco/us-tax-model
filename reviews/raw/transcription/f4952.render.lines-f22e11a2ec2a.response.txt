@@ -1,0 +1,18 @@
+```yaml
+lines:
+  - key: "1"
+    status: MATCH
+    reason: "Uses the filer's investment interest paid or accrued in 2025, with the same exclusions the line 1 instructions list (personal, passive, capitalized, tax-exempt-related, section 264), and the gate question covers K-1 amounts. It enters zero only when the filer has no such interest, which the IRS line also yields."
+  - key: "2"
+    status: MATCH
+    reason: "Enters the amount from line 7 of the 2024 Form 4952 when there is a carryforward and zero otherwise, as the form says: \"Disallowed investment interest expense from 2024 Form 4952, line 7.\" The refusals name the excluded cases (royalty, business, passive, at-risk/Form 6198, other investment expenses, and alternative allocation), which narrows the line without changing it."
+  - key: "3"
+    status: MATCH
+    reason: "Adds lines 1 and 2, matching \"Total investment interest expense. Add lines 1 and 2.\""
+  - key: "7"
+    status: MATCH
+    reason: "Subtracts line 6 from line 3 with a floor of zero, matching \"Subtract line 6 from line 3. If zero or less, enter -0-.\""
+  - key: "8"
+    status: MATCH
+    reason: "Enters the smaller of line 3 or line 6, as the form says. The zero branch applies only when there is no line 4g election, no carryforward and line 1 is zero, so line 3 is zero and the smaller amount would be zero anyway."
+```

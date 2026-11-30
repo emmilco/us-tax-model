@@ -1,0 +1,27 @@
+```yaml
+lines:
+  - key: "6"
+    status: MATCH
+    reason: "The IRS line says 'Combine lines 1 through 5 in column (f).' The helper adds column (f) wages over this person's listed firms and uses zero when there are none."
+  - key: "7"
+    status: MATCH
+    reason: "The form prints '$176,100' as the 'Maximum amount of wages subject to social security tax,' and the restatement enters the same amount."
+  - key: "8"
+    status: UNCLEAR
+    reason: "The IRS text requires 'Total social security wages and social security tips (total of boxes 3 and 7 on Form(s) W-2)' plus Form 4137, line 10, and the RRTA part is properly refused. But 'person line wages' is defined only as 'Total w2.wages for this person,' which doesn't say whether it is boxes 3 and 7 or box 1."
+  - key: "9"
+    status: MATCH
+    reason: "The IRS line says 'Subtract line 8 from line 7. If line 8 is more than line 7, enter -0-.' Entering zero when the result is zero or less gives the same value."
+  - key: "10"
+    status: MATCH
+    reason: "The IRS line says 'Enter the smaller of line 6 or line 9,' which is what the restatement does."
+  - key: "11"
+    status: MATCH
+    reason: "The IRS line says 'Multiply line 10 by 0.062 (social security tax rate),' and the helper rate is 62/1000."
+  - key: "12"
+    status: MATCH
+    reason: "The IRS line says 'Multiply line 6 by 0.0145 (Medicare tax rate),' and the helper rate is 145/10000."
+  - key: "13"
+    status: MATCH
+    reason: "The IRS line says 'Add lines 11 and 12,' which is what the restatement does."
+```

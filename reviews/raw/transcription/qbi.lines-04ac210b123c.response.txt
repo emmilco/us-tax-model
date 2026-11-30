@@ -1,0 +1,55 @@
+```yaml
+lines:
+  - id: qbi.eligible
+    printed: "(helper)"
+    label: "Qualified REIT dividends (Form 1099-DIV, box 5, the part that qualifies: held more than 45 days and not obligated to someone else) for Form 8995, line 6, or Form 8995-A, line 28"
+    type: NonNegDollars
+    expr: {op: copy, from: qbi.dividends}
+    note: "The pages do not name this interface. I read it as the qualified REIT dividends that enter Form 8995, line 6 (Form 8995-A, line 28). The interface carries no PTP income: there is no PTP input. Any REIT/PTP loss carryforward is screened by qbi.reit_loss, which qbi.deduction refuses."
+  - id: qbi.h_zero
+    printed: "(helper)"
+    label: "Zero"
+    type: NonNegDollars
+    expr: {op: param, ref: ss.zero}
+  - id: qbi.carryforward_if_prior_form
+    printed: "(helper)"
+    label: "Qualified business net (loss) carryforward from the prior year (Form 8995, line 3), from the latest prior Form 8995 or 8995-A, line 16 (zero if no earlier form)"
+    type: NonNegDollars
+    expr:
+      op: choose
+      alternatives:
+        - guard: {op: test, eq: [qbi.prior_form, {const: true}]}
+          then: qbi.carryforward
+        - guard: {op: test, eq: [qbi.prior_form, {const: false}]}
+          then: qbi.h_zero
+    note: "Line 3 is printed in parentheses. It is held as a positive amount and subtracted by the form lines that use it. Where no earlier Form 8995 or 8995-A was filed, there is no carryforward, so it is zero."
+  - id: qbi.h_after_12e
+    printed: "(helper)"
+    label: "Form 1040, line 11a, minus line 12e"
+    type: Dollars
+    expr: {op: subtract, from: f1040.line11a, take: sa.deduction}
+    note: "The corrected Line 11 instruction says: Form 1040, line 11a, minus lines 12e and 13b. Line 12e is not in the catalog. I take it as the standard or itemized deduction the return uses (sa.deduction)."
+  - id: qbi.taxable_before
+    printed: "(helper)"
+    label: "Taxable income before qualified business income deduction: Form 1040 or 1040-SR, line 11a, minus lines 12e and 13b"
+    type: Dollars
+    expr: {op: subtract, from: qbi.h_after_12e, take: f1040.line13b}
+  - id: qbi.h_use_8995
+    printed: "(helper)"
+    label: "Taxable income before the QBI deduction is at or below $197,300 ($394,600 if married filing jointly): use Form 8995"
+    type: Bool
+    expr: {op: test, le: [qbi.taxable_before, {param: qbi.threshold}]}
+  - id: qbi.deduction
+    printed: "(helper)"
+    label: "Qualified business income deduction (Form 8995, line 15, or Form 8995-A, line 39), entered on Form 1040, line 13a"
+    type: NonNegDollars
+    expr:
+      op: choose
+      alternatives:
+        - guard: {op: test, eq: [qbi.h_use_8995, {const: true}]}
+          then: f8995.line15
+        - guard: {op: test, eq: [qbi.h_use_8995, {const: false}]}
+          then: f8995a.line39
+    refuses: [qbi.coop_patron, qbi.suspended, qbi.reit_loss]
+    note: "Form 8995 is used when taxable income before the QBI deduction is at or below the threshold and the filer is not a cooperative patron; otherwise Form 8995-A. Three cases are refused because no inputs exist for their amounts: a cooperative patron (Form 8995-A with Schedule D patron reduction); previously suspended qualified losses now allowed (an addition to the line 3 carryforward); and a REIT/PTP loss carryforward (line 7)."
+```

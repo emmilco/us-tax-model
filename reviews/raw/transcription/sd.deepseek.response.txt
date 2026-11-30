@@ -1,0 +1,924 @@
+lines:
+  - id: sd.line1a.d
+    printed: "1a(d)"
+    label: "Totals for all short-term transactions reported on Form 1099-B or Form 1099-DA for which basis was reported to the IRS and for which you have no adjustments (see instructions)."
+    type: NonNegDollars
+    expr:
+      op: sum_over
+      collection: sales
+      field: sales.proceeds
+      where:
+        op: test
+        all:
+          - op: test
+            eq: [sales.route, {const: "aggregate"}]
+          - op: test
+            any:
+              - op: test
+                eq: [sales.box, {const: "A"}]
+              - op: test
+                eq: [sales.box, {const: "G"}]
+  - id: sd.line1a.e
+    printed: "1a(e)"
+    label: "Totals for all short-term transactions reported on Form 1099-B or Form 1099-DA for which basis was reported to the IRS and for which you have no adjustments (see instructions)."
+    type: NonNegDollars
+    expr:
+      op: sum_over
+      collection: sales
+      field: sales.e
+      where:
+        op: test
+        all:
+          - op: test
+            eq: [sales.route, {const: "aggregate"}]
+          - op: test
+            any:
+              - op: test
+                eq: [sales.box, {const: "A"}]
+              - op: test
+                eq: [sales.box, {const: "G"}]
+  - id: sd.line1a.g
+    printed: "1a(g)"
+    label: "Totals for all short-term transactions reported on Form 1099-B or Form 1099-DA for which basis was reported to the IRS and for which you have no adjustments (see instructions)."
+    type: Dollars
+    expr:
+      op: sum_over
+      collection: sales
+      field: sales.g
+      where:
+        op: test
+        all:
+          - op: test
+            eq: [sales.route, {const: "aggregate"}]
+          - op: test
+            any:
+              - op: test
+                eq: [sales.box, {const: "A"}]
+              - op: test
+                eq: [sales.box, {const: "G"}]
+  - id: sd.line1a.h
+    printed: "1a(h)"
+    label: "Totals for all short-term transactions reported on Form 1099-B or Form 1099-DA for which basis was reported to the IRS and for which you have no adjustments (see instructions)."
+    type: Dollars
+    expr:
+      op: sum_over
+      collection: sales
+      field: sales.h
+      where:
+        op: test
+        all:
+          - op: test
+            eq: [sales.route, {const: "aggregate"}]
+          - op: test
+            any:
+              - op: test
+                eq: [sales.box, {const: "A"}]
+              - op: test
+                eq: [sales.box, {const: "G"}]
+  - id: sd.line1b.d
+    printed: "1b(d)"
+    label: "Totals for all transactions reported on Form(s) 8949 with Box A or Box G checked."
+    type: NonNegDollars
+    expr:
+      op: sum_over
+      collection: sales
+      field: sales.proceeds
+      where:
+        op: test
+        all:
+          - op: test
+            eq: [sales.route, {const: "detail"}]
+          - op: test
+            any:
+              - op: test
+                eq: [sales.box, {const: "A"}]
+              - op: test
+                eq: [sales.box, {const: "G"}]
+  - id: sd.line1b.e
+    printed: "1b(e)"
+    label: "Totals for all transactions reported on Form(s) 8949 with Box A or Box G checked."
+    type: NonNegDollars
+    expr:
+      op: sum_over
+      collection: sales
+      field: sales.e
+      where:
+        op: test
+        all:
+          - op: test
+            eq: [sales.route, {const: "detail"}]
+          - op: test
+            any:
+              - op: test
+                eq: [sales.box, {const: "A"}]
+              - op: test
+                eq: [sales.box, {const: "G"}]
+  - id: sd.line1b.g
+    printed: "1b(g)"
+    label: "Totals for all transactions reported on Form(s) 8949 with Box A or Box G checked."
+    type: Dollars
+    expr:
+      op: sum_over
+      collection: sales
+      field: sales.g
+      where:
+        op: test
+        all:
+          - op: test
+            eq: [sales.route, {const: "detail"}]
+          - op: test
+            any:
+              - op: test
+                eq: [sales.box, {const: "A"}]
+              - op: test
+                eq: [sales.box, {const: "G"}]
+  - id: sd.line1b.h
+    printed: "1b(h)"
+    label: "Totals for all transactions reported on Form(s) 8949 with Box A or Box G checked."
+    type: Dollars
+    expr:
+      op: sum_over
+      collection: sales
+      field: sales.h
+      where:
+        op: test
+        all:
+          - op: test
+            eq: [sales.route, {const: "detail"}]
+          - op: test
+            any:
+              - op: test
+                eq: [sales.box, {const: "A"}]
+              - op: test
+                eq: [sales.box, {const: "G"}]
+  - id: sd.line2.d
+    printed: "2(d)"
+    label: "Totals for all transactions reported on Form(s) 8949 with Box B or Box H checked."
+    type: NonNegDollars
+    expr:
+      op: sum_over
+      collection: sales
+      field: sales.proceeds
+      where:
+        op: test
+        all:
+          - op: test
+            eq: [sales.route, {const: "detail"}]
+          - op: test
+            any:
+              - op: test
+                eq: [sales.box, {const: "B"}]
+              - op: test
+                eq: [sales.box, {const: "H"}]
+  - id: sd.line2.e
+    printed: "2(e)"
+    label: "Totals for all transactions reported on Form(s) 8949 with Box B or Box H checked."
+    type: NonNegDollars
+    expr:
+      op: sum_over
+      collection: sales
+      field: sales.e
+      where:
+        op: test
+        all:
+          - op: test
+            eq: [sales.route, {const: "detail"}]
+          - op: test
+            any:
+              - op: test
+                eq: [sales.box, {const: "B"}]
+              - op: test
+                eq: [sales.box, {const: "H"}]
+  - id: sd.line2.g
+    printed: "2(g)"
+    label: "Totals for all transactions reported on Form(s) 8949 with Box B or Box H checked."
+    type: Dollars
+    expr:
+      op: sum_over
+      collection: sales
+      field: sales.g
+      where:
+        op: test
+        all:
+          - op: test
+            eq: [sales.route, {const: "detail"}]
+          - op: test
+            any:
+              - op: test
+                eq: [sales.box, {const: "B"}]
+              - op: test
+                eq: [sales.box, {const: "H"}]
+  - id: sd.line2.h
+    printed: "2(h)"
+    label: "Totals for all transactions reported on Form(s) 8949 with Box B or Box H checked."
+    type: Dollars
+    expr:
+      op: sum_over
+      collection: sales
+      field: sales.h
+      where:
+        op: test
+        all:
+          - op: test
+            eq: [sales.route, {const: "detail"}]
+          - op: test
+            any:
+              - op: test
+                eq: [sales.box, {const: "B"}]
+              - op: test
+                eq: [sales.box, {const: "H"}]
+  - id: sd.line3.d
+    printed: "3(d)"
+    label: "Totals for all transactions reported on Form(s) 8949 with Box C or Box I checked."
+    type: NonNegDollars
+    expr:
+      op: sum_over
+      collection: sales
+      field: sales.proceeds
+      where:
+        op: test
+        all:
+          - op: test
+            eq: [sales.route, {const: "detail"}]
+          - op: test
+            any:
+              - op: test
+                eq: [sales.box, {const: "C"}]
+              - op: test
+                eq: [sales.box, {const: "I"}]
+  - id: sd.line3.e
+    printed: "3(e)"
+    label: "Totals for all transactions reported on Form(s) 8949 with Box C or Box I checked."
+    type: NonNegDollars
+    expr:
+      op: sum_over
+      collection: sales
+      field: sales.e
+      where:
+        op: test
+        all:
+          - op: test
+            eq: [sales.route, {const: "detail"}]
+          - op: test
+            any:
+              - op: test
+                eq: [sales.box, {const: "C"}]
+              - op: test
+                eq: [sales.box, {const: "I"}]
+  - id: sd.line3.g
+    printed: "3(g)"
+    label: "Totals for all transactions reported on Form(s) 8949 with Box C or Box I checked."
+    type: Dollars
+    expr:
+      op: sum_over
+      collection: sales
+      field: sales.g
+      where:
+        op: test
+        all:
+          - op: test
+            eq: [sales.route, {const: "detail"}]
+          - op: test
+            any:
+              - op: test
+                eq: [sales.box, {const: "C"}]
+              - op: test
+                eq: [sales.box, {const: "I"}]
+  - id: sd.line3.h
+    printed: "3(h)"
+    label: "Totals for all transactions reported on Form(s) 8949 with Box C or Box I checked."
+    type: Dollars
+    expr:
+      op: sum_over
+      collection: sales
+      field: sales.h
+      where:
+        op: test
+        all:
+          - op: test
+            eq: [sales.route, {const: "detail"}]
+          - op: test
+            any:
+              - op: test
+                eq: [sales.box, {const: "C"}]
+              - op: test
+                eq: [sales.box, {const: "I"}]
+  - id: sd.line8a.d
+    printed: "8a(d)"
+    label: "Totals for all long-term transactions reported on Form 1099-B or Form 1099-DA for which basis was reported to the IRS and for which you have no adjustments (see instructions)."
+    type: NonNegDollars
+    expr:
+      op: sum_over
+      collection: sales
+      field: sales.proceeds
+      where:
+        op: test
+        all:
+          - op: test
+            eq: [sales.route, {const: "aggregate"}]
+          - op: test
+            any:
+              - op: test
+                eq: [sales.box, {const: "D"}]
+              - op: test
+                eq: [sales.box, {const: "J"}]
+  - id: sd.line8a.e
+    printed: "8a(e)"
+    label: "Totals for all long-term transactions reported on Form 1099-B or Form 1099-DA for which basis was reported to the IRS and for which you have no adjustments (see instructions)."
+    type: NonNegDollars
+    expr:
+      op: sum_over
+      collection: sales
+      field: sales.e
+      where:
+        op: test
+        all:
+          - op: test
+            eq: [sales.route, {const: "aggregate"}]
+          - op: test
+            any:
+              - op: test
+                eq: [sales.box, {const: "D"}]
+              - op: test
+                eq: [sales.box, {const: "J"}]
+  - id: sd.line8a.g
+    printed: "8a(g)"
+    label: "Totals for all long-term transactions reported on Form 1099-B or Form 1099-DA for which basis was reported to the IRS and for which you have no adjustments (see instructions)."
+    type: Dollars
+    expr:
+      op: sum_over
+      collection: sales
+      field: sales.g
+      where:
+        op: test
+        all:
+          - op: test
+            eq: [sales.route, {const: "aggregate"}]
+          - op: test
+            any:
+              - op: test
+                eq: [sales.box, {const: "D"}]
+              - op: test
+                eq: [sales.box, {const: "J"}]
+  - id: sd.line8a.h
+    printed: "8a(h)"
+    label: "Totals for all long-term transactions reported on Form 1099-B or Form 1099-DA for which basis was reported to the IRS and for which you have no adjustments (see instructions)."
+    type: Dollars
+    expr:
+      op: sum_over
+      collection: sales
+      field: sales.h
+      where:
+        op: test
+        all:
+          - op: test
+            eq: [sales.route, {const: "aggregate"}]
+          - op: test
+            any:
+              - op: test
+                eq: [sales.box, {const: "D"}]
+              - op: test
+                eq: [sales.box, {const: "J"}]
+  - id: sd.line8b.d
+    printed: "8b(d)"
+    label: "Totals for all transactions reported on Form(s) 8949 with Box D or Box J checked."
+    type: NonNegDollars
+    expr:
+      op: sum_over
+      collection: sales
+      field: sales.proceeds
+      where:
+        op: test
+        all:
+          - op: test
+            eq: [sales.route, {const: "detail"}]
+          - op: test
+            any:
+              - op: test
+                eq: [sales.box, {const: "D"}]
+              - op: test
+                eq: [sales.box, {const: "J"}]
+  - id: sd.line8b.e
+    printed: "8b(e)"
+    label: "Totals for all transactions reported on Form(s) 8949 with Box D or Box J checked."
+    type: NonNegDollars
+    expr:
+      op: sum_over
+      collection: sales
+      field: sales.e
+      where:
+        op: test
+        all:
+          - op: test
+            eq: [sales.route, {const: "detail"}]
+          - op: test
+            any:
+              - op: test
+                eq: [sales.box, {const: "D"}]
+              - op: test
+                eq: [sales.box, {const: "J"}]
+  - id: sd.line8b.g
+    printed: "8b(g)"
+    label: "Totals for all transactions reported on Form(s) 8949 with Box D or Box J checked."
+    type: Dollars
+    expr:
+      op: sum_over
+      collection: sales
+      field: sales.g
+      where:
+        op: test
+        all:
+          - op: test
+            eq: [sales.route, {const: "detail"}]
+          - op: test
+            any:
+              - op: test
+                eq: [sales.box, {const: "D"}]
+              - op: test
+                eq: [sales.box, {const: "J"}]
+  - id: sd.line8b.h
+    printed: "8b(h)"
+    label: "Totals for all transactions reported on Form(s) 8949 with Box D or Box J checked."
+    type: Dollars
+    expr:
+      op: sum_over
+      collection: sales
+      field: sales.h
+      where:
+        op: test
+        all:
+          - op: test
+            eq: [sales.route, {const: "detail"}]
+          - op: test
+            any:
+              - op: test
+                eq: [sales.box, {const: "D"}]
+              - op: test
+                eq: [sales.box, {const: "J"}]
+  - id: sd.line9.d
+    printed: "9(d)"
+    label: "Totals for all transactions reported on Form(s) 8949 with Box E or Box K checked."
+    type: NonNegDollars
+    expr:
+      op: sum_over
+      collection: sales
+      field: sales.proceeds
+      where:
+        op: test
+        all:
+          - op: test
+            eq: [sales.route, {const: "detail"}]
+          - op: test
+            any:
+              - op: test
+                eq: [sales.box, {const: "E"}]
+              - op: test
+                eq: [sales.box, {const: "K"}]
+  - id: sd.line9.e
+    printed: "9(e)"
+    label: "Totals for all transactions reported on Form(s) 8949 with Box E or Box K checked."
+    type: NonNegDollars
+    expr:
+      op: sum_over
+      collection: sales
+      field: sales.e
+      where:
+        op: test
+        all:
+          - op: test
+            eq: [sales.route, {const: "detail"}]
+          - op: test
+            any:
+              - op: test
+                eq: [sales.box, {const: "E"}]
+              - op: test
+                eq: [sales.box, {const: "K"}]
+  - id: sd.line9.g
+    printed: "9(g)"
+    label: "Totals for all transactions reported on Form(s) 8949 with Box E or Box K checked."
+    type: Dollars
+    expr:
+      op: sum_over
+      collection: sales
+      field: sales.g
+      where:
+        op: test
+        all:
+          - op: test
+            eq: [sales.route, {const: "detail"}]
+          - op: test
+            any:
+              - op: test
+                eq: [sales.box, {const: "E"}]
+              - op: test
+                eq: [sales.box, {const: "K"}]
+  - id: sd.line9.h
+    printed: "9(h)"
+    label: "Totals for all transactions reported on Form(s) 8949 with Box E or Box K checked."
+    type: Dollars
+    expr:
+      op: sum_over
+      collection: sales
+      field: sales.h
+      where:
+        op: test
+        all:
+          - op: test
+            eq: [sales.route, {const: "detail"}]
+          - op: test
+            any:
+              - op: test
+                eq: [sales.box, {const: "E"}]
+              - op: test
+                eq: [sales.box, {const: "K"}]
+  - id: sd.line10.d
+    printed: "10(d)"
+    label: "Totals for all transactions reported on Form(s) 8949 with Box F or Box L checked."
+    type: NonNegDollars
+    expr:
+      op: sum_over
+      collection: sales
+      field: sales.proceeds
+      where:
+        op: test
+        all:
+          - op: test
+            eq: [sales.route, {const: "detail"}]
+          - op: test
+            any:
+              - op: test
+                eq: [sales.box, {const: "F"}]
+              - op: test
+                eq: [sales.box, {const: "L"}]
+  - id: sd.line10.e
+    printed: "10(e)"
+    label: "Totals for all transactions reported on Form(s) 8949 with Box F or Box L checked."
+    type: NonNegDollars
+    expr:
+      op: sum_over
+      collection: sales
+      field: sales.e
+      where:
+        op: test
+        all:
+          - op: test
+            eq: [sales.route, {const: "detail"}]
+          - op: test
+            any:
+              - op: test
+                eq: [sales.box, {const: "F"}]
+              - op: test
+                eq: [sales.box, {const: "L"}]
+  - id: sd.line10.g
+    printed: "10(g)"
+    label: "Totals for all transactions reported on Form(s) 8949 with Box F or Box L checked."
+    type: Dollars
+    expr:
+      op: sum_over
+      collection: sales
+      field: sales.g
+      where:
+        op: test
+        all:
+          - op: test
+            eq: [sales.route, {const: "detail"}]
+          - op: test
+            any:
+              - op: test
+                eq: [sales.box, {const: "F"}]
+              - op: test
+                eq: [sales.box, {const: "L"}]
+  - id: sd.line10.h
+    printed: "10(h)"
+    label: "Totals for all transactions reported on Form(s) 8949 with Box F or Box L checked."
+    type: Dollars
+    expr:
+      op: sum_over
+      collection: sales
+      field: sales.h
+      where:
+        op: test
+        all:
+          - op: test
+            eq: [sales.route, {const: "detail"}]
+          - op: test
+            any:
+              - op: test
+                eq: [sales.box, {const: "F"}]
+              - op: test
+                eq: [sales.box, {const: "L"}]
+  - id: sd.line4
+    printed: "4"
+    label: "Short-term gain from Form 6252 and short-term gain or (loss) from Forms 4684, 6781, and 8824."
+    type: Dollars
+    expr: {op: copy, from: sd.zero}
+    refuses: [sd.other_forms]
+  - id: sd.line5
+    printed: "5"
+    label: "Net short-term gain or (loss) from partnerships, S corporations, estates, and trusts from Schedule(s) K-1."
+    type: Dollars
+    expr: {op: copy, from: sd.zero}
+    refuses: [sd.other_forms]
+  - id: sd.line6
+    printed: "6"
+    label: "Short-term capital loss carryover. Enter the amount, if any, from line 8 of your Capital Loss Carryover Worksheet in the instructions."
+    type: Dollars
+    expr:
+      op: choose
+      alternatives:
+        - guard: {op: test, eq: [sd.carryover, {const: true}]}
+          then: sd.h_line6_loss
+        - guard: {op: test, eq: [sd.carryover, {const: false}]}
+          then: sd.zero
+    refuses: [clcw.spouse_screen]
+  - id: sd.line11
+    printed: "11"
+    label: "Gain from Form 4797, Part I; long-term gain from Forms 2439 and 6252; and long-term gain or (loss) from Forms 4684, 6781, and 8824."
+    type: Dollars
+    expr: {op: copy, from: sd.zero}
+    refuses: [sd.other_forms]
+  - id: sd.line12
+    printed: "12"
+    label: "Net long-term gain or (loss) from partnerships, S corporations, estates, and trusts from Schedule(s) K-1."
+    type: Dollars
+    expr: {op: copy, from: sd.zero}
+    refuses: [sd.other_forms]
+  - id: sd.line14
+    printed: "14"
+    label: "Long-term capital loss carryover. Enter the amount, if any, from line 13 of your Capital Loss Carryover Worksheet in the instructions."
+    type: Dollars
+    expr:
+      op: choose
+      alternatives:
+        - guard: {op: test, eq: [sd.carryover, {const: true}]}
+          then: sd.h_line14_loss
+        - guard: {op: test, eq: [sd.carryover, {const: false}]}
+          then: sd.zero
+    refuses: [clcw.spouse_screen]
+  - id: sd.line13
+    printed: "13"
+    label: "Capital gain distributions. See the instructions."
+    type: NonNegDollars
+    expr: {op: copy, from: sd.distributions}
+  - id: sd.line7
+    printed: "7"
+    label: "Net short-term capital gain or (loss). Combine lines 1a through 6 in column (h). If you have any long-term capital gains or losses, go to Part II below. Otherwise, go to Part III on the back."
+    type: Dollars
+    expr:
+      op: sum
+      of: [sd.line1a.h, sd.line1b.h, sd.line2.h, sd.line3.h, sd.line4, sd.line5, sd.line6]
+  - id: sd.line15
+    printed: "15"
+    label: "Net long-term capital gain or (loss). Combine lines 8a through 14 in column (h). Then, go to Part III on the back."
+    type: Dollars
+    expr:
+      op: sum
+      of: [sd.line8a.h, sd.line8b.h, sd.line9.h, sd.line10.h, sd.line11, sd.line12, sd.line13, sd.line14]
+  - id: sd.line16
+    printed: "16"
+    label: "Combine lines 7 and 15 and enter the result."
+    type: Dollars
+    expr:
+      op: sum
+      of: [sd.line7, sd.line15]
+  - id: sd.line17
+    printed: "17"
+    label: "Are lines 15 and 16 both gains?"
+    type: Bool
+    expr:
+      op: test
+      all:
+        - op: test
+          gt: [sd.line15, {const: 0}]
+        - op: test
+          gt: [sd.line16, {const: 0}]
+    shown_when: sd.h_line16_gain
+  - id: sd.line20
+    printed: "20"
+    label: "Are lines 18 and 19 both zero or blank and you are not filing Form 4952?"
+    type: Bool
+    expr:
+      op: test
+      all:
+        - op: test
+          eq: [sd.line18, {const: 0}]
+        - op: test
+          eq: [sd.line19, {const: 0}]
+        - op: test
+          not: {op: test, eq: [sd.filing4952, {const: true}]}
+    shown_when: sd.line17
+  - id: sd.line21
+    printed: "21"
+    label: "If line 16 is a loss, enter here and on Form 1040, 1040-SR, or 1040-NR, line 7a, the smaller of: The loss on line 16; or ($3,000), or if married filing separately, ($1,500)."
+    type: Dollars
+    expr:
+      op: choose
+      alternatives:
+        - guard: {op: test, lt: [sd.line16, {const: 0}]}
+          then: sd.h_line21
+        - guard: {op: test, not: {op: test, lt: [sd.line16, {const: 0}]}}
+          then: sd.zero
+    shown_when: sd.has_loss
+  - id: sd.line22
+    printed: "22"
+    label: "Do you have qualified dividends on Form 1040, 1040-SR, or 1040-NR, line 3a?"
+    type: Bool
+    expr:
+      op: test
+      gt: [f1040.line3a, {const: 0}]
+    shown_when: sd.h_line17_not
+  - id: sd.h_sales_count
+    printed: "(helper)"
+    label: "Count of securities sale entries."
+    type: Count
+    expr:
+      op: sum_over
+      collection: sales
+      field: sales.one
+  - id: sd.h_has_sales
+    printed: "(helper)"
+    label: "There is at least one securities sale entry."
+    type: Bool
+    expr:
+      op: test
+      gt: [sd.h_sales_count, {const: 0, type: Count}]
+  - id: sd.h_has_special_div
+    printed: "(helper)"
+    label: "There is a Form 1099-DIV box 2b, 2c, or 2d amount."
+    type: Bool
+    expr:
+      op: test
+      any:
+        - op: test
+          gt: [div.box2b, {const: 0}]
+        - op: test
+          gt: [div.box2c, {const: 0}]
+        - op: test
+          gt: [div.box2d, {const: 0}]
+  - id: sd.h_line6_loss
+    printed: "(helper)"
+    label: "Short-term capital loss carryover as a negative amount."
+    type: Dollars
+    expr:
+      op: subtract
+      from: sd.zero
+      take: clcw.line8
+  - id: sd.h_line14_loss
+    printed: "(helper)"
+    label: "Long-term capital loss carryover as a negative amount."
+    type: Dollars
+    expr:
+      op: subtract
+      from: sd.zero
+      take: clcw.line13
+  - id: sd.h_loss_limit
+    printed: "(helper)"
+    label: "Capital loss limit for the current filing status."
+    type: Dollars
+    expr: {op: param, ref: sd.loss_limit}
+  - id: sd.h_line21
+    printed: "(helper)"
+    label: "Smaller of the line 16 loss and the capital loss limit, both treated as positive."
+    type: Dollars
+    expr:
+      op: larger_of
+      of: [sd.line16, sd.h_loss_limit]
+  - id: sd.h_line15_pos
+    printed: "(helper)"
+    label: "Line 15 floored at zero."
+    type: NonNegDollars
+    expr:
+      op: subtract_floor0
+      from: sd.line15
+      take: {const: 0}
+  - id: sd.h_line16_pos
+    printed: "(helper)"
+    label: "Line 16 floored at zero."
+    type: NonNegDollars
+    expr:
+      op: subtract_floor0
+      from: sd.line16
+      take: {const: 0}
+  - id: sd.h_line16_gain
+    printed: "(helper)"
+    label: "Line 16 is a gain."
+    type: Bool
+    expr:
+      op: test
+      gt: [sd.line16, {const: 0}]
+  - id: sd.h_line17_not
+    printed: "(helper)"
+    label: "Line 17 is not true."
+    type: Bool
+    expr:
+      op: test
+      not: {op: test, eq: [sd.line17, {const: true}]}
+  - id: sd.zero
+    printed: "(helper)"
+    label: "Zero amount."
+    type: NonNegDollars
+    expr: {op: param, ref: sales.zero}
+  - id: sd.filing4952
+    printed: "(helper)"
+    label: "Form 4952 is being filed."
+    type: Bool
+    expr: {op: copy, from: f4952.required}
+  - id: sd.investment_election
+    printed: "(helper)"
+    label: "Amount from Form 4952 line 4g elected into investment income."
+    type: NonNegDollars
+    expr: {op: copy, from: f4952.line4g}
+  - id: sd.filed
+    printed: "(helper)"
+    label: "Schedule D is filed."
+    type: Bool
+    expr:
+      op: test
+      any:
+        - op: test
+          eq: [sd.h_has_sales, {const: true}]
+        - op: test
+          eq: [sd.other_forms, {const: true}]
+        - op: test
+          eq: [sd.carryover, {const: true}]
+        - op: test
+          eq: [sd.h_has_special_div, {const: true}]
+  - id: sd.has_loss
+    printed: "(helper)"
+    label: "Line 16 is a loss."
+    type: Bool
+    expr:
+      op: test
+      lt: [sd.line16, {const: 0}]
+  - id: sd.to1040
+    printed: "(helper)"
+    label: "Amount to Form 1040 line 7a."
+    type: Dollars
+    expr:
+      op: choose
+      alternatives:
+        - guard: {op: test, gt: [sd.line16, {const: 0}]}
+          then: sd.line16
+        - guard: {op: test, lt: [sd.line16, {const: 0}]}
+          then: sd.line21
+        - guard: {op: test, eq: [sd.line16, {const: 0}]}
+          then: sd.zero
+  - id: sd.net_gain
+    printed: "(helper)"
+    label: "Net capital gain for the Qualified Dividends and Capital Gain Tax Worksheet."
+    type: NonNegDollars
+    expr:
+      op: smaller_of
+      of: [sd.h_line15_pos, sd.h_line16_pos]
+  - id: sd.line18
+    printed: "(helper)"
+    label: "If you are required to complete the 28% Rate Gain Worksheet (see instructions), enter the amount, if any, from line 7 of that worksheet."
+    type: NonNegDollars
+    expr:
+      op: choose
+      alternatives:
+        - guard:
+            op: test
+            all:
+              - op: test
+                eq: [sd.line17, {const: true}]
+              - op: test
+                eq: [g28.reached, {const: true}]
+          then: g28.line7
+        - guard:
+            op: test
+            not:
+              op: test
+              all:
+                - op: test
+                  eq: [sd.line17, {const: true}]
+                - op: test
+                  eq: [g28.reached, {const: true}]
+          then: sd.zero
+    refuses: [sd.other_forms]
+  - id: sd.line19
+    printed: "(helper)"
+    label: "If you are required to complete the Unrecaptured Section 1250 Gain Worksheet (see instructions), enter the amount, if any, from line 18 of that worksheet."
+    type: NonNegDollars
+    expr:
+      op: choose
+      alternatives:
+        - guard:
+            op: test
+            all:
+              - op: test
+                eq: [sd.line17, {const: true}]
+              - op: test
+                eq: [u1250.reached, {const: true}]
+          then: u1250.line18
+        - guard:
+            op: test
+            not:
+              op: test
+              all:
+                - op: test
+                  eq: [sd.line17, {const: true}]
+                - op: test
+                  eq: [u1250.reached, {const: true}]
+          then: sd.zero
+    refuses: [sd.other_forms]

@@ -1,0 +1,8 @@
+```yaml
+verdict: "NARROW"
+findings:
+  - kind: "NARROW"
+    situation: "A filer under age 59½ receives a section 457 plan distribution that did not come from a rollover, but the payer put code 1 (or another non-7 code) in box 7, so the computed gate is false and the section 457 question is never asked."
+    irs_text: "i5329 (2025) p. 5, Line 2: \"Enter on line 2 the amount that you can exclude.\" ... exception 12: \"Distributions from a section 457 plan, which aren't from a rollover from a qualified retirement plan.\""
+    why: "Exception 12 depends only on the distribution being from a section 457 plan and not from a rollover; it does not depend on the box 7 code. The tool's gate requires code 7, so a section 457 distribution reported with code 1 (the code that brings it onto Form 5329) loses its line 2 exclusion."
+```

@@ -1,0 +1,9 @@
+```yaml
+verdict: "NARROW"
+findings:
+  - kind: "NARROW"
+    situation: "A filer who filed a 2024 Form 1040-NR has no 2024 Form 1040 or 1040-SR line 14 to report, so they cannot give the deduction amount that clcw.applies and clcw.line1 need to rebuild 2024 line 15."
+    source_text: "i1040sd p. 10, Capital Loss Carryover Worksheet line 1: \"Enter the amount from your 2024 Form 1040, 1040-SR, or 1040-NR, line 15.\""
+    why: "The worksheet covers 2024 Form 1040-NR filers. The question and its help ask only for line 14 of a Form 1040 or 1040-SR, so these filers have no truthful amount to enter."
+    bound: ""
+```

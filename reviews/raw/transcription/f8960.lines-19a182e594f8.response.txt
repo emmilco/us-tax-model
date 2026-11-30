@@ -1,0 +1,103 @@
+```yaml
+lines:
+  - id: f8960.line1
+    printed: "1"
+    label: "Taxable interest (see instructions)"
+    type: Dollars
+    expr: {op: copy, from: f1040.line2b}
+    refuses: [f8960.unsupported]
+    note: "Line 1 instructions: include Form 1040 line 2b. Interest earned in the ordinary course of a non-section 1411 business and self-charged interest are adjusted on line 7. Those cases are business or pass-through income and are refused by f8960.unsupported."
+
+  - id: f8960.line3
+    printed: "3"
+    label: "Annuities (see instructions)"
+    type: NonNegDollars
+    expr: {op: param, ref: sales.zero}
+    refuses: [f8960.unsupported]
+    note: "Annuity income is outside this slice and is refused by f8960.unsupported. In the computed case there is no annuity, so the line is zero."
+
+  - id: f8960.line4a
+    printed: "4a"
+    label: "Rental real estate, royalties, partnerships, S corporations, trusts, trades or businesses, etc. (see instructions)"
+    type: Dollars
+    expr: {op: sum, of: [s1.line3, s1.line5]}
+    refuses: [f8960.unsupported]
+    note: "The instructions combine Schedule 1 lines 3, 5 and 6. Line 6 (farm income) is not in the catalog. Farm income is business income, which f8960.unsupported refuses, so only lines 3 and 5 are added."
+
+  - id: f8960.line4b
+    printed: "4b"
+    label: "Adjustment for net income or loss derived in the ordinary course of a non-section 1411 trade or business (see instructions)"
+    type: NonNegDollars
+    expr: {op: param, ref: sales.zero}
+    refuses: [f8960.unsupported]
+    note: "Every 4b item concerns business, self-employment, pass-through, former passive or nonpassive (trade-or-business) rental income. Those are treated as covered by f8960.unsupported ('business or pass-through income'; 'another net investment income adjustment'). In the computed case the adjustment is zero. Open point: a real estate professional's or grouped nonpassive rental would need a 4b entry. This reading relies on the filer answering f8960.unsupported yes in that case."
+
+  - id: f8960.line5b
+    printed: "5b"
+    label: "Net gain or loss from disposition of property that is not subject to net investment income tax (see instructions)"
+    type: NonNegDollars
+    expr: {op: param, ref: sales.zero}
+    refuses: [f8960.unsupported, f8960.prior_2i]
+    note: "Disposition adjustments are refused by f8960.unsupported. A prior-year worksheet line 2(i) amount would enter as line 2(h) and is refused by f8960.prior_2i. With neither, lines 2(a) to 2(h) are zero and line 2(i) is zero, so line 5b is zero."
+
+  - id: f8960.line5c
+    printed: "5c"
+    label: "Adjustment from disposition of partnership interest or S corporation stock (see instructions)"
+    type: NonNegDollars
+    expr: {op: param, ref: sales.zero}
+    refuses: [f8960.unsupported]
+
+  - id: f8960.line6
+    printed: "6"
+    label: "Adjustments to investment income for certain CFCs and PFICs (see instructions)"
+    type: NonNegDollars
+    expr: {op: param, ref: sales.zero}
+    refuses: [f8960.unsupported]
+
+  - id: f8960.line7
+    printed: "7"
+    label: "Other modifications to investment income (see instructions)"
+    type: NonNegDollars
+    expr: {op: param, ref: sales.zero}
+    refuses: [f8960.unsupported, f8960.refund]
+    note: "Line 7 items are refused rather than computed:
+      - section 1411 NOL, section 404(k) dividends, life insurance dispositions and other adjustments, by f8960.unsupported;
+      - deduction recoveries, by f8960.refund.
+      In the computed case line 7 is zero."
+
+  - id: f8960.line9c
+    printed: "9c"
+    label: "Miscellaneous investment expenses (see instructions)"
+    type: NonNegDollars
+    expr: {op: param, ref: sales.zero}
+    refuses: [f8960.unsupported]
+    note: "Miscellaneous itemized investment expenses are disallowed for 2025. Any other allowed investment expense is refused by f8960.unsupported."
+
+  - id: f8960.line10
+    printed: "10"
+    label: "Additional modifications (see instructions)"
+    type: NonNegDollars
+    expr: {op: copy, from: s1.line18}
+    refuses: [f8960.unsupported]
+    note: "The instructions say the early withdrawal penalty (Schedule 1 line 18) is reported on line 10. Trader expenses and other properly allocable deductions are refused by f8960.unsupported."
+
+  - id: f8960.line4c
+    printed: "4c"
+    label: "Combine lines 4a and 4b"
+    type: Dollars
+    expr: {op: sum, of: [f8960.line4a, f8960.line4b]}
+
+  - id: f8960.line8
+    printed: "8"
+    label: "Total investment income. Combine lines 1, 2, 3, 4c, 5d, 6, and 7"
+    type: Dollars
+    expr: {op: sum, of: [f8960.line1, f8960.line2, f8960.line3, f8960.line4c, f8960.line5d, f8960.line6, f8960.line7]}
+
+  - id: f8960.line13
+    printed: "13"
+    label: "Modified adjusted gross income (see instructions)"
+    type: Dollars
+    expr: {op: copy, from: f1040.line11}
+    refuses: [f8960.unsupported]
+    note: "Without a section 911 exclusion or a CFC/PFIC interest, MAGI is AGI from Form 1040 (line 11). Those cases, and a Schedule K-1 (Form 1041) code H MAGI adjustment, are refused by f8960.unsupported. Limitation: f1040.line11 is not in the supplied catalog, and no catalog line determines AGI. This line references f1040.line11 and the reference needs confirming."
+```

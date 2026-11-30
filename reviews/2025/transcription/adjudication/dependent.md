@@ -1117,7 +1117,7 @@ Counts: claude render ambiguity 10, model error 1; claude transcription model er
 
 ## Landing round (2026-11-14)
 
-Claude transcription of 2026-11-14 (redraft over main 83c7d1c0), 21 open lines, all ruled by the land3-adj4 lane (claude-opus-5-5, judgment). Triage `.transcription/triage/2025/dependent.json` (log sha matches; 6,189 comparisons per line). Rulings applied with `rule.py`; full text in the sidecar.
+Claude transcription of 2026-11-14 (redraft over main 83c7d1c0), 21 open lines, all ruled by the land3-adj4 lane (claude-opus-5-5, judgment). Triage `reviews/raw/transcription/triage/2025/dependent.json` (log sha matches; 6,189 comparisons per line). Rulings applied with `rule.py`; full text in the sidecar.
 
 | family | kind | line | class | evidence | deciding source | reason |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -1148,7 +1148,7 @@ the cited source and `forms/2025/dependent.yaml`; rulings in `/tmp/land3-adj9/de
 
 ## Goal-1 round (2026-11-15)
 
-Lane b1-adj-b (claude-opus-5-5, judgment; tax year 2025, us), B1 merge worktree nx-b1. Open lines of the Claude transcription log (whole-form review of 2026-11-15), ruled against `.transcription/triage/2025/dependent.json` (executable-triage-v2, log sha matches), the archived sources and `forms/2025/dependent.yaml`. Rulings `/tmp/b1-adj-b/dependent.json`, applied with `rule.py --kind transcription`; full text in the log and sidecar.
+Lane b1-adj-b (claude-opus-5-5, judgment; tax year 2025, us), B1 merge worktree nx-b1. Open lines of the Claude transcription log (whole-form review of 2026-11-15), ruled against `reviews/raw/transcription/triage/2025/dependent.json` (executable-triage-v2, log sha matches), the archived sources and `forms/2025/dependent.yaml`. Rulings `/tmp/b1-adj-b/dependent.json`, applied with `rule.py --kind transcription`; full text in the log and sidecar.
 
 | family | kind | line | class | evidence | deciding source | reason |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -1189,7 +1189,7 @@ Counts: claude render ambiguity 5. Findings: none. Left open: none.
 
 ## Goal-1 coverage-expansion round (2026-11-15)
 
-Lane xadj-a (claude-opus-5-5, judgment; tax year 2025, us), coverage-expansion merge worktree xint (uncommitted). Open lines of the Claude transcription log (whole-form review of 2026-11-15; the tool required whole: partial-input cases), ruled on `.transcription/triage/2025/dependent.json` (5,836 comparisons per line), its completed-return witnesses, the reply, the archived sources and `forms/2025/dependent.yaml`. Rulings `/tmp/xadj/a/dependent.transcription.json`, applied with `rule.py --kind transcription`; full text in the log and sidecar. The patterns are the Goal-1 round's; new this round, the reply's husband-or-wife tiebreak (mfs-l4) settles a child the spouse does not claim for any filer, where the project requires the filer to be the parent (p501 p. 15).
+Lane xadj-a (claude-opus-5-5, judgment; tax year 2025, us), coverage-expansion merge worktree xint (uncommitted). Open lines of the Claude transcription log (whole-form review of 2026-11-15; the tool required whole: partial-input cases), ruled on `reviews/raw/transcription/triage/2025/dependent.json` (5,836 comparisons per line), its completed-return witnesses, the reply, the archived sources and `forms/2025/dependent.yaml`. Rulings `/tmp/xadj/a/dependent.transcription.json`, applied with `rule.py --kind transcription`; full text in the log and sidecar. The patterns are the Goal-1 round's; new this round, the reply's husband-or-wife tiebreak (mfs-l4) settles a child the spouse does not claim for any filer, where the project requires the filer to be the parent (p501 p. 15).
 
 | family | kind | line | class | evidence | deciding source | reason |
 | --- | --- | --- | --- | --- | --- | --- |

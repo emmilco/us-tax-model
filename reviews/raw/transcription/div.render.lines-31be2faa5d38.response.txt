@@ -1,0 +1,87 @@
+```yaml
+lines:
+  - key: "box1a"
+    status: MATCH
+    reason: "Box 1a 'Shows total ordinary dividends that are taxable.' The restatement takes the total ordinary dividends from box 1a when the filer received dividends, and zero otherwise."
+  - key: "box1b"
+    status: MATCH
+    reason: "Box 1b 'Shows the portion of the amount in box 1a that may be eligible for reduced capital gains rates. See the Instructions for Form 1040 for how to determine this amount.' Using the Form 1040 line 3a total after the line 3a exceptions follows that pointer and is still a portion of box 1a."
+  - key: "box2a"
+    status: MATCH
+    reason: "Box 2a 'Shows total capital gain distributions.' The restatement takes that amount when the filer received distributions, and zero otherwise."
+  - key: "box5"
+    status: MATCH
+    reason: "Box 5 'Shows the portion of the amount in box 1a that may be eligible for the 20% qualified business income deduction.' The i8995 holding-period and obligated-payment conditions ('held for more than 45 days and for which the payment isn't obligated to someone else') support the confirmed input."
+  - key: "section1202"
+    status: MATCH
+    reason: "Box 2c is section 1202 gain that 'may be subject to an exclusion.' The Schedule D instructions require Form 8949 code 'Q' and a Form 6251 line 13 entry, and the refusal names both as outside scope."
+  - key: "amt"
+    status: MATCH
+    reason: "Box 13 'Shows exempt-interest dividends subject to the alternative minimum tax... See the Instructions for Form 6251.' A positive box 13 amount correctly triggers the Form 6251 refusal."
+  - key: "unsupported"
+    status: MATCH
+    reason: "Boxes 2e and 2f (section 897), boxes 9 and 10 (liquidation distributions) and box 3 return of capital where basis is not reconciled ('Any amount received in excess of your basis is taxable to you as capital gain') need treatment outside scope. The refusal names that treatment. The 'and' binds only to the box 3 condition, as intended."
+  - key: "bad_special"
+    status: MATCH
+    reason: "Boxes 2b, 2c and 2d each show 'the portion of the amount in box 2a.' They describe distinct gain types (real property, small business stock, collectibles), so neither any one of them nor their total can exceed box 2a."
+  - key: "screen"
+    status: MATCH
+    reason: "This is a $0 screening value whose refusals name the excluded cases: section 1202, Form 6251, section 897 and liquidation distributions, unreconciled basis, and inconsistent component totals."
+  - key: "bad_components"
+    status: MATCH
+    reason: "Box 1b and box 5 are each described as 'the portion of the amount in box 1a.' Qualified dividends (no more than box 1b) or section 199A dividends that exceed box 1a are therefore inconsistent."
+  - key: "special_total"
+    status: MATCH
+    reason: "The restatement adds the box 2b, 2c and 2d components, each of which is a portion of box 2a, for the consistency check."
+  - key: "any"
+    status: MATCH
+    reason: "This is a scope question about whether the filer received any dividends or distributions. It covers the box 1a through box 13 distribution types and nominee amounts, consistent with the form and the Schedule B instructions."
+  - key: "has_ordinary"
+    status: MATCH
+    reason: "The test is box 1a above zero, as labeled."
+  - key: "has_capital_gain"
+    status: MATCH
+    reason: "The test is box 2a above zero, as labeled."
+  - key: "has_return_of_capital"
+    status: MATCH
+    reason: "The test is box 3 above zero, as labeled."
+  - key: "zero"
+    status: MATCH
+    reason: "The program enters $0 for a box whose gating condition does not hold."
+  - key: "no"
+    status: MATCH
+    reason: "The program enters false when there is no box 3 amount, so no basis question needs an answer."
+  - key: "box2b_if_capital_gain"
+    status: MATCH
+    reason: "Box 2b is 'the portion of the amount in box 2a,' so gating it on box 2a being above zero loses nothing."
+  - key: "box2c_if_capital_gain"
+    status: MATCH
+    reason: "Box 2c is 'the portion of the amount in box 2a,' so gating it on box 2a being above zero loses nothing."
+  - key: "box2d_if_capital_gain"
+    status: MATCH
+    reason: "Box 2d is 'the portion of the amount in box 2a,' so gating it on box 2a being above zero loses nothing."
+  - key: "box2f_if_capital_gain"
+    status: MATCH
+    reason: "Box 2f 'Shows the portion of the amount in box 2a that is section 897 gain,' so gating it on box 2a being above zero loses nothing."
+  - key: "box2e_if_ordinary"
+    status: MATCH
+    reason: "Box 2e 'Shows the portion of the amount in box 1a,' so gating it on box 1a being above zero loses nothing."
+  - key: "box3_if_dividends"
+    status: MATCH
+    reason: "Box 3 nondividend distributions are taken when the filer received distributions, and zero otherwise."
+  - key: "box9_if_dividends"
+    status: MATCH
+    reason: "Box 9 cash liquidation distributions are taken when the filer received distributions, and zero otherwise."
+  - key: "box10_if_dividends"
+    status: MATCH
+    reason: "Box 10 noncash liquidation distributions are taken when the filer received distributions, and zero otherwise."
+  - key: "box12_if_dividends"
+    status: MATCH
+    reason: "Box 12 exempt-interest dividends are taken when the filer received distributions, and zero otherwise. The input correctly notes that box 13 'is included in box 12.'"
+  - key: "box13_if_dividends"
+    status: MATCH
+    reason: "Box 13 specified private activity bond interest dividends are taken when the filer received distributions, and zero otherwise."
+  - key: "basis_reconciled_if_return_of_capital"
+    status: MATCH
+    reason: "Box 3 'reduces your basis and is not taxable' only 'To the extent of your cost (or other basis).' Asking whether basis has been reduced with no distribution exceeding basis is the right question when box 3 is above zero; otherwise the answer is false."
+```

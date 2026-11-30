@@ -1,0 +1,19 @@
+```yaml
+verdict: "WIDE"
+findings:
+  - kind: "WIDE"
+    situation: "A filer's estimated tax installment for one period was less than a quarter of the required annual payment, but enough tax was withheld from wages to cover that period, so nothing was underpaid for it."
+    source_text: "ny_it201i (2025) p. 23, Line 81: \"You may owe an estimated tax penalty if you did not have enough tax withheld from your wages or did not make enough estimated tax payments ... We call these prepayments.\" and \"if you underpaid your estimated tax liability for any payment period.\""
+    why: "The question asks only whether the installment itself was 'smaller than one quarter of the year's required payment.' The text measures underpayment for a period against all prepayments, including withholding, so this filer answers yes although no period was underpaid."
+    bound: ""
+  - kind: "WIDE"
+    situation: "A filer with uneven income uses the annualized income installment method, so an early installment that is smaller than one quarter of the annual required payment is still the full amount required for that period."
+    source_text: "ny_it201i (2025) p. 23, Line 81: \"if you underpaid your estimated tax liability for any payment period\"; \"For more information, see Form IT-2105.9\""
+    why: "The question treats any installment below one quarter as short. Under the text, the test is whether the liability for that payment period was underpaid, so this filer truthfully answers yes although there was no underpayment."
+    bound: ""
+  - kind: "UNCLEAR"
+    situation: "A filer must decide what 'the year's required payment' means, for example the 2025 tax shown on the return, 90% of it, or 100% or 110% of the 2024 New York tax."
+    source_text: "ny_it201i (2025) p. 23, Line 81: \"your 2025 prepayments must equal at least 110% of your 2024 New York income tax based on a 12-month return\"; question: \"smaller than one quarter of the year's required payment\""
+    why: "The question and its help never define the required annual payment. Different reasonable readings give different quarter amounts, so the same installments can lead to a yes or a no."
+    bound: ""
+```

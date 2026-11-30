@@ -1,0 +1,80 @@
+lines:
+  - id: f8962.line24
+    printed: "24"
+    label: "Total PTC. Enter the amount from line 11, column (e), or add lines 12 through 23, column (e), and enter the total here"
+    type: NonNegDollars
+    expr:
+      op: choose
+      alternatives:
+        - guard:
+            op: test
+            eq:
+              - f8962.line10
+              - const: true
+          then: f8962.line11e
+        - guard:
+            op: test
+            eq:
+              - f8962.line10
+              - const: false
+          then: f8962.h_ptc_monthly_sum
+
+  - id: f8962.line25
+    printed: "25"
+    label: "Advance payment of PTC. Enter the amount from line 11, column (f), or add lines 12 through 23, column (f), and enter the total here"
+    type: NonNegDollars
+    expr:
+      op: choose
+      alternatives:
+        - guard:
+            op: test
+            eq:
+              - f8962.line10
+              - const: true
+          then: f8962.line11f
+        - guard:
+            op: test
+            eq:
+              - f8962.line10
+              - const: false
+          then: f8962.h_aptc_monthly_sum
+
+  - id: f8962.h_ptc_monthly_sum
+    printed: "(helper)"
+    label: "Sum of lines 12 through 23, column (e)"
+    type: NonNegDollars
+    expr:
+      op: sum
+      of:
+        - f8962.line12e
+        - f8962.line13e
+        - f8962.line14e
+        - f8962.line15e
+        - f8962.line16e
+        - f8962.line17e
+        - f8962.line18e
+        - f8962.line19e
+        - f8962.line20e
+        - f8962.line21e
+        - f8962.line22e
+        - f8962.line23e
+
+  - id: f8962.h_aptc_monthly_sum
+    printed: "(helper)"
+    label: "Sum of lines 12 through 23, column (f)"
+    type: NonNegDollars
+    expr:
+      op: sum
+      of:
+        - f8962.line12f
+        - f8962.line13f
+        - f8962.line14f
+        - f8962.line15f
+        - f8962.line16f
+        - f8962.line17f
+        - f8962.line18f
+        - f8962.line19f
+        - f8962.line20f
+        - f8962.line21f
+        - f8962.line22f
+        - f8962.line23f

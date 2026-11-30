@@ -1,0 +1,118 @@
+```yaml
+lines:
+  - id: s1.h_zero
+    printed: "(helper)"
+    label: "Zero (used where a line is not completed)"
+    type: NonNegDollars
+    expr: {op: param, ref: ss.zero}
+
+  - id: s1.line3
+    printed: "3"
+    label: "Business income or (loss). Attach Schedule C"
+    type: Dollars
+    expr:
+      op: sum_over
+      collection: person
+      field: person.sc_total
+    note: "The Schedule C instructions say to enter the net profit or loss on Schedule C line 31 and include it on Schedule 1, line 3. With more than one Schedule C, line 3 is the total of all their line 31 amounts. Schedule C entries are nested in each person entry. This line adds the published per-person Schedule C total (person.sc_total) over all persons, and relies on that field being the total of line 31 for the person's Schedules C."
+
+  - id: s1.line8k
+    printed: "8k"
+    label: "Stock options"
+    type: NonNegDollars
+    expr:
+      op: choose
+      alternatives:
+        - guard: {op: test, eq: [s1.stock_options, {const: true}]}
+          then: s1.options_amount
+        - guard: {op: test, eq: [s1.stock_options, {const: false}]}
+          then: s1.h_zero
+
+  - id: s1.line8v
+    printed: "8v"
+    label: "Digital assets received as ordinary income not reported elsewhere. See instructions"
+    type: NonNegDollars
+    expr:
+      op: choose
+      alternatives:
+        - guard: {op: test, eq: [s1.digital_income, {const: true}]}
+          then: s1.digital_amount
+        - guard: {op: test, eq: [s1.digital_income, {const: false}]}
+          then: s1.h_zero
+
+  - id: s1.h_cod_screened
+    printed: "(helper)"
+    label: "A canceled debt involves an exception, exclusion or reporting rule this tool does not compute"
+    type: Bool
+    expr:
+      op: test
+      all:
+        - {op: test, eq: [s1.cod_any, {const: true}]}
+        - op: test
+          any:
+            - {op: test, eq: [s1.cod_bankrupt, {const: true}]}
+            - {op: test, eq: [s1.cod_student_home, {const: true}]}
+            - {op: test, eq: [s1.cod_gift, {const: true}]}
+            - {op: test, eq: [s1.cod_price_cut, {const: true}]}
+            - {op: test, eq: [s1.cod_stockholder, {const: true}]}
+            - {op: test, eq: [s1.cod_business, {const: true}]}
+            - {op: test, eq: [s1.cod_property, {const: true}]}
+            - {op: test, eq: [s1.cod_interest, {const: true}]}
+            - {op: test, eq: [s1.cod_not_liable, {const: true}]}
+            - {op: test, eq: [s1.cod_joint_other, {const: true}]}
+    note: "Pub. 4681 and Pub. 525 treat each of these situations differently, so the tool does not compute them: bankruptcy or insolvency exclusions (Form 982), student loan or main-home debt, gifts or bequests, seller price reductions, stockholder debt (a constructive distribution), business or farm debt (Schedule C or F), foreclosures, repossessions or abandonments, interest that would be deductible, nonrecourse debt, and joint liability with someone not on the return. Any of them triggers a refusal."
+
+  - id: s1.line8c
+    printed: "8c"
+    label: "Cancellation of debt"
+    type: NonNegDollars
+    expr:
+      op: choose
+      alternatives:
+        - guard: {op: test, eq: [s1.cod_any, {const: true}]}
+          then: s1.cod_amount
+        - guard: {op: test, eq: [s1.cod_any, {const: false}]}
+          then: s1.h_zero
+    refuses: [s1.h_cod_screened]
+    note: "The instructions say to enter any canceled debt (Form 1099-C box 2) unless an exception or exclusion applies. Only the case with no exception or exclusion is computed: the whole canceled nonbusiness debt is entered. All other cases are refused through s1.h_cod_screened."
+
+  - id: s1.h_nol_has
+    printed: "(helper)"
+    label: "A net operating loss is carried into 2025"
+    type: Bool
+    expr: {op: test, gt: [s1.nol_amount, {const: 0}]}
+
+  - id: s1.h_nol_unsupported
+    printed: "(helper)"
+    label: "The NOL carryforward involves rules this tool does not compute"
+    type: Bool
+    expr:
+      op: test
+      all:
+        - {op: test, eq: [s1.h_nol_has, {const: true}]}
+        - op: test
+          any:
+            - {op: test, eq: [s1.nol_before_limit_date, {const: true}]}
+            - {op: test, eq: [s1.nol_ebl, {const: true}]}
+            - {op: test, eq: [s1.nol_not_married, {const: true}]}
+            - op: test
+              all:
+                - {op: test, eq: [s1.nol_was_joint, {const: true}]}
+                - {op: test, ne: [f1040.status, {const: "mfj"}]}
+    note: "Form 172 instructions: if the spouses were not married to each other in all the years involved, only the spouse with the loss deducts it. A joint NOL carried to a separate return must be split between the spouses. Separate-to-joint and joint-to-joint carryovers are treated as joint NOLs, so a prior joint return is refused only when this return is not a joint return. NOLs from years before 2018 are refused, because the deduction limit treats them differently. NOLs that come from a disallowed excess business loss are refused, as the project's gate requires."
+
+  - id: s1.line8a
+    printed: "8a"
+    label: "Net operating loss"
+    type: Dollars
+    expr: {op: subtract, from: s1.h_zero, take: s1.nol_amount}
+    refuses: [s1.h_nol_unsupported]
+    note: "The amount is entered in the preprinted parentheses as a negative number (the NOL deduction from earlier years; see Form 172 instructions). What was open: the Form 172 instructions limit post-2017 NOLs to 80% of taxable income figured without the NOL, QBI and section 250 deductions. The supplied interface has no non-circular taxable-income-before-NOL line, because AGI and the AGI-dependent deductions include this line, and it has no 80% NOL parameter. What was chosen: the full carryforward is entered and the 80% limitation is not applied. This limitation is recorded rather than guessed."
+
+  - id: s1.line5
+    printed: "5"
+    label: "Rental real estate, royalties, partnerships, S corporations, trusts, etc. Attach Schedule E"
+    type: Dollars
+    expr: {op: copy, from: sche.line41}
+    note: "Copies the total income or (loss) of Schedule E (line 41). Schedule E says to enter that total on Schedule 1, line 5."
+```

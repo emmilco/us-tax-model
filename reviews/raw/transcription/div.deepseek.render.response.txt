@@ -1,0 +1,67 @@
+lines:
+  - key: "box2b"
+    status: MATCH
+    reason: "Matches Box 2b unrecaptured section 1250 gain."
+  - key: "box2c"
+    status: MATCH
+    reason: "Matches Box 2c section 1202 gain."
+  - key: "box2d"
+    status: MATCH
+    reason: "Matches Box 2d collectibles (28%) gain."
+  - key: "box2e"
+    status: MATCH
+    reason: "Matches Box 2e section 897 ordinary dividends."
+  - key: "box2f"
+    status: MATCH
+    reason: "Matches Box 2f section 897 capital gain."
+  - key: "box3"
+    status: MATCH
+    reason: "Matches Box 3 nondividend distributions/return of capital."
+  - key: "box9"
+    status: MATCH
+    reason: "Matches Box 9 cash liquidation distributions."
+  - key: "box10"
+    status: MATCH
+    reason: "Matches Box 10 noncash liquidation distributions."
+  - key: "box12"
+    status: MATCH
+    reason: "Matches Box 12 exempt-interest dividends; IRS text confirms Box 13 is included in Box 12."
+  - key: "box13"
+    status: MATCH
+    reason: "Matches Box 13 specified private activity bond interest dividends subject to AMT."
+  - key: "basis_reconciled"
+    status: MATCH
+    reason: "The helper asks whether basis reductions were applied for Box 3, consistent with the IRS instruction that distributions reduce basis."
+  - key: "box1a"
+    status: MATCH
+    reason: "Matches Box 1a total ordinary dividends."
+  - key: "box1b"
+    status: MATCH
+    reason: "Matches Box 1b qualified dividends as a portion of Box 1a."
+  - key: "box2a"
+    status: MATCH
+    reason: "Matches Box 2a total capital gain distributions."
+  - key: "box5"
+    status: MATCH
+    reason: "Matches Box 5 section 199A dividends; the Form 8995 instructions support the holding-period and related-payment confirmation."
+  - key: "section1202"
+    status: MATCH
+    reason: "Box 2c section 1202 gain is present when the amount is greater than zero."
+  - key: "amt"
+    status: MATCH
+    reason: "Box 13 AMT-exempt-interest dividends are present when the amount is greater than zero."
+  - key: "unsupported"
+    status: MISMATCH
+    reason: "MISMATCH: The IRS text says 'Any amount received in excess of your basis is taxable to you as capital gain.' The condition only flags Box 3 when basis reductions were not applied to records with no distribution exceeding basis, so it omits distributions exceeding basis."
+  - key: "bad_special"
+    status: MATCH
+    reason: "Matches the IRS statements that Boxes 2b, 2c, and 2d are portions of Box 2a."
+  - key: "screen"
+    status: MATCH
+    reason: "The refusals correctly name the excluded section 1202, AMT, section 897/liquidation/Box 3 excess, and inconsistent portion cases."
+  - key: "bad_components"
+    status: MATCH
+    reason: "Matches the IRS statements that qualified dividends and section 199A dividends are portions of ordinary dividends."
+  - key: "special_total"
+    status: MATCH
+    reason: "Sums the three special components 2b, 2c, and 2d, consistent with their being portions of Box 2a."

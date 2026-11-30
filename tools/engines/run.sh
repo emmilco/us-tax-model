@@ -3,7 +3,10 @@
 # married filing jointly) through the project and through PolicyEngine-US, Tax-Calculator,
 # OpenTaxSolver and UsTaxes, compared line by line. Skips visibly when the Python engines are not
 # installed (tools/engines/setup.sh); run_engines.py leaves OpenTaxSolver and UsTaxes out, visibly,
-# when their packages are not installed.
+# when their packages are not installed. When the comparison has run, the intermediates in .engines/work (the cases,
+# the project's and the engines' results, the OpenTaxSolver and UsTaxes working folders, several GB) are removed;
+# every run writes them afresh, and nothing reads them after compare.py. coverage_flags.npz, the cache of
+# tools/coverage/estimate.py, stays. A failed run leaves them for inspection.
 set -euo pipefail
 # Arguments (--year N) are passed to every step; the paths below use the year they resolve to.
 ROOT="$(cd "$(dirname "$0")/../.." && pwd)"
@@ -25,3 +28,4 @@ python3 -I "$ROOT/tools/engines/ustaxes_adapter.py" --self-test "$@" --cases "$W
 "$VENV/bin/python" -I "$ROOT/tools/engines/run_engines.py" "$@" --cases "$WORK/cases.json" --out "$WORK/engines.json"
 python3 -I "$ROOT/tools/engines/compare.py" "$@" --cases "$WORK/cases.json" --project "$WORK/project.json" --engines "$WORK/engines.json" \
   --investigations "$ROOT/fixtures/$Y/differential/engine_investigations.json" --report "$ROOT/reports/$Y/engine_differential.md"
+rm -rf "$WORK/cases.json" "$WORK/project.json" "$WORK/engines.json" "$WORK/ots" "$WORK/ustaxes"

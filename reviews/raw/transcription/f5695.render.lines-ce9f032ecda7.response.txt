@@ -1,0 +1,45 @@
+```yaml
+lines:
+  - key: "14"
+    status: MATCH
+    reason: "Line 14 takes the Residential Clean Energy Credit Limit Worksheet line 3, which is line 1 minus line 2, with -0- if zero or less. The helper computes this. Worksheet credits the tool does not prepare (Schedule 3 lines 6c, 6d, 6f, 6g, 6h, 6l, 6m) are refused by name."
+  - key: "19a"
+    status: MATCH
+    reason: "The form says 'Enter the cost of the most expensive door you bought' for doors that 'meet the applicable Energy Star requirements'. The instructions exclude 'onsite preparation, assembly, or original installation' costs, and the restatement excludes labor."
+  - key: "19c"
+    status: MATCH
+    reason: "The form says 'Multiply line 19a by 30% (0.30). Do not enter more than $250'. The restatement takes the smaller of line 19a times 30% and $250."
+  - key: "19h"
+    status: MATCH
+    reason: "The form says 'Add lines 19c and 19g. Do not enter more than $500'. The restatement enters zero when a No on 17a, 17b or 17c bars Section A, as the form directs. The 17e Yes case is refused separately."
+  - key: "22d"
+    status: MATCH
+    reason: "The form says 'Multiply line 22c by 30% (0.30)... Do not enter more than $600'. The restatement gives zero when line 21a or 21b is No, matching 'Skip lines 22 through 25 and line 29'."
+  - key: "23c"
+    status: MATCH
+    reason: "The form says 'Add lines 23a and 23b'. The restatement sums line 23a (i), line 23a (ii) and line 23b."
+  - key: "23d"
+    status: MATCH
+    reason: "The form says 'Multiply line 23c by 30% (0.30)... Do not enter more than $600'. The restatement gives zero when line 21a or 21b is No, which the form tells you to skip."
+  - key: "24d"
+    status: MATCH
+    reason: "The form says 'Multiply line 24c by 30% (0.30)... Do not enter more than $600'. The restatement gives zero when line 21a or 21b is No, which the form tells you to skip."
+  - key: "25e"
+    status: MATCH
+    reason: "The form says 'Multiply line 25c by 30% (0.30)... Do not enter more than $600'. The restatement gives zero when line 21a or 21b is No ('Skip lines 22 through 25') or line 25a is No ('Skip lines 25b through 25e')."
+  - key: "29h"
+    status: MATCH
+    reason: "The form says 'Multiply line 29g by 30% (0.30)... Do not enter more than $2,000'. The restatement gives zero when line 21a or 21b is No, per 'Skip lines 22 through 25 and line 29'."
+  - key: "30"
+    status: MATCH
+    reason: "The form says 'Add lines 28 and 29h'. The restatement does this, and refusals name the excluded cases: business-use allocation, joint occupancy, spouses with separate main homes, reconstructed homes, and new construction."
+  - key: "32"
+    status: MATCH
+    reason: "The form says 'Enter the smaller of line 30 or line 31'. The restatement does this when Part II is completed and gives zero otherwise."
+  - key: "32a"
+    status: MATCH
+    reason: "The instructions say 'Joint occupants of a home who are claiming the energy efficient home improvement credit must check the box on line 32a'. The restatement checks the box when Part II is completed and the filer jointly occupied a Part II home; the joint-occupancy computation itself is refused at line 30."
+  - key: "32b"
+    status: MATCH
+    reason: "The instructions say 'Occupants of a condominium or cooperative who are claiming a fractional share of the qualified energy efficiency improvements or residential energy property costs must check the box on line 32b'. The restatement checks the box on that answer when Part II is completed."
+```

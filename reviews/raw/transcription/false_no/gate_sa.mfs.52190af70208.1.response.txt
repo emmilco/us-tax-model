@@ -1,0 +1,12 @@
+```yaml
+verdict: "SOUND"
+findings:
+  - kind: "UNCLEAR"
+    pattern: "1"
+    who: "A married filer filing separately whose spouse has not filed or decided yet, or whose spouse first filed with the standard deduction and later amends to itemize. This concerns the gated question, not the computed gate, which matches line 12b exactly."
+    why_no: "The present tense 'Is your husband or wife itemizing' invites a no when the spouse has not yet chosen. 'Ask them if you do not know' does not say the answer must match the spouse's final return."
+    line: "sa.mfs_spouse_itemizes"
+    irs_text: "i1040gi p. 33, Line 12b: \"If your filing status is married filing separately and your spouse itemizes deductions on their return, check the box on line 12b\"; p. 34: \"your standard deduction is zero\""
+    severity: "low"
+    fix: "Ask 'Will your husband or wife itemize deductions on their 2025 return (including an amended return)?' Add to the help: 'If they have not decided, you must agree. If one of you itemizes, the other must too. If they later amend to itemize, you must amend as well.'"
+```

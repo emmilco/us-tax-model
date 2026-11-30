@@ -1,0 +1,16 @@
+```yaml
+verdict: "UNCLEAR"
+findings:
+  - kind: "UNCLEAR"
+    situation: "A filer has a line 8z item the tool never asks about, such as a taxable Coverdell ESA or QTP distribution or the taxable part of disaster relief payments, and reads the exception for line 8z as covering all line 8z income."
+    irs_text: "i1040gi p. 92, Line 8z: \"Use line 8z to report any taxable income not reported elsewhere ... Examples ... • Taxable part of disaster relief payments ... • Taxable distributions from a Coverdell education savings account (ESA) or a qualified tuition program (QTP).\""
+    why: "The question exempts \"the other income asked item by item for line 8z\" but never says which 8z items those are. A filer could treat any 8z income as exempt and answer NO, and the tool would then count an unasked 8z item as zero. Another filer could read it to mean only the items the tool actually asks about and answer YES."
+  - kind: "WIDE"
+    situation: "A filer who rents out personal property but not for profit (income the tool computes on line 8j) answers YES because the question gives \"income from the rental of personal property\" as an example of unsupported income."
+    irs_text: "f1040s1 p. 1, line 8l: \"Income from the rental of personal property if you engaged in the rental for profit but were not in the business of renting such property\"; i1040gi p. 91, Line 8j: \"Activity not engaged in for profit income.\""
+    why: "The question's example \"income from the rental of personal property (8l)\" drops the for-profit condition. A not-for-profit rental belongs on line 8j, which the tool supports, yet the example tells that filer to answer YES."
+  - kind: "WIDE"
+    situation: "A filer whose stock option income is already in wages on Form 1040 line 1a or 1h answers YES because the question lists \"stock options (8k)\" without qualification."
+    irs_text: "i1040gi p. 91, Line 8k: \"Enter any income from the exercise of stock options not otherwise reported on Form 1040 or 1040-SR, line 1h.\""
+    why: "Line 8k covers only stock option income not reported elsewhere. The bare example \"stock options\" could lead a filer with no line 8k amount to answer YES and be refused unnecessarily."
+```

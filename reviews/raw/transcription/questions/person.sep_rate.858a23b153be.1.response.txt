@@ -1,0 +1,14 @@
+```yaml
+verdict: "TYPE"
+findings:
+  - kind: "TYPE"
+    situation: "A self-employed filer's SEP plan states a contribution rate of 8 1/2% (or 10 1/2%), but the question accepts only a whole number, so the filer cannot enter the rate that steps 4 to 6 need."
+    source_text: "p560 p. 38: \"If your plan's contribution rate isn't a whole percentage (for example, 10 1/2 %), you can't use the Rate Table for Self-Employed. Use the following worksheet instead.\"; p. 40 example: \"you contribute 8 1/2 % (0.085) of your compensation\""
+    why: "The text expects plan rates that are not whole percentages and handles them on the Rate Worksheet. A whole-number count forces the filer to round or truncate, which changes both the reduced rate in step 5 and the $350,000 × rate figure in step 6."
+    bound: "A percentage that may include fractions (for example 0.085 or 0.105), not limited to whole percents"
+  - kind: "TYPE"
+    situation: "A filer can enter a plan rate above 25 (for example 30 or 100), because the accepted answer has no upper bound, but the text gives no rate above 25%."
+    source_text: "p560 p. 40, Rate Table Column A runs 1 through \"25*\"; footnote: \"The deduction for annual employer contributions ... to a SEP plan ... can't be more than 20% of your net earnings\""
+    why: "The rate table ends at 25%, which corresponds to the 20% reduced rate. A larger entry would push the step 5 and step 6 amounts past the limits the text allows."
+    bound: "0 to 25 (percent)"
+```

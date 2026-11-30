@@ -1,0 +1,10 @@
+verdict: "COVERS"
+findings:
+  - kind: "WIDE"
+    situation: "The filer paid a premium in 2025 that covers only 2026, or the tenant or another party pays the insurance, so the filer truthfully ticks 'Insurance' but no amount belongs on line 9 for 2025."
+    irs_text: "p527 p. 5: \"For each year of coverage, you can deduct only the part of the premium payment that applies to that year.\""
+    why: "The bare label 'Insurance' draws a yes whenever the property is insured. Line 9 takes only the filer's 2025-coverage share, so some yes answers lead to zero. This only costs an extra question."
+  - kind: "WIDE"
+    situation: "The filer's only insurance cost for the rental activity is auto insurance under actual-expense vehicle deduction, and the filer ticks 'Insurance'."
+    irs_text: "i1040se p. 6, Line 6: \"Include on line 6 the rental activity portion of the cost of gasoline, oil, repairs, insurance, tires...\""
+    why: "Auto insurance belongs on line 6, not line 9. A yes here opens the line 9 question for an amount that should be zero."

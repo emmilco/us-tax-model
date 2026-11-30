@@ -1,0 +1,9 @@
+```yaml
+verdict: "NARROW"
+findings:
+  - kind: "NARROW"
+    situation: "A Schedule C filer kept a SEP or SIMPLE IRA plan in 2025 but made no 2025 contribution for themselves (for example, only employee contributions, or none at all), so they truthfully answer 'none'."
+    source_text: "i1040gi p. 96: \"You are also covered by a plan if you were self-employed and had a SEP, SIMPLE, or qualified retirement plan.\""
+    why: "The coverage line (person.ira_se_plan, which feeds IRA Deduction Worksheet lines 1a/1b) depends on whether the person had a SEP or SIMPLE plan. The question asks only whether the person contributed for themselves, so these filers answer 'none' and are treated as not covered, which can overstate their IRA deduction."
+    bound: ""
+```

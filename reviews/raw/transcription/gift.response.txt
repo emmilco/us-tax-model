@@ -1,0 +1,32 @@
+```yaml
+lines:
+  - id: gift.h_over5000
+    printed: "(helper)"
+    label: "Deduction claimed for this item or group of similar items is more than $5,000"
+    type: Bool
+    expr:
+      op: test
+      gt: [gift.deduction, {const: 500000}]
+    note: "i8283 'Which Sections To Complete': use Section B for property with a claimed deduction of more than $5,000 per item or group of similar items, counting all items in the group even if given to more than one donee. $5,000 is entered as 500000 cents."
+  - id: gift.h_section_b_inconsistent
+    printed: "(helper)"
+    label: "Deduction over $5,000 for property other than publicly traded securities (Section B, qualified appraisal required)"
+    type: Bool
+    expr:
+      op: test
+      all:
+        - {op: test, eq: [gift.h_over5000, {const: true}]}
+        - {op: test, eq: [gift.public_securities, {const: false}]}
+    note: "i8283 Section A, item 2a-c, keeps publicly traded securities in Section A at any amount. A non-securities group with a deduction over $5,000 belongs in Section B and needs a qualified appraisal. That case is supposed to be answered Yes on gift.special. This line checks that answer against the supplied figures."
+  - id: gift.allowed
+    printed: "(helper)"
+    label: "Deduction for this item or group of similar items (Form 8283, Section A; amount of your deduction before applying any income limits)"
+    type: NonNegDollars
+    expr:
+      op: copy
+      from: gift.deduction
+    refuses:
+      - gift.special
+      - {when: gift.h_section_b_inconsistent, when_known: true}
+    note: "The supplied pages do not compute the deduction. Form 8283 says not to use it to figure the charitable contribution deduction; you figure the deduction first. So the deduction is taken as entered on gift.deduction, which already includes the required reductions and leaves out the items that are not allowed. Section B cases are refused: gift.special covers them, and the consistency check catches a non-securities group with a deduction over $5,000. Income limits and carryovers are outside this form (Pub. 526; screened by sa.charity_limited). I read 'allowed' as this deduction before income limits."
+```

@@ -1,0 +1,53 @@
+```yaml
+lines:
+  - id: f4952.h_zero
+    printed: "(helper)"
+    label: "Zero (no amount)"
+    type: NonNegDollars
+    expr: {op: param, ref: sales.zero}
+  - id: f4952.line2
+    printed: "2"
+    label: "Disallowed investment interest expense from 2024 Form 4952, line 7"
+    type: NonNegDollars
+    expr:
+      op: choose
+      alternatives:
+        - guard: {op: test, eq: [f4952.carryover, {const: true}]}
+          then: f4952.prior_7
+        - guard: {op: test, eq: [f4952.carryover, {const: false}]}
+          then: f4952.h_zero
+    refuses: [f4952.unsupported]
+    note: "The form line reads 2024 Form 4952, line 7. It is taken from the supplied prior-year amount when a carryforward exists, and is zero otherwise. A carryforward attributable to royalties, a trade or business, passive or at-risk activities is out of scope, so this line refuses through f4952.unsupported."
+  - id: f4952.line4h
+    printed: "4h"
+    label: "Investment income. Add lines 4c, 4f, and 4g"
+    type: Dollars
+    expr: {op: sum, of: [f4952.line4c, f4952.line4f, f4952.line4g]}
+  - id: f4952.line5
+    printed: "5"
+    label: "Investment expenses (see instructions)"
+    type: NonNegDollars
+    expr: {op: param, ref: sales.zero}
+    refuses: [f4952.unsupported]
+    note: "Investment expenses are allowed deductions other than interest, such as depreciation or depletion, or expenses reported on a Schedule K-1. These are screened out by f4952.unsupported, so the supported case is zero. The line refuses when that screen is answered yes."
+  - id: f4952.h_income_exceeds
+    printed: "(helper)"
+    label: "Investment income from interest and ordinary dividends minus any qualified dividends is more than investment interest expense"
+    type: Bool
+    expr: {op: test, gt: [f4952.line4c, f4952.line1_if_interest]}
+    note: "The filing exception compares (interest + ordinary dividends - qualified dividends) with investment interest expense. Within the supported scope, only interest, dividends and securities sales are investment income, so line 4c (4a minus 4b) is that amount. Line 1 is the investment interest expense."
+  - id: f4952.required
+    printed: "(helper)"
+    label: "Form 4952 must be filed to claim the investment interest expense deduction (no filing exception applies)"
+    type: Bool
+    expr:
+      op: test
+      all:
+        - {op: test, eq: [f4952.has_interest, {const: true}]}
+        - op: test
+          any:
+            - {op: test, eq: [f4952.h_income_exceeds, {const: false}]}
+            - {op: test, eq: [f4952.carryover, {const: true}]}
+            - {op: test, eq: [f4952.unsupported, {const: true}]}
+    note: "The instructions say a filer must file Form 4952 to claim the deduction. The exception applies when all three conditions hold: (1) interest and ordinary dividends minus qualified dividends exceed investment interest expense; (2) there are no other deductible investment expenses; (3) there is no 2024 carryover. Chosen reading: Form 4952 is required when the filer has investment interest or a carryforward (has_interest) and the exception fails. Other deductible investment expenses are represented by the f4952.unsupported screen, which refuses elsewhere."
+```

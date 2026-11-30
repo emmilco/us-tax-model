@@ -1,0 +1,12 @@
+```yaml
+verdict: "COVERS"
+findings:
+  - kind: "WIDE"
+    situation: "A filer whose spouse meets the 750-hour and more-than-half tests but who did not materially participate in the partnership's rental real estate activity answers yes and is refused, though box 2 stays passive."
+    irs_text: "i1065sk1 p. 14, Box 2: \"the income (loss) in box 2 isn’t from a passive activity if you were a real estate professional (defined earlier) and you materially participated in the activity\""
+    why: "Nonpassive treatment needs both real estate professional status and material participation in the activity. The question tests only the hours, so some yes answers lead to a refusal the text does not call for."
+  - kind: "WIDE"
+    situation: "The computed condition is true for every filer with a box 2 amount and no rental or royalty of their own, including filers who plainly are not real estate professionals."
+    irs_text: "i1065sk1 p. 14, Box 2: \"Generally, the income (loss) reported in box 2 is a passive activity amount for all partners.\""
+    why: "For most filers with a box 2 amount it is passive and the gated line has no effect. Asking them costs only one question, which matches the gate's lean to yes."
+```

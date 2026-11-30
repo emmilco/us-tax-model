@@ -1,0 +1,14 @@
+```yaml
+verdict: "WIDE"
+findings:
+  - kind: "WIDE"
+    situation: "A filer whose only bonus-depreciated property is resurgence zone property or New York Liberty Zone property under IRC § 1400L(b)(2) truthfully answers Yes, and the New York part ends, even though New York follows the federal depreciation for that property."
+    source_text: "ny_it225i p. 20, S-213: \"With the exception of resurgence zone property and New York liberty zone property described in IRC § 1400L(b)(2), New York State does not follow the federal depreciation rules for IRC § 168(k) property\""
+    why: "The question and its help cover all bonus depreciation and do not mention the two excepted kinds of property, so they bring in a Yes the line must not have."
+    bound: ""
+  - kind: "WIDE"
+    situation: "A filer who took bonus depreciation only on property placed in service from January through May 2003, and who still had it in 2025, answers Yes to \"Since 2003\"."
+    source_text: "ny_it225i p. 20, S-213: \"IRC § 168(k) property placed in service inside or outside New York State on or after June 1, 2003\"; question: \"Since 2003, have you ... taken bonus depreciation\""
+    why: "New York decouples only for property placed in service on or after June 1, 2003. Property placed in service earlier in 2003 is outside the rule but falls inside the wording."
+    bound: ""
+```

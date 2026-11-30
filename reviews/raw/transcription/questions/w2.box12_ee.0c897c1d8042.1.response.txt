@@ -1,0 +1,9 @@
+```yaml
+verdict: "WIDE"
+findings:
+  - kind: "WIDE"
+    situation: "A filer's W-2 shows code EE entries both for 2025 and for an earlier year under USERRA (for example \"EE 24 1250.00\" and \"EE 3000.00\"), and the filer adds them all together as \"the code EE amount in box 12.\""
+    source_text: "iw2w3 p. 20: \"If any elective deferrals ... are make-up amounts under ... USERRA for a prior year, you must enter the prior-year contributions separately. Beginning with the earliest year, enter the code, the year, and the amount.\"; f8880 p. 1, line 2: \"Elective deferrals ... for 2025\""
+    why: "The question asks for \"The code EE amount in box 12, zero if none\" and says nothing about entries carrying a prior-year designation. A truthful filer would include the USERRA make-up amounts for earlier years, but line 2 counts only 2025 contributions."
+    bound: ""
+```

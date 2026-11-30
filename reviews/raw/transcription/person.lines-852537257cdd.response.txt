@@ -1,0 +1,389 @@
+```yaml
+lines:
+  - id: person.employers
+    printed: "employers"
+    label: "Number of employers (Forms W-2) for this person"
+    type: Count
+    expr: {op: sum_over, collection: w2, field: w2.one}
+    note: "The Schedule 3, line 11 instructions on excess social security tax are not among the supplied pages. Each Form W-2 entry is counted as one employer."
+  - id: person.overcount
+    printed: "overcount"
+    label: "Number of employers that withheld more than the maximum social security tax"
+    type: Count
+    expr:
+      op: sum_over
+      collection: w2
+      field: w2.one
+      where: {op: test, eq: [w2.over, {const: true}]}
+  - id: person.over
+    printed: "over"
+    label: "Any one employer withheld more than the maximum social security tax"
+    type: Bool
+    expr: {op: test, gt: [person.overcount, {const: 0, type: Count}]}
+  - id: person.wages
+    printed: "wages"
+    label: "Total social security wages and tips (total of boxes 3 and 7 on Form(s) W-2)"
+    type: NonNegDollars
+    expr: {op: sum_over, collection: w2, field: w2.wages}
+    note: "w2.wages is taken to be box 3 plus box 7 of each Form W-2."
+  - id: person.withheld
+    printed: "withheld"
+    label: "Total social security tax withheld (Form(s) W-2, box 4)"
+    type: NonNegDollars
+    expr: {op: sum_over, collection: w2, field: w2.box4}
+  - id: person.eligible
+    printed: "eligible"
+    label: "More than one employer, and no single employer withheld too much"
+    type: Bool
+    expr:
+      op: test
+      all:
+        - {op: test, ge: [person.employers, {const: 2, type: Count}]}
+        - {op: test, eq: [person.over, {const: false}]}
+    note: "The supplied pages do not state this rule. The reading chosen: excess social security tax can be claimed only with two or more employers, and not when any one employer over-withheld."
+  - id: person.excess
+    printed: "excess"
+    label: "Social security tax withheld in excess of the maximum"
+    type: NonNegDollars
+    expr: {op: subtract_floor0, from: person.withheld, take: {param: ss.limit}}
+  - id: person.zero
+    printed: "zero"
+    label: "Zero"
+    type: NonNegDollars
+    expr: {op: param, ref: ss.zero}
+  - id: person.credit
+    printed: "credit"
+    label: "Excess social security tax withheld"
+    type: NonNegDollars
+    expr:
+      op: choose
+      alternatives:
+        - guard: {op: test, eq: [person.eligible, {const: true}]}
+          then: person.excess
+        - guard: {op: test, eq: [person.eligible, {const: false}]}
+          then: person.zero
+    refuses: [person.rrta]
+  - id: person.sep_shown
+    printed: "(helper)"
+    label: "This person contributed to a SEP for themselves"
+    type: Bool
+    expr: {op: test, eq: [person.plan, {const: "sep"}]}
+  - id: person.h_sc_net
+    printed: "(helper)"
+    label: "Net profit or (loss) from Schedule C, line 31, all businesses of this person"
+    type: Dollars
+    expr: {op: sum_over, collection: sc, field: sc.line31}
+  - id: person.h_f4137_l10
+    printed: "(helper)"
+    label: "Unreported tips subject to social security tax from Form 4137, line 10"
+    type: NonNegDollars
+    expr: {op: sum_over, collection: f4137, field: f4137.line10}
+  - id: person.h_f8919_l10
+    printed: "(helper)"
+    label: "Wages subject to social security tax from Form 8919, line 10"
+    type: NonNegDollars
+    expr: {op: sum_over, collection: f8919, field: f8919.line10}
+  - id: person.sep_s1
+    printed: "Step 1"
+    label: "Enter your net profit from Schedule C, line 31"
+    type: Dollars
+    expr: {op: copy, from: person.h_sc_net}
+    shown_when: person.sep_shown
+    note: "The Pub. 560 Deduction Worksheet for Self-Employed is not among the supplied pages. The steps follow its usual layout."
+  - id: person.sep_s2
+    printed: "Step 2"
+    label: "Enter your deduction for self-employment tax (Schedule SE, line 13)"
+    type: NonNegDollars
+    expr:
+      op: copy
+      from: {def: se, bind: {line2: person.h_sc_net, line8a: person.wages, line8b: person.h_f4137_l10, line8c: person.h_f8919_l10}, line: line13}
+    shown_when: person.sep_shown
+  - id: person.sep_s3
+    printed: "Step 3"
+    label: "Net earnings from self-employment. Subtract step 2 from step 1"
+    type: NonNegDollars
+    expr: {op: subtract_floor0, from: person.sep_s1, take: person.sep_s2}
+    shown_when: person.sep_shown
+  - id: person.h_cent
+    printed: "(helper)"
+    label: "One cent"
+    type: NonNegDollars
+    expr: {op: param, ref: sc.one_cent}
+  - id: person.h_hundred_c
+    printed: "(helper)"
+    label: "One hundred cents"
+    type: NonNegDollars
+    expr: {op: param, ref: sc.hundred_cents}
+  - id: person.h_sep_rate_c
+    printed: "(helper)"
+    label: "Plan contribution rate expressed in cents"
+    type: NonNegDollars
+    expr: {op: multiply_count, amount: person.h_cent, count: person.sep_rate}
+  - id: person.h_sep_whole
+    printed: "(helper)"
+    label: "100 plus the plan contribution rate, in cents"
+    type: NonNegDollars
+    expr: {op: sum, of: [person.h_sep_rate_c, person.h_hundred_c]}
+  - id: person.sep_s5
+    printed: "Step 5"
+    label: "Multiply step 3 by step 4 (self-employed rate)"
+    type: NonNegDollars
+    expr: {op: prorate, amount: person.sep_s3, part: person.h_sep_rate_c, whole: person.h_sep_whole, places: 6}
+    shown_when: person.sep_shown
+    note: "The self-employed rate (step 4) is the plan rate divided by (1 + plan rate). The ratio is rounded to six decimal places, as in the Pub. 560 rate table. Both the table and the place count come from memory, not from the supplied text."
+  - id: person.h_comp_limit
+    printed: "(helper)"
+    label: "Compensation limit ($350,000)"
+    type: NonNegDollars
+    expr: {op: param, ref: ret.comp_limit}
+  - id: person.sep_s6
+    printed: "Step 6"
+    label: "Multiply $350,000 by your plan contribution rate (not the reduced rate)"
+    type: NonNegDollars
+    expr: {op: prorate, amount: person.h_comp_limit, part: person.h_sep_rate_c, whole: {param: sc.hundred_cents}, places: 2}
+    shown_when: person.sep_shown
+  - id: person.sep_s7
+    printed: "Step 7"
+    label: "Enter the smaller of step 5 or step 6"
+    type: NonNegDollars
+    expr: {op: smaller_of, of: [person.sep_s5, person.sep_s6]}
+    shown_when: person.sep_shown
+  - id: person.sep_s8
+    printed: "Step 8"
+    label: "Contribution dollar limit"
+    type: NonNegDollars
+    expr: {op: param, ref: ret.sep_dollar_limit}
+    shown_when: person.sep_shown
+  - id: person.sep_s21
+    printed: "Step 21"
+    label: "Maximum deductible contribution (smaller of step 7 or step 8; no elective deferrals)"
+    type: NonNegDollars
+    expr: {op: smaller_of, of: [person.sep_s7, person.sep_s8]}
+    shown_when: person.sep_shown
+    refuses: [person.plan_screen]
+  - id: person.h_ira_lim7
+    printed: "(helper)"
+    label: "IRA contribution limit"
+    type: NonNegDollars
+    expr: {op: param, ref: ira.limit}
+  - id: person.h_ira_lim8
+    printed: "(helper)"
+    label: "IRA contribution limit, age 50 or older"
+    type: NonNegDollars
+    expr: {op: param, ref: ira.limit_50}
+  - id: person.h_ira_limit
+    printed: "(helper)"
+    label: "IRA contribution limit for this person"
+    type: NonNegDollars
+    expr:
+      op: choose
+      alternatives:
+        - guard: {op: test, eq: [person.age50_at_year_end, {const: true}]}
+          then: person.h_ira_lim8
+        - guard: {op: test, eq: [person.age50_at_year_end, {const: false}]}
+          then: person.h_ira_lim7
+  - id: person.h_ira_total
+    printed: "(helper)"
+    label: "Traditional and Roth IRA contributions for 2025"
+    type: NonNegDollars
+    expr: {op: sum, of: [person.ira_trad, person.sav_roth]}
+  - id: person.sav_excess
+    printed: "(screen)"
+    label: "IRA contributions for 2025 are more than the amount allowed"
+    type: Bool
+    expr:
+      op: test
+      any:
+        - {op: test, gt: [person.h_ira_total, person.h_ira_limit]}
+        - {op: test, eq: [person.ira_extra_left, {const: true}]}
+    note: "No supplied page defines this screen. The reading chosen: the contributions entered for the saver's credit are more than the IRA limit, or an excess was left in the IRA."
+  - id: person.ira_excess
+    printed: "(screen)"
+    label: "Excess IRA contributions remain (Form 5329, additional tax)"
+    type: Bool
+    expr:
+      op: test
+      any:
+        - {op: test, eq: [person.ira_extra_left, {const: true}]}
+        - {op: test, eq: [person.x_ira_prior_excess, {const: true}]}
+        - {op: test, gt: [person.h_ira_total, person.h_ira_limit]}
+    note: "No supplied page defines this screen. The reading chosen: a 2025 or earlier-year excess remains in the IRA, or contributions are over the limit."
+  - id: person.h_edu_adj
+    printed: "(helper)"
+    label: "Tax-free educational assistance and refunds for this student"
+    type: NonNegDollars
+    expr: {op: sum, of: [person.edu_a_this_year, person.edu_a_next_year, person.edu_refunds]}
+  - id: person.h_edu_has_adj
+    printed: "(helper)"
+    label: "There is tax-free assistance or a refund for this student"
+    type: Bool
+    expr: {op: test, gt: [person.h_edu_adj, {const: 0}]}
+  - id: person.h_edu_over_refused
+    printed: "(helper)"
+    label: "Assistance for an academic period was more than that period's expenses"
+    type: Bool
+    expr:
+      op: test
+      all:
+        - {op: test, eq: [person.h_edu_has_adj, {const: true}]}
+        - {op: test, eq: [person.edu_over, {const: true}]}
+  - id: person.edu_aoc
+    printed: "(helper)"
+    label: "Student qualifies for the American opportunity credit (lines 23-26)"
+    type: Bool
+    expr:
+      op: test
+      all:
+        - {op: test, eq: [person.edu, {const: true}]}
+        - {op: test, eq: [person.edu_1098t, {const: true}]}
+        - {op: test, eq: [person.edu_line23, {const: false}]}
+        - {op: test, eq: [person.edu_line24, {const: true}]}
+        - {op: test, eq: [person.edu_line25, {const: false}]}
+        - {op: test, eq: [person.edu_line26, {const: false}]}
+  - id: person.edu_llc
+    printed: "(helper)"
+    label: "Student is figured for the lifetime learning credit"
+    type: Bool
+    expr:
+      op: test
+      all:
+        - {op: test, eq: [person.edu, {const: true}]}
+        - {op: test, eq: [person.edu_1098t, {const: true}]}
+        - {op: test, not: {op: test, eq: [person.edu_aoc, {const: true}]}}
+  - id: person.edu_line27
+    printed: "27"
+    label: "Adjusted qualified education expenses. Don't enter more than $4,000"
+    type: NonNegDollars
+    expr:
+      op: copy
+      from: {def: aqee, bind: {inst: person.edu_inst, mat: person.edu_mat, adj: person.h_edu_adj}, line: line27}
+    shown_when: person.edu_aoc
+    refuses: [person.h_edu_over_refused]
+  - id: person.edu_line28
+    printed: "28"
+    label: "Subtract $2,000 from line 27. If zero or less, enter -0-"
+    type: NonNegDollars
+    expr:
+      op: copy
+      from: {def: aqee, bind: {inst: person.edu_inst, mat: person.edu_mat, adj: person.h_edu_adj}, line: line28}
+    shown_when: person.edu_aoc
+  - id: person.edu_line29
+    printed: "29"
+    label: "Multiply line 28 by 25% (0.25)"
+    type: NonNegDollars
+    expr:
+      op: copy
+      from: {def: aqee, bind: {inst: person.edu_inst, mat: person.edu_mat, adj: person.h_edu_adj}, line: line29}
+    shown_when: person.edu_aoc
+  - id: person.edu_line30
+    printed: "30"
+    label: "If line 28 is zero, enter the amount from line 27. Otherwise, add $2,000 to line 29"
+    type: NonNegDollars
+    expr:
+      op: copy
+      from: {def: aqee, bind: {inst: person.edu_inst, mat: person.edu_mat, adj: person.h_edu_adj}, line: line30}
+    shown_when: person.edu_aoc
+  - id: person.edu_line31
+    printed: "31"
+    label: "Lifetime learning credit: adjusted qualified education expenses for the student"
+    type: NonNegDollars
+    expr:
+      op: copy
+      from: {def: aqee, bind: {inst: person.edu_inst, mat: person.edu_mat, adj: person.h_edu_adj}, line: ws4_llc}
+    shown_when: person.edu_llc
+    refuses: [person.h_edu_over_refused]
+  - id: person.h_mw_bad
+    printed: "(helper)"
+    label: "Medicaid pay reported on Form 1099 exceeds Medicaid pay not in box 1"
+    type: Bool
+    expr: {op: test, gt: [person.mw_1099, person.mw_not_box1]}
+  - id: person.line1d
+    printed: "(helper)"
+    label: "Medicaid waiver payments not reported on Form(s) W-2 (Form 1040, line 1d)"
+    type: NonNegDollars
+    expr:
+      op: choose
+      alternatives:
+        - guard: {op: test, eq: [person.mw_business, {const: true}]}
+          then: person.zero
+        - guard:
+            op: test
+            all:
+              - {op: test, eq: [person.mw_business, {const: false}]}
+              - {op: test, eq: [person.mw_earned, {const: true}]}
+          then: person.mw_not_box1
+        - guard:
+            op: test
+            all:
+              - {op: test, eq: [person.mw_business, {const: false}]}
+              - {op: test, eq: [person.mw_earned, {const: false}]}
+          then: person.mw_1099
+    refuses: [{when: person.h_mw_bad, when_known: true}]
+    note: "All the Medicaid pay asked about is treated as nontaxable. A sole proprietor's payments go on Schedule C, so line 1d is zero for them."
+  - id: person.line8s
+    printed: "(helper)"
+    label: "Nontaxable amount of Medicaid waiver payments included on Form 1040, line 1a or 1d (Schedule 1, line 8s)"
+    type: NonNegDollars
+    expr: {op: sum, of: [person.mw_box1, person.line1d]}
+  - id: person.mw_not_earned
+    printed: "(helper)"
+    label: "Medicaid waiver payments excluded on Schedule 1, line 8s, unless you choose to include them in earned income (EIC Step 5, line 2)"
+    type: NonNegDollars
+    expr:
+      op: choose
+      alternatives:
+        - guard: {op: test, eq: [person.mw_earned, {const: true}]}
+          then: person.zero
+        - guard: {op: test, eq: [person.mw_earned, {const: false}]}
+          then: person.line8s
+  - id: person.h_w2_box1
+    printed: "(helper)"
+    label: "Total of Form(s) W-2, box 1"
+    type: NonNegDollars
+    expr: {op: sum_over, collection: w2, field: w2.box1}
+  - id: person.h_f4137_l4
+    printed: "(helper)"
+    label: "Unreported tips from Form 4137, line 4"
+    type: NonNegDollars
+    expr: {op: sum_over, collection: f4137, field: f4137.line4}
+  - id: person.h_line1c
+    printed: "(helper)"
+    label: "Tip income not reported on line 1a, including noncash tips"
+    type: NonNegDollars
+    expr: {op: sum, of: [person.h_f4137_l4, person.tips_noncash]}
+  - id: person.h_f8919_l6
+    printed: "(helper)"
+    label: "Wages from Form 8919, line 6"
+    type: NonNegDollars
+    expr: {op: sum_over, collection: f8919, field: f8919.line6}
+  - id: person.h_line1z
+    printed: "(helper)"
+    label: "This person's part of Form 1040, line 1z"
+    type: NonNegDollars
+    expr: {op: sum, of: [person.h_w2_box1, person.household_wages, person.h_line1c, person.line1d, person.h_f8919_l6, person.strike]}
+    note: "Line 1e (taxable dependent care benefits) is a return-level amount and cannot be divided between spouses from the supplied text, so it is left out. Line 1f is out of scope."
+  - id: person.h_se_line3
+    printed: "(helper)"
+    label: "Schedule SE, line 3"
+    type: Dollars
+    expr:
+      op: copy
+      from: {def: se, bind: {line2: person.h_sc_net, line8a: person.wages, line8b: person.h_f4137_l10, line8c: person.h_f8919_l10}, line: line3}
+  - id: person.h_se_net
+    printed: "(helper)"
+    label: "Schedule SE, line 3, minus the deduction on Schedule 1, line 15"
+    type: Dollars
+    expr: {op: subtract, from: person.h_se_line3, take: person.sep_s2}
+  - id: person.dc_earned
+    printed: "(helper)"
+    label: "Earned income for Form 2441, lines 4 and 5"
+    type: Dollars
+    expr: {op: sum, of: [person.h_line1z, person.h_se_net]}
+    note: "Clergy and church employee amounts, Form 2555 exclusions and statutory employee income are covered by screening elsewhere. Nontaxable combat pay is not elected."
+  - id: person.dc_earned_b
+    printed: "(helper)"
+    label: "Earned income for Form 2441, lines 18 and 19 (excluding dependent care benefits on line 12)"
+    type: Dollars
+    expr: {op: copy, from: person.dc_earned}
+    note: "Line 12 benefits are not in W-2 box 1, and line 1e is already left out, so this equals the line 4/5 earned income."
+```

@@ -1,0 +1,14 @@
+```yaml
+verdict: "WIDE"
+findings:
+  - kind: "WIDE"
+    situation: "A filer who built a new main home in 2025 (or whose window costs were part of its construction) would truthfully enter the cost of an Energy Star window installed as part of that construction, because nothing in the question or help excludes construction costs."
+    source_text: "f5695 (2025) p.2, line 17e: \"If you checked the 'Yes' box, you can only claim the energy efficient home improvement credit for qualifying improvements that were not related to the construction of the home. Do not include expenses related to the construction of your main home, even if the improvements were made after you moved into the home.\""
+    why: "Line 17e does not stop the credit. It only tells the filer to leave construction-related costs out of the lines that follow. The question never says this, so construction-related window costs flow into line 20c. The help's only reference to construction is about the timing of reconstruction costs, which may even suggest that construction costs belong."
+    bound: ""
+  - kind: "WIDE"
+    situation: "A filer who bought a window that carries the standard Energy Star label but not the Energy Star Most Efficient designation would enter its cost, even though line 20b, which is added with 20a on line 20c, counts only Most Efficient windows and skylights."
+    source_text: "i5695 (2025) p.6, Line 20b: \"all other exterior windows and skylights that meet Energy Star most efficient certification requirements\"; question: \"meets the Energy Star certification requirements\""
+    why: "Line 20c adds lines 20a and 20b as one category of qualifying windows and skylights, and the 20b instruction says that category is Energy Star Most Efficient. The question asks only for plain Energy Star certification, so it brings in windows that meet the lower standard."
+    bound: ""
+```

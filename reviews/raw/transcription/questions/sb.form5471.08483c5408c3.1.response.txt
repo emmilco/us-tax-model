@@ -1,0 +1,9 @@
+```yaml
+verdict: "WIDE"
+findings:
+  - kind: "WIDE"
+    situation: "A married filer filing a separate return answers yes only because the spouse, not the filer, was an officer or director of a foreign corporation in 2025, so this return is refused although the TIP's condition is not met for it."
+    source_text: "i1040sb p. 2, Part II TIP: \"You may have to file Form 5471 if, in 2025, you were an officer or director of a foreign corporation\"; question: \"were you (or your spouse) an officer or director of a foreign corporation\""
+    why: "The TIP's gate is about the filer of the return. On a separate return the spouse's officer or director position is not the filer's and is not attributed to the filer, yet the question's wording makes a truthful answer yes. On a joint return 'you' covers both spouses, so the extra wording is right only there."
+    bound: ""
+```

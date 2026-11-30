@@ -1,0 +1,14 @@
+```yaml
+verdict: "WIDE"
+findings:
+  - kind: "WIDE"
+    situation: "A filer who sells at a discounted or sale price and records only the discounted price in gross receipts counts those upfront discounts as 'price reductions you gave customers' on line 2, so the discount is subtracted from line 1 a second time."
+    source_text: "Question: \"Returns and allowances (refunds and price reductions you gave customers)\"; i1040sc p. 6, Line 2: \"A sales allowance is a reduction in the selling price of products, instead of a cash or credit refund.\""
+    why: "The text treats an allowance as a substitute for a refund, a reduction given after the sale on goods already sold. The question's plain 'price reductions' also covers point-of-sale discounts that are already left out of gross receipts, so the line 3 subtraction double-counts them."
+    bound: ""
+  - kind: "WIDE"
+    situation: "A filer who refunded money that never entered line 1 enters it on line 2, such as a returned deposit, an overpayment, or sales tax handed back, or a refund already netted out of a processor's gross total that the filer used for line 1."
+    source_text: "Question: \"refunds ... you gave customers\"; i1040sc p. 6, Line 2: \"A sales return is a cash or credit refund you gave to customers who returned defective, damaged, or unwanted products.\""
+    why: "The text limits returns to refunds for products customers returned, which reverse sales counted in gross receipts. The question's open-ended 'refunds you gave customers' takes in refunds that do not reverse a line 1 amount, which understates line 3."
+    bound: ""
+```

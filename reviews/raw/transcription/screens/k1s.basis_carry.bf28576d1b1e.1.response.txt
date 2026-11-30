@@ -1,0 +1,20 @@
+```yaml
+verdict: "NARROW"
+findings:
+  - kind: "NARROW"
+    situation: "A shareholder's loss was suspended for lack of basis in a year when they filed no Form 7203, either because the year was before 2021 and used the old K-1 worksheet or because no deduction was claimed that year; the help sends them to an 'earlier Form 7203' that does not exist, so they answer NO."
+    irs_text: "i7203 p.1: 'Form 7203 and its separate instructions are developed to replace the 3-part Worksheet for Figuring a Shareholder's Stock and Debt Basis'; 'It may be beneficial for shareholders to complete and retain Form 7203 even for years it is not required to be filed'; i7203 p.4 Column (b): 'Enter any loss or deduction items disallowed due to basis limitations in prior years that were carried forward.'"
+    why: "Column (b) covers every suspended carryforward, whatever record it was tracked on. The question's 'held back on an earlier return' and the help's pointer to an earlier Form 7203 let a filer with no such form, or a fully suspended loss never shown on a return, answer NO, and the tool then treats the carryforward as zero."
+  - kind: "WIDE"
+    situation: "A loss was suspended for basis in an earlier year but was fully deducted in a later prior year, so nothing is carried into this year; the filer still truthfully answers YES."
+    irs_text: "i7203 p.4 Column (b): 'Enter any loss or deduction items disallowed due to basis limitations in prior years that were carried forward.'"
+    why: "The question asks in the past tense, 'Was a loss or deduction ... held back on an earlier return'. It does not ask whether any amount is still carried forward into this year, so a filer whose column (b) is zero, which the tool computes correctly, is refused."
+  - kind: "UNCLEAR"
+    situation: "On a joint return where the spouse owns stock in this S corporation, the question asks only about 'your basis', so the filer may not report the spouse's suspended loss."
+    irs_text: "i7203 p.2: 'If you are married filing jointly and you received a Schedule K-1 (Form 1120-S) for you and your spouse, complete a separate Form 7203 for each spouse.'"
+    why: "'Your basis in it' can be read as the filer's own shares only. It does not clearly cover the spouse's separate Form 7203 carryforward, which column (b) also requires on a joint return."
+  - kind: "UNCLEAR"
+    situation: "The screen heading asks about a 'loss or credit' held back, but the question asks about a 'loss or deduction'; a filer with a basis-suspended foreign tax item may not know which applies."
+    irs_text: "i1120ssk p.15 Code F: 'Foreign taxes paid or accrued. Report this amount in column (a) of Form 7203, Part III, line 46'"
+    why: "Foreign taxes are Part III loss/deduction items that can be carried forward in column (b). A filer who thinks of them as a credit could read the question's 'loss or deduction' as excluding them, while the heading's 'credit' suggests including them."
+```

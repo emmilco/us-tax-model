@@ -1,0 +1,10 @@
+```yaml
+lines:
+  - id: u1250.line11
+    printed: "11"
+    label: "Enter the total of any amounts reported to you as \u201cunrecaptured section 1250 gain\u201d on a Schedule K-1, Form 1099-DIV, or Form 2439 from an estate, a trust, a real estate investment trust, or a mutual fund (or other regulated investment company) or in connection with a Form 1099-R"
+    type: NonNegDollars
+    expr: {op: copy, from: div.box2b}
+    refuses: [sd.other_forms]
+    note: "The line totals unrecaptured section 1250 gain from Schedule K-1, Form 1099-DIV, Form 2439 or in connection with a Form 1099-R. The input interface is closed and provides only Form 1099-DIV box 2b (div.box2b), so this line copies that amount. Form 2439 and Schedule K-1 capital gains fall under the screening question sd.other_forms, which this line lists as a refusal. No screening input or catalog line covers unrecaptured section 1250 gain reported in connection with a Form 1099-R. That case is not encoded here and is recorded as a limitation, not given a new input."
+```

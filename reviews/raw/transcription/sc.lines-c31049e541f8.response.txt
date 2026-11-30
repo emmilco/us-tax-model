@@ -1,0 +1,98 @@
+```yaml
+lines:
+  - id: sc.line3
+    printed: "3 (sc.line3)"
+    label: "Subtract line 2 from line 1"
+    type: Dollars
+    expr:
+      op: subtract
+      from: sc.line1
+      take: sc.line2
+
+  - id: sc.h_max_sqft
+    printed: "(helper)"
+    label: "Maximum allowable square footage (300 square feet)"
+    type: Count
+    expr:
+      op: param
+      ref: sc.ho_max_sqft
+
+  - id: sc.h_used_amt
+    printed: "(helper)"
+    label: "Square feet used for business multiplied by the simplified method amount (line 3c)"
+    type: NonNegDollars
+    expr:
+      op: multiply_count
+      amount: sc.ho_rate
+      count: sc.ho_sqft
+    note: "Line 3b is 1.0 because daycare use is refused through sc.ho_other, so line 3c equals line 3a ($5). Line 2 is the smaller of the square feet used or 300. Since line 2 times $5 equals the smaller of (square feet used times $5) and (300 times $5), the minimum is taken on the money products. This avoids a minimum over Count values."
+
+  - id: sc.h_max_amt
+    printed: "(helper)"
+    label: "300 square feet multiplied by the simplified method amount (line 3c)"
+    type: NonNegDollars
+    expr:
+      op: multiply_count
+      amount: sc.ho_rate
+      count: sc.h_max_sqft
+
+  - id: sc.ho_line4
+    printed: "4 (sc.ho_line4)"
+    label: "Multiply line 2 by line 3c"
+    type: NonNegDollars
+    expr:
+      op: smaller_of
+      of: [sc.h_used_amt, sc.h_max_amt]
+    shown_when: sc.ho_uses
+
+  - id: sc.h_ho_other_gate
+    printed: "(helper)"
+    label: "Business use of home is claimed and a situation outside the simplified method computation applies"
+    type: Bool
+    expr:
+      op: test
+      all:
+        - {op: test, eq: [sc.ho_uses, {const: true}]}
+        - {op: test, eq: [sc.ho_other, {const: true}]}
+
+  - id: sc.h_line5_min
+    printed: "(helper)"
+    label: "Smaller of line 1 or line 4"
+    type: Dollars
+    expr:
+      op: smaller_of
+      of: [sc.ho_line1, sc.ho_line4]
+
+  - id: sc.ho_line5
+    printed: "5 (sc.ho_line5)"
+    label: "Allowable expenses using the simplified method. Enter the smaller of line 1 or line 4 here and include that amount on Schedule C, line 30. If zero or less, enter -0-"
+    type: NonNegDollars
+    expr:
+      op: subtract_floor0
+      from: sc.h_line5_min
+      take: {const: 0}
+    refuses: [sc.h_ho_other_gate]
+    shown_when: sc.ho_uses
+
+  - id: sc.h_zero
+    printed: "(helper)"
+    label: "Zero (no deduction for business use of home)"
+    type: NonNegDollars
+    expr:
+      op: param
+      ref: ss.zero
+
+  - id: sc.line30
+    printed: "30"
+    label: "Expenses for business use of your home. Do not report these expenses elsewhere. Attach Form 8829 unless using the simplified method. Use the Simplified Method Worksheet in the instructions to figure the amount to enter on line 30"
+    type: NonNegDollars
+    expr:
+      op: choose
+      alternatives:
+        - guard: {op: test, eq: [sc.ho_uses, {const: true}]}
+          then: sc.ho_line5
+        - guard: {op: test, eq: [sc.ho_uses, {const: false}]}
+          then: sc.h_zero
+    refuses: [sc.h_ho_other_gate]
+    note: "Only the simplified method for one home, used all year, is computed: 'Include the amount from line 5 of the Simplified Method Worksheet on line 30.' Form 8829, more than one home, daycare, shared space and part-year use are refused through sc.ho_other. When no business use of the home is claimed, line 30 is zero."
+```

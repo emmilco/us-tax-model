@@ -1,0 +1,15 @@
+```yaml
+lines:
+  - key: "17"
+    status: MISMATCH
+    reason: "Line 17 takes MACRS deductions for property placed in service before 2025, and the 2025 instructions point to line 19, column (g) to figure them. That column applies the table rate to column (c), which the instructions define as: \"multiply the cost or other basis of the property by the percentage of business/investment use. From that result, subtract any credits and deductions allocable to the property.\" The program's column (c) input does neither: it has no business/investment-use percentage (for example, renting only part of a home) and does not subtract credits such as the disabled access credit, and no refusal excludes these cases."
+  - key: "19i(g)"
+    status: MISMATCH
+    reason: "The program multiplies column (c) by the Table A-6 rate, but its column (c) is the full cost of the building without the land. The instructions require column (c) to be the basis \"multiply[ed] ... by the percentage of business/investment use,\" less \"any credits and deductions allocable to the property\" (for example, the disabled access credit or the barrier-removal deduction). Partly rented property and these reductions are not refused, so the result can be too high."
+  - key: "19j(g)"
+    status: MISMATCH
+    reason: "The Table A-7a lookup and the mid-month, straight-line method match the instructions. However, column (c) omits the required step to \"multiply the cost or other basis of the property by the percentage of business/investment use\" and subtract \"any credits and deductions allocable to the property,\" and no refusal excludes these cases."
+  - key: "22"
+    status: MATCH
+    reason: "Line 22 adds \"line 12, lines 14 through 17, lines 19 and 20 in column (g), and line 21.\" Within the program's scope, refusals exclude section 179, the special allowance, ADS (line 20), personal property (lines 19a-h) and listed property, so the only nonzero amounts are lines 17, 19i(g) and 19j(g). The sum is right given those lines; any error comes from them."
+```

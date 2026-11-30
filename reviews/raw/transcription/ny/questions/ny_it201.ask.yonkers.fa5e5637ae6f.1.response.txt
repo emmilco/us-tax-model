@@ -1,0 +1,14 @@
+```yaml
+verdict: "NARROW"
+findings:
+  - kind: "NARROW"
+    situation: "A filer whose employer or a family member keeps a Yonkers apartment mainly for the filer's use, or who otherwise has use of Yonkers quarters someone else pays for, may truthfully answer no because they do not 'maintain' it themselves."
+    source_text: "ny_it201i p. 5, Item D2: \"maintained or had use of an apartment or living quarters in Yonkers ... (whether or not you personally used those living quarters for any part of the year)\"; \"or that is maintained for your primary use by another person, family member, or employer.\""
+    why: "The question says only 'maintain living quarters'. It leaves out 'had use of' and quarters kept for the filer's primary use by an employer or family member. Those situations require a yes that a truthful filer may not give."
+    bound: ""
+  - kind: "WIDE"
+    situation: "A married filer filing separately whose spouse kept Yonkers quarters, while the filer did not, would truthfully answer yes."
+    source_text: "Question: \"Did you or your spouse maintain living quarters in Yonkers\"; ny_it201i p. 5, Item D2: \"If you or your spouse (if married filing jointly) maintained or had use of...\""
+    why: "The text counts the spouse's quarters only on a joint return. The question counts the spouse under every filing status, so it brings in a yes the line must not have."
+    bound: ""
+```

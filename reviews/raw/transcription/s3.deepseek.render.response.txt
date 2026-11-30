@@ -1,0 +1,40 @@
+lines:
+  - key: "1"
+    status: MISMATCH
+    reason: "The referenced ftc.credit uses ftc.regular_tax, which the program defines as Form 1040 line 16 plus Schedule 2 line 1z; the IRS says regular tax is that total 'less any tax included on line 16 from Form 4972.'"
+  - key: "2"
+    status: MATCH
+    reason: "The program uses Form 2441 line 11 when care was paid for a qualifying person so the filer could work, and zero otherwise; this matches the Schedule 3 line 2 reference to Form 2441, line 11."
+  - key: "3"
+    status: MISMATCH
+    reason: "The gate treats expenses paid plus not being claimed as a dependent as sufficient to claim the credit, but the IRS also says 'You cannot claim an education credit ... if ... Your filing status is married filing separately' and if MAGI is at or above the threshold; those disqualifiers are omitted."
+  - key: "4"
+    status: MATCH
+    reason: "The program enters the amount from Form 8880 line 12, which the IRS form identifies as the amount to include on Schedule 3 line 4."
+  - key: "5a"
+    status: MATCH
+    reason: "The program uses Form 5695 line 15 when there is residential clean energy property or a 2024 carryforward, and zero otherwise; this matches the Schedule 3 line 5a reference to Form 5695, line 15."
+  - key: "5b"
+    status: MATCH
+    reason: "The program uses Form 5695 line 32 when there are 2025 energy efficient home improvement costs, and zero otherwise; this matches the Schedule 3 line 5b reference to Form 5695, line 32."
+  - key: "8"
+    status: MATCH
+    reason: "The program adds lines 1 through 4, 5a, 5b, and zero for line 7, with a refusal when scope.credits is true that names the excluded other nonrefundable credits; within supported cases this matches adding lines 1 through 4, 5a, 5b, and 7."
+  - key: "9"
+    status: MATCH
+    reason: "The program uses Form 8962 line 26 when a Form 1095-A exists and zero otherwise; this matches Schedule 3 line 9, which is the net premium tax credit from Form 8962."
+  - key: "10"
+    status: MATCH
+    reason: "The program treats line 10 as the amount paid with a request for extension to file, matching the IRS line and its instruction to enter the extension payment."
+  - key: "11"
+    status: MATCH
+    reason: "The program computes excess Social Security withholding per person using the more-than-one-employer and over-$176,100 tests, subtracts $10,918.20, and refuses RRTA and employer-overwithholding cases; this matches the IRS line within the stated exclusions."
+  - key: "12"
+    status: MATCH
+    reason: "The program takes the credit for federal tax on fuels from Form 4136, matching the IRS line 12 direction to attach Form 4136."
+  - key: "14"
+    status: MISMATCH
+    reason: "The IRS says 'Add lines 13a through 13z'; the program instead accepts a supplied total without adding those lines."
+  - key: "15"
+    status: MATCH
+    reason: "The program adds lines 9, 10, 11, 12, and 14, matching the IRS instruction to add lines 9 through 12 and 14."

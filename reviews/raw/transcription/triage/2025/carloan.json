@@ -1,0 +1,3173 @@
+{
+ "bank": null,
+ "errors": [],
+ "failures": [],
+ "family": "claude",
+ "form": "carloan",
+ "invalid_lines": [],
+ "lines": [
+  {
+   "absent": 0,
+   "agree": 207,
+   "branches": {
+    "differing_choose_lines": 4,
+    "untaken": 0,
+    "untaken_examples": []
+   },
+   "candidate": "carloan.col_ii",
+   "candidate_shown_when": null,
+   "compared": 255,
+   "completed_witnesses": [
+    {
+     "candidate": {
+      "input": "carloan[VIN0].financed",
+      "kind": "unknown",
+      "reason": "no input supplied for carloan[VIN0].financed"
+     },
+     "candidate_operands": [
+      {
+       "ref": "carloan[VIN0].h_has_principal",
+       "value": {
+        "input": "carloan[VIN0].financed",
+        "kind": "unknown",
+        "reason": "no input supplied for carloan[VIN0].financed"
+       }
+      },
+      {
+       "ref": "true",
+       "value": {
+        "kind": "bool",
+        "value": true
+       }
+      },
+      {
+       "ref": "carloan[VIN0].h_ii_figured",
+       "value": {
+        "input": "carloan[VIN0].col_ii_input",
+        "kind": "unknown",
+        "reason": "no input supplied for carloan[VIN0].col_ii_input"
+       }
+      },
+      {
+       "ref": "carloan[VIN0].h_has_principal",
+       "value": {
+        "input": "carloan[VIN0].financed",
+        "kind": "unknown",
+        "reason": "no input supplied for carloan[VIN0].financed"
+       }
+      },
+      {
+       "ref": "false",
+       "value": {
+        "kind": "bool",
+        "value": false
+       }
+      },
+      {
+       "ref": "carloan[VIN0].h_zero",
+       "value": {
+        "cents": 0,
+        "kind": "money"
+       }
+      }
+     ],
+     "instance": "carloan[VIN0]",
+     "kind": "candidate-unknown",
+     "project": {
+      "cents": 0,
+      "kind": "money"
+     },
+     "project_operands": [
+      {
+       "ref": "carloan[VIN0].eligible",
+       "value": {
+        "kind": "bool",
+        "value": true
+       }
+      },
+      {
+       "ref": "false",
+       "value": {
+        "kind": "bool",
+        "value": false
+       }
+      },
+      {
+       "ref": "carloan[VIN0].eligible",
+       "value": {
+        "kind": "bool",
+        "value": true
+       }
+      },
+      {
+       "ref": "true",
+       "value": {
+        "kind": "bool",
+        "value": true
+       }
+      },
+      {
+       "ref": "carloan[VIN0].sc_allocated",
+       "value": {
+        "cents": 0,
+        "kind": "money"
+       }
+      }
+     ],
+     "project_return": "completed",
+     "source": {
+      "id": "classm.s1a.2",
+      "kind": "fixture"
+     }
+    },
+    {
+     "candidate": {
+      "input": "carloan[VIN0].financed",
+      "kind": "unknown",
+      "reason": "no input supplied for carloan[VIN0].financed"
+     },
+     "candidate_operands": [
+      {
+       "ref": "carloan[VIN0].h_has_principal",
+       "value": {
+        "input": "carloan[VIN0].financed",
+        "kind": "unknown",
+        "reason": "no input supplied for carloan[VIN0].financed"
+       }
+      },
+      {
+       "ref": "true",
+       "value": {
+        "kind": "bool",
+        "value": true
+       }
+      },
+      {
+       "ref": "carloan[VIN0].h_ii_figured",
+       "value": {
+        "input": "carloan[VIN0].col_ii_input",
+        "kind": "unknown",
+        "reason": "no input supplied for carloan[VIN0].col_ii_input"
+       }
+      },
+      {
+       "ref": "carloan[VIN0].h_has_principal",
+       "value": {
+        "input": "carloan[VIN0].financed",
+        "kind": "unknown",
+        "reason": "no input supplied for carloan[VIN0].financed"
+       }
+      },
+      {
+       "ref": "false",
+       "value": {
+        "kind": "bool",
+        "value": false
+       }
+      },
+      {
+       "ref": "carloan[VIN0].h_zero",
+       "value": {
+        "cents": 0,
+        "kind": "money"
+       }
+      }
+     ],
+     "instance": "carloan[VIN0]",
+     "kind": "candidate-unknown",
+     "project": {
+      "cents": 0,
+      "kind": "money"
+     },
+     "project_operands": [
+      {
+       "ref": "carloan[VIN0].eligible",
+       "value": {
+        "kind": "bool",
+        "value": true
+       }
+      },
+      {
+       "ref": "false",
+       "value": {
+        "kind": "bool",
+        "value": false
+       }
+      },
+      {
+       "ref": "carloan[VIN0].eligible",
+       "value": {
+        "kind": "bool",
+        "value": true
+       }
+      },
+      {
+       "ref": "true",
+       "value": {
+        "kind": "bool",
+        "value": true
+       }
+      },
+      {
+       "ref": "carloan[VIN0].sc_allocated",
+       "value": {
+        "cents": 0,
+        "kind": "money"
+       }
+      }
+     ],
+     "project_return": "completed",
+     "source": {
+      "id": "classm.s1a.3",
+      "kind": "fixture"
+     }
+    },
+    {
+     "candidate": {
+      "input": "carloan[VIN0].financed",
+      "kind": "unknown",
+      "reason": "no input supplied for carloan[VIN0].financed"
+     },
+     "candidate_operands": [
+      {
+       "ref": "carloan[VIN0].h_has_principal",
+       "value": {
+        "input": "carloan[VIN0].financed",
+        "kind": "unknown",
+        "reason": "no input supplied for carloan[VIN0].financed"
+       }
+      },
+      {
+       "ref": "true",
+       "value": {
+        "kind": "bool",
+        "value": true
+       }
+      },
+      {
+       "ref": "carloan[VIN0].h_ii_figured",
+       "value": {
+        "input": "carloan[VIN0].col_ii_input",
+        "kind": "unknown",
+        "reason": "no input supplied for carloan[VIN0].col_ii_input"
+       }
+      },
+      {
+       "ref": "carloan[VIN0].h_has_principal",
+       "value": {
+        "input": "carloan[VIN0].financed",
+        "kind": "unknown",
+        "reason": "no input supplied for carloan[VIN0].financed"
+       }
+      },
+      {
+       "ref": "false",
+       "value": {
+        "kind": "bool",
+        "value": false
+       }
+      },
+      {
+       "ref": "carloan[VIN0].h_zero",
+       "value": {
+        "cents": 0,
+        "kind": "money"
+       }
+      }
+     ],
+     "instance": "carloan[VIN0]",
+     "kind": "candidate-unknown",
+     "project": {
+      "cents": 0,
+      "kind": "money"
+     },
+     "project_operands": [
+      {
+       "ref": "carloan[VIN0].eligible",
+       "value": {
+        "kind": "bool",
+        "value": true
+       }
+      },
+      {
+       "ref": "false",
+       "value": {
+        "kind": "bool",
+        "value": false
+       }
+      },
+      {
+       "ref": "carloan[VIN0].eligible",
+       "value": {
+        "kind": "bool",
+        "value": true
+       }
+      },
+      {
+       "ref": "true",
+       "value": {
+        "kind": "bool",
+        "value": true
+       }
+      },
+      {
+       "ref": "carloan[VIN0].sc_allocated",
+       "value": {
+        "cents": 0,
+        "kind": "money"
+       }
+      }
+     ],
+     "project_return": "completed",
+     "source": {
+      "id": "classm.s1a.5",
+      "kind": "fixture"
+     }
+    },
+    {
+     "candidate": {
+      "input": "carloan[VIN0].financed",
+      "kind": "unknown",
+      "reason": "no input supplied for carloan[VIN0].financed"
+     },
+     "candidate_operands": [
+      {
+       "ref": "carloan[VIN0].h_has_principal",
+       "value": {
+        "input": "carloan[VIN0].financed",
+        "kind": "unknown",
+        "reason": "no input supplied for carloan[VIN0].financed"
+       }
+      },
+      {
+       "ref": "true",
+       "value": {
+        "kind": "bool",
+        "value": true
+       }
+      },
+      {
+       "ref": "carloan[VIN0].h_ii_figured",
+       "value": {
+        "input": "carloan[VIN0].col_ii_input",
+        "kind": "unknown",
+        "reason": "no input supplied for carloan[VIN0].col_ii_input"
+       }
+      },
+      {
+       "ref": "carloan[VIN0].h_has_principal",
+       "value": {
+        "input": "carloan[VIN0].financed",
+        "kind": "unknown",
+        "reason": "no input supplied for carloan[VIN0].financed"
+       }
+      },
+      {
+       "ref": "false",
+       "value": {
+        "kind": "bool",
+        "value": false
+       }
+      },
+      {
+       "ref": "carloan[VIN0].h_zero",
+       "value": {
+        "cents": 0,
+        "kind": "money"
+       }
+      }
+     ],
+     "instance": "carloan[VIN0]",
+     "kind": "candidate-unknown",
+     "project": {
+      "cents": 0,
+      "kind": "money"
+     },
+     "project_operands": [
+      {
+       "ref": "carloan[VIN0].eligible",
+       "value": {
+        "kind": "bool",
+        "value": true
+       }
+      },
+      {
+       "ref": "false",
+       "value": {
+        "kind": "bool",
+        "value": false
+       }
+      },
+      {
+       "ref": "carloan[VIN0].eligible",
+       "value": {
+        "kind": "bool",
+        "value": true
+       }
+      },
+      {
+       "ref": "true",
+       "value": {
+        "kind": "bool",
+        "value": true
+       }
+      },
+      {
+       "ref": "carloan[VIN0].sc_allocated",
+       "value": {
+        "cents": 0,
+        "kind": "money"
+       }
+      }
+     ],
+     "project_return": "completed",
+     "source": {
+      "id": "classm.s1a.8",
+      "kind": "fixture"
+     }
+    },
+    {
+     "candidate": {
+      "input": "carloan[VIN1].financed",
+      "kind": "unknown",
+      "reason": "no input supplied for carloan[VIN1].financed"
+     },
+     "candidate_operands": [
+      {
+       "ref": "carloan[VIN1].h_has_principal",
+       "value": {
+        "input": "carloan[VIN1].financed",
+        "kind": "unknown",
+        "reason": "no input supplied for carloan[VIN1].financed"
+       }
+      },
+      {
+       "ref": "true",
+       "value": {
+        "kind": "bool",
+        "value": true
+       }
+      },
+      {
+       "ref": "carloan[VIN1].h_ii_figured",
+       "value": {
+        "input": "carloan[VIN1].col_ii_input",
+        "kind": "unknown",
+        "reason": "no input supplied for carloan[VIN1].col_ii_input"
+       }
+      },
+      {
+       "ref": "carloan[VIN1].h_has_principal",
+       "value": {
+        "input": "carloan[VIN1].financed",
+        "kind": "unknown",
+        "reason": "no input supplied for carloan[VIN1].financed"
+       }
+      },
+      {
+       "ref": "false",
+       "value": {
+        "kind": "bool",
+        "value": false
+       }
+      },
+      {
+       "ref": "carloan[VIN1].h_zero",
+       "value": {
+        "cents": 0,
+        "kind": "money"
+       }
+      }
+     ],
+     "instance": "carloan[VIN1]",
+     "kind": "candidate-unknown",
+     "project": {
+      "cents": 0,
+      "kind": "money"
+     },
+     "project_operands": [
+      {
+       "ref": "carloan[VIN1].eligible",
+       "value": {
+        "kind": "bool",
+        "value": true
+       }
+      },
+      {
+       "ref": "false",
+       "value": {
+        "kind": "bool",
+        "value": false
+       }
+      },
+      {
+       "ref": "carloan[VIN1].eligible",
+       "value": {
+        "kind": "bool",
+        "value": true
+       }
+      },
+      {
+       "ref": "true",
+       "value": {
+        "kind": "bool",
+        "value": true
+       }
+      },
+      {
+       "ref": "carloan[VIN1].sc_allocated",
+       "value": {
+        "cents": 0,
+        "kind": "money"
+       }
+      }
+     ],
+     "project_return": "completed",
+     "source": {
+      "id": "classm.s1a.8",
+      "kind": "fixture"
+     }
+    },
+    {
+     "candidate": {
+      "input": "carloan[VIN0].financed",
+      "kind": "unknown",
+      "reason": "no input supplied for carloan[VIN0].financed"
+     },
+     "candidate_operands": [
+      {
+       "ref": "carloan[VIN0].h_ii_over",
+       "value": {
+        "kind": "bool",
+        "value": false
+       }
+      },
+      {
+       "ref": "carloan[VIN0].h_has_principal",
+       "value": {
+        "input": "carloan[VIN0].financed",
+        "kind": "unknown",
+        "reason": "no input supplied for carloan[VIN0].financed"
+       }
+      },
+      {
+       "ref": "true",
+       "value": {
+        "kind": "bool",
+        "value": true
+       }
+      },
+      {
+       "ref": "carloan[VIN0].h_ii_figured",
+       "value": {
+        "input": "carloan[VIN0].financed",
+        "kind": "unknown",
+        "reason": "no input supplied for carloan[VIN0].financed"
+       }
+      },
+      {
+       "ref": "carloan[VIN0].h_has_principal",
+       "value": {
+        "input": "carloan[VIN0].financed",
+        "kind": "unknown",
+        "reason": "no input supplied for carloan[VIN0].financed"
+       }
+      },
+      {
+       "ref": "false",
+       "value": {
+        "kind": "bool",
+        "value": false
+       }
+      },
+      {
+       "ref": "carloan[VIN0].h_zero",
+       "value": {
+        "cents": 0,
+        "kind": "money"
+       }
+      }
+     ],
+     "instance": "carloan[VIN0]",
+     "kind": "candidate-unknown",
+     "project": {
+      "cents": 0,
+      "kind": "money"
+     },
+     "project_operands": [
+      {
+       "ref": "carloan[VIN0].eligible",
+       "value": {
+        "kind": "bool",
+        "value": true
+       }
+      },
+      {
+       "ref": "false",
+       "value": {
+        "kind": "bool",
+        "value": false
+       }
+      },
+      {
+       "ref": "carloan[VIN0].eligible",
+       "value": {
+        "kind": "bool",
+        "value": true
+       }
+      },
+      {
+       "ref": "true",
+       "value": {
+        "kind": "bool",
+        "value": true
+       }
+      },
+      {
+       "ref": "carloan[VIN0].sc_allocated",
+       "value": {
+        "cents": 0,
+        "kind": "money"
+       }
+      }
+     ],
+     "project_return": "completed",
+     "source": {
+      "base": "stage12.car.phaseout",
+      "kind": "partial",
+      "withheld": "carloan[VIN0].financed"
+     }
+    }
+   ],
+   "differ": 48,
+   "handle": "22(ii)",
+   "in_scope": 253,
+   "in_scope_agree": 205,
+   "invalid": 0,
+   "kinds": {
+    "candidate-unknown": 20,
+    "value": 28
+   },
+   "kinds_by_return": {
+    "completed": {
+     "candidate-unknown": 8
+    },
+    "incomplete": {
+     "candidate-unknown": 1,
+     "value": 8
+    },
+    "refused": {
+     "candidate-unknown": 11,
+     "value": 20
+    }
+   },
+   "open_at_triage": true,
+   "pass": "c800f048bb03",
+   "project": "carloan.col_ii",
+   "shown_when": null,
+   "sources": {
+    "fixture": 43,
+    "generated": 10,
+    "partial": 202
+   },
+   "status": "DISAGREE",
+   "triage": "differs",
+   "witnesses": [
+    {
+     "candidate": {
+      "cents": 55151,
+      "kind": "money"
+     },
+     "candidate_operands": [
+      {
+       "ref": "carloan[vin_1].h_ii_over",
+       "value": {
+        "kind": "bool",
+        "value": false
+       }
+      },
+      {
+       "ref": "carloan[vin_1].h_has_principal",
+       "value": {
+        "kind": "bool",
+        "value": true
+       }
+      },
+      {
+       "ref": "true",
+       "value": {
+        "kind": "bool",
+        "value": true
+       }
+      },
+      {
+       "ref": "carloan[vin_1].h_ii_figured",
+       "value": {
+        "cents": 55151,
+        "kind": "money"
+       }
+      }
+     ],
+     "instance": "carloan[vin_1]",
+     "kind": "value",
+     "project": {
+      "cents": 55152,
+      "kind": "money"
+     },
+     "project_operands": [
+      {
+       "ref": "carloan[vin_1].eligible",
+       "value": {
+        "kind": "bool",
+        "value": true
+       }
+      },
+      {
+       "ref": "false",
+       "value": {
+        "kind": "bool",
+        "value": false
+       }
+      },
+      {
+       "ref": "carloan[vin_1].eligible",
+       "value": {
+        "kind": "bool",
+        "value": true
+       }
+      },
+      {
+       "ref": "true",
+       "value": {
+        "kind": "bool",
+        "value": true
+       }
+      },
+      {
+       "ref": "carloan[vin_1].sc_allocated",
+       "value": {
+        "cents": 55152,
+        "kind": "money"
+       }
+      }
+     ],
+     "project_return": "incomplete",
+     "source": {
+      "id": "classm.clcw.2.deepseek",
+      "kind": "fixture"
+     }
+    },
+    {
+     "candidate": {
+      "cents": 126800,
+      "kind": "money"
+     },
+     "candidate_operands": [
+      {
+       "ref": "carloan[vin_1].h_ii_over",
+       "value": {
+        "kind": "bool",
+        "value": false
+       }
+      },
+      {
+       "ref": "carloan[vin_1].h_has_principal",
+       "value": {
+        "kind": "bool",
+        "value": true
+       }
+      },
+      {
+       "ref": "true",
+       "value": {
+        "kind": "bool",
+        "value": true
+       }
+      },
+      {
+       "ref": "carloan[vin_1].h_ii_figured",
+       "value": {
+        "cents": 126800,
+        "kind": "money"
+       }
+      }
+     ],
+     "instance": "carloan[vin_1]",
+     "kind": "value",
+     "project": {
+      "cents": 0,
+      "kind": "money"
+     },
+     "project_operands": [
+      {
+       "ref": "carloan[vin_1].eligible",
+       "value": {
+        "kind": "bool",
+        "value": true
+       }
+      },
+      {
+       "ref": "false",
+       "value": {
+        "kind": "bool",
+        "value": false
+       }
+      },
+      {
+       "ref": "carloan[vin_1].eligible",
+       "value": {
+        "kind": "bool",
+        "value": true
+       }
+      },
+      {
+       "ref": "true",
+       "value": {
+        "kind": "bool",
+        "value": true
+       }
+      },
+      {
+       "ref": "carloan[vin_1].sc_allocated",
+       "value": {
+        "cents": 0,
+        "kind": "money"
+       }
+      }
+     ],
+     "project_return": "refused",
+     "source": {
+      "id": "classm.carloan.2",
+      "kind": "fixture"
+     }
+    },
+    {
+     "candidate": {
+      "cents": 55151,
+      "kind": "money"
+     },
+     "candidate_operands": [
+      {
+       "ref": "carloan[vin_1].h_ii_over",
+       "value": {
+        "kind": "bool",
+        "value": false
+       }
+      },
+      {
+       "ref": "carloan[vin_1].h_has_principal",
+       "value": {
+        "kind": "bool",
+        "value": true
+       }
+      },
+      {
+       "ref": "true",
+       "value": {
+        "kind": "bool",
+        "value": true
+       }
+      },
+      {
+       "ref": "carloan[vin_1].h_ii_figured",
+       "value": {
+        "cents": 55151,
+        "kind": "money"
+       }
+      }
+     ],
+     "instance": "carloan[vin_1]",
+     "kind": "value",
+     "project": {
+      "cents": 55152,
+      "kind": "money"
+     },
+     "project_operands": [
+      {
+       "ref": "carloan[vin_1].eligible",
+       "value": {
+        "kind": "bool",
+        "value": true
+       }
+      },
+      {
+       "ref": "false",
+       "value": {
+        "kind": "bool",
+        "value": false
+       }
+      },
+      {
+       "ref": "carloan[vin_1].eligible",
+       "value": {
+        "kind": "bool",
+        "value": true
+       }
+      },
+      {
+       "ref": "true",
+       "value": {
+        "kind": "bool",
+        "value": true
+       }
+      },
+      {
+       "ref": "carloan[vin_1].sc_allocated",
+       "value": {
+        "cents": 55152,
+        "kind": "money"
+       }
+      }
+     ],
+     "project_return": "incomplete",
+     "source": {
+      "id": "classm.carloan.3",
+      "kind": "fixture"
+     }
+    },
+    {
+     "candidate": {
+      "input": "carloan[VIN0].financed",
+      "kind": "unknown",
+      "reason": "no input supplied for carloan[VIN0].financed"
+     },
+     "candidate_operands": [
+      {
+       "ref": "carloan[VIN0].h_has_principal",
+       "value": {
+        "input": "carloan[VIN0].financed",
+        "kind": "unknown",
+        "reason": "no input supplied for carloan[VIN0].financed"
+       }
+      },
+      {
+       "ref": "true",
+       "value": {
+        "kind": "bool",
+        "value": true
+       }
+      },
+      {
+       "ref": "carloan[VIN0].h_ii_figured",
+       "value": {
+        "input": "carloan[VIN0].col_ii_input",
+        "kind": "unknown",
+        "reason": "no input supplied for carloan[VIN0].col_ii_input"
+       }
+      },
+      {
+       "ref": "carloan[VIN0].h_has_principal",
+       "value": {
+        "input": "carloan[VIN0].financed",
+        "kind": "unknown",
+        "reason": "no input supplied for carloan[VIN0].financed"
+       }
+      },
+      {
+       "ref": "false",
+       "value": {
+        "kind": "bool",
+        "value": false
+       }
+      },
+      {
+       "ref": "carloan[VIN0].h_zero",
+       "value": {
+        "cents": 0,
+        "kind": "money"
+       }
+      }
+     ],
+     "instance": "carloan[VIN0]",
+     "kind": "candidate-unknown",
+     "project": {
+      "cents": 0,
+      "kind": "money"
+     },
+     "project_operands": [
+      {
+       "ref": "carloan[VIN0].eligible",
+       "value": {
+        "kind": "bool",
+        "value": true
+       }
+      },
+      {
+       "ref": "false",
+       "value": {
+        "kind": "bool",
+        "value": false
+       }
+      },
+      {
+       "ref": "carloan[VIN0].eligible",
+       "value": {
+        "kind": "bool",
+        "value": true
+       }
+      },
+      {
+       "ref": "true",
+       "value": {
+        "kind": "bool",
+        "value": true
+       }
+      },
+      {
+       "ref": "carloan[VIN0].sc_allocated",
+       "value": {
+        "cents": 0,
+        "kind": "money"
+       }
+      }
+     ],
+     "project_return": "completed",
+     "source": {
+      "id": "classm.s1a.2",
+      "kind": "fixture"
+     }
+    },
+    {
+     "candidate": {
+      "input": "carloan[VIN0].financed",
+      "kind": "unknown",
+      "reason": "no input supplied for carloan[VIN0].financed"
+     },
+     "candidate_operands": [
+      {
+       "ref": "carloan[VIN0].h_has_principal",
+       "value": {
+        "input": "carloan[VIN0].financed",
+        "kind": "unknown",
+        "reason": "no input supplied for carloan[VIN0].financed"
+       }
+      },
+      {
+       "ref": "true",
+       "value": {
+        "kind": "bool",
+        "value": true
+       }
+      },
+      {
+       "ref": "carloan[VIN0].h_ii_figured",
+       "value": {
+        "input": "carloan[VIN0].col_ii_input",
+        "kind": "unknown",
+        "reason": "no input supplied for carloan[VIN0].col_ii_input"
+       }
+      },
+      {
+       "ref": "carloan[VIN0].h_has_principal",
+       "value": {
+        "input": "carloan[VIN0].financed",
+        "kind": "unknown",
+        "reason": "no input supplied for carloan[VIN0].financed"
+       }
+      },
+      {
+       "ref": "false",
+       "value": {
+        "kind": "bool",
+        "value": false
+       }
+      },
+      {
+       "ref": "carloan[VIN0].h_zero",
+       "value": {
+        "cents": 0,
+        "kind": "money"
+       }
+      }
+     ],
+     "instance": "carloan[VIN0]",
+     "kind": "candidate-unknown",
+     "project": {
+      "cents": 0,
+      "kind": "money"
+     },
+     "project_operands": [
+      {
+       "ref": "carloan[VIN0].eligible",
+       "value": {
+        "kind": "bool",
+        "value": true
+       }
+      },
+      {
+       "ref": "false",
+       "value": {
+        "kind": "bool",
+        "value": false
+       }
+      },
+      {
+       "ref": "carloan[VIN0].eligible",
+       "value": {
+        "kind": "bool",
+        "value": true
+       }
+      },
+      {
+       "ref": "true",
+       "value": {
+        "kind": "bool",
+        "value": true
+       }
+      },
+      {
+       "ref": "carloan[VIN0].sc_allocated",
+       "value": {
+        "cents": 0,
+        "kind": "money"
+       }
+      }
+     ],
+     "project_return": "completed",
+     "source": {
+      "id": "classm.s1a.3",
+      "kind": "fixture"
+     }
+    },
+    {
+     "candidate": {
+      "input": "carloan[VIN0].financed",
+      "kind": "unknown",
+      "reason": "no input supplied for carloan[VIN0].financed"
+     },
+     "candidate_operands": [
+      {
+       "ref": "carloan[VIN0].h_has_principal",
+       "value": {
+        "input": "carloan[VIN0].financed",
+        "kind": "unknown",
+        "reason": "no input supplied for carloan[VIN0].financed"
+       }
+      },
+      {
+       "ref": "true",
+       "value": {
+        "kind": "bool",
+        "value": true
+       }
+      },
+      {
+       "ref": "carloan[VIN0].h_ii_figured",
+       "value": {
+        "input": "carloan[VIN0].col_ii_input",
+        "kind": "unknown",
+        "reason": "no input supplied for carloan[VIN0].col_ii_input"
+       }
+      },
+      {
+       "ref": "carloan[VIN0].h_has_principal",
+       "value": {
+        "input": "carloan[VIN0].financed",
+        "kind": "unknown",
+        "reason": "no input supplied for carloan[VIN0].financed"
+       }
+      },
+      {
+       "ref": "false",
+       "value": {
+        "kind": "bool",
+        "value": false
+       }
+      },
+      {
+       "ref": "carloan[VIN0].h_zero",
+       "value": {
+        "cents": 0,
+        "kind": "money"
+       }
+      }
+     ],
+     "instance": "carloan[VIN0]",
+     "kind": "candidate-unknown",
+     "project": {
+      "cents": 0,
+      "kind": "money"
+     },
+     "project_operands": [
+      {
+       "ref": "carloan[VIN0].eligible",
+       "value": {
+        "kind": "bool",
+        "value": true
+       }
+      },
+      {
+       "ref": "false",
+       "value": {
+        "kind": "bool",
+        "value": false
+       }
+      },
+      {
+       "ref": "carloan[VIN0].eligible",
+       "value": {
+        "kind": "bool",
+        "value": true
+       }
+      },
+      {
+       "ref": "true",
+       "value": {
+        "kind": "bool",
+        "value": true
+       }
+      },
+      {
+       "ref": "carloan[VIN0].sc_allocated",
+       "value": {
+        "cents": 0,
+        "kind": "money"
+       }
+      }
+     ],
+     "project_return": "completed",
+     "source": {
+      "id": "classm.s1a.5",
+      "kind": "fixture"
+     }
+    },
+    {
+     "candidate": {
+      "input": "carloan[VIN0].financed",
+      "kind": "unknown",
+      "reason": "no input supplied for carloan[VIN0].financed"
+     },
+     "candidate_operands": [
+      {
+       "ref": "carloan[VIN0].h_has_principal",
+       "value": {
+        "input": "carloan[VIN0].financed",
+        "kind": "unknown",
+        "reason": "no input supplied for carloan[VIN0].financed"
+       }
+      },
+      {
+       "ref": "true",
+       "value": {
+        "kind": "bool",
+        "value": true
+       }
+      },
+      {
+       "ref": "carloan[VIN0].h_ii_figured",
+       "value": {
+        "input": "carloan[VIN0].col_ii_input",
+        "kind": "unknown",
+        "reason": "no input supplied for carloan[VIN0].col_ii_input"
+       }
+      },
+      {
+       "ref": "carloan[VIN0].h_has_principal",
+       "value": {
+        "input": "carloan[VIN0].financed",
+        "kind": "unknown",
+        "reason": "no input supplied for carloan[VIN0].financed"
+       }
+      },
+      {
+       "ref": "false",
+       "value": {
+        "kind": "bool",
+        "value": false
+       }
+      },
+      {
+       "ref": "carloan[VIN0].h_zero",
+       "value": {
+        "cents": 0,
+        "kind": "money"
+       }
+      }
+     ],
+     "instance": "carloan[VIN0]",
+     "kind": "candidate-unknown",
+     "project": {
+      "cents": 0,
+      "kind": "money"
+     },
+     "project_operands": [
+      {
+       "ref": "carloan[VIN0].eligible",
+       "value": {
+        "kind": "bool",
+        "value": true
+       }
+      },
+      {
+       "ref": "false",
+       "value": {
+        "kind": "bool",
+        "value": false
+       }
+      },
+      {
+       "ref": "carloan[VIN0].eligible",
+       "value": {
+        "kind": "bool",
+        "value": true
+       }
+      },
+      {
+       "ref": "true",
+       "value": {
+        "kind": "bool",
+        "value": true
+       }
+      },
+      {
+       "ref": "carloan[VIN0].sc_allocated",
+       "value": {
+        "cents": 0,
+        "kind": "money"
+       }
+      }
+     ],
+     "project_return": "completed",
+     "source": {
+      "id": "classm.s1a.8",
+      "kind": "fixture"
+     }
+    },
+    {
+     "candidate": {
+      "input": "carloan[VIN1].financed",
+      "kind": "unknown",
+      "reason": "no input supplied for carloan[VIN1].financed"
+     },
+     "candidate_operands": [
+      {
+       "ref": "carloan[VIN1].h_has_principal",
+       "value": {
+        "input": "carloan[VIN1].financed",
+        "kind": "unknown",
+        "reason": "no input supplied for carloan[VIN1].financed"
+       }
+      },
+      {
+       "ref": "true",
+       "value": {
+        "kind": "bool",
+        "value": true
+       }
+      },
+      {
+       "ref": "carloan[VIN1].h_ii_figured",
+       "value": {
+        "input": "carloan[VIN1].col_ii_input",
+        "kind": "unknown",
+        "reason": "no input supplied for carloan[VIN1].col_ii_input"
+       }
+      },
+      {
+       "ref": "carloan[VIN1].h_has_principal",
+       "value": {
+        "input": "carloan[VIN1].financed",
+        "kind": "unknown",
+        "reason": "no input supplied for carloan[VIN1].financed"
+       }
+      },
+      {
+       "ref": "false",
+       "value": {
+        "kind": "bool",
+        "value": false
+       }
+      },
+      {
+       "ref": "carloan[VIN1].h_zero",
+       "value": {
+        "cents": 0,
+        "kind": "money"
+       }
+      }
+     ],
+     "instance": "carloan[VIN1]",
+     "kind": "candidate-unknown",
+     "project": {
+      "cents": 0,
+      "kind": "money"
+     },
+     "project_operands": [
+      {
+       "ref": "carloan[VIN1].eligible",
+       "value": {
+        "kind": "bool",
+        "value": true
+       }
+      },
+      {
+       "ref": "false",
+       "value": {
+        "kind": "bool",
+        "value": false
+       }
+      },
+      {
+       "ref": "carloan[VIN1].eligible",
+       "value": {
+        "kind": "bool",
+        "value": true
+       }
+      },
+      {
+       "ref": "true",
+       "value": {
+        "kind": "bool",
+        "value": true
+       }
+      },
+      {
+       "ref": "carloan[VIN1].sc_allocated",
+       "value": {
+        "cents": 0,
+        "kind": "money"
+       }
+      }
+     ],
+     "project_return": "completed",
+     "source": {
+      "id": "classm.s1a.8",
+      "kind": "fixture"
+     }
+    },
+    {
+     "candidate": {
+      "cents": 55151,
+      "kind": "money"
+     },
+     "candidate_operands": [
+      {
+       "ref": "carloan[vin_1].h_ii_over",
+       "value": {
+        "kind": "bool",
+        "value": false
+       }
+      },
+      {
+       "ref": "carloan[vin_1].h_has_principal",
+       "value": {
+        "kind": "bool",
+        "value": true
+       }
+      },
+      {
+       "ref": "true",
+       "value": {
+        "kind": "bool",
+        "value": true
+       }
+      },
+      {
+       "ref": "carloan[vin_1].h_ii_figured",
+       "value": {
+        "cents": 55151,
+        "kind": "money"
+       }
+      }
+     ],
+     "instance": "carloan[vin_1]",
+     "kind": "value",
+     "project": {
+      "cents": 55152,
+      "kind": "money"
+     },
+     "project_operands": [
+      {
+       "ref": "carloan[vin_1].eligible",
+       "value": {
+        "kind": "bool",
+        "value": true
+       }
+      },
+      {
+       "ref": "false",
+       "value": {
+        "kind": "bool",
+        "value": false
+       }
+      },
+      {
+       "ref": "carloan[vin_1].eligible",
+       "value": {
+        "kind": "bool",
+        "value": true
+       }
+      },
+      {
+       "ref": "true",
+       "value": {
+        "kind": "bool",
+        "value": true
+       }
+      },
+      {
+       "ref": "carloan[vin_1].sc_allocated",
+       "value": {
+        "cents": 55152,
+        "kind": "money"
+       }
+      }
+     ],
+     "project_return": "incomplete",
+     "source": {
+      "id": "classm.clcw.2",
+      "kind": "fixture"
+     }
+    },
+    {
+     "candidate": {
+      "cents": 55151,
+      "kind": "money"
+     },
+     "candidate_operands": [
+      {
+       "ref": "carloan[vin_1].h_ii_over",
+       "value": {
+        "kind": "bool",
+        "value": false
+       }
+      },
+      {
+       "ref": "carloan[vin_1].h_has_principal",
+       "value": {
+        "kind": "bool",
+        "value": true
+       }
+      },
+      {
+       "ref": "true",
+       "value": {
+        "kind": "bool",
+        "value": true
+       }
+      },
+      {
+       "ref": "carloan[vin_1].h_ii_figured",
+       "value": {
+        "cents": 55151,
+        "kind": "money"
+       }
+      }
+     ],
+     "instance": "carloan[vin_1]",
+     "kind": "value",
+     "project": {
+      "cents": 55152,
+      "kind": "money"
+     },
+     "project_operands": [
+      {
+       "ref": "carloan[vin_1].eligible",
+       "value": {
+        "kind": "bool",
+        "value": true
+       }
+      },
+      {
+       "ref": "false",
+       "value": {
+        "kind": "bool",
+        "value": false
+       }
+      },
+      {
+       "ref": "carloan[vin_1].eligible",
+       "value": {
+        "kind": "bool",
+        "value": true
+       }
+      },
+      {
+       "ref": "true",
+       "value": {
+        "kind": "bool",
+        "value": true
+       }
+      },
+      {
+       "ref": "carloan[vin_1].sc_allocated",
+       "value": {
+        "cents": 55152,
+        "kind": "money"
+       }
+      }
+     ],
+     "project_return": "incomplete",
+     "source": {
+      "id": "mutation.t2.no_senior_part5",
+      "kind": "fixture"
+     }
+    },
+    {
+     "candidate": {
+      "cents": 126800,
+      "kind": "money"
+     },
+     "candidate_operands": [
+      {
+       "ref": "carloan[vin_1].h_ii_over",
+       "value": {
+        "kind": "bool",
+        "value": false
+       }
+      },
+      {
+       "ref": "carloan[vin_1].h_has_principal",
+       "value": {
+        "kind": "bool",
+        "value": true
+       }
+      },
+      {
+       "ref": "true",
+       "value": {
+        "kind": "bool",
+        "value": true
+       }
+      },
+      {
+       "ref": "carloan[vin_1].h_ii_figured",
+       "value": {
+        "cents": 126800,
+        "kind": "money"
+       }
+      }
+     ],
+     "instance": "carloan[vin_1]",
+     "kind": "value",
+     "project": {
+      "cents": 0,
+      "kind": "money"
+     },
+     "project_operands": [
+      {
+       "ref": "carloan[vin_1].eligible",
+       "value": {
+        "kind": "bool",
+        "value": true
+       }
+      },
+      {
+       "ref": "false",
+       "value": {
+        "kind": "bool",
+        "value": false
+       }
+      },
+      {
+       "ref": "carloan[vin_1].eligible",
+       "value": {
+        "kind": "bool",
+        "value": true
+       }
+      },
+      {
+       "ref": "true",
+       "value": {
+        "kind": "bool",
+        "value": true
+       }
+      },
+      {
+       "ref": "carloan[vin_1].sc_allocated",
+       "value": {
+        "cents": 0,
+        "kind": "money"
+       }
+      }
+     ],
+     "project_return": "refused",
+     "source": {
+      "id": "mutation.t2.hoh_s1a_car",
+      "kind": "fixture"
+     }
+    },
+    {
+     "candidate": {
+      "input": "carloan[vin_1].col_ii_input",
+      "kind": "unknown",
+      "reason": "no input supplied for carloan[vin_1].col_ii_input"
+     },
+     "candidate_operands": [
+      {
+       "ref": "carloan[vin_1].h_has_principal",
+       "value": {
+        "kind": "bool",
+        "value": true
+       }
+      },
+      {
+       "ref": "true",
+       "value": {
+        "kind": "bool",
+        "value": true
+       }
+      },
+      {
+       "ref": "carloan[vin_1].h_ii_figured",
+       "value": {
+        "input": "carloan[vin_1].col_ii_input",
+        "kind": "unknown",
+        "reason": "no input supplied for carloan[vin_1].col_ii_input"
+       }
+      }
+     ],
+     "instance": "carloan[vin_1]",
+     "kind": "candidate-unknown",
+     "project": {
+      "cents": 0,
+      "kind": "money"
+     },
+     "project_operands": [
+      {
+       "ref": "carloan[vin_1].eligible",
+       "value": {
+        "kind": "bool",
+        "value": true
+       }
+      },
+      {
+       "ref": "false",
+       "value": {
+        "kind": "bool",
+        "value": false
+       }
+      },
+      {
+       "ref": "carloan[vin_1].eligible",
+       "value": {
+        "kind": "bool",
+        "value": true
+       }
+      },
+      {
+       "ref": "true",
+       "value": {
+        "kind": "bool",
+        "value": true
+       }
+      },
+      {
+       "ref": "carloan[vin_1].sc_allocated",
+       "value": {
+        "cents": 0,
+        "kind": "money"
+       }
+      }
+     ],
+     "project_return": "refused",
+     "source": {
+      "id": "mutation.t2.eic.mfs_step1_agi_stop",
+      "kind": "fixture"
+     }
+    }
+   ]
+  },
+  {
+   "absent": 0,
+   "agree": 195,
+   "branches": {
+    "differing_choose_lines": 5,
+    "untaken": 0,
+    "untaken_examples": []
+   },
+   "candidate": "carloan.col_iii",
+   "candidate_shown_when": null,
+   "compared": 255,
+   "completed_witnesses": [
+    {
+     "candidate": {
+      "input": "carloan[VIN0].financed",
+      "kind": "unknown",
+      "reason": "no input supplied for carloan[VIN0].financed"
+     },
+     "candidate_operands": [
+      {
+       "ref": "carloan[VIN0].h_qpvli",
+       "value": {
+        "input": "carloan[VIN0].financed",
+        "kind": "unknown",
+        "reason": "no input supplied for carloan[VIN0].financed"
+       }
+      },
+      {
+       "ref": "carloan[VIN0].col_ii",
+       "value": {
+        "input": "carloan[VIN0].financed",
+        "kind": "unknown",
+        "reason": "no input supplied for carloan[VIN0].financed"
+       }
+      }
+     ],
+     "instance": "carloan[VIN0]",
+     "kind": "candidate-unknown",
+     "project": {
+      "cents": 500000,
+      "kind": "money"
+     },
+     "project_operands": [
+      {
+       "ref": "carloan[VIN0].qpvli",
+       "value": {
+        "cents": 500000,
+        "kind": "money"
+       }
+      },
+      {
+       "ref": "carloan[VIN0].col_ii",
+       "value": {
+        "cents": 0,
+        "kind": "money"
+       }
+      }
+     ],
+     "project_return": "completed",
+     "source": {
+      "id": "classm.s1a.2",
+      "kind": "fixture"
+     }
+    },
+    {
+     "candidate": {
+      "input": "carloan[VIN0].financed",
+      "kind": "unknown",
+      "reason": "no input supplied for carloan[VIN0].financed"
+     },
+     "candidate_operands": [
+      {
+       "ref": "carloan[VIN0].h_qpvli",
+       "value": {
+        "input": "carloan[VIN0].financed",
+        "kind": "unknown",
+        "reason": "no input supplied for carloan[VIN0].financed"
+       }
+      },
+      {
+       "ref": "carloan[VIN0].col_ii",
+       "value": {
+        "input": "carloan[VIN0].financed",
+        "kind": "unknown",
+        "reason": "no input supplied for carloan[VIN0].financed"
+       }
+      }
+     ],
+     "instance": "carloan[VIN0]",
+     "kind": "candidate-unknown",
+     "project": {
+      "cents": 300000,
+      "kind": "money"
+     },
+     "project_operands": [
+      {
+       "ref": "carloan[VIN0].qpvli",
+       "value": {
+        "cents": 300000,
+        "kind": "money"
+       }
+      },
+      {
+       "ref": "carloan[VIN0].col_ii",
+       "value": {
+        "cents": 0,
+        "kind": "money"
+       }
+      }
+     ],
+     "project_return": "completed",
+     "source": {
+      "id": "classm.s1a.3",
+      "kind": "fixture"
+     }
+    },
+    {
+     "candidate": {
+      "input": "carloan[VIN0].financed",
+      "kind": "unknown",
+      "reason": "no input supplied for carloan[VIN0].financed"
+     },
+     "candidate_operands": [
+      {
+       "ref": "carloan[VIN0].h_qpvli",
+       "value": {
+        "input": "carloan[VIN0].financed",
+        "kind": "unknown",
+        "reason": "no input supplied for carloan[VIN0].financed"
+       }
+      },
+      {
+       "ref": "carloan[VIN0].col_ii",
+       "value": {
+        "input": "carloan[VIN0].financed",
+        "kind": "unknown",
+        "reason": "no input supplied for carloan[VIN0].financed"
+       }
+      }
+     ],
+     "instance": "carloan[VIN0]",
+     "kind": "candidate-unknown",
+     "project": {
+      "cents": 300000,
+      "kind": "money"
+     },
+     "project_operands": [
+      {
+       "ref": "carloan[VIN0].qpvli",
+       "value": {
+        "cents": 300000,
+        "kind": "money"
+       }
+      },
+      {
+       "ref": "carloan[VIN0].col_ii",
+       "value": {
+        "cents": 0,
+        "kind": "money"
+       }
+      }
+     ],
+     "project_return": "completed",
+     "source": {
+      "id": "classm.s1a.5",
+      "kind": "fixture"
+     }
+    },
+    {
+     "candidate": {
+      "input": "carloan[VIN0].financed",
+      "kind": "unknown",
+      "reason": "no input supplied for carloan[VIN0].financed"
+     },
+     "candidate_operands": [
+      {
+       "ref": "carloan[VIN0].h_qpvli",
+       "value": {
+        "input": "carloan[VIN0].financed",
+        "kind": "unknown",
+        "reason": "no input supplied for carloan[VIN0].financed"
+       }
+      },
+      {
+       "ref": "carloan[VIN0].col_ii",
+       "value": {
+        "input": "carloan[VIN0].financed",
+        "kind": "unknown",
+        "reason": "no input supplied for carloan[VIN0].financed"
+       }
+      }
+     ],
+     "instance": "carloan[VIN0]",
+     "kind": "candidate-unknown",
+     "project": {
+      "cents": 700000,
+      "kind": "money"
+     },
+     "project_operands": [
+      {
+       "ref": "carloan[VIN0].qpvli",
+       "value": {
+        "cents": 700000,
+        "kind": "money"
+       }
+      },
+      {
+       "ref": "carloan[VIN0].col_ii",
+       "value": {
+        "cents": 0,
+        "kind": "money"
+       }
+      }
+     ],
+     "project_return": "completed",
+     "source": {
+      "id": "classm.s1a.8",
+      "kind": "fixture"
+     }
+    },
+    {
+     "candidate": {
+      "input": "carloan[VIN1].financed",
+      "kind": "unknown",
+      "reason": "no input supplied for carloan[VIN1].financed"
+     },
+     "candidate_operands": [
+      {
+       "ref": "carloan[VIN1].h_qpvli",
+       "value": {
+        "input": "carloan[VIN1].financed",
+        "kind": "unknown",
+        "reason": "no input supplied for carloan[VIN1].financed"
+       }
+      },
+      {
+       "ref": "carloan[VIN1].col_ii",
+       "value": {
+        "input": "carloan[VIN1].financed",
+        "kind": "unknown",
+        "reason": "no input supplied for carloan[VIN1].financed"
+       }
+      }
+     ],
+     "instance": "carloan[VIN1]",
+     "kind": "candidate-unknown",
+     "project": {
+      "cents": 600000,
+      "kind": "money"
+     },
+     "project_operands": [
+      {
+       "ref": "carloan[VIN1].qpvli",
+       "value": {
+        "cents": 600000,
+        "kind": "money"
+       }
+      },
+      {
+       "ref": "carloan[VIN1].col_ii",
+       "value": {
+        "cents": 0,
+        "kind": "money"
+       }
+      }
+     ],
+     "project_return": "completed",
+     "source": {
+      "id": "classm.s1a.8",
+      "kind": "fixture"
+     }
+    },
+    {
+     "candidate": {
+      "cents": 0,
+      "kind": "money"
+     },
+     "candidate_operands": [
+      {
+       "ref": "carloan[VIN0].h_qpvli",
+       "value": {
+        "cents": 0,
+        "kind": "money"
+       }
+      },
+      {
+       "ref": "carloan[VIN0].col_ii",
+       "value": {
+        "cents": 0,
+        "kind": "money"
+       }
+      }
+     ],
+     "instance": "carloan[VIN0]",
+     "kind": "value",
+     "project": {
+      "cents": 320000,
+      "kind": "money"
+     },
+     "project_operands": [
+      {
+       "ref": "carloan[VIN0].qpvli",
+       "value": {
+        "cents": 320000,
+        "kind": "money"
+       }
+      },
+      {
+       "ref": "carloan[VIN0].col_ii",
+       "value": {
+        "cents": 0,
+        "kind": "money"
+       }
+      }
+     ],
+     "project_return": "completed",
+     "source": {
+      "id": "stage12.car.basic",
+      "kind": "fixture"
+     }
+    },
+    {
+     "candidate": {
+      "cents": 0,
+      "kind": "money"
+     },
+     "candidate_operands": [
+      {
+       "ref": "carloan[VIN0].h_qpvli",
+       "value": {
+        "cents": 0,
+        "kind": "money"
+       }
+      },
+      {
+       "ref": "carloan[VIN0].col_ii",
+       "value": {
+        "cents": 0,
+        "kind": "money"
+       }
+      }
+     ],
+     "instance": "carloan[VIN0]",
+     "kind": "value",
+     "project": {
+      "cents": 500000,
+      "kind": "money"
+     },
+     "project_operands": [
+      {
+       "ref": "carloan[VIN0].qpvli",
+       "value": {
+        "cents": 500000,
+        "kind": "money"
+       }
+      },
+      {
+       "ref": "carloan[VIN0].col_ii",
+       "value": {
+        "cents": 0,
+        "kind": "money"
+       }
+      }
+     ],
+     "project_return": "completed",
+     "source": {
+      "id": "stage12.car.phaseout",
+      "kind": "fixture"
+     }
+    },
+    {
+     "candidate": {
+      "cents": 0,
+      "kind": "money"
+     },
+     "candidate_operands": [
+      {
+       "ref": "carloan[VIN0].h_qpvli",
+       "value": {
+        "cents": 0,
+        "kind": "money"
+       }
+      },
+      {
+       "ref": "carloan[VIN0].col_ii",
+       "value": {
+        "cents": 0,
+        "kind": "money"
+       }
+      }
+     ],
+     "instance": "carloan[VIN0]",
+     "kind": "value",
+     "project": {
+      "cents": 500000,
+      "kind": "money"
+     },
+     "project_operands": [
+      {
+       "ref": "carloan[VIN0].qpvli",
+       "value": {
+        "cents": 500000,
+        "kind": "money"
+       }
+      },
+      {
+       "ref": "carloan[VIN0].col_ii",
+       "value": {
+        "cents": 0,
+        "kind": "money"
+       }
+      }
+     ],
+     "project_return": "completed",
+     "source": {
+      "id": "stage12.car.phaseout_round_up",
+      "kind": "fixture"
+     }
+    },
+    {
+     "candidate": {
+      "cents": 0,
+      "kind": "money"
+     },
+     "candidate_operands": [
+      {
+       "ref": "carloan[VIN0].h_qpvli",
+       "value": {
+        "cents": 0,
+        "kind": "money"
+       }
+      },
+      {
+       "ref": "carloan[VIN0].col_ii",
+       "value": {
+        "cents": 0,
+        "kind": "money"
+       }
+      }
+     ],
+     "instance": "carloan[VIN0]",
+     "kind": "value",
+     "project": {
+      "cents": 700000,
+      "kind": "money"
+     },
+     "project_operands": [
+      {
+       "ref": "carloan[VIN0].qpvli",
+       "value": {
+        "cents": 700000,
+        "kind": "money"
+       }
+      },
+      {
+       "ref": "carloan[VIN0].col_ii",
+       "value": {
+        "cents": 0,
+        "kind": "money"
+       }
+      }
+     ],
+     "project_return": "completed",
+     "source": {
+      "id": "stage12.car.two_loans_cap",
+      "kind": "fixture"
+     }
+    },
+    {
+     "candidate": {
+      "cents": 0,
+      "kind": "money"
+     },
+     "candidate_operands": [
+      {
+       "ref": "carloan[VIN1].h_qpvli",
+       "value": {
+        "cents": 0,
+        "kind": "money"
+       }
+      },
+      {
+       "ref": "carloan[VIN1].col_ii",
+       "value": {
+        "cents": 0,
+        "kind": "money"
+       }
+      }
+     ],
+     "instance": "carloan[VIN1]",
+     "kind": "value",
+     "project": {
+      "cents": 600000,
+      "kind": "money"
+     },
+     "project_operands": [
+      {
+       "ref": "carloan[VIN1].qpvli",
+       "value": {
+        "cents": 600000,
+        "kind": "money"
+       }
+      },
+      {
+       "ref": "carloan[VIN1].col_ii",
+       "value": {
+        "cents": 0,
+        "kind": "money"
+       }
+      }
+     ],
+     "project_return": "completed",
+     "source": {
+      "id": "stage12.car.two_loans_cap",
+      "kind": "fixture"
+     }
+    },
+    {
+     "candidate": {
+      "cents": 0,
+      "kind": "money"
+     },
+     "candidate_operands": [
+      {
+       "ref": "carloan[VIN0].h_qpvli",
+       "value": {
+        "cents": 0,
+        "kind": "money"
+       }
+      },
+      {
+       "ref": "carloan[VIN0].col_ii",
+       "value": {
+        "cents": 0,
+        "kind": "money"
+       }
+      }
+     ],
+     "instance": "carloan[VIN0]",
+     "kind": "value",
+     "project": {
+      "cents": 250000,
+      "kind": "money"
+     },
+     "project_operands": [
+      {
+       "ref": "carloan[VIN0].qpvli",
+       "value": {
+        "cents": 250000,
+        "kind": "money"
+       }
+      },
+      {
+       "ref": "carloan[VIN0].col_ii",
+       "value": {
+        "cents": 0,
+        "kind": "money"
+       }
+      }
+     ],
+     "project_return": "completed",
+     "source": {
+      "id": "stage12.car.death",
+      "kind": "fixture"
+     }
+    },
+    {
+     "candidate": {
+      "input": "carloan[VIN0].financed",
+      "kind": "unknown",
+      "reason": "no input supplied for carloan[VIN0].financed"
+     },
+     "candidate_operands": [
+      {
+       "ref": "carloan[VIN0].h_qpvli",
+       "value": {
+        "input": "carloan[VIN0].financed",
+        "kind": "unknown",
+        "reason": "no input supplied for carloan[VIN0].financed"
+       }
+      },
+      {
+       "ref": "carloan[VIN0].col_ii",
+       "value": {
+        "input": "carloan[VIN0].financed",
+        "kind": "unknown",
+        "reason": "no input supplied for carloan[VIN0].financed"
+       }
+      }
+     ],
+     "instance": "carloan[VIN0]",
+     "kind": "candidate-unknown",
+     "project": {
+      "cents": 500000,
+      "kind": "money"
+     },
+     "project_operands": [
+      {
+       "ref": "carloan[VIN0].qpvli",
+       "value": {
+        "cents": 500000,
+        "kind": "money"
+       }
+      },
+      {
+       "ref": "carloan[VIN0].col_ii",
+       "value": {
+        "cents": 0,
+        "kind": "money"
+       }
+      }
+     ],
+     "project_return": "completed",
+     "source": {
+      "base": "stage12.car.phaseout",
+      "kind": "partial",
+      "withheld": "carloan[VIN0].financed"
+     }
+    }
+   ],
+   "differ": 60,
+   "handle": "22(iii)",
+   "in_scope": 253,
+   "in_scope_agree": 193,
+   "invalid": 0,
+   "kinds": {
+    "candidate-unknown": 18,
+    "project-unknown": 2,
+    "value": 40
+   },
+   "kinds_by_return": {
+    "completed": {
+     "candidate-unknown": 8,
+     "value": 14
+    },
+    "incomplete": {
+     "project-unknown": 1,
+     "value": 7
+    },
+    "refused": {
+     "candidate-unknown": 10,
+     "project-unknown": 1,
+     "value": 19
+    }
+   },
+   "open_at_triage": true,
+   "pass": "c800f048bb03",
+   "project": "carloan.col_iii",
+   "shown_when": null,
+   "sources": {
+    "fixture": 43,
+    "generated": 10,
+    "partial": 202
+   },
+   "status": "DISAGREE",
+   "triage": "differs",
+   "witnesses": [
+    {
+     "candidate": {
+      "cents": 165455,
+      "kind": "money"
+     },
+     "candidate_operands": [
+      {
+       "ref": "carloan[vin_1].h_qpvli",
+       "value": {
+        "cents": 220606,
+        "kind": "money"
+       }
+      },
+      {
+       "ref": "carloan[vin_1].col_ii",
+       "value": {
+        "cents": 55151,
+        "kind": "money"
+       }
+      }
+     ],
+     "instance": "carloan[vin_1]",
+     "kind": "value",
+     "project": {
+      "cents": 165454,
+      "kind": "money"
+     },
+     "project_operands": [
+      {
+       "ref": "carloan[vin_1].qpvli",
+       "value": {
+        "cents": 220606,
+        "kind": "money"
+       }
+      },
+      {
+       "ref": "carloan[vin_1].col_ii",
+       "value": {
+        "cents": 55152,
+        "kind": "money"
+       }
+      }
+     ],
+     "project_return": "incomplete",
+     "source": {
+      "id": "classm.clcw.2.deepseek",
+      "kind": "fixture"
+     }
+    },
+    {
+     "candidate": {
+      "cents": 380500,
+      "kind": "money"
+     },
+     "candidate_operands": [
+      {
+       "ref": "carloan[vin_1].h_qpvli",
+       "value": {
+        "cents": 507300,
+        "kind": "money"
+       }
+      },
+      {
+       "ref": "carloan[vin_1].col_ii",
+       "value": {
+        "cents": 126800,
+        "kind": "money"
+       }
+      }
+     ],
+     "instance": "carloan[vin_1]",
+     "kind": "value",
+     "project": {
+      "cents": 507300,
+      "kind": "money"
+     },
+     "project_operands": [
+      {
+       "ref": "carloan[vin_1].qpvli",
+       "value": {
+        "cents": 507300,
+        "kind": "money"
+       }
+      },
+      {
+       "ref": "carloan[vin_1].col_ii",
+       "value": {
+        "cents": 0,
+        "kind": "money"
+       }
+      }
+     ],
+     "project_return": "refused",
+     "source": {
+      "id": "classm.carloan.2",
+      "kind": "fixture"
+     }
+    },
+    {
+     "candidate": {
+      "cents": 165455,
+      "kind": "money"
+     },
+     "candidate_operands": [
+      {
+       "ref": "carloan[vin_1].h_qpvli",
+       "value": {
+        "cents": 220606,
+        "kind": "money"
+       }
+      },
+      {
+       "ref": "carloan[vin_1].col_ii",
+       "value": {
+        "cents": 55151,
+        "kind": "money"
+       }
+      }
+     ],
+     "instance": "carloan[vin_1]",
+     "kind": "value",
+     "project": {
+      "cents": 165454,
+      "kind": "money"
+     },
+     "project_operands": [
+      {
+       "ref": "carloan[vin_1].qpvli",
+       "value": {
+        "cents": 220606,
+        "kind": "money"
+       }
+      },
+      {
+       "ref": "carloan[vin_1].col_ii",
+       "value": {
+        "cents": 55152,
+        "kind": "money"
+       }
+      }
+     ],
+     "project_return": "incomplete",
+     "source": {
+      "id": "classm.carloan.3",
+      "kind": "fixture"
+     }
+    },
+    {
+     "candidate": {
+      "input": "carloan[VIN0].financed",
+      "kind": "unknown",
+      "reason": "no input supplied for carloan[VIN0].financed"
+     },
+     "candidate_operands": [
+      {
+       "ref": "carloan[VIN0].h_qpvli",
+       "value": {
+        "input": "carloan[VIN0].financed",
+        "kind": "unknown",
+        "reason": "no input supplied for carloan[VIN0].financed"
+       }
+      },
+      {
+       "ref": "carloan[VIN0].col_ii",
+       "value": {
+        "input": "carloan[VIN0].financed",
+        "kind": "unknown",
+        "reason": "no input supplied for carloan[VIN0].financed"
+       }
+      }
+     ],
+     "instance": "carloan[VIN0]",
+     "kind": "candidate-unknown",
+     "project": {
+      "cents": 500000,
+      "kind": "money"
+     },
+     "project_operands": [
+      {
+       "ref": "carloan[VIN0].qpvli",
+       "value": {
+        "cents": 500000,
+        "kind": "money"
+       }
+      },
+      {
+       "ref": "carloan[VIN0].col_ii",
+       "value": {
+        "cents": 0,
+        "kind": "money"
+       }
+      }
+     ],
+     "project_return": "completed",
+     "source": {
+      "id": "classm.s1a.2",
+      "kind": "fixture"
+     }
+    },
+    {
+     "candidate": {
+      "input": "carloan[VIN0].financed",
+      "kind": "unknown",
+      "reason": "no input supplied for carloan[VIN0].financed"
+     },
+     "candidate_operands": [
+      {
+       "ref": "carloan[VIN0].h_qpvli",
+       "value": {
+        "input": "carloan[VIN0].financed",
+        "kind": "unknown",
+        "reason": "no input supplied for carloan[VIN0].financed"
+       }
+      },
+      {
+       "ref": "carloan[VIN0].col_ii",
+       "value": {
+        "input": "carloan[VIN0].financed",
+        "kind": "unknown",
+        "reason": "no input supplied for carloan[VIN0].financed"
+       }
+      }
+     ],
+     "instance": "carloan[VIN0]",
+     "kind": "candidate-unknown",
+     "project": {
+      "cents": 300000,
+      "kind": "money"
+     },
+     "project_operands": [
+      {
+       "ref": "carloan[VIN0].qpvli",
+       "value": {
+        "cents": 300000,
+        "kind": "money"
+       }
+      },
+      {
+       "ref": "carloan[VIN0].col_ii",
+       "value": {
+        "cents": 0,
+        "kind": "money"
+       }
+      }
+     ],
+     "project_return": "completed",
+     "source": {
+      "id": "classm.s1a.3",
+      "kind": "fixture"
+     }
+    },
+    {
+     "candidate": {
+      "input": "carloan[VIN0].financed",
+      "kind": "unknown",
+      "reason": "no input supplied for carloan[VIN0].financed"
+     },
+     "candidate_operands": [
+      {
+       "ref": "carloan[VIN0].h_qpvli",
+       "value": {
+        "input": "carloan[VIN0].financed",
+        "kind": "unknown",
+        "reason": "no input supplied for carloan[VIN0].financed"
+       }
+      },
+      {
+       "ref": "carloan[VIN0].col_ii",
+       "value": {
+        "input": "carloan[VIN0].financed",
+        "kind": "unknown",
+        "reason": "no input supplied for carloan[VIN0].financed"
+       }
+      }
+     ],
+     "instance": "carloan[VIN0]",
+     "kind": "candidate-unknown",
+     "project": {
+      "cents": 300000,
+      "kind": "money"
+     },
+     "project_operands": [
+      {
+       "ref": "carloan[VIN0].qpvli",
+       "value": {
+        "cents": 300000,
+        "kind": "money"
+       }
+      },
+      {
+       "ref": "carloan[VIN0].col_ii",
+       "value": {
+        "cents": 0,
+        "kind": "money"
+       }
+      }
+     ],
+     "project_return": "completed",
+     "source": {
+      "id": "classm.s1a.5",
+      "kind": "fixture"
+     }
+    },
+    {
+     "candidate": {
+      "input": "carloan[VIN0].financed",
+      "kind": "unknown",
+      "reason": "no input supplied for carloan[VIN0].financed"
+     },
+     "candidate_operands": [
+      {
+       "ref": "carloan[VIN0].h_qpvli",
+       "value": {
+        "input": "carloan[VIN0].financed",
+        "kind": "unknown",
+        "reason": "no input supplied for carloan[VIN0].financed"
+       }
+      },
+      {
+       "ref": "carloan[VIN0].col_ii",
+       "value": {
+        "input": "carloan[VIN0].financed",
+        "kind": "unknown",
+        "reason": "no input supplied for carloan[VIN0].financed"
+       }
+      }
+     ],
+     "instance": "carloan[VIN0]",
+     "kind": "candidate-unknown",
+     "project": {
+      "cents": 700000,
+      "kind": "money"
+     },
+     "project_operands": [
+      {
+       "ref": "carloan[VIN0].qpvli",
+       "value": {
+        "cents": 700000,
+        "kind": "money"
+       }
+      },
+      {
+       "ref": "carloan[VIN0].col_ii",
+       "value": {
+        "cents": 0,
+        "kind": "money"
+       }
+      }
+     ],
+     "project_return": "completed",
+     "source": {
+      "id": "classm.s1a.8",
+      "kind": "fixture"
+     }
+    },
+    {
+     "candidate": {
+      "input": "carloan[VIN1].financed",
+      "kind": "unknown",
+      "reason": "no input supplied for carloan[VIN1].financed"
+     },
+     "candidate_operands": [
+      {
+       "ref": "carloan[VIN1].h_qpvli",
+       "value": {
+        "input": "carloan[VIN1].financed",
+        "kind": "unknown",
+        "reason": "no input supplied for carloan[VIN1].financed"
+       }
+      },
+      {
+       "ref": "carloan[VIN1].col_ii",
+       "value": {
+        "input": "carloan[VIN1].financed",
+        "kind": "unknown",
+        "reason": "no input supplied for carloan[VIN1].financed"
+       }
+      }
+     ],
+     "instance": "carloan[VIN1]",
+     "kind": "candidate-unknown",
+     "project": {
+      "cents": 600000,
+      "kind": "money"
+     },
+     "project_operands": [
+      {
+       "ref": "carloan[VIN1].qpvli",
+       "value": {
+        "cents": 600000,
+        "kind": "money"
+       }
+      },
+      {
+       "ref": "carloan[VIN1].col_ii",
+       "value": {
+        "cents": 0,
+        "kind": "money"
+       }
+      }
+     ],
+     "project_return": "completed",
+     "source": {
+      "id": "classm.s1a.8",
+      "kind": "fixture"
+     }
+    },
+    {
+     "candidate": {
+      "cents": 165455,
+      "kind": "money"
+     },
+     "candidate_operands": [
+      {
+       "ref": "carloan[vin_1].h_qpvli",
+       "value": {
+        "cents": 220606,
+        "kind": "money"
+       }
+      },
+      {
+       "ref": "carloan[vin_1].col_ii",
+       "value": {
+        "cents": 55151,
+        "kind": "money"
+       }
+      }
+     ],
+     "instance": "carloan[vin_1]",
+     "kind": "value",
+     "project": {
+      "cents": 165454,
+      "kind": "money"
+     },
+     "project_operands": [
+      {
+       "ref": "carloan[vin_1].qpvli",
+       "value": {
+        "cents": 220606,
+        "kind": "money"
+       }
+      },
+      {
+       "ref": "carloan[vin_1].col_ii",
+       "value": {
+        "cents": 55152,
+        "kind": "money"
+       }
+      }
+     ],
+     "project_return": "incomplete",
+     "source": {
+      "id": "classm.clcw.2",
+      "kind": "fixture"
+     }
+    },
+    {
+     "candidate": {
+      "cents": 165455,
+      "kind": "money"
+     },
+     "candidate_operands": [
+      {
+       "ref": "carloan[vin_1].h_qpvli",
+       "value": {
+        "cents": 220606,
+        "kind": "money"
+       }
+      },
+      {
+       "ref": "carloan[vin_1].col_ii",
+       "value": {
+        "cents": 55151,
+        "kind": "money"
+       }
+      }
+     ],
+     "instance": "carloan[vin_1]",
+     "kind": "value",
+     "project": {
+      "cents": 165454,
+      "kind": "money"
+     },
+     "project_operands": [
+      {
+       "ref": "carloan[vin_1].qpvli",
+       "value": {
+        "cents": 220606,
+        "kind": "money"
+       }
+      },
+      {
+       "ref": "carloan[vin_1].col_ii",
+       "value": {
+        "cents": 55152,
+        "kind": "money"
+       }
+      }
+     ],
+     "project_return": "incomplete",
+     "source": {
+      "id": "mutation.t2.no_senior_part5",
+      "kind": "fixture"
+     }
+    },
+    {
+     "candidate": {
+      "cents": 380500,
+      "kind": "money"
+     },
+     "candidate_operands": [
+      {
+       "ref": "carloan[vin_1].h_qpvli",
+       "value": {
+        "cents": 507300,
+        "kind": "money"
+       }
+      },
+      {
+       "ref": "carloan[vin_1].col_ii",
+       "value": {
+        "cents": 126800,
+        "kind": "money"
+       }
+      }
+     ],
+     "instance": "carloan[vin_1]",
+     "kind": "value",
+     "project": {
+      "cents": 507300,
+      "kind": "money"
+     },
+     "project_operands": [
+      {
+       "ref": "carloan[vin_1].qpvli",
+       "value": {
+        "cents": 507300,
+        "kind": "money"
+       }
+      },
+      {
+       "ref": "carloan[vin_1].col_ii",
+       "value": {
+        "cents": 0,
+        "kind": "money"
+       }
+      }
+     ],
+     "project_return": "refused",
+     "source": {
+      "id": "mutation.t2.hoh_s1a_car",
+      "kind": "fixture"
+     }
+    },
+    {
+     "candidate": {
+      "input": "carloan[vin_1].col_ii_input",
+      "kind": "unknown",
+      "reason": "no input supplied for carloan[vin_1].col_ii_input"
+     },
+     "candidate_operands": [
+      {
+       "ref": "carloan[vin_1].h_qpvli",
+       "value": {
+        "cents": 623000,
+        "kind": "money"
+       }
+      },
+      {
+       "ref": "carloan[vin_1].col_ii",
+       "value": {
+        "input": "carloan[vin_1].col_ii_input",
+        "kind": "unknown",
+        "reason": "no input supplied for carloan[vin_1].col_ii_input"
+       }
+      }
+     ],
+     "instance": "carloan[vin_1]",
+     "kind": "candidate-unknown",
+     "project": {
+      "cents": 623000,
+      "kind": "money"
+     },
+     "project_operands": [
+      {
+       "ref": "carloan[vin_1].qpvli",
+       "value": {
+        "cents": 623000,
+        "kind": "money"
+       }
+      },
+      {
+       "ref": "carloan[vin_1].col_ii",
+       "value": {
+        "cents": 0,
+        "kind": "money"
+       }
+      }
+     ],
+     "project_return": "refused",
+     "source": {
+      "id": "mutation.t2.eic.mfs_step1_agi_stop",
+      "kind": "fixture"
+     }
+    },
+    {
+     "candidate": {
+      "cents": 0,
+      "kind": "money"
+     },
+     "candidate_operands": [
+      {
+       "ref": "carloan[VIN0].h_qpvli",
+       "value": {
+        "cents": 0,
+        "kind": "money"
+       }
+      },
+      {
+       "ref": "carloan[VIN0].col_ii",
+       "value": {
+        "cents": 0,
+        "kind": "money"
+       }
+      }
+     ],
+     "instance": "carloan[VIN0]",
+     "kind": "project-unknown",
+     "project": {
+      "input": "carloan[VIN0].interest",
+      "kind": "unknown",
+      "reason": "no input supplied for carloan[VIN0].interest"
+     },
+     "project_operands": [
+      {
+       "ref": "carloan[VIN0].qpvli",
+       "value": {
+        "input": "carloan[VIN0].interest",
+        "kind": "unknown",
+        "reason": "no input supplied for carloan[VIN0].interest"
+       }
+      },
+      {
+       "ref": "carloan[VIN0].col_ii",
+       "value": {
+        "cents": 0,
+        "kind": "money"
+       }
+      }
+     ],
+     "project_return": "incomplete",
+     "source": {
+      "base": "stage12.car.phaseout",
+      "kind": "partial",
+      "withheld": "carloan[VIN0].interest"
+     }
+    },
+    {
+     "candidate": {
+      "cents": 0,
+      "kind": "money"
+     },
+     "candidate_operands": [
+      {
+       "ref": "carloan[vin_1].h_qpvli",
+       "value": {
+        "cents": 0,
+        "kind": "money"
+       }
+      },
+      {
+       "ref": "carloan[vin_1].col_ii",
+       "value": {
+        "cents": 0,
+        "kind": "money"
+       }
+      }
+     ],
+     "instance": "carloan[vin_1]",
+     "kind": "project-unknown",
+     "project": {
+      "input": "carloan[vin_1].interest",
+      "kind": "unknown",
+      "reason": "no input supplied for carloan[vin_1].interest"
+     },
+     "project_operands": [
+      {
+       "ref": "carloan[vin_1].qpvli",
+       "value": {
+        "input": "carloan[vin_1].interest",
+        "kind": "unknown",
+        "reason": "no input supplied for carloan[vin_1].interest"
+       }
+      },
+      {
+       "ref": "carloan[vin_1].col_ii",
+       "value": {
+        "cents": 0,
+        "kind": "money"
+       }
+      }
+     ],
+     "project_return": "refused",
+     "source": {
+      "base": "generated 20261026/324",
+      "kind": "partial",
+      "withheld": "carloan[vin_1].interest"
+     }
+    }
+   ]
+  }
+ ],
+ "log_sha256_at_triage": "93ab376f3df969654628de09ddbe9dd88640a591bfa45e895011f4fb96c0b574",
+ "passes": {
+  "c800f048bb03": {
+   "bank": {
+    "evaluation_failures": 0,
+    "fixtures": 2809,
+    "generated": 500,
+    "partial_bases": 40,
+    "partial_records": 136,
+    "return_states": {
+     "completed": 1625,
+     "incomplete": 428,
+     "refused": 1392
+    },
+    "seed": 20261026
+   },
+   "errors": [],
+   "failures": [],
+   "invalid_lines": [],
+   "receipt": ".transcription/carloan.lines-ff3a1ab6edb2",
+   "response_sha256": "e5c3f81226d2ae4901fbdd26dd8c478f8bb4c59fdcba3260d91d3bb70b1b46a1",
+   "review_scope": [
+    "22(ii)",
+    "22(iii)"
+   ],
+   "state": "evaluated"
+  }
+ },
+ "policy": "executable-triage-v2",
+ "response_sha256": null,
+ "scope": "host-only executable triage; evidence for adjudication, no qualification or scoreboard credit",
+ "state": "no whole-form sections",
+ "subject_sha256": "593cb8b07d096b9149b17981cce6c3093f5332d5e9e87f6bb3425d458d104183"
+}

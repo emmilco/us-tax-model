@@ -43,7 +43,8 @@ to date on 2026-11-15, after the 2026 preparation lanes (`docs/provisional/lanes
    `recovery_year`, carries the review files adoption keeps (citation rulings, the source-coverage rulings and
    baselines, `input_quotes`, `twins.json`, the input and adapter contract banks), and lists the year literals of
    the copy and the year-shared references to removed ids (`reports/2026/year_literals_from_2025.json`,
-   `shared_refs_from_2025.{json,md}`) for the adoption to judge (tools/README.md, "Year changes as operations").
+   `shared_refs_from_2025.{json,md}`) for the adoption to judge (tools/README.md, "Year changes as operations"); it
+   refuses, before writing anything, while a year-shared reference to a removed id is unguarded.
    Then apply the proposed parameters (`params-2026.proposed.yaml` → `params/2026.yaml`, in the `params/2025.yaml`
    format: drop `source`, `note`, `new_in_2026`, `unsourced` and `retired`, and remove the retired parameters) and
    the staged tables. Work the citation check (`tools/citations.py --strict --year 2026`) and

@@ -1,0 +1,371 @@
+```yaml
+lines:
+  - id: f7203.h_zero
+    printed: "(helper)"
+    label: "Zero amount, for lines this slice enters as -0-"
+    type: NonNegDollars
+    expr: {op: param, ref: ss.zero}
+  - id: f7203.l3a
+    printed: "3a"
+    label: "Ordinary business income (enter losses in Part III)"
+    type: NonNegDollars
+    expr: {op: subtract_floor0, from: k1s.box1_if_any, take: {const: 0}}
+  - id: f7203.l3b
+    printed: "3b"
+    label: "Net rental real estate income (enter losses in Part III)"
+    type: NonNegDollars
+    expr: {op: subtract_floor0, from: k1s.box2_if_any, take: {const: 0}}
+  - id: f7203.l3c
+    printed: "3c"
+    label: "Other net rental income (enter losses in Part III)"
+    type: NonNegDollars
+    expr: {op: subtract_floor0, from: k1s.box3_if_any, take: {const: 0}}
+  - id: f7203.l3d
+    printed: "3d"
+    label: "Interest income"
+    type: NonNegDollars
+    expr: {op: copy, from: k1s.box4_if_any}
+  - id: f7203.l3e
+    printed: "3e"
+    label: "Ordinary dividends"
+    type: NonNegDollars
+    expr: {op: copy, from: k1s.box5a_if_any}
+  - id: f7203.l3f
+    printed: "3f"
+    label: "Royalties"
+    type: NonNegDollars
+    expr: {op: copy, from: f7203.h_zero}
+    refuses: [k1s.box6]
+  - id: f7203.h_gain7
+    printed: "(helper)"
+    label: "Net short-term capital gain from Schedule K-1 box 7 (positive amount only)"
+    type: NonNegDollars
+    expr: {op: subtract_floor0, from: k1s.box7_if_any, take: {const: 0}}
+  - id: f7203.h_gain8
+    printed: "(helper)"
+    label: "Net long-term capital gain from Schedule K-1 box 8a (positive amount only)"
+    type: NonNegDollars
+    expr: {op: subtract_floor0, from: k1s.box8a_if_any, take: {const: 0}}
+  - id: f7203.l3g
+    printed: "3g"
+    label: "Net capital gains (enter losses in Part III)"
+    type: NonNegDollars
+    expr: {op: sum, of: [f7203.h_gain7, f7203.h_gain8]}
+    note: "The text does not say which K-1 boxes make up net capital gains. I took the positive amounts of boxes 7 and 8a, each as a separate item, so a loss in one goes to line 38. I treated boxes 8b and 8c as parts of 8a and did not add them."
+  - id: f7203.l3h
+    printed: "3h"
+    label: "Net section 1231 gain (enter losses in Part III)"
+    type: NonNegDollars
+    expr: {op: copy, from: f7203.h_zero}
+    refuses: [k1s.box9]
+  - id: f7203.l3i
+    printed: "3i"
+    label: "Other income (enter losses in Part III)"
+    type: NonNegDollars
+    expr: {op: copy, from: f7203.h_zero}
+    refuses: [k1s.box10]
+  - id: f7203.l3j
+    printed: "3j"
+    label: "Excess depletion adjustment"
+    type: NonNegDollars
+    expr: {op: copy, from: f7203.h_zero}
+    refuses: [k1s.box15]
+    note: "The instructions take this from Schedule K-1 box 15, code C. Box 15 is screened out, so the line is -0- within scope."
+  - id: f7203.l3k
+    printed: "3k"
+    label: "Tax-exempt income"
+    type: NonNegDollars
+    expr: {op: sum, of: [k1s.box16a_if_any, k1s.box16b_if_any]}
+  - id: f7203.l3l
+    printed: "3l"
+    label: "Recapture of business credits"
+    type: NonNegDollars
+    expr: {op: copy, from: f7203.h_zero}
+    note: "The supplied text does not name a K-1 source for this line, and the closed interface has no input for it. Entered as -0-; this is a limitation of the slice."
+  - id: f7203.l3m
+    printed: "3m"
+    label: "Other items that increase stock basis"
+    type: NonNegDollars
+    expr: {op: copy, from: f7203.h_zero}
+    note: "The supplied text does not name a source, and the closed interface has no input for it. Entered as -0-; this is a limitation of the slice."
+  - id: f7203.line4
+    printed: "4"
+    label: "Add lines 3a through 3m"
+    type: NonNegDollars
+    expr: {op: sum, of: [f7203.l3a, f7203.l3b, f7203.l3c, f7203.l3d, f7203.l3e, f7203.l3f, f7203.l3g, f7203.l3h, f7203.l3i, f7203.l3j, f7203.l3k, f7203.l3l, f7203.l3m]}
+  - id: f7203.line5
+    printed: "5"
+    label: "Stock basis before distributions. Add lines 1, 2, and 4"
+    type: NonNegDollars
+    expr: {op: sum, of: [f7203.line1, f7203.line2, f7203.line4]}
+  - id: f7203.line6
+    printed: "6"
+    label: "Distributions (excluding dividend distributions)"
+    type: NonNegDollars
+    expr: {op: copy, from: k1s.box16d_if_any}
+  - id: f7203.h_dist_excess
+    printed: "(helper)"
+    label: "Line 6 is larger than line 5 (the excess is a capital gain for Form 8949 and Schedule D)"
+    type: Bool
+    expr: {op: test, gt: [f7203.line6, f7203.line5]}
+  - id: f7203.line7
+    printed: "7"
+    label: "Stock basis after distributions. Subtract line 6 from line 5. If the result is zero or less, enter -0-, skip lines 8 through 14, and enter -0- on line 15"
+    type: NonNegDollars
+    expr: {op: subtract_floor0, from: f7203.line5, take: f7203.line6}
+    refuses: [f7203.h_dist_excess]
+    note: "When line 6 is larger than line 5, the IRS says to report the excess as a capital gain on Form 8949 and Schedule D. No supplied interface carries that gain, so the tool refuses this case instead of dropping the gain."
+  - id: f7203.h_line7_pos
+    printed: "(helper)"
+    label: "Line 7 is more than zero (lines 8 through 14 are not skipped)"
+    type: Bool
+    expr: {op: test, gt: [f7203.line7, {const: 0}]}
+  - id: f7203.h_show8
+    printed: "(helper)"
+    label: "Lines 8a to 8c are filled in: line 7 is more than zero and no Regulations section 1.1367-1(g) election"
+    type: Bool
+    expr:
+      op: test
+      all:
+        - {op: test, gt: [f7203.line7, {const: 0}]}
+        - {op: test, eq: [f7203.election, {const: false}]}
+  - id: f7203.h_16c
+    printed: "(helper)"
+    label: "Nondeductible expenses, Schedule K-1 box 16, code C"
+    type: NonNegDollars
+    expr: {op: copy, from: k1s.box16c_if_any}
+  - id: f7203.l8a
+    printed: "8a"
+    label: "Nondeductible expenses"
+    type: NonNegDollars
+    expr:
+      op: choose
+      alternatives:
+        - guard: {op: test, eq: [f7203.election, {const: true}]}
+          then: f7203.h_zero
+        - guard: {op: test, eq: [f7203.election, {const: false}]}
+          then: f7203.h_16c
+    shown_when: f7203.h_show8
+  - id: f7203.l8b
+    printed: "8b"
+    label: "Depletion for oil and gas"
+    type: NonNegDollars
+    expr: {op: copy, from: f7203.h_zero}
+    refuses: [k1s.box15]
+    shown_when: f7203.h_show8
+    note: "The closed interface has no input for oil and gas depletion. I read the instructions' tie between depletion and box 15 as the screen for this line, and enter -0- within scope."
+  - id: f7203.l8c
+    printed: "8c"
+    label: "Business credits (sections 50(c)(1) and (5))"
+    type: NonNegDollars
+    expr: {op: copy, from: f7203.h_zero}
+    refuses: [k1s.box13_other]
+    shown_when: f7203.h_show8
+    note: "Business credits come from Schedule K-1 box 13 (codes other than O), which is screened out. Entered as -0- within scope."
+  - id: f7203.line9
+    printed: "9"
+    label: "Add lines 8a through 8c"
+    type: NonNegDollars
+    expr: {op: sum, of: [f7203.l8a, f7203.l8b, f7203.l8c]}
+    shown_when: f7203.h_line7_pos
+  - id: f7203.line10
+    printed: "10"
+    label: "Stock basis before loss and deduction items. Subtract line 9 from line 7. If the result is zero or less, enter -0-, skip lines 11 through 14, and enter -0- on line 15"
+    type: NonNegDollars
+    expr: {op: subtract_floor0, from: f7203.line7, take: f7203.line9}
+  - id: f7203.h_line10_pos
+    printed: "(helper)"
+    label: "Line 10 is more than zero (lines 11 through 14 and column (c) are not skipped)"
+    type: Bool
+    expr: {op: test, gt: [f7203.line10, {const: 0}]}
+  - id: f7203.a35
+    printed: "35 (a)"
+    label: "Ordinary business loss, current year losses and deductions"
+    type: NonNegDollars
+    expr: {op: subtract_floor0, from: f7203.h_zero, take: k1s.box1_if_any}
+  - id: f7203.a36
+    printed: "36 (a)"
+    label: "Net rental real estate loss, current year losses and deductions"
+    type: NonNegDollars
+    expr: {op: subtract_floor0, from: f7203.h_zero, take: k1s.box2_if_any}
+  - id: f7203.a37
+    printed: "37 (a)"
+    label: "Other net rental loss, current year losses and deductions"
+    type: NonNegDollars
+    expr: {op: subtract_floor0, from: f7203.h_zero, take: k1s.box3_if_any}
+  - id: f7203.h_loss7
+    printed: "(helper)"
+    label: "Net short-term capital loss from Schedule K-1 box 7, as a positive amount"
+    type: NonNegDollars
+    expr: {op: subtract_floor0, from: f7203.h_zero, take: k1s.box7_if_any}
+  - id: f7203.h_loss8
+    printed: "(helper)"
+    label: "Net long-term capital loss from Schedule K-1 box 8a, as a positive amount"
+    type: NonNegDollars
+    expr: {op: subtract_floor0, from: f7203.h_zero, take: k1s.box8a_if_any}
+  - id: f7203.a38
+    printed: "38 (a)"
+    label: "Net capital loss, current year losses and deductions"
+    type: NonNegDollars
+    expr: {op: sum, of: [f7203.h_loss7, f7203.h_loss8]}
+  - id: f7203.a47
+    printed: "47 (a)"
+    label: "Total loss. Add lines 35 through 46 for each column"
+    type: NonNegDollars
+    expr: {op: sum, of: [f7203.a35, f7203.a36, f7203.a37, f7203.a38]}
+    refuses: [k1s.box9, k1s.box10, k1s.box11_12, k1s.box16ef_if_16, k1s.basis_carry]
+    note: "Lines 39 to 46 (section 1231, other, section 179, charitable, investment interest, 59(e)(2), other deductions and foreign taxes) and column (b) carryovers are outside this slice. Their sources are screened and refused here. Box 16 E/F is refused because code F is foreign taxes (line 46)."
+  - id: f7203.h_cent
+    printed: "(helper)"
+    label: "One cent, the smallest divisor used for the pro rata allocation"
+    type: NonNegDollars
+    expr: {op: param, ref: sc.one_cent}
+  - id: f7203.h_whole
+    printed: "(helper)"
+    label: "Column (a) plus column (b), line 47, used as the divisor of the pro rata allocation (at least one cent)"
+    type: NonNegDollars
+    expr: {op: larger_of, of: [f7203.a47, f7203.h_cent]}
+    note: "Column (b) is zero within scope. The one-cent floor only avoids dividing by zero: when line 47(a) is zero every item is zero, so the result does not change."
+  - id: f7203.c35
+    printed: "35 (c)"
+    label: "Ordinary business loss, allowable loss from stock basis"
+    type: NonNegDollars
+    expr: {op: prorate, amount: f7203.a35, part: f7203.line10, whole: f7203.h_whole, places: 9}
+    shown_when: f7203.h_line10_pos
+    note: "If line 10 is at least line 47 (a)+(b), the ratio is capped at 1 and the full amount is allowed. Otherwise the amount is pro rata. The IRS gives no rounding for the pro rata ratio; I chose 9 decimal places."
+  - id: f7203.c36
+    printed: "36 (c)"
+    label: "Net rental real estate loss, allowable loss from stock basis"
+    type: NonNegDollars
+    expr: {op: prorate, amount: f7203.a36, part: f7203.line10, whole: f7203.h_whole, places: 9}
+    shown_when: f7203.h_line10_pos
+  - id: f7203.c37
+    printed: "37 (c)"
+    label: "Other net rental loss, allowable loss from stock basis"
+    type: NonNegDollars
+    expr: {op: prorate, amount: f7203.a37, part: f7203.line10, whole: f7203.h_whole, places: 9}
+    shown_when: f7203.h_line10_pos
+  - id: f7203.c38
+    printed: "38 (c)"
+    label: "Net capital loss, allowable loss from stock basis"
+    type: NonNegDollars
+    expr: {op: prorate, amount: f7203.a38, part: f7203.line10, whole: f7203.h_whole, places: 9}
+    shown_when: f7203.h_line10_pos
+  - id: f7203.h_c_sum
+    printed: "(helper)"
+    label: "Sum of column (c), lines 35 through 38"
+    type: NonNegDollars
+    expr: {op: sum, of: [f7203.c35, f7203.c36, f7203.c37, f7203.c38]}
+  - id: f7203.c47
+    printed: "47 (c)"
+    label: "Total loss, column (c). Enter the total loss in column (c) on line 11"
+    type: NonNegDollars
+    expr: {op: smaller_of, of: [f7203.h_c_sum, f7203.line10]}
+    shown_when: f7203.h_line10_pos
+    note: "The instructions say the column (c) total can't exceed line 10. Rounding each pro rata item could push the sum a few cents over line 10, so the total is limited to line 10."
+  - id: f7203.line11
+    printed: "11"
+    label: "Allowable loss and deduction items. Enter the amount from line 47, column (c)"
+    type: NonNegDollars
+    expr: {op: copy, from: f7203.c47}
+    shown_when: f7203.h_line10_pos
+  - id: f7203.line12
+    printed: "12"
+    label: "Debt basis restoration (see net increase in instructions for line 23)"
+    type: NonNegDollars
+    expr: {op: copy, from: f7203.h_zero}
+    refuses: [f7203.loans]
+    shown_when: f7203.h_line10_pos
+    note: "Debt basis restoration comes from Part II (line 23), which this slice does not compute. Shareholder loans are refused, and without loans there is no debt basis to restore."
+  - id: f7203.line13
+    printed: "13"
+    label: "Other items that decrease stock basis"
+    type: NonNegDollars
+    expr:
+      op: choose
+      alternatives:
+        - guard: {op: test, eq: [f7203.election, {const: true}]}
+          then: f7203.h_16c
+        - guard: {op: test, eq: [f7203.election, {const: false}]}
+          then: f7203.h_zero
+    refuses: [k1s.disposed, k1s.basis_carry]
+    shown_when: f7203.h_line7_pos
+    note: "With the section 1.1367-1(g) election, the line 8 amounts go here. Within scope that is box 16 code C, since 8b and 8c are -0-. Prior-year nondeductible carryovers under the election are read as covered by the basis-carryover screen. Reductions for sales or redemptions are refused through k1s.disposed. Lines 8 to 14 are skipped only when line 7 is zero, so this line is shown when line 7 is more than zero."
+  - id: f7203.line14
+    printed: "14"
+    label: "Add lines 11, 12, and 13"
+    type: NonNegDollars
+    expr: {op: sum, of: [f7203.line11, f7203.line12, f7203.line13]}
+    shown_when: f7203.h_line10_pos
+  - id: f7203.line15
+    printed: "15"
+    label: "Stock basis at the end of the corporation's tax year. Subtract line 14 from line 10. If the result is zero or less, enter -0-"
+    type: NonNegDollars
+    expr: {op: subtract_floor0, from: f7203.line10, take: f7203.line14}
+  - id: f7203.e35
+    printed: "35 (e)"
+    label: "Ordinary business loss, carryover amounts"
+    type: NonNegDollars
+    expr: {op: subtract_floor0, from: f7203.a35, take: f7203.c35}
+    refuses: [f7203.loans]
+    shown_when: f7203.h_show_e35
+    note: "Column (e) is (a)+(b) minus (c)+(d). Within scope, column (b) is zero (basis carryovers refused) and column (d) is zero (no shareholder loans, so no debt basis; loans refused)."
+  - id: f7203.h_show_e35
+    printed: "(helper)"
+    label: "Line 35 column (a) plus (b) exceeds column (c) plus (d)"
+    type: Bool
+    expr: {op: test, gt: [f7203.a35, f7203.c35]}
+  - id: f7203.e36
+    printed: "36 (e)"
+    label: "Net rental real estate loss, carryover amounts"
+    type: NonNegDollars
+    expr: {op: subtract_floor0, from: f7203.a36, take: f7203.c36}
+    refuses: [f7203.loans]
+    shown_when: f7203.h_show_e36
+  - id: f7203.h_show_e36
+    printed: "(helper)"
+    label: "Line 36 column (a) plus (b) exceeds column (c) plus (d)"
+    type: Bool
+    expr: {op: test, gt: [f7203.a36, f7203.c36]}
+  - id: f7203.e37
+    printed: "37 (e)"
+    label: "Other net rental loss, carryover amounts"
+    type: NonNegDollars
+    expr: {op: subtract_floor0, from: f7203.a37, take: f7203.c37}
+    refuses: [f7203.loans]
+    shown_when: f7203.h_show_e37
+  - id: f7203.h_show_e37
+    printed: "(helper)"
+    label: "Line 37 column (a) plus (b) exceeds column (c) plus (d)"
+    type: Bool
+    expr: {op: test, gt: [f7203.a37, f7203.c37]}
+  - id: f7203.e38
+    printed: "38 (e)"
+    label: "Net capital loss, carryover amounts"
+    type: NonNegDollars
+    expr: {op: subtract_floor0, from: f7203.a38, take: f7203.c38}
+    refuses: [f7203.loans]
+    shown_when: f7203.h_show_e38
+  - id: f7203.h_show_e38
+    printed: "(helper)"
+    label: "Line 38 column (a) plus (b) exceeds column (c) plus (d)"
+    type: Bool
+    expr: {op: test, gt: [f7203.a38, f7203.c38]}
+  - id: f7203.e47
+    printed: "47 (e)"
+    label: "Total loss, column (e). Add lines 35 through 46"
+    type: NonNegDollars
+    expr: {op: sum, of: [f7203.e35, f7203.e36, f7203.e37, f7203.e38]}
+    shown_when: f7203.h_show_e47
+  - id: f7203.h_show_e47
+    printed: "(helper)"
+    label: "Column (e) has an entry on some line"
+    type: Bool
+    expr: {op: test, gt: [f7203.e47, {const: 0}]}
+  - id: f7203.one
+    printed: "(helper)"
+    label: "One Form 7203 (one per S corporation)"
+    type: Count
+    expr: {op: param, ref: person.one}
+    note: "The IRS pages do not define this interface. I read it as the count this form contributes: one Form 7203 for each S corporation, per the form's title."
+```

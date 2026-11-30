@@ -1,0 +1,16 @@
+lines:
+  - key: "schedule1"
+    status: UNCLEAR
+    reason: "The IRS text only references Form 1040 lines 8 and 10 as coming from Schedule 1; it does not include Schedule 1 line 10/26 or the listed income and adjustment items, so the restatement cannot be verified."
+  - key: "credits"
+    status: UNCLEAR
+    reason: "The IRS text does not include Schedule 3 Part I or the instructions for the listed credits (Form 2441, Form 8880, Form 5695, Form 8962, Form 8863, etc.), so the scope question cannot be compared."
+  - key: "other_income"
+    status: UNCLEAR
+    reason: "The IRS text gives only Form 1040 lines 1b–1h and a P575 excerpt on qualified disaster distributions; it does not cover most listed items such as passive activity, adoption benefits, dependent care benefits, or the full Form 8915-F treatment."
+  - key: "other_line16"
+    status: UNCLEAR
+    reason: "The Form 8615 conditions on page 36 largely match, but the IRS text does not cover the other listed line 16 items (Form 8814, Form 4972, section 962, Form 8621, Form 8978, or education credit recapture), so the full restatement cannot be verified."
+  - key: "ready"
+    status: UNCLEAR
+    reason: "No IRS line corresponds to the program's 'all declared scope screens passed' helper; the MFS refusal is a support gate, and the IRS text does not define the helper or the 'Social Security base' reference."

@@ -1,0 +1,7 @@
+verdict: "UNCLEAR"
+findings:
+  - kind: "UNCLEAR"
+    situation: "A couple filing jointly for 2025 filed two separate 2024 returns (married filing separately, or not yet married), and only one of those returns shows alternative minimum tax on Schedule 2, line 2."
+    source_text: "i8801 p. 1, Who Should File: \"Complete Form 8801 if you are an individual, estate, or trust that for 2024 had: • An AMT liability and adjustments or preferences other than exclusion items\"; i8801 p. 2, Foreign Earned Income Tax Worksheet line 2a: \"your (and your spouse's if filing jointly) 2024 Form 2555\"; f8801 p. 2, line 16: \"Enter the amount from your 2024 Form 6251, line 11\""
+    why: "The question says \"Does that return show alternative minimum tax\", in the singular, so a filer with two 2024 returns can reasonably answer for their own return only and say No when the spouse's return shows the tax. The line needs Yes if either spouse had a 2024 liability, because the joint Form 8801 takes in both spouses' 2024 amounts."
+    bound: ""

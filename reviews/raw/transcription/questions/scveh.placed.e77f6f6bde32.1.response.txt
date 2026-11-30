@@ -1,0 +1,9 @@
+```yaml
+verdict: "TYPE"
+findings:
+  - kind: "TYPE"
+    situation: "A filer whose vehicle went into service in, say, 2015 can pick y2015 from the accepted list, but the lookup table has no 2015 row, so l2–l6, lim_prior, lim_first_bonus, lim_first_none and year have no entry to return."
+    source_text: "p946 p. 59: 'Maximum Depreciation Deduction for Passenger Automobiles (Including Trucks and Vans) Acquired After September 27, 2017, and Placed in Service Before 2026' (rows 2018–2025); question: '(2019 to 2025; a vehicle placed in service earlier is outside this tool)'"
+    why: "The question limits the answer to 2019–2025, and the table the lines read covers only those years. The enum still accepts y2005 through y2018, and no line handles those choices."
+    bound: "y2019, y2020, y2021, y2022, y2023, y2024, y2025"
+```

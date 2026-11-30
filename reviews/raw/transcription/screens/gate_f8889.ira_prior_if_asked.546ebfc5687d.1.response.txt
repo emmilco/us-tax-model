@@ -1,0 +1,12 @@
+```yaml
+verdict: "COVERS"
+findings:
+  - kind: "WIDE"
+    situation: "A filer's 2024 qualified HSA funding distribution had a testing month in 2024 in which they were not eligible (for example, December 2024), but they were eligible in every 2025 month of the testing period; the gate holds and the question's window includes 2024 months, so the filer answers yes."
+    irs_text: "i8889 p. 8: \"you will have to include the qualified HSA funding distribution in income in the year in which you fail to be an eligible individual\"; p. 9: \"Include the amount in income in the year in which you fail to be an eligible individual.\""
+    why: "A failure in 2024 belongs on the 2024 return, so the 2025 line has no amount. The gate holding here only costs extra questions and does not drop an amount. The question's window (\"From the month of that transfer\") could also be limited to 2025 months."
+  - kind: "WIDE"
+    situation: "A filer contributed a qualified HSA funding distribution in 2024 and stayed eligible through the whole testing period, but was not eligible in some 2025 month after the testing period ended."
+    irs_text: "i8889 p. 8: \"lasts through the last day of the 12th month following that month\""
+    why: "The gate holds, but the filer truthfully answers no to the gated question, so the line correctly stays zero. This only costs one extra question."
+```

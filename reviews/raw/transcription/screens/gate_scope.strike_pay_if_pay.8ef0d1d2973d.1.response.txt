@@ -1,0 +1,10 @@
+verdict: "NARROW"
+findings:
+  - kind: "NARROW"
+    situation: "A filer or spouse received strike or lockout benefits reported on a Form W-2 and no other non-W-2 wages, tips, or strike benefits, so the helper is truthfully answered no."
+    irs_text: "i1040gi p. 24, Line 1h: 'The following types of income must be included in the total on line 1h. • Strike or lockout benefits (other than bona fide gifts).'"
+    why: "The IRS text requires strike or lockout benefits to be included on line 1h without a not-on-W-2 limitation; the gate drops them when they were reported on a W-2."
+  - kind: "WIDE"
+    situation: "A filer had non-W-2 wages or tips but no strike or lockout benefits, so the gate asks the strike-benefit question although the gated line is zero."
+    irs_text: "i1040gi p. 24, Line 1h: 'Strike or lockout benefits (other than bona fide gifts).'"
+    why: "The helper is triggered by any non-W-2 wages or tips, not only strike benefits, but the gated line has no amount when no strike benefits were received."

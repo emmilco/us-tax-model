@@ -1,0 +1,9 @@
+```yaml
+verdict: "NARROW"
+findings:
+  - kind: "NARROW"
+    situation: "A filer paid medical bills for a parent they supported but could not claim as a dependent only because the filer (or the filer's spouse, on a joint return) can be claimed as a dependent on someone else's 2025 return; the question's list of people does not include that parent, so the filer leaves those bills out."
+    source_text: "i1040sca p. 2, Whose medical and dental expenses can you include: \"Any person you could have claimed as a dependent except that you or your spouse if filing jointly can be claimed as a dependent on someone else's 2025 return.\""
+    why: "The question's list stops at the gross-income and joint-return exceptions and leaves out this fifth category, so expenses that line 1 needs are not included."
+    bound: ""
+```

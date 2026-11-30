@@ -1,0 +1,88 @@
+lines:
+  - id: s3.adoption_us_if_earlier
+    printed: "(helper)"
+    label: "Qualified adoption expenses paid in 2024 for an adoption that wasn't final at the end of 2024, where the child is an eligible U.S. child (credit taken in 2025, the year after the year of the payment; Form 8839)"
+    type: Bool
+    expr:
+      op: test
+      all:
+        - {op: test, eq: [s3.adoption_earlier, {const: true}]}
+        - {op: test, eq: [s3.adoption_us, {const: true}]}
+    note: "The pages do not define this interface. Chosen reading from the Instructions for Form 8839: expenses paid in a year before the adoption becomes final are taken the year after payment for a U.S. child, but a foreign child gets no credit unless the adoption becomes final. So 2024 expenses matter for 2025 only when the child was a U.S. citizen or resident when the adoption effort began. A 2025 final adoption or 2025 expenses are covered by the screening input s3.adoption."
+  - id: s3.ev_dealer_if_ev
+    printed: "(helper)"
+    label: "You purchased a new or used clean vehicle from a registered dealer and reduced the amount you paid at the time of sale by transferring the credit to the dealer (you must file Form 8936 and Schedule A (Form 8936))"
+    type: Bool
+    expr:
+      op: test
+      all:
+        - {op: test, eq: [s3.ev, {const: true}]}
+        - {op: test, eq: [s3.ev_dealer, {const: true}]}
+    note: "The pages do not define this interface. Chosen reading: the dealer-transfer question counts only when a clean vehicle or refueling property was placed in service in 2025 (s3.ev)."
+  - id: s3.ev_credit_if_bought
+    printed: "(helper)"
+    label: "Clean vehicle credit or credit for previously owned clean vehicles claimed for a vehicle placed in service in 2025 that you purchased and acquired before October 1, 2025 (Form 8936)"
+    type: Bool
+    expr:
+      op: test
+      all:
+        - {op: test, eq: [s3.ev, {const: true}]}
+        - {op: test, eq: [s3.ev_bought, {const: true}]}
+        - {op: test, eq: [s3.ev_credit, {const: true}]}
+    note: "The pages do not define this interface. Chosen reading from the Instructions for Form 8936: only the owner can claim (a lessee cannot), and no credit is allowed for a vehicle acquired after September 30, 2025. So a wish to claim counts only when the vehicle was placed in service in 2025, purchased, and acquired before October 1, 2025."
+  - id: s3.ev_equipment_if_ev
+    printed: "(helper)"
+    label: "Alternative fuel vehicle refueling property credit claimed for property placed in service at your main home in 2025 (Form 8911)"
+    type: Bool
+    expr:
+      op: test
+      all:
+        - {op: test, eq: [s3.ev, {const: true}]}
+        - {op: test, eq: [s3.ev_equipment, {const: true}]}
+    note: "The pages do not define this interface. Chosen reading: the wish to claim the Form 8911 credit counts only when the vehicle or refueling-property question (s3.ev) is answered yes."
+  - id: s3.kerosene_credit_if_kerosene
+    printed: "(helper)"
+    label: "Credit claimed for the tax on undyed kerosene you purchased (other than from a blocked pump) and used in your home for heating, lighting, or cooking (Form 4136)"
+    type: Bool
+    expr:
+      op: test
+      all:
+        - {op: test, eq: [s3.kerosene, {const: true}]}
+        - {op: test, eq: [s3.kerosene_credit, {const: true}]}
+    note: "The pages do not define this interface. Chosen reading: the wish to claim the Form 4136 kerosene credit counts only when kerosene was used in the home in 2025."
+  - id: s3.other_credit
+    printed: "(helper)"
+    label: "An other nonrefundable credit of Schedule 3, lines 6a through 6z, is claimed or must be reconciled: adoption credit (6c), credit for the elderly or the disabled (6d), clean vehicle credits (6f, 6m) or alternative fuel vehicle refueling property credit (6j)"
+    type: Bool
+    expr:
+      op: test
+      any:
+        - {op: test, eq: [s3.adoption_us_if_earlier, {const: true}]}
+        - {op: test, eq: [s3.elderly_credit, {const: true}]}
+        - {op: test, eq: [s3.ev_dealer_if_ev, {const: true}]}
+        - {op: test, eq: [s3.ev_credit_if_bought, {const: true}]}
+        - {op: test, eq: [s3.ev_equipment_if_ev, {const: true}]}
+    note: "The pages do not determine what this interface means. Chosen reading: true when any line 6 credit situation not already covered by a screening input applies. The kerosene credit is left out because it belongs to line 12 in Part II, not to the nonrefundable credits. s3.disability_retired is not used: the wish to claim the Schedule R credit (s3.elderly_credit) is taken as sufficient, and the supplied interface gives no return-level age fact to combine with it."
+  - id: s3.line7
+    printed: "7"
+    label: "Total other nonrefundable credits. Add lines 6a through 6z"
+    type: NonNegDollars
+    expr: {op: param, ref: ss.zero}
+    refuses:
+      - s3.other_credit
+      - s3.adoption
+      - s3.mcc
+      - s3.credit_bond
+      - s3.docs
+      - s3.prior_amt
+      - s3.prior_bond_credit
+      - s3.prior_forms
+    note: "No line 6a to 6z amount is computed in this slice and the input interface is closed, so the total is zero whenever no screening situation applies; line 6e is reserved and line 6z is left blank. Each refusal stands for a line 6 credit: adoption (6c), mortgage credit certificate (6g), tax credit bonds and Form 1097-BTC (6k), Form 8986 (6l, Form 8978), 2024 AMT (6b), and 2024 Forms 3800, 8396, 8801, 8582-CR, 8839, 8859 or 8912 (carryforwards to 6a, 6g, 6b, 6i, 6c, 6h, 6k). Limitation: the general business credit of a Schedule C business (sc.business_credit, line 6a) is a field of a nested collection and cannot be listed as a return-level refusal here without an aggregate, which this slice does not supply."
+  - id: s3.line12
+    printed: "12"
+    label: "Credit for federal tax on fuels. Attach Form 4136"
+    type: NonNegDollars
+    expr: {op: param, ref: ss.zero}
+    refuses:
+      - s3.kerosene_credit_if_kerosene
+    note: "Form 4136 is not computed in this slice and the input interface is closed, so the line is zero unless a fuel tax credit is claimed, in which case the tool refuses. Limitation: a Schedule C business's fuel tax credit (sc.fuel_credit) is a field of a nested collection and cannot be listed as a return-level refusal here without an aggregate, which this slice does not supply."

@@ -1,0 +1,14 @@
+```yaml
+verdict: "NARROW"
+findings:
+  - kind: "NARROW"
+    situation: "A partner whose partnership made the employer matching or nonelective contribution to the partner's SIMPLE IRA may answer zero, because the question asks for contributions 'you made.'"
+    source_text: "p560 p. 17: \"Sole proprietors and partners deduct contributions for themselves on line 16 of Schedule 1 (Form 1040). (If you are a partner, contributions for yourself are shown on the Schedule K-1 (Form 1065) you receive from the partnership.)\""
+    why: "Line 16 needs the partner's share that the partnership contributed, as shown on the K-1. The wording 'you made for yourself' and its help do not point a partner to the partnership's contribution or to the K-1."
+    bound: ""
+  - kind: "WIDE"
+    situation: "A common-law employee, or a more-than-2% S corporation shareholder, whose employer made matching or nonelective contributions to their SIMPLE IRA could enter that employer match as 'Employer contributions for yourself to your SIMPLE IRA.'"
+    source_text: "Question: \"The employer matching or nonelective contributions you made for yourself to your SIMPLE IRA for 2025\"; p560 p. 17: \"Deduct the contributions you make for your common-law employees on your tax return... Sole proprietors and partners deduct contributions for themselves on line 16 of Schedule 1\""
+    why: "Only self-employed sole proprietors and partners deduct contributions for themselves on Schedule 1, line 16. The question does not limit the answer to contributions made as a self-employed person, so a match from someone else's employer plan could be wrongly deducted and would flow to line 16, the IRA worksheet and QBI."
+    bound: ""
+```

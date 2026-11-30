@@ -1,0 +1,7 @@
+lines:
+  - key: "amount"
+    status: MATCH
+    reason: "Schedule B line 1 says to report all taxable interest and not report tax-exempt interest, and the Form 1099-INT instructions show Treasury interest separately; the helper captures taxable interest from the payer while excluding tax-exempt interest."
+  - key: "penalty"
+    status: MATCH
+    reason: "The IRS instructions state that Form 1099-INT or Form 1099-OID shows any penalty charged for early withdrawal of savings, and Box 2 is the early-withdrawal forfeiture amount; the helper records that penalty separately."

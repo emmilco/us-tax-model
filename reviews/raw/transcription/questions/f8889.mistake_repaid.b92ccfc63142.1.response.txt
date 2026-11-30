@@ -1,0 +1,7 @@
+verdict: "WIDE"
+findings:
+  - kind: "WIDE"
+    situation: "A filer whose HSA paid out money by mistake in an earlier year (for example 2023, repaid in 2023 or 2024) truthfully answers yes because the question names no year, although no 2025 distribution is affected."
+    source_text: "Question: \"Was any money paid out of your HSA by mistake and later put back?\" Tax text (i1099sa 2025 p. 1, HSA Mistaken Distributions): \"If amounts were distributed during the year from an HSA because of a mistake of fact due to reasonable cause, the account beneficiary may repay the mistaken distribution no later than the due date of the tax return (not counting extensions) following the first year the account beneficiary knew or should have known the distribution was a mistake.\""
+    why: "The special rule the refusal guards against only affects the return for the year the mistaken amount was distributed, and a repayment is not a contribution in the year it is made. A yes for a mistaken distribution from another year therefore triggers the line 17b refusal on a 2025 return that has no such distribution."
+    bound: ""

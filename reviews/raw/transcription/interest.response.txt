@@ -1,0 +1,9 @@
+```yaml
+# No printed lines and no result interfaces were requested for form "interest".
+# Each payer entry consists only of the two supplied inputs, interest.amount and
+# interest.penalty. These are not redefined here.
+# Schedule B line 1 lists each payer's name and amount. Totals across payers
+# (Schedule B line 2, Schedule 1 line 18) belong to the return-level forms that
+# read this collection through sum_over.
+lines: []
+```

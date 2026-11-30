@@ -1,0 +1,9 @@
+```yaml
+verdict: "NARROW"
+findings:
+  - kind: "NARROW"
+    situation: "A filer who worked for a railroad employer and another employer in 2025 had tier 1 RRTA tax withheld, which appears in W-2 box 14 rather than box 4, so a truthful box 4 answer leaves it out."
+    source_text: "i1040gi p. 117, Line 11: \"too much social security or tier 1 railroad retirement (RRTA) tax may have been withheld. You can take a credit on this line for the amount withheld in excess of $10,918.20.\""
+    why: "The per-person total and the per-employer over-limit test must count tier 1 RRTA withholding together with social security tax. The question asks only for box 4 social security tax, so the total understates the excess and misses a railroad employer that withheld more than the limit."
+    bound: ""
+```

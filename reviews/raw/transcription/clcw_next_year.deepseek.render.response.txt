@@ -1,0 +1,40 @@
+lines:
+  - key: "1"
+    status: MATCH
+    reason: "Subtracting f1040 line 14 from line 11b gives the Form 1040 line 15 amount the worksheet asks for, and the gate mirrors the carryover condition."
+  - key: "2"
+    status: MATCH
+    reason: "Zero minus signed Schedule D line 21 converts a loss to a positive amount and floors nonlosses at zero, matching 'Enter the loss ... as a positive amount.'"
+  - key: "3"
+    status: MATCH
+    reason: "Adds lines 1 and 2 and floors at zero, matching 'Combine lines 1 and 2. If zero or less, enter -0-.'"
+  - key: "4"
+    status: MATCH
+    reason: "Enters the smaller of line 2 or line 3, exactly as IRS line 4 says."
+  - key: "5"
+    status: MATCH
+    reason: "Zero minus Schedule D line 7 gives a positive loss and floors gains to zero, matching 'Enter the loss ... line 7, as a positive amount.'"
+  - key: "6"
+    status: MATCH
+    reason: "Schedule D line 15 with a loss floored to zero matches 'Enter any gain ... If a loss, enter -0-.'"
+  - key: "7"
+    status: MATCH
+    reason: "Adds lines 4 and 6, matching IRS line 7."
+  - key: "8"
+    status: MATCH
+    reason: "Subtracts line 7 from line 5 with a zero floor, matching IRS line 8."
+  - key: "9"
+    status: MATCH
+    reason: "Zero minus Schedule D line 15 gives a positive loss and floors gains to zero, matching 'Enter the loss ... line 15, as a positive amount.'"
+  - key: "10"
+    status: MATCH
+    reason: "Schedule D line 7 with a loss floored to zero matches 'Enter any gain ... If a loss, enter -0-.'"
+  - key: "11"
+    status: MATCH
+    reason: "Subtracts line 5 from line 4 with a zero floor, matching IRS line 11."
+  - key: "12"
+    status: MATCH
+    reason: "Adds lines 10 and 11, matching IRS line 12."
+  - key: "13"
+    status: MATCH
+    reason: "Subtracts line 12 from line 9 with a zero floor, matching IRS line 13."

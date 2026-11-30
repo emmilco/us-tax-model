@@ -1,0 +1,16 @@
+```yaml
+verdict: "NARROW"
+findings:
+  - kind: "NARROW"
+    situation: "A business bought or produced merchandise in 2025, but all of it was destroyed, stolen, or spoiled before sale, so it sold none and held none at the start or end of the year."
+    irs_text: "i1040sc p. 15, Part III: \"if you engaged in a trade or business in which the production, purchase, or sale of merchandise was an income-producing factor, you must take inventories into account\"; f1040sc p. 2, line 36 \"Purchases less cost of items withdrawn for personal use\""
+    why: "The IRS condition is triggered by production or purchase alone, and lines 36 to 39 would carry those costs. The gate asks only about goods sold or held at the start or end of the year, so this filer can truthfully answer no, and the costs are dropped."
+  - kind: "UNCLEAR"
+    situation: "A business holds only raw materials or unfinished work in process at year end, or it sold nothing."
+    irs_text: "Gate: \"hold goods for sale at the start or end of the year\"; i1040sc p. 15: \"you must take inventories into account at the beginning and end of your tax year\""
+    why: "A filer could read \"goods for sale\" as finished goods only. The help text says materials that become part of what you sell count, but that help is easy to miss, and unfinished goods are not clearly \"for sale.\""
+  - kind: "WIDE"
+    situation: "A small business taxpayer that sells goods but treats inventory as nonincidental materials and supplies, deducting them as they are used and keeping no inventory, answers yes."
+    irs_text: "i1040sc p. 15: \"If you are a small business taxpayer, you can choose not to keep an inventory\""
+    why: "This filer may have nothing to enter on lines 35 and 41, and possibly no amounts on Part III at all, but the gate still asks the questions. That is acceptable by design."
+```

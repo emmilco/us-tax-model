@@ -1,0 +1,528 @@
+You are checking whether a program's plain-English restatement of each printed line of an IRS form
+or worksheet says what the IRS text says. Work ONLY from the IRS text provided below. Do not rely on
+memory of the tax law or of any software; if the text does not say it, it is not evidence.
+
+# The form
+
+Form id: otjob
+Title: Qualified Overtime Compensation From More Than One Employer Worksheet (Schedule 1-A, line 14a) — one row per employer
+Tax year: 2025
+
+# Restated lines
+
+Each line as the program restates it, with its value type and any refusal rule (a case the program
+declines to compute, naming the form the filer must use instead). Amounts are dollars; a "line N" is
+a line of this form unless another form's id precedes it. A value in quotes after the word helper is
+one of the program's intermediate values; helpers are not printed on the IRS form. Where a line to
+judge is itself a helper (keyed h1, h2, ...), its label states what the program means it to be and
+the restatement is how it is computed; judge both against the text. Other helpers are defined in
+the glossary. "Input" means the filer supplies the amount from the named record.
+
+This is a line-scoped review: only the lines listed here are judged in it; the form's other lines are judged separately.
+
+- printed "1(b)" (NonNegDollars): Choose — [helper "Were you, for all or part of 2025, an FLSA-eligible employee of this employer (covered by and not exempt from the Fair Labor Standards Act, so that this employer was required to pay you overtime under section 7 of the FLSA)?" = false → helper "Year parameter sales.zero"] [helper "Were you, for all or part of 2025, an FLSA-eligible employee of this employer (covered by and not exempt from the Fair Labor Standards Act, so that this employer was required to pay you overtime under section 7 of the FLSA)?" = true → helper "FLSA Overtime Premium from this employer, by the method chosen"]
+
+# Glossary of helper values and gates
+
+A gate named in a refusal ("when X is true") is listed by its id with its label and restatement.
+Within a glossary entry, an unqualified line name belongs to the form named on that entry.
+
+- otjob.flsa "Were you, for all or part of 2025, an FLSA-eligible employee of this employer (covered by and not exempt from the Fair Labor Standards Act, so that this employer was required to pay you overtime under section 7 of the FLSA)?" (Bool): Input — Were you, for all or part of 2025, an FLSA-eligible employee of this employer (covered by and not exempt from the Fair Labor Standards Act, so that this employer was required to pay you overtime under section 7 of the FLSA)? Overtime for a part of the year in which you were exempt is not qualified overtime. You can ask your employer.
+- otjob.zero "Year parameter sales.zero" (NonNegDollars): Enter $0 (sales.zero).
+- otjob.figured "FLSA Overtime Premium from this employer, by the method chosen" (NonNegDollars): Choose — [helper "How you figured the qualified overtime compensation from this employer" = 'employer_reported' → helper "The amount shown for the method you chose"] [helper "How you figured the qualified overtime compensation from this employer" = 'premium' → helper "The amount shown for the method you chose"] [helper "How you figured the qualified overtime compensation from this employer" = 'total_time_and_half' → helper "Method 2. Divide the total pay for overtime hours by three (3)"] [helper "How you figured the qualified overtime compensation from this employer" = 'premium_double' → helper "Method 3 at double time. Multiply the pay above the regular rate for overtime hours by one-half"] [helper "How you figured the qualified overtime compensation from this employer" = 'total_double' → helper "Method 4 at double time. Multiply the total pay for overtime hours by one-fourth"] [helper "How you figured the qualified overtime compensation from this employer" = 'other' → helper "Year parameter sales.zero"]
+    refusal: when otjob.refused is true, cannot complete Qualified overtime compensation by a reasonable-method estimate, at an overtime rate other than one and one-half or two times the regular rate, or under a special FLSA overtime rule. Figure the amount by the method that applies to you; this tool covers the employer-reported amount and methods 1 to 4 at time-and-a-half or double time.
+- otjob.method "How you figured the qualified overtime compensation from this employer" (Enum(overtime_method)): Input — How you figured it, counting only overtime for hours over 40 in a workweek: employer_reported (an amount of qualified overtime compensation your employer reported in Form W-2 box 14 or gave you on request); premium (a statement shows the "half" portion of time-and-a-half for hours over 40 in a workweek, the FLSA Overtime Premium, for hours paid at time-and-a-half only); total_time_and_half (a statement shows the total pay for hours over 40 in a workweek paid at time-and-a-half); premium_double (hours over 40 in a workweek paid at double time, and a statement shows the pay above your regular rate for those hours, whatever the statement calls it, for example an overtime premium); total_double (hours over 40 in a workweek paid at double time, and a statement shows the total pay for those hours); other (any other method, rate or adjustment, including overtime paid partly at time-and-a-half and partly at double time, and a statement whose overtime amount also includes overtime for hours that were not over 40 in the workweek, such as daily overtime under state law or a union contract, that you cannot separate out)
+- otjob.statement "The amount shown for the method you chose" (NonNegDollars): Input — The full-year amount for the method you chose (the amount your employer reported; the overtime premium; the total pay for overtime hours; or the pay above your regular rate for overtime hours), from this employer, including overtime pay that is not in Form W-2 box 1 (for example overtime deferred under a qualified retirement plan), counting only hours over 40 in a workweek, and not counting any amount you received as a qualified tip; overtime paid for hours that were not over 40 in the workweek, such as daily overtime under state law or a union contract (for example three 12-hour shifts in a 36-hour workweek); or extra pay for weekends or holidays in a workweek in which you did not work more than 40 hours
+- otjob.by_third "Method 2. Divide the total pay for overtime hours by three (3)" (NonNegDollars): Multiply helper "The amount shown for the method you chose" by 1/3 (s1a.ot_third).
+- otjob.by_half "Method 3 at double time. Multiply the pay above the regular rate for overtime hours by one-half" (NonNegDollars): Multiply helper "The amount shown for the method you chose" by 1/2 (s1a.ot_half).
+- otjob.by_quarter "Method 4 at double time. Multiply the total pay for overtime hours by one-fourth" (NonNegDollars): Multiply helper "The amount shown for the method you chose" by 1/4 (s1a.ot_quarter).
+- otjob.refused "Overtime figured by a method, rate or rule outside this tool" (Bool): helper "Were you, for all or part of 2025, an FLSA-eligible employee of this employer (covered by and not exempt from the Fair Labor Standards Act, so that this employer was required to pay you overtime under section 7 of the FLSA)?" = true and (helper "Did this employer pay your own overtime under an FLSA overtime rule other than the general rule in section 7(a) (hours over 40 in a workweek), for example section 7(k) (a work period longer than a week for fire protection and law enforcement), 7(o) (compensatory time off instead of overtime pay) or 7(j) (hospitals and residential care facilities, hours over 8 in a workday or over 80 in a 14-day period)?" = true or helper "How you figured the qualified overtime compensation from this employer" = 'other')
+- otjob.special_rule "Did this employer pay your own overtime under an FLSA overtime rule other than the general rule in section 7(a) (hours over 40 in a workweek), for example section 7(k) (a work period longer than a week for fire protection and law enforcement), 7(o) (compensatory time off instead of overtime pay) or 7(j) (hospitals and residential care facilities, hours over 8 in a workday or over 80 in a 14-day period)?" (Bool): Input — Did this employer pay your own overtime under an FLSA overtime rule other than the general rule in section 7(a) (hours over 40 in a workweek), for example section 7(k) (a work period longer than a week for fire protection and law enforcement), 7(o) (compensatory time off instead of overtime pay) or 7(j) (hospitals and residential care facilities, hours over 8 in a workday or over 80 in a 14-day period)? Answer for the rule applied to your pay, not for rules this employer applies to other employees.
+
+# What to decide
+
+For each printed line, compare the restatement with what the IRS text says for that line: the line's
+own words on the form or worksheet, and any instruction text for it in the pages given. Decide:
+
+- MATCH: the restatement computes what the IRS line says, allowing for wording. A refusal or a
+  helper may narrow a line to the cases the program supports; that is still a MATCH when the
+  restatement is right within those cases and the refusal names what is excluded.
+- MISMATCH: the restatement computes something different from the IRS line: a different operand,
+  direction, rate, threshold, condition, rounding or omission that would change the value. Quote
+  the IRS words that differ.
+- UNCLEAR: the restatement cannot be judged from the IRS text given. Say what is missing.
+
+Judge every line listed above, in order, exactly once, keyed exactly as shown in quotes after
+"printed" (a printed number, or a marker qualified by a line id when rows share it) or by its helper name.
+
+# Output
+
+Return ONLY a YAML document of the form
+
+lines:
+  - key: "<printed number or helper name>"
+    status: MATCH | MISMATCH | UNCLEAR
+    reason: "<one or two sentences; for MISMATCH quote the IRS text that differs>"
+
+No prose before or after the YAML.
+
+# IRS text (archived snapshots; page markers show document, revision and page)
+
+===== i1040gi (2025; printed date 2026-02-25) page 22 of 126, in reading order =====
+Example. Your child meets the conditions to be a qualifying child for both you and your parent. Your child doesn’t meet the conditions to be a qualifying child of any other person, including your child’s other parent. Under the rules just described, you can claim your child as a qualifying child for all of the five tax benefits just listed for which you otherwise qualify. Your parent can’t claim any of those five tax benefits based on your child. However, if your parent’s AGI is higher than yours and you do not claim your child as a qualifying child, your child is the qualifying child of your parent. For more details and examples, see Pub. 501. If you will be claiming the child as a qualifying child, go to Step 2. Otherwise, stop; you can’t claim any benefits based on this child.
+Social security number. You must enter each dependent’s social security number (SSN). Be sure the name and SSN entered agree with the dependent’s social security card. Otherwise, at the time we process your return, we may reduce or disallow any tax benefits (such as the child tax credit) based on that dependent. If the name or SSN on the dependent’s social security card isn’t correct or you need to get an SSN for your dependent, contact the Social Security Administration (SSA). See Social Security Number (SSN), earlier. If your dependent won’t have a number by the date your return is due, see What if You Can’t File on Time? earlier. For the child tax credit, your child must have a valid SSN. A valid SSN is one that is valid for employment and that is issued by the SSA before the due date of your 2025 return (including extensions). If your child was a U.S. citizen when the child re-
+ceived the SSN, the SSN is valid for employment. If “Not Valid for Employment” is printed on your child’s social security card and your child’s immigration status has changed so that your child is now a U.S. citizen or permanent resident, ask the SSA for a new social security card without the legend. However, if “Valid for Work Only With DHS Authorization” is printed on your child’s social security card, your child has the required SSN only as long as the DHS authorization is valid. If your dependent child was born and died in 2025 and you do not have an SSN for the child, enter “Died” on row (3) of the Dependents section and include a copy of the child’s birth certificate, death certificate, or hospital records. The document must show the child was born alive. If you didn’t have an SSN that is valid for employment and issued before the due date of your 2025 return (including extensions), you can’t claim the child tax credit on your original or amended 2025 return. To claim the credit on a joint return, you or your spouse must have an SSN that is valid for employment and issued before the due date of your 2025 return (including extensions). The other spouse must have either an SSN or ITIN, and it must have been issued on or before the due date of the return (including extensions). If you, or your spouse if filing jointly, didn’t have either an SSN or ITIN issued on or before the due date of your 2025 return (including extensions), you can’t claim the credit for other dependents on your original or amended return. If you apply for an ITIN on or before the due date of your 2025 return (including extensions) and the IRS issues you an ITIN as a result of the application, the IRS will consider your ITIN as issued on or before the due date of your return.
+22
+Need more information or forms? Visit IRS.gov.
+
+
+===== i1040gi (2025; printed date 2026-02-25) page 106 of 126, in reading order =====
+Part III No Tax on Overtime
+Overtime compensation must be included in your gross income and is subject to income tax and generally social security and Medicare tax.
+If you have net earnings from self-employment, use Schedule SE to figure the tax due on net earnings from self-employment.
+You may be able to claim a deduction for qualified overtime compensation paid to you in 2025 and that is reported on Form W-2, Form 1099-NEC, or Form 1099-MISC. You can claim this deduction whether you claim the standard deduction or itemize deductions on Schedule A or Schedule A (Form 1040-NR).
+If you are married, you must file a joint return with your spouse to claim this deduction.
+!
+CAUTION
+For tax year 2025, qualified overtime was not required to be separately accounted for on Form W-2, Form 1099-NEC, or Form 1099-MISC. See the instructions for lines 14a and 14b for more information about how to identify the qualified overtime included in the amounts reported on these forms.
+!
+CAUTION
+Fill out Schedule 1-A, Part III, only
+if:
+• You (and/or your spouse if filing a joint return) received qualified overtime compensation in 2025; and • You have a valid social security number (SSN). If you are married filing jointly, the spouse who received the qualified overtime compensation must have a valid SSN. Maximum amount of deduction. You can’t deduct more than $12,500 ($25,000 if married filing jointly) of qualified overtime compensation.
+If you are married and filing a
+joint return, and both you and
+TIP
+your spouse have qualified overtime compensation, the $25,000 maximum amount of deduction limit applies to your combined overtime compensation. It is not a per spouse limit.
+The deduction amount (after applying the $12,500 ($25,000 if married filing jointly) limit) is reduced if your MAGI is greater than the amount shown next for your filing status. • Married filing jointly—$300,000. • Single, Head of household, or Qualifying surviving spouse—$150,000. Your MAGI is the amount on line 3 on Part I of Schedule 1-A.
+Qualified overtime compensation. Qualified overtime compensation means overtime compensation that is paid to you as required under section 7 of the Fair Labor Standards Act of 1938 (FLSA) that is more than the amount of your regular rate of pay. This generally means the “half” portion of “time-and-ahalf” compensation that is required by the FLSA. This “half” portion may be described by employers on various forms and statements as “overtime premium” or “FLSA Overtime Premium”. In order for overtime to be required to be paid to you under the FLSA, you must (among other requirements) be covered by and not exempt from the FLSA (an FLSA-eligible employee). If you are ineligible for federal overtime, you are an FLSA-ineligible employee and you generally won't be paid overtime. If you are an FLSA-eligible employee, you must generally receive overtime pay for hours you work that are more than a 40-hour workweek. Generally, the rate can’t be less than one and a half times your regular rate of pay.
+Amounts that are not qualified overtime compensation. The following amounts are not qualified overtime compensation and can’t be included when figuring your deduction for qualified overtime compensation. • Premium pay. Some employers under a collective bargaining agreement and/or under state law provide more pay than section 7 of the FLSA requires. For example, an employer might choose to pay more than “time-and-a-half.” The amount of overtime paid that is over “time-and-a-half” is not qualified overtime compensation. • Payment for holidays and weekends. Some employers may pay more for certain weekends or holidays even if the employee doesn’t work more than 40
+hours in the workweek. Extra pay for certain weekends or holidays is generally not qualified overtime compensation if the employee doesn’t work more than 40 hours in the workweek. • Qualified tips. Qualified overtime compensation doesn’t include any amount you receive as a qualified tip. • Coverage under state rules. Some FLSA-ineligible employees are eligible for overtime under state law or are paid premium rates for certain work for other reasons. Overtime pay that is paid to these FLSA-ineligible employees is not qualified overtime compensation and these amounts can't be included when figuring the deduction for qualified overtime compensation.
+Qualified overtime must be paid to a covered, nonexempt employee under the FLSA (an FLSA-eligible employee). Ask your employer or other service recipients whether you are an FLSA-eligible employee. For more information on coverage and exemption under the FLSA, see WHD Fact Sheets, Overtime Pay, and FLSA Guide.
+!
+CAUTION
+Determining the amount of qualified overtime compensation for 2025. Because no changes have been made to Form W-2, Form 1099-NEC, or Form 1099-MISC to account for a separate accounting of qualified overtime compensation, a separate accounting may not appear on your Form W-2, Form 1099-NEC, or Form 1099-MISC. Some employers may choose to provide for the amount of qualified overtime compensation using Form W-2, box 14. If your employer does provide a separate accounting of your qualified overtime on Form W-2, box 14, you can generally rely on this amount, and the methods described in paragraphs 1 through 5 don’t apply to you.
+If you request the amount of
+your FLSA Overtime Premium
+TIP
+from your employer or the service recipient, you can rely on the information that is provided to you to determine the amount of your qualified overtime compensation.
+If the amount of your qualified overtime compensation isn’t separately identified on your Form W-2, Form
+106
+
+
+===== i1040gi (2025; printed date 2026-02-25) page 107 of 126, in reading order =====
+1099-NEC, or Form 1099-MISC, you can figure your qualified overtime compensation using one of the methods described in paragraphs 1 through 5. If your employer is covered by a different overtime rule in section 7 of the FLSA, rather than the general rule in section 7(a), you must compute your overtime compensation using the rule that applies to you and may use any of the following methods so long as it produces a reasonable result under the rule that applies to you. This may apply if, for example, you are a public sector employee in fire protection or law enforcement, or an employee of a political subdivision of a state or an interstate governmental agency who receives compensatory time off instead of cash overtime. See Example 4 and Example 5 for how this might apply to certain employees. 1. Statement received separately accounts for overtime. If a statement from your employer separately shows the “half” portion of the “time and a half” compensation (FLSA Overtime Premium), you can use the FLSA Overtime Premium that is separately shown to determine the amount of your qualified overtime compensation. 2. Statement shows the overtime premium and regular wages. If you are paid FLSA Overtime Premium and you receive a statement from your employer or the service recipient and the statement shows the total of all wages for the overtime hours (FLSA Overtime Premium plus regular wages), you can divide the total amount by three (3) and use the result when figuring your qualified overtime compensation. 3. Statement shows the overtime premium and the premium you are paid is more than the amount of the FLSA Overtime Premium. If you are paid more than the amount of FLSA Overtime Premium (for example, your employer pays you double your regular wages) and you receive a statement from your employer or the service recipient that shows the portion of the overtime earnings that is more than your regular wage rate for the overtime hours, then you can multiply that portion by the appropriate fraction to calculate the half portion of FLSA Overtime Premium. See Example 2 for more information on how to figure the amount of your quali-
+fied overtime compensation in this situation. 4. Statement shows the overtime premium and regular wages and the premium you are paid is more than the amount of the FLSA Overtime Premium. If you are paid more than the amount of FLSA Overtime Premium (for example, your employer pays you double your regular rate of pay) and you receive a statement from your employer or the service recipient that shows the total of all pay for the overtime hours (for example, double your regular wages), then you can multiply the total amount by the appropriate fraction to estimate the half portion of FLSA Overtime Premium. See Example 3 for more information on how to figure the amount of your qualified overtime compensation in this situation. 5. Statement doesn’t show overtime and employer or service recipient won’t provide information. If the statements you receive from your employer or the service recipient don’t show the extra pay or the FLSA Overtime Premium and your employer or service recipient doesn’t give you any additional information, you can use a reasonable method to figure the amount of your qualified overtime compensation, that takes into account:
+• The regular rate paid to you by
+your employer or service recipient, and • The number of hours over the 40-hour workweek or an estimate if you don’t have records of the actual hours you worked.
+If you use the method described
+in paragraph 2 or paragraph 4
+TIP
+to determine the amount of your qualified overtime compensation, and the method results in underestimating your qualified overtime compensation (for example, because your regular rate of pay is increased by a discretionary bonus), you can adjust the method to take the difference into account.
+Make sure to keep a record of the documents you use when determining the amount of your qualified overtime compensation.
+Example 1. You are an FLSA-eligible employee. In 2025, you received $50,000 in regular pay and $15,000 for
+overtime hours worked. Your Form W-2 does not separately show your qualified overtime compensation; however, you have access to your payroll system that shows you were paid $15,000 for overtime hours in 2025. You can include $5,000 of your wages for the overtime hours when figuring your deduction for qualified overtime compensation. The $5,000 is the “half” portion of “time-and-a-half” ($15,000 divided by 3).
+Example 2. You are an FLSA-eligible employee and work for an employer who pays overtime equal to twice the regular pay. In 2025, you were paid $50,000 for non-overtime hours and $20,000 for overtime hours worked. Your Form W-2 does not separately show qualified overtime compensation. However, you have a pay stub showing that $10,000 of the overtime pay was for the normal rate of pay for the overtime hours and $10,000 of the overtime pay was the premium amount. “Time-and-ahalf” would be equal to $15,000 (the $10,000 for your regular wage for the overtime hours multiplied by 1.5). The “half” portion of the “time-and-a-half” rate required by the FLSA is $5,000 ($15,000 divided by 3). You can include $5,000 when figuring your deduction for qualified overtime compensation.
+Example 3. The facts are the same as in Example 2, but your pay stub does not separately show the premium amount of overtime pay that is more than your regular wages. Instead, it shows that $20,000 was the total amount of pay for the overtime hours. The $20,000 is double your regular wages for the overtime hours you worked. Your regular wages are $10,000 (the $20,000 total amount of overtime pay divided by 2). “Time-and-a-half” would be equal to $15,000 (the $10,000 of your regular wages for the overtime hours multiplied by 1.5). The “half” portion of the “time-and-a-half” rate required by the FLSA is $5,000 ($15,000 divided by 3). You can include $5,000 when figuring your deduction for qualified overtime compensation.
+Example 4. You work in law enforcement and your employer is covered by a special overtime rule in section 7 of the FLSA. In 2025, you were paid $15,000 for overtime hours worked on a
+107
+
+
+===== i1040gi (2025; printed date 2026-02-25) page 108 of 126, as laid out =====
+Qualified Overtime Compensation From More Than One Employer Worksheet — Keep for Your Records
+ 1    (a) Name of employer                                         (b) Qualified overtime reported on Form W-2, box 1
+ A
+ B
+ C
+ D
+ E
+ 2    Add the amounts from lines 1A through 1E, column (b), and
+      enter this amount on Schedule 1-A, line 14a
+
+
+Qualified Overtime Compensation From More Than One Payor Worksheet — Keep for Your Records
+ 1     (a) Payor’s name                                                      (b) Qualified overtime reported on Form 1099-NEC, box 1, or Form
+                                                                             1099-MISC, box 3
+ A
+ B
+ C
+ D
+ E
+ 2     Add the amounts from lines 1A through 1E, column (b) and enter this
+       amount on Schedule 1-A, line 14b
+
+
+“work period” basis of 14 days. You can           time compensation. Enter on line 14a               qualified overtime compensation. Enter
+include $5,000 of your overtime pay               only the qualified overtime compensa-              on Line 14b only the qualified overtime
+when figuring your deduction for quali-           tion amount that is included on Form               compensation amount that is included in
+fied overtime compensation ($15,000               W-2. Some employers may choose to                  Form 1099-NEC, box 1, or Form
+divided by 3).                                    provide the amount of qualified over-              1099-MISC, box 3. Do not enter the to-
+   Example 5. You work for a state                time compensation to employees using               tal amount from Form 1099-NEC,
+government agency that is covered by a            box 14 of Form W-2. See Determining                box 1, or Form 1099-MISC, box 3. See
+special overtime rule in section 7 of the         the amount of qualified overtime com-              Determining the amount of qualified
+FLSA. Your state agency pays compen-              pensation for 2025, earlier, to figure the         overtime compensation for 2025, earlier,
+satory time at a rate of one and one-half         amount to enter on Schedule 1-A,                   to figure the amount to enter on Sched-
+hours for each overtime hour worked. In           line 14a. Keep a copy of any document              ule 1-A, line 14b. Keep a copy of any
+2025, you were paid wages of $4,500               you relied on to support your calculation          document you relied on to support your
+for the compensatory time you took off            of qualified overtime compensation.                calculation of qualified overtime com-
+during the year. You can include $1,500              If you and/or your spouse received              pensation.
+when figuring your deduction for quali-           qualified overtime compensation from                  If you and/or your spouse received
+fied overtime compensation ($4,500                more than one employer in 2025, com-               qualified overtime compensation from
+divided by 3).                                    plete the Qualified Overtime Compensa-             more than one payor in 2025, complete
+Valid SSN. You and/or your spouse                 tion From More Than One Employer                   the Qualified Overtime Compensation
+who received qualified overtime com-              Worksheet. If you received qualified               From More Than One Payor Worksheet.
+pensation must have a valid SSN to take           overtime compensation that is not inclu-           Line 18. If the amount on line 18 is
+this deduction. A valid SSN for purpo-            ded in box 1 of Form W-2 (for example,             zero or less, your deduction for your
+ses of the deduction for qualified over-          overtime amounts that are deferred un-             qualified overtime compensation is not
+time compensation is one that is valid            der a qualified retirement plan), enter            reduced. Skip lines 19 and 20 and enter
+for employment and that is issued by the          that amount here. Keep a copy of any               the amount from Schedule 1-A, line 15,
+SSA before the due date of your 2025              document you relied on to support your             on Schedule 1-A, line 21.
+return (including extensions). For more           calculation of qualified overtime com-
+                                                  pensation.                                                   For more information on the
+information, see Valid SSN for No Tax                                                                 TIP qualified overtime deduction,
+on Tips, earlier.                                 Line 14b. The amount on Form                                 see Notice 2025-69.
+Line 14a. In most cases, the amount on            1099-NEC, box 1, or Form 1099-MISC,
+Form W-2, box 1, includes all of your             box 3, is your nonemployee compensa-
+wages and compensation, including your            tion or other income, including your
+regular wages plus any qualified over-            compensation and other income plus any
+
+
+
+108
+
+
+===== n-25-69 (Notice 2025-69 (no issue date printed; listed on the IRS Working Families Tax Cuts notices page)) page 9 of 30, as laid out =====
+subject to eight exclusions established in 29 USC § 207(e). Part 778 of CFR title 29
+
+contains the regulations addressing the calculation of the regular rate of pay for
+
+overtime compensation under 29 USC § 207. Individuals covered 7 by the FLSA
+
+generally must receive overtime pay for hours worked in excess of 40 in a workweek at
+
+a rate not less than one and one-half times their regular rate of pay. Generally, the
+
+amount of overtime pay due to an individual is based on the individual’s regular rate of
+
+pay 8 and the number of hours worked in a workweek. 9 Certain individuals are statutorily
+
+exempt from the FLSA’s overtime requirements. 10 The Code and the FLSA use different
+
+definitions of “employee.” Therefore, it is possible (but not common) for a non-
+
+employee under the Code to be covered as an employee under the FLSA.
+
+        Under the FLSA, the overtime requirements are different for certain classes of
+
+employers and employees (as defined in the FLSA) under specific circumstances. For
+
+
+7
+  See U.S. Department of Labor (DOL), Wage and Hour Division (WHD), Fact Sheet #14: Coverage
+Under the Fair Labor Standards Act (FLSA) | U.S. Department of Labor,
+https://www.dol.gov/agencies/whd/fact-sheets/14-flsa-coverage (last visited Oct. 28, 2025).
+8
+  Earnings may be determined on a piece-rate, salary, commission, or some other basis, but in all such
+cases the overtime pay due must be computed on the basis of the average hourly rate derived from such
+earnings. This rate is calculated by dividing the total pay for employment (except for the statutory
+exclusions) in any workweek by the total number of hours actually worked. See DOL, WHD, Fact Sheet
+#56A: Overview of the Regular Rate of Pay Under the Fair Labor Standards Act (FLSA) | U.S.
+Department of Labor, https://www.dol.gov/agencies/whd/fact-sheets/56a-regular-rate (last visited Oct. 28,
+2025).
+9
+  The FLSA applies on a workweek basis. An employee's workweek is a fixed and regularly recurring
+period of 168 hours -- seven consecutive 24-hour periods. It need not coincide with the calendar week
+and may begin on any day and at any hour of the day. See DOL, WHD, Fact Sheet #23: Overtime Pay
+Requirements of the FLSA | U.S. Department of Labor, https://www.dol.gov/agencies/whd/fact-sheets/23-
+flsa-overtime-pay (last visited Oct. 28, 2025).
+10
+   See, e.g., 29 USC 207(i), 213. Whether an individual is exempted under the FLSA is a fact-specific
+determination that depends on the individual’s occupation, work activities, and/or earnings. More
+information on exemptions from the FLSA is available at
+WHD Fact Sheets | U.S. Department of Labor, https://www.dol.gov/agencies/whd/fact-sheets (last visited
+Oct. 28, 2025).
+                                                    9
+
+
+===== n-25-69 (Notice 2025-69 (no issue date printed; listed on the IRS Working Families Tax Cuts notices page)) page 10 of 30, as laid out =====
+example, 29 USC § 207(k) allows overtime for public sector employees in fire protection
+
+and law enforcement to be based on a work period longer than a standard 40-hour
+
+workweek in certain circumstances, and subsection 29 USC § 207(j) allows hospitals
+
+and certain residential care facilities to adopt agreements with their employees in
+
+certain circumstances to pay one-and-one-half times overtime rates for all hours worked
+
+over eight in any workday or over 80 in a 14-day work period, whichever is the greater
+
+number of overtime hours. The FLSA also permits employers to satisfy the overtime pay
+
+requirements with (1) certain payments creditable under 29 USC § 207(h); (2) paid
+
+compensatory time off in certain circumstances by a public agency which is a State, a
+
+political subdivision of a State or an interstate governmental agency under 29 USC §
+
+207(o); and (3) alternative rate structures under 29 USC § 207(g).
+
+        Some employers or other service-recipients, on their own initiative, under a
+
+collective bargaining agreement with a labor union, and/or under State law, may provide
+
+overtime pay that is not required by 29 USC § 207. For example, an employer may
+
+choose to pay a higher overtime amount than the one and one-half times an individual’s
+
+regular rate of pay that is generally required by the FLSA (e.g., the employer may
+
+choose to pay double time for hours worked over 40 in a workweek) or they may choose
+
+to pay employees an extra amount to work on weekends or holidays. 11 In such cases,
+
+
+11
+  Amounts for which the employer can and does claim a credit under 29 USC § 207(h) to satisfy 29 USC
+§ 207(a) may constitute qualified overtime compensation (although the credit effectively offsets other
+qualified overtime compensation). Individuals may consider requesting information from their employer for
+purposes of calculating this amount. See also Fact Sheet #21: Recordkeeping Requirements under the
+Fair Labor Standards Act (FLSA) | U.S. Department of Labor regarding employer’s recordkeeping
+
+                                                   10
+
+
+===== n-25-69 (Notice 2025-69 (no issue date printed; listed on the IRS Working Families Tax Cuts notices page)) page 22 of 30, as laid out =====
+Form 1099-NEC, or From 1099-MISC, without regard to the requirements of section
+
+6051(a)(19) (to separately account for the amount of qualified overtime compensation),
+
+copies of which are furnished to the individual, and (2) base the determination of the
+
+amount of qualified overtime compensation (subject to the other limitations and
+
+requirements for qualified overtime compensation in section 225 of the Code) on other
+
+documentation such as earnings or pay statements, invoices, or similar statements that
+
+support the determination, using a reasonable method described below to determine the
+
+amount of the qualified overtime compensation. Individuals who had multiple employers
+
+during 2025 may use different methods for each employer.
+
+   Individuals may use any of the following reasonable methods for purposes of
+
+determining the amount of qualified overtime compensation under section 225(c) for tax
+
+year 2025:
+
+   (A) If the individual is paid overtime compensation at a rate of one and one-half times
+
+the individual’s regular rate for hours worked in excess of 40 hours in a workweek, as
+
+generally required by 29 USC § 207(a), and receives a statement covering the entire
+
+2025 tax year that separately accounts for the overtime premium, which is generally, the
+
+“half” portion of the “one and one-half times” amount (the FLSA Overtime Premium), the
+
+individual may use that separate amount. See example 1.
+
+   (B) If the individual is paid overtime compensation at a rate of one and one-half times
+
+the individual’s regular rate for hours worked in excess of 40 hours in a workweek, as
+
+generally required by 29 USC § 207(a), and receives a statement covering the entire
+
+                                           22
+
+
+===== n-25-69 (Notice 2025-69 (no issue date printed; listed on the IRS Working Families Tax Cuts notices page)) page 23 of 30, as laid out =====
+2025 tax year that does not separately account for the FLSA Overtime Premium, but
+
+does include an entry showing the aggregate dollar amount of the FLSA Overtime
+
+Premium combined with the portion of the individual’s regular wages for the hours
+
+worked over 40 in a workweek, the individual may use one-third of that aggregate dollar
+
+amount. See example 2.
+
+   (C) If the individual is paid overtime compensation at a rate in excess of one and
+
+one-half times the individual’s regular rate for hours worked in excess of 40 hours in a
+
+workweek, as generally required by 29 USC § 207(a) (for example, two times the
+
+individual’s regular rate), and receives a statement covering the entire 2025 tax year
+
+that separately accounts for the portion in excess of the employee’s regular rate, the
+
+individual may multiply that separate amount by an appropriate fraction to approximate
+
+the FLSA Overtime Premium (for example, if overtime is paid at a rate of two times the
+
+regular rate, the appropriate fraction is one-half) and use the product. See example 3.
+
+   (D) If the individual is paid overtime compensation at a rate in excess of one and
+
+one-half times the individual’s regular rate for hours worked in excess of 40 hours in a
+
+workweek, as generally required by 29 USC § 207(a) (for example, two times the
+
+individual’s regular rate), and receives a statement that does not separately account for
+
+the FLSA Overtime Premium but does include an entry showing the aggregate dollar
+
+amount of overtime compensation at that higher rate for the hours worked over 40 hours
+
+combined with the portion of the individual’s regular wages for the hours worked over 40
+
+in a workweek covering the entire 2025 tax year, then the individual may multiply the
+
+                                            23
+
+
+===== n-25-69 (Notice 2025-69 (no issue date printed; listed on the IRS Working Families Tax Cuts notices page)) page 24 of 30, as laid out =====
+aggregate dollar amount by an appropriately smaller fraction (for example, if overtime is
+
+paid at a rate of two times the regular rate, the appropriate fraction is one-fourth) and
+
+use the product. See example 4.
+
+   (E) If the method for determining the amount of qualified overtime compensation
+
+described in paragraph (B) or (D) above would result in underestimating the employee’s
+
+qualified overtime compensation (for example, because the individual’s regular rate is
+
+increased by a nondiscretionary bonus), the individual may adjust the method described
+
+in paragraph (B) or (D) to take the difference into account.
+
+   (F) If the individual is paid overtime compensation at a rate described in paragraphs
+
+(A)-(E) above but does not receive any statement covering the entire 2025 tax year
+
+separately accounting for the FLSA Overtime Premium, the aggregate dollar amount of
+
+FLSA overtime, or the aggregate dollar amount of overtime compensation paid at a
+
+higher rate, the individual may use a reasonable method that takes into account (1) the
+
+regular rate under 29 USC § 207(e) paid to the individual by the employer (or a
+
+reasonable approximation of this amount), and (2) the individual’s hours of service in
+
+excess of 40 hours in a workweek (or a reasonable approximation if the individual does
+
+not have records of actual hours of service) for purposes of determining the amount of
+
+qualified overtime compensation under section 225(c). A reasonable method includes
+
+requesting information from the individual’s employer and using the information
+
+
+
+
+                                             24
+
+
+===== n-25-69 (Notice 2025-69 (no issue date printed; listed on the IRS Working Families Tax Cuts notices page)) page 25 of 30, as laid out =====
+provided by the employer for purposes of calculating the deduction. 16
+
+     (G) If an individual’s employer satisfies the requirements under 29 USC § 207 by
+
+operation of another subsection of the FLSA other than 29 USC § 207(a) (including but
+
+not limited to public sector employees in fire protection and law enforcement (29 USC
+
+§ 207(k)) 17, employees of a political subdivision of a State or an interstate governmental
+
+agency who receives compensatory time off in certain circumstances in lieu of cash
+
+overtime compensation (29 USC § 207(o)) 18, and employees of hospitals or certain
+
+residential care facilities (29 USC § 207(j)), 19 the individual must compute the amount of
+
+overtime compensation by operation of the different overtime rules used in the relevant
+
+provision of 29 USC § 207 that apply to the individual and may use any reasonable
+
+method contained in this notice that takes those alternative overtime rules into account.
+
+See examples 5 and 6.
+
+     The Treasury Department and the IRS are aware that documents such as earnings
+
+statements and pay stubs take a variety of forms, and employers and other service-
+
+recipients provide overtime compensation in a variety of ways (including, for example,
+
+
+16
+   See Fact Sheet #21: Recordkeeping Requirements under the Fair Labor Standards Act (FLSA) | U.S.
+Department of Labor, https://www.dol.gov/agencies/whd/fact-sheets/21-flsa-recordkeeping (last visited
+Oct. 28, 2025) regarding employer’s recordkeeping requirements.
+17
+   See Fact Sheet #8: Law Enforcement and Fire Protection Employees Under the Fair Labor Standards
+Act (FLSA) | U.S. Department of Labor, https://www.dol.gov/agencies/whd/fact-sheets/8-flsa-police-
+firefighters (last visited Oct. 28, 2025).
+18
+   Amounts described in 29 USC § 207(o) must be properly included on the employee’s Form W-2 to be
+considered qualified overtime compensation. Accordingly, individuals receiving compensatory time under
+29 USC § 207(o)(3)(B) in satisfaction of overtime amounts due under 29 USC § 207 may take the
+overtime amount into account for purposes of section 225 only in the year the compensatory time is paid.
+19
+   See Fact Sheet #33: Residential Care Facilities (Group Homes) Under the Fair Labor Standards Act |
+U.S. Department of Labor, https://www.dol.gov/agencies/whd/fact-sheets/33-flsa-group-homes (last
+visited Oct. 28, 2025).
+                                                  25
+
+
+===== n-25-69 (Notice 2025-69 (no issue date printed; listed on the IRS Working Families Tax Cuts notices page)) page 29 of 30, as laid out =====
+compensatory time at a rate of one and one-half hours for each overtime hour worked
+
+under 29 USC 207(o). In 2025, Individual D was paid wages of $4,500 with respect to
+
+compensatory time off taken in accordance with section 207(o). For purposes of
+
+determining the amount of qualified overtime compensation received in tax year 2025,
+
+Individual D may include $1,500, one-third of these wages for purposes of determining
+
+qualified overtime compensation under section 225(c).
+
+IV. Paperwork Reduction Act
+
+      The Paperwork Reduction Act of 1995 (44 USC 3501-3520) (PRA) generally
+
+requires that a Federal agency obtain the approval of the Office of Management and
+
+Budget (OMB) before collecting information from the public, whether such collection of
+
+information is mandatory, voluntary, or required to obtain or retain a benefit. An agency
+
+may not conduct or sponsor, and a person is not required to respond to, a collection of
+
+information unless it displays a valid control number assigned by the Office of
+
+Management and Budget.
+
+      This Notice mentions collection requirements for taxpayers to keep records to
+
+substantiate their tax deductions for tax year 2025. These records are considered
+
+general tax records under 26 CFR 6001-1. General tax records are already approved by
+
+OMB under 1545-0074. Additionally, taxpayers report the deductions using Form 1040,
+
+which is already approved by OMB under 1545-0074. This Notice is not changing the
+
+already approved OMB collection.
+
+      The Notice mentions new information collection requirements for various forms in
+
+                                           29
+

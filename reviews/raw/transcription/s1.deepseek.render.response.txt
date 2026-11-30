@@ -1,0 +1,88 @@
+lines:
+  - key: "1"
+    status: MATCH
+    reason: "The restatement uses the taxable part of a state or local income tax refund only when a refund was received, matching the Schedule 1 line 1 and refund worksheet rules."
+  - key: "7"
+    status: MATCH
+    reason: "The restatement reports unemployment compensation reduced by any 2025 overpayment repaid, as the line 7 instructions require."
+  - key: "7 (box)"
+    status: MATCH
+    reason: "The box is checked when a 2025 unemployment overpayment was repaid, matching the line 7 instruction to check the box and enter the amount repaid."
+  - key: "7 (amount repaid)"
+    status: MATCH
+    reason: "The amount entered is the 2025 unemployment overpayment repaid, as the line 7 instruction requires."
+  - key: "3"
+    status: MATCH
+    reason: "The restatement sums Schedule C net profit or at-risk loss for line 3, and its refusal names Form 461 when the excess business loss limitation applies."
+  - key: "8b"
+    status: MATCH
+    reason: "The restatement uses gambling winnings not attributable to a trade or business and refuses professional-gambling winnings, which belong on Schedule C."
+  - key: "8g"
+    status: MATCH
+    reason: "The restatement reports Alaska Permanent Fund dividends without reducing them by any energy relief payment, matching the line 8g instruction."
+  - key: "8h"
+    status: MATCH
+    reason: "The restatement includes all jury duty pay, including pay given to the employer, matching line 8h and the line 24a adjustment."
+  - key: "8i"
+    status: MATCH
+    reason: "The restatement covers prizes and awards at fair market value and excludes refused prizes and section 74(b) transfers, consistent with the line 8i instructions."
+  - key: "8j"
+    status: MATCH
+    reason: "The restatement reports income from an activity not engaged in for profit, excluding Schedule C business income and line 8l rental income, as the instructions provide."
+  - key: "8r"
+    status: MATCH
+    reason: "The restatement reports scholarship and fellowship grants not on Form W-2 and limits a degree candidate to non-tuition and non-course-related expenses, matching line 8r."
+  - key: "8z"
+    status: MATCH
+    reason: "The restatement sums the supported line 8z items and refuses the types the tool does not compute, consistent with the line 8z instructions within those cases."
+  - key: "2a"
+    status: MATCH
+    reason: "The restatement reports pre-2019-agreement alimony received and refuses multiple agreements, recapture and child-support cases, which narrows line 2a while naming the exclusions."
+  - key: "8c"
+    status: MATCH
+    reason: "The restatement reports canceled nonbusiness debt and refuses excluded, business, foreclosure and joint-debt cases, consistent with line 8c within the supported cases."
+  - key: "8f"
+    status: MISMATCH
+    reason: "The IRS line 8f instruction says 'Enter the total of the amounts from Form 8889, lines 16 and 20.' The restatement uses only Form 8889 line 16."
+  - key: "9"
+    status: MATCH
+    reason: "For the supported items, the restatement adds the line 8 components and refuses other line 8 income, matching line 9's total other income within those cases."
+  - key: "10"
+    status: MISMATCH
+    reason: "IRS line 10 says 'Combine lines 1 through 7 and 9.' The restatement adds only lines 1, 2a, 3, 7, and 9, omitting lines 4 through 6."
+  - key: "11"
+    status: MATCH
+    reason: "The restatement sums each person's qualified educator expenses up to $300, matching the line 11 limit for each eligible educator."
+  - key: "13"
+    status: MATCH
+    reason: "The restatement sums Form 8889 line 13 HSA deductions, as line 13 requires, with a refusal for more than one Form 8889 for one person."
+  - key: "15"
+    status: MISMATCH
+    reason: "The restatement returns zero when the person has no Schedule C, but line 15 is the Schedule SE line 13 deduction and Schedule SE also covers farm and partnership self-employment; no refusal names that exclusion."
+  - key: "16"
+    status: MISMATCH
+    reason: "The IRS line is 'Self-employed SEP, SIMPLE, and qualified plans'; the restatement computes only a SEP or SIMPLE deduction and does not refuse qualified plans."
+  - key: "17"
+    status: MISMATCH
+    reason: "The computation uses only Schedule C Form 7206 line 14 amounts; a partner's self-employed health insurance deduction (Form 7206) would produce zero without a refusal naming partners."
+  - key: "18"
+    status: MATCH
+    reason: "The restatement sums early-withdrawal penalties shown on Form 1099-INT box 2 or Form 1099-OID, as line 18 requires."
+  - key: "19a"
+    status: MATCH
+    reason: "The restatement reports pre-2019-agreement alimony paid and refuses multiple-agreement, recapture and child-support cases, which narrows line 19a while naming the exclusions."
+  - key: "20"
+    status: MISMATCH
+    reason: "The IRA Deduction Worksheet line 2 says married filing separately and lived apart from your spouse for all of 2025, enter $89,000; the program uses $10,000 for every MFS filer, so the line 20 deduction can be wrong."
+  - key: "21"
+    status: MATCH
+    reason: "The restatement computes the student loan interest deduction only for an eligible filer and applies the worksheet line 9 result, as line 21 requires."
+  - key: "24a"
+    status: MATCH
+    reason: "The restatement enters the jury duty pay given to the employer and refuses an amount greater than line 8h, matching the line 24a instructions."
+  - key: "25"
+    status: MISMATCH
+    reason: "IRS line 25 says 'Total other adjustments. Add lines 24a through 24z.' The restatement enters only line 24a, omitting lines 24b through 24z."
+  - key: "26"
+    status: MISMATCH
+    reason: "IRS line 26 says 'Add lines 11 through 23 and 25.' The restatement omits lines 12, 14, and 23 (among others) without a refusal naming them."

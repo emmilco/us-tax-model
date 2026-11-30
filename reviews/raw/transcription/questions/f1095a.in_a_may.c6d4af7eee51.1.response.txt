@@ -1,0 +1,9 @@
+```yaml
+verdict: "WRONG_FIGURE"
+findings:
+  - kind: "WRONG_FIGURE"
+    situation: "Column A for May shows -0- because of nonpayment, and the filer later pays the May premium before the return due date. Asked for 'the premiums you paid', the filer enters only their own share and leaves out the portion covered by APTC."
+    source_text: "i8962 p. 16: \"If the enrollment premiums for the month are paid by the due date of your return ... enter the enrollment premiums for the month ... This amount is the total of your enrollment premiums for the month, including the portion paid by APTC.\"; i1095a p. 2, Column A: \"Include only the premiums allocable to essential health benefits.\""
+    why: "Lines 16(a) and 11(a) need the month's full enrollment premium, including the APTC portion and limited to essential health benefits. The question asks for the amount the filer paid, which is their net out-of-pocket payment and is a different figure."
+    bound: ""
+```

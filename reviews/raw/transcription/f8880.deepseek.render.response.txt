@@ -1,0 +1,64 @@
+lines:
+  - key: "1(a)"
+    status: MATCH
+    reason: "Sums the taxpayer's traditional and Roth IRA contributions, with rollovers excluded and ABLE contributions excluded by refusal, matching line 1 column (a)."
+  - key: "1(b)"
+    status: MATCH
+    reason: "Sums the spouse's traditional and Roth IRA contributions, with rollovers excluded and ABLE contributions excluded by refusal, matching line 1 column (b)."
+  - key: "2(a)"
+    status: MATCH
+    reason: "Sums the taxpayer's elective deferrals, voluntary employee contributions, and self-employed SIMPLE salary reductions; code H 501(c)(18)(D) amounts are excluded by refusal, so it matches line 2 within supported cases."
+  - key: "2(b)"
+    status: MATCH
+    reason: "Sums the spouse's elective deferrals, voluntary employee contributions, and self-employed SIMPLE salary reductions; code H 501(c)(18)(D) amounts are excluded by refusal, so it matches line 2 within supported cases."
+  - key: "3(a)"
+    status: MATCH
+    reason: "Adds line 1(a) and line 2(a), matching the instruction to add lines 1 and 2 in column (a)."
+  - key: "3(b)"
+    status: MATCH
+    reason: "Adds line 1(b) and line 2(b), matching the instruction to add lines 1 and 2 in column (b)."
+  - key: "4(a)"
+    status: MATCH
+    reason: "Adds 2025 distributions, prior joint-year distributions in both columns, and the taxpayer's own prior nonjoint distributions, matching line 4 column (a) and the joint-return exception."
+  - key: "4(b)"
+    status: MATCH
+    reason: "Computes column (b) only on a joint return, adding 2025 distributions, prior joint-year distributions, and the spouse's own prior nonjoint distributions; otherwise zero."
+  - key: "5(a)"
+    status: MATCH
+    reason: "Subtracts line 4(a) from line 3(a) with a zero floor, matching line 5."
+  - key: "5(b)"
+    status: MATCH
+    reason: "Subtracts line 4(b) from line 3(b) with a zero floor, matching line 5."
+  - key: "6(a)"
+    status: MATCH
+    reason: "Uses the smaller of line 5(a) or $2,000 when the taxpayer is eligible, and zero when the form's personal eligibility caution applies."
+  - key: "6(b)"
+    status: MATCH
+    reason: "Uses the smaller of line 5(b) or $2,000 when the spouse is eligible, and zero when the form's personal eligibility caution applies."
+  - key: "7"
+    status: MATCH
+    reason: "Adds line 6(a) and line 6(b), matching line 7."
+  - key: "8"
+    status: MATCH
+    reason: "Enters Form 1040 line 11a, and refuses the foreign earned income, foreign housing, Puerto Rico, and American Samoa cases that Pub. 590-A requires refiguring."
+  - key: "9"
+    status: MATCH
+    reason: "Selects the applicable line 9 decimal by line 8 band and filing-status column from the Form 8880 table."
+  - key: "10"
+    status: MATCH
+    reason: "Multiplies line 7 by line 9, matching line 10."
+  - key: "(CLW 1)"
+    status: MATCH
+    reason: "Enters the amount from Form 1040 line 18, matching Credit Limit Worksheet line 1."
+  - key: "(CLW 2)"
+    status: MISMATCH
+    reason: "The worksheet line 2 includes credits from Schedule 3 lines 1 through 3, 6d, and 6l; the restatement adds only s3 lines 1, 2, and 3, omitting 6d and 6l. IRS text: 'Enter the total of your credits from Schedule 3, lines 1 through 3, 6d, and 6l.'"
+  - key: "(CLW 3)"
+    status: MATCH
+    reason: "Subtracts CLW 2 from CLW 1, and the later credit calculation stops if the result is not more than zero, matching the worksheet line 3 stop rule."
+  - key: "11"
+    status: MATCH
+    reason: "Enters the Credit Limit Worksheet line 3 amount, matching the instruction to enter that amount on Form 8880 line 11."
+  - key: "12"
+    status: MATCH
+    reason: "Enters the smaller of line 10 or line 11 when the form's stop conditions are satisfied; otherwise it gives zero, matching line 12 within supported cases."

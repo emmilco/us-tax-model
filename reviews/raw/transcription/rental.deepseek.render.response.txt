@@ -1,0 +1,94 @@
+lines:
+  - key: "1b"
+    status: MISMATCH
+    reason: "IRS line 1b says to enter code 7 for self-rental if you rent property to a trade or business in which you materially participated; the restatement instead uses 'a business you or your spouse run,' which is a different condition."
+  - key: "2 (rental.days_fair)"
+    status: MATCH
+    reason: "IRS line 2 and Pub. 527 say to count days rented at fair rental value, including a day also used personally, and not days merely available but not rented."
+  - key: "2 (rental.days_personal)"
+    status: MISMATCH
+    reason: "IRS line 2 treats family use as personal use unless the unit is rented at a fair rental price to that person as their main home, and it includes family of another owner; the restatement omits that exception and the other owner's family."
+  - key: "5"
+    status: MATCH
+    reason: "IRS line 5 is Advertising; the helper enters advertising paid for 2025, or zero if none, as a direct rental expense."
+  - key: "7"
+    status: MATCH
+    reason: "IRS line 7 is Cleaning and maintenance; with personal use, the restatement allocates the rental part by fair rental days over total days of use as Pub. 527 requires."
+  - key: "8"
+    status: MATCH
+    reason: "IRS line 8 is Commissions; the helper enters commissions paid, or zero if none, as a direct rental expense."
+  - key: "9"
+    status: MATCH
+    reason: "IRS line 9 is Insurance; with personal use, Pub. 527 requires allocating the rental portion by rental days over total use, as restated."
+  - key: "10"
+    status: MISMATCH
+    reason: "IRS line 10 says to include fees for tax advice and the preparation of tax forms related to the rental real estate, and Pub. 527 treats legal and professional expenses as rental expenses; the restatement instead prorates them by rental days/total use whenever there is personal use."
+  - key: "11"
+    status: MATCH
+    reason: "IRS line 11 is Management fees; the restatement takes the rental portion when there is personal use, consistent with the general line 2 allocation rule."
+  - key: "12"
+    status: MATCH
+    reason: "IRS line 12 is mortgage interest paid to banks, etc.; Pub. 527 requires allocating the rental portion when the dwelling has personal use, as restated."
+  - key: "13"
+    status: MATCH
+    reason: "IRS line 13 is other interest; the restatement takes the rental portion when there is personal use, consistent with the line 2 allocation rule."
+  - key: "14"
+    status: MATCH
+    reason: "IRS line 14 is Repairs; repairs are operating expenses that Pub. 527/Worksheet 5-1 allocate to rental use when there is personal use."
+  - key: "15"
+    status: MATCH
+    reason: "IRS line 15 is Supplies; the restatement allocates the rental portion when there is personal use, consistent with the general allocation rule."
+  - key: "16"
+    status: MATCH
+    reason: "IRS line 16 is Taxes; Pub. 527 requires dividing real estate taxes between rental and personal use, as restated."
+  - key: "17"
+    status: MATCH
+    reason: "IRS line 17 is Utilities; Pub. 527/Worksheet 5-1 allocates utilities to rental use when there is personal use."
+  - key: "19"
+    status: MATCH
+    reason: "IRS line 19 is Other; the restatement allocates the rental portion when there is personal use, consistent with the general allocation rule."
+  - key: "18"
+    status: MATCH
+    reason: "IRS line 18 is depreciation expense, with depletion refused; the restatement uses full depreciation without personal use and the rental part with personal use, as Pub. 527 requires."
+  - key: "20"
+    status: MATCH
+    reason: "IRS line 20 says to add lines 5 through 19; the restatement adds all supported expense lines and omits line 6 only because vehicle expenses are refused."
+  - key: "3"
+    status: MATCH
+    reason: "IRS line 3 reports rents received, but if the unit was used as a home and rented fewer than 15 days, the instructions say not to report the rental income; the restatement zeros it in that case."
+  - key: "21"
+    status: MATCH
+    reason: "IRS line 21 subtracts total expenses from rents (and zero royalties here); the restatement also zeros the excluded home-rented-under-15 case, which the instructions say not to report."
+  - key: "IV/V (a)"
+    status: MATCH
+    reason: "Form 8582 Part IV/V column (a) is current-year net income; taking line 21 only when positive and otherwise zero matches."
+  - key: "IV/V (b)"
+    status: MATCH
+    reason: "Form 8582 Part IV/V column (b) is current-year net loss; zero minus line 21 when negative and otherwise zero matches."
+  - key: "IV/V (c)"
+    status: MATCH
+    reason: "Form 8582 Part IV/V column (c) is prior-year unallowed loss from Part VII column (c); the restatement uses that amount when the activity is reported and refuses the non-active/Worksheet 5-1 carryover cases."
+  - key: "IV/V (e)"
+    status: MATCH
+    reason: "Form 8582 Part IV/V column (e) is the overall loss, combining columns (b) and (c) less column (a); the restatement computes that and floors at zero."
+  - key: "VI (a)"
+    status: MATCH
+    reason: "Form 8582 Part VI column (a) is the overall loss from Part IV for active-participation rental activities; the restatement takes line IV/V (e) when active and zero otherwise."
+  - key: "VI (c)"
+    status: MATCH
+    reason: "Form 8582 Part VI column (c) multiplies the activity's column (b) ratio by Part II line 9; the helper divides line VI (a) by the Part VI column (a) total and multiplies line 9."
+  - key: "VII (a)"
+    status: MATCH
+    reason: "Form 8582 Part VII column (a) is the Part VI column (d) amount, or Part IV/V column (e) if Part VI is not completed; subtracting VI (c) from IV/V (e) gives the same result."
+  - key: "VII (c)"
+    status: MATCH
+    reason: "Form 8582 Part VII column (c) multiplies the activity's ratio by the Part VII worksheet line C (Part I line 3 positive less line 9); the helper does that."
+  - key: "VIII (c)"
+    status: MATCH
+    reason: "Form 8582 Part VIII column (c) subtracts the unallowed amount in column (b) (Part VII (c)) from column (a) net loss plus prior unallowed loss; the restatement does that."
+  - key: "VIII (b)"
+    status: MATCH
+    reason: "Form 8582 Part VIII column (b) is the unallowed loss from Part VII column (c); the restatement enters line VII (c)."
+  - key: "22"
+    status: MATCH
+    reason: "Schedule E line 22 is the deductible rental real estate loss after Form 8582; entering zero minus the allowed loss from Part VIII (c) gives the loss, with an at-risk refusal."

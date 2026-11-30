@@ -1,0 +1,34 @@
+lines:
+  - key: "2(d)"
+    status: MISMATCH
+    reason: "The restatement enters a helper amount that expressly includes 'expenses paid with dependent care benefits'; Form 2441 line 2(d) says 'If you completed Part III, don't include in column (d) any benefits shown on line 28.'"
+  - key: "2(c)"
+    status: MATCH
+    reason: "It checks the column (c) box for a qualifying person who was over age 12 at the time of care and disabled, including the age-13 timing input."
+  - key: "23"
+    status: MATCH
+    reason: "It asks whether the American opportunity credit was claimed for this student for any 4 prior tax years, matching Form 8863 line 23 and its instructions."
+  - key: "24"
+    status: MATCH
+    reason: "It asks the same at-least-half-time enrollment question, including the first-3-months-of-2026 treatment for expenses paid in 2025."
+  - key: "25"
+    status: MATCH
+    reason: "It asks whether the first 4 years of postsecondary education were completed before 2025, disregarding credit awarded solely for proficiency examinations."
+  - key: "26"
+    status: MATCH
+    reason: "It asks whether the student was convicted before the end of 2025 of a federal or state felony for possession or distribution of a controlled substance, matching line 26."
+  - key: "27"
+    status: MATCH
+    reason: "It uses the Form 8863 line 27 worksheet computation, capped at $4,000, and reports it only for an American opportunity credit student; the refusal addresses the per-academic-period worksheet limitation."
+  - key: "28"
+    status: MATCH
+    reason: "It applies Form 8863 line 28: subtract $2,000 from line 27, not below zero."
+  - key: "29"
+    status: MATCH
+    reason: "It applies Form 8863 line 29: multiply line 28 by 25%."
+  - key: "30"
+    status: MATCH
+    reason: "It applies Form 8863 line 30: if line 28 is zero, use line 27; otherwise add $2,000 to line 29."
+  - key: "31"
+    status: MATCH
+    reason: "It uses the lifetime learning worksheet computation, expenses required to be paid to the institution less adjustments and not below zero, and its refusals are consistent with the lifetime learning credit TIN and per-period limits."

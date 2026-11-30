@@ -1,0 +1,18 @@
+```yaml
+lines:
+  - key: "1"
+    status: MATCH
+    reason: "The restatement subtracts worksheet line 12 from the smaller of line 10 or line 11, which follows the instruction to 'subtract line 12 of the worksheet ... from the smaller of line 10 or line 11.' It does not offer the option of using 'the amount you chose to deduct on Schedule 1 (Form 1040), line 20, if less,' but the program deducts line 12 in full. The Pub. 590-A worksheet and reservist-repayment cases are refused, and the input already excludes returned contributions."
+  - key: "2"
+    status: MISMATCH
+    reason: "The input takes line 14 of the last Form 8606 unadjusted, but for a form 'after 2023 and before 2025' the chart says to enter 'the amount from line 14 of that Form 8606 as adjusted to include the amount from line 6 of the Line 15c Worksheet, if any.' It also omits the instruction to 'increase or decrease the amount from the chart' for returned excess contributions, divorce transfers, or a nontaxable rollover 'that wasn't previously reported on Form 8606, line 2,' and no refusal covers these."
+  - key: "3"
+    status: MATCH
+    reason: "The form says 'Add lines 1 and 2.'"
+  - key: "3 (question)"
+    status: MATCH
+    reason: "The line is reported only when line 1 is more than zero, which already implies traditional IRA contributions, so the gate reduces to the input question. That question matches 'In 2025, did you take a distribution from a traditional IRA, or make a Roth IRA conversion?' and its exclusions agree with the form's definition of distributions."
+  - key: "14"
+    status: MATCH
+    reason: "On a No answer the form says 'Enter the amount from line 3 on line 14. Do not complete the rest of Part I.' The Yes case, which goes to lines 4 to 13, is refused and the refusal names what is excluded."
+```

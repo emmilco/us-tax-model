@@ -124,7 +124,7 @@ free-text description; here, every line names the archived document, its revisio
 and the place on the page it was read from, usually with the sentence quoted. From Catala it takes the
 conviction that an encoding should be readable against its source line by line, and proved wherever
 proof can reach. Its scope runs well past Direct File's: dividends and capital gains, self-employment,
-itemized deductions, the education credits and more, for an estimated 78% of returns. And unlike Direct File, it
+itemized deductions, the education credits and more, for an estimated <!-- figures:readme-filer-share -->85.9%<!-- /figures:readme-filer-share --> of returns. And unlike Direct File, it
 files nothing: it hands back a values sheet, and you file your own return.
 
 The last column of that table is the important one. Direct File could be trusted because the IRS stood
@@ -236,11 +236,11 @@ question comes back marked as needing help, with its help text, and the answer n
 zero. Answers live
 in an append-only log, and the whole return is recomputed from it on every change.
 
-**What it earns.** The build walks the interview. For the full return it walks the 11 whole-return test
-cases, which is representative, not exhaustive. Each walk must end in a complete set of forms or a cited
-refusal, and must give the same values with the answers given in reverse order. Beyond the build,
-check-all walks about 640 coverage rows, each a situation stated as the answers a filer gives and the
-end the interview must come to.
+**What it earns.** The build walks the interview. For the full return it walks the <!-- figures:readme-walk-returns -->11<!-- /figures:readme-walk-returns -->
+whole-return test cases, which is representative, not exhaustive. Each walk must end in a complete set of forms or a
+cited refusal, and must give the same values with the answers given in reverse order. Beyond the build, check-all
+walks <!-- figures:readme-coverage-rows -->731<!-- /figures:readme-coverage-rows --> coverage rows, each a situation stated as the answers a filer gives and the end the
+interview must come to.
 
 **Where it stops.** At the wording. A question that asks for the wrong figure gets correct arithmetic
 on the wrong number, and no arithmetic check can see it, because tests supply their answers directly.
@@ -285,11 +285,10 @@ all constants of the data); the banded table lookup is proved monotone in its ke
 entries do not fall from band to band, as the Tax Table's do. Lean also holds a second evaluator,
 written independently over the same canonical JSON. It is total by construction: every evaluation spends
 from a step budget, so it always returns, and an exhausted budget comes back as an error, never as a
-number. Both evaluators run over every test case and over 400 generated whole returns, drawn by the
-generator the property tests use.
+number. Both evaluators run over every test case and over <!-- figures:readme-agreement-corpus -->400<!-- /figures:readme-agreement-corpus --> generated whole returns, drawn by
+the generator the property tests use.
 
-**What it earns.** The current report compares 6,114,183 line values across 2,168 cases and finds no
-difference. Note the shape of the claim: the atoms are proved, and two separate implementations agree.
+**What it earns.** The current report <!-- figures:readme-agreement -->compares 13,724,592 line values across 3,224 cases and finds no difference<!-- /figures:readme-agreement -->. Note the shape of the claim: the atoms are proved, and two separate implementations agree.
 The TypeScript evaluator itself is not formally verified.
 
 **Where it stops.** Both evaluators read the same data, so their agreement shows that the evaluators
@@ -347,19 +346,19 @@ encoding.
   English against the page.
 - **Hand-work.** An isolated model works branch-covering inputs through the printed worksheet by hand,
   and its results become test cases.
-- **Outside engines.** 1,700 generated returns run through four tax engines written by other people:
+- **Outside engines.** <!-- figures:readme-engines -->1,700 generated returns<!-- /figures:readme-engines --> run through four tax engines written by other people:
   PolicyEngine-US, Tax-Calculator, OpenTaxSolver and UsTaxes. Every difference must be explained to a
   cited cause or the run fails. No unexplained margin is accepted: each bounded difference (a
   floating-point rounding, an engine computing from the rate schedule instead of the Tax Table) is tied
   to a stated cause, and no difference is unexplained today.
 
-Each model runs with no repository access and no network. The transcription and render reviews run
-under the qualified model families of `families.json` (owner, 2026-11-17): Claude wrote the encoding and is
-not called while it is off the project, but its current logs stand; DeepSeek is the family that reviews what
-changes. A second reading by DeepSeek of every form was made earlier and its hand-work cases are kept; GPT's
-reviews are advisory and never the only reading of a form. Every disagreement must be ruled against the page,
-with the deciding quote, and the logs
-are committed under [`reviews/2025/`](reviews/2025/).
+Each model runs with no repository access and no network. A review counts when it comes from a qualified model
+family of `tools/transcription/families.json`, any one of which satisfies a form. Claude, which wrote most of the
+encoding, is qualified and makes the review calls; DeepSeek is qualified and no longer called, and its current logs
+stand for the forms they cover, as do its earlier reading of every form and its hand-work cases; GPT's reviews are
+advisory and never the only reading of a form. Every disagreement must be ruled against the page, with the deciding
+quote, and the logs are committed under [`reviews/2025/`](reviews/2025/). The raw model requests and replies
+the logs are written from are tracked under `reviews/raw/`, and a check fails when a log cites one the tree does not hold.
 
 **What it earns.** For each line, the evidence report
 ([`reports/2025/evidence.md`](reports/2025/evidence.md)) lists which kinds of independent evidence back
@@ -369,7 +368,7 @@ most likely to share its misreadings; the scoreboard counts only evidence from s
 <!-- figures:readme-scoreboard -->In the report committed with this page it reads **693 of 4,114 (16.8%)**: 584 lines backed by second-family hand-work (counting lines credited through exact copies of a worked line) and 223 by an outside engine, with overlap.<!-- /figures:readme-scoreboard -->
 
 **Where it stops.** Two models reading the same English can share a misreading. The second family
-reviewed every form, but only 64 of 136 paired reviews qualified when it was last compared; the rest
+reviewed every form, but only <!-- figures:readme-second-family -->16 of 133 paired reviews qualified when the families were last compared (2026-11-17)<!-- /figures:readme-second-family -->; the rest
 awaited rulings, were stale, or exceeded the per-form limit on model error. The engines were written by other people, but some
 of their inputs reach them through the project's adapters, and they mostly reach summary lines
 (adjusted gross income, taxable income, tax); OpenTaxSolver and UsTaxes reach more of the worksheet
@@ -383,9 +382,8 @@ and their recorded disagreements provide the broader verification."*
 Around the stack sit tests of whether the tests are any good.
 
 - **Mutation testing.** The data is mutated one atom at a time (swap `smaller_of` for `larger_of`, drop
-  a floor, change an operand) to see whether the suite notices. Of 2,722 mutants, 113 survive, each with
-  a written argument that it computes the same thing as the original.
-- **Properties.** Nine stated invariants hold over 400 generated returns, among them that tax is never
+  a floor, change an operand) to see whether the suite notices. <!-- figures:readme-mutation -->Of 10,536 federal mutants, 468 survive: 460 with a written argument that the mutant computes the same thing as the original, and 8 explained by an open defect; of New York's 970, 54 survive, each with a written argument that the mutant computes the same thing as the original.<!-- /figures:readme-mutation -->
+- **Properties.** <!-- figures:readme-properties -->9 stated invariants hold over 400 generated returns<!-- /figures:readme-properties -->, among them that tax is never
   negative, never above the top rate (plus one Tax Table band) and never falls as wages rise, and that a
   refusal never turns into a number.
 - **Source-coverage checks.** Six checks look straight at the gap between page and encoding: printed
@@ -399,12 +397,15 @@ Around the stack sit tests of whether the tests are any good.
   tree a green run of the suite tested. Only releases carry the full guarantee, and `main` holds only
   releases: work is committed on the branch `next`, and `main` moves only by fast-forward to a commit
   whose exact tree passed the whole suite, which is then tagged `r<year>.<month>.<day>.<n>` (the newest
-  is the latest release). A commit on `next` passed the light tier: the build, the fixtures, the
-  bookkeeping and generated-report checks, and the interview checks of the forms it touches; mutation
-  testing, the comparisons with the independent evaluators (the engine differential and the Lean
-  evaluator), the generated-return properties and the full interview checks run at the release. A
-  commit that changes only bookkeeping files (the task and bug registers, handoffs, `docs/`) passed the
-  checks that read them.
+  is the latest release). A commit on `next` passed the light tier: compile, build and render, the
+  checker's self-test, the federal and New York fixtures, the bookkeeping checks and the checks of generated reports, the
+  year-label lint, a sample of the engine differential's generated returns evaluated by the build, the
+  static guards on year changes, renamed ids, mutation arguments and unread parameters, a few checks of
+  seconds (refusal reach, the twins, the self-tests' environment), and the interview checks of the forms
+  it touches. Mutation testing, the comparisons with the independent evaluators (the engine differential
+  and the Lean evaluator), the generated-return properties, the unscoped interview rules, the web UI
+  tests and the checks of the sampled reviews run at the release. A commit that changes only bookkeeping
+  files (the task and bug registers, handoffs, `docs/`) passed the checks that read them.
 
 **What it earns.** The tests are sensitive to what they claim to test, the defect record is public and
 append-only, and each miss is meant to become a new check. **Where it stops:** a suite catches what it
@@ -427,43 +428,29 @@ npm run check-all
 
 ## Where the project is
 
-**Can I do my taxes with it?** Not comfortably, yet. The interview runs end to end today for an
-estimated 78% of returns, but it is a command-line program that speaks JSON (with a plain local web page
-over it, `serve`), its forms are 2025's while
-the first return it is meant to prepare for real is 2026's, and its independent verification is still
-climbing.
+**Can I do my taxes with it?** Not comfortably, yet. The interview runs end to end today for the returns
+the coverage estimate below counts, but it is a command-line program that speaks JSON (with a plain local web page
+over it, `serve`), its forms are 2025's while the first return it is meant to prepare for real is 2026's, and its
+independent verification is still climbing.
 
-**Coverage.** The tool fully covers an estimated **85.9% of individual returns** (range 85.4% to 89.5%),
-counting a return only when nothing on it is refused ([`reports/2025/filer_coverage.md`](reports/2025/filer_coverage.md)).
-The estimate starts from IRS Statistics of Income counts and uses household microdata, reweighted to those
-counts, for the overlaps between situations. Treat it as an ordering and a rough measure, not a
-certified share: most refusal gates have no IRS count to measure them by (180 of the 188 refusal gates
-in the forms when the estimate was last run, 2026-11-01; the forms now hold 234, 193 of them situations
-refused), so the true figure is lower by their share. Every gate, measured or not, is
-in the [coverage decision tree](docs/COVERAGE.md). A 2026-11-01 correction counts filers who can be
-claimed as a dependent (4.7% of returns, SOI Table 1.7) as refused; the earlier estimate had counted
-them as covered, so the first 80% goal is not yet reached.
+**Coverage.** <!-- figures:readme-coverage -->The tool fully covers an estimated **85.9% of individual returns** (range 85.4% to 89.5%)<!-- /figures:readme-coverage -->, counting a return only when nothing on it is refused
+([`reports/2025/filer_coverage.md`](reports/2025/filer_coverage.md)). The estimate starts from IRS Statistics of
+Income counts and uses household microdata, reweighted to those counts, for the overlaps between situations. Treat
+it as an ordering and a rough measure, not a certified share: most refusal gates have no IRS count to measure them
+by (<!-- figures:readme-gates -->390 of the 407 refusal gates in the forms; 354 of the 407 gates are situations the tool refuses, the rest checks of the figures entered<!-- /figures:readme-gates -->), so the true figure is lower by their share. Every gate,
+measured or not, is in the [coverage decision tree](docs/COVERAGE.md).
 
-**Now: consolidation and the interview.** The measured coverage is just below the first coverage goal of
-80%. The order of work ([`docs/consolidation_charter.md`](docs/consolidation_charter.md)) puts one
-architecture with its process rules enforced by tools, and an interview an ordinary person can answer
-correctly, ahead of coverage expansion; the first expansion step, Schedule E, would bring the estimate to
-about 84%. Tax year 2026 is prepared alongside, on the IRS's drafts. Coverage expansion began on 2026-11-15
-([`docs/2026-11-15_coverage_expansion_protocol.md`](docs/2026-11-15_coverage_expansion_protocol.md)). The areas
-added that day pass the mechanical interview checks (coverage rows, tick-box groups, interview rules, wording), but
-have not had the owner's walk or the written judgment record the interview construction protocol requires; until
-then they are not at the standard of the redrafted interview. Parts of steps 1 to 4 below were added that day;
-[`docs/COVERAGE.md`](docs/COVERAGE.md) lists what each still refuses.
-
-**Next, in order of the coverage each adds:**
-
-1. Schedule E: rental and royalty income, partnerships, S corporations, estates and trusts (to about 84%).
-2. The rest of Schedule 1: the remaining income kinds, Form 4797, the net operating loss deduction and
-   the foreign earned income exclusion (to about 90%).
-3. Returns of filers who can be claimed as a dependent (to about 94%).
-4. Married filing separately (to about 97%, past the next goal of 95%).
-5. After that, Schedule F (farm income) and the smaller situations the estimate lists, along with Form
-   1116, which the estimate does not measure.
+**Now: consolidation, the interview and the open defects.** Coverage expansion is paused; a fix
+inside the existing coverage is a bug fix, not expansion. The order of work
+([`docs/consolidation_charter.md`](docs/consolidation_charter.md); the current order at the top of
+[`TASKS.md`](TASKS.md)) puts one architecture with its process rules enforced by tools, and an interview an
+ordinary person can answer correctly, ahead of coverage. The areas of the last expansion (Schedule E with Form
+8582, Form 1116 with Schedule B, digital assets, married filing separately, dependent filers, Schedule 1 other
+income, pay not on a W-2) pass the mechanical interview checks (coverage rows, tick-box groups, interview rules,
+wording) but have not had the owner's walk or the written judgment record the interview construction protocol
+requires; until then they are not at the standard of the redrafted interview. When expansion resumes, the
+estimate's report orders what remains by the coverage each addition gains, and
+[`docs/COVERAGE.md`](docs/COVERAGE.md) lists what each area still refuses.
 
 **Tax year 2026 is the target**: the first return the tool is meant to prepare for real. The tooling for
 adopting a new year has been rehearsed on the IRS's posted drafts, and the year's changes are prepared from

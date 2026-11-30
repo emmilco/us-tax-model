@@ -1,0 +1,11 @@
+```yaml
+claims:
+  - item: "scveh.lease_business"
+    sentences:
+      - quote: "But if you leased a vehicle for a term of 30 days or more, you may have to reduce your deduction by the inclusion amount."
+        page: "i1040sc p. 8"
+      - quote: "Report the inclusion amount figured (as described in the preceding discussions) as other income on the same form or schedule on which you took the deduction for your rental costs."
+        page: "p946 p. 59"
+    why_uncovered: "For a leased vehicle on actual expenses, the encoding asks only for the 2025 lease payments and takes the business-use share of them for line 20a. No question asks for the lease term or the vehicle's fair market value. Nothing computes a lease inclusion amount, and no refusal applies to leases of 30 days or more. The lease_smr_before refusal covers only an earlier use of the standard mileage rate and a 2025 conversion between personal and business use."
+    effect: "amount"
+```

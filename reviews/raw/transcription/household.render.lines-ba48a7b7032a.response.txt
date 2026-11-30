@@ -1,0 +1,13 @@
+lines:
+  - key: "credit_disallowed"
+    status: MATCH
+    reason: "The input question tracks the IRS wording: EIC 'for a year after 1996 was reduced or disallowed for any reason other than a math or clerical error', CTC/ACTC/ODC 'for a year after 2015 was denied or reduced for any reason other than a math or clerical error', and the 2-year (reckless or intentional disregard) and 10-year (fraud) periods. The 'don't file Form 8862' exceptions are not reflected, which only makes the question broader, not different."
+  - key: "credit_disallowed_if_claimed"
+    status: MATCH
+    reason: "The IRS text requires Form 8862 only 'to claim' the EIC, CTC, ACTC or ODC, so asking the disallowance question only when one of these credits is claimed, and treating it as false otherwise, is consistent with the text. The test for whether a credit is claimed comes from the glossary helper, not from this line."
+  - key: "ctc_disallowed_claim"
+    status: UNCLEAR
+    reason: "The text supports requiring Form 8862 when CTC/ODC is claimed after a prior denial or reduction. But the pages given do not include the Schedule 8812 line 12 text showing that line 8 being more than line 11 is the test for a CTC/ODC being figured, so that condition cannot be verified."
+  - key: "eic_disallowed_claim"
+    status: MATCH
+    reason: "The IRS says 'You must file Form 8862 if your EIC for a year after 1996 was reduced or disallowed for any reason other than a math or clerical error' and bars the credit in the 2- or 10-year periods. Combining an EIC claim (Step 6 credit above zero) with the prior-disallowance fact is consistent with that."

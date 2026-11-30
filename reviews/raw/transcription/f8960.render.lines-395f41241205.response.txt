@@ -1,0 +1,9 @@
+```yaml
+lines:
+  - key: "1"
+    status: MATCH
+    reason: "The Line 1 instructions say to enter taxable interest and to include \"Form 1040 or 1040-SR, line 2b.\" The refusals cover the cases the program doesn't support: line 7 interest adjustments, deduction recoveries and the section 6013(g)/(h) election checkboxes."
+  - key: "16"
+    status: MATCH
+    reason: "The form says \"Enter the smaller of line 12 or line 15,\" and the restatement does this when Form 8960 is filed. When it isn't filed, AGI (which equals MAGI in supported cases) is not more than line 14, so line 15 would be zero and $0 gives the same result. The election_between refusal names the 6013(g)/(h) case where AGI falls between the $125,000 separate threshold and the $250,000 joint threshold, so the choice of method would change the result."
+```

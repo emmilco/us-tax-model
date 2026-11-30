@@ -42,11 +42,12 @@ Guards, applied before any paid call:
   outside every compared line, a form with partial-input cases), when --whole is given, or for a
   forced rerun of a current log (no stale line to scope to); --lines names the lines explicitly.
 - Cost estimate: each job is first run with the tool's --dry-run, which builds the request it would
-  send (and refuses line scoping where the tool would); the request is priced from the recent calls of the
-  same tool and model family in the cost ledger (.transcription/costs.jsonl): a fixed cost per call plus a
-  cost per prompt character (spend.py).
-  The estimate is printed per job and in total. A job whose saved response --resume would reuse is
-  still counted.
+  send (and refuses line scoping where the tool would); each call the dry run prints a prompt for (class M:
+  one per case) is priced from the recent calls of the same tool and model family in the cost ledger
+  (.transcription/costs.jsonl): a fixed cost per call plus a cost per prompt character, raised by the drift of
+  the latest run where that run cost more than the fit predicted (spend.py).
+  The estimate is printed per job (with its calls) and in total, with each drift applied. A job whose saved
+  response --resume would reuse is still counted.
 - Owner gate: a run whose estimate exceeds COST_GATE_USD, or that includes calls the ledger cannot
   price, is refused unless --approve-cost DOLLARS is at least the estimate.
 
@@ -222,14 +223,14 @@ def answered(kind, form, family):
 
 
 def dry_run(kind, form, model, lines):
-    """(prompt characters the tool would send, or None when it refuses, its last output line)."""
+    """(the prompt characters of each call the tool would make, or None when it refuses; its last output line)."""
     cmd = tool_cmd(kind, form, model) + ["--dry-run"] + (["--lines", lines] if lines else [])
     r = subprocess.run(cmd, capture_output=True, text=True, cwd=ROOT)
     text = r.stdout + "\n" + r.stderr
     last = (text.strip().splitlines() or [""])[-1]
     if r.returncode != 0:
         return None, last
-    return sum(int(n.replace(",", "")) for n in PROMPT.findall(r.stdout)), last
+    return [int(n.replace(",", "")) for n in PROMPT.findall(r.stdout)], last
 
 
 def plan_job(kind, form, model, lines=None, whole=False, force=None, price=None):
@@ -238,7 +239,7 @@ def plan_job(kind, form, model, lines=None, whole=False, force=None, price=None)
     family = families.family_of(model) if model else families.DEFAULT
     state = answered(kind, form, family)
     job = {"kind": kind, "form": form, "family": family, "state": state or "current", "run": True,
-           "lines": None, "chars": 0, "usd": 0.0, "note": "", "answered": False}
+           "lines": None, "chars": 0, "calls": [], "usd": 0.0, "note": "", "answered": False}
     if state is None and not force:
         job.update(run=False, answered=True, note="its log already answers the current subject; --force-rerun REASON to run it")
         return job
@@ -246,33 +247,41 @@ def plan_job(kind, form, model, lines=None, whole=False, force=None, price=None)
     # unless lines are named.
     if kind in LINE_SCOPED and not whole and state != "no log" and (state is not None or lines):
         asked = lines or "auto"
-        chars, last = dry_run(kind, form, model, asked)
-        if chars is not None:
-            job.update(lines=asked, chars=chars, note=last if not chars else "line-scoped")
+        calls, last = dry_run(kind, form, model, asked)
+        if calls is not None:
+            job.update(lines=asked, calls=calls, chars=sum(calls), note=last if not sum(calls) else "line-scoped")
         elif lines or not WHOLE_NEEDED.search(last):
             job.update(run=False, note=f"line-scoped request not built: {last}")
             return job
         else:
             job["note"] = f"whole: {last}"
     if job["lines"] is None:
-        chars, last = dry_run(kind, form, model, None)
-        if chars is None:
+        calls, last = dry_run(kind, form, model, None)
+        if calls is None:
             job.update(run=False, note=f"request not built: {last}")
             return job
-        job["chars"] = chars
+        job.update(calls=calls, chars=sum(calls))
         job["note"] = job["note"] or ("whole (asked)" if whole and kind in LINE_SCOPED else "whole")
-    job["usd"] = spend.estimate(job["chars"], os.path.basename(TOOLS[kind][0]), model or families.DEFAULT, price or {})
+    job["usd"] = spend.estimate(job["calls"], os.path.basename(TOOLS[kind][0]), model or families.DEFAULT, price or {})
     return job
 
 
-def estimate_report(planned):
-    out = ["Cost estimate (dry-run request size x recent ledger cost per prompt character):"]
+def estimate_report(planned, quoted=None):
+    """The per-job estimate and total; `quoted` (spend.quote) names each drift the prices were raised by."""
+    out = ["Cost estimate (each call the dry run prints: fixed cost per call + recent ledger cost per prompt character):"]
     for j in sorted(planned, key=lambda j: (j["kind"], j["form"])):
         usd = "unpriced" if j["usd"] is None else f"${j['usd']:.2f}"
         what = "not run" if not j["run"] else f"--lines {j['lines']}" if j["lines"] else "whole"
-        out.append(f"  {j['kind']:13s} {j['form']:16s} {j['family']:9s} {what:20s} {j['chars']:>10,} chars  {usd:>9s}  {j['note'][:90]}")
+        n = len(j.get("calls") or [])
+        out.append(f"  {j['kind']:13s} {j['form']:16s} {j['family']:9s} {what:20s} {j['chars']:>10,} chars "
+                   f"{n:>3d} call{'s' if n != 1 else ' '}  {usd:>9s}  {j['note'][:90]}")
+    for kind, family in sorted({(j["kind"], j["family"]) for j in planned if j["run"]}):
+        d = (quoted or {}).get((TOOLS[kind][0], family), {}).get("drift")
+        if d and d > 1:
+            out.append(f"  {TOOLS[kind][0]} ({family}): its latest run cost {d:.2f}x the fit; priced up by that factor")
     total = sum(j["usd"] or 0 for j in planned if j["run"])
-    out.append(f"  total ${total:.2f} for {sum(j['run'] for j in planned)} job(s); gate ${COST_GATE_USD:.2f}")
+    calls = sum(len(j.get("calls") or []) for j in planned if j["run"])
+    out.append(f"  total ${total:.2f} for {sum(j['run'] for j in planned)} job(s), {calls} calls; gate ${COST_GATE_USD:.2f}")
     return "\n".join(out) + "\n"
 
 
@@ -360,11 +369,12 @@ def main():
               f"(name them with --forms to run anyway): {', '.join(skipped)}", flush=True)
     # classm.py rebuilds its own document's jobs under a lock. A redundant
     # all-document corpus here can exhaust the heap before any review starts.
-    price = prices(a.ledger)
+    quoted = spend.quote(a.ledger)
+    price = prices(a.ledger, quoted)
     print(f"planning {len(jobs)} job(s): dry runs build each request, {a.jobs} at a time", flush=True)
     with ThreadPoolExecutor(max_workers=a.jobs) as ex:
         planned = list(ex.map(lambda j: plan_job(*j, a.model, a.lines, a.whole, a.force_rerun, price), jobs))
-    print(estimate_report(planned), end="", flush=True)
+    print(estimate_report(planned, quoted), end="", flush=True)
     current = [j for j in planned if j["answered"]]
     unbuilt = [j for j in planned if not j["run"] and not j["answered"]]
     if current:

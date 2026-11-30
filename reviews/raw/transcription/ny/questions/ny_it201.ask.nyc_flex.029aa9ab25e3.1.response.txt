@@ -1,0 +1,7 @@
+verdict: "WIDE"
+findings:
+  - kind: "WIDE"
+    situation: "A filer whose W-2 comes from a public employer in a city other than New York City, such as the City of Buffalo or Yonkers schools, shows a section 125 cafeteria-plan deferral, and the filer answers Yes because the question says \"another city public employer\"."
+    source_text: "ny_it225i p. 7, A-101: \"a flexible benefits program established by New York City or certain other New York City public employers\"; question: \"from New York City or another city public employer\""
+    why: "A-101 covers only flexible benefits programs set up by New York City or other New York City public employers, such as CUNY, NYC Transit or the Housing Authority. \"Another city public employer\" reads naturally as an employer in any city, so a Yes from an upstate city employee would trigger an addition the tax text does not require."
+    bound: ""

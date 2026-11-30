@@ -1,0 +1,196 @@
+```yaml
+lines:
+  - id: sc.line3
+    printed: "3 (sc.line3)"
+    label: "Subtract line 2 from line 1"
+    type: Dollars
+    expr: {op: subtract, from: sc.line1, take: sc.line2}
+
+  - id: sc.h_zero
+    printed: "(helper)"
+    label: "Zero"
+    type: NonNegDollars
+    expr: {op: param, ref: ss.zero}
+
+  - id: sc.h_meals50
+    printed: "(helper)"
+    label: "In most cases, you can deduct only 50% of your business meal expenses, including meals incurred while away from home on business"
+    type: NonNegDollars
+    expr: {op: multiply_rate, amount: sc.meals_50, rate: {param: sc.meals_rate}}
+
+  - id: sc.h_meals80
+    printed: "(helper)"
+    label: "For individuals subject to the Department of Transportation (DOT) hours of service limits, the percentage is increased to 80% for business meals consumed during or incident to any period of duty for which those limits are in effect"
+    type: NonNegDollars
+    expr: {op: multiply_rate, amount: sc.meals_80, rate: {param: sc.meals_rate_dot}}
+
+  - id: sc.h_meals_total
+    printed: "(helper)"
+    label: "Deductible business meal expenses: the 50% and 80% portions plus meals and incidentals you can fully deduct"
+    type: NonNegDollars
+    expr: {op: sum, of: [sc.h_meals50, sc.h_meals80, sc.meals_100]}
+
+  - id: sc.line24b
+    printed: "24b"
+    label: "Deductible meals (see instructions)"
+    type: NonNegDollars
+    expr:
+      op: choose
+      alternatives:
+        - guard: {op: test, eq: [sc.travel_meals, {const: true}]}
+          then: sc.h_meals_total
+        - guard: {op: test, eq: [sc.travel_meals, {const: false}]}
+          then: sc.h_zero
+    note: "Open: whether the meal amounts are asked when the business had no travel or meal expenses. Chosen reading: line 24b is the percentage of meal costs (50%, 80% for DOT hours-of-service duty meals, 100% for fully deductible meals) when sc.travel_meals is true, and zero otherwise. Each percentage product is rounded half-up to the cent."
+
+  - id: sc.h_line24a
+    printed: "(helper)"
+    label: "Travel (line 24a), zero if the business had no travel or meal expenses"
+    type: NonNegDollars
+    expr:
+      op: choose
+      alternatives:
+        - guard: {op: test, eq: [sc.travel_meals, {const: true}]}
+          then: sc.line24a
+        - guard: {op: test, eq: [sc.travel_meals, {const: false}]}
+          then: sc.h_zero
+    note: "Open: whether line 24a is answered when there was no travel. Chosen reading: line 24a counts only when sc.travel_meals is true, and is zero otherwise."
+
+  - id: sc.h_line14
+    printed: "(helper)"
+    label: "Employee benefit programs (line 14), zero if the business had no employees"
+    type: NonNegDollars
+    expr:
+      op: choose
+      alternatives:
+        - guard: {op: test, eq: [sc.employees, {const: true}]}
+          then: sc.line14
+        - guard: {op: test, eq: [sc.employees, {const: false}]}
+          then: sc.h_zero
+    note: "Open: whether employee-only amounts are answered without employees. Chosen reading: they are zero when sc.employees is false."
+
+  - id: sc.h_line19
+    printed: "(helper)"
+    label: "Pension and profit-sharing plans for employees (line 19), zero if the business had no employees"
+    type: NonNegDollars
+    expr:
+      op: choose
+      alternatives:
+        - guard: {op: test, eq: [sc.employees, {const: true}]}
+          then: sc.line19
+        - guard: {op: test, eq: [sc.employees, {const: false}]}
+          then: sc.h_zero
+
+  - id: sc.h_line26
+    printed: "(helper)"
+    label: "Wages (line 26), zero if the business had no employees"
+    type: NonNegDollars
+    expr:
+      op: choose
+      alternatives:
+        - guard: {op: test, eq: [sc.employees, {const: true}]}
+          then: sc.line26
+        - guard: {op: test, eq: [sc.employees, {const: false}]}
+          then: sc.h_zero
+
+  - id: sc.line28
+    printed: "28"
+    label: "Total expenses before expenses for business use of home. Add lines 8 through 27b"
+    type: NonNegDollars
+    expr:
+      op: sum
+      of:
+        - sc.line8
+        - sc.line9
+        - sc.line10
+        - sc.line11
+        - sc.line12
+        - sc.line13
+        - sc.h_line14
+        - sc.line15
+        - sc.line16a
+        - sc.line16b
+        - sc.line17
+        - sc.line18
+        - sc.h_line19
+        - sc.line20a
+        - sc.line20b
+        - sc.line21
+        - sc.line22
+        - sc.line23
+        - sc.h_line24a
+        - sc.line24b
+        - sc.line25
+        - sc.h_line26
+        - sc.line27a
+        - sc.line27b
+
+  - id: sc.h_ho_simplified
+    printed: "(helper)"
+    label: "Business use of home figured with the Simplified Method Worksheet"
+    type: Bool
+    expr:
+      op: test
+      all:
+        - {op: test, eq: [sc.ho_uses, {const: true}]}
+        - {op: test, eq: [sc.ho_other, {const: false}]}
+
+  - id: sc.h_ho_smaller
+    printed: "(helper)"
+    label: "The smaller of line 1 or line 4"
+    type: Dollars
+    expr: {op: smaller_of, of: [sc.ho_line1, sc.ho_line4]}
+
+  - id: sc.ho_line5
+    printed: "5 (sc.ho_line5)"
+    label: "Allowable expenses using the simplified method. Enter the smaller of line 1 or line 4 here and include that amount on Schedule C, line 30. If zero or less, enter -0-"
+    type: NonNegDollars
+    expr: {op: subtract_floor0, from: sc.h_ho_smaller, take: {const: 0}}
+    shown_when: sc.h_ho_simplified
+    note: "Shown only where the simplified method is used for this business (sc.ho_uses true and sc.ho_other false). The amount is computed either way."
+
+  - id: sc.h_line40_sum
+    printed: "(helper)"
+    label: "Add lines 35 through 39"
+    type: NonNegDollars
+    expr: {op: sum, of: [sc.line35, sc.line36, sc.line37, sc.line38, sc.line39]}
+
+  - id: sc.line40
+    printed: "40"
+    label: "Add lines 35 through 39"
+    type: NonNegDollars
+    expr:
+      op: choose
+      alternatives:
+        - guard: {op: test, eq: [sc.goods, {const: true}]}
+          then: sc.h_line40_sum
+        - guard: {op: test, eq: [sc.goods, {const: false}]}
+          then: sc.h_zero
+    note: "Open: whether the Part III amounts are answered when the business sells no goods and has no inventory. Chosen reading: they are zero when sc.goods is false."
+
+  - id: sc.h_line41
+    printed: "(helper)"
+    label: "Inventory at end of year (line 41), zero if the business has no goods or inventory"
+    type: NonNegDollars
+    expr:
+      op: choose
+      alternatives:
+        - guard: {op: test, eq: [sc.goods, {const: true}]}
+          then: sc.line41
+        - guard: {op: test, eq: [sc.goods, {const: false}]}
+          then: sc.h_zero
+
+  - id: sc.line42
+    printed: "42"
+    label: "Cost of goods sold. Subtract line 41 from line 40. Enter the result here and on line 4"
+    type: Dollars
+    expr: {op: subtract, from: sc.line40, take: sc.h_line41}
+    refuses: [sc.inventory_other]
+
+  - id: sc.line31_pre179
+    printed: "(helper)"
+    label: "Net profit or (loss) from this business figured without regard to the section 179 expense deduction (Schedule C, line 31, plus the section 179 deduction allocated to this business)"
+    type: Dollars
+    expr: {op: sum, of: [sc.line31, sc.s179_allowed]}
+    note: "The interface name is read as the business income for the Form 4562 line 11 limit: Pub. 946 and the Form 4562 line 11 instructions say to figure taxable income from the active trade or business without regard to the section 179 deduction. Line 31 is reduced by the section 179 deduction through line 13, so that deduction (sc.s179_allowed, Form 4562 line 12 for this business) is added back. Line 31 contains no deduction for one-half of self-employment tax and no net operating loss deduction, so nothing else is added back."
+```

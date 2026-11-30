@@ -1,0 +1,139 @@
+lines:
+  - key: "1a(d)"
+    status: MATCH
+    reason: 'Restatement correctly totals column (d) proceeds for the short-term basis-reported aggregate route, with digital and unsupported cases excluded by refusal.'
+  - key: "1a(e)"
+    status: MATCH
+    reason: 'Restatement correctly totals column (e) basis for the short-term basis-reported aggregate route.'
+  - key: "1a(g)"
+    status: MATCH
+    reason: 'For supported aggregate short-term basis-reported transactions there are no adjustments, so the column (g) total is zero.'
+  - key: "1a(h)"
+    status: MATCH
+    reason: 'Restatement correctly totals column (h) gain or loss as proceeds less basis plus adjustments.'
+  - key: "1b(d)"
+    status: MATCH
+    reason: 'Restatement correctly totals column (d) proceeds for short-term basis-reported detail transactions reported on Form 8949.'
+  - key: "1b(e)"
+    status: MATCH
+    reason: 'Restatement correctly totals column (e) basis for short-term basis-reported detail transactions.'
+  - key: "1b(g)"
+    status: MATCH
+    reason: 'Restatement correctly totals supported column (g) adjustments for short-term basis-reported detail transactions.'
+  - key: "1b(h)"
+    status: MATCH
+    reason: 'Restatement correctly totals column (h) gain or loss for short-term basis-reported detail transactions.'
+  - key: "2(d)"
+    status: MATCH
+    reason: 'Restatement correctly totals column (d) proceeds for short-term transactions with basis not reported to the IRS.'
+  - key: "2(e)"
+    status: MATCH
+    reason: 'Restatement correctly totals column (e) basis for short-term transactions with basis not reported to the IRS.'
+  - key: "2(g)"
+    status: MATCH
+    reason: 'Restatement correctly totals supported column (g) adjustments for short-term transactions with basis not reported.'
+  - key: "2(h)"
+    status: MATCH
+    reason: 'Restatement correctly totals column (h) gain or loss for short-term transactions with basis not reported.'
+  - key: "3(d)"
+    status: MATCH
+    reason: 'Restatement correctly totals column (d) proceeds for short-term transactions not reported on Form 1099-B or Form 1099-DA.'
+  - key: "3(e)"
+    status: MATCH
+    reason: 'Restatement correctly totals column (e) basis for short-term transactions not reported on Form 1099-B or Form 1099-DA.'
+  - key: "3(g)"
+    status: MATCH
+    reason: 'Restatement correctly totals supported column (g) adjustments for short-term transactions not reported on Form 1099-B or Form 1099-DA.'
+  - key: "3(h)"
+    status: MATCH
+    reason: 'Restatement correctly totals column (h) gain or loss for short-term transactions not reported on Form 1099-B or Form 1099-DA.'
+  - key: "8a(d)"
+    status: MATCH
+    reason: 'Restatement correctly totals column (d) proceeds for the long-term basis-reported aggregate route.'
+  - key: "8a(e)"
+    status: MATCH
+    reason: 'Restatement correctly totals column (e) basis for the long-term basis-reported aggregate route.'
+  - key: "8a(g)"
+    status: MATCH
+    reason: 'For supported aggregate long-term basis-reported transactions there are no adjustments, so the column (g) total is zero.'
+  - key: "8a(h)"
+    status: MATCH
+    reason: 'Restatement correctly totals column (h) gain or loss for the long-term basis-reported aggregate route.'
+  - key: "8b(d)"
+    status: MATCH
+    reason: 'Restatement correctly totals column (d) proceeds for long-term basis-reported detail transactions reported on Form 8949.'
+  - key: "8b(e)"
+    status: MATCH
+    reason: 'Restatement correctly totals column (e) basis for long-term basis-reported detail transactions.'
+  - key: "8b(g)"
+    status: MATCH
+    reason: 'Restatement correctly totals supported column (g) adjustments for long-term basis-reported detail transactions.'
+  - key: "8b(h)"
+    status: MATCH
+    reason: 'Restatement correctly totals column (h) gain or loss for long-term basis-reported detail transactions.'
+  - key: "9(d)"
+    status: MATCH
+    reason: 'Restatement correctly totals column (d) proceeds for long-term transactions with basis not reported to the IRS.'
+  - key: "9(e)"
+    status: MATCH
+    reason: 'Restatement correctly totals column (e) basis for long-term transactions with basis not reported to the IRS.'
+  - key: "9(g)"
+    status: MATCH
+    reason: 'Restatement correctly totals supported column (g) adjustments for long-term transactions with basis not reported.'
+  - key: "9(h)"
+    status: MATCH
+    reason: 'Restatement correctly totals column (h) gain or loss for long-term transactions with basis not reported.'
+  - key: "10(d)"
+    status: MATCH
+    reason: 'Restatement correctly totals column (d) proceeds for long-term transactions not reported on Form 1099-B or Form 1099-DA.'
+  - key: "10(e)"
+    status: MATCH
+    reason: 'Restatement correctly totals column (e) basis for long-term transactions not reported on Form 1099-B or Form 1099-DA.'
+  - key: "10(g)"
+    status: MATCH
+    reason: 'Restatement correctly totals supported column (g) adjustments for long-term transactions not reported on Form 1099-B or Form 1099-DA.'
+  - key: "10(h)"
+    status: MATCH
+    reason: 'Restatement correctly totals column (h) gain or loss for long-term transactions not reported on Form 1099-B or Form 1099-DA.'
+  - key: "4"
+    status: MATCH
+    reason: 'Line 4 is zero when no other-source form gains apply, and the refusal excludes those forms when present.'
+  - key: "5"
+    status: MATCH
+    reason: 'Line 5 is zero when no Schedule K-1 or other-source gains apply, with those cases refused.'
+  - key: "6"
+    status: MATCH
+    reason: 'Line 6 correctly uses the Capital Loss Carryover Worksheet line 8 as a negative loss when the 2024 line 21 loss condition is met, otherwise zero.'
+  - key: "11"
+    status: MATCH
+    reason: 'Line 11 is zero when no other-source long-term gains apply, with those forms refused.'
+  - key: "12"
+    status: MATCH
+    reason: 'Line 12 is zero when no Schedule K-1 or other-source long-term gains apply, with those cases refused.'
+  - key: "14"
+    status: MATCH
+    reason: 'Line 14 correctly uses the Capital Loss Carryover Worksheet line 13 as a negative loss when the 2024 line 21 loss condition is met, otherwise zero.'
+  - key: "13"
+    status: MATCH
+    reason: 'Line 13 correctly uses the capital gain distributions amount, with distribution scope checks refusing unsupported special cases.'
+  - key: "7"
+    status: MATCH
+    reason: 'Line 7 correctly combines lines 1a through 6 in column (h).'
+  - key: "15"
+    status: MATCH
+    reason: 'Line 15 correctly combines lines 8a through 14 in column (h).'
+  - key: "16"
+    status: MATCH
+    reason: 'Line 16 correctly combines lines 7 and 15.'
+  - key: "17"
+    status: MATCH
+    reason: 'Line 17 correctly tests whether lines 15 and 16 are both positive gains.'
+  - key: "20"
+    status: MISMATCH
+    reason: 'The form says if line 17 is No, skip lines 18 through 21 and go to line 22; the restatement evaluates line 20 from zeroed lines 18 and 19 without requiring line 17 to be Yes.'
+  - key: "21"
+    status: MATCH
+    reason: 'Line 21 correctly applies the smaller positive loss limit by taking the larger of the signed line 16 loss and the signed annual limit, entering the result as a loss.'
+  - key: "22"
+    status: MATCH
+    reason: 'Line 22 correctly tests whether Form 1040 line 3a qualified dividends are greater than zero.'

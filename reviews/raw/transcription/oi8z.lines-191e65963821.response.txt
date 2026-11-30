@@ -1,0 +1,20 @@
+```yaml
+lines:
+  - id: oi8z.h_injury_damages
+    printed: "(helper)"
+    label: "Damages or settlement item that was paid in part on account of a personal physical injury or physical sickness"
+    type: Bool
+    expr:
+      op: test
+      all:
+        - {op: test, eq: [oi8z.kind, {const: "taxable_damages"}]}
+        - {op: test, eq: [oi8z.injury, {const: true}]}
+    note: "Pub. 525 says not to include compensatory damages for personal physical injury or physical sickness in income, and says punitive damages are generally included 'even if they relate to a physical injury or physical sickness'. Where an award relates to such an injury, the item has to be split into an excluded part and a taxable part. No input supplies that split, so this gate marks the case and the per-entry result refuses it rather than guessing."
+  - id: oi8z.taxable
+    printed: "(helper)"
+    label: "Other income. Use line 8z to report any taxable income not reported elsewhere on your return or other schedules. List the type and amount of income."
+    type: NonNegDollars
+    expr: {op: copy, from: oi8z.amount}
+    refuses: [oi8z.h_injury_damages]
+    note: "The line 8z text gives no arithmetic for an item; it says to list the type and amount of taxable income. The input oi8z.amount is already 'the amount of this item to include in income', so the taxable amount is that input. Pub. 525 decides taxability for some kinds, such as recoveries, disaster relief and found property at FMV, and those rules are applied in the supplied amount. The one case the inputs cannot settle is damages paid on account of a physical injury or sickness, where only punitive or other non-compensatory parts are taxable; that case is refused through oi8z.h_injury_damages. The instructions list a 'loss on certain corrective distributions' as a line 8z item, but the amount input is declared NonNegDollars, so a negative entry is not representable here. This is left as declared."
+```

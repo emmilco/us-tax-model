@@ -1,0 +1,213 @@
+```yaml
+lines:
+  - id: s1.h_zero
+    printed: "(helper)"
+    label: "Zero (an amount not entered)"
+    type: NonNegDollars
+    expr: {op: param, ref: ss.zero}
+
+  - id: s1.h_uc_net
+    printed: "(helper)"
+    label: "Unemployment compensation paid to you in 2025 minus the amount of a 2025 overpayment you repaid"
+    type: NonNegDollars
+    expr: {op: subtract_floor0, from: s1.uc_paid, take: s1.uc_repaid}
+    note: "The text says to subtract the amount repaid from the total received. It does not say what to do if the repayment is more than the amount received. Chose a floor of zero, since line 7 reports income."
+
+  - id: s1.line7
+    printed: "7"
+    label: "Unemployment compensation"
+    type: NonNegDollars
+    expr:
+      op: choose
+      alternatives:
+        - guard: {op: test, eq: [s1.uc_any, {const: true}]}
+          then: s1.h_uc_net
+        - guard: {op: test, eq: [s1.uc_any, {const: false}]}
+          then: s1.h_zero
+    refuses: [s1.uc_unsupported]
+    note: "Contributions to a governmental unemployment compensation program reduce line 7, and repayments of earlier-year compensation follow Pub. 525. The tool does not compute either case, so the line refuses on s1.uc_unsupported."
+
+  - id: s1.h_gambling_pro_gate
+    printed: "(helper)"
+    label: "Gambling winnings and in the trade or business of gambling (Schedule C instead)"
+    type: Bool
+    expr:
+      op: test
+      all:
+        - {op: test, eq: [s1.winnings_any, {const: true}]}
+        - {op: test, eq: [s1.gambling_pro, {const: true}]}
+
+  - id: s1.line8b
+    printed: "8b"
+    label: "Gambling"
+    type: NonNegDollars
+    expr:
+      op: choose
+      alternatives:
+        - guard: {op: test, eq: [s1.winnings_any, {const: true}]}
+          then: s1.gambling_winnings
+        - guard: {op: test, eq: [s1.winnings_any, {const: false}]}
+          then: s1.h_zero
+    refuses: [s1.h_gambling_pro_gate]
+    note: "Line 8b covers gambling winnings that are not attributable to a trade or business. A professional gambler uses Schedule C. The tool does not compute that case, so the line refuses on it."
+
+  - id: s1.has_gambling
+    printed: "(helper)"
+    label: "Gambling winnings are reported on Schedule 1, line 8b"
+    type: Bool
+    expr: {op: test, gt: [s1.line8b, {const: 0}]}
+    note: "The pages do not define this interface. Read it as: there is an amount of gambling winnings on line 8b, which is what Schedule A line 16 gambling losses are limited to."
+
+  - id: s1.line8g
+    printed: "8g"
+    label: "Alaska Permanent Fund dividends"
+    type: NonNegDollars
+    expr:
+      op: choose
+      alternatives:
+        - guard: {op: test, eq: [s1.alaska_any, {const: true}]}
+          then: s1.alaska_dividend
+        - guard: {op: test, eq: [s1.alaska_any, {const: false}]}
+          then: s1.h_zero
+
+  - id: s1.line8h
+    printed: "8h"
+    label: "Jury duty pay"
+    type: NonNegDollars
+    expr:
+      op: choose
+      alternatives:
+        - guard: {op: test, eq: [s1.jury_any, {const: true}]}
+          then: s1.jury_pay
+        - guard: {op: test, eq: [s1.jury_any, {const: false}]}
+          then: s1.h_zero
+
+  - id: s1.line8i
+    printed: "8i"
+    label: "Prizes and awards"
+    type: NonNegDollars
+    expr:
+      op: choose
+      alternatives:
+        - guard: {op: test, eq: [s1.winnings_any, {const: true}]}
+          then: s1.prizes
+        - guard: {op: test, eq: [s1.winnings_any, {const: false}]}
+          then: s1.h_zero
+
+  - id: s1.line8j
+    printed: "8j"
+    label: "Activity not engaged in for profit income"
+    type: NonNegDollars
+    expr:
+      op: choose
+      alternatives:
+        - guard: {op: test, eq: [s1.hobby_any, {const: true}]}
+          then: s1.hobby_income
+        - guard: {op: test, eq: [s1.hobby_any, {const: false}]}
+          then: s1.h_zero
+
+  - id: s1.line8r
+    printed: "8r"
+    label: "Scholarship and fellowship grants not reported on Form W-2"
+    type: NonNegDollars
+    expr:
+      op: choose
+      alternatives:
+        - guard: {op: test, eq: [s1.scholarship_any, {const: true}]}
+          then: s1.scholarship_taxable
+        - guard: {op: test, eq: [s1.scholarship_any, {const: false}]}
+          then: s1.h_zero
+
+  - id: s1.h_alimony_unsupported_gate
+    printed: "(helper)"
+    label: "Pre-2019 alimony with a situation the tool does not compute"
+    type: Bool
+    expr:
+      op: test
+      all:
+        - {op: test, eq: [s1.alimony_any, {const: true}]}
+        - {op: test, eq: [s1.alimony, {const: true}]}
+        - {op: test, eq: [s1.alimony_unsupported, {const: true}]}
+
+  - id: s1.line2a
+    printed: "2a"
+    label: "Alimony received"
+    type: NonNegDollars
+    expr:
+      op: choose
+      alternatives:
+        - guard:
+            op: test
+            all:
+              - {op: test, eq: [s1.alimony_any, {const: true}]}
+              - {op: test, eq: [s1.alimony, {const: true}]}
+          then: s1.alimony_received
+        - guard:
+            op: test
+            all:
+              - {op: test, eq: [s1.alimony_any, {const: true}]}
+              - {op: test, eq: [s1.alimony, {const: false}]}
+          then: s1.h_zero
+        - guard: {op: test, eq: [s1.alimony_any, {const: false}]}
+          then: s1.h_zero
+    refuses: [s1.h_alimony_unsupported_gate]
+    note: "Alimony under an agreement entered into after 2018, or changed after 2018 to expressly apply the post-2018 rules, is not included, so the line is zero. Recapture, more than one agreement, and payments that are partly not alimony are refused."
+
+  - id: s1.line9
+    printed: "9"
+    label: "Total other income. Add lines 8a through 8z"
+    type: NonNegDollars
+    expr:
+      op: sum
+      of: [s1.line8b, s1.line8c, s1.line8f, s1.line8g, s1.line8h, s1.line8i, s1.line8j, s1.line8r, s1.line8z]
+    refuses: [s1.ltc_payout, s1.stock_options, s1.olympic, s1.nqdc_pension, s1.inmate_wages, s1.digital_income]
+    note: "The sum covers only the lines 8 the tool computes. The screened items are refused: 8e (Form 8853), 8k, 8m, 8t, 8u and 8v. Lines 8a, 8d, 8l, 8n to 8q and 8s are outside this slice's interface. They are taken as screened out by scope questions not supplied here."
+
+  - id: s1.line19a
+    printed: "19a"
+    label: "Alimony paid"
+    type: NonNegDollars
+    expr:
+      op: choose
+      alternatives:
+        - guard:
+            op: test
+            all:
+              - {op: test, eq: [s1.alimony_any, {const: true}]}
+              - {op: test, eq: [s1.alimony, {const: true}]}
+          then: s1.alimony_paid
+        - guard:
+            op: test
+            all:
+              - {op: test, eq: [s1.alimony_any, {const: true}]}
+              - {op: test, eq: [s1.alimony, {const: false}]}
+          then: s1.h_zero
+        - guard: {op: test, eq: [s1.alimony_any, {const: false}]}
+          then: s1.h_zero
+    refuses: [s1.h_alimony_unsupported_gate]
+
+  - id: s1.h_jury_to_employer_over
+    printed: "(helper)"
+    label: "Jury duty pay given to employer is more than the jury duty pay on line 8h"
+    type: Bool
+    expr:
+      op: test
+      all:
+        - {op: test, eq: [s1.jury_any, {const: true}]}
+        - {op: test, gt: [s1.jury_to_employer, s1.line8h]}
+
+  - id: s1.line24a
+    printed: "24a"
+    label: "Jury duty pay (see instructions)"
+    type: NonNegDollars
+    expr:
+      op: choose
+      alternatives:
+        - guard: {op: test, eq: [s1.jury_any, {const: true}]}
+          then: s1.jury_to_employer
+        - guard: {op: test, eq: [s1.jury_any, {const: false}]}
+          then: s1.h_zero
+    refuses:
+      - {when: s1.h_jury_to_employer_over, when_known: true}
+    note: "The amount turned over to the employer is part of the jury duty pay included on line 8h. A figure larger than line 8h is treated as a consistency failure."
+```

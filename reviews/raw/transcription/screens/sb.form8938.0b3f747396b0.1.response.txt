@@ -1,0 +1,16 @@
+```yaml
+verdict: "WIDE"
+findings:
+  - kind: "WIDE"
+    situation: "A filer whose only foreign holding is property that is not a specified foreign financial asset, such as a house abroad held directly, and whose value is over $50,000 would answer YES, although Form 8938 is not required and lines 2, 3 and 6 compute correctly."
+    irs_text: "Question: \"you do when your foreign accounts and assets were worth more than $50,000 at the end of 2025 or more than $75,000 at any time\"; i1040sb p. 2, Part III tip: \"you may be required to file Form 8938, Statement of Specified Foreign Financial Assets\""
+    why: "The question counts all \"foreign accounts and assets\" toward the threshold. The form covers only specified foreign financial assets, so filers who own other foreign property would wrongly answer YES and be refused."
+  - kind: "WIDE"
+    situation: "A filer who must file Form 8938 but whose taxable interest and ordinary dividends all appear on Forms 1099-INT and 1099-DIV answers YES and is refused, although lines 2, 3 and 6 compute correctly for them."
+    irs_text: "i1040sb p. 1, Line 1: \"Report on line 1 all of your taxable interest. Taxable interest generally should be shown on your Forms 1099-INT...\"; i1040sb p. 2, Line 5: \"Report on line 5 all of your ordinary dividends. This amount should be shown in box 1a of your Forms 1099-DIV\""
+    why: "The IRS text for lines 2, 3 and 6 does not depend on whether Form 8938 is filed. The Form 8938 duty appears only in a Part III tip, so a YES ends the interview even when the amounts on these lines are fully computed."
+  - kind: "UNCLEAR"
+    situation: "A filer living abroad sees only the U.S.-resident dollar limits in the question, and the help does not state the higher limits, so the filer cannot tell how to answer when assets fall between the two sets of limits."
+    irs_text: "Question: \"Living in the United States, you do when ... worth more than $50,000 ... ($100,000 and $150,000 on a joint return)\"; help: \"The limits are higher if you live abroad; the Form 8938 instructions give them.\""
+    why: "A filer abroad with assets between the two sets of limits may answer YES using the stated numbers. Answering correctly requires a document the tool does not show."
+```

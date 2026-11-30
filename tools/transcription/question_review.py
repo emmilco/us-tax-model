@@ -26,8 +26,9 @@ reviews/<year>/questions/rulings.json under "unruled:<input>#<k>" with the recor
 selected question the samples its current subject still needs this milestone; samples beyond it need --force-rerun
 REASON, and a run estimated above the owner's gate needs --approve-cost (spend.py). Between releases a question whose
 subject changed is due, not failed (check_questions.py). Each call is one fixed-prompt call to the selected model with
-no tools, logged in the cost ledger as kind `question` (transcribe.call_model). Raw prompts and replies go to
-.transcription/questions/ (.transcription/ny/questions/ with --jurisdiction ny).
+no tools, logged in the cost ledger as kind `question` (transcribe.call_model). The replies the records name go to
+reviews/raw/transcription/questions/ (reviews/raw/transcription/ny/questions/ with --jurisdiction ny; tracked:
+raw_evidence.py); the prompts to the scratch counterpart, .transcription/questions/.
 
 --measure builds and prices every selected unit's prompt whatever its records hold; --by-form also prices one prompt
 per form. --coverage lists, per input, which existing reviews see its wording and whether they judge it. Neither
@@ -54,12 +55,12 @@ sys.path.insert(0, os.path.dirname(HERE))
 from taxyear import Y  # noqa: E402
 import jurisdiction  # noqa: E402
 from structured_text import indent_rest, continued  # noqa: E402
-from transcribe import ROOT, manifest, excerpt_for, call_model  # noqa: E402
+from transcribe import ROOT, manifest, excerpt_for, call_model, scratch_prompt  # noqa: E402
 import samples  # noqa: E402
 import spend  # noqa: E402
 
 OUT = str(jurisdiction.ypath("reviews", Y, "questions"))
-RAW = os.path.join(ROOT, ".transcription", *(["ny"] if jurisdiction.NY else []), "questions")
+RAW = os.path.join(ROOT, "reviews", "raw", "transcription", *(["ny"] if jurisdiction.NY else []), "questions")
 KIND = "question"
 TOOL = "question_review.py"
 SYSTEM = jurisdiction.system("You review the questions a tax tool asks a filer against the tax text each question "
@@ -555,7 +556,7 @@ def run_one(inp, ctx, model, dry, from_response, k=None, subject_sha=None):
     prompt, used = ctx.prompt(inp)
     os.makedirs(RAW, exist_ok=True)
     base = os.path.join(RAW, re.sub(r"[^A-Za-z0-9_.-]", "_", inp))
-    write_text(base + ".prompt.txt", prompt)
+    write_text(scratch_prompt(base), prompt)
     doc, line = ctx.lines[inp]
     if dry:
         return {"input": inp, "chars": len(prompt), "readers": len(ctx.reading[inp])}

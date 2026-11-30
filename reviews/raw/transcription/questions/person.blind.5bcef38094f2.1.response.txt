@@ -1,0 +1,7 @@
+verdict: "WIDE"
+findings:
+  - kind: "WIDE"
+    situation: "A filer who is not totally blind can reach 20/200 or better only with contact lenses they can wear just briefly because of pain, infection or ulcers, but has no eye doctor's certified statement and is not otherwise blind at year end. The unconditional 'answer yes' tells this filer to say yes."
+    source_text: "Question: 'If your vision can be corrected beyond these limits only by contact lenses that you can wear only briefly because of pain, infection or ulcers, answer yes.' p501 p. 23: '...you can take the higher standard deduction for blindness if you otherwise qualify.' i1040gi p. 33: 'If you weren't totally blind as of December 31, 2025, you must get a statement certified by your eye doctor'"
+    why: "The text allows the contact-lens case only when the filer 'otherwise qualif[ies]', which still means having the certified statement and being blind on December 31. The question drops that condition, so this filer adds a blindness box the lines must not count."
+    bound: ""

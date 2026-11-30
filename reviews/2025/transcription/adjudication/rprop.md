@@ -4,7 +4,7 @@ A building or improvement depreciated for a rental (Form 4562 line 19i/19j colum
 
 ## Goal-1 round (2026-11-15)
 
-Lane xrev-new (claude-opus-5-5, judgment, tax year 2025, jurisdiction us), worktree x1-sche. First whole-form Claude transcription review (cost $0.92): agree 2, disagree 1. Triage `.transcription/triage/2025/rprop.json` (20 compared). Rulings `/tmp/xrev-new/rprop.tr.json`.
+Lane xrev-new (claude-opus-5-5, judgment, tax year 2025, jurisdiction us), worktree x1-sche. First whole-form Claude transcription review (cost $0.92): agree 2, disagree 1. Triage `reviews/raw/transcription/triage/2025/rprop.json` (20 compared). Rulings `/tmp/xrev-new/rprop.tr.json`.
 
 | family | kind | line | class | evidence | deciding source | reason |
 | --- | --- | --- | --- | --- | --- | --- |

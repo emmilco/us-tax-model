@@ -1,0 +1,13 @@
+```yaml
+claims:
+  - item: "u1250.line10"
+    sentences:
+      - quote: "Include on line 10 your share of the partnership’s unrecaptured section 1250 gain that would result if the partnership had transferred all of its section 1250 property in a fully taxable transaction immediately before you sold or exchanged your interest in that partnership."
+        page: "i1040sd p. 13"
+      - quote: "If you recognized less than all of the realized gain, the partnership will be treated as having transferred only a proportionate amount of each section 1250 property."
+        page: "i1040sd p. 13"
+      - quote: "Also, attach the statement required under Regulations section 1.1(h)-1(e)."
+        page: "i1040sd p. 13"
+    why_uncovered: "u1250.line10 restates only the worksheet's line text. It drops the 'See instructions' rules that fix the amount: the deemed fully taxable transfer, and the proportionate reduction when only part of the realized gain is recognized. No question asks about these, and no refusal covers them. Nothing in the encoding asks for or flags the required attachment under Regulations section 1.1(h)-1(e)."
+    effect: "amount"
+```

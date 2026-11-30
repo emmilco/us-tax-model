@@ -1,0 +1,16 @@
+```yaml
+verdict: "COVERS"
+findings:
+  - kind: "WIDE"
+    situation: "A filer aged 19 to 23 who was not a full-time student, or a filer aged 18 to 23 whose earned income was more than half of their support, is not filing jointly and was under 24, so the condition holds, yet Form 8615 does not apply."
+    irs_text: "i8615 p. 1: \"b. Was age 18 at the end of 2025 and didn’t have earned income that was more than half of the child's support, or c. Was a full-time student at least age 19 and under age 24 at the end of 2025 and didn’t have earned income that was more than half of the child's support.\""
+    why: "Being under 24 is broader than condition 3, so some filers get the unearned-income question needlessly. That leans to yes and drops no amount."
+  - kind: "WIDE"
+    situation: "A filer under 24 who is not filing jointly and whose parents were both dead at the end of 2025 meets the condition, but Form 8615 does not apply to them."
+    irs_text: "i8615 p. 1: \"These rules don’t apply if neither of the child’s parents were living at the end of the year.\""
+    why: "The gate does not test condition 4, so it asks some filers the gated question needlessly. That is harmless over-inclusion."
+  - kind: "WIDE"
+    situation: "A filer born January 1, 2002 might answer that they were under 24 at the end of 2025, although the IRS treats them as 24."
+    irs_text: "i8615 p. 1: \"January 1, 2002 24*** ... *** Don’t use Form 8615 for this child.\""
+    why: "A literal reading could produce a yes where the form does not apply. That only costs an extra question; no IRS-covered filer is dropped."
+```

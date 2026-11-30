@@ -1,0 +1,80 @@
+```yaml
+lines:
+  - id: f2441.h_spouse_earned
+    printed: "(helper)"
+    label: "Your spouse's earned income (for figuring the credit, Form 2441 line 5)"
+    type: Dollars
+    expr:
+      op: sum_over
+      collection: person
+      field: person.dc_earned
+      where: {op: test, eq: [person.role, {const: "spouse"}]}
+    note: "Open point: the IRS text defines earned income per spouse and allows a monthly deemed amount ($250 or $500) for a student or disabled spouse. The supplied interface gives no monthly facts. This line takes the spouse entry's person.dc_earned, the per-person earned income for the credit, on the same basis as line 4. It assumes that field already reflects any deemed income."
+  - id: f2441.line5
+    printed: "5"
+    label: "If married filing jointly, enter your spouse's earned income (if you or your spouse was a student or was disabled, see the instructions); all others, enter the amount from line 4"
+    type: Dollars
+    expr:
+      op: choose
+      alternatives:
+        - guard: {op: test, eq: [f1040.status, {const: "mfj"}]}
+          then: f2441.h_spouse_earned
+        - guard: {op: test, ne: [f1040.status, {const: "mfj"}]}
+          then: f2441.line4
+  - id: f2441.h_spouse_earned_b
+    printed: "(helper)"
+    label: "Your spouse's earned income for the exclusion or deduction, not including dependent care benefits shown on line 12 (Form 2441 line 19, joint return)"
+    type: Dollars
+    expr:
+      op: sum_over
+      collection: person
+      field: person.dc_earned_b
+      where: {op: test, eq: [person.role, {const: "spouse"}]}
+    note: "Open point: the IRS text says earned income for lines 18 and 19 is figured as for lines 4 and 5 but excludes dependent care benefits. Chosen reading: person.dc_earned_b is that per-person amount, including any deemed student or disabled income on the same basis as line 18."
+  - id: f2441.h_mfs_deemed_gate
+    printed: "(helper)"
+    label: "Married filing separately, not considered unmarried, and the spouse was a student or disabled (monthly deemed earned income applies)"
+    type: Bool
+    expr:
+      op: test
+      all:
+        - {op: test, eq: [f1040.status, {const: "mfs"}]}
+        - {op: test, eq: [f2441.line_a, {const: false}]}
+        - {op: test, eq: [f2441.mfs_spouse_deemed, {const: true}]}
+  - id: f2441.h_mfs_spouse_earned
+    printed: "(helper)"
+    label: "Married filing separately and not considered unmarried: your spouse's earned income (line 19)"
+    type: NonNegDollars
+    expr: {op: copy, from: f2441.mfs_spouse_earned}
+    refuses: [f2441.h_mfs_deemed_gate]
+    note: "Open point: when the spouse was a full-time student or disabled, the instructions for lines 4 and 5 deem at least $250 or $500 a month of earned income. The interface supplies no monthly figures to compute that. This line refuses that case and otherwise uses the supplied amount."
+  - id: f2441.line19
+    printed: "19"
+    label: "Enter the amount shown below that applies to you. If married filing jointly, enter your spouse's earned income (if you or your spouse was a student or was disabled, see the instructions for line 5). If married filing separately, see instructions. All others, enter the amount from line 18."
+    type: Dollars
+    shown_when: f2441.benefits
+    expr:
+      op: choose
+      alternatives:
+        - guard: {op: test, eq: [f1040.status, {const: "mfj"}]}
+          then: f2441.h_spouse_earned_b
+        - guard:
+            op: test
+            all:
+              - {op: test, eq: [f1040.status, {const: "mfs"}]}
+              - {op: test, eq: [f2441.line_a, {const: true}]}
+          then: f2441.line18
+        - guard:
+            op: test
+            all:
+              - {op: test, eq: [f1040.status, {const: "mfs"}]}
+              - {op: test, eq: [f2441.line_a, {const: false}]}
+          then: f2441.h_mfs_spouse_earned
+        - guard:
+            op: test
+            all:
+              - {op: test, ne: [f1040.status, {const: "mfj"}]}
+              - {op: test, ne: [f1040.status, {const: "mfs"}]}
+          then: f2441.line18
+    note: "Open point: for married filing separately, line 19 turns on whether you are considered unmarried under the Married Persons Filing Separately rule. Chosen reading: the line A checkbox (f2441.line_a) records exactly that condition. Yes: line 19 takes your earned income from line 18. No: line 19 takes your spouse's earned income."
+```

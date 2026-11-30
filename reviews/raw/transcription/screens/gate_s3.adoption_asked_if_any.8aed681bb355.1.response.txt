@@ -1,0 +1,16 @@
+```yaml
+verdict: "NARROW"
+findings:
+  - kind: "NARROW"
+    situation: "The filer paid qualified expenses in 2024 for a U.S. child, the adoption was not final at the end of 2024, it did not become final in 2025 (or was abandoned), and nothing was paid in 2025. The outer question is answered yes and the inner question is truthfully answered no, so the computed condition is false."
+    irs_text: "i8839 p. 1: \"You paid qualified adoption expenses ... in: a. 2024 and the adoption wasn't final at the end of 2024\"; p. 3 Domestic Adoption: \"any year before the year the adoption becomes final* | the year after the year of the payment\" and \"you can take the adoption credit or exclusion even if the adoption never became final.\""
+    why: "Under the domestic table these 2024 payments are credited in 2025 whether or not the adoption is final. The inner question asks only about a 2025 finalization or 2025 payments, so this filer is gated out and the 2025 credit is dropped."
+  - kind: "SOURCE"
+    situation: "The cited text sets out when the credit may be taken in 2025, and the gate's inner question uses a narrower time frame than that text."
+    irs_text: "i8839 p. 1: \"You may be able to take this credit in 2025 if any of the following statements are true. 1. ... a. 2024 and the adoption wasn't final at the end of 2024 ... 4. You have a carryforward of an adoption credit from 2024.\" Gate: \"adopt a child whose adoption became final in 2025, or pay expenses in 2025 in connection with adopting a child\""
+    why: "The gate leaves out statement 1a (2024 payments with the adoption still unfinished at year-end 2024) and statement 4 (a carryforward from 2024), both of which the cited condition includes."
+  - kind: "UNCLEAR"
+    situation: "In 2025 the filer's employer paid adoption expenses under a qualified program, for example for a foreign child whose adoption became final before 2025, and the filer personally paid nothing in 2025."
+    irs_text: "i8839 p. 1: \"3. You received employer-provided adoption benefits in connection with the adoption of an eligible foreign child in: ... b. 2025 and the adoption became final before 2025\"; p. 3: \"IF your employer pays for qualifying expenses ... any year after the year the adoption becomes final | the year of the payment.\""
+    why: "The outer question says \"pay (or have an employer pay)\" but the inner question says only \"pay expenses in 2025\". A filer whose employer did the paying could reasonably answer no and lose the 2025 exclusion."
+```

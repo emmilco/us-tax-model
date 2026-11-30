@@ -1,0 +1,8 @@
+```yaml
+verdict: "NARROW"
+findings:
+  - kind: "NARROW"
+    situation: "A filer aged 25 to 64 who is permanently and totally disabled and lives with a parent who files a return, but who provides more than half of their own support, is a qualifying child of the parent for the EIC but cannot be claimed as the parent's dependent, so the filer truthfully answers NO."
+    irs_text: "i1040gi p. 42, Step 4, question 5: \"Could you be a qualifying child of another person for 2025? ... Yes. STOP You can't take the credit.\"; p. 41: a qualifying child is one who was \"Any age and permanently and totally disabled\" and \"lived with you in the United States for more than half of 2025\" (no support test)"
+    why: "The question asks only whether someone can claim the filer as a dependent, which is Step 4 question 6, and its refusal cites only question 6. Step 4 question 5 is a separate bar, because the EIC qualifying-child test has no support test and a person can meet it without being a dependent, so a filer who is only a qualifying child of another person answers NO and the tool allows the credit unless it asks about question 5 separately."
+```

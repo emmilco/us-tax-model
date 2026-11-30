@@ -1,0 +1,19 @@
+```yaml
+verdict: "NARROW"
+findings:
+  - kind: "NARROW"
+    situation: "A filer sells cryptocurrency received as a gift, has documentation of the donor's basis but none of the donor's holding period, and held it 1 year or less after receiving it."
+    source_text: "p550 p. 82, Holding period of digital assets received as a gift: \"if you do not have documentation substantiating that person's holding period, then your holding period begins the day after you receive the gift.\""
+    why: "The question says a gift with donor's-basis treatment has a holding period that begins on the day the donor's did. That filer would add on the donor's time and could pick a long-term digital box. The lines need a short-term box (G, H or I), because the digital-asset rule turns on documentation of the donor's holding period, not on basis."
+    bound: ""
+  - kind: "UNCLEAR"
+    situation: "A filer with a digital asset sale must choose among G–L but is not told which of those boxes are short-term or long-term, or which depend on whether basis was reported."
+    source_text: "i8949 p. 3: \"digital asset transactions should be reported using box G, H, or I for short-term transactions. Box J, K, or L should be used to report long-term transactions.\"; Box A or Box G / Box B or Box H / Box C or Box I pairings"
+    why: "The label says only \"G–L digital assets,\" and the help maps only A–F. A filer could reasonably pick any of G–L, for example G for a long-term sale with basis reported. Each box feeds different Schedule D lines (1a/1b/2/3 versus 8a/8b/9/10)."
+    bound: ""
+  - kind: "UNCLEAR"
+    situation: "A filer sells property inherited from a 2010 decedent whose executor elected to file Form 8939."
+    source_text: "p550 p. 82: \"If you acquired the property from someone who died in 2010 and the executor made the election to file Form 8939, see Revenue Procedure 2011-41 to determine your holding period.\""
+    why: "The help says \"inherited property is always long-term,\" but the question carves out this case. A filer reading the help could report long-term even when Rev. Proc. 2011-41 gives a short-term holding period."
+    bound: ""
+```

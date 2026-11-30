@@ -1,0 +1,14 @@
+```yaml
+verdict: "NARROW"
+findings:
+  - kind: "NARROW"
+    situation: "A filer changed accounting method in 2023 or 2024 and still has part of a net positive section 481(a) adjustment to include on 2025 line 6, but did not change method for 2025, so they truthfully answer no."
+    source_text: "i1040sc p. 4, Line F: \"A net positive section 481(a) adjustment is generally taken into account over a period of 4 years. Include any net positive section 481(a) adjustments on line 6.\""
+    why: "The question asks only whether the filer changed method 'for 2025'. A section 481(a) adjustment carried into 2025 from an earlier change still has to be screened out, but this wording does not catch it."
+    bound: ""
+  - kind: "NARROW"
+    situation: "A business that has existed for only one or two prior years, or that has a predecessor entity, averages its gross receipts over a full 3 years or leaves out the predecessor's receipts, gets a figure of $31 million or less, and answers no."
+    source_text: "i1040sc p. 15, Part III: \"If your business has not been in existence for all of the 3-tax-year period used in figuring average gross receipts, base your average on the period it has existed, and if your business has a predecessor entity, include the gross receipts of the predecessor entity ... annualize your business's gross receipts for the short tax years\""
+    why: "'Average annual gross receipts for the 3 prior years' does not tell the filer to average only over the period the business existed, to include a predecessor's receipts, or to annualize short years. A filer who is not a small business taxpayer can therefore come out under $31 million and answer no."
+    bound: ""
+```

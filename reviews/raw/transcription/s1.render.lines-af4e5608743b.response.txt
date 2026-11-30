@@ -1,0 +1,9 @@
+```yaml
+lines:
+  - key: "24a"
+    status: MATCH
+    reason: "The instructions say 'Enter your jury duty pay if you gave the pay to your employer because your employer paid your salary while you served on the jury,' which the helper computes, zero when line 8h has no jury duty pay. Pub. 525 ties the amount turned over to the pay included on line 8h, so the refusal when it exceeds line 8h is a reasonable narrowing."
+  - key: "25"
+    status: MISMATCH
+    reason: "The form says 'Total other adjustments. Add lines 24a through 24z,' but the restatement enters only line 24a. It leaves out lines 24b–24k and 24z, and no refusal names that exclusion."
+```

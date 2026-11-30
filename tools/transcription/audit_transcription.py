@@ -67,7 +67,7 @@ def prepare_replay(path, prompt, response, meta, current_subject, archive_root=N
         raise ValueError('cannot replay an unbound or legacy-limited request')
     verify_replay_archive(path, original, prompt, response, meta, current_subject)
     parent_sha = hashlib.sha256(path.read_bytes()).hexdigest()
-    folder = Path(archive_root or Path(T.RAW) / 'archive' / 'verified-replays') / path.stem / parent_sha
+    folder = Path(archive_root or Path(T.SCRATCH) / 'archive' / 'verified-replays') / path.stem / parent_sha
     base = Path(T.RAW) / path.stem
     if (Path(str(base)+'.prompt.txt').read_text() != prompt
             or Path(str(base)+'.response.txt').read_text() != response
@@ -111,7 +111,7 @@ def verify_replay_archive(path, log, prompt, response, meta, current_subject, de
     if not re.fullmatch(r'[0-9a-f]{64}',parent):
         raise ValueError('invalid replay parent identity')
     path=Path(path)
-    folder=Path(T.RAW)/'archive/verified-replays'/path.stem/parent
+    folder=Path(T.SCRATCH)/'archive/verified-replays'/path.stem/parent
     manifest=json.loads((folder/'sha256.json').read_text())
     required={path.name,*(path.stem+suffix for suffix in ('.prompt.txt','.response.txt','.meta.json'))}
     if not required <= manifest.keys() or manifest.get(path.name) != parent:
@@ -253,7 +253,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--forms", help="comma-separated form ids")
     parser.add_argument("--family", choices=["claude", "deepseek"])
-    parser.add_argument("--report", default=str(Path(T.RAW) / (("ny-" if T.jurisdiction.NY else "") + "expression-type-audit-current.json")))
+    parser.add_argument("--report", default=str(Path(T.SCRATCH) / (("ny-" if T.jurisdiction.NY else "") + "expression-type-audit-current.json")))
     args = parser.parse_args()
     selected = set(args.forms.split(",")) if args.forms else None
     results, errors = [], []

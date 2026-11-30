@@ -1,0 +1,16 @@
+```yaml
+verdict: "NARROW"
+findings:
+  - kind: "NARROW"
+    situation: "In 2025 a filer receives a reimbursement of an itemized deduction from a year before 2024, such as a 2023 casualty loss reimbursement. The worksheet for that year needs a line 2 amount, but the gate only asks about money paid back for 2024."
+    irs_text: "p525 (2025) p. 27: \"If you recovered amounts from more than 1 year, such as a state income tax refund from 2024 and a casualty loss reimbursement from 2023, complete a separate worksheet for each year. Use information from your tax return for the year the expense was deducted.\""
+    why: "Both the gate and the gated lines are tied to 2024. A recovery of an earlier year's Schedule A deduction has no path, so a truthful filer answers no and the line 2 amount for that year is dropped."
+  - kind: "UNCLEAR"
+    situation: "A filer who deducted state and local general sales taxes in 2024 and got a refund of those taxes may treat it as a state/local tax refund. That filer could answer no to whether the refund was for \"something else you itemized.\""
+    irs_text: "p525 (2025) p. 27, Worksheet 2, footnote 2: \"If you deducted state and local general sales taxes and received a refund of those taxes, include the amount on line 2\""
+    why: "Sales tax refunds belong on line 2, not lines 1a/1b. The question's \"something else\" does not say that only state/local income, real estate and personal property taxes are excluded, so a filer could reasonably read a state sales tax refund as already covered."
+  - kind: "UNCLEAR"
+    situation: "A filer receives an insurer's reimbursement of 2024 medical expenses or a casualty loss. The filer may not think of it as a \"refund\" and answers no."
+    irs_text: "p525 (2025) p. 27, Worksheet 2, line 2: \"Enter the total of all other Schedule A (Form 1040) refunds or reimbursements\""
+    why: "The gate question asks only whether any of it was a \"refund,\" while line 2 also covers reimbursements from third parties. A filer could reasonably read \"refund\" narrowly."
+```

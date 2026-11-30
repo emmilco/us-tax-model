@@ -1,0 +1,14 @@
+```yaml
+verdict: "NARROW"
+findings:
+  - kind: "NARROW"
+    situation: "The filer owns a share of a municipal bond fund account, such as one held jointly with a parent, and its exempt-interest dividends are reported on a Form 1099-DIV issued in the other person's name, so none of the filer's own Forms 1099-DIV show that amount in box 12."
+    source_text: "f1099div p. 5, Nominees: \"If this form includes amounts belonging to another person, you are considered a nominee recipient. You must file Form 1099-DIV ... for each of the other owners to show their share of the income\"; Box 12: \"Shows exempt-interest dividends from a mutual fund or other RIC paid to you\""
+    why: "Line 2a needs the exempt-interest dividends that belong to the filer. The question asks only for the box 12 total of 'all your Forms 1099-DIV', so the filer's share reported in someone else's name, or received with no form at all, is left out. The gate asks about both cases, but this amount question does not."
+    bound: ""
+  - kind: "WIDE"
+    situation: "The filer's Form 1099-DIV box 12 includes exempt-interest dividends that belong to another person (not the spouse), for whom the filer is a nominee."
+    source_text: "Question: \"Exempt-interest dividends, box 12 (total of all your Forms 1099-DIV ...)\"; f1099div p. 5: \"If this form includes amounts belonging to another person, you are considered a nominee recipient ... A spouse is not required to file a nominee return to show amounts owned by the other spouse.\""
+    why: "A truthful answer copies the full box 12 total, including the other owner's share. That share is the other person's income and must not be on the filer's line 2a. The question gives no instruction to subtract it, and no refusal covers this case."
+    bound: ""
+```

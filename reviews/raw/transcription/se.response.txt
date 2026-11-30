@@ -1,0 +1,158 @@
+```yaml
+lines:
+  - id: line3
+    printed: "3"
+    label: "Combine lines 1a, 1b, and 2"
+    type: Dollars
+    expr: {op: copy, from: line2}
+    note: "Lines 1a and 1b (farm profit, Conservation Reserve Program payments) are outside this slice: farm income is excluded by the person's Schedule SE screening question, and no input for them is provided. Line 3 therefore equals line 2."
+
+  - id: se.h_line4a_product
+    printed: "(helper)"
+    label: "Line 3 multiplied by 92.35% (0.9235)"
+    type: Dollars
+    expr: {op: multiply_rate, amount: line3, rate: {param: se.rate_9235}}
+
+  - id: line4a
+    printed: "4a"
+    label: "If line 3 is more than zero, multiply line 3 by 92.35% (0.9235). Otherwise, enter amount from line 3"
+    type: Dollars
+    expr:
+      op: choose
+      alternatives:
+        - guard: {op: test, gt: [line3, {const: 0}]}
+          then: se.h_line4a_product
+        - guard: {op: test, le: [line3, {const: 0}]}
+          then: line3
+
+  - id: line4b
+    printed: "4b"
+    label: "If you elect one or both of the optional methods, enter the total of lines 15 and 17 here"
+    type: NonNegDollars
+    expr: {op: param, ref: ss.zero}
+    note: "The optional methods (Part II) are excluded by the person's Schedule SE screening question, so no election is made and line 4b is zero."
+
+  - id: se.h_line4c_combined
+    printed: "(helper)"
+    label: "Combine lines 4a and 4b"
+    type: Dollars
+    expr: {op: sum, of: [line4a, line4b]}
+
+  - id: se.h_line4c_pos
+    printed: "(helper)"
+    label: "Combined lines 4a and 4b, not less than zero"
+    type: NonNegDollars
+    expr: {op: subtract_floor0, from: se.h_line4c_combined, take: {const: 0}}
+
+  - id: se.h_zero
+    printed: "(helper)"
+    label: "Zero"
+    type: NonNegDollars
+    expr: {op: param, ref: ss.zero}
+
+  - id: se.h_owes
+    printed: "(helper)"
+    label: "Line 4c is $400 or more (self-employment tax is owed)"
+    type: Bool
+    expr: {op: test, ge: [se.h_line4c_combined, {param: se.floor}]}
+
+  - id: line4c
+    printed: "4c"
+    label: "Combine lines 4a and 4b. If less than $400, stop; you don't owe self-employment tax. Exception: If less than $400 and you had church employee income, enter -0- and continue"
+    type: NonNegDollars
+    expr:
+      op: choose
+      alternatives:
+        - guard: {op: test, eq: [se.h_owes, {const: true}]}
+          then: se.h_line4c_pos
+        - guard: {op: test, eq: [se.h_owes, {const: false}]}
+          then: se.h_zero
+    note: "When the combined amount is less than $400 the form says to stop with no self-employment tax. Church employee income is excluded by the screening question, so the exception does not apply. The STOP is carried forward as a zero on line 4c, which makes lines 6 and 10 through 13 zero. Later lines are shown only when the tax is owed."
+
+  - id: line5b
+    printed: "5b"
+    label: "Multiply line 5a by 92.35% (0.9235). If less than $100, enter -0-"
+    type: NonNegDollars
+    expr: {op: param, ref: ss.zero}
+    shown_when: se.h_owes
+    note: "Church employee income (line 5a) is excluded by the person's Schedule SE screening question, so line 5b is zero."
+
+  - id: line6
+    printed: "6"
+    label: "Add lines 4c and 5b"
+    type: NonNegDollars
+    expr: {op: sum, of: [line4c, line5b]}
+    shown_when: se.h_owes
+
+  - id: line7
+    printed: "7"
+    label: "Maximum amount of combined wages and self-employment earnings subject to social security tax or the 6.2% portion of the 7.65% railroad retirement (tier 1) tax for 2025"
+    type: NonNegDollars
+    expr: {op: param, ref: se.wage_base}
+    shown_when: se.h_owes
+
+  - id: se.h_8a_under
+    printed: "(helper)"
+    label: "Line 8a is less than $176,100"
+    type: Bool
+    expr: {op: test, lt: [line8a, {param: se.wage_base}]}
+
+  - id: se.h_show_8b_10
+    printed: "(helper)"
+    label: "Lines 8b through 10 are completed (tax owed and line 8a less than $176,100)"
+    type: Bool
+    expr:
+      op: test
+      all:
+        - {op: test, eq: [se.h_owes, {const: true}]}
+        - {op: test, eq: [se.h_8a_under, {const: true}]}
+
+  - id: line8d
+    printed: "8d"
+    label: "Add lines 8a, 8b, and 8c"
+    type: NonNegDollars
+    expr: {op: sum, of: [line8a, line8b, line8c]}
+    shown_when: se.h_show_8b_10
+    note: "When line 8a is $176,100 or more, the form says to skip lines 8b through 10. The value is computed either way. Line 9 is then zero, so line 10 is zero, which matches skipping to line 11."
+
+  - id: line9
+    printed: "9"
+    label: "Subtract line 8d from line 7. If zero or less, enter -0- here and on line 10 and go to line 11"
+    type: NonNegDollars
+    expr: {op: subtract_floor0, from: line7, take: line8d}
+    shown_when: se.h_show_8b_10
+
+  - id: se.h_line10_base
+    printed: "(helper)"
+    label: "The smaller of line 6 or line 9"
+    type: NonNegDollars
+    expr: {op: smaller_of, of: [line6, line9]}
+
+  - id: line10
+    printed: "10"
+    label: "Multiply the smaller of line 6 or line 9 by 12.4% (0.124)"
+    type: NonNegDollars
+    expr: {op: multiply_rate, amount: se.h_line10_base, rate: {param: se.rate_124}}
+    shown_when: se.h_show_8b_10
+
+  - id: line11
+    printed: "11"
+    label: "Multiply line 6 by 2.9% (0.029)"
+    type: NonNegDollars
+    expr: {op: multiply_rate, amount: line6, rate: {param: se.rate_029}}
+    shown_when: se.h_owes
+
+  - id: line12
+    printed: "12"
+    label: "Self-employment tax. Add lines 10 and 11. Enter here and on Schedule 2 (Form 1040), line 4, or Form 1040-SS, Part I, line 3"
+    type: NonNegDollars
+    expr: {op: sum, of: [line10, line11]}
+    shown_when: se.h_owes
+
+  - id: line13
+    printed: "13"
+    label: "Deduction for one-half of self-employment tax. Multiply line 12 by 50% (0.50). Enter here and on Schedule 1 (Form 1040), line 15"
+    type: NonNegDollars
+    expr: {op: multiply_rate, amount: line12, rate: {param: se.rate_50}}
+    shown_when: se.h_owes
+```

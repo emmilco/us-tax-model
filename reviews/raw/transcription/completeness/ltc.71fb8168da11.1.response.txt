@@ -1,0 +1,19 @@
+```yaml
+claims:
+  - item: "ltc.amount"
+    sentences:
+      - quote: "If you have more than one health plan during the year and each plan is established under a different business, you must use a separate Form 7206 to figure each plan's net earnings limit."
+        page: "i7206 p. 2"
+      - quote: "For a plan that provides long-term care insurance, the total of the amounts entered for each person on line 2 of all Form(s) 7206 can’t be more than the appropriate limit shown on line 2 for that person."
+        page: "i7206 p. 2"
+    why_uncovered: "ltc.amount takes the smaller of this form's payments and the age limit for one person. Nothing combines line 2 amounts for the same person across several Forms 7206, one per business. The question also doesn't ask whether that person's long-term care premiums are already counted on another Form 7206. A filer with long-term care plans under two businesses could therefore enter up to the full age limit on each form and exceed the per-person cap."
+    effect: "amount"
+  - item: "ltc.payments"
+    sentences:
+      - quote: "Amounts paid for health insurance coverage from retirement plan distributions that were nontaxable because you are a retired public safety officer can’t be used to figure the deduction."
+        page: "i7206 p. 1"
+      - quote: "If you are a retired public safety officer, amounts excluded from gross income, not to exceed $3,000, if the amounts (1) were paid by your retirement plan directly to the insurer for qualified health insurance premiums or (2) were received by you from that retirement plan and used to pay those premiums."
+        page: "i7206 p. 1"
+    why_uncovered: "The ltc.payments question removes premiums for months when the filer could join a subsidized employer plan. It does not tell the filer to leave out premiums paid with retirement plan distributions that a retired public safety officer excluded from income (up to $3,000). Those exclusions can cover long-term care premiums, and no question or refusal deals with them."
+    effect: "amount"
+```

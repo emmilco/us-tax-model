@@ -1,0 +1,10 @@
+verdict: "NARROW"
+findings:
+  - kind: "NARROW"
+    situation: "A filer whose Section A improvements are not related to new-home construction also paid for Section B qualified energy property installed as part of building a new home, so the filer can truthfully answer No because 'them' refers to the line 17e Section A improvements."
+    irs_text: "i5695 (2025) p. 1: 'The energy efficient home improvement credit (Part II) is only available for existing homes.'"
+    why: "Line 17e is in Section A, but line 30 also includes Section B; a No would let the tool compute and include new-construction Section B property even though Part II is only for existing homes."
+  - kind: "UNCLEAR"
+    situation: "A filer moved into a newly built home and later installed qualifying improvements not related to the original construction, and it is unclear whether the help's instruction to answer Yes for items that went in after moving into the new home applies."
+    irs_text: "f5695 (2025) p. 2 line 17e: 'Do not include expenses related to the construction of your main home, even if the improvements were made after you moved into the home.'"
+    why: "The IRS makes the after-move timing relevant only for improvements related to construction, while the help can be read to make any post-move installation in a new home a Yes."

@@ -1,0 +1,10 @@
+verdict: "COVERS"
+findings:
+  - kind: "WIDE"
+    situation: "A person born on January 1 or January 2, 1960 is treated as reaching 65 on December 31, 2024 or January 1, 2025, so they cannot die in 2025 before reaching 65, yet the condition still holds and the question is asked."
+    irs_text: "If a taxpayer was born before January 2, 1961, but died in 2025 before reaching age 65 ... A person is considered to reach age 65 on the day before the person's 65th birthday. (i1040gi p. 110)"
+    why: "Only people whose 65th birthday or the day before it fell in 2025 can die in 2025 before reaching 65, so these two 1960 birth dates cost an extra question but never carry an amount."
+  - kind: "WIDE"
+    situation: "Any living person born in 1960 or on January 1, 1961 meets the condition and is asked the question, though the answer is always No."
+    irs_text: "Death of a taxpayer in 2025. If a taxpayer was born before January 2, 1961, but died in 2025 before reaching age 65, then the taxpayer doesn't qualify for the enhanced deduction for seniors. (i1040gi p. 110)"
+    why: "The rule applies only to people who died in 2025, so for living people the gate asks a question whose line is always false. The cost is small and the gate leans to yes by design."
