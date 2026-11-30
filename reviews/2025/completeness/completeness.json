@@ -535,7 +535,7 @@
  },
  {
   "form": "dependent",
-  "subject_sha": "40a4601b195c0df9b16a0d70229ab115be037752913a41b422896078fdf50dee",
+  "subject_sha": "c20a679bc3842a1c1f468765067678e58020e2cd3fd694b19c05735d117e956a",
   "used": [
    {
     "doc": "i1040gi",
@@ -643,24 +643,38 @@
     "system_sha": "5bfd2364767f9544b845bb0822dc26891c78ca7ede0dc2ab92d6fb2fdafec298",
     "claims": [
      {
-      "item": "dependent.claimed",
+      "item": "dependent.dc_line2d",
       "sentences": [
        {
-        "quote": "If you have more than four dependents, check the box under Dependents on page 1 of Form 1040 or 1040-SR and include a statement showing the information requested in the Dependents section.",
-        "page": "i1040gi p. 17"
+        "quote": "If you completed Part III, don't include in column (d) any benefits shown on line 28.",
+        "page": "i2441 p. 3"
        }
       ],
-      "quote": "If you have more than four dependents, check the box under Dependents on page 1 of Form 1040 or 1040-SR and include a statement showing the information requested in the Dependents section.",
-      "page": "i1040gi p. 17",
-      "why_uncovered": "No encoded line, question or refusal checks the box or produces the attached statement when more than four dependents are listed. The per-person items (dependent.claimed, dependent.one) only count each person and determine their eligibility. Nothing addresses this filing-presentation requirement.",
-      "closest_item": "dependent.claimed",
-      "effect": "presentation"
+      "quote": "If you completed Part III, don't include in column (d) any benefits shown on line 28.",
+      "page": "i2441 p. 3",
+      "why_uncovered": "The dc_paid question tells the filer to include expenses paid with dependent care benefits, such as reimbursements from a dependent care account or employer payments to a provider, and says that Form 2441 subtracts the excluded benefits. The instructions say the opposite for column (d): when Part III is completed, benefits shown on line 28 must be left out of each person's column (d) amount. No question, helper or refusal shown for line 2(d) removes those benefits per person, so line 2(d), and any total built from column (d), can include them.",
+      "closest_item": "dependent.dc_line2d",
+      "effect": "amount"
+     },
+     {
+      "item": "dependent.edu_adj",
+      "sentences": [
+       {
+        "quote": "If you paid qualified education expenses in both 2025 and 2026 for an academic period that begins in the first 3 months of 2026 and you receive tax-free educational assistance or a refund, as described above, you may choose to reduce the qualified education expenses you paid in 2026 instead of reducing the qualified education expenses you paid in 2025.",
+        "page": "i8863 p. 6"
+       }
+      ],
+      "quote": "If you paid qualified education expenses in both 2025 and 2026 for an academic period that begins in the first 3 months of 2026 and you receive tax-free educational assistance or a refund, as described above, you may choose to reduce the qualified education expenses you paid in 2026 instead of reducing the qualified education expenses you paid in 2025.",
+      "page": "i8863 p. 6",
+      "why_uncovered": "Lines 2a, 2b and 2c of the worksheet (edu_a_this_year, edu_a_next_year, edu_refunds) always reduce the 2025 expenses by the tax-free assistance and refunds tied to the academic period. No question offers the choice to apply those reductions to the 2026 payments for an academic period that starts in early 2026, and no refusal covers that case. Without this choice the encoding can understate the 2025 adjusted qualified education expenses.",
+      "closest_item": "dependent.edu_adj",
+      "effect": "amount"
      }
     ],
-    "cost": 0.619048,
+    "cost": 0.687968,
     "model": "claude-opus-5-5",
-    "date": "2026-11-25",
-    "response": "reviews/raw/transcription/completeness/dependent.40a4601b195c.1.response.txt"
+    "date": "2026-11-30",
+    "response": "reviews/raw/transcription/completeness/dependent.c20a679bc384.1.response.txt"
    }
   ]
  },
@@ -688,7 +702,7 @@
  },
  {
   "form": "eic",
-  "subject_sha": "8192e267c3e4fdb492e9d69fdd545609ddf98fc7a2214406b22de2940dbb471f",
+  "subject_sha": "805745d133607ab1b2485efb74ae1d124994a0644d522a2908623e17c24ff632",
   "used": [
    {
     "doc": "i1040gi",
@@ -734,20 +748,6 @@
     "system_sha": "5bfd2364767f9544b845bb0822dc26891c78ca7ede0dc2ab92d6fb2fdafec298",
     "claims": [
      {
-      "item": "eic.check_27c",
-      "sentences": [
-       {
-        "quote": "Check the box on line 27c if you do not want to claim the earned income credit or if you have been instructed to check the box in the instructions for line 27a.",
-        "page": "i1040gi p. 43"
-       }
-      ],
-      "quote": "Check the box on line 27c if you do not want to claim the earned income credit or if you have been instructed to check the box in the instructions for line 27a.",
-      "page": "i1040gi p. 43",
-      "why_uncovered": "The helper states outright that the filer's own choice not to claim the EIC is not asked. The tool sets line 27c only when a STOP instruction applies. No question lets a filer decline the credit, and no refusal covers that choice. So line 27a is always filled for an eligible filer, and the line 27c box is never checked by election.",
-      "closest_item": "eic.check_27c",
-      "effect": "amount"
-     },
-     {
       "item": "eic.step1_ssn",
       "sentences": [
        {
@@ -755,17 +755,17 @@
         "page": "i1040gi p. 45"
        },
        {
-        "quote": "However, if you or your spouse were issued an SSN that wasn't valid for the EIC, but by the due date of your 2025 return (including extensions) you or your spouse became eligible for a social security card without “Not valid for employment” printed on it, you may claim the EIC on an original or amended 2025 return even if the social security card wasn't updated by the due date of your 2025 return (including extensions).",
+        "quote": "If your social security card reads “Valid for work only with INS authorization” or “Valid for work only with DHS authorization,” you have a valid SSN, but only if that authorization is still valid.",
         "page": "p596 p. 5"
        },
        {
-        "quote": "If an SSN for you or your spouse is missing from your return because either you or your spouse didn't have a valid SSN on or before the due date of your 2025 return (including extensions) and you later get a valid SSN, you can't file an amended return to claim the EIC.",
+        "quote": "However, if you or your spouse were issued an SSN that wasn’t valid for the EIC, but by the due date of your 2025 return (including extensions) you or your spouse became eligible for a social security card without “Not valid for employment” printed on it, you may claim the EIC on an original or amended 2025 return even if the social security card wasn’t updated by the due date of your 2025 return (including extensions).",
         "page": "p596 p. 5"
        }
       ],
-      "quote": "However, if “Valid for Work Only With DHS Authorization” is printed on your social security card, your SSN is valid for EIC purposes only as long as the DHS authorization is still valid. / However, if you or your spouse were issued an SSN that wasn't valid for the EIC, but by the due date of your 2025 return (including extensions) you or your spouse became eligible for a social security card without “Not valid for employment” printed on it, you may claim the EIC on an original or amended 2025 return even if the social security card wasn't updated by the due date of your 2025 return (including extensions). / If an SSN for you or your spouse is missing from your return because either you or your spouse didn't have a valid SSN on or before the due date of your 2025 return (including extensions) and you later get a valid SSN, you can't file an amended return to claim the EIC.",
+      "quote": "However, if “Valid for Work Only With DHS Authorization” is printed on your social security card, your SSN is valid for EIC purposes only as long as the DHS authorization is still valid. / If your social security card reads “Valid for work only with INS authorization” or “Valid for work only with DHS authorization,” you have a valid SSN, but only if that authorization is still valid. / However, if you or your spouse were issued an SSN that wasn’t valid for the EIC, but by the due date of your 2025 return (including extensions) you or your spouse became eligible for a social security card without “Not valid for employment” printed on it, you may claim the EIC on an original or amended 2025 return even if the social security card wasn’t updated by the due date of your 2025 return (including extensions).",
       "page": "i1040gi p. 45; p596 p. 5",
-      "why_uncovered": "The Step 1, question 2 helper has no question text. It cites only the general 'Not Valid for Employment' definition. Nothing asks whether a card's DHS work authorization was still valid. Nothing asks whether a 'Not valid for employment' holder became eligible for an unrestricted card by the due date. Nothing refuses amended-return claims after an SSN is obtained late.",
+      "why_uncovered": "eic.step1_ssn uses only one rule: an SSN marked \"Not Valid for Employment\" and issued only for federally funded benefits is not valid. No question, input or refusal checks whether a card limited to work with DHS (or INS) authorization still has valid authorization. Nothing checks for a filer who became eligible for an unrestricted card by the due date of the return but still holds the old card. The first rule can turn a valid-looking SSN into an invalid one, and the second can turn an invalid-looking SSN into a valid one.",
       "closest_item": "eic.step1_ssn",
       "effect": "eligibility"
      },
@@ -779,15 +779,43 @@
       ],
       "quote": "Don’t include on these lines any statutory employee income, any net profit from services performed as a notary public, any amount exempt from self-employment tax as the result of the filing and approval of Form 4029 or Form 4361, or any other amounts exempt from self-employment tax.",
       "page": "i1040gi p. 47",
-      "why_uncovered": "The Worksheet B lines 1e and 2c helper takes Schedule SE and Schedule C amounts directly. Schedule C is in scope through eic.sc_count. Nothing removes a notary public's net profit, Form 4029 or 4361 exempt amounts, or other SE-exempt amounts from Schedule C line 31 or the Schedule SE figures. No question or refusal addresses these amounts. Statutory employee income alone is refused.",
+      "why_uncovered": "eic.wsb_se takes Worksheet B lines 1e and 2c from Schedule SE and Schedule C line 31. No input or refusal removes net profit from notary public services or amounts exempt from self-employment tax under an approved Form 4029. This matters most in Part 2, where Schedule C line 31 is used directly. The existing refusals cover only clergy (Form 4361) and statutory employees, not notary income or Form 4029 exemptions.",
       "closest_item": "eic.wsb_se",
       "effect": "amount"
+     },
+     {
+      "item": "eic.check_27c",
+      "sentences": [
+       {
+        "quote": "Check the box on line 27c if you do not want to claim the earned income credit or if you have been instructed to check the box in the instructions for line 27a.",
+        "page": "i1040gi p. 43"
+       }
+      ],
+      "quote": "Check the box on line 27c if you do not want to claim the earned income credit or if you have been instructed to check the box in the instructions for line 27a.",
+      "page": "i1040gi p. 43",
+      "why_uncovered": "eic.check_27c says outright that the filer's own choice not to claim the EIC is not asked. No question or refusal covers it, so a filer who chooses not to claim still gets a credit on line 27a and no check on line 27c.",
+      "closest_item": "eic.check_27c",
+      "effect": "amount"
+     },
+     {
+      "item": "eic.us_home",
+      "sentences": [
+       {
+        "quote": "If your main home (and spouse’s if filing a joint return) was in the United States for more than half of 2025, check the box to the right of the address block on page 1 of Form 1040 or 1040–SR.",
+        "page": "i1040gi p. 42"
+       }
+      ],
+      "quote": "If your main home (and spouse’s if filing a joint return) was in the United States for more than half of 2025, check the box to the right of the address block on page 1 of Form 1040 or 1040–SR.",
+      "page": "i1040gi p. 42",
+      "why_uncovered": "eic.us_home asks whether the main home was in the United States, but no encoded item checks the box to the right of the address block on Form 1040 page 1 when the answer is yes. This box is required both for filers with no qualifying child and, through Step 3, for filers with a qualifying child.",
+      "closest_item": "eic.us_home",
+      "effect": "presentation"
      }
     ],
-    "cost": 0.399828,
+    "cost": 0.43164399999999997,
     "model": "claude-opus-5-5",
-    "date": "2026-11-23",
-    "response": "reviews/raw/transcription/completeness/eic.8192e267c3e4.1.response.txt"
+    "date": "2026-11-30",
+    "response": "reviews/raw/transcription/completeness/eic.805745d13360.1.response.txt"
    }
   ]
  },
@@ -3647,7 +3675,7 @@
  },
  {
   "form": "f8889",
-  "subject_sha": "e708bd13a8743cab14b021dfa209f01a03bb3cb11d1ad41d5ca6c4ca8bed9a9c",
+  "subject_sha": "782517366e3e5bbc45347eab16811feef434d916a0b4c2c81d2743d18b560bc8",
   "used": [
    {
     "doc": "i1040gi",
@@ -3704,14 +3732,72 @@
     "system_sha": "5bfd2364767f9544b845bb0822dc26891c78ca7ede0dc2ab92d6fb2fdafec298",
     "claims": [
      {
+      "item": "f8889.coverage_year",
+      "sentences": [
+       {
+        "quote": "An HDHP is a health plan that meets the following requirements.",
+        "page": "i8889 p. 3"
+       },
+       {
+        "quote": "If either the deductible for the family as a whole or the deductible for an individual family member is less than the minimum annual deductible for family coverage, the plan doesn't qualify as an HDHP.",
+        "page": "p969 p. 4"
+       },
+       {
+        "quote": "Plans in which substantially all of the coverage is through the items listed earlier aren't HDHPs.",
+        "page": "p969 p. 5"
+       },
+       {
+        "quote": "You can have a prescription drug plan, either as part of your HDHP or a separate plan (or rider), and qualify as an eligible individual if the plan doesn't provide benefits until the minimum annual deductible of the HDHP has been met.",
+        "page": "p969 p. 5"
+       },
+       {
+        "quote": "If you can receive benefits before that deductible is met, you aren't an eligible individual.",
+        "page": "p969 p. 5"
+       }
+      ],
+      "quote": "An HDHP is a health plan that meets the following requirements. / If either the deductible for the family as a whole or the deductible for an individual family member is less than the minimum annual deductible for family coverage, the plan doesn't qualify as an HDHP. / Plans in which substantially all of the coverage is through the items listed earlier aren't HDHPs. / You can have a prescription drug plan, either as part of your HDHP or a separate plan (or rider), and qualify as an eligible individual if the plan doesn't provide benefits until the minimum annual deductible of the HDHP has been met. / If you can receive benefits before that deductible is met, you aren't an eligible individual.",
+      "page": "i8889 p. 3; p969 p. 4; p969 p. 5",
+      "why_uncovered": "The coverage questions (coverage_year, months_eligible, dec_coverage) and clear_all_year ask only whether the filer had 'a high-deductible health plan'. They never apply the 2025 HDHP tests: the minimum deductible, the out-of-pocket maximum, and the rule that an embedded individual deductible below the family minimum disqualifies a family plan. They also never apply the rule that a plan made up mostly of disregarded coverage is not an HDHP. A prescription drug plan that pays before the deductible is met is not covered either. It is not a listed disregarded coverage, and the questions never say it makes the filer ineligible. No refusal covers a plan that fails these tests.",
+      "closest_item": "f8889.coverage_year",
+      "effect": "eligibility"
+     },
+     {
+      "item": "f8889.fsa",
+      "sentences": [
+       {
+        "quote": "Coverage during a grace period by a general purpose health FSA is allowed if the balance in the health FSA at the end of its prior-year plan is zero.",
+        "page": "p969 p. 5"
+       }
+      ],
+      "quote": "Coverage during a grace period by a general purpose health FSA is allowed if the balance in the health FSA at the end of its prior-year plan is zero.",
+      "page": "p969 p. 5",
+      "why_uncovered": "The FSA question has the filer count any general-purpose health FSA coverage at any time in 2025. It excludes only limited-purpose, post-deductible, suspended and retiree-only arrangements. It has no exception for a grace period with a zero balance, so a filer who qualifies under this exception is treated as not eligible.",
+      "closest_item": "f8889.fsa",
+      "effect": "eligibility"
+     },
+     {
+      "item": "f8889.line2",
+      "sentences": [
+       {
+        "quote": "Contributions to an HSA must be made in cash.",
+        "page": "p969 p. 5"
+       },
+       {
+        "quote": "Contributions of stock or property aren't allowed.",
+        "page": "p969 p. 5"
+       }
+      ],
+      "quote": "Contributions to an HSA must be made in cash. / Contributions of stock or property aren't allowed.",
+      "page": "p969 p. 5",
+      "why_uncovered": "The line 2 question asks for the contributions made, without limiting them to cash. Nothing asks whether stock or property was contributed, and nothing refuses that case.",
+      "closest_item": "f8889.line2",
+      "effect": "amount"
+     },
+     {
       "item": "f8889.line13_figured",
       "sentences": [
        {
-        "quote": "Also include on your 2025 Form 8889, line 13, the smaller of: • Form 5329, line 43; or • The excess, if any, of Form 5329, line 42, over Form 5329, line 44.",
-        "page": "i5329 p. 8"
-       },
-       {
-        "quote": "Note. If the amount on line 2 is less than the amount on line 12 and you have prior year excess contributions, see Prior Year Excess Contributions, later.",
+        "quote": "If the amount on line 2 is less than the amount on line 12 and you have prior year excess contributions, see Prior Year Excess Contributions, later.",
         "page": "i8889 p. 8"
        },
        {
@@ -3719,17 +3805,21 @@
         "page": "i8889 p. 8"
        },
        {
-        "quote": "You may be able to deduct excess contributions for previous years that are still in your HSA.",
-        "page": "p969 p. 8"
+        "quote": "Also include on your 2025 Form 8889, line 13, the smaller of:",
+        "page": "i5329 p. 8"
        },
        {
         "quote": "The excess contribution you can deduct for the current year is the lesser of the following two amounts.",
         "page": "p969 p. 8"
+       },
+       {
+        "quote": "Enter the amount from line 48 of your 2024 Form 5329 only if the amount on line 49 of your 2024 Form 5329 is more than zero.",
+        "page": "i5329 p. 8"
        }
       ],
-      "quote": "Also include on your 2025 Form 8889, line 13, the smaller of: • Form 5329, line 43; or • The excess, if any, of Form 5329, line 42, over Form 5329, line 44. / Note. If the amount on line 2 is less than the amount on line 12 and you have prior year excess contributions, see Prior Year Excess Contributions, later. / If your current year contributions from line 2 are less than your current year maximum HSA contribution limit shown on line 12 and you have prior year excess contributions, see the Instructions for Form 5329, Part VII, line 43, for more information. / You may be able to deduct excess contributions for previous years that are still in your HSA. / The excess contribution you can deduct for the current year is the lesser of the following two amounts.",
-      "page": "i5329 p. 8; i8889 p. 8; p969 p. 8",
-      "why_uncovered": "Line 13 is always the smaller of line 2 and line 12. No question asks about excess contributions from earlier years still in the HSA (2024 Form 5329 lines 48/49), and no refusal fires for them. A filer whose contributions are under the limit therefore loses the extra deduction for carried-over excess. The excess_withdrawn refusal covers only 2025 excess that was withdrawn, not prior-year excess that stays in the account.",
+      "quote": "If the amount on line 2 is less than the amount on line 12 and you have prior year excess contributions, see Prior Year Excess Contributions, later. / If your current year contributions from line 2 are less than your current year maximum HSA contribution limit shown on line 12 and you have prior year excess contributions, see the Instructions for Form 5329, Part VII, line 43, for more information. / Also include on your 2025 Form 8889, line 13, the smaller of: / The excess contribution you can deduct for the current year is the lesser of the following two amounts. / Enter the amount from line 48 of your 2024 Form 5329 only if the amount on line 49 of your 2024 Form 5329 is more than zero.",
+      "page": "i8889 p. 8; i5329 p. 8; p969 p. 8",
+      "why_uncovered": "Line 13 is computed only as the smaller of line 2 or line 12. No question asks about excess contributions left over from earlier years (2024 Form 5329 lines 48/49), and no refusal covers them. So the deduction allowed for prior-year excess contributions is never added to line 13.",
       "closest_item": "f8889.line13_figured",
       "effect": "amount"
      },
@@ -3747,74 +3837,8 @@
       ],
       "quote": "Do not include the distribution of an excess contribution taken out after the due date, including extensions, of your return even if used for qualified medical expenses. / However, the distribution of an excess contribution taken out after the due date, including extensions, of your return is subject to tax even if used for qualified medical expenses.",
       "page": "i8889 p. 8; p969 p. 9",
-      "why_uncovered": "The line 15 question lists which expenses and people count, but it never excludes distributions of excess contributions taken out after the return due date. The excess_withdrawn refusal covers only withdrawals made by the due date. The distribution-code refusal (code 2) does not reliably catch a late removal of excess that the trustee reports as a normal distribution. Such an amount could be wrongly put on line 15 and left untaxed.",
+      "why_uncovered": "The medical_all and medical questions count every distribution used for qualified medical expenses. Neither excludes a late withdrawal of an excess contribution. The excess_withdrawn refusal covers only withdrawals made by the due date of the 2025 return. The dist_code refusal (code 2) does not reliably catch late excess withdrawals that the trustee reports as normal distributions (code 1).",
       "closest_item": "f8889.medical",
-      "effect": "amount"
-     },
-     {
-      "item": "f8889.fsa",
-      "sentences": [
-       {
-        "quote": "Coverage during a grace period by a general purpose health FSA is allowed if the balance in the health FSA at the end of its prior-year plan is zero.",
-        "page": "p969 p. 5"
-       },
-       {
-        "quote": "When the suspension period ends, you are no longer eligible to make contributions to an HSA.",
-        "page": "p969 p. 5"
-       }
-      ],
-      "quote": "Coverage during a grace period by a general purpose health FSA is allowed if the balance in the health FSA at the end of its prior-year plan is zero. / When the suspension period ends, you are no longer eligible to make contributions to an HSA.",
-      "page": "p969 p. 5",
-      "why_uncovered": "The FSA/HRA question counts any general-purpose health FSA coverage at any time in 2025 as disqualifying. It does not tell the filer that grace-period coverage with a zero prior-year balance is allowed. It also excludes a 'suspended HRA' outright, without saying that coverage after the suspension period ends disqualifies. Both answers drive whether the filer is an eligible individual in every month.",
-      "closest_item": "f8889.fsa",
-      "effect": "eligibility"
-     },
-     {
-      "item": "f8889.coverage_year",
-      "sentences": [
-       {
-        "quote": "An HDHP is a health plan that meets the following requirements.",
-        "page": "i8889 p. 3"
-       },
-       {
-        "quote": "If either the deductible for the family as a whole or the deductible for an individual family member is less than the minimum annual deductible for family coverage, the plan doesn't qualify as an HDHP.",
-        "page": "p969 p. 4"
-       },
-       {
-        "quote": "Plans in which substantially all of the coverage is through the items listed earlier aren't HDHPs.",
-        "page": "p969 p. 5"
-       },
-       {
-        "quote": "If you can receive benefits before that deductible is met, you aren't an eligible individual.",
-        "page": "p969 p. 5"
-       }
-      ],
-      "quote": "An HDHP is a health plan that meets the following requirements. / If either the deductible for the family as a whole or the deductible for an individual family member is less than the minimum annual deductible for family coverage, the plan doesn't qualify as an HDHP. / Plans in which substantially all of the coverage is through the items listed earlier aren't HDHPs. / If you can receive benefits before that deductible is met, you aren't an eligible individual.",
-      "page": "i8889 p. 3; p969 p. 4; p969 p. 5",
-      "why_uncovered": "The coverage questions (coverage_year, dec_coverage, months_eligible, clear_all_year) assume the filer knows the plan is an HDHP. None states the minimum deductible and out-of-pocket tests, or that a family plan with an embedded individual deductible below the family minimum is not an HDHP. None says a plan made up substantially of disregarded coverage is not an HDHP. The disregarded-coverage list in clear_all_year also omits the rule that a prescription drug plan paying benefits before the HDHP deductible disqualifies.",
-      "closest_item": "f8889.coverage_year",
-      "effect": "eligibility"
-     },
-     {
-      "item": "f8889.line2",
-      "sentences": [
-       {
-        "quote": "Contributions to an HSA must be made in cash. Contributions of stock or property aren't allowed.",
-        "page": "p969 p. 5"
-       },
-       {
-        "quote": "The partner, if an eligible individual as defined in section 223(c)(1), is entitled to deduct the amount of the contributions made to the partner’s HSA during the tax year as an adjustment to gross income on their federal income tax return.",
-        "page": "p969 p. 7"
-       },
-       {
-        "quote": "The shareholder-employee can deduct the contribution made to the shareholder-employee’s HSA.",
-        "page": "p969 p. 8"
-       }
-      ],
-      "quote": "Contributions to an HSA must be made in cash. Contributions of stock or property aren't allowed. / The partner, if an eligible individual as defined in section 223(c)(1), is entitled to deduct the amount of the contributions made to the partner’s HSA during the tax year as an adjustment to gross income on their federal income tax return. / The shareholder-employee can deduct the contribution made to the shareholder-employee’s HSA.",
-      "page": "p969 p. 5; p969 p. 7; p969 p. 8",
-      "why_uncovered": "The line 2 question tells the filer to leave out 'employer contributions'. It does not say that contributions by a partnership to a partner, or by an S corporation to a 2% shareholder-employee, are deductible on line 2 rather than excluded on line 9. It also does not say that non-cash contributions are not allowed. A partner or 2% shareholder would likely put these amounts on line 9 and lose the deduction.",
-      "closest_item": "f8889.line2",
       "effect": "amount"
      },
      {
@@ -3831,15 +3855,15 @@
       ],
       "quote": "If you were covered, or considered covered, by a self-only HDHP and a family HDHP at different times during the year, check the box for the plan that was in effect for a longer period. / If, on the first day of the last month of your tax year (December 1 for most taxpayers), you had family coverage, check the “family” box.",
       "page": "i8889 p. 4",
-      "why_uncovered": "No encoded item computes the Form 8889 line 1 self-only/family checkbox. The coverage helpers determine amounts but never produce the box required by these rules.",
+      "why_uncovered": "Form 8889 line 1 (the self-only or family checkbox) is not encoded. The coverage helpers set the line 3 amounts but never pick the box for a filer whose coverage changed during the year.",
       "closest_item": "f8889.coverage",
       "effect": "presentation"
      }
     ],
-    "cost": 0.40048799999999996,
+    "cost": 0.40825599999999995,
     "model": "claude-opus-5-5",
-    "date": "2026-11-25",
-    "response": "reviews/raw/transcription/completeness/f8889.e708bd13a874.1.response.txt"
+    "date": "2026-11-30",
+    "response": "reviews/raw/transcription/completeness/f8889.782517366e3e.1.response.txt"
    }
   ]
  },
@@ -4600,7 +4624,7 @@
  },
  {
   "form": "household",
-  "subject_sha": "20e1040b33f394b2250933292d61bb76a11ee5c10fcc9c7fef13cd773f80b894",
+  "subject_sha": "11a078ffec68cbd40dd5d2221af43c35082be0d64d57af98e991ae1391f9a4a9",
   "used": [
    {
     "doc": "i1040gi",
@@ -4716,20 +4740,64 @@
     "system_sha": "5bfd2364767f9544b845bb0822dc26891c78ca7ede0dc2ab92d6fb2fdafec298",
     "claims": [
      {
-      "item": "household.hoh_eligible",
+      "item": "household.filing_status_conflict",
       "sentences": [
        {
-        "quote": "If the child isn’t claimed as your dependent, enter the child’s name in the entry space below qualifying surviving spouse. If you don’t enter the name, it will take us longer to process your return.",
+        "quote": "Generally, a married couple can't file a joint return if either spouse is a nonresident alien at any time during the year.",
+        "page": "i1040gi p. 13"
+       },
+       {
+        "quote": "To make either choice for 2025, you and your spouse must file a joint return and attach a statement, signed by both spouses, to your return.",
         "page": "i1040gi p. 14"
        },
        {
-        "quote": "If the child who qualifies you for this filing status isn’t claimed as your dependent in the Dependents section of Form 1040 or 1040-SR, enter the child’s name in the entry space below the filing status checkboxes.",
-        "page": "p501 p. 8"
+        "quote": "If you and your spouse are making either of these choices to be treated as U.S. residents for 2025, check the box in the Filing Status section and enter the name of the nonresident spouse or dual-status spouse(s) (whichever applies to you) in the entry space.",
+        "page": "i1040gi p. 14"
        }
       ],
-      "quote": "If the child isn’t claimed as your dependent, enter the child’s name in the entry space below qualifying surviving spouse. If you don’t enter the name, it will take us longer to process your return. / If the child who qualifies you for this filing status isn’t claimed as your dependent in the Dependents section of Form 1040 or 1040-SR, enter the child’s name in the entry space below the filing status checkboxes.",
-      "page": "i1040gi p. 14; p501 p. 8",
-      "why_uncovered": "The encoding decides head of household eligibility from Tests 1 and 2. That includes Test 2 item 4, a qualifying child who is not your dependent. Nothing in the encoding asks for, or tells the filer to enter, the name of a qualifying child who is not claimed as a dependent. The married filing separately spouse-name rule has a notice (household.mfs_spouse_notice), but this entry has no equivalent.",
+      "quote": "Generally, a married couple can't file a joint return if either spouse is a nonresident alien at any time during the year. / To make either choice for 2025, you and your spouse must file a joint return and attach a statement, signed by both spouses, to your return. / If you and your spouse are making either of these choices to be treated as U.S. residents for 2025, check the box in the Filing Status section and enter the name of the nonresident spouse or dual-status spouse(s) (whichever applies to you) in the entry space.",
+      "page": "i1040gi p. 13; i1040gi p. 14",
+      "why_uncovered": "The filing-status conflict gate only compares the filing status with marriage, death and divorce facts. No question, check or refusal covers a joint return where a spouse was a nonresident alien during the year and no resident election was made. Nothing asks about the election statement or the Filing Status box and name entry either. The nonresident alien question in considered_unmarried applies only to head of household, and the EIC refusal for nonresident aliens on another form covers only the EIC.",
+      "closest_item": "household.filing_status_conflict",
+      "effect": "eligibility"
+     },
+     {
+      "item": "household.test2_persons",
+      "sentences": [
+       {
+        "quote": "A person can't qualify more than one taxpayer to use the head of household filing status for the year.",
+        "page": "p501 p. 10"
+       },
+       {
+        "quote": "You can claim head of household filing status if all the following statements are true.",
+        "page": "p501 p. 9"
+       },
+       {
+        "quote": "In the year of the kidnapping, the child lived with you for more than half the part of the year before the kidnapping.",
+        "page": "p501 p. 10"
+       },
+       {
+        "quote": "You would have qualified for head of household filing status if the child hadn't been kidnapped.",
+        "page": "p501 p. 10"
+       }
+      ],
+      "quote": "A person can't qualify more than one taxpayer to use the head of household filing status for the year. / You can claim head of household filing status if all the following statements are true. / In the year of the kidnapping, the child lived with you for more than half the part of the year before the kidnapping. / You would have qualified for head of household filing status if the child hadn't been kidnapped.",
+      "page": "p501 p. 10; p501 p. 9",
+      "why_uncovered": "The Test 2 count and the absence gate deal only with temporary absences. The kidnapped-child rule is excluded only for qualifying surviving spouse (inside the qss_eligible question), and nothing refuses or asks about it for head of household. Nothing asks whether the same person also qualifies another taxpayer for head of household.",
+      "closest_item": "household.test2_persons",
+      "effect": "eligibility"
+     },
+     {
+      "item": "household.hoh_eligible",
+      "sentences": [
+       {
+        "quote": "If the child isn't claimed as your dependent, enter the child's name in the entry space below qualifying surviving spouse.",
+        "page": "i1040gi p. 14"
+       }
+      ],
+      "quote": "If the child isn't claimed as your dependent, enter the child's name in the entry space below qualifying surviving spouse.",
+      "page": "i1040gi p. 14",
+      "why_uncovered": "There is a notice for the spouse's name on a married filing separately return. Nothing tells a head of household filer to enter the name of a qualifying child who isn't claimed as a dependent (Test 2 items 2–4).",
       "closest_item": "household.hoh_eligible",
       "effect": "presentation"
      },
@@ -4737,51 +4805,43 @@
       "item": "household.qss_eligible",
       "sentences": [
        {
-        "quote": "If the child isn’t claimed as your dependent, enter the child’s name in the entry space. If you don’t enter the name, it will take us longer to process your return.",
+        "quote": "If the child isn't claimed as your dependent, enter the child's name in the entry space.",
         "page": "i1040gi p. 15"
-       },
-       {
-        "quote": "If the child isn’t claimed as your dependent in the Dependents section on Form 1040 or 1040-SR, enter the child’s name in the entry space below the filing status checkboxes.",
-        "page": "p501 p. 11"
        }
       ],
-      "quote": "If the child isn’t claimed as your dependent, enter the child’s name in the entry space. If you don’t enter the name, it will take us longer to process your return. / If the child isn’t claimed as your dependent in the Dependents section on Form 1040 or 1040-SR, enter the child’s name in the entry space below the filing status checkboxes.",
-      "page": "i1040gi p. 15; p501 p. 11",
-      "why_uncovered": "The qualifying surviving spouse question accepts a child you could claim but do not claim. The encoding tells the filer to list such a child, but it never tells the filer to enter that child's name in the filing-status entry space. No notice or line covers this requirement.",
+      "quote": "If the child isn't claimed as your dependent, enter the child's name in the entry space.",
+      "page": "i1040gi p. 15",
+      "why_uncovered": "The qss_no_child_notice only asks the filer to list a child among the household members. Nothing tells the filer to enter the name of a child who isn't claimed as a dependent in the Filing Status entry space.",
       "closest_item": "household.qss_eligible",
       "effect": "presentation"
      },
      {
-      "item": "household.filing_status_conflict",
+      "item": "household.hsa_both",
       "sentences": [
        {
-        "quote": "Generally, a married couple can’t file a joint return if either spouse is a nonresident alien at any time during the year.",
-        "page": "i1040gi p. 13"
+        "quote": "If you and your spouse are considered covered by a family HDHP, you are considered covered by a family HDHP regardless of whether you file jointly or separately.",
+        "page": "i8889 p. 4"
        },
        {
-        "quote": "If you and your spouse are making either of these choices to be treated as U.S. residents for 2025, check the box in the Filing Status section and enter the name of the nonresident spouse or dual-status spouse(s) (whichever applies to you) in the entry space.",
-        "page": "i1040gi p. 14"
+        "quote": "Spouses who have separate HSAs and had family coverage under an HDHP at any time during 2025, use the following rules to figure the amount on line 6.",
+        "page": "i8889 p. 7"
        },
        {
-        "quote": "To make either choice for 2025, you and your spouse must file a joint return and attach a statement, signed by both spouses, to your return.",
-        "page": "i1040gi p. 14"
-       },
-       {
-        "quote": "You can only make this choice for 1 year, and it does not apply to any future years.",
-        "page": "i1040gi p. 14"
+        "quote": "After that reduction, the contribution limit is split equally between the spouses unless you agree on a different division.",
+        "page": "p969 p. 6"
        }
       ],
-      "quote": "Generally, a married couple can’t file a joint return if either spouse is a nonresident alien at any time during the year. / If you and your spouse are making either of these choices to be treated as U.S. residents for 2025, check the box in the Filing Status section and enter the name of the nonresident spouse or dual-status spouse(s) (whichever applies to you) in the entry space. / To make either choice for 2025, you and your spouse must file a joint return and attach a statement, signed by both spouses, to your return. / You can only make this choice for 1 year, and it does not apply to any future years.",
-      "page": "i1040gi p. 13; i1040gi p. 14",
-      "why_uncovered": "The filing-status conflict and roster checks compare married filing jointly only with marriage at year end and a 2025 death. No question asks whether either spouse on a joint return was a nonresident or dual-status alien during 2025, or whether the election to be treated as residents was made with the required signed statement and the Filing Status box and name entry. The encoding mentions the election only in the head of household considered-unmarried question. The EIC nonresident refusal applies only to the EIC, not to whether a joint return is allowed at all.",
-      "closest_item": "household.filing_status_conflict",
-      "effect": "eligibility"
+      "quote": "If you and your spouse are considered covered by a family HDHP, you are considered covered by a family HDHP regardless of whether you file jointly or separately. / Spouses who have separate HSAs and had family coverage under an HDHP at any time during 2025, use the following rules to figure the amount on line 6. / After that reduction, the contribution limit is split equally between the spouses unless you agree on a different division.",
+      "page": "i8889 p. 4; i8889 p. 7; p969 p. 6",
+      "why_uncovered": "The HSA spouse helpers (hsa_both, hsa_family_sum, hsa_step1_sum, hsa_share_sum) count only Forms 8889 for people on the return, so they work only on a joint return. On a married filing separately return, the spouse with family coverage isn't on the return. Nothing asks about that spouse's coverage or HSA, or about the agreed split, and there is no refusal for this case.",
+      "closest_item": "household.hsa_both",
+      "effect": "amount"
      }
     ],
-    "cost": 0.45110799999999995,
+    "cost": 0.499536,
     "model": "claude-opus-5-5",
-    "date": "2026-11-25",
-    "response": "reviews/raw/transcription/completeness/household.20e1040b33f3.1.response.txt"
+    "date": "2026-11-30",
+    "response": "reviews/raw/transcription/completeness/household.11a078ffec68.1.response.txt"
    }
   ]
  },
@@ -4850,7 +4910,7 @@
  },
  {
   "form": "ira",
-  "subject_sha": "fb75e005e383783291ba0bcf8ff6ee19dcb05744da7c82bb95e4e0c37a57db33",
+  "subject_sha": "98ffd18b381fa6fb63dd5d1bf51fa9cf9ca0e0dc5928bbc34f9015c8e24f98f6",
   "used": [
    {
     "doc": "i1040gi",
@@ -4911,34 +4971,8 @@
     "system_sha": "5bfd2364767f9544b845bb0822dc26891c78ca7ede0dc2ab92d6fb2fdafec298",
     "claims": [
      {
-      "item": "ira.line11a",
-      "sentences": [
-       {
-        "quote": "7. Don’t include rollover contributions in figuring your deduction.",
-        "page": "i1040gi p. 95"
-       },
-       {
-        "quote": "8. Don’t include trustees’ fees that were billed separately and paid by you for your IRA.",
-        "page": "i1040gi p. 95"
-       }
-      ],
-      "quote": "7. Don’t include rollover contributions in figuring your deduction. / 8. Don’t include trustees’ fees that were billed separately and paid by you for your IRA.",
-      "page": "i1040gi p. 95",
-      "why_uncovered": "Lines 11a/11b and ira.contrib_total take the filer's traditional IRA contributions for 2025. No question, screen or refusal tells the filer to leave out rollover contributions or separately billed trustees' fees paid to the IRA trustee. The reservist-repayment screen covers only qualified reservist repayments.",
-      "closest_item": "ira.line11a",
-      "effect": "amount"
-     },
-     {
       "item": "ira.over_comp",
       "sentences": [
-       {
-        "quote": "10. If the total of your IRA deduction on line 20 plus any nondeductible contributions to your traditional IRAs shown on Form 8606 is less than your total traditional IRA contributions for 2025, see Pub. 590-A for special rules.",
-        "page": "i1040gi p. 95"
-       },
-       {
-        "quote": "If you aren’t married filing jointly, your limit on contributions to traditional and Roth IRAs is generally the smaller of $7,000 ($8,000 if age 50 or older at the end of 2025) or your taxable compensation (defined below).",
-        "page": "i8606 p. 5"
-       },
        {
         "quote": "Generally, an excess contribution is the amount contributed to your traditional IRAs for the year that is more than the smaller of: • $7,000 ($8,000 if you are age 50 or older), or • Your taxable compensation for the year.",
         "page": "p590a p. 35"
@@ -4946,26 +4980,34 @@
        {
         "quote": "In general, if the excess contributions for a year aren’t withdrawn by the date your return for the year is due (including extensions), you are subject to a 6% tax.",
         "page": "p590a p. 35"
+       },
+       {
+        "quote": "You must pay the 6% tax each year on excess amounts that remain in your traditional IRA at the end of your tax year.",
+        "page": "p590a p. 35"
+       },
+       {
+        "quote": "10. If the total of your IRA deduction on line 20 plus any nondeductible contributions to your traditional IRAs shown on Form 8606 is less than your total traditional IRA contributions for 2025, see Pub. 590-A for special rules.",
+        "page": "i1040gi p. 95"
        }
       ],
-      "quote": "10. If the total of your IRA deduction on line 20 plus any nondeductible contributions to your traditional IRAs shown on Form 8606 is less than your total traditional IRA contributions for 2025, see Pub. 590-A for special rules. / If you aren’t married filing jointly, your limit on contributions to traditional and Roth IRAs is generally the smaller of $7,000 ($8,000 if age 50 or older at the end of 2025) or your taxable compensation (defined below). / Generally, an excess contribution is the amount contributed to your traditional IRAs for the year that is more than the smaller of: • $7,000 ($8,000 if you are age 50 or older), or • Your taxable compensation for the year. / In general, if the excess contributions for a year aren’t withdrawn by the date your return for the year is due (including extensions), you are subject to a 6% tax.",
-      "page": "i1040gi p. 95; i8606 p. 5; p590a p. 35",
-      "why_uncovered": "ira.over_comp refuses only when contributions exceed the compensation on line 10. Nothing refuses or handles contributions above the $7,000/$8,000 dollar limit when compensation is higher. Examples: a single filer contributing more than $7,000 to traditional IRAs, or a combined traditional and Roth total above the limit on a non-joint return. In these cases line 12 silently caps the deduction, and the excess-contribution special rules are never triggered.",
+      "quote": "Generally, an excess contribution is the amount contributed to your traditional IRAs for the year that is more than the smaller of: • $7,000 ($8,000 if you are age 50 or older), or • Your taxable compensation for the year. / In general, if the excess contributions for a year aren’t withdrawn by the date your return for the year is due (including extensions), you are subject to a 6% tax. / You must pay the 6% tax each year on excess amounts that remain in your traditional IRA at the end of your tax year. / 10. If the total of your IRA deduction on line 20 plus any nondeductible contributions to your traditional IRAs shown on Form 8606 is less than your total traditional IRA contributions for 2025, see Pub. 590-A for special rules.",
+      "page": "p590a p. 35; i1040gi p. 95",
+      "why_uncovered": "The ira.over_comp gate refuses only when contributions are more than the compensation on line 10. Contributions above the $7,000 ($8,000 at age 50 or older) dollar limit per person, with enough compensation, are not refused or asked about. Line 12 caps the deduction, but the excess contribution goes unhandled, along with its 6% additional tax and the item 10 special rules.",
       "closest_item": "ira.over_comp",
       "effect": "amount"
      },
      {
-      "item": "ira.line1a",
+      "item": "ira.line11a",
       "sentences": [
        {
-        "quote": "You are also covered by a plan if you were self-employed and had a SEP, SIMPLE, or qualified retirement plan.",
-        "page": "i1040gi p. 96"
+        "quote": "8. Don’t include trustees’ fees that were billed separately and paid by you for your IRA.",
+        "page": "i1040gi p. 95"
        }
       ],
-      "quote": "You are also covered by a plan if you were self-employed and had a SEP, SIMPLE, or qualified retirement plan.",
-      "page": "i1040gi p. 96",
-      "why_uncovered": "Line 1a and ira.cov_you show no filer question defining coverage. Only the married-filing-separately spouse question mentions coverage through self-employment. Nothing ensures a self-employed filer (or a joint-return spouse, line 1b) with their own SEP, SIMPLE or qualified plan is treated as covered.",
-      "closest_item": "ira.line1a",
+      "quote": "8. Don’t include trustees’ fees that were billed separately and paid by you for your IRA.",
+      "page": "i1040gi p. 95",
+      "why_uncovered": "No question or screen tells the filer to leave separately billed trustees' fees out of the traditional IRA contributions entered on line 11. If the filer includes them, line 11 is overstated and so is the line 12 deduction.",
+      "closest_item": "ira.line11a",
       "effect": "amount"
      },
      {
@@ -4982,15 +5024,15 @@
       ],
       "quote": "If you are married filing separately and you lived apart from your spouse for all of 2025, check the box on line 20. / If you don’t check the box on line 20, you may get a math error notice from the IRS.",
       "page": "i1040gi p. 96",
-      "why_uncovered": "The encoding computes the line 20 amount and uses the lived-apart fact for coverage and line 2. However, no item produces the line 20 checkbox entry for a married-filing-separately filer who lived apart all year.",
+      "why_uncovered": "The encoding uses the lived-apart fact only to decide whether the spouse's coverage counts. No encoded item produces the required checkbox on Schedule 1, line 20 for a married filing separately filer who lived apart all year.",
       "closest_item": "ira.line20",
       "effect": "presentation"
      }
     ],
-    "cost": 0.232812,
+    "cost": 0.220472,
     "model": "claude-opus-5-5",
-    "date": "2026-11-25",
-    "response": "reviews/raw/transcription/completeness/ira.fb75e005e383.1.response.txt"
+    "date": "2026-11-30",
+    "response": "reviews/raw/transcription/completeness/ira.98ffd18b381f.1.response.txt"
    }
   ]
  },
@@ -6823,7 +6865,7 @@
  },
  {
   "form": "retirement",
-  "subject_sha": "0b02b48f54e094c937bb33c35602c4d6fc3994a07b7efd667d6d459da2f96298",
+  "subject_sha": "21ce74771aa3f7b716170bded51073e81671b2602328963b00c14880b0770962",
   "used": [
    {
     "doc": "i1040gi",
@@ -6932,57 +6974,27 @@
       ],
       "quote": "If you rolled over the distribution into a qualified plan or you made the rollover in 2026, include a statement explaining what you did. / If you rolled over the distribution into a qualified plan (other than an IRA) or you make the rollover in 2026, attach a statement explaining what you did.",
       "page": "i1040gi p. 27; p590a p. 25",
-      "why_uncovered": "The encoding asks for the amount rolled over and checks box 1 on line 4c or 5c. It has no item that produces or asks for the required explanatory statement when an IRA distribution goes into a qualified plan or the rollover is completed in 2026. It also asks nothing that identifies either case (the destination type or the year the rollover was completed).",
+      "why_uncovered": "The encoding asks how much was rolled over and flags line 4c box 1. It never asks whether an IRA distribution went into a qualified plan, or whether the rollover was completed in 2026. It also never produces or requires the explanatory statement.",
       "closest_item": "retirement.has_rollover",
       "effect": "presentation"
-     },
-     {
-      "item": "retirement.rollover_second",
-      "sentences": [
-       {
-        "quote": "An IRA distribution made from a failed financial institution by the Federal Deposit Insurance Corporation as receiver is not treated as a rollover for purposes of the one-rollover-per-year limitation, provided:",
-        "page": "p590a p. 25"
-       }
-      ],
-      "quote": "An IRA distribution made from a failed financial institution by the Federal Deposit Insurance Corporation as receiver is not treated as a rollover for purposes of the one-rollover-per-year limitation, provided:",
-      "page": "p590a p. 25",
-      "why_uncovered": "The one-rollover-per-year question exempts trustee-to-trustee transfers and conversions, but not an FDIC-receiver distribution from a failed institution. A filer whose earlier IRA rollover was such a distribution would answer Yes. The current rollover would then be wrongly treated as ineligible and taxed.",
-      "closest_item": "retirement.rollover_second",
-      "effect": "amount"
      },
      {
       "item": "retirement.exception",
       "sentences": [
        {
-        "quote": "You won't have to pay the tax on these amounts if all of the following conditions apply.",
-        "page": "p590b p. 25"
-       },
-       {
-        "quote": "You received unemployment compensation paid under any federal or state law for 12 consecutive weeks because you lost your job.",
-        "page": "p590b p. 25"
-       },
-       {
-        "quote": "You receive the distributions during either the year you received the unemployment compensation or the following year.",
-        "page": "p590b p. 25"
-       },
-       {
-        "quote": "You receive the distributions no later than 60 days after you have been reemployed.",
-        "page": "p590b p. 25"
-       },
-       {
-        "quote": "However, it is not sufficient evidence for an IRA owner who is a physician to certify the physician's own terminal illness.",
-        "page": "p590b p. 25"
-       },
-       {
         "quote": "Attach a statement that provides the name, age, and TIN of the child or eligible adoptee.",
+        "page": "i5329 p. 5"
+       },
+       {
+        "quote": "If the child died before you obtained a TIN, then write that the child died on the statement and include a copy of the child’s birth certificate, death certificate, or hospital records.",
         "page": "i5329 p. 5"
        }
       ],
-      "quote": "You won't have to pay the tax on these amounts if all of the following conditions apply. / You received unemployment compensation paid under any federal or state law for 12 consecutive weeks because you lost your job. / You receive the distributions during either the year you received the unemployment compensation or the following year. / You receive the distributions no later than 60 days after you have been reemployed. / However, it is not sufficient evidence for an IRA owner who is a physician to certify the physician's own terminal illness. / Attach a statement that provides the name, age, and TIN of the child or eligible adoptee.",
-      "page": "p590b p. 25; i5329 p. 5",
-      "why_uncovered": "The exception question spells out the qualifying conditions for exceptions 01, 02, 03, 04, 08, 09, 11 and 19. It states none for 07 (the unemployment conditions: 12 weeks of compensation, the timing, and the 60-day reemployment limit) and none for 20 (a physician may not certify their own terminal illness). These conditions appear only in Pub. 590-B, not in the Form 5329 table the filer is pointed to. The required statement for a birth or adoption distribution (exception 19) is not asked for or produced.",
+      "quote": "Attach a statement that provides the name, age, and TIN of the child or eligible adoptee. / If the child died before you obtained a TIN, then write that the child died on the statement and include a copy of the child’s birth certificate, death certificate, or hospital records.",
+      "page": "i5329 p. 5",
+      "why_uncovered": "The exception question gives the eligibility conditions for exception 19. Neither it nor any line asks for or produces the required statement about the child or adoptee, or the records required when the child died.",
       "closest_item": "retirement.exception",
-      "effect": "eligibility"
+      "effect": "presentation"
      },
      {
       "item": "retirement.l2_e09",
@@ -6994,15 +7006,29 @@
       ],
       "quote": "When added to all your prior qualified first-time homebuyer distributions, if any, total qualifying distributions can't be more than $10,000.",
       "page": "p590b p. 27",
-      "why_uncovered": "The exception 09 share is capped at $10,000 per person. Nothing asks for first-time homebuyer distributions excluded in earlier years, so the lifetime limit is not reduced by prior use.",
+      "why_uncovered": "The $10,000 first-home cap is a lifetime limit that counts first-home distributions from earlier years. The encoding applies the $10,000 limit per person on this year's distributions only. Neither exc_amount nor any other question asks about earlier first-time homebuyer distributions.",
       "closest_item": "retirement.l2_e09",
+      "effect": "amount"
+     },
+     {
+      "item": "retirement.wrong_kind",
+      "sentences": [
+       {
+        "quote": "Qualified retirement plan distributions made to an alternate payee under a qualified domestic relations order (doesn’t apply to IRAs).",
+        "page": "i5329 p. 5"
+       }
+      ],
+      "quote": "Qualified retirement plan distributions made to an alternate payee under a qualified domestic relations order (doesn’t apply to IRAs).",
+      "page": "i5329 p. 5",
+      "why_uncovered": "The cites for the wrong_kind refusal cover exception 01 and exceptions 13–18 only. The exception question does not describe exception 06 or its restriction to plans. As a result, an IRA distribution claimed under exception 06 is not refused or restricted.",
+      "closest_item": "retirement.wrong_kind",
       "effect": "amount"
      }
     ],
-    "cost": 0.45667599999999997,
+    "cost": 0.464432,
     "model": "claude-opus-5-5",
-    "date": "2026-11-25",
-    "response": "reviews/raw/transcription/completeness/retirement.0b02b48f54e0.1.response.txt"
+    "date": "2026-11-30",
+    "response": "reviews/raw/transcription/completeness/retirement.21ce74771aa3.1.response.txt"
    }
   ]
  },
@@ -7678,7 +7704,7 @@
  },
  {
   "form": "s179",
-  "subject_sha": "d31b8bad1d79b3f6a0c87083ea94b2ef0e432f895d705e580d5edf202e6a8268",
+  "subject_sha": "78732d2d988f1bf25360a7a5d934f8238c0930cdb8eab0bbb6954de6697c6367",
   "used": [
    {
     "doc": "i4562",
@@ -7701,7 +7727,7 @@
     "system_sha": "5bfd2364767f9544b845bb0822dc26891c78ca7ede0dc2ab92d6fb2fdafec298",
     "claims": [
      {
-      "item": "s179.line6",
+      "item": "s179.line2",
       "sentences": [
        {
         "quote": "Land and land improvements do not qualify as section 179 property.",
@@ -7712,31 +7738,25 @@
         "page": "p946 p. 17"
        },
        {
-        "quote": "Property used predominantly outside the United States, except property described in section 168(g)(4) of the Internal Revenue Code.",
-        "page": "p946 p. 17"
-       },
-       {
-        "quote": "Property used by certain tax-exempt organizations, except property used in connection with the production of income subject to the tax on unrelated trade or business income.",
-        "page": "p946 p. 17"
-       },
-       {
-        "quote": "Property used by governmental units or foreign persons or entities, except property used under a lease with a term of less than 6 months.",
-        "page": "p946 p. 17"
-       },
-       {
         "quote": "Generally, you cannot claim a section 179 deduction based on the cost of property you lease to someone else.",
         "page": "p946 p. 17"
+       }
+      ],
+      "quote": "Land and land improvements do not qualify as section 179 property. / Even if the requirements explained earlier under What Property Qualifies? are met, you cannot elect the section 179 deduction for the following property. / Generally, you cannot claim a section 179 deduction based on the cost of property you lease to someone else.",
+      "page": "p946 p. 17",
+      "why_uncovered": "Line 2 and the elected cost are taken as the total cost of section 179 property, but nothing asks whether any item is land or a land improvement. Nothing asks whether an item is excepted property: leased to others by a noncorporate lessor, used mostly outside the United States, or used by a tax-exempt organization, a governmental unit or a foreign person. No refusal covers non-qualifying property either.",
+      "closest_item": "s179.line2",
+      "effect": "eligibility"
+     },
+     {
+      "item": "s179.line6",
+      "sentences": [
+       {
+        "quote": "If you acquired the property through a trade-in, do not include any carryover basis of the property traded in.",
+        "page": "i4562 p. 5"
        },
        {
-        "quote": "Property you purchase and lease to others if both the following tests are met.",
-        "page": "p946 p. 17"
-       },
-       {
-        "quote": "They do not qualify as section 179 property because you and your father are related persons.",
-        "page": "p946 p. 17"
-       },
-       {
-        "quote": "If you acquired the property through a trade-in, do not include any carryover basis of the property traded in. Include only the excess of the cost of the property over the value of the property traded in.",
+        "quote": "Include only the excess of the cost of the property over the value of the property traded in.",
         "page": "i4562 p. 5"
        },
        {
@@ -7746,20 +7766,30 @@
        {
         "quote": "If you buy qualifying property with cash and a trade-in, its cost for purposes of the section 179 deduction includes only the cash you paid.",
         "page": "p946 p. 17"
-       },
+       }
+      ],
+      "quote": "If you acquired the property through a trade-in, do not include any carryover basis of the property traded in. / Include only the excess of the cost of the property over the value of the property traded in. / If you acquire qualified property in a like-kind exchange, only the excess basis of the acquired property is eligible for the section 179 deduction. / If you buy qualifying property with cash and a trade-in, its cost for purposes of the section 179 deduction includes only the cash you paid.",
+      "page": "i4562 p. 5; p946 p. 17",
+      "why_uncovered": "No question or refusal deals with property bought with a trade-in or in a like-kind exchange. The cost and elected cost are taken without leaving out the carryover basis of the property traded in.",
+      "closest_item": "s179.line6",
+      "effect": "amount"
+     },
+     {
+      "item": "s179.line7",
+      "sentences": [
        {
         "quote": "You cannot elect to expense more than $31,300 of the cost of any heavy sport utility vehicle (SUV) and certain other vehicles placed in service in tax years beginning in 2025.",
         "page": "p946 p. 18"
        },
        {
-        "quote": "However, the $31,300 limit does not apply to any vehicle:",
-        "page": "p946 p. 18"
+        "quote": "For a passenger automobile, the total section 179 deduction and depreciation deduction are limited.",
+        "page": "p946 p. 17"
        }
       ],
-      "quote": "Land and land improvements do not qualify as section 179 property. / Even if the requirements explained earlier under What Property Qualifies? are met, you cannot elect the section 179 deduction for the following property. / Property used predominantly outside the United States, except property described in section 168(g)(4) of the Internal Revenue Code. / Property used by certain tax-exempt organizations, except property used in connection with the production of income subject to the tax on unrelated trade or business income. / Property used by governmental units or foreign persons or entities, except property used under a lease with a term of less than 6 months. / Generally, you cannot claim a section 179 deduction based on the cost of property you lease to someone else. / Property you purchase and lease to others if both the following tests are met. / They do not qualify as section 179 property because you and your father are related persons. / If you acquired the property through a trade-in, do not include any carryover basis of the property traded in. Include only the excess of the cost of the property over the value of the property traded in. / If you acquire qualified property in a like-kind exchange, only the excess basis of the acquired property is eligible for the section 179 deduction. / If you buy qualifying property with cash and a trade-in, its cost for purposes of the section 179 deduction includes only the cash you paid. / You cannot elect to expense more than $31,300 of the cost of any heavy sport utility vehicle (SUV) and certain other vehicles placed in service in tax years beginning in 2025. / However, the $31,300 limit does not apply to any vehicle:",
-      "page": "p946 p. 17; i4562 p. 5; p946 p. 18",
-      "why_uncovered": "The elected cost on line 6(c), and the cost it is drawn from, are taken as given. No question checks whether the property qualifies. Nothing excludes land and improvements, property leased by a noncorporate lessor, property used abroad, property used by exempt or governmental users, or property bought from related persons. Nothing limits the cost of traded-in property to the cash paid or excess basis. Nothing applies the $31,300 cap on heavy SUVs. The only line 6 check is the total-versus-dollar-limit refusal (s179.over_limit), and that refusal does not reach any of these per-property rules.",
-      "closest_item": "s179.line6",
+      "quote": "You cannot elect to expense more than $31,300 of the cost of any heavy sport utility vehicle (SUV) and certain other vehicles placed in service in tax years beginning in 2025. / For a passenger automobile, the total section 179 deduction and depreciation deduction are limited.",
+      "page": "p946 p. 18; p946 p. 17",
+      "why_uncovered": "Line 7 takes the listed-property elected cost from line 29. Nothing applies or refuses the $31,300 per-vehicle cap for heavy SUVs, or the passenger automobile limits, on the amount elected.",
+      "closest_item": "s179.line7",
       "effect": "amount"
      },
      {
@@ -7768,66 +7798,53 @@
        {
         "quote": "If you and your spouse elect to amend your separate returns by filing a joint return after the due date for filing your return, the dollar limit on the joint return is the lesser of the following amounts.",
         "page": "p946 pp. 18–19"
-       },
-       {
-        "quote": "The total cost of section 179 property you and your spouse elected to expense on your separate returns.",
-        "page": "p946 p. 19"
        }
       ],
-      "quote": "If you and your spouse elect to amend your separate returns by filing a joint return after the due date for filing your return, the dollar limit on the joint return is the lesser of the following amounts. / The total cost of section 179 property you and your spouse elected to expense on your separate returns.",
-      "page": "p946 pp. 18–19; p946 p. 19",
-      "why_uncovered": "On a joint return, line 5 is computed only as line 1 minus line 4. Nothing asks whether the joint return amends separate returns filed earlier. Nothing caps line 5 at the total the spouses elected on those separate returns. The separate-return refusal (s179.mfs) applies only when the current return is married filing separately.",
+      "quote": "If you and your spouse elect to amend your separate returns by filing a joint return after the due date for filing your return, the dollar limit on the joint return is the lesser of the following amounts.",
+      "page": "p946 pp. 18–19",
+      "why_uncovered": "Line 5 is figured from line 1 less line 4, with the MFS case refused. Nothing asks about, or refuses, a joint return that replaces separate returns after the due date. In that case the limit is capped at the total the spouses elected on their separate returns.",
       "closest_item": "s179.line5",
-      "effect": "amount"
-     },
-     {
-      "item": "s179.income_sc",
-      "sentences": [
-       {
-        "quote": "You are considered to actively conduct a trade or business only if you meaningfully participate in its management or operations. A mere passive investor is not considered to actively conduct a trade or business.",
-        "page": "i4562 p. 5"
-       },
-       {
-        "quote": "Generally, you are considered to actively conduct a trade or business if you meaningfully participate in the management or operations of the trade or business.",
-        "page": "p946 p. 19"
-       }
-      ],
-      "quote": "You are considered to actively conduct a trade or business only if you meaningfully participate in its management or operations. A mere passive investor is not considered to actively conduct a trade or business. / Generally, you are considered to actively conduct a trade or business if you meaningfully participate in the management or operations of the trade or business.",
-      "page": "i4562 p. 5; p946 p. 19",
-      "why_uncovered": "The business-income helper adds the net profit or loss of every Schedule C on the return. No question asks whether the filer or spouse meaningfully participated in each business. As a result, income from a business held only as a passive investor is still counted toward the line 11 limit.",
-      "closest_item": "s179.income_sc",
       "effect": "amount"
      },
      {
       "item": "s179.line11",
       "sentences": [
        {
-        "quote": "Note: If you have to apply another Code section that has a limitation based on taxable income, see Pub. 946 for rules on how to apply the business income limitation for the section 179 expense deduction.",
+        "quote": "If you have to apply another Code section that has a limitation based on taxable income, see Pub. 946 for rules on how to apply the business income limitation for the section 179 expense deduction.",
         "page": "i4562 p. 5"
        },
        {
-        "quote": "You may have to figure the limit for this other deduction taking into account the section 179 deduction. If so, complete the following steps.",
+        "quote": "You may have to figure the limit for this other deduction taking into account the section 179 deduction.",
         "page": "p946 p. 19"
        }
       ],
-      "quote": "Note: If you have to apply another Code section that has a limitation based on taxable income, see Pub. 946 for rules on how to apply the business income limitation for the section 179 expense deduction. / You may have to figure the limit for this other deduction taking into account the section 179 deduction. If so, complete the following steps.",
+      "quote": "If you have to apply another Code section that has a limitation based on taxable income, see Pub. 946 for rules on how to apply the business income limitation for the section 179 expense deduction. / You may have to figure the limit for this other deduction taking into account the section 179 deduction.",
       "page": "i4562 p. 5; p946 p. 19",
-      "why_uncovered": "Line 11 is figured once, as the smaller of business income or line 5. Some other deductions are limited by income that depends on the section 179 deduction, for example self-employed retirement contributions limited by net earnings. Nothing implements the eight-step interdependent computation for those deductions, and nothing refuses that case.",
+      "why_uncovered": "Line 11 is the smaller of line 5 and business income. Nothing applies the eight-step method for a second deduction that is limited by taxable income, and nothing refuses a return that has one.",
       "closest_item": "s179.line11",
+      "effect": "amount"
+     },
+     {
+      "item": "s179.income",
+      "sentences": [
+       {
+        "quote": "Section 1231 gains (or losses).",
+        "page": "p946 p. 19"
+       }
+      ],
+      "quote": "Section 1231 gains (or losses).",
+      "page": "p946 p. 19",
+      "why_uncovered": "Business income for the limit is built only from Schedule C net profit, wages (line 1a) and working-capital interest. Section 1231 gains or losses from an actively conducted trade or business are not added, asked about or refused.",
+      "closest_item": "s179.income",
       "effect": "amount"
      }
     ],
-    "cost": 0.142884,
+    "cost": 0.155832,
     "model": "claude-opus-5-5",
-    "date": "2026-11-15",
-    "response": "reviews/raw/transcription/completeness/s179.ad4bc7e49084.1.response.txt"
+    "date": "2026-11-30",
+    "response": "reviews/raw/transcription/completeness/s179.78732d2d988f.1.response.txt"
    }
-  ],
-  "subject_migrated": {
-   "from": "ad4bc7e490848eefd7493aadcec398f8ea74987bf21c9a6ebbcc7f4e27c8c886",
-   "date": "2026-11-21",
-   "task": "T-351"
-  }
+  ]
  },
  {
   "form": "s1a",
@@ -7961,7 +7978,7 @@
  },
  {
   "form": "s2",
-  "subject_sha": "f7c55116e93ad2ef8b9531ad3df6cea3a67e376042e3bd4b06c3b169e965b476",
+  "subject_sha": "1ce170b36220b4c8b0e1bbc0cfeac7e7337c7a6871f69a4f8363c7d4d2126e43",
   "used": [
    {
     "doc": "i1040gi",
@@ -8047,7 +8064,7 @@
       ],
       "quote": "Exempt-interest dividends paid by a mutual fund or other regulated investment company are treated as interest income on specified private activity bonds to the extent the dividends are attributable to interest on the bonds received by the company, minus an allocable share of the expenses paid or incurred by the company in earning the interest. / This specified private activity bond interest dividends amount should be reported to you in box 13 of Form 1099-DIV.",
       "page": "i6251 pp. 3–4; i6251 p. 4",
-      "why_uncovered": "The private activity bond question asks only for Form 1099-INT box 9 and Form 1099-OID box 11. It never asks for Form 1099-DIV box 13. Specified private activity bond interest received through mutual funds is therefore left out of line 2g. The AMT screen (s2.amt_could, s2.amt_tmt_over) can then miss a return that owes AMT.",
+      "why_uncovered": "The private activity bond question asks only for Form 1099-INT box 9 and Form 1099-OID box 11 amounts. It never asks for the specified private activity bond interest dividends in Form 1099-DIV box 13. As a result, line 2g, the 'line 4 at its largest' figure and the Form 6251 screen (s2.amt_could / s2.amt) can understate AMTI and pass a filer who owes AMT. None of the Form 1099-DIV refusals listed under HANDLED ELSEWHERE deal with box 13.",
       "closest_item": "s2.amt_pab",
       "effect": "amount"
      },
@@ -8055,13 +8072,25 @@
       "item": "s2.amt_l4_known",
       "sentences": [
        {
-        "quote": "If you claimed the exclusion under section 1202 for gain on qualified small business stock acquired before September 28, 2010, and held more than 5 years, multiply the excluded gain (as shown on Form 8949 in column (g)) by 7% (0.07). Enter the result on line 2h as a positive amount.",
+        "quote": "If you claimed the exclusion under section 1202 for gain on qualified small business stock acquired before September 28, 2010, and held more than 5 years, multiply the excluded gain (as shown on Form 8949 in column (g)) by 7% (0.07).",
+        "page": "i6251 p. 3"
+       },
+       {
+        "quote": "Enter the result on line 2h as a positive amount.",
+        "page": "i6251 p. 3"
+       },
+       {
+        "quote": "Refigure your depletion deduction for the AMT.",
+        "page": "i6251 p. 3"
+       },
+       {
+        "quote": "Also, your depletion deduction for mines, wells, and other natural deposits under section 611 is limited to the property’s adjusted basis at the end of the year, as refigured for the AMT, unless you are an independent producer or royalty owner claiming percentage depletion for oil and gas wells under section 613A(c).",
         "page": "i6251 p. 3"
        }
       ],
-      "quote": "If you claimed the exclusion under section 1202 for gain on qualified small business stock acquired before September 28, 2010, and held more than 5 years, multiply the excluded gain (as shown on Form 8949 in column (g)) by 7% (0.07). Enter the result on line 2h as a positive amount.",
+      "quote": "If you claimed the exclusion under section 1202 for gain on qualified small business stock acquired before September 28, 2010, and held more than 5 years, multiply the excluded gain (as shown on Form 8949 in column (g)) by 7% (0.07). / Enter the result on line 2h as a positive amount. / Refigure your depletion deduction for the AMT. / Also, your depletion deduction for mines, wells, and other natural deposits under section 611 is limited to the property’s adjusted basis at the end of the year, as refigured for the AMT, unless you are an independent producer or royalty owner claiming percentage depletion for oil and gas wells under section 613A(c).",
       "page": "i6251 p. 3",
-      "why_uncovered": "The largest line 4 adds only lines 1b, 2a, 2b, 2e, depreciation, related adjustments, private activity bond interest and mortgage interest. No item adds the line 2h preference, and no question or refusal asks about a section 1202 exclusion. A positive addition to AMTI is therefore missing from the screen that decides whether Form 6251 is needed.",
+      "why_uncovered": "The bound on line 4 includes lines 1b, 2a, 2b, 2e, the depreciation and related-adjustment maxima, private activity bond interest and mortgage interest. It has no term for the line 2h section 1202 preference and no term for a positive line 2d depletion adjustment. The return can list royalty properties, so depletion is possible. No question asks about excluded qualified small business stock gain or about depletion. Either item could push AMTI above the screened maximum without triggering the Form 6251 refusal.",
       "closest_item": "s2.amt_l4_known",
       "effect": "amount"
      },
@@ -8083,15 +8112,11 @@
        {
         "quote": "Don’t make this adjustment for costs paid or incurred in connection with an activity in which you materially participated under the passive activity rules or for costs for which you elected the optional 10-year write-off for research and experimental costs under section 59(e) for regular tax purposes.",
         "page": "i6251 p. 7"
-       },
-       {
-        "quote": "The section 169 election to amortize the basis of a certified pollution control facility over a 60-month or 84-month period isn’t available for the AMT.",
-        "page": "i6251 p. 8"
        }
       ],
-      "quote": "For the AMT, you must generally use the percentage-of-completion method described in section 460(b) to determine your income from any long-term contract (defined in section 460(f)). / However, this rule doesn’t apply to any home construction contract (as defined in section 460(e) (5)). / Research and experimental costs deducted under section 174(a) or section 174A(a) for regular tax purposes generally must be amortized for AMT purposes over 10 years beginning with the year the costs were paid or incurred. / Don’t make this adjustment for costs paid or incurred in connection with an activity in which you materially participated under the passive activity rules or for costs for which you elected the optional 10-year write-off for research and experimental costs under section 59(e) for regular tax purposes. / The section 169 election to amortize the basis of a certified pollution control facility over a 60-month or 84-month period isn’t available for the AMT.",
-      "page": "i6251 p. 7; i6251 p. 8",
-      "why_uncovered": "The business AMT question asks only about circulation, mining and drilling costs. It does not ask about a long-term contract reported on the completed-contract method (line 2p) or research costs expensed in an activity without material participation (line 2r). It also does not ask about pollution control facility amortization (line 3). All three can add a positive adjustment to AMTI that s2.amt_owed never sees. The look-back interest question concerns Form 8697 interest only, not the AMT income adjustment.",
+      "quote": "For the AMT, you must generally use the percentage-of-completion method described in section 460(b) to determine your income from any long-term contract (defined in section 460(f)). / However, this rule doesn’t apply to any home construction contract (as defined in section 460(e) (5)). / Research and experimental costs deducted under section 174(a) or section 174A(a) for regular tax purposes generally must be amortized for AMT purposes over 10 years beginning with the year the costs were paid or incurred. / Don’t make this adjustment for costs paid or incurred in connection with an activity in which you materially participated under the passive activity rules or for costs for which you elected the optional 10-year write-off for research and experimental costs under section 59(e) for regular tax purposes.",
+      "page": "i6251 p. 7",
+      "why_uncovered": "The business-preference question asks only about circulation, mining and drilling costs (lines 2o, 2q and 2t). It does not ask about long-term contract income that must be refigured under percentage-of-completion for AMT (line 2p), or about expensed research and experimental costs in an activity without material participation (line 2r). Either can produce a positive adjustment the arithmetic cannot see. The look-back question covers only Form 8697/8866 interest, not the line 2p adjustment itself.",
       "closest_item": "s2.amt_business",
       "effect": "amount"
      },
@@ -8105,11 +8130,15 @@
        {
         "quote": "3. You claim the qualified electric vehicle credit (Form 8834), the personal-use part of the alternative fuel vehicle refueling property credit (Form 8911), or the credit for prior year minimum tax (Form 8801).",
         "page": "i6251 p. 1"
+       },
+       {
+        "quote": "See Form 8801, Credit for Prior Year Minimum Tax—Individuals, Estates, and Trusts, if you paid AMT for 2024 or you had a minimum tax credit carryforward on your 2024 Form 8801.",
+        "page": "i6251 p. 2"
        }
       ],
-      "quote": "2. You claim any general business credit, and either line 6 (in Part I) of Form 3800 or line 25 of Form 3800 is more than zero. / 3. You claim the qualified electric vehicle credit (Form 8834), the personal-use part of the alternative fuel vehicle refueling property credit (Form 8911), or the credit for prior year minimum tax (Form 8801).",
-      "page": "i6251 p. 1",
-      "why_uncovered": "s2.amt implements only Who Must File statements 1 and 4 (line 7 greater than line 10), plus ISOs and the unseen items. It does not check whether a general business credit, a Form 8834 or Form 8911 credit, or a Form 8801 credit is claimed. Any of these requires Form 6251 to be attached even when no AMT is owed. No listed refusal elsewhere covers these credits.",
+      "quote": "2. You claim any general business credit, and either line 6 (in Part I) of Form 3800 or line 25 of Form 3800 is more than zero. / 3. You claim the qualified electric vehicle credit (Form 8834), the personal-use part of the alternative fuel vehicle refueling property credit (Form 8911), or the credit for prior year minimum tax (Form 8801). / See Form 8801, Credit for Prior Year Minimum Tax—Individuals, Estates, and Trusts, if you paid AMT for 2024 or you had a minimum tax credit carryforward on your 2024 Form 8801.",
+      "page": "i6251 p. 1; i6251 p. 2",
+      "why_uncovered": "The Form 6251 requirement test considers only incentive stock options, unseen AMT items, and line 7 exceeding line 10 (Who Must File statements 1 and 4). Statements 2 and 3 are not considered: a general business credit with Form 3800 line 6 or 25 above zero, the Form 8834 credit, the personal-use Form 8911 credit, or the Form 8801 prior-year minimum tax credit. Any of these requires Form 6251 to be attached even when no AMT is owed. No question asks about prior-year AMT or a minimum tax credit carryforward, and nothing refuses these cases.",
       "closest_item": "s2.amt",
       "effect": "presentation"
      },
@@ -8137,25 +8166,21 @@
         "page": "i1040gi p. 112"
        },
        {
-        "quote": "Under these agreements, you must generally pay social security and Medicare taxes to only the country in which you live.",
-        "page": "i1040sse p. 2"
-       },
-       {
         "quote": "Don’t complete Schedule SE. Instead, attach a copy of the statement to Form 1040, 1040-SR, or 1040-NR, and on Schedule 2 (Form 1040), line 4, check box number 3 and enter “Exempt, see attached statement.”",
         "page": "i1040sse p. 2"
        }
       ],
-      "quote": "If you filed Form 4361, received IRS approval, and had no other income subject to self-employment tax, check box 1 on line 4. / If you filed Form 4029 and received IRS approval, check box 2 on line 4. / Attach a copy of the statement, check box 3, and enter “EAS” on the entry space next to box 3. / If you received fees for services performed as a notary public and you had no other income subject to self-employment tax, check box 3 and enter “EN” on the entry space next to box 3. / If you did have other earnings of $400 or more subject to self-employment tax, check box 3 and enter “EN” and the amount of your net profit as a notary public from Schedule C on the entry space next to box 3. / Under these agreements, you must generally pay social security and Medicare taxes to only the country in which you live. / Don’t complete Schedule SE. Instead, attach a copy of the statement to Form 1040, 1040-SR, or 1040-NR, and on Schedule 2 (Form 1040), line 4, check box number 3 and enter “Exempt, see attached statement.”",
+      "quote": "If you filed Form 4361, received IRS approval, and had no other income subject to self-employment tax, check box 1 on line 4. / If you filed Form 4029 and received IRS approval, check box 2 on line 4. / Attach a copy of the statement, check box 3, and enter “EAS” on the entry space next to box 3. / If you received fees for services performed as a notary public and you had no other income subject to self-employment tax, check box 3 and enter “EN” on the entry space next to box 3. / If you did have other earnings of $400 or more subject to self-employment tax, check box 3 and enter “EN” and the amount of your net profit as a notary public from Schedule C on the entry space next to box 3. / Don’t complete Schedule SE. Instead, attach a copy of the statement to Form 1040, 1040-SR, or 1040-NR, and on Schedule 2 (Form 1040), line 4, check box number 3 and enter “Exempt, see attached statement.”",
       "page": "i1040gi p. 112; i1040sse p. 2",
-      "why_uncovered": "Line 4 only carries the Schedule SE tax. No question asks about an approved Form 4361 or Form 4029 exemption, a totalization-agreement exemption for a filer living abroad, or notary public fees. No item produces the box 1, 2 or 3 checks or the 'EAS'/'EN' entries. The tool would compute SE tax on exempt earnings and omit the required checkboxes and attached statement.",
+      "why_uncovered": "Line 4 is encoded only as the Schedule SE tax amount. No question, computed item or refusal covers the line 4 checkboxes and entries: the Form 4029 approval, self-employment income exempt under a social security agreement (EAS, with its required foreign statement), or notary public fees (EN). The clergy/Form 4361 and community-income refusals listed elsewhere do not reach the Form 4029, EAS or notary cases. For the totalization exemption, Schedule SE is not filed at all.",
       "closest_item": "s2.line4",
       "effect": "amount"
      }
     ],
-    "cost": 0.446176,
+    "cost": 0.45207600000000003,
     "model": "claude-opus-5-5",
-    "date": "2026-11-25",
-    "response": "reviews/raw/transcription/completeness/s2.f7c55116e93a.1.response.txt"
+    "date": "2026-11-30",
+    "response": "reviews/raw/transcription/completeness/s2.1ce170b36220.1.response.txt"
    }
   ]
  },
@@ -8569,7 +8594,7 @@
  },
  {
   "form": "sales",
-  "subject_sha": "a19a2f7e070f772e6f846c07c2843622953712e51d049acac1873ee6ed8c71aa",
+  "subject_sha": "bee57d5ff383885518839ad76de75ec3b7b9c1004fe86fda0d259f29c62776f0",
   "used": [
    {
     "doc": "i1040gi",
@@ -8591,6 +8616,13 @@
      10,
      11,
      12
+    ]
+   },
+   {
+    "doc": "i8939",
+    "pages": [
+     1,
+     2
     ]
    },
    {
@@ -8640,94 +8672,98 @@
     "system_sha": "5bfd2364767f9544b845bb0822dc26891c78ca7ede0dc2ab92d6fb2fdafec298",
     "claims": [
      {
-      "item": "sales.correct_basis",
+      "item": "sales.special",
       "sentences": [
        {
-        "quote": "If you don't use the actual cost, attach an explanation of your basis.",
-        "page": "i8949 p. 6"
+        "quote": "Subject to the limitations discussed under Ordinary loss limit, later, you can deduct as an ordinary loss, rather than as a capital loss, a loss on the sale, trade, or worthlessness of section 1244 stock.",
+        "page": "p550 p. 80"
        },
        {
-        "quote": "If you inherited property from a decedent who died before or after 2010, or who died in 2010 and the executor of the decedent's estate elected not to file Form 8939, Allocation of Increase in Basis for Property Acquired From a Decedent, your basis in that property is generally its fair market value (its appraised value on Form 706, United States Estate (and Generation-Skipping Transfer) Tax Return) on:",
-        "page": "p550 p. 61"
+        "quote": "Report the loss on Form 4797, line 10.",
+        "page": "p550 p. 80"
+       },
+       {
+        "quote": "Any loss in excess of the amounts described in Ordinary loss limit, later, should be reported on Form 8949.",
+        "page": "p550 p. 80"
+       },
+       {
+        "quote": "The amount you can deduct as an ordinary loss is limited to $50,000 each year.",
+        "page": "p550 p. 80"
+       },
+       {
+        "quote": "On a joint return, the limit is $100,000, even if only one spouse has this type of loss.",
+        "page": "p550 p. 80"
+       },
+       {
+        "quote": "If you are an investor in SBIC stock, you can deduct as an ordinary loss, rather than a capital loss, a loss from the sale, trade, or worthlessness of that stock.",
+        "page": "p550 p. 81"
+       },
+       {
+        "quote": "You report this type of ordinary loss on Form 4797, Part II, line 10.",
+        "page": "p550 p. 81"
+       },
+       {
+        "quote": "If you close a short sale of SBIC stock with other SBIC stock you bought only for that purpose, any loss you have on the sale is a capital loss.",
+        "page": "p550 p. 81"
+       },
+       {
+        "quote": "However, if a trader previously made the mark-to-market election (explained below), each transaction is reported in Part II of Form 4797 instead of on Form 8949.",
+        "page": "i1040sd p. 5"
+       },
+       {
+        "quote": "Starting with the year the election becomes effective, a trader reports all gains and losses from securities held in connection with the trading business, including securities held at the end of the year, in Part II of Form 4797.",
+        "page": "i1040sd p. 5"
+       },
+       {
+        "quote": "Any loss on the disposition of converted wetland or highly erodible cropland that is first used for farming after March 1, 1986, is reported as a long-term capital loss on Form 8949, but any gain is reported as ordinary income on Form 4797.",
+        "page": "i1040sd p. 4"
        }
       ],
-      "quote": "If you don't use the actual cost, attach an explanation of your basis. / If you inherited property from a decedent who died before or after 2010, or who died in 2010 and the executor of the decedent's estate elected not to file Form 8939, Allocation of Increase in Basis for Property Acquired From a Decedent, your basis in that property is generally its fair market value (its appraised value on Form 706, United States Estate (and Generation-Skipping Transfer) Tax Return) on:",
-      "page": "i8949 p. 6; p550 p. 61",
-      "why_uncovered": "The basis question lists several bases other than cost: gift, inheritance, trades, services, and the 2001 election. Nothing requires or produces the attached explanation the instructions demand whenever actual cost isn't used. For inherited property, the question gives fair market value at death without the condition attached to it. That rule does not apply when the decedent died in 2010 and the executor elected to file Form 8939, which uses the modified carryover basis rules. The box helper recognizes this 2010/Form 8939 case for the holding period, but the basis item neither asks about it nor refuses it.",
-      "closest_item": "sales.correct_basis",
+      "quote": "Subject to the limitations discussed under Ordinary loss limit, later, you can deduct as an ordinary loss, rather than as a capital loss, a loss on the sale, trade, or worthlessness of section 1244 stock. / Report the loss on Form 4797, line 10. / Any loss in excess of the amounts described in Ordinary loss limit, later, should be reported on Form 8949. / The amount you can deduct as an ordinary loss is limited to $50,000 each year. / On a joint return, the limit is $100,000, even if only one spouse has this type of loss. / If you are an investor in SBIC stock, you can deduct as an ordinary loss, rather than a capital loss, a loss from the sale, trade, or worthlessness of that stock. / You report this type of ordinary loss on Form 4797, Part II, line 10. / If you close a short sale of SBIC stock with other SBIC stock you bought only for that purpose, any loss you have on the sale is a capital loss. / However, if a trader previously made the mark-to-market election (explained below), each transaction is reported in Part II of Form 4797 instead of on Form 8949. / Starting with the year the election becomes effective, a trader reports all gains and losses from securities held in connection with the trading business, including securities held at the end of the year, in Part II of Form 4797. / Any loss on the disposition of converted wetland or highly erodible cropland that is first used for farming after March 1, 1986, is reported as a long-term capital loss on Form 8949, but any gain is reported as ordinary income on Form 4797.",
+      "page": "p550 p. 80; p550 p. 81; i1040sd p. 5; i1040sd p. 4",
+      "why_uncovered": "The special-sale screen cites only these items: collectibles and section 1250 gain, QOF dispositions, extraordinary-dividend losses, constructive ownership transactions and NFTs. It does not screen for any of the following: section 1244 small business stock losses, SBIC stock losses, sales by a trader who made the section 475(f) mark-to-market election, or converted wetland and cropland. The adjustment-code question lists code S only implicitly, under 'other'. A section 1244 loss within the ordinary limit, or an SBIC loss, has no code at all because it belongs on Form 4797, so nothing prompts the filer to take these sales off Form 8949 or to refuse. No HANDLED ELSEWHERE refusal addresses these sales.",
+      "closest_item": "sales.special",
       "effect": "amount"
      },
      {
       "item": "sales.box",
       "sentences": [
        {
-        "quote": "If a short sale closed in 2025 but you didn’t get a 2025 Form 1099-B or Form 1099-DA (or substitute statement) for it because you entered into it before 2011, report it on Form 8949 in Part I with box C or box I checked or Part II with box F or box L checked (whichever applies).",
-        "page": "i1040sd p. 6"
-       },
-       {
-        "quote": "Report the short sale the same way if you received a 2025 Form 1099-B or Form 1099-DA (or substitute statement) that doesn’t show proceeds (sales price).",
+        "quote": "Your holding period for the new stock begins on the day after you received the stock.",
         "page": "i1040sd p. 6"
        }
       ],
-      "quote": "If a short sale closed in 2025 but you didn’t get a 2025 Form 1099-B or Form 1099-DA (or substitute statement) for it because you entered into it before 2011, report it on Form 8949 in Part I with box C or box I checked or Part II with box F or box L checked (whichever applies). / Report the short sale the same way if you received a 2025 Form 1099-B or Form 1099-DA (or substitute statement) that doesn’t show proceeds (sales price).",
+      "quote": "Your holding period for the new stock begins on the day after you received the stock.",
       "page": "i1040sd p. 6",
-      "why_uncovered": "The box rules send transactions reported on a Form 1099-B or 1099-DA to boxes A/B/D/E or G/H/J/K. They have no rule that sends a short sale to box C, F, I or L when the statement doesn't show proceeds or the short sale was entered into before 2011.",
+      "why_uncovered": "The classification guidance covers only stock from a demutualization that qualifies as a tax-free reorganization, where the holding period includes the period the equity interest was held. It gives no rule for stock received in a demutualization that does not qualify. For that stock, the holding period begins anew the day after receipt. This can change whether a later sale is short-term or long-term.",
       "closest_item": "sales.box",
-      "effect": "presentation"
+      "effect": "amount"
      },
      {
-      "item": "sales.detail",
+      "item": "sales.correct_basis",
       "sentences": [
        {
-        "quote": "If an option you purchased expired, enter the expiration date in column (c) and enter “EXPIRED” in column (d).",
-        "page": "i1040sd p. 6"
-       },
-       {
-        "quote": "If an option that was granted (written) expired, enter the expiration date in column (b) and enter “EXPIRED” in column (e).",
-        "page": "i1040sd p. 6"
-       },
-       {
-        "quote": "Enter the name of each fund followed by “(NAV)” in column (a). Enter the net gain or loss in column (h). Leave all other columns blank.",
-        "page": "i1040sd p. 6"
-       },
-       {
-        "quote": "In column (a), enter (for example) “100 sh. XYZ Co.—2010 short sale closed.”",
-        "page": "i1040sd p. 6"
-       },
-       {
-        "quote": "For a digital asset, include the full name or an abbreviated symbol of the digital asset and the exact units sold or disposed of in the transaction, and include the sale transaction ID number, if available.",
-        "page": "i8949 p. 6"
-       },
-       {
-        "quote": "For a short sale, enter the date you acquired the property delivered to the broker or lender to close the short sale.",
-        "page": "i8949 p. 6"
-       },
-       {
-        "quote": "Enter “INHERITED” in column (b).",
-        "page": "i8949 p. 6"
-       },
-       {
-        "quote": "For a short sale, enter the date you delivered the property to the broker or lender to close the short sale.",
+        "quote": "If you don't use the actual cost, attach an explanation of your basis.",
         "page": "i8949 p. 6"
        }
       ],
-      "quote": "If an option you purchased expired, enter the expiration date in column (c) and enter “EXPIRED” in column (d). / If an option that was granted (written) expired, enter the expiration date in column (b) and enter “EXPIRED” in column (e). / Enter the name of each fund followed by “(NAV)” in column (a). Enter the net gain or loss in column (h). Leave all other columns blank. / In column (a), enter (for example) “100 sh. XYZ Co.—2010 short sale closed.” / For a digital asset, include the full name or an abbreviated symbol of the digital asset and the exact units sold or disposed of in the transaction, and include the sale transaction ID number, if available. / For a short sale, enter the date you acquired the property delivered to the broker or lender to close the short sale. / Enter “INHERITED” in column (b). / For a short sale, enter the date you delivered the property to the broker or lender to close the short sale.",
-      "page": "i1040sd p. 6; i8949 p. 6",
-      "why_uncovered": "The encoding computes only columns (d) through (h). No item asks for or sets the required entries in columns (a)–(c): the property description, the 'EXPIRED', 'INHERITED' and '(NAV)' entries, and the short-sale dates. NAV money market fund sales are also forced through proceeds and basis entries, although the instructions require those columns to be left blank.",
-      "closest_item": "sales.detail",
+      "quote": "If you don't use the actual cost, attach an explanation of your basis.",
+      "page": "i8949 p. 6",
+      "why_uncovered": "The basis question walks through many non-cost bases: gift, inheritance, trade, spouse, services, wash-sale replacement and others. Nothing requires or produces the attached explanation that the instructions demand when the basis is not actual cost.",
+      "closest_item": "sales.correct_basis",
       "effect": "presentation"
      }
     ],
-    "cost": 0.408752,
+    "cost": 0.40903599999999996,
     "model": "claude-opus-5-5",
-    "date": "2026-11-25",
-    "response": "reviews/raw/transcription/completeness/sales.a19a2f7e070f.1.response.txt"
+    "date": "2026-11-30",
+    "response": "reviews/raw/transcription/completeness/sales.bee57d5ff383.1.response.txt"
    }
   ]
  },
  {
   "form": "sb",
-  "subject_sha": "d94c2abc80025f5a9d7af7ca95937220275b7511f8e475e628af5fa826d77e2f",
+  "subject_sha": "6c9d66fce6e653172d8c2b84c5bbd62c9eb226918d7d77e960cd14d84b78454b",
   "used": [
    {
     "doc": "cfr-26-301-7701-7",
@@ -8768,50 +8804,17 @@
   "samples": [
    {
     "system_sha": "5bfd2364767f9544b845bb0822dc26891c78ca7ede0dc2ab92d6fb2fdafec298",
-    "claims": [
-     {
-      "item": "sb.interest_total",
-      "sentences": [
-       {
-        "quote": "List each payer's name and the amount.",
-        "page": "i1040sb p. 1"
-       },
-       {
-        "quote": "You can list more than one payer on each entry space for lines 1 and 5, but be sure to clearly show the amount paid next to each payer’s name.",
-        "page": "i1040sb p. 1"
-       }
-      ],
-      "quote": "List each payer's name and the amount. / You can list more than one payer on each entry space for lines 1 and 5, but be sure to clearly show the amount paid next to each payer’s name.",
-      "page": "i1040sb p. 1",
-      "why_uncovered": "Line 1 requires each payer's name and the amount from that payer. The encoding only builds a single total of taxable interest from all payers. No question asks for payer names or per-payer amounts, so the line 1 entries cannot be produced.",
-      "closest_item": "sb.interest_total",
-      "effect": "presentation"
-     },
-     {
-      "item": "sb.ordinary_dividends",
-      "sentences": [
-       {
-        "quote": "You can list more than one payer on each entry space for lines 1 and 5, but be sure to clearly show the amount paid next to each payer’s name.",
-        "page": "i1040sb p. 1"
-       }
-      ],
-      "quote": "You can list more than one payer on each entry space for lines 1 and 5, but be sure to clearly show the amount paid next to each payer’s name.",
-      "page": "i1040sb p. 1",
-      "why_uncovered": "Line 5 entries must show each payer's name with the amount paid. The encoding asks only for total Form 1099-DIV box 1a dividends. It collects no payer names or per-payer amounts.",
-      "closest_item": "sb.ordinary_dividends",
-      "effect": "presentation"
-     }
-    ],
-    "cost": 0.189332,
+    "claims": [],
+    "cost": 0.181692,
     "model": "claude-opus-5-5",
-    "date": "2026-11-25",
-    "response": "reviews/raw/transcription/completeness/sb.d94c2abc8002.1.response.txt"
+    "date": "2026-11-30",
+    "response": "reviews/raw/transcription/completeness/sb.6c9d66fce6e6.1.response.txt"
    }
   ]
  },
  {
   "form": "sc",
-  "subject_sha": "68874240028d2d24d659a60c64e83d40c058b14cc97ea76f161ea45894e6825a",
+  "subject_sha": "2a70fa5f7d184f550db778899dc3b99c42c7f55fc0914a87a535d017cd5065e3",
   "used": [
    {
     "doc": "i1040gi",
@@ -8937,6 +8940,12 @@
    {
     "doc": "p925",
     "pages": [
+     19
+    ]
+   },
+   {
+    "doc": "p925",
+    "pages": [
      23
     ]
    },
@@ -8963,25 +8972,21 @@
     "system_sha": "5bfd2364767f9544b845bb0822dc26891c78ca7ede0dc2ab92d6fb2fdafec298",
     "claims": [
      {
-      "item": "sc.line9",
+      "item": "sc.line23",
       "sentences": [
        {
-        "quote": "You must use actual expenses if you used five or more vehicles simultaneously in your business (such as in fleet operations).",
-        "page": "i1040sc p. 6"
+        "quote": "Taxes assessed to pay for improvements, such as paving and sewers.",
+        "page": "i1040sc p. 9"
        },
        {
-        "quote": "You can’t use actual expenses for a leased vehicle if you previously used the standard mileage rate for that vehicle.",
-        "page": "i1040sc p. 6"
-       },
-       {
-        "quote": "You can take the standard mileage rate for 2025 only if you: • Owned the vehicle and used the standard mileage rate for the first year you placed the vehicle in service, or • Leased the vehicle and are using the standard mileage rate for the entire lease period.",
-        "page": "i1040sc p. 6"
+        "quote": "Estate and gift taxes.",
+        "page": "i1040sc p. 9"
        }
       ],
-      "quote": "You must use actual expenses if you used five or more vehicles simultaneously in your business (such as in fleet operations). / You can’t use actual expenses for a leased vehicle if you previously used the standard mileage rate for that vehicle. / You can take the standard mileage rate for 2025 only if you: • Owned the vehicle and used the standard mileage rate for the first year you placed the vehicle in service, or • Leased the vehicle and are using the standard mileage rate for the entire lease period.",
-      "page": "i1040sc p. 6",
-      "why_uncovered": "Line 9 is computed per vehicle by choosing the standard mileage rate or actual expenses. No question, screen or refusal in the encoding checks the conditions for using the standard mileage rate: first-year use for an owned vehicle, or use for the entire lease period. Nothing checks the fleet rule for five or more vehicles. Nothing checks the bar on switching a leased vehicle to actual expenses.",
-      "closest_item": "sc.line9",
+      "quote": "Taxes assessed to pay for improvements, such as paving and sewers. / Estate and gift taxes.",
+      "page": "i1040sc p. 9",
+      "why_uncovered": "The line 23 question lists what to include and excludes only income and self-employment tax, sales tax on property you bought, and real estate taxes on your home. It does not exclude special assessments for improvements, and a filer could report them as real estate taxes on business assets. It also does not exclude estate and gift taxes. No screen or refusal covers either.",
+      "closest_item": "sc.line23",
       "effect": "amount"
      },
      {
@@ -9000,11 +9005,23 @@
         "page": "i1040sc p. 16"
        },
        {
-        "quote": "If you have an applicable financial statement, you may use this safe harbor to deduct amounts paid for tangible property up to $5,000 per item or invoice. If you don’t have an applicable financial statement, you may use the de minimis safe harbor to deduct amounts paid for tangible property up to $2,500 per item or invoice.",
+        "quote": "Include debts and partial debts from sales or services that were included in income and are definitely known to be worthless.",
         "page": "i1040sc p. 16"
        },
        {
-        "quote": "You may be able to deduct up to $15,000 of costs paid or incurred in 2025 to remove architectural or transportation barriers to individuals with disabilities and the elderly. However, you can’t take both a credit (on Form 8826) and a deduction for the same expenditures.",
+        "quote": "You may be able to deduct up to $15,000 of costs paid or incurred in 2025 to remove architectural or transportation barriers to individuals with disabilities and the elderly.",
+        "page": "i1040sc p. 16"
+       },
+       {
+        "quote": "If you have an applicable financial statement, you may use this safe harbor to deduct amounts paid for tangible property up to $5,000 per item or invoice.",
+        "page": "i1040sc p. 16"
+       },
+       {
+        "quote": "If you don’t have an applicable financial statement, you may use the de minimis safe harbor to deduct amounts paid for tangible property up to $2,500 per item or invoice.",
+        "page": "i1040sc p. 16"
+       },
+       {
+        "quote": "You can elect to deduct costs of certain qualified film or television productions, certain qualified live theatrical productions, and certain qualified sound recording productions.",
         "page": "i1040sc p. 16"
        },
        {
@@ -9016,32 +9033,18 @@
         "page": "i1040sc p. 16"
        },
        {
-        "quote": "Any loss from this business that was not allowed last year because of the at-risk rules is treated as a deduction allocable to this business in 2025.",
+        "quote": "Include the nontaxable amount of your Medicaid waiver payments.",
         "page": "i1040sc p. 16"
-       }
-      ],
-      "quote": "Do not include the cost of business equipment or furniture; replacements or permanent improvements to property; or personal, living, and family expenses. / Do not include charitable contributions. / Also, you can’t deduct fines or penalties paid to a government for violating any law. / If you have an applicable financial statement, you may use this safe harbor to deduct amounts paid for tangible property up to $5,000 per item or invoice. If you don’t have an applicable financial statement, you may use the de minimis safe harbor to deduct amounts paid for tangible property up to $2,500 per item or invoice. / You may be able to deduct up to $15,000 of costs paid or incurred in 2025 to remove architectural or transportation barriers to individuals with disabilities and the elderly. However, you can’t take both a credit (on Form 8826) and a deduction for the same expenditures. / However, for each qualified timber property, you can elect to expense up to $10,000 ($5,000 if married filing separately) of qualifying reforestation costs paid or incurred in 2025. / However, you can’t deduct technology or software tools that must be depreciated or amortized. / Any loss from this business that was not allowed last year because of the at-risk rules is treated as a deduction allocable to this business in 2025.",
-      "page": "i1040sc p. 16",
-      "why_uncovered": "The line 48 question takes one total of other expenses and states no exclusions or limits. Nothing excludes capital items, charitable contributions or fines. Nothing applies the per-item caps of the de minimis safe harbor, the $15,000 barrier-removal cap and its bar on also taking the credit, or the reforestation cap. Nothing prompts the filer to include a prior-year at-risk loss carryover.",
-      "closest_item": "sc.line48",
-      "effect": "amount"
-     },
-     {
-      "item": "sc.line23",
-      "sentences": [
-       {
-        "quote": "Do not deduct the following. • Federal income taxes, including your self-employment tax. ... • Estate and gift taxes. • Taxes assessed to pay for improvements, such as paving and sewers. • Taxes on your home or personal use property.",
-        "page": "i1040sc p. 9"
        },
        {
-        "quote": "Other taxes and license fees not related to your business.",
-        "page": "i1040sc p. 9"
+        "quote": "Then report the nontaxable and excludable amount as an expense in Part V, Other Expenses, and write “Notice 2014-7” next to the amount.",
+        "page": "i1040sc p. 6"
        }
       ],
-      "quote": "Do not deduct the following. • Federal income taxes, including your self-employment tax. ... • Estate and gift taxes. • Taxes assessed to pay for improvements, such as paving and sewers. • Taxes on your home or personal use property. / Other taxes and license fees not related to your business.",
-      "page": "i1040sc p. 9",
-      "why_uncovered": "The line 23 question excludes income and self-employment tax, taxes on property you bought, and home real estate taxes. It does not exclude estate and gift taxes, special assessments for improvements, taxes on personal-use property, or taxes unrelated to the business.",
-      "closest_item": "sc.line23",
+      "quote": "Do not include the cost of business equipment or furniture; replacements or permanent improvements to property; or personal, living, and family expenses. / Do not include charitable contributions. / Also, you can’t deduct fines or penalties paid to a government for violating any law. / Include debts and partial debts from sales or services that were included in income and are definitely known to be worthless. / You may be able to deduct up to $15,000 of costs paid or incurred in 2025 to remove architectural or transportation barriers to individuals with disabilities and the elderly. / If you have an applicable financial statement, you may use this safe harbor to deduct amounts paid for tangible property up to $5,000 per item or invoice. / If you don’t have an applicable financial statement, you may use the de minimis safe harbor to deduct amounts paid for tangible property up to $2,500 per item or invoice. / You can elect to deduct costs of certain qualified film or television productions, certain qualified live theatrical productions, and certain qualified sound recording productions. / However, for each qualified timber property, you can elect to expense up to $10,000 ($5,000 if married filing separately) of qualifying reforestation costs paid or incurred in 2025. / However, you can’t deduct technology or software tools that must be depreciated or amortized. / Include the nontaxable amount of your Medicaid waiver payments. / Then report the nontaxable and excludable amount as an expense in Part V, Other Expenses, and write “Notice 2014-7” next to the amount.",
+      "page": "i1040sc p. 16; i1040sc p. 6",
+      "why_uncovered": "The line 48 question asks only for the total of other expenses not entered elsewhere. It states none of these exclusions or dollar caps: capital items, charitable contributions, fines and penalties, the bad-debt prior-inclusion requirement, the $15,000 barrier-removal cap, the de minimis $2,500/$5,000 per item limits, the reforestation $10,000/$5,000 cap, and software that must be capitalized. The screen covers only section 181 sound recordings, not film, television or live theatrical productions. It also does not prompt the offsetting Notice 2014-7 deduction for Medicaid waiver payments that line 1 tells filers to include in gross receipts. The screen cites the Medicaid passage but does not list it.",
+      "closest_item": "sc.line48",
       "effect": "amount"
      },
      {
@@ -9054,47 +9057,39 @@
        {
         "quote": "If, after considering your business locations, your home cannot be identified as your principal place of business, you cannot deduct home office expenses.",
         "page": "p587 p. 3"
-       },
-       {
-        "quote": "To qualify under the regular use test, you must use a specific area of your home for business on a regular basis. Incidental or occasional business use is not regular use.",
-        "page": "p587 p. 3"
        }
       ],
-      "quote": "To qualify to deduct the expenses for the business use of your home under the principal place of business test, your home must be your principal place of business for that trade or business. / If, after considering your business locations, your home cannot be identified as your principal place of business, you cannot deduct home office expenses. / To qualify under the regular use test, you must use a specific area of your home for business on a regular basis. Incidental or occasional business use is not regular use.",
+      "quote": "To qualify to deduct the expenses for the business use of your home under the principal place of business test, your home must be your principal place of business for that trade or business. / If, after considering your business locations, your home cannot be identified as your principal place of business, you cannot deduct home office expenses.",
       "page": "p587 p. 3",
-      "why_uncovered": "The home office screen asks about regular and exclusive use, daycare and storage. It never asks whether the home is the principal place of business, or another qualifying location such as a place to meet clients or a separate structure. A home used regularly and exclusively but not qualifying under that test would therefore be allowed the deduction.",
+      "why_uncovered": "The home office screen asks only about regular and exclusive use (or daycare or storage). It never asks whether the home is the principal place of business, or meets an alternative test such as a place to meet clients or a separate structure. The simplified-method instructions say this test must still be met.",
       "closest_item": "sc.ho_uses",
       "effect": "eligibility"
      },
      {
-      "item": "sc.line13",
+      "item": "sc.line1",
       "sentences": [
        {
-        "quote": "You can’t deduct any depreciation (including any additional first-year depreciation) or section 179 expense for the portion of your home that is used in a qualified business use if you figure the deduction for the business use of your home using the simplified method.",
-        "page": "i1040sc p. 13"
-       },
-       {
-        "quote": "The depreciation deduction allowable for that portion of the home for that year is deemed to be zero.",
-        "page": "i1040sc p. 13"
+        "quote": "If the total amounts that were reported in box 1 of Forms 1099-NEC are more than the total you are reporting on line 1, attach a statement explaining the difference.",
+        "page": "i1040sc p. 5"
        }
       ],
-      "quote": "You can’t deduct any depreciation (including any additional first-year depreciation) or section 179 expense for the portion of your home that is used in a qualified business use if you figure the deduction for the business use of your home using the simplified method. / The depreciation deduction allowable for that portion of the home for that year is deemed to be zero.",
-      "page": "i1040sc p. 13",
-      "why_uncovered": "The expense questions for lines 15, 20b, 21 and 25 exclude home costs because the simplified method is used. Line 13 depreciation, built from the asset helpers, has no matching exclusion or refusal for the business portion of the home.",
-      "closest_item": "sc.line13",
-      "effect": "amount"
+      "quote": "If the total amounts that were reported in box 1 of Forms 1099-NEC are more than the total you are reporting on line 1, attach a statement explaining the difference.",
+      "page": "i1040sc p. 5",
+      "why_uncovered": "Line 1 asks for gross receipts including Form 1099-NEC amounts. No question compares the Form 1099-NEC box 1 total with line 1, and nothing provides for the required explanatory statement.",
+      "closest_item": "sc.line1",
+      "effect": "presentation"
      }
     ],
-    "cost": 0.591856,
+    "cost": 0.6212840000000001,
     "model": "claude-opus-5-5",
-    "date": "2026-11-25",
-    "response": "reviews/raw/transcription/completeness/sc.68874240028d.1.response.txt"
+    "date": "2026-11-30",
+    "response": "reviews/raw/transcription/completeness/sc.2a70fa5f7d18.1.response.txt"
    }
   ]
  },
  {
   "form": "sche",
-  "subject_sha": "e30c3a4249e6e2dfdede34e37bd11e51605a565e64e24605c9b4d3625937b368",
+  "subject_sha": "2f546a65bd77f3a0b0f11a5debf84046523c3bb6034236a8ee82908854945454",
   "used": [
    {
     "doc": "i1040gi",
@@ -9142,6 +9137,12 @@
     "pages": [
      4
     ]
+   },
+   {
+    "doc": "rp-2019-38",
+    "pages": [
+     7
+    ]
    }
   ],
   "samples": [
@@ -9149,54 +9150,44 @@
     "system_sha": "5bfd2364767f9544b845bb0822dc26891c78ca7ede0dc2ab92d6fb2fdafec298",
     "claims": [
      {
-      "item": "sche.qbi_business",
+      "item": "sche.rents",
       "sentences": [
        {
-        "quote": "The rental or licensing of property to a commonly controlled trade or business operated by an individual or a pass-through entity is considered a trade or business under section 199A.",
-        "page": "i8995 p. 2"
+        "quote": "Generally, rental real estate activity is reported on Schedule E even if it is also a trade or business activity; however, if you provided significant services to the renter, such as maid service, report the rental activity on Schedule C, not on Schedule E.",
+        "page": "i1040se p. 5"
        },
        {
-        "quote": "Enter code “7” for self-rental if you rent property to a trade or business in which you materially participated.",
+        "quote": "Significant services do not include the furnishing of heat and light, cleaning of public areas, trash collection, or similar services.",
+        "page": "i1040se p. 5"
+       },
+       {
+        "quote": "Do not use Schedule E to report income and expenses from the rental of personal property, such as equipment or vehicles.",
+        "page": "i1040se p. 5"
+       },
+       {
+        "quote": "Instead, use Schedule C if you are in the business of renting personal property.",
+        "page": "i1040se p. 5"
+       },
+       {
+        "quote": "If you were a real estate dealer, include only the rent received from real estate (including personal property leased with this real",
         "page": "i1040se p. 5"
        }
       ],
-      "quote": "The rental or licensing of property to a commonly controlled trade or business operated by an individual or a pass-through entity is considered a trade or business under section 199A. / Enter code “7” for self-rental if you rent property to a trade or business in which you materially participated.",
-      "page": "i8995 p. 2; i1040se p. 5",
-      "why_uncovered": "The qbi_business question asks only whether the filer runs a rental as a business for profit with regularity and continuity. It does not ask whether the property is rented to a commonly controlled trade or business, or whether it is a self-rental. A self-rental is a trade or business for section 199A even if the filer would answer no to that test. Its net income is also treated as nonpassive. No question captures self-rental and no refusal covers it. The HANDLED ELSEWHERE recharacterization refusal covers only nondepreciable or land rentals.",
-      "closest_item": "sche.qbi_business",
+      "quote": "Generally, rental real estate activity is reported on Schedule E even if it is also a trade or business activity; however, if you provided significant services to the renter, such as maid service, report the rental activity on Schedule C, not on Schedule E. / Significant services do not include the furnishing of heat and light, cleaning of public areas, trash collection, or similar services. / Do not use Schedule E to report income and expenses from the rental of personal property, such as equipment or vehicles. / Instead, use Schedule C if you are in the business of renting personal property. / If you were a real estate dealer, include only the rent received from real estate (including personal property leased with this real",
+      "page": "i1040se p. 5",
+      "why_uncovered": "No encoded question asks whether the filer provided significant services such as maid service, whether a rental is of personal property only, or whether the filer is a real estate dealer, and no refusal routes these cases to Schedule C. The sche.qbi_business question asks about trade-or-business status for the QBI deduction. It does not ask about significant services, and the instructions say a trade-or-business rental generally stays on Schedule E. The EIC Worksheet 1 refusal for personal-property rentals applies only when the filer claims the EIC, so filers who don't claim it are not covered.",
+      "closest_item": "sche.rents",
       "effect": "amount"
-     },
-     {
-      "item": "sche.no",
-      "sentences": [
-       {
-        "quote": "If you made any payments in 2025 that would require you to file any Forms 1099, check the “Yes” box. Otherwise, check the “No” box.",
-        "page": "i1040se p. 4"
-       },
-       {
-        "quote": "In general, if you paid at least $600 for services performed by someone who is not your employee (nonemployee compensation), you must file Form 1099-NEC.",
-        "page": "i1040se p. 4"
-       },
-       {
-        "quote": "But answer lines A and B and fill in lines 23a through 26 on only one Schedule E.",
-        "page": "i1040se p. 4"
-       }
-      ],
-      "quote": "If you made any payments in 2025 that would require you to file any Forms 1099, check the “Yes” box. Otherwise, check the “No” box. / In general, if you paid at least $600 for services performed by someone who is not your employee (nonemployee compensation), you must file Form 1099-NEC. / But answer lines A and B and fill in lines 23a through 26 on only one Schedule E.",
-      "page": "i1040se p. 4",
-      "why_uncovered": "The encoding has only a constant 'No (false)' helper. No question asks whether the filer made payments that required filing Forms 1099, so lines A and B would always be answered No. That is wrong for a filer who paid $600 or more to a contractor or in rents.",
-      "closest_item": "sche.no",
-      "effect": "presentation"
      },
      {
       "item": "sche.rental_count",
       "sentences": [
        {
-        "quote": "Although you and your spouse will not each file your own Schedule E as part of the QJV, each of you must report your interest as separate properties on line 1 of Schedule E.",
+        "quote": "You must divide all items of income, gain, loss, deduction, and credit attributable to the rental real estate business between you and your spouse in accordance with your respective interests in the venture.",
         "page": "i1040se p. 2"
        },
        {
-        "quote": "To make this election for your rental real estate business, check the “QJV” box on line 2 for each property that is part of the QJV.",
+        "quote": "Although you and your spouse will not each file your own Schedule E as part of the QJV, each of you must report your interest as separate properties on line 1 of Schedule E.",
         "page": "i1040se p. 2"
        },
        {
@@ -9204,23 +9195,23 @@
         "page": "i1040se p. 2"
        }
       ],
-      "quote": "Although you and your spouse will not each file your own Schedule E as part of the QJV, each of you must report your interest as separate properties on line 1 of Schedule E. / To make this election for your rental real estate business, check the “QJV” box on line 2 for each property that is part of the QJV. / Only businesses that are owned and operated by spouses as co-owners (and not in the name of a state law entity) qualify for the election.",
+      "quote": "You must divide all items of income, gain, loss, deduction, and credit attributable to the rental real estate business between you and your spouse in accordance with your respective interests in the venture. / Although you and your spouse will not each file your own Schedule E as part of the QJV, each of you must report your interest as separate properties on line 1 of Schedule E. / Only businesses that are owned and operated by spouses as co-owners (and not in the name of a state law entity) qualify for the election.",
       "page": "i1040se p. 2",
-      "why_uncovered": "No question asks about a qualified joint venture election and no refusal covers it. Under a QJV, each spouse's interest is listed as a separate property, which changes the property count. The QJV box also has to be checked. The encoding counts properties without any QJV handling.",
+      "why_uncovered": "Nothing in the encoding asks about a qualified joint venture election, checks the QJV box, or splits a jointly owned property into one property per spouse. That split changes the property count and how properties are listed and totaled across Schedules E. The combined totals stay the same on a joint return.",
       "closest_item": "sche.rental_count",
       "effect": "presentation"
      }
     ],
-    "cost": 0.19173600000000002,
+    "cost": 0.17105599999999999,
     "model": "claude-opus-5-5",
-    "date": "2026-11-25",
-    "response": "reviews/raw/transcription/completeness/sche.e30c3a4249e6.1.response.txt"
+    "date": "2026-11-30",
+    "response": "reviews/raw/transcription/completeness/sche.2f546a65bd77.1.response.txt"
    }
   ]
  },
  {
   "form": "scope",
-  "subject_sha": "c0199a619375dab190e1710e6a958278752f93746f93a97ba86b46a4c28013aa",
+  "subject_sha": "c29231d06fff4e3c066125ac53ba0779925d40a2810739354b63e17d69aa17b9",
   "used": [
    {
     "doc": "i1040gi",
@@ -9413,6 +9404,13 @@
     ]
    },
    {
+    "doc": "i8978",
+    "pages": [
+     1,
+     2
+    ]
+   },
+   {
     "doc": "p525",
     "pages": [
      24,
@@ -9457,44 +9455,46 @@
     "system_sha": "5bfd2364767f9544b845bb0822dc26891c78ca7ede0dc2ab92d6fb2fdafec298",
     "claims": [
      {
-      "item": "scope.schedule1",
+      "item": "scope.tips_unreported",
+      "sentences": [
+       {
+        "quote": "This should include any tip income you didn’t report to your employer and any allocated tips shown in box 8 on your Form(s) W-2 unless you can prove that your unreported tips are less than the amount in box 8.",
+        "page": "i1040gi p. 24"
+       }
+      ],
+      "quote": "This should include any tip income you didn’t report to your employer and any allocated tips shown in box 8 on your Form(s) W-2 unless you can prove that your unreported tips are less than the amount in box 8.",
+      "page": "i1040gi p. 24",
+      "why_uncovered": "The tips question covers tips not reported to an employer and noncash tips. It is reached only after a Yes to pay 'not on a W-2'. Allocated tips appear on the W-2 itself, in box 8 rather than box 1, so a filer with box 8 allocated tips would likely answer No and never be screened. No question asks about W-2 box 8.",
+      "closest_item": "scope.tips_unreported",
+      "effect": "amount"
+     },
+     {
+      "item": "scope.w2_marks",
       "sentences": [
        {
         "quote": "If you earned wages while you were an inmate in a penal institution, report these amounts on Schedule 1, line 8u. Do not report these wages on line 1a.",
         "page": "i1040gi p. 23"
        },
        {
-        "quote": "If you received a pension or annuity from a nonqualified deferred compensation plan or a nongovernmental section 457 plan and it was reported in box 1 of Form W-2, do not include this amount on Form 1040, line 1a. This amount is reported on Schedule 1, line 8t.",
+        "quote": "If you received a pension or annuity from a nonqualified deferred compensation plan or a nongovernmental section 457 plan and it was reported in box 1 of Form W-2, do not include this amount on Form 1040, line 1a.",
         "page": "i1040gi p. 24"
-       },
-       {
-        "quote": "If, in 2025, you received ordinary income in connection with digital assets that isn’t reported elsewhere on your return (for example, digital assets, such as income from forks, staking, or mining, which aren’t wages reported on line 1a or capital gain or loss reported on Form 8949 and Schedule D), report this income on line 8v.",
-        "page": "i1040gi p. 92"
-       },
-       {
-        "quote": "Enter the amount of your excess business loss from Form 461, line 16.",
-        "page": "i1040gi p. 92"
-       },
-       {
-        "quote": "Use Form 7206 instead of the Self-Employed Health Insurance Deduction Worksheet in these instructions to figure your deduction if any of the following applies. • You had more than one source of income subject to self-employment tax. • You file Form 2555. • You are using amounts paid for qualified long-term care insurance to figure the deduction.",
-        "page": "i1040gi p. 95"
-       },
-       {
-        "quote": "Use Pub. 974 instead of the worksheet in these instructions if the insurance plan was considered to be established under your business and was obtained through the Marketplace, and advance payments of the premium tax credit were made or you are claiming the premium tax credit.",
-        "page": "i1040gi p. 95"
        }
       ],
-      "quote": "If you earned wages while you were an inmate in a penal institution, report these amounts on Schedule 1, line 8u. Do not report these wages on line 1a. / If you received a pension or annuity from a nonqualified deferred compensation plan or a nongovernmental section 457 plan and it was reported in box 1 of Form W-2, do not include this amount on Form 1040, line 1a. This amount is reported on Schedule 1, line 8t. / If, in 2025, you received ordinary income in connection with digital assets that isn’t reported elsewhere on your return (for example, digital assets, such as income from forks, staking, or mining, which aren’t wages reported on line 1a or capital gain or loss reported on Form 8949 and Schedule D), report this income on line 8v. / Enter the amount of your excess business loss from Form 461, line 16. / Use Form 7206 instead of the Self-Employed Health Insurance Deduction Worksheet in these instructions to figure your deduction if any of the following applies. • You had more than one source of income subject to self-employment tax. • You file Form 2555. • You are using amounts paid for qualified long-term care insurance to figure the deduction. / Use Pub. 974 instead of the worksheet in these instructions if the insurance plan was considered to be established under your business and was obtained through the Marketplace, and advance payments of the premium tax credit were made or you are claiming the premium tax credit.",
-      "page": "i1040gi p. 23; i1040gi p. 24; i1040gi p. 92; i1040gi p. 95",
-      "why_uncovered": "None of the Schedule 1 screening questions asks about wages earned as an inmate, an NQDC or nongovernmental 457 pension included in W-2 box 1, digital-asset ordinary income such as staking or mining, or an excess business loss on Form 461. Because none of these is asked, scope.schedule1 never turns on for them. In particular, W-2 box 1 would flow to line 1a even though these rules move inmate wages and NQDC pensions to Schedule 1 lines 8u and 8t. No question or refusal screens the self-employed health insurance cases that must use Form 7206 or Pub. 974, either: more than one SE income source, long-term care premiums, or Marketplace coverage interacting with the premium tax credit.",
-      "closest_item": "scope.schedule1",
+      "quote": "If you earned wages while you were an inmate in a penal institution, report these amounts on Schedule 1, line 8u. Do not report these wages on line 1a. / If you received a pension or annuity from a nonqualified deferred compensation plan or a nongovernmental section 457 plan and it was reported in box 1 of Form W-2, do not include this amount on Form 1040, line 1a.",
+      "page": "i1040gi p. 23; i1040gi p. 24",
+      "why_uncovered": "The W-2 screening asks only about the statutory employee box and code H. Nothing asks whether W-2 box 1 includes wages earned while incarcerated or a nonqualified deferred compensation or nongovernmental 457 pension. These amounts must be moved off line 1a to Schedule 1, lines 8u and 8t, and they change earned income.",
+      "closest_item": "scope.w2_marks",
       "effect": "amount"
      },
      {
       "item": "scope.other_income",
       "sentences": [
        {
-        "quote": "If you worked abroad, you may be able to exclude part or all of your foreign earned income. For details, see Pub. 54 and Form 2555.",
+        "quote": "If you worked abroad, you may be able to exclude part or all of your foreign earned income.",
+        "page": "i1040gi p. 23"
+       },
+       {
+        "quote": "If you were a beneficiary of a foreign retirement plan, you may have to report the undistributed income earned in your plan.",
         "page": "i1040gi p. 23"
        },
        {
@@ -9508,37 +9508,115 @@
        {
         "quote": "Disability pensions shown on Form 1099-R if you haven’t reached the minimum retirement age set by your employer.",
         "page": "i1040gi p. 25"
-       },
-       {
-        "quote": "Corrective distributions from a retirement plan shown on Form 1099-R of excess elective deferrals and excess contributions (plus earnings).",
-        "page": "i1040gi p. 25"
        }
       ],
-      "quote": "If you worked abroad, you may be able to exclude part or all of your foreign earned income. For details, see Pub. 54 and Form 2555. / If you claimed the foreign earned income exclusion, housing exclusion, or housing deduction on Form 2555, you must figure your tax using the Foreign Earned Income Tax Worksheet. / If you file Form 2555, you cannot claim the additional child tax credit. / Disability pensions shown on Form 1099-R if you haven’t reached the minimum retirement age set by your employer. / Corrective distributions from a retirement plan shown on Form 1099-R of excess elective deferrals and excess contributions (plus earnings).",
+      "quote": "If you worked abroad, you may be able to exclude part or all of your foreign earned income. / If you were a beneficiary of a foreign retirement plan, you may have to report the undistributed income earned in your plan. / If you claimed the foreign earned income exclusion, housing exclusion, or housing deduction on Form 2555, you must figure your tax using the Foreign Earned Income Tax Worksheet. / If you file Form 2555, you cannot claim the additional child tax credit. / Disability pensions shown on Form 1099-R if you haven’t reached the minimum retirement age set by your employer.",
       "page": "i1040gi p. 23; i1040gi p. 36; i1040s8812 p. 3; i1040gi p. 25",
-      "why_uncovered": "No screening question asks whether the filer claims the foreign earned income or housing exclusion (Form 2555), and no refusal in this form or in HANDLED ELSEWHERE covers it. That exclusion changes Schedule 1 line 8d, requires the Foreign Earned Income Tax Worksheet for line 16, and bars the ACTC. The line 1h questions cover only strike benefits and excess deferrals. Nothing asks about disability pensions received before minimum retirement age or corrective distributions, which must go on line 1h as earned income rather than on lines 5a/5b.",
+      "why_uncovered": "No screening question asks about foreign earned income or the housing exclusion or deduction (Form 2555, Schedule 1 line 8d, line 24j), or about undistributed income in a foreign retirement plan. No refusal covers Form 2555, which changes the tax computation and bars the ACTC. Nothing asks about pre-retirement-age disability pensions, which must be reported on line 1h as earned income rather than on lines 5a/5b.",
       "closest_item": "scope.other_income",
       "effect": "amount"
      },
      {
-      "item": "scope.other_line16",
+      "item": "scope.schedule1",
       "sentences": [
        {
-        "quote": "If you had a triggering event under section 965(i) during the year and did not enter into a transfer agreement, check box 3 and enter the amount of the triggered deferred net 965 tax liability and enter “965INC” on the line next to that box.",
-        "page": "i1040gi p. 36"
+        "quote": "Enter gambling winnings not attributable to a trade or business.",
+        "page": "i1040gi p. 91"
+       },
+       {
+        "quote": "Enter any canceled debt.",
+        "page": "i1040gi p. 91"
+       },
+       {
+        "quote": "Enter any jury duty pay and see the instructions for line 24a.",
+        "page": "i1040gi p. 91"
+       },
+       {
+        "quote": "Enter prizes and awards but see the instructions for line 8m, Olympic and Paralympic medals and USOC prize money, later.",
+        "page": "i1040gi p. 91"
+       },
+       {
+        "quote": "If your adjusted gross income is not more than $1,000,000 ($500,000 if married filing separately), these amounts are nontaxable and you should include the amount in box 3 of Form 1099-MISC on line 8m, then subtract it by including it on line 24c.",
+        "page": "i1040gi p. 91"
+       },
+       {
+        "quote": "If, in 2025, you received ordinary income in connection with digital assets that isn’t reported elsewhere on your return (for example, digital assets, such as income from forks, staking, or mining, which aren’t wages reported on line 1a or capital gain or loss reported on Form 8949 and Schedule D), report this income on line 8v.",
+        "page": "i1040gi p. 92"
+       },
+       {
+        "quote": "Jury duty pay. Enter your jury duty pay if you gave the pay to your employer because your employer paid your salary while you served on the jury.",
+        "page": "i1040gi p. 99"
+       },
+       {
+        "quote": "You must include on your return income from an activity, even if you don’t expect to make a profit from that activity.",
+        "page": "p525 p. 31"
+       },
+       {
+        "quote": "Unemployment benefit payments from a private (nonunion) fund to which you voluntarily contribute are taxable only if the amounts you receive are more than your total payments into the fund.",
+        "page": "p525 p. 29"
        }
       ],
-      "quote": "If you had a triggering event under section 965(i) during the year and did not enter into a transfer agreement, check box 3 and enter the amount of the triggered deferred net 965 tax liability and enter “965INC” on the line next to that box.",
-      "page": "i1040gi p. 36",
-      "why_uncovered": "The line 16 screens cover Forms 8615, 8814, 8621 and 8978, the section 962 election, education credit recapture and Schedule J, and HANDLED ELSEWHERE refuses Form 4972. Nothing asks about or refuses a section 965(i) triggering event. The s3 section 965 refusal covers only the installment deferral on Schedule 3 line 13d, not the triggered liability added to line 16.",
-      "closest_item": "scope.other_line16",
+      "quote": "Enter gambling winnings not attributable to a trade or business. / Enter any canceled debt. / Enter any jury duty pay and see the instructions for line 24a. / Enter prizes and awards but see the instructions for line 8m, Olympic and Paralympic medals and USOC prize money, later. / If your adjusted gross income is not more than $1,000,000 ($500,000 if married filing separately), these amounts are nontaxable and you should include the amount in box 3 of Form 1099-MISC on line 8m, then subtract it by including it on line 24c. / If, in 2025, you received ordinary income in connection with digital assets that isn’t reported elsewhere on your return (for example, digital assets, such as income from forks, staking, or mining, which aren’t wages reported on line 1a or capital gain or loss reported on Form 8949 and Schedule D), report this income on line 8v. / Jury duty pay. Enter your jury duty pay if you gave the pay to your employer because your employer paid your salary while you served on the jury. / You must include on your return income from an activity, even if you don’t expect to make a profit from that activity. / Unemployment benefit payments from a private (nonunion) fund to which you voluntarily contribute are taxable only if the amounts you receive are more than your total payments into the fund.",
+      "page": "i1040gi p. 91; i1040gi p. 92; i1040gi p. 99; p525 p. 31; p525 p. 29",
+      "why_uncovered": "The Schedule 1 screen is true only when one of its listed questions is answered Yes. None of those questions asks about the following Schedule 1 items, so a filer with any of them passes the screen: - gambling winnings (line 8b) - canceled debt (line 8c) - jury duty pay (line 8h) or jury pay remitted to an employer (line 24a) - prizes and Olympic or Paralympic medals (lines 8i, 8m and 24c) - digital asset ordinary income (line 8v) - hobby income (line 8j) - private unemployment fund benefits (line 8z)",
+      "closest_item": "scope.schedule1",
+      "effect": "amount"
+     },
+     {
+      "item": "scope.disaster_distribution",
+      "sentences": [
+       {
+        "quote": "A qualified disaster distribution was made to you from an eligible retirement plan.",
+        "page": "i8915f p. 2"
+       },
+       {
+        "quote": "You received a qualified distribution.",
+        "page": "i8915f p. 2"
+       }
+      ],
+      "quote": "A qualified disaster distribution was made to you from an eligible retirement plan. / You received a qualified distribution.",
+      "page": "i8915f p. 2",
+      "why_uncovered": "The question asks only about disaster distributions taken in 2023 or 2024. Form 8915-F must also be filed for a qualified 2025 disaster distribution made in 2025, and for a qualified home-purchase distribution received this year. Nothing asks about or refuses either case.",
+      "closest_item": "scope.disaster_distribution",
+      "effect": "amount"
+     },
+     {
+      "item": "scope.archer_msa",
+      "sentences": [
+       {
+        "quote": "You (or your spouse, if filing jointly) were a policyholder who received payments under an LTC insurance contract or received any accelerated death benefits from a life insurance policy on a per diem or other periodic basis in 2025.",
+        "page": "i8853 p. 1"
+       },
+       {
+        "quote": "To claim an exclusion for accelerated death benefits made on a per diem or other periodic basis, you must file Form 8853 with your return.",
+        "page": "p525 p. 24"
+       }
+      ],
+      "quote": "You (or your spouse, if filing jointly) were a policyholder who received payments under an LTC insurance contract or received any accelerated death benefits from a life insurance policy on a per diem or other periodic basis in 2025. / To claim an exclusion for accelerated death benefits made on a per diem or other periodic basis, you must file Form 8853 with your return.",
+      "page": "i8853 p. 1; p525 p. 24",
+      "why_uncovered": "The Form 8853 screening question covers only Archer MSA and Medicare Advantage MSA contributions, distributions and inheritance. It does not cover per diem long-term care insurance payments or periodic accelerated death benefits, which also require Form 8853. Their taxable part flows to Schedule 1, line 8e.",
+      "closest_item": "scope.archer_msa",
+      "effect": "amount"
+     },
+     {
+      "item": "scope.household_pay",
+      "sentences": [
+       {
+        "quote": "You must generally add your federal employment taxes to the income tax that you will report on your 2025 federal income tax return.",
+        "page": "p926 p. 3"
+       }
+      ],
+      "quote": "You must generally add your federal employment taxes to the income tax that you will report on your 2025 federal income tax return.",
+      "page": "p926 p. 3",
+      "why_uncovered": "The household questions screen only for the filer being paid as a household employee. Nothing asks whether the filer employed a household employee and owes household employment taxes (Schedule H, Schedule 2). No refusal covers that case.",
+      "closest_item": "scope.household_pay",
       "effect": "amount"
      }
     ],
-    "cost": 0.665932,
+    "cost": 0.708132,
     "model": "claude-opus-5-5",
-    "date": "2026-11-25",
-    "response": "reviews/raw/transcription/completeness/scope.c0199a619375.1.response.txt"
+    "date": "2026-11-30",
+    "response": "reviews/raw/transcription/completeness/scope.c29231d06fff.1.response.txt"
    }
   ]
  },
@@ -9661,7 +9739,7 @@
  },
  {
   "form": "sd",
-  "subject_sha": "74557ba65e67295e78673838c8183490188fac385ab706e621c27e7560a9dfb2",
+  "subject_sha": "291064fe5e45beae50e75ad03d44170720250294675c9ff99175f03f3f4d2473",
   "used": [
    {
     "doc": "i1040gi",
@@ -9706,6 +9784,12 @@
    {
     "doc": "i8949",
     "pages": [
+     3
+    ]
+   },
+   {
+    "doc": "i8949",
+    "pages": [
      9,
      10,
      11,
@@ -9715,6 +9799,7 @@
    {
     "doc": "p550",
     "pages": [
+     78,
      79
     ]
    },
@@ -9730,7 +9815,7 @@
     "system_sha": "5bfd2364767f9544b845bb0822dc26891c78ca7ede0dc2ab92d6fb2fdafec298",
     "claims": [
      {
-      "item": "sd.distributions",
+      "item": "sd.line13",
       "sentences": [
        {
         "quote": "If you received capital gain distributions as a nominee (that is, they were paid to you but actually belong to someone else), report on Schedule D, line 13, only the amount that belongs to you.",
@@ -9743,8 +9828,8 @@
       ],
       "quote": "If you received capital gain distributions as a nominee (that is, they were paid to you but actually belong to someone else), report on Schedule D, line 13, only the amount that belongs to you. / Attach a statement showing the full amount you received and the amount you received as a nominee.",
       "page": "i1040sd p. 2",
-      "why_uncovered": "sd.distributions only asks for Form 1099-DIV box 2a. It does not ask whether any of that amount was received as a nominee for someone else. No refusal covers nominee distributions, so the whole box 2a amount flows to line 13. The required statement is not produced either.",
-      "closest_item": "sd.distributions",
+      "why_uncovered": "sd.distributions and sd.line13 take the Form 1099-DIV box 2a total as given. Nothing asks whether any of it was received as a nominee, nothing reduces line 13 to the filer's own share, and nothing requires the attached statement. None of the div refusals in HANDLED ELSEWHERE (corrected amounts, special distribution treatment, dividend components) covers nominee distributions.",
+      "closest_item": "sd.line13",
       "effect": "amount"
      },
      {
@@ -9755,13 +9840,17 @@
         "page": "i1040sd p. 10"
        },
        {
+        "quote": "If you and your spouse once filed a joint return and are filing separate returns for 2025, any capital loss carryover from the joint return can be deducted only on the return of the spouse who actually had the loss.",
+        "page": "p550 p. 102"
+       },
+       {
         "quote": "If you excluded canceled debt from income in 2025, see Pub. 4681.",
         "page": "i1040sd p. 10"
        }
       ],
-      "quote": "If you and your spouse once filed a joint return and are filing separate returns for 2025, any capital loss carryover from the joint return can be deducted only on the return of the spouse who actually had the loss. / If you excluded canceled debt from income in 2025, see Pub. 4681.",
-      "page": "i1040sd p. 10",
-      "why_uncovered": "The sd.carryover question tells joint 2025 filers how to answer but gives no rule for a 2025 separate return following a 2024 joint return. Nothing allocates the joint carryover to the spouse who actually had the loss, so a separate filer could claim the whole joint carryover. Nothing asks about canceled debt excluded in 2025 either, and that exclusion can reduce the capital loss carryover (attribute reduction). No refusal covers either case.",
+      "quote": "If you and your spouse once filed a joint return and are filing separate returns for 2025, any capital loss carryover from the joint return can be deducted only on the return of the spouse who actually had the loss. / If you and your spouse once filed a joint return and are filing separate returns for 2025, any capital loss carryover from the joint return can be deducted only on the return of the spouse who actually had the loss. / If you excluded canceled debt from income in 2025, see Pub. 4681.",
+      "page": "i1040sd p. 10; p550 p. 102",
+      "why_uncovered": "The sd.carryover question tells a 2025 joint filer to answer for the 2024 joint return or either spouse's separate 2024 return. It gives no instruction for a 2025 separate filer whose 2024 carryover came from a joint return, so the carryover is not limited to the spouse who actually had the loss. Nothing asks about canceled debt excluded from income in 2025. That exclusion can require the capital loss carryover to be reduced, and no refusal is listed for it.",
       "closest_item": "sd.carryover",
       "effect": "amount"
      },
@@ -9769,39 +9858,51 @@
       "item": "sd.special_any",
       "sentences": [
        {
-        "quote": "However, beginning in 2018, the long-term holding period for certain gains with respect to “applicable partnership interests” is more than 3 years.",
-        "page": "i1040sd p. 2"
+        "quote": "The part of any gain on the sale of an annuity contract before its maturity date that is based on interest accumulated on the contract is ordinary income.",
+        "page": "p550 p. 78"
        }
       ],
-      "quote": "However, beginning in 2018, the long-term holding period for certain gains with respect to “applicable partnership interests” is more than 3 years.",
-      "page": "i1040sd p. 2",
-      "why_uncovered": "The special-situations screen asks about partnership interests that hold collectibles or section 1250 property. It does not ask about gains on applicable partnership interests (carried interests). Such a gain held more than 1 year but not more than 3 years must be treated as short-term, and nothing screens for it or refuses it.",
+      "quote": "The part of any gain on the sale of an annuity contract before its maturity date that is based on interest accumulated on the contract is ordinary income.",
+      "page": "p550 p. 78",
+      "why_uncovered": "The special-transaction screen lists collectibles, section 1202 stock, section 1250 property, extraordinary dividends, constructive ownership, section 1061 interests, conversion transactions and QOFs. It does not list the sale of an annuity contract before maturity. Such a gain would therefore pass through as capital gain, with no recharacterization as ordinary income and no refusal.",
       "closest_item": "sd.special_any",
       "effect": "amount"
      },
      {
-      "item": "sd.sec1256",
+      "item": "sd.screen",
       "sentences": [
        {
-        "quote": "Use Form 6781 to report conversion transactions.",
-        "page": "p550 p. 79"
+        "quote": "If you do not choose to deduct your estimated loss as a casualty loss or an ordinary loss, you wait until the year the amount of the actual loss is determined and deduct it as a nonbusiness bad debt in that year.",
+        "page": "p550 p. 78"
        },
        {
-        "quote": "You can net gains and losses only if you identify the conversion transaction as an identified netting transaction on your books and records.",
-        "page": "p550 p. 79"
+        "quote": "Report it as a short-term capital loss on Form 8949, Part I, line 1, as explained under How to report bad debts, later.",
+        "page": "p550 p. 78"
+       },
+       {
+        "quote": "If the actual loss that is finally determined is more than the amount you deducted as an estimated loss, you can claim the excess loss as a nonbusiness bad debt.",
+        "page": "p550 p. 78"
+       },
+       {
+        "quote": "If you give up your U.S. citizenship, you may be treated as having sold all your property for its fair market value on the day before you gave up your citizenship.",
+        "page": "i1040sd p. 4"
+       },
+       {
+        "quote": "This also applies to long-term U.S. residents who cease to be lawful permanent residents.",
+        "page": "i1040sd p. 4"
        }
       ],
-      "quote": "Use Form 6781 to report conversion transactions. / You can net gains and losses only if you identify the conversion transaction as an identified netting transaction on your books and records.",
-      "page": "p550 p. 79",
-      "why_uncovered": "The sd.sec1256 gate asks only about section 1256 contracts and straddles. A conversion transaction need not be either one, but part of its gain is treated as ordinary income and it must be reported on Form 6781. No question routes conversion transactions to the Form 6781 refusal, so such gains would be reported as capital gain on the Form 8949 lines.",
-      "closest_item": "sd.sec1256",
+      "quote": "If you do not choose to deduct your estimated loss as a casualty loss or an ordinary loss, you wait until the year the amount of the actual loss is determined and deduct it as a nonbusiness bad debt in that year. / Report it as a short-term capital loss on Form 8949, Part I, line 1, as explained under How to report bad debts, later. / If the actual loss that is finally determined is more than the amount you deducted as an estimated loss, you can claim the excess loss as a nonbusiness bad debt. / If you give up your U.S. citizenship, you may be treated as having sold all your property for its fair market value on the day before you gave up your citizenship. / This also applies to long-term U.S. residents who cease to be lawful permanent residents.",
+      "page": "p550 p. 78; i1040sd p. 4",
+      "why_uncovered": "Transaction screening and the gate questions cover securities sales and the listed source forms only. None asks about a nonbusiness bad debt or a loss on deposits in an insolvent financial institution. Such a loss must be reported as a short-term capital loss on Form 8949, Part I. Nothing asks about expatriation, which can create deemed sales of all property. Neither situation is refused here or in the HANDLED ELSEWHERE list.",
+      "closest_item": "sd.screen",
       "effect": "amount"
      }
     ],
-    "cost": 0.303672,
+    "cost": 0.343528,
     "model": "claude-opus-5-5",
-    "date": "2026-11-25",
-    "response": "reviews/raw/transcription/completeness/sd.74557ba65e67.1.response.txt"
+    "date": "2026-11-30",
+    "response": "reviews/raw/transcription/completeness/sd.291064fe5e45.1.response.txt"
    }
   ]
  },

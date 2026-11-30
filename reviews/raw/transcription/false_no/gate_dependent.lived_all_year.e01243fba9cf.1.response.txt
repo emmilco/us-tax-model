@@ -1,0 +1,20 @@
+```yaml
+verdict: "SOUND"
+findings:
+  - kind: "UNCLEAR"
+    pattern: "other"
+    who: "A filer whose unrelated housemate, or a cousin, lived with them in their home for all of 2025. They truthfully answer Yes to the gate, so the gated line is set to false."
+    why_no: "The truthful Yes to 'Did this person live with you for all of 2025?' sets the line printed as 'Lived with you all of 2025 as a member of your household' to false, through 'Year parameter household.no (false)'. The person did in fact live with the filer all year."
+    line: "dependent.qr_all_year_if_not_lived_all_year"
+    irs_text: "p501 p. 19, Member of Household or Relationship Test: 'To meet this test, a person must either: 1. Live with you all year as a member of your household'; Cousin: 'Your cousin must live with you all year as a member of your household to meet this test.'"
+    severity: "low"
+    fix: "Rename the printed line to 'Away only temporarily, or lived with you for all of their part of 2025 (asked only when the person did not live with you for all of 2025)'. State that the member-of-household test is dependent.lived_all_year OR this line, so no downstream rule reads this line alone as the test."
+  - kind: "UNCLEAR"
+    pattern: "6"
+    who: "A filer whose child was taken by a stranger or a non-family member for a short time in 2025, such as a day or a weekend, then returned. The child otherwise lived at home all year."
+    why_no: "The gate's help lists time away that 'counts as living with you'. A parent may read a brief abduction as a trivial absence and answer Yes, despite the instruction 'For a child who was missing because of a kidnapping, answer No.' In that case the kidnapped question is never asked."
+    line: "dependent.kidnapped_if_part_year"
+    irs_text: "p501 p. 13, Kidnapped child: 'You can treat your child as meeting the residency test even if the child has been kidnapped, but the following statements must be true.'"
+    severity: "low"
+    fix: "Change the help to: 'If the child was missing at any time in 2025 because of a kidnapping, even briefly, answer No.'"
+```

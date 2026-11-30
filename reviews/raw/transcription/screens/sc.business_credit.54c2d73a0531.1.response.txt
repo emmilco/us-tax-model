@@ -1,0 +1,12 @@
+```yaml
+verdict: "WIDE"
+findings:
+  - kind: "WIDE"
+    situation: "A sole proprietor who claims any general business credit for this business (for example, a research credit or a credit for starting a retirement plan) must tick YES, so the tool refuses line 1, even though line 1 only takes gross receipts as an input and no credit changes it."
+    irs_text: "i1040sc p. 5, Line 1: \"Enter gross receipts from your trade or business. Be sure to check any Forms 1099 you received for business income that must be reported on this line.\" Refusal cite, i1040gi p. 116, Line 6a: \"The general business credit consists of a number of credits ... See Form 3800 or Pub. 334.\""
+    why: "The question asks: \"Does this business claim any business tax credit, for example for research, for starting a retirement plan, or for making the premises accessible?\" A YES answer reflects an amount the IRS text places on Schedule 3, line 6a (Form 3800), not on Schedule C, line 1. The tool's input already computes line 1 correctly whatever credits are claimed, so the refusal attached to this line covers cases the line does not need."
+  - kind: "UNCLEAR"
+    situation: "A filer who claims the credit for federal tax on fuels used off-highway in the business (Form 4136) could read it as \"a business tax credit\" and tick YES, or could read the help text (\"Business credits are claimed on Form 3800\") as excluding it and answer NO."
+    irs_text: "i1040gi p. 117, Line 12: \"Enter any credit for federal excise taxes paid on fuels that are ultimately used for a nontaxable purpose (for example, an off-highway business use). Attach Form 4136.\""
+    why: "The label's broad wording \"any business tax credit\" and the help text's Form 3800 framing point different ways for business credits that are not on Form 3800. Filers in the same situation can therefore answer differently, and neither answer bears on line 1."
+```

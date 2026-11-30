@@ -2,6 +2,39 @@
 
 Historical; the current entry is the top of `HANDOFF-NEXT-SESSION.md`. Entries are newest first.
 
+# 2026-11-24: released `r2026.11.24.1`; next release prioritizes process and tool fixes, then open bugs, then 2026 (superseded by the entry above where they differ)
+
+**State (2026-11-24).** Release `r2026.11.24.1` is `main` = `d63d282a`, pushed with its tag; `next` is `main` plus this
+commit. The release holds every lane of the 2026-11-22/23 wave (the entry below lists its integration commits) and the
+release preparation after it: T-353 (`7466debd`, the 67 year-drifting ids and the two s2 add-back helpers renamed),
+`f2377cc2` and `2bbcb319` (year changes apply again, review debt cleared, full-tier findings), `4c8ebd83` (sampled
+reviews ruled, BUG-1202 fixed), `d63d282a` (mutation lanes A to H, the defaults fill of `scope.trade_act_repaid` and
+`scope.remic` into the no-default fixture files, the engine differential repaired). It was tagged on a release-mode
+full run green on tree `4a9ff814`; no open bug was allowed. Every linked worktree is archived; only `main` and `next`
+remain as branches (the others are local `archive/*` tags).
+
+**Autonomy (owner, 2026-11-24).** Through the next release (the one after `r2026.11.24.1`), the owner's grant of
+2026-11-22 stands: operate autonomously and treat any course of action the coordinator would recommend as approved.
+Decisions taken under it are recorded where the work is (briefs, commit messages, bug entries, ambiguity entries) and
+reported to the owner. Still referred to the owner: choices between readings of the tax law that change amounts
+(ambiguity entries marked for the owner), releasing with `--allow-open-bugs`, any `--no-verify`, pushing anything other
+than a release, and any change to this grant. How the work is run: `CLAUDE.md`, "How a wave of lanes runs".
+
+**Owner direction (2026-11-23) for the next release.** In order: (1) process and tool fixes, first those that cut
+development time and cost; (2) all open bugs; (3) 2026 and model work. Coverage expansion is frozen until all three are
+done; fixes inside existing coverage count as bugs. The ranked work is at the top of `TASKS.md`; its source is the bug
+characterization in the main checkout, `.claude/scouts-2026-11-23/bug-characterization.md` (untracked): 212 defects
+and 107 closures since `r2026.11.16.1`, 63 defects open at the time, and 25 candidate new instances not yet confirmed.
+
+**Owner decisions of 2026-11-23** are in the entry below (EIC, HSA split, charity band).
+
+**Records to know:** the 68 agent-run rows of 2026-11-22/23 that sat uncommitted in the main checkout's
+`research/costs/agent_runs.jsonl` are in `<git common dir>/agent-runs/pending.jsonl` (copy of the file before the move:
+`.claude/wave-2026-11-22/agent-runs-backup/`); they reach the ledger at the next fold. BUG-1114 is closed by BUG-1225
+(fixed by BUG-1182). Several items the entry below lists as open were done in the release preparation (the year-change
+operations, the pinned mutation arguments, the review debt, BUG-1214's reaches); check each against `reports/bug_status.md`
+before relying on the list.
+
 # 2026-11-23: the 2026-11-22/23 wave integrated on `next` (superseded by the entry above where they differ)
 
 **State (2026-11-23).** `main` = `870cc146` (round F); last release `r2026.11.16.1`; nothing of this wave is released.

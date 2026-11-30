@@ -1,0 +1,15 @@
+```yaml
+claims:
+  - item: "dependent.dc_line2d"
+    sentences:
+      - quote: "If you completed Part III, don't include in column (d) any benefits shown on line 28."
+        page: "i2441 p. 3"
+    why_uncovered: "The dc_paid question tells the filer to include expenses paid with dependent care benefits, such as reimbursements from a dependent care account or employer payments to a provider, and says that Form 2441 subtracts the excluded benefits. The instructions say the opposite for column (d): when Part III is completed, benefits shown on line 28 must be left out of each person's column (d) amount. No question, helper or refusal shown for line 2(d) removes those benefits per person, so line 2(d), and any total built from column (d), can include them."
+    effect: "amount"
+  - item: "dependent.edu_adj"
+    sentences:
+      - quote: "If you paid qualified education expenses in both 2025 and 2026 for an academic period that begins in the first 3 months of 2026 and you receive tax-free educational assistance or a refund, as described above, you may choose to reduce the qualified education expenses you paid in 2026 instead of reducing the qualified education expenses you paid in 2025."
+        page: "i8863 p. 6"
+    why_uncovered: "Lines 2a, 2b and 2c of the worksheet (edu_a_this_year, edu_a_next_year, edu_refunds) always reduce the 2025 expenses by the tax-free assistance and refunds tied to the academic period. No question offers the choice to apply those reductions to the 2026 payments for an academic period that starts in early 2026, and no refusal covers that case. Without this choice the encoding can understate the 2025 adjusted qualified education expenses."
+    effect: "amount"
+```

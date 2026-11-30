@@ -1061,6 +1061,219 @@
    ],
    "subject_sha": "3a48c25a35ebbe3f52baf4476058fda5d40fdcf894fa76009368008335edf372",
    "adjudication": "release adjudication of the 2026-11-24 wave, 2026-11-25 (claude-opus-5-5, judgment, RUBRIC2)"
+  },
+  "unruled:ny_it201.ask.college_tuition#1": {
+   "reason": "The relative-paid wording follows IT-272-I.",
+   "findings": [
+    {
+     "n": 0,
+     "kind": "WIDE",
+     "class": "model error",
+     "evidence": "ny_it272i p. 2, Line H: \"qualified college tuition expenses paid on behalf of an eligible student by someone other than the student (such as a relative) are treated as paid by the student\"; with the student an eligible student (ny_it272i p. 1, Box A), line 68 is Yes and IT-272 applies, so the refusal is right."
+    }
+   ],
+   "bugs": [],
+   "class": "no defect",
+   "subject_sha": "6114b640a777fcd0dd19f2d2fe8fdad40c348e132fa5851c38c8e7a87f081adf",
+   "adjudication": "release agent of wave 2026-11-25 (claude-opus-5-5, judgment), 2026-11-30"
+  },
+  "unruled:ny_it201.ask.foreign_no_w2#1": {
+   "reason": "The IT-2 record is for foreign earned income; wages without a W-2 are refused federally, and no withholding amount turns on the record.",
+   "findings": [
+    {
+     "n": 0,
+     "kind": "NARROW",
+     "class": "model error",
+     "evidence": "The IT-2 instructions (ny_it2 p. 2) define the reach of the p. 21 sentence: 'If you received foreign earned income but did not receive a federal Form W-2 you must also complete Form IT-2. Foreign earned income includes ... salaries, wages, commissions, bonuses, professional fees'. A foreign pension, interest or dividends is not earned income and has no W-2 record; such withholding, if any, belongs to the IT-1099-R or other-withholding route, not IT-2. Lines 72 and 73 are unchanged."
+    },
+    {
+     "n": 1,
+     "kind": "UNCLEAR",
+     "class": "out of scope",
+     "evidence": "Noncash pay or allowances from an employer with no W-2 are 'wages for which you have no W-2', refused federally by scope.wages_no_form (forms/2025/scope.yaml:629; help 'a Yes ends the interview here'); if they are on a W-2 the IT-2 record exists. Within the accepted return, the only pay without a W-2 is household wages or a Schedule C business, which the question names (amb.ny.2025.foreign_no_w2)."
+    },
+    {
+     "n": 2,
+     "kind": "UNCLEAR",
+     "class": "accepted WIDE",
+     "evidence": "The help counts Puerto Rico and the territories as outside the United States; amb.ny.2025.foreign_no_w2 records that this 'refuses rather than omits a record'. It can only add a refusal; no amount changes."
+    }
+   ],
+   "bugs": [],
+   "class": "no defect",
+   "subject_sha": "e52b4bc2bf4a77268de9c5bb7bd092c9d84ae4a5ccbb07927c02e0e687bc504a",
+   "adjudication": "release agent of wave 2026-11-25 (claude-opus-5-5, judgment), 2026-11-30"
+  },
+  "unruled:ny_it201.ask.late_penalty#1": {
+   "reason": "Fiscal years are refused federally; postponed deadlines only over-refuse; a filer who paid everything by April 15 never reaches the question.",
+   "findings": [
+    {
+     "n": 0,
+     "kind": "WIDE",
+     "class": "out of scope",
+     "evidence": "scope.fiscal_year (forms/2025/scope.yaml:96, 'Is this return for a tax year other than January 1 through December 31, 2025 (a fiscal year)?', help 'A Yes ends the interview here') refuses every fiscal-year return before this question."
+    },
+    {
+     "n": 1,
+     "kind": "WIDE",
+     "class": "accepted WIDE",
+     "evidence": "A filer with a postponed deadline who answers Yes is refused for line 82 where the amount would be $0 (ny_it201i p. 24: 'To avoid interest and penalty charges, you must file your return and pay the total amount you owe by April 15, 2026'). Extra refusal only; no value is wrong."
+    },
+    {
+     "n": 2,
+     "kind": "UNCLEAR",
+     "class": "model error",
+     "evidence": "The question is gated by ny_it201.tax_due_positive (line 62 less line 76 above zero). A filer who paid everything with Form IT-370 by April 15 has that payment on line 75 and a $0 balance, so the question is not asked. With a balance still due, the first clause 'Will you pay the New York tax you owe after April 15, 2026' does not depend on the extension and a Yes is correct (interest runs from April 15)."
+    }
+   ],
+   "bugs": [],
+   "class": "no defect",
+   "subject_sha": "b60a60e9c3513e86ec8acbf214dc30c01f686a2af87d5a79ea2fb103edf928c3",
+   "adjudication": "release agent of wave 2026-11-25 (claude-opus-5-5, judgment), 2026-11-30"
+  },
+  "unruled:ny_it201.ask.other_withholding#1": {
+   "reason": "A Yes from a W-2 sick-pay or deferred-compensation recipient only adds a refusal.",
+   "findings": [
+    {
+     "n": 0,
+     "kind": "UNCLEAR",
+     "class": "accepted WIDE",
+     "evidence": "The prompt excludes 'pay on a Form W-2' and the help points to 'Forms 1099-R, 1099-G and W-2G'; a filer who still answers Yes for W-2 third-party sick pay is refused for lines 72 and 73, which the IT-2 roster would have totaled (ny_it201i p. 21, 'Complete Form IT-2 ... for all federal Forms W-2'). Extra refusal; no amount is wrong."
+    }
+   ],
+   "bugs": [],
+   "class": "no defect",
+   "subject_sha": "a6e92665f77f70d2f0a7d05fb4c003f9e38253abb109bbcc61f03fdebb2f903b",
+   "adjudication": "release agent of wave 2026-11-25 (claude-opus-5-5, judgment), 2026-11-30"
+  },
+  "unruled:gate:f1040.status#1": {
+   "reason": "A federal joint return with a spouse who was not a full-year New York resident is refused before the spouse-itemizes question matters.",
+   "findings": [
+    {
+     "n": 0,
+     "kind": "NARROW",
+     "class": "out of scope",
+     "evidence": "ny_it201.gate.spouse_nonresident refuses (forms/ny/2025/ny_it201.yaml:542, 'When one spouse was not a full-year New York State and City resident, New York requires separate returns or a joint return as if both were residents; this tool does neither'), citing ny_it201i p. 3. The other route to New York status 3 on a federal joint return (spouse cannot be found or refuses to sign) is refused by ny_it201.gate.spouse_cannot_sign."
+    }
+   ],
+   "bugs": [],
+   "class": "no defect",
+   "subject_sha": "41595adff5d34e8473da598ae6b95c8d2ac69b4f3e5540a6e563ef5bec8f7805",
+   "adjudication": "release agent of wave 2026-11-25 (claude-opus-5-5, judgment), 2026-11-30"
+  },
+  "unruled:gate:ny_it201.has_other_payments#1": {
+   "reason": "The gate tests net unemployment (after a same-year repayment), so a fully repaid Form 1099-G with New York withholding never opens the question.",
+   "findings": [
+    {
+     "n": 0,
+     "kind": "NARROW",
+     "class": "defect: ",
+     "evidence": "ny_it201i p. 21 credits tax withheld on 'Form 1099-G, Certain Government Payments' whatever the net; s1.line7 is s1.line7_figured = received less 2025 repayment (i1040gi p. 89, 'subtract the amount you repaid from the total amount you received'), so s1.line7 > 0 in ny_it201.has_other_payments is false after a full repayment though s1.has_uc is true. No open BUG entry records it (BUG-1153, closed by BUG-1371, concerned other forms)."
+    },
+    {
+     "n": 1,
+     "kind": "WIDE",
+     "class": "accepted WIDE",
+     "evidence": "The gate opens on any IRA, pension, unemployment or Schedule 1 other income and then asks one yes/no question; a No computes lines 72 and 73 from the IT-2 roster as ny_it201i p. 21 requires. Extra asking only."
+    }
+   ],
+   "bugs": [
+    "BUG-1499"
+   ],
+   "class": "defect: BUG-1499",
+   "subject_sha": "a0f73dcd6fc138ecab21ecc23fd177feaeafcee1b3866c1c07d8f178fc98d38a",
+   "adjudication": "release agent of wave 2026-11-25 (claude-opus-5-5, judgment), 2026-11-30"
+  },
+  "unruled:gate:ny_it201.has_pay_no_w2#1": {
+   "reason": "Within the federal return the tool accepts, pay for work without a W-2 is household wages or a Schedule C business; other routes are refused federally, and no withholding amount turns on the IT-2 record.",
+   "findings": [
+    {
+     "n": 0,
+     "kind": "NARROW",
+     "class": "out of scope",
+     "evidence": "Wages from any employer with no W-2 are refused by scope.wages_no_form ('In 2025, did an employer pay you (or, on a joint return, your spouse) other wages for which you have no W-2?', help 'a Yes ends the interview here'), and the foreign earned income exclusion (Form 2555) by sa.excluded_income. amb.ny.2025.foreign_no_w2 records the same: 'Employer wages without a Form W-2 are refused federally (scope.wages_no_form)'."
+    },
+    {
+     "n": 1,
+     "kind": "NARROW",
+     "class": "out of scope",
+     "evidence": "A partner's fees on a K-1 are refused by scope.k1, director or fiduciary fees outside a business by person.se_screen ('fees as a company director, a fiduciary ... that are not in a business listed here'; a Yes ends the interview), and farm income by scope.farm; professional fees in the filer's own business are Schedule C, which opens the gate."
+    },
+    {
+     "n": 2,
+     "kind": "WIDE",
+     "class": "accepted WIDE",
+     "evidence": "amb.ny.2025.foreign_no_w2 chose to ask every return with household wages or a Schedule C business; a domestic-only filer answers one extra No and lines 72 and 73 compute from the IT-2 roster."
+    }
+   ],
+   "bugs": [],
+   "class": "no defect",
+   "subject_sha": "270ffacab7bf975d9ecd0711c78b60455d38bb761f70f84655ec77e4fe4d0094",
+   "adjudication": "release agent of wave 2026-11-25 (claude-opus-5-5, judgment), 2026-11-30"
+  },
+  "unruled:gate:ny_it201.tax_due_positive#1": {
+   "reason": "The gate reads the balance before penalties, which is right except where a late payment made before filing is counted on line 75; that case is a defect.",
+   "findings": [
+    {
+     "n": 0,
+     "kind": "NARROW",
+     "class": "defect: ",
+     "evidence": "ny_it201i p. 24, Line 82: 'If you owe a late filing penalty, late payment penalty, or interest ... Enter the penalty and interest amount on line 82'. ny_it201.line75_amount ('Count each 2025 New York estimated payment ...') does not exclude a payment made after April 15, 2026, so a late payment counted there makes ny_it201.tax_due $0, the late-penalty question is skipped and line 82 is $0 though interest is owed. No BUG entry records it."
+    },
+    {
+     "n": 1,
+     "kind": "UNCLEAR",
+     "class": "presentation",
+     "evidence": "The gate reads ny_it201.tax_due (line 62 less line 76, before lines 81 and 82), not line 80, so it is not circular; its cite quotes the line 81 paragraph (ny_it201i p. 23) where p. 24 Line 82 would fit. Citation wording only; no amount changes."
+    },
+    {
+     "n": 2,
+     "kind": "WIDE",
+     "class": "accepted WIDE",
+     "evidence": "A filer with a balance who pays by April 15 is asked 'Will you pay the New York tax you owe after April 15, 2026, or file this return after its due date?' and answers No; line 82 stays $0 as p. 24 requires. Extra asking only."
+    }
+   ],
+   "bugs": [
+    "BUG-1500"
+   ],
+   "class": "defect: BUG-1500",
+   "subject_sha": "a9a7a847129d2e847237158fb7805f38d35e3a7b580933cdb88bf5591d682128",
+   "adjudication": "release agent of wave 2026-11-25 (claude-opus-5-5, judgment), 2026-11-30"
+  },
+  "unruled:gate:f8863.paid#1": {
+   "reason": "The federal gate is broad (tuition paid by anyone); the NY question behind it narrows line 68 to the filer and spouse, leaving out a dependent's payment (one medium wording defect). Whether a non-dependent student qualifies needs IT-272's instructions.",
+   "findings": [
+    {
+     "n": 0,
+     "kind": "NARROW",
+     "class": "covered",
+     "evidence": "ny_it272i p. 1, Box A: 'Eligible student includes the taxpayer, the taxpayer's spouse, and the taxpayer's dependents for whom an exemption for New York State income tax purposes is allowed.' Tuition for any other student earns no IT-272 credit, so the gate's limit to the filer, spouse and claimed dependents is right (settled by the release agent; the adjudicator did not find the archived IT-272-I)."
+    },
+    {
+     "n": 1,
+     "kind": "NARROW",
+     "class": "model error",
+     "evidence": "The filer answers f8863.paid as shown: \"In 2025, was tuition paid for you (or, on a joint return, your spouse) or for a dependent you claim, at a college, university or trade school?\", with no academic-period limit; tuition paid in 2025 for a later term is answered Yes."
+    },
+    {
+     "n": 2,
+     "kind": "NARROW",
+     "class": "defect: ",
+     "evidence": "ny_it201i p. 19, Line 68: \"Did you or your spouse or any dependents pay college tuition expenses during 2025?\" The prompt shown for ny_it201.ask.college_tuition is \"Did you (or, on a joint return, your spouse) pay any of it yourselves?\", so a dependent-only payment is answered No and line 68's IT-272 refusal does not fire."
+    },
+    {
+     "n": 3,
+     "kind": "WIDE",
+     "class": "accepted WIDE",
+     "evidence": "The federal gate counts books, trade schools and third-party payments; NY's question behind it filters them, costing at most one question."
+    }
+   ],
+   "bugs": [
+    "BUG-1498"
+   ],
+   "class": "defect: BUG-1498",
+   "subject_sha": "c272f40c9a0dbcab39357050a54bd25ff6bdfbcfd305d729093b9de9d3566b13",
+   "adjudication": "release agent of wave 2026-11-25 (claude-opus-5-5, judgment), 2026-11-30"
   }
  },
  "baseline": {}

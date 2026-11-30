@@ -1,0 +1,8 @@
+```yaml
+verdict: "WIDE"
+findings:
+  - kind: "WIDE"
+    situation: "A relative or other third party, not the filer, spouse or a claimed dependent, paid the student's 2025 tuition, so the question's wording makes the filer answer YES and be refused even though the line 68 instruction screens such a filer out."
+    irs_text: "ny_it201i p. 19, Line 68: \"Did you or your spouse or any dependents pay college tuition expenses during 2025? • If No, you do not qualify for this credit. Go to line 69.\""
+    why: "The New York test turns on whether the filer, spouse or a dependent paid the tuition. The question explicitly counts \"tuition someone else, such as a relative, paid for the student,\" so it sends to Form IT-272 a filer for whom the instruction says line 68 is correctly $0."
+```

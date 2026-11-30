@@ -1,0 +1,53 @@
+```yaml
+claims:
+  - item: "s179.line2"
+    sentences:
+      - quote: "Land and land improvements do not qualify as section 179 property."
+        page: "p946 p. 17"
+      - quote: "Even if the requirements explained earlier under What Property Qualifies? are met, you cannot elect the section 179 deduction for the following property."
+        page: "p946 p. 17"
+      - quote: "Generally, you cannot claim a section 179 deduction based on the cost of property you lease to someone else."
+        page: "p946 p. 17"
+    why_uncovered: "Line 2 and the elected cost are taken as the total cost of section 179 property, but nothing asks whether any item is land or a land improvement. Nothing asks whether an item is excepted property: leased to others by a noncorporate lessor, used mostly outside the United States, or used by a tax-exempt organization, a governmental unit or a foreign person. No refusal covers non-qualifying property either."
+    effect: "eligibility"
+  - item: "s179.line6"
+    sentences:
+      - quote: "If you acquired the property through a trade-in, do not include any carryover basis of the property traded in."
+        page: "i4562 p. 5"
+      - quote: "Include only the excess of the cost of the property over the value of the property traded in."
+        page: "i4562 p. 5"
+      - quote: "If you acquire qualified property in a like-kind exchange, only the excess basis of the acquired property is eligible for the section 179 deduction."
+        page: "p946 p. 17"
+      - quote: "If you buy qualifying property with cash and a trade-in, its cost for purposes of the section 179 deduction includes only the cash you paid."
+        page: "p946 p. 17"
+    why_uncovered: "No question or refusal deals with property bought with a trade-in or in a like-kind exchange. The cost and elected cost are taken without leaving out the carryover basis of the property traded in."
+    effect: "amount"
+  - item: "s179.line7"
+    sentences:
+      - quote: "You cannot elect to expense more than $31,300 of the cost of any heavy sport utility vehicle (SUV) and certain other vehicles placed in service in tax years beginning in 2025."
+        page: "p946 p. 18"
+      - quote: "For a passenger automobile, the total section 179 deduction and depreciation deduction are limited."
+        page: "p946 p. 17"
+    why_uncovered: "Line 7 takes the listed-property elected cost from line 29. Nothing applies or refuses the $31,300 per-vehicle cap for heavy SUVs, or the passenger automobile limits, on the amount elected."
+    effect: "amount"
+  - item: "s179.line5"
+    sentences:
+      - quote: "If you and your spouse elect to amend your separate returns by filing a joint return after the due date for filing your return, the dollar limit on the joint return is the lesser of the following amounts."
+        page: "p946 pp. 18–19"
+    why_uncovered: "Line 5 is figured from line 1 less line 4, with the MFS case refused. Nothing asks about, or refuses, a joint return that replaces separate returns after the due date. In that case the limit is capped at the total the spouses elected on their separate returns."
+    effect: "amount"
+  - item: "s179.line11"
+    sentences:
+      - quote: "If you have to apply another Code section that has a limitation based on taxable income, see Pub. 946 for rules on how to apply the business income limitation for the section 179 expense deduction."
+        page: "i4562 p. 5"
+      - quote: "You may have to figure the limit for this other deduction taking into account the section 179 deduction."
+        page: "p946 p. 19"
+    why_uncovered: "Line 11 is the smaller of line 5 and business income. Nothing applies the eight-step method for a second deduction that is limited by taxable income, and nothing refuses a return that has one."
+    effect: "amount"
+  - item: "s179.income"
+    sentences:
+      - quote: "Section 1231 gains (or losses)."
+        page: "p946 p. 19"
+    why_uncovered: "Business income for the limit is built only from Schedule C net profit, wages (line 1a) and working-capital interest. Section 1231 gains or losses from an actively conducted trade or business are not added, asked about or refused."
+    effect: "amount"
+```

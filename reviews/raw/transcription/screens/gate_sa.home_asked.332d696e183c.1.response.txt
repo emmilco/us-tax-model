@@ -1,0 +1,12 @@
+```yaml
+verdict: "COVERS"
+findings:
+  - kind: "WIDE"
+    situation: "A filer whose only real estate in 2025 was rental or business property, with no mortgage on a main or second home, reaches all the gated questions."
+    irs_text: "i1040sca p. 6, Line 5b: \"Enter on line 5b the state and local taxes you paid on real estate you own that wasn't used for business\"; p. 8, Line 8: \"A home mortgage is any loan that is secured by your main home or second home\""
+    why: "Owning any real estate turns the gate on, yet business or rental real estate gives no amount on line 5b, 8a, 8b, 8c or 17b. Gates lean to yes by design, so this does not change the verdict."
+  - kind: "WIDE"
+    situation: "A filer who owned a home in 2025 with no mortgage, no property tax and no sale reaches all the gated questions."
+    irs_text: "i1040gi p. 113, Line 17b: \"If you sold your home in 2025 and it was financed (in whole or in part) from the proceeds of any tax-exempt qualified mortgage bond or you claimed the mortgage interest credit, you may owe a recapture tax\""
+    why: "Ownership alone turns the gate on, even when none of the gated lines has an amount. This costs only a few extra questions."
+```

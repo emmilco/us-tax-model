@@ -1,0 +1,8 @@
+```yaml
+verdict: "COVERS"
+findings:
+  - kind: "WIDE"
+    situation: "A filer files as single, was divorced under a final decree before 2025, did not remarry, and did not live in a community property state while married in 2025. That filer answers yes to 'married at some time', yet none of the gated questions can produce an amount."
+    irs_text: "i1040gi p. 13, Single: \"You were legally separated according to your state law under a decree of divorce or separate maintenance.\"; p501 p. 6, Divorced persons: \"If you are divorced under a final decree by the last day of the year, you are considered unmarried for the whole year.\""
+    why: "Any past marriage opens the gate, even one that ended before 2025. Such a filer was not married on Dec 31, 2025, had no spouse die in 2025 and had no 2025 marriage in a community property state, so the gate only costs a few extra questions."
+```

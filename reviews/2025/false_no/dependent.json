@@ -1,6 +1,248 @@
 {
  "form": "dependent",
  "reviews": {
+  "gate:dependent.born_died": {
+   "subject_sha": "5048285424248dfedac1712e9878ce5d7549d9452afee48afe5fe076a1667c29",
+   "samples": [
+    {
+     "verdict": "FALSE_NO",
+     "findings": [
+      {
+       "kind": "FALSE_NO",
+       "pattern": "other",
+       "who": "A filer adopts a newborn who was born in 2025. Example: the child was born in March and lawfully placed with the filer for legal adoption in October, after a hospital stay and a foster or agency interim. The child lived with the filer from October through December.",
+       "why_no": "The filer truthfully answers yes to 'Was this person born in 2025'. The gate's silent branch is its true value, so the tool never asks `dependent.placed` and forces the line to false. Only the birth rule then applies: the child must have lived with the filer more than half the time it was alive, and it did not (October to December against March to December). The adoption rule would have treated the child as living with the filer for more than half of 2025, because the filer's home was the child's home for the whole time since placement.",
+       "line": "dependent.placed_if_not_born_died",
+       "irs_text": "p501 p. 13, Adopted child or foster child: 'You can treat your adopted child or foster child as meeting the residency test ... if you adopted the child in 2025, the child was lawfully placed with you for legal adoption by you in 2025 ... more than half the time since this child was adopted or placed with you in 2025.' Nothing excludes a child born in 2025. Also i1040gi p. 15, 'Similarly, if you adopted the person for whom you kept up a home in 2025 ...'",
+       "severity": "high",
+       "fix": "Ask `dependent.placed` whatever the answer to born_died, and remove the 'asked only of someone not born and not deceased' restriction. Treat the residency or head-of-household time test as met if either the birth/death rule or the adoption/placement rule is satisfied."
+      },
+      {
+       "kind": "FALSE_NO",
+       "pattern": "other",
+       "who": "A filer has an eligible foster child (or a child placed for adoption) placed with them in August 2025, and the child died in November 2025. The filer's home was the child's home for the whole time after placement.",
+       "why_no": "The filer truthfully answers yes to 'did this person die in 2025', so the placement question is skipped and the line is false. The death rule requires more than half the part of the year the child was alive (August to November against January to November), which fails. The placement rule (the whole time since placement) would have been met.",
+       "line": "dependent.placed_if_not_born_died",
+       "irs_text": "p501 p. 9, Adopted child or foster child: 'the person was an eligible foster child placed with you during 2025. The person is considered to have lived with you for more than half of 2025 if your main home was this person's main home for more than half the time since the child was adopted or placed with you in 2025.'",
+       "severity": "high",
+       "fix": "Same fix: ask about adoption or placement independently of born_died, and apply whichever residency rule the filer meets."
+      },
+      {
+       "kind": "UNCLEAR",
+       "pattern": "3",
+       "who": "A married couple filing jointly, where the child was placed for adoption with the spouse alone, or the court order names only one spouse.",
+       "why_no": "The gated question says 'placed with you ... by you'. The filer answering may read that as excluding a placement with the spouse.",
+       "line": "dependent.placed_if_not_born_died",
+       "irs_text": "p501 p. 13: 'the child was lawfully placed with you for legal adoption by you in 2025, or the child was an eligible foster child placed with you during 2025'",
+       "severity": "low",
+       "fix": "Word the question as 'adopted by you or your spouse, or placed with you or your spouse ...'."
+      }
+     ],
+     "prompt_sha": "84198002eec358a0a4c598d92a30ee7c58a8294f59f5c5eda80bd43685a451a0",
+     "system_sha": "b4c469b3fc4a3db583b7958f8460c453eb4e63fa5f23e2ab5eedc930fe1423ad",
+     "model": "claude-opus-5-5",
+     "cost": 0.083368,
+     "date": "2026-11-30",
+     "response": "reviews/raw/transcription/false_no/gate_dependent.born_died.504828542424.1.response.txt"
+    }
+   ],
+   "condition": "dependent.born_died",
+   "lines": [
+    "dependent.placed_if_not_born_died"
+   ],
+   "inputs": [
+    "dependent.placed"
+   ],
+   "used": [
+    {
+     "doc": "i1040gi",
+     "revision": "2025; printed date 2026-02-25",
+     "text_sha256": "6024dc94dd1f545ed6e2068a42ea11859be546e8fe18ec3082021259f9b45ff1",
+     "pages": [
+      15
+     ],
+     "how": "cited pages",
+     "locators": [
+      "p. 15, \"If the person for whom you kept up a home was born or died in 2025, you still may be able to file as head of household\"; , Child born alive, \"State or local law must treat the child as having been born alive. There must be proof of a live birth shown by an official document, such as a birth certificate.\"; , Stillborn child, \"You can’t claim a stillborn child as a dependent.\"",
+      "p. 15, \"Similarly, if you adopted the person for whom you kept up a home in 2025, the person was lawfully placed with you for legal adoption by you in 2025, or the person was an eligible foster child placed with you during 2025\""
+     ],
+     "cols_pages": [
+      15
+     ],
+     "cols_sha256": "af24119d58f0b99fbe0f83494c36b62e6d043170ab7fe810469f9c5230cf8420"
+    },
+    {
+     "doc": "p501",
+     "revision": "2025 returns; PDF created 2026-02-04",
+     "text_sha256": "6aca9108a08fb6d4725c630023df5e17084d92135c6607cd7c536e8e0c67f19b",
+     "pages": [
+      9,
+      13
+     ],
+     "how": "cited pages",
+     "locators": [
+      "p. 9, Death or birth, \"To qualify you for head of household filing status, the qualifying person (as defined in Table 4) must be one of the following\"; , \"the person is considered to have lived with you for more than half of 2025 if your main home was this person's main home for more than half the time since the person was adopted or placed with you in 2025\""
+     ],
+     "cols_pages": [
+      13
+     ],
+     "cols_sha256": "2e0a281a7d3f73f1334d5f59a39a9fe4c393fd10dd6e6c6b1b8639c5ef038671"
+    }
+   ]
+  },
+  "gate:dependent.citizen_known": {
+   "subject_sha": "db81fcf9a0169558f1c31f5eb0039d8b0fd9458f274852ecd08703a938dde2cb",
+   "samples": [
+    {
+     "verdict": "UNCLEAR",
+     "findings": [
+      {
+       "kind": "UNCLEAR",
+       "pattern": "1",
+       "who": "A nonresident-alien child who lived in Mexico or Canada for part of 2025 and spent the rest of the year with the filer, without becoming a U.S. resident alien (for example, not meeting the substantial presence test, or in an exempt status).",
+       "why_no": "\"Was this person a resident of Canada or Mexico in 2025?\" can be read as residence for the whole year or at year end. A filer whose child left Mexico mid-year, or lives in the U.S. now, answers no.",
+       "line": "dependent.canada_mexico_if_not_citizen",
+       "irs_text": "i1040gi 2025 p. 18, Step 2, q.1: \"Was the child a U.S. citizen, U.S. national, U.S. resident alien, or a resident of Canada or Mexico? ... No. STOP You can't claim this child as a dependent.\" (Pub. 501 applies the test for some part of the year.)",
+       "severity": "medium",
+       "fix": "Ask \"Did this person live in Canada or Mexico at any time during 2025?\" and add help saying that residence for any part of the year counts."
+      },
+      {
+       "kind": "UNCLEAR",
+       "pattern": "8",
+       "who": "A Mexican or Canadian citizen child who lives in Mexico or Canada, claimed by a parent or relative in the U.S. who supports them.",
+       "why_no": "In immigration usage, \"resident\" means a foreign national who holds residency status, such as a permanent-resident card. A filer whose child is a citizen of Mexico, not a 'resident' of it, may answer no.",
+       "line": "dependent.canada_mexico_if_not_citizen",
+       "irs_text": "i1040gi 2025 p. 18, Step 2, q.1: \"... or a resident of Canada or Mexico? ... No. STOP You can't claim this child as a dependent.\"",
+       "severity": "medium",
+       "fix": "Ask \"Did this person live in Canada or Mexico in 2025 (whether as a citizen of that country or not)?\""
+      }
+     ],
+     "prompt_sha": "ea758e2fa2ab0b4c15634cec047967e941ba5e3da628c6dc32836e34c9f788c6",
+     "system_sha": "b4c469b3fc4a3db583b7958f8460c453eb4e63fa5f23e2ab5eedc930fe1423ad",
+     "model": "claude-opus-5-5",
+     "cost": 0.06536,
+     "date": "2026-11-30",
+     "response": "reviews/raw/transcription/false_no/gate_dependent.citizen_known.db81fcf9a016.1.response.txt"
+    }
+   ],
+   "condition": "dependent.citizen_known",
+   "lines": [
+    "dependent.canada_mexico_if_not_citizen"
+   ],
+   "inputs": [
+    "dependent.canada_mexico"
+   ],
+   "used": [
+    {
+     "doc": "i1040gi",
+     "revision": "2025; printed date 2026-02-25",
+     "text_sha256": "6024dc94dd1f545ed6e2068a42ea11859be546e8fe18ec3082021259f9b45ff1",
+     "pages": [
+      18
+     ],
+     "how": "cited pages",
+     "locators": [
+      "p. 18, Step 2, question 1",
+      "p. 18, Step 2, question 1, \"or a resident of Canada or Mexico\"",
+      "p. 18, Step 2, question 1, and Step 3, question 2"
+     ],
+     "cols_pages": [
+      18
+     ],
+     "cols_sha256": "af24119d58f0b99fbe0f83494c36b62e6d043170ab7fe810469f9c5230cf8420"
+    }
+   ]
+  },
+  "gate:dependent.citizen_ssn": {
+   "subject_sha": "caddde6a24834bada9e9f26eadc0c567ed555186a51a8c85de6957d03a9d2fed",
+   "samples": [
+    {
+     "verdict": "UNCLEAR",
+     "findings": [
+      {
+       "kind": "UNCLEAR",
+       "pattern": "1",
+       "who": "A dependent who was not a U.S. citizen, national or resident alien during 2025, such as a child living abroad as a nonresident alien, but who became a citizen in 2026 before the return is filed. The child holds an unrestricted SSN issued before the due date.",
+       "why_no": "The gate is in the present tense ('Is this person a U.S. citizen with a social security number?'), so the filer truthfully answers Yes. Polarity is inverted, so the gated questions are skipped. The gated question that carries the year test ('In 2025, was this person a U.S. citizen, a U.S. national, or a resident ...') is never asked. The dependent is then treated as passing the citizen test for 2025 when they did not.",
+       "line": "dependent.citizen_if_not_ssn (and whatever downstream citizen test combines it with the gate)",
+       "irs_text": "i1040gi p. 18, Step 2 q1 / Step 3 q2: 'Was the child a U.S. citizen, U.S. national, or U.S. resident alien? ... No. STOP You can't claim the child tax credit or the credit for other dependents for this child.'",
+       "severity": "medium",
+       "fix": "Put the year in the gate: 'Was this person a U.S. citizen at any time in 2025, with a social security number issued by the due date of your 2025 return (extensions included) on a card with no restriction printed on it?' Alternatively, always ask dependent.citizen with its 'In 2025' wording."
+      },
+      {
+       "kind": "UNCLEAR",
+       "pattern": "other",
+       "who": "Any dependent who truthfully answers Yes to the gate, if a downstream test reads only the *_if_not_ssn lines and does not OR them with the gate.",
+       "why_no": "When the gate holds, every gated line is printed as 'no' ('otherwise no'). A U.S. citizen with a valid SSN would then fail the citizen, EIC-SSN and work-SSN tests unless every consumer combines each line with the gate.",
+       "line": "dependent.citizen_if_not_ssn, dependent.eic_ssn_if_not_ssn, dependent.work_ssn_if_not_ssn",
+       "irs_text": "i1040gi p. 22: 'If your child was a U.S. citizen when the child received the SSN, the SSN is valid for employment.'",
+       "severity": "low",
+       "fix": "Confirm that each downstream test is (gate OR line). Alternatively, define the printed lines as true, not 'no', when the gate holds."
+      },
+      {
+       "kind": "UNCLEAR",
+       "pattern": "6",
+       "who": "A filer whose child was born alive and died in 2025 and never received an SSN.",
+       "why_no": "The filer truthfully answers No to the gate and No to the gated work-SSN question ('Does this person have a social security number that is valid for work ...'). Nothing in the help covers the 'Died' rule, so the child tax credit is refused.",
+       "line": "dependent.work_ssn_if_not_ssn (and dependent.eic_ssn_if_not_ssn)",
+       "irs_text": "i1040gi p. 22: 'If your dependent child was born and died in 2025 and you do not have an SSN for the child, enter \"Died\" on row (3) of the Dependents section and include a copy of the child's birth certificate, death certificate, or hospital records.'",
+       "severity": "low",
+       "fix": "Add a separate question: 'Was this child born and did they die in 2025 without receiving an SSN?' If Yes, apply the 'Died' rule instead of the SSN tests, to the extent the instructions allow."
+      }
+     ],
+     "prompt_sha": "1675390e6e2ad0c2eab89bacb43e37f67f0b414e00181f4fade7637666de0b22",
+     "system_sha": "b4c469b3fc4a3db583b7958f8460c453eb4e63fa5f23e2ab5eedc930fe1423ad",
+     "model": "claude-opus-5-5",
+     "cost": 0.11590400000000001,
+     "date": "2026-11-30",
+     "response": "reviews/raw/transcription/false_no/gate_dependent.citizen_ssn.caddde6a2483.1.response.txt"
+    }
+   ],
+   "condition": "dependent.citizen_ssn",
+   "lines": [
+    "dependent.citizen_if_not_ssn",
+    "dependent.eic_ssn_if_not_ssn",
+    "dependent.work_ssn_if_not_ssn"
+   ],
+   "inputs": [
+    "dependent.citizen",
+    "dependent.eic_ssn",
+    "dependent.work_ssn"
+   ],
+   "used": [
+    {
+     "doc": "i1040gi",
+     "revision": "2025; printed date 2026-02-25",
+     "text_sha256": "6024dc94dd1f545ed6e2068a42ea11859be546e8fe18ec3082021259f9b45ff1",
+     "pages": [
+      18,
+      19,
+      20,
+      22,
+      44,
+      45
+     ],
+     "how": "cited pages",
+     "locators": [
+      "p. 18, Step 2, question 1, and Step 3, question 2",
+      "p. 18, Step 2, question 1, and Step 3, question 2; p. 18, Step 3, question 1, and p. 19, Step 5, question 2; p. 18, Step 3, question 4; p. 22, \"if “Valid for Work Only With DHS Authorization” is printed on your child’s social security card, your child has the required SSN only as long as the DHS authorization is valid\"",
+      "p. 18, Step 2, question 1, and Step 3, question 2; p. 20, Exception to citizen test (\"If you are a U.S. citizen or U.S. national and your adopted child lived with you all year as a member of your household, that child meets the requirement to be a U.S. citizen in Step 2, question 1; Step 3, question 2; Step 4, question 2; and Step 5, question 3\")",
+      "p. 18, Step 3, question 4; p. 22, \"if “Valid for Work Only With DHS Authorization” is printed on your child’s social security card, your child has the required SSN only as long as the DHS authorization is valid\"",
+      "pp. 44–45, Social security number (SSN), \"For the EIC, a valid SSN is a number issued by the Social Security Administration unless “Not Valid for Employment” is printed on the social security card\" and \"your SSN is valid for EIC purposes only as long as the DHS authorization is still valid\"",
+      "pp. 44–45, Social security number (SSN), EIC"
+     ],
+     "cols_pages": [
+      18,
+      19,
+      20,
+      22,
+      44,
+      45
+     ],
+     "cols_sha256": "af24119d58f0b99fbe0f83494c36b62e6d043170ab7fe810469f9c5230cf8420"
+    }
+   ]
+  },
   "gate:dependent.edu_has_adj": {
    "subject_sha": "846e8cfa504fda56774fad888be17eb1cedb9e7bf3b3ca750092fbd4969b85d5",
    "samples": [
@@ -87,37 +329,203 @@
     }
    ]
   },
-  "gate:dependent.lived_all_year": {
-   "subject_sha": "7e48e2fadcf3a3b7341e85563bd5eb16686e046ddb26c8811be0dde4e841789b",
+  "gate:dependent.hoh_test2_lived": {
+   "subject_sha": "df0a10489217c266dc39fd8387884aa0abb3682b10ff69da73d80fcde39ec635",
    "samples": [
     {
      "verdict": "SOUND",
      "findings": [
       {
        "kind": "UNCLEAR",
-       "pattern": "8",
-       "who": "A parent whose child disappeared for a few days or weeks in 2025 and was thought at the time to be a runaway or lost, then came home. Only later, possibly after 2025, did police presume an abduction by a stranger. The child is a non-relative or other household member whose dependency rests on living with the filer all year.",
-       "why_no": "The gate's help says to answer No only 'for a child who was missing because of a kidnapping'. The filer did not think of the episode as a kidnapping when it happened, or does not know of the later presumption. They also read the help's list of absences (vacation, hospital) as covering a short time away. So they answer Yes to 'live with you for all of 2025'. The gated question's own help ('Answer Yes even if the authorities first presumed the kidnapping after 2025') is never shown to them.",
-       "line": "dependent.kidnapped_if_part_year",
-       "irs_text": "p501 p. 18, Kidnapped child: 'You can treat a child as your qualifying relative even if the child has been kidnapped ... 1. The child is presumed by law enforcement authorities to have been kidnapped by someone who isn't a member of your family or the child's family.'",
+       "pattern": "5",
+       "who": "An unmarried filer whose married child is a qualifying child and lived with them all year. The child is not the filer's dependent only because the filer can be claimed as a dependent on someone else's 2025 return (Test 2, item 3).",
+       "why_no": "The computed gate's first branch requires \"Your dependent\" = true. The second branch requires the child to be unmarried. Neither holds, so the gate is false, the absence question is never asked, and the line is set to false.",
+       "line": "dependent.hoh_absence",
+       "irs_text": "i1040gi p. 14, Test 2: \"3. Your married qualifying child who isn't your dependent only because you can be claimed as a dependent on someone else's 2025 return.\"",
        "severity": "low",
-       "fix": "Change the gate help to: 'If the child was missing at any time in 2025, even briefly, answer No, including when the police presumed a kidnapping only later or the child has since come home.'"
+       "fix": "Add a third branch to dependent.hoh_test2_lived: qualifying child = true, married = true, and not a dependent only because the filer can be claimed as a dependent. The gated line itself does not change any outcome, because a false gate already denies Test 2 through this person. The gap is in the gate condition, which silently drops a valid Test 2 person."
+      },
+      {
+       "kind": "UNCLEAR",
+       "pattern": "1",
+       "who": "A filer whose unmarried qualifying child, who is not the filer's dependent, was lawfully placed with them for adoption, or was an eligible foster child placed with them, in October 2025. The child has lived with the filer ever since.",
+       "why_no": "The second-branch helper asks whether the child \"lived with you for more than half of 2025\" and omits the clause \"or since their adoption or placement\" that the dependent branch carries. The filer truthfully answers no, so the gate is false.",
+       "line": "dependent.hoh_absence",
+       "irs_text": "p501 p. 9, Adopted child or foster child: \"The person is considered to have lived with you for more than half of 2025 if your main home was this person's main home for more than half the time since the child was adopted or placed with you in 2025.\"",
+       "severity": "low",
+       "fix": "Give the qualifying-child residency helper the same 'or of the part of 2025 since their birth, adoption or placement' wording as the dependent helper. The gated absence line still resolves the same way, because a false gate already denies Test 2. The fix belongs in the gate's input wording."
       }
      ],
-     "prompt_sha": "2d01e9857b42aa77619826e17034f7b8dd0f3ffe1fb781d829261d255a4b26b7",
+     "prompt_sha": "62039fbc7ca06a83a51790bb7fa7f03e84787e59c321b580f4316da5cff0d4e9",
      "system_sha": "b4c469b3fc4a3db583b7958f8460c453eb4e63fa5f23e2ab5eedc930fe1423ad",
      "model": "claude-opus-5-5",
-     "cost": 0.101028,
-     "date": "2026-11-15",
-     "response": "reviews/raw/transcription/false_no/gate_dependent.lived_all_year.7e48e2fadcf3.1.response.txt"
+     "cost": 0.105868,
+     "date": "2026-11-30",
+     "response": "reviews/raw/transcription/false_no/gate_dependent.hoh_test2_lived.df0a10489217.1.response.txt"
+    }
+   ],
+   "condition": "dependent.hoh_test2_lived",
+   "lines": [
+    "dependent.hoh_absence"
+   ],
+   "inputs": [
+    "dependent.absence_no_return"
+   ],
+   "used": [
+    {
+     "doc": "i1040gi",
+     "revision": "2025; printed date 2026-02-25",
+     "text_sha256": "6024dc94dd1f545ed6e2068a42ea11859be546e8fe18ec3082021259f9b45ff1",
+     "pages": [
+      14
+     ],
+     "how": "cited pages",
+     "locators": [
+      "p. 14, Head of Household, Test 2 (a dependent, other than one who is your dependent only because they lived with you all year, which is any person claimed through the last Step 4 bullet, or your unmarried qualifying child, who lived with you more than half the year)"
+     ],
+     "cols_pages": [
+      14
+     ],
+     "cols_sha256": "af24119d58f0b99fbe0f83494c36b62e6d043170ab7fe810469f9c5230cf8420"
+    },
+    {
+     "doc": "p501",
+     "revision": "2025 returns; PDF created 2026-02-04",
+     "text_sha256": "6aca9108a08fb6d4725c630023df5e17084d92135c6607cd7c536e8e0c67f19b",
+     "pages": [
+      9
+     ],
+     "how": "cited pages",
+     "locators": [
+      "p. 9, Temporary absences, \"It must be reasonable to assume the absent person will return to the home after the temporary absence. You must continue to keep up the home during the absence.\"",
+      "p. 9, Temporary absences, \"You and your qualifying person are considered to live together even if one or both of you are temporarily absent from your home due to special circumstances\" and \"It must be reasonable to assume the absent person will return to the home after the temporary absence.\""
+     ],
+     "cols_pages": [],
+     "cols_sha256": "2e0a281a7d3f73f1334d5f59a39a9fe4c393fd10dd6e6c6b1b8639c5ef038671"
+    }
+   ]
+  },
+  "gate:dependent.household_all_year": {
+   "subject_sha": "f88e9be2b5caff747f3f0758c2ede9a3106a0916649747435d7341c22f6a1f4f",
+   "samples": [
+    {
+     "verdict": "UNCLEAR",
+     "findings": [
+      {
+       "kind": "UNCLEAR",
+       "pattern": "8",
+       "who": "A filer whose unrelated household member, such as a partner's child or a long-time friend, was away part of 2025 for school, military service, illness, business or a vacation. Or the person was placed in a nursing home for an indefinite stay for constant medical care, and the absence may count as temporary.",
+       "why_no": "The first helper asks plainly whether the person \"Lived with you for all of 2025\". It explains births, deaths and placements, but not temporary absences, so a filer counting months away answers no. The fallback question \"Lived with you all of 2025 as a member of your household\" repeats almost the same words with no help, so the same filer answers no again.",
+       "line": "dependent.qr_other_lawful (forced false; the member-of-household test fails and the qualifying-relative claim and credit for other dependents are lost)",
+       "irs_text": "p501 p. 19, Temporary absences: \"A person is considered to live with you as a member of your household during periods of time when one of you, or both, is temporarily absent due to special circumstances, such as: Illness, Education, Business, Vacation, Military service, or Detention in a juvenile facility. If the person is placed in a nursing home for an indefinite period of time to receive constant medical care, the absence may be considered temporary.\"",
+       "severity": "medium",
+       "fix": "Give the fallback question help or wording that differs from the first question, for example: \"Count time when you or this person was temporarily away (illness, school, business, vacation, military service, juvenile detention, or an indefinite nursing-home stay for constant medical care) as time living with you. Apart from such absences, was your home this person's home for all of 2025?\""
+      },
+      {
+       "kind": "UNCLEAR",
+       "pattern": "3",
+       "who": "Married filers on a joint return who began living together partway through 2025. An unrelated person (for example, the spouse's former partner's child who was never adopted) lived all year in the spouse's home, which became the couple's home, but lived with the filer only after the move.",
+       "why_no": "\"Lived with you\" reads as the filer alone. The filer truthfully says the person did not live with them all year and does not consider the spouse's household.",
+       "line": "dependent.qr_other_lawful",
+       "irs_text": "p501 p. 19, Joint return: \"If you file a joint return, the person can be related to either you or your spouse.\" (The text addresses relationship. Whether either spouse's household counts for the all-year test on a joint return is left unstated, so the treatment is unclear.)",
+       "severity": "low",
+       "fix": "On a joint return, say \"you or your spouse\" if household membership with either spouse counts. Otherwise state in the help that the person must have lived in the household of the filer who claims them, so the outcome is a deliberate rule rather than a filer's guess."
+      }
+     ],
+     "prompt_sha": "8cae9c5c17d9ff6de4a623c4f7de28aa67916652f39351994e9bf0dd9175db95",
+     "system_sha": "b4c469b3fc4a3db583b7958f8460c453eb4e63fa5f23e2ab5eedc930fe1423ad",
+     "model": "claude-opus-5-5",
+     "cost": 0.071996,
+     "date": "2026-11-30",
+     "response": "reviews/raw/transcription/false_no/gate_dependent.household_all_year.f88e9be2b5ca.1.response.txt"
+    }
+   ],
+   "condition": "dependent.household_all_year",
+   "lines": [
+    "dependent.qr_other_lawful"
+   ],
+   "inputs": [
+    "dependent.lawful"
+   ],
+   "used": [
+    {
+     "doc": "p501",
+     "revision": "2025 returns; PDF created 2026-02-04",
+     "text_sha256": "6aca9108a08fb6d4725c630023df5e17084d92135c6607cd7c536e8e0c67f19b",
+     "pages": [
+      19
+     ],
+     "how": "cited pages",
+     "locators": [
+      "p. 19, Member of Household or Relationship Test, \"If at any time during the year the person was your spouse, that person can’t be your qualifying relative.\""
+     ],
+     "cols_pages": [
+      19
+     ],
+     "cols_sha256": "2e0a281a7d3f73f1334d5f59a39a9fe4c393fd10dd6e6c6b1b8639c5ef038671"
+    },
+    {
+     "doc": "i1040gi",
+     "revision": "2025; printed date 2026-02-25",
+     "text_sha256": "6024dc94dd1f545ed6e2068a42ea11859be546e8fe18ec3082021259f9b45ff1",
+     "pages": [
+      19
+     ],
+     "how": "cited pages",
+     "locators": [
+      "p. 19, Step 4, \"Any other person (other than your spouse) who lived with you all year as a member of your household if your relationship didn’t violate local law\"",
+      "p. 19, Step 4, \"Any other person (other than your spouse) who lived with you all year as a member of your household if your relationship didn’t violate local law.\""
+     ],
+     "cols_pages": [
+      19
+     ],
+     "cols_sha256": "af24119d58f0b99fbe0f83494c36b62e6d043170ab7fe810469f9c5230cf8420"
+    }
+   ]
+  },
+  "gate:dependent.lived_all_year": {
+   "subject_sha": "e01243fba9cfb5ecb34d7be0e2ef023fdcb4bb2689670473fa5071f16ff11bd1",
+   "samples": [
+    {
+     "verdict": "SOUND",
+     "findings": [
+      {
+       "kind": "UNCLEAR",
+       "pattern": "other",
+       "who": "A filer whose unrelated housemate, or a cousin, lived with them in their home for all of 2025. They truthfully answer Yes to the gate, so the gated line is set to false.",
+       "why_no": "The truthful Yes to 'Did this person live with you for all of 2025?' sets the line printed as 'Lived with you all of 2025 as a member of your household' to false, through 'Year parameter household.no (false)'. The person did in fact live with the filer all year.",
+       "line": "dependent.qr_all_year_if_not_lived_all_year",
+       "irs_text": "p501 p. 19, Member of Household or Relationship Test: 'To meet this test, a person must either: 1. Live with you all year as a member of your household'; Cousin: 'Your cousin must live with you all year as a member of your household to meet this test.'",
+       "severity": "low",
+       "fix": "Rename the printed line to 'Away only temporarily, or lived with you for all of their part of 2025 (asked only when the person did not live with you for all of 2025)'. State that the member-of-household test is dependent.lived_all_year OR this line, so no downstream rule reads this line alone as the test."
+      },
+      {
+       "kind": "UNCLEAR",
+       "pattern": "6",
+       "who": "A filer whose child was taken by a stranger or a non-family member for a short time in 2025, such as a day or a weekend, then returned. The child otherwise lived at home all year.",
+       "why_no": "The gate's help lists time away that 'counts as living with you'. A parent may read a brief abduction as a trivial absence and answer Yes, despite the instruction 'For a child who was missing because of a kidnapping, answer No.' In that case the kidnapped question is never asked.",
+       "line": "dependent.kidnapped_if_part_year",
+       "irs_text": "p501 p. 13, Kidnapped child: 'You can treat your child as meeting the residency test even if the child has been kidnapped, but the following statements must be true.'",
+       "severity": "low",
+       "fix": "Change the help to: 'If the child was missing at any time in 2025 because of a kidnapping, even briefly, answer No.'"
+      }
+     ],
+     "prompt_sha": "6a6f92a3360b8f33f0bd329c38e7227e65e96451567d15f22c3972a93a70bccf",
+     "system_sha": "b4c469b3fc4a3db583b7958f8460c453eb4e63fa5f23e2ab5eedc930fe1423ad",
+     "model": "claude-opus-5-5",
+     "cost": 0.126228,
+     "date": "2026-11-30",
+     "response": "reviews/raw/transcription/false_no/gate_dependent.lived_all_year.e01243fba9cf.1.response.txt"
     }
    ],
    "condition": "dependent.lived_all_year",
    "lines": [
-    "dependent.kidnapped_if_part_year"
+    "dependent.kidnapped_if_part_year",
+    "dependent.qr_all_year_if_not_lived_all_year"
    ],
    "inputs": [
-    "dependent.kidnapped"
+    "dependent.kidnapped",
+    "dependent.qr_all_year"
    ],
    "used": [
     {
@@ -126,6 +534,7 @@
      "text_sha256": "6024dc94dd1f545ed6e2068a42ea11859be546e8fe18ec3082021259f9b45ff1",
      "pages": [
       17,
+      19,
       21
      ],
      "how": "cited pages",
@@ -135,6 +544,7 @@
      ],
      "cols_pages": [
       17,
+      19,
       21
      ],
      "cols_sha256": "af24119d58f0b99fbe0f83494c36b62e6d043170ab7fe810469f9c5230cf8420"
@@ -145,15 +555,19 @@
      "text_sha256": "6aca9108a08fb6d4725c630023df5e17084d92135c6607cd7c536e8e0c67f19b",
      "pages": [
       13,
-      18
+      18,
+      19
      ],
      "how": "cited pages",
      "locators": [
-      "p. 13, Kidnapped child, \"You can treat your child as meeting the residency test even if the child has been kidnapped, but the following statements must be true.\" (time the child was missing is not time lived with you, so a person who lived with you for all of 2025 was not missing in 2025)"
+      "p. 13, Kidnapped child, \"You can treat your child as meeting the residency test even if the child has been kidnapped, but the following statements must be true.\" (time the child was missing is not time lived with you, so a person who lived with you for all of 2025 was not missing in 2025)",
+      "p. 19, Member of Household or Relationship Test, \"If at any time during the year the person was your spouse, that person can’t be your qualifying relative.\"",
+      "p. 19, Temporary absences, \"A person is considered to live with you as a member of your household during periods of time when one of you, or both, is temporarily absent due to special circumstances\" and \"If the person is placed in a nursing home for an indefinite period of time to receive constant medical care, the absence may be considered temporary.\"; p. 19, Death or birth, \"A person who died during the year, but lived with you as a member of your household until death, will meet this test.\" through \"your main home was the person’s main home for the entire time since the person was adopted or placed with you in 2025.\"; , Step 4, \"Any other person (other than your spouse) who lived with you all year as a member of your household\""
      ],
      "cols_pages": [
       13,
-      18
+      18,
+      19
      ],
      "cols_sha256": "2e0a281a7d3f73f1334d5f59a39a9fe4c393fd10dd6e6c6b1b8639c5ef038671"
     }
@@ -578,6 +992,294 @@
      "cols_pages": [
       15,
       19
+     ],
+     "cols_sha256": "2e0a281a7d3f73f1334d5f59a39a9fe4c393fd10dd6e6c6b1b8639c5ef038671"
+    }
+   ]
+  },
+  "gate:dependent.self_support_view": {
+   "subject_sha": "3f05d40fa3743b4fbf3989ffe118471ec25c64b523cd571e262a31fa06e1754f",
+   "samples": [
+    {
+     "verdict": "FALSE_NO",
+     "findings": [
+      {
+       "kind": "FALSE_NO",
+       "pattern": "8",
+       "who": "A permanently and totally disabled adult child, or a student child, who owns the home they live in (for example, one inherited or bought with their own funds earlier). In 2025 they paid little cash for housing, and the filer covered food and some other costs.",
+       "why_no": "The question asks whether the person 'pay[s] for more than half of their own living costs in 2025 out of their own money'. A person living in a home they own pays no rent, so housing looks like nothing they paid for. The filer answers 'clearly not'.",
+       "line": "dependent.self_support_if_unsure",
+       "irs_text": "p501 p. 21: \"The total fair rental value of a person's home that the person owns is considered support contributed by that person.\"",
+       "severity": "high",
+       "fix": "Ask before the plain question: 'Does this person live in a home they own?' On yes, route to the full support test, or add to the help: 'If they own the home they live in, its fair rental value counts as their own support even though they pay no rent.'"
+      },
+      {
+       "kind": "FALSE_NO",
+       "pattern": "8",
+       "who": "A student child who took out a student loan in their own name, or spent savings built up in earlier years, to pay tuition and living costs. Example: a $2,500 loan against $2,000 from the parent.",
+       "why_no": "'Out of their own money' reads as earnings. Borrowed money, or savings from before 2025, does not feel like the person's own money spent in 2025, so the filer answers 'clearly not'.",
+       "line": "dependent.self_support_if_unsure",
+       "irs_text": "p501 p. 20: \"In figuring a person's total support, include tax-exempt income, savings, and borrowed amounts used to support that person.\" Example 2: \"Your sibling takes out a student loan of $2,500 ... You can't claim them as a dependent because you provide less than half of their support.\"",
+       "severity": "high",
+       "fix": "Reword: 'Did this person pay for more than half of their own living costs in 2025 with money that was theirs, including wages, savings, loans in their name, benefits paid to them, or a home or car they own?'"
+      },
+      {
+       "kind": "UNCLEAR",
+       "pattern": "8",
+       "who": "A child receiving social security survivor or disability benefits, with the parent as representative payee, where the benefits pay for most of the child's housing share, food and clothing.",
+       "why_no": "The parent receives the check and pays the bills, so the benefits feel like government money the parent spent. The help says only that a scholarship is not the person's own money, and says nothing about benefits.",
+       "line": "dependent.self_support_if_unsure",
+       "irs_text": "p501 p. 20: \"If a child receives social security benefits and uses them toward their own support, the benefits are considered as provided by the child.\"",
+       "severity": "medium",
+       "fix": "Add to the help: 'Social security benefits paid for this person, even if paid to you as their payee, count as their own money when spent on them.'"
+      },
+      {
+       "kind": "UNCLEAR",
+       "pattern": "8",
+       "who": "A child who works in the filer's business, or a child whose custodial account (UTMA/UGMA), trust or other account in the child's name pays for school and living costs, with the parent signing the checks.",
+       "why_no": "The parent paid the wages or wrote the checks, so 'out of their own money' looks like the parent's money.",
+       "line": "dependent.self_support_if_unsure",
+       "irs_text": "p501 p. 20: \"You can't include in your contribution to your child's support any support paid for by the child with the child's own wages, even if you paid the wages.\"",
+       "severity": "medium",
+       "fix": "Add to the help: 'Wages you paid this person, and money in accounts or trusts in their name, count as their own money when spent on them.'"
+      },
+      {
+       "kind": "UNCLEAR",
+       "pattern": "6",
+       "who": "A 17-year-old who bought a car in 2025 with their own savings (such as $4,500), while the parent paid the rest of their living costs (such as $4,000).",
+       "why_no": "A car purchase reads as buying property, not as 'living costs' like transport fares and fuel. The filer leaves it out of the comparison and answers 'clearly not'.",
+       "line": "dependent.self_support_if_unsure",
+       "irs_text": "p501 p. 21: \"Because the car is bought and owned by your child, the car's fair market value ($4,500) must be included in your child's support. Your child has provided more than half of their own total support.\"",
+       "severity": "medium",
+       "fix": "Add to the help: 'Include things they bought for themselves with their own funds, such as a car, furniture or a computer.' Or route anyone who bought a car or other large item to the full test."
+      },
+      {
+       "kind": "UNCLEAR",
+       "pattern": "8",
+       "who": "A veteran child attending school on GI Bill tuition payments and allowances that exceed what the parent provides.",
+       "why_no": "The help says 'A scholarship does not count as the person's own money'. GI Bill education benefits look like a scholarship, so the filer leaves them out and answers 'clearly not'.",
+       "line": "dependent.self_support_if_unsure",
+       "irs_text": "p501 p. 21: \"Amounts veterans receive under the GI Bill for tuition payments and allowances while they attend school are included in total support.\" Example: \"You haven't provided more than half of your child's support.\"",
+       "severity": "medium",
+       "fix": "Add to the help: 'GI Bill tuition payments and allowances are not a scholarship here and count as the person's own money.'"
+      },
+      {
+       "kind": "UNCLEAR",
+       "pattern": "8",
+       "who": "A child or other relative who spent nontaxable income on their own support, such as life insurance proceeds after a parent's death, a nontaxable pension, Armed Forces family allotments or tax-exempt interest.",
+       "why_no": "A filer who thinks of 'own money' as earned pay leaves out a lump-sum insurance payout or other nontaxable receipts.",
+       "line": "dependent.self_support_if_unsure",
+       "irs_text": "p501 p. 20: \"Tax-exempt income includes certain social security benefits, welfare benefits, nontaxable life insurance proceeds, Armed Forces family allotments, nontaxable pensions, and tax-exempt interest.\"",
+       "severity": "low",
+       "fix": "List in the help the kinds of money that count: wages, savings, loans, benefits, insurance proceeds, pensions and interest."
+      }
+     ],
+     "prompt_sha": "e4a4ca68278803cdda60c43d35aba1b84ac5db69e2a109ef01ed56ac75c1e026",
+     "system_sha": "b4c469b3fc4a3db583b7958f8460c453eb4e63fa5f23e2ab5eedc930fe1423ad",
+     "model": "claude-opus-5-5",
+     "cost": 0.142284,
+     "date": "2026-11-30",
+     "response": "reviews/raw/transcription/false_no/gate_dependent.self_support_view.3f05d40fa374.1.response.txt"
+    }
+   ],
+   "condition": "dependent.self_support_view",
+   "lines": [
+    "dependent.self_support_if_unsure"
+   ],
+   "inputs": [
+    "dependent.self_support"
+   ],
+   "used": [
+    {
+     "doc": "i1040gi",
+     "revision": "2025; printed date 2026-02-25",
+     "text_sha256": "6024dc94dd1f545ed6e2068a42ea11859be546e8fe18ec3082021259f9b45ff1",
+     "pages": [
+      17
+     ],
+     "how": "cited pages",
+     "locators": [
+      "p. 17, Step 1, \"Who didn't provide over half of their own support for 2025\"",
+      "p. 17, Step 1, \"Who didn't provide over half of their own support for 2025\"; , Support Test (To Be a Qualifying Child), \"However, to see what is or isn’t support, see Support Test (To Be a Qualifying Relative), later.\"; , \"A person’s own funds aren’t support unless they are actually spent for support.\"; , \"For lodging, the amount of support is the fair rental value of the lodging.\"; , \"You can’t include in your contribution to your child’s support any support paid for by the child with the child’s own wages, even if you paid the wages.\"; , Foster care payments and expenses, \"Payments you receive for the support of a foster child from a child placement agency are considered support provided by the agency.\"; , Scholarships, \"A scholarship received by a child who is a student isn’t taken into account in determining whether the child provided more than half of their own support.\"; , \"If a child receives social security benefits and uses them toward their own support, the benefits are considered as provided by the child.\"; , Total Support, \"Total support includes amounts spent to provide food, lodging, clothing, education, medical and dental care, recreation, transportation, and similar necessities.\"; , Tax-exempt income, \"In figuring a person’s total support, include tax-exempt income, savings, and borrowed amounts used to support that person.\"; , Support provided by the state (welfare, food benefits, housing, etc.), \"Benefits provided by the state to a needy person are generally considered support provided by the state.\"; , \"Similarly, payments you receive for the support of a foster child from a state or county are considered support provided by the state or county.\"; , Person living in their own home, \"The total fair rental value of a person’s home that the person owns is considered support contributed by that person.\"; , Property, \"Property provided as support is measured by its fair market value.\"; , Capital expenses, \"Because the car is bought and owned by your child, the car’s fair market value ($4,500) must be included in your child’s support.\"; , Medical insurance benefits, \"Medical insurance benefits, including basic and supplementary Medicare benefits, aren’t part of support.\"; , Tuition payments and allowances under the GI Bill, \"Amounts veterans receive under the GI Bill for tuition payments and allowances while they attend school are included in total support.\"; , Don’t Include in Total Support, \"1. Federal, state, and local income taxes paid by persons from their own income.\", \"2. Social security and Medicare taxes paid by persons from their own income.\", \"3. Life insurance premiums.\", \"4. Funeral expenses.\" and \"6. Survivors’ and Dependents’ Educational Assistance payments used for the support of the child who receives them.\""
+     ],
+     "cols_pages": [
+      17
+     ],
+     "cols_sha256": "af24119d58f0b99fbe0f83494c36b62e6d043170ab7fe810469f9c5230cf8420"
+    },
+    {
+     "doc": "p501",
+     "revision": "2025 returns; PDF created 2026-02-04",
+     "text_sha256": "6aca9108a08fb6d4725c630023df5e17084d92135c6607cd7c536e8e0c67f19b",
+     "pages": [
+      15,
+      19,
+      20,
+      21
+     ],
+     "how": "pages named by another document's citation",
+     "locators": [],
+     "cols_pages": [
+      15,
+      19,
+      20,
+      21
+     ],
+     "cols_sha256": "2e0a281a7d3f73f1334d5f59a39a9fe4c393fd10dd6e6c6b1b8639c5ef038671"
+    }
+   ]
+  },
+  "gate:dependent.supported_view": {
+   "subject_sha": "d87a5e8571f6bc482195ffa81552b8446937868f93c3682977cd405ee85963d2",
+   "samples": [
+    {
+     "verdict": "FALSE_NO",
+     "findings": [
+      {
+       "kind": "FALSE_NO",
+       "pattern": "3",
+       "who": "A married couple filing jointly whose spouse alone paid for more than half of the support of the filer's or the spouse's parent. The filer personally paid little or nothing.",
+       "why_no": "The question asks 'Did you pay', in the singular. The filer truthfully says the spouse paid, not them, and chooses 'clearly not'.",
+       "line": "dependent.supported_if_unsure (and the dependent claim it feeds)",
+       "irs_text": "p501 p. 19, Joint return: 'the person doesn't need to be related to the spouse who provides support. For example, you provide more than half the support of your spouse's stepparent.'",
+       "severity": "high",
+       "fix": "Ask 'Did you or your spouse (if filing jointly) pay for more than half...'. Also state that support from a new spouse after remarriage counts as yours (p501 p. 22, Remarried parent)."
+      },
+      {
+       "kind": "FALSE_NO",
+       "pattern": "1",
+       "who": "A filer who paid a lump-sum advance to a home for the aged in an earlier year for a parent's lifetime care, and paid little or nothing in 2025.",
+       "why_no": "'Did you pay ... in 2025' is truthfully no, because no money changed hands in 2025.",
+       "line": "dependent.supported_if_unsure",
+       "irs_text": "p501 p. 20, Home for the aged: 'the amount of support you provide each year is the lump-sum payment divided by the relative's life expectancy'",
+       "severity": "high",
+       "fix": "Add to the help: 'If you made a lump-sum advance payment to a home for the aged for this person's lifetime care, choose the last answer.'"
+      },
+      {
+       "kind": "UNCLEAR",
+       "pattern": "1",
+       "who": "A filer who in early 2025 paid the person's large late-2024 nursing home, medical or rent bills, but paid less toward costs incurred in 2025.",
+       "why_no": "'this person's living costs in 2025' reads as costs incurred in 2025, so the payments for 2024 bills are left out and the filer answers 'clearly not'.",
+       "line": "dependent.supported_if_unsure",
+       "irs_text": "p501 p. 20, Year support is provided: 'The year you provide the support is the year you pay for it, even if you do so with borrowed money that you repay in a later year.'",
+       "severity": "medium",
+       "fix": "Reword to 'Did you pay, during 2025, for more than half of this person's living costs?' and add to the help: 'Count what you paid in 2025, even for earlier bills or with borrowed money.'"
+      },
+      {
+       "kind": "FALSE_NO",
+       "pattern": "8",
+       "who": "A service member whose Armed Forces dependency allotment (government part plus pay deduction), or tax-exempt basic allowance for quarters, supports a parent or sibling. The filer's own out-of-pocket part is under half.",
+       "why_no": "The filer sees the government's share as paid by the government, not by them, and answers 'clearly not'.",
+       "line": "dependent.supported_if_unsure",
+       "irs_text": "p501 p. 20: 'The part of the allotment contributed by the government and the part taken out of your military pay are both considered provided by you'; quarters allowances 'are treated the same way'.",
+       "severity": "high",
+       "fix": "Add to the help: 'Count as yours any TANF or other public assistance you received and used for this person, and the whole of an Armed Forces dependency allotment or tax-exempt quarters allowance.'"
+      },
+      {
+       "kind": "UNCLEAR",
+       "pattern": "8",
+       "who": "A filer who received TANF or other public assistance and used it to support the person, for example a grandchild or sibling in the household.",
+       "why_no": "The help says 'What the person paid from their own income or benefits is not paid by you'. The filer reads the assistance money as benefits, not their own payment, and answers 'clearly not'.",
+       "line": "dependent.supported_if_unsure",
+       "irs_text": "p501 p. 20: 'if you received TANF payments or other similar payments and used the payments to support another person, those payments are considered support you provided for that person'",
+       "severity": "medium",
+       "fix": "Add 'Public assistance you received and spent on this person counts as paid by you.' Change 'benefits' to 'benefits they received'."
+      },
+      {
+       "kind": "UNCLEAR",
+       "pattern": "6",
+       "who": "A filer whose parent had large hospital bills paid by Medicare or private insurance, or a filer whose student child had a large scholarship. The filer paid most of the rest, including insurance premiums.",
+       "why_no": "The help lists 'medical care' and 'schooling' as living costs without exceptions. The filer counts the insurer-paid care or the scholarship-paid tuition in the total, so their own share looks under half.",
+       "line": "dependent.supported_if_unsure",
+       "irs_text": "p501 p. 21: 'Medical insurance benefits, including basic and supplementary Medicare benefits, aren't part of support.' and Don't Include in Total Support, '5. Scholarships received by your child if your child is a student.'",
+       "severity": "medium",
+       "fix": "Add to the help: 'Leave out care paid by Medicare or other insurance, scholarships, and the person's income taxes, life insurance premiums and funeral costs. Insurance premiums you pay count as yours.'"
+      },
+      {
+       "kind": "UNCLEAR",
+       "pattern": "8",
+       "who": "A filer whose parent had substantial income: some of it saved, some spent on income, social security or Medicare taxes, life insurance premiums, or a spouse's funeral.",
+       "why_no": "The filer compares their payments with the parent's income, or with everything the parent paid out, rather than with what the parent actually spent on support. Their share looks under half, so they answer 'clearly not'.",
+       "line": "dependent.supported_if_unsure",
+       "irs_text": "p501 p. 19: 'A person's own funds aren't support unless they are actually spent for support.'; p501 p. 21, Don't Include in Total Support, items 1-4.",
+       "severity": "medium",
+       "fix": "Add to the help: 'Count only what the person actually spent on their own living costs, not their income, savings or taxes.' If the person had income, route to the full test."
+      },
+      {
+       "kind": "UNCLEAR",
+       "pattern": "6",
+       "who": "One of several siblings who paid 40% of a parent's support, with the other siblings signing statements under a multiple support agreement (Form 2120). Or a noncustodial parent of a child who is not a qualifying child, where the child got over half of their support from the parents and the custodial parent signed Form 8332.",
+       "why_no": "The filer truthfully paid well under half, and the case is not 'close', so they choose 'clearly not'. The cited step says 'But see ... Multiple support agreements', but the help never mentions these exceptions.",
+       "line": "dependent.supported_if_unsure (and the dependent claim it feeds)",
+       "irs_text": "i1040gi p. 19, Step 4: 'For whom you provided over half of the person's support in 2025. But see Children of divorced or separated parents, Multiple support agreements, and Kidnapped child, later.'",
+       "severity": "medium",
+       "fix": "Unless another input routes these cases, add to the help: 'If others shared the support and signed a multiple support statement for you, or you are a parent with a signed Form 8332, choose the last answer.'"
+      },
+      {
+       "kind": "UNCLEAR",
+       "pattern": "other",
+       "who": "A filer who chooses 'clearly so' because they plainly paid more than half.",
+       "why_no": "The line maps 'over_half' to false, the same as 'under_half'. Unless another line carries the 'clearly so' answer, a clear yes produces a false support value.",
+       "line": "dependent.supported_if_unsure",
+       "irs_text": "i1040gi p. 19, Step 4: 'For whom you provided over half of the person's support in 2025.'",
+       "severity": "low",
+       "fix": "Confirm that the support result is computed as over_half OR supported_if_unsure. If not, map 'over_half' to true."
+      }
+     ],
+     "prompt_sha": "f7d36c018678954bb2724027708c89c7ec5adf684a63df4106937a513b1ba10c",
+     "system_sha": "b4c469b3fc4a3db583b7958f8460c453eb4e63fa5f23e2ab5eedc930fe1423ad",
+     "model": "claude-opus-5-5",
+     "cost": 0.18885600000000002,
+     "date": "2026-11-30",
+     "response": "reviews/raw/transcription/false_no/gate_dependent.supported_view.d87a5e8571f6.1.response.txt"
+    }
+   ],
+   "condition": "dependent.supported_view",
+   "lines": [
+    "dependent.supported_if_unsure"
+   ],
+   "inputs": [
+    "dependent.supported"
+   ],
+   "used": [
+    {
+     "doc": "i1040gi",
+     "revision": "2025; printed date 2026-02-25",
+     "text_sha256": "6024dc94dd1f545ed6e2068a42ea11859be546e8fe18ec3082021259f9b45ff1",
+     "pages": [
+      19,
+      21
+     ],
+     "how": "cited pages",
+     "locators": [
+      "p. 19, Step 4, \"For whom you provided over half of the person's support in 2025\"",
+      "p. 19, Step 4, \"For whom you provided over half of the person's support in 2025\"; p. 21, Public assistance payments; , TANF and other governmental payments, \"those payments are considered support you provided for that person\"; , \"For lodging, the amount of support is the fair rental value of the lodging.\"; , Armed Forces dependency allotments, \"The part of the allotment contributed by the government and the part taken out of your military pay are both considered provided by you in figuring whether you provide more than half of the support.\"; , \"A person’s own funds aren’t support unless they are actually spent for support.\"; , Foster care, \"Payments you receive for the support of a foster child from a child placement agency are considered support provided by the agency.\"; , \"Similarly, payments you receive for the support of a foster child from a state or county are considered support provided by the state or county.\"; , Child’s wages used for own support, \"You can’t include in your contribution to your child’s support any support paid for by the child with the child’s own wages, even if you paid the wages.\"; , Support provided by the state (welfare, food benefits, housing, etc.), \"Benefits provided by the state to a needy person are generally considered support provided by the state.\"; , Total Support, \"Total support includes amounts spent to provide food, lodging, clothing, education, medical and dental care, recreation, transportation, and similar necessities.\"; , Tax-exempt income, \"In figuring a person’s total support, include tax-exempt income, savings, and borrowed amounts used to support that person.\"; , \"Expenses not directly related to any one member of a household, such as the cost of food for the household, must be divided among the members of the household.\"; , Year support is provided, \"The year you provide the support is the year you pay for it, even if you do so with borrowed money that you repay in a later year.\"; , Tax-exempt military quarters allowances, \"These allowances are treated the same way as dependency allotments in figuring support.\"; , Home for the aged, \"the amount of support you provide each year is the lump-sum payment divided by the relative’s life expectancy\"; , Person living in their own home, \"The total fair rental value of a person’s home that the person owns is considered support contributed by that person.\"; , Living with someone rent free, \"you must reduce the amount you provide for support of that person by the fair rental value of lodging the person provides you\"; , Property, \"Property provided as support is measured by its fair market value.\"; , Capital expenses, \"Because you own the car and don’t give it to your child but merely let your child use it, don’t include the cost of the car in your child’s total support.\"; , Medical insurance premiums, \"Medical insurance premiums you pay, including premiums for supplementary Medicare coverage, are included in the support you provide.\"; , Medical insurance benefits, \"Medical insurance benefits, including basic and supplementary Medicare benefits, aren’t part of support.\"; , Tuition payments and allowances under the GI Bill, \"Amounts veterans receive under the GI Bill for tuition payments and allowances while they attend school are included in total support.\"; , Childcare expenses, \"If you pay someone to provide child or dependent care, you can include these payments in the amount you provided for the support of your child or disabled dependent\"; , Don’t Include in Total Support, \"1. Federal, state, and local income taxes paid by persons from their own income.\", \"2. Social security and Medicare taxes paid by persons from their own income.\", \"3. Life insurance premiums.\", \"4. Funeral expenses.\", \"5. Scholarships received by your child if your child is a student.\" and \"6. Survivors’ and Dependents’ Educational Assistance payments used for the support of the child who receives them.\"; , Foster care payments and expenses, \"If you are in the trade or business of providing foster care, your unreimbursed expenses aren’t considered support provided by you.\"; , Lodging, \"Fair rental value includes a reasonable allowance for the use of furniture and appliances, and for heat and other utilities that are provided.\"; , \"If you don’t provide the total lodging, the total fair rental value must be divided depending on how much of the total lodging you provide.\"; , Support provided by the state, \"However, payments based on the needs of the recipient won’t be considered as used entirely for that person’s support if it is shown that part of the payments weren’t used for that purpose.\"; , Social security benefits, \"If spouses each receive benefits that are paid by one check made out to both of them, half of the total paid is considered to be for the support of each spouse, unless they can show otherwise.\"; , Alimony, \"Payments to a spouse that are alimony or separate maintenance payments, or similar payments from an estate or trust, aren’t treated as a payment for the support of a dependent.\""
+     ],
+     "cols_pages": [
+      19,
+      21
+     ],
+     "cols_sha256": "af24119d58f0b99fbe0f83494c36b62e6d043170ab7fe810469f9c5230cf8420"
+    },
+    {
+     "doc": "p501",
+     "revision": "2025 returns; PDF created 2026-02-04",
+     "text_sha256": "6aca9108a08fb6d4725c630023df5e17084d92135c6607cd7c536e8e0c67f19b",
+     "pages": [
+      15,
+      19,
+      20,
+      21,
+      22
+     ],
+     "how": "pages named by another document's citation",
+     "locators": [],
+     "cols_pages": [
+      15,
+      19,
+      20,
+      21,
+      22
      ],
      "cols_sha256": "2e0a281a7d3f73f1334d5f59a39a9fe4c393fd10dd6e6c6b1b8639c5ef038671"
     }

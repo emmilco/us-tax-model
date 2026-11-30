@@ -238,7 +238,9 @@ bank:
   - input: ny_it201.ask.college_tuition
     order: 1030
     seq: 20
-    prompt: You said college tuition was paid in 2025. Did you (or, on a joint return, your spouse) pay any of it yourselves?
+    prompt: You said college tuition was paid in 2025. Was any of it paid by you, your spouse (on a joint return) or a dependent
+      you claim? Count tuition paid with a loan or from a 529 account, and tuition someone else, such as a relative, paid
+      for the student.
     help: New York has a college tuition credit (Form IT-272), which this tool does not compute.
   - input: ny_it201.ask.real_property_credit
     order: 1030

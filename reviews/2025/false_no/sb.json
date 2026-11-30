@@ -142,7 +142,7 @@
    ]
   },
   "gate:sb.foreign_any": {
-   "subject_sha": "be017bad7cedb6bb4d87bb5e55c9d98c3aa8598acd9b6b6a4b1a5d25fe042eb0",
+   "subject_sha": "47a179252d98641d8c175db90ce6e89ba8bb624ffe06296afb5c083b25ea8e58",
    "samples": [
     {
      "verdict": "FALSE_NO",
@@ -150,90 +150,100 @@
       {
        "kind": "FALSE_NO",
        "pattern": "5",
-       "who": "A filer, or their spouse, owns more than 50% of a U.S. corporation, LLC or partnership. That entity holds a bank or brokerage account abroad, and the account is signed for by an employee or manager, not by the filer.",
-       "why_no": "Helper 1 asks whether \"you (or ... your spouse) have an account in another country ... or the power to sign for one\". The account belongs to the company, and the filer cannot sign on it. Helper 4 asks only about companies \"set up outside the United States\", and this company is domestic. Helper 2 asks about things \"outside the United States\", but the shares are in a U.S. company.",
-       "line": "sb.line7a_if_foreign; sb.fbar_required_if_foreign",
-       "irs_text": "fincen114 p. 5, Financial Interest 2.b, \"A corporation in which the United States person owns directly or indirectly: (i) more than 50 percent of the total value of shares\"; c. (partnership); f. \"Any other entity ... more than 50 percent\"; i1040sb p. 3, \"For definitions of 'financial interest' ... see the instructions for FinCEN Form 114.\"",
+       "who": "A filer whose U.S. corporation, U.S. single-member LLC or U.S. partnership, of which they own more than half, holds a bank or brokerage account abroad. The filer is not a signer on that account.",
+       "why_no": "The account helper asks whether 'you (or your spouse) have an account in another country'. The account is the company's, so the honest answer is no. The company helper asks only about a 'company set up outside the United States'. The rule that a company more than half owned counts appears only in the help for the gated line 7a question, which this filer never sees.",
+       "line": "sb.line7a_if_foreign; sb.fbar_required_if_foreign; sb.form8938_if_foreign (disregarded entity)",
+       "irs_text": "fincen114 p. 5, Financial Interest 2.b/c/f: 'A corporation in which the United States person owns directly or indirectly ... more than 50 percent'; i8938 p. 8: 'If you are the owner of a disregarded entity, you have an interest in any specified foreign financial assets owned by the disregarded entity.'",
        "severity": "high",
-       "fix": "Add to helper 1: \"...or did a company or partnership that you (or your spouse) own more than half of, directly or through others, have such an account?\""
+       "fix": "Add a gate helper: 'Did any company, partnership or LLC that you (or your spouse) own more than half of, or any LLC you own alone, have an account or investment outside the United States at any time in 2025?'"
       },
       {
        "kind": "FALSE_NO",
        "pattern": "5",
-       "who": "A filer is the beneficiary of more than half of the current income of a U.S. (domestic) trust, or is the grantor-owner of a domestic revocable living trust. The trust holds an account at a foreign bank or broker.",
-       "why_no": "Helper 3 covers only trusts that are \"outside the United States, has a trustee abroad, or in which anyone other than a U.S. citizen ... can make or veto a decision\", and this trust is domestic. Helper 1 asks whether \"you\" had the account, but the trust holds it.",
-       "line": "sb.line7a_if_foreign; sb.fbar_required_if_foreign",
-       "irs_text": "fincen114 p. 5, Financial Interest 2.d, \"A trust of which the United States person: (i) is the trust grantor and (ii) has an ownership interest\"; 2.e, \"A trust in which the United States person has a greater than 50 percent present beneficial interest in the assets or income of the trust\"",
-       "severity": "high",
-       "fix": "Add to helper 1: \"...or did a trust you set up and control, or whose current income goes mostly to you, hold such an account?\""
-      },
-      {
-       "kind": "UNCLEAR",
-       "pattern": "6",
-       "who": "A filer has an account abroad that is held in the name of a relative, agent, lawyer or other nominee who manages it for the filer's benefit. A typical case is a parent overseas keeping the filer's savings in the parent's own name.",
-       "why_no": "Helper 1 asks whether \"you ... have an account\", and the account is in someone else's name. Helper 2's \"owed money by someone abroad\" does not read as covering one's own money that someone else holds.",
-       "line": "sb.line7a_if_foreign; sb.fbar_required_if_foreign",
-       "irs_text": "fincen114 p. 5, Financial Interest 2.a, \"An agent, nominee, attorney, or a person acting in some other capacity on behalf of the United States person with respect to the account\"",
-       "severity": "medium",
-       "fix": "Add to helper 1: \"...including an account in someone else's name that is held for you\"."
-      },
-      {
-       "kind": "UNCLEAR",
-       "pattern": "6",
-       "who": "A filer holds a whole-life insurance policy or annuity with a cash value, issued by an insurer abroad, for example one bought before moving to the U.S. and still paid into.",
-       "why_no": "Helper 1 lists \"a bank, investment, pension, payment or crypto account\". A filer reads that list as complete, and an insurance policy is not on it. Helper 2's \"anything else of value\" seems to be about property, not a policy.",
+       "who": "A filer who is the grantor-owner, or a beneficiary with more than half the present interest, of a U.S. (domestic) trust. That trust holds a bank, brokerage or fund account abroad.",
+       "why_no": "The trust helper asks only about a trust 'outside the United States, has a trustee abroad, or in which anyone other than a U.S. ... person can make or veto a decision'. This trust meets none of those tests. The account belongs to the trust, so the filer truthfully answers no to the account helper.",
        "line": "sb.line7a_if_foreign; sb.fbar_required_if_foreign; sb.form8938_if_foreign",
-       "irs_text": "i1040sb p. 2, \"A financial account also includes ... an insurance policy with a cash value (such as a whole life insurance policy), an annuity policy with a cash value\"; i8938 p. 7, \"any cash value life insurance or annuity contract maintained by an insurance company or other foreign financial institution\"",
-       "severity": "medium",
-       "fix": "Add to helper 1's list: \"an insurance policy or annuity with a cash value, or shares in a fund held directly with the fund\"."
-      },
-      {
-       "kind": "FALSE_NO",
-       "pattern": "6",
-       "who": "A filer living in the U.S. directly holds stock certificates or registered shares of a foreign corporation, a small interest in a foreign partnership or fund, a note from a foreign company, or a swap or option with a foreign counterparty. None of these is held through a financial account, and the documents are kept in the U.S.",
-       "why_no": "Helper 2 asks about owning anything of value \"outside the United States\". The filer reads that as where the asset physically is, and the certificate is in a U.S. drawer. Helper 4 applies only to a stake of \"10% or more\" or an officer role.",
-       "line": "sb.form8938_if_foreign",
-       "irs_text": "i8938 p. 7, \"Stock issued by a foreign corporation. • A capital or profits interest in a foreign partnership. • A note, bond, debenture, or other form of indebtedness issued by a foreign person ... • ... similar agreement with a foreign counterparty\"",
+       "irs_text": "fincen114 p. 5, Financial Interest 2.d/e: 'A trust of which the United States person ... is the trust grantor and ... has an ownership interest' / 'greater than 50 percent present beneficial interest'; i8938 p. 8: 'If you are considered the owner under the grantor trust rules ... you have an interest in any specified foreign financial asset held by that part of the trust.'",
        "severity": "high",
-       "fix": "Add a helper: \"Did you (or your spouse) own, outside a U.S. brokerage or bank account, shares, bonds, notes, a partnership interest or a contract issued by or entered into with a foreign company or person, wherever the papers are kept?\""
-      },
-      {
-       "kind": "UNCLEAR",
-       "pattern": "6",
-       "who": "A filer is the beneficiary of a foreign estate that is still being administered after a parent died abroad, and knows of the interest. Alternatively, the filer has an unvested deferred-compensation entitlement with a foreign employer that is not called a pension.",
-       "why_no": "Helper 3 names only a \"trust or family foundation\". Helper 2's \"own\" and \"owed money\" do not match an expected inheritance. Helper 1 names a \"pension\" account, but deferred pay is not called a pension.",
-       "line": "sb.form8938_if_foreign",
-       "irs_text": "i8938 p. 7, \"An interest in a foreign trust or foreign estate\"; p. 8, \"Interests in Foreign Pension Plans and Foreign Deferred Compensation Plans ... Report in Part VI your interest\"",
-       "severity": "medium",
-       "fix": "Add \"estate of someone who died\" to helper 3, and \"or deferred pay or bonus plan of an employer abroad\" to helper 1."
+       "fix": "Broaden the trust helper: 'any trust (U.S. or foreign) you set up and are taxed on, or in which you have more than half the current benefit, that holds an account or investment outside the United States'."
       },
       {
        "kind": "FALSE_NO",
        "pattern": "3",
-       "who": "A parent elects Form 8814 to report a child's interest and dividends. The child holds foreign stock or a foreign account.",
-       "why_no": "Every helper asks about \"you (or, on a joint return, your spouse)\". The asset belongs to the child, so a truthful answer is no.",
+       "who": "A parent who files Form 8814 to report a child's interest and dividends, where the child has a bank account or fund abroad. An example is an account opened by grandparents in the child's home country.",
+       "why_no": "Every helper asks about 'you (or, on a joint return, your spouse)'. The account is the child's, so the parent truthfully answers no.",
        "line": "sb.form8938_if_foreign",
-       "irs_text": "i8938 p. 8, \"If you file Form 8814 ... you have an interest in any specified foreign financial asset held by the child.\"",
+       "irs_text": "i8938 p. 8: 'If you file Form 8814 ... you have an interest in any specified foreign financial asset held by the child.'",
        "severity": "high",
-       "fix": "When Form 8814 is in the return, ask the foreign-account and foreign-asset helpers about the child as well."
+       "fix": "Add 'or a child whose interest and dividends you report on your return' to the account and asset helpers."
+      },
+      {
+       "kind": "FALSE_NO",
+       "pattern": "6",
+       "who": "A beneficiary of an unsettled estate of a parent who died abroad. The estate holds accounts and property in that country that have not yet been distributed.",
+       "why_no": "The asset helper asks whether you 'own anything else of value outside the United States', and the filer does not own estate property yet. The trust helper names only a 'trust or family foundation', not an estate.",
+       "line": "sb.form8938_if_foreign",
+       "irs_text": "i8938 p. 7: 'An interest in a foreign trust or foreign estate'; p. 8, Interests in Foreign Estates and Foreign Trusts.",
+       "severity": "high",
+       "fix": "Add 'or are you an heir or beneficiary of an estate of someone who died abroad, or of an estate administered abroad?'"
       },
       {
        "kind": "UNCLEAR",
-       "pattern": "2",
-       "who": "A filer is a corporate treasurer or controller who approves wires or gives online or phone instructions on an employer's foreign account, alone or jointly with another person, but never signs anything.",
-       "why_no": "Helper 1 asks about \"the power to sign for one\". The filer reads \"sign\" literally and gives no signatures. The filer also takes the account to be the employer's, not theirs.",
-       "line": "sb.line7a_if_foreign; sb.fbar_required_if_foreign",
-       "irs_text": "i1040sb p. 3, \"'Signature authority' is the authority of an individual (alone or in conjunction with another individual) to control the disposition of assets ... by direct communication (whether in writing or otherwise)\"; \"Don't consider the exceptions relating to signature authority in answering Question 1 on line 7a.\"",
+       "pattern": "6",
+       "who": "A filer who owns a cash-value whole life insurance policy or an annuity issued by a foreign insurer, for example one bought while living in the UK or Canada.",
+       "why_no": "The account helper lists 'a bank, investment, pension, payment or crypto account', and an insurance policy reads as none of these. The filer may not think of a policy as 'anything else of value outside the United States'. Only the gated question's help names cash-value insurance.",
+       "line": "sb.line7a_if_foreign; sb.fbar_required_if_foreign; sb.form8938_if_foreign",
+       "irs_text": "i1040sb p. 2, Line 7a: 'A financial account also includes ... an insurance policy with a cash value (such as a whole life insurance policy), an annuity policy with a cash value'; i8938 p. 7: 'any cash value life insurance or annuity contract maintained by an insurance company or other foreign financial institution'.",
        "severity": "medium",
-       "fix": "Replace \"the power to sign for one\" with \"the authority, alone or with others, to move money from one (by signature, online, phone or otherwise), including an employer's or other person's account\"."
+       "fix": "Add to the account helper's list: 'a life insurance or annuity policy with a cash value, or fund shares'."
+      },
+      {
+       "kind": "UNCLEAR",
+       "pattern": "8",
+       "who": "A filer who holds stock or a partnership interest issued by a foreign company directly, not in a financial account. Examples are vested shares of a foreign parent employer held with its transfer agent, or a share certificate kept at home in the U.S.",
+       "why_no": "The asset helper says 'anything else of value outside the United States'. The filer lives in the U.S. and holds the shares here, so they read the shares as not 'outside' the U.S. The 10%-owner helper does not reach small holdings.",
+       "line": "sb.form8938_if_foreign",
+       "irs_text": "i8938 p. 7: 'Stock or securities issued by someone that is not a U.S. person' and 'Stock issued by a foreign corporation. A capital or profits interest in a foreign partnership.'",
+       "severity": "medium",
+       "fix": "Reword: 'own shares, a partnership interest, a bond or a contract issued by a company, government or person outside the United States, wherever you hold it (other than through a U.S. brokerage account)'."
+      },
+      {
+       "kind": "UNCLEAR",
+       "pattern": "6",
+       "who": "An employee who authorizes payments from the employer's foreign account through online banking or instructions to the bank. They never sign anything.",
+       "why_no": "'The power to sign for one' reads literally as a signature. The IRS definition is control by direct communication 'whether in writing or otherwise'.",
+       "line": "sb.line7a_if_foreign; sb.fbar_required_if_foreign",
+       "irs_text": "i1040sb p. 3: '“Signature authority” is the authority of an individual ... to control the disposition of assets ... by direct communication (whether in writing or otherwise)'.",
+       "severity": "medium",
+       "fix": "Reword: 'or the power, alone or with another person, to direct the bank to move money from one (including an employer's account, online or by instruction)'."
+      },
+      {
+       "kind": "UNCLEAR",
+       "pattern": "6",
+       "who": "A filer whose relative, agent or nominee abroad holds an account in the relative's own name, but for the filer's benefit.",
+       "why_no": "The account is not in the filer's name, so the filer reads 'did you have an account' as no.",
+       "line": "sb.line7a_if_foreign; sb.fbar_required_if_foreign",
+       "irs_text": "fincen114 p. 5, Financial Interest 2.a: 'An agent, nominee, attorney, or a person acting in some other capacity on behalf of the United States person with respect to the account'.",
+       "severity": "medium",
+       "fix": "Add 'including an account held in someone else's name for you'."
+      },
+      {
+       "kind": "UNCLEAR",
+       "pattern": "6",
+       "who": "A filer with deferred compensation, unvested or vested awards, or a provident or savings plan from a foreign employer that they do not call a 'pension'.",
+       "why_no": "The account helper names a 'pension ... account', and the filer does not see these plans as a pension or as something they own.",
+       "line": "sb.form8938_if_foreign",
+       "irs_text": "i8938 p. 8: 'Report in Part VI your interest in the foreign pension plan or foreign deferred compensation plan.'",
+       "severity": "low",
+       "fix": "Add 'a retirement, savings or deferred pay plan from a foreign employer or government' to the account helper."
       }
      ],
-     "prompt_sha": "be733095faae0f885f51f1a9ba463e395aae2ad49ad680f3b2bad97fe97d60c2",
+     "prompt_sha": "e3ac08e1e55f0be4f9459940db4576aa84cda33d63bbe237af799548e427e8fe",
      "system_sha": "b4c469b3fc4a3db583b7958f8460c453eb4e63fa5f23e2ab5eedc930fe1423ad",
      "model": "claude-opus-5-5",
-     "cost": 0.182288,
-     "date": "2026-11-25",
-     "response": "reviews/raw/transcription/false_no/gate_sb.foreign_any.be017bad7ced.1.response.txt"
+     "cost": 0.172676,
+     "date": "2026-11-30",
+     "response": "reviews/raw/transcription/false_no/gate_sb.foreign_any.47a179252d98.1.response.txt"
     }
    ],
    "condition": "sb.foreign_any",

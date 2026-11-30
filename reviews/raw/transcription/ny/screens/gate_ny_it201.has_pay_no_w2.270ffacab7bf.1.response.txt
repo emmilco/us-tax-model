@@ -1,0 +1,16 @@
+```yaml
+verdict: "NARROW"
+findings:
+  - kind: "NARROW"
+    situation: "A filer (or spouse) is paid wages by a foreign employer for work abroad, gets no federal Form W-2, and has no household employee wages and no Schedule C business, so the computed condition is false and the question is never asked."
+    irs_text: "ny_it2 p. 2: \"If you received foreign earned income but did not receive a federal Form W-2 you must also complete Form IT-2. Foreign earned income includes, but is not limited to salaries, wages, commissions, bonuses, professional fees...\""
+    why: "Foreign wages with no W-2 go on federal lines other than 1b or Schedule 1 line 3, often line 1a/1h (possibly excluded on Form 2555). The condition only checks line 1b and Schedule 1 line 3, so it is false even though Form IT-2 is required."
+  - kind: "NARROW"
+    situation: "A filer receives professional fees, commissions or allowances for work done abroad outside a Schedule C business, for example as a partner through Schedule E/K-1 or as other income on Schedule 1 line 8, with no W-2 and no household wages."
+    irs_text: "ny_it2 p. 2: \"Foreign earned income includes, but is not limited to salaries, wages, commissions, bonuses, professional fees, certain noncash income, and allowances or reimbursements.\""
+    why: "The IT-2 requirement covers any foreign earned income received without a W-2, not just household wages or Schedule C income. These amounts leave both computed tests at zero, so the gated line is silently treated as zero."
+  - kind: "WIDE"
+    situation: "A filer has only domestic household wages or a U.S.-only Schedule C business, so the condition holds but no foreign earned income exists."
+    irs_text: "ny_it2 p. 2: \"If you received foreign earned income but did not receive a federal Form W-2 you must also complete Form IT-2.\""
+    why: "The condition triggers on any household wages or Schedule C income, whether or not the work was foreign. This only costs one extra question."
+```

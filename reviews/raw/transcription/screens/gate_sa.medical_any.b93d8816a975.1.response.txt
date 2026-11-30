@@ -1,0 +1,6 @@
+verdict: "COVERS"
+findings:
+  - kind: "WIDE"
+    situation: "A filer whose medical costs, including premiums, are not more than 7.5% of AGI answers No to the gate and Yes to the premium question, and is then asked for medical costs that end up producing a zero line 4."
+    irs_text: "f1040sa (2025) line 4: \"Subtract line 3 from line 1. If line 3 is more than line 1, enter -0-\"; i1040sca p. 1: \"You can deduct only the part of your medical and dental expenses that exceeds 7.5% of ... adjusted gross income\""
+    why: "On the false branch the premium question is asked even when the total stays under the 7.5% floor and line 4 is zero. This is a lean-to-yes cost of a few questions, not a dropped amount. A filer with large costs answers Yes and is asked for medical costs directly, so no qualifying premium amount is lost."

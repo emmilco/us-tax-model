@@ -118,48 +118,28 @@
    ]
   },
   "gate:s1.alimony_any": {
-   "subject_sha": "6b23e1dfb2cddf6b78f7b828a86a38ff75fbbbd19ebe20c3faf92c2217aee6af",
+   "subject_sha": "a4be0527630b8ea9a652c8e49c63f400e2bfc6db08e171c8b8ec20fd92eb25f3",
    "samples": [
     {
-     "verdict": "UNCLEAR",
+     "verdict": "SOUND",
      "findings": [
       {
        "kind": "UNCLEAR",
        "pattern": "8",
-       "who": "A payer whose 2016 divorce decree requires him to pay the premiums on a policy insuring his own life, owned by his former spouse. He pays nothing else to her and paid those premiums in 2025.",
-       "why_no": "The gate asks about 'alimony, maintenance or other support for a spouse.' Premiums for insurance on his own life, paid to an insurer, do not look like support for her. The help's example, 'payments made for the other person, such as rent,' points to her living costs, not to a policy on the payer.",
-       "line": "s1.alimony_if_any (then Schedule 1 line 19a for the payer, line 2a for the recipient)",
-       "irs_text": "p504 (2025) p. 13: 'Alimony includes premiums you must pay under your divorce or separation instrument for insurance on your life to the extent your spouse owns the policy.'",
-       "severity": "medium",
-       "fix": "Add to the help: 'Count premiums you must pay under the decree or agreement for insurance on your own life if your spouse or former spouse owns the policy.'"
-      },
-      {
-       "kind": "UNCLEAR",
-       "pattern": "8",
-       "who": "A payer whose 2017 separation agreement requires him to pay the mortgage, taxes and insurance on a home he owns jointly with his former spouse, who lives there. He paid those bills in 2025.",
-       "why_no": "He sees himself as paying the debts on his own co-owned house, not giving support to her. The help only mentions payments 'made for the other person, such as rent.'",
-       "line": "s1.alimony_if_any",
-       "irs_text": "p504 (2025) p. 13: 'If your divorce or separation instrument states that you must pay expenses for a home owned by you and your spouse or former spouse, some of your payments may be alimony. See Table 4.'",
-       "severity": "medium",
-       "fix": "Add to the help: 'Count payments the decree or agreement requires you to make on a home you own jointly with your spouse or former spouse, or on a home they own, even if you also owe the debt.'"
-      },
-      {
-       "kind": "UNCLEAR",
-       "pattern": "2",
-       "who": "A recipient whose former spouse, under a 2018 decree, pays her medical bills, tuition, or the mortgage and taxes on a home she owns directly to the providers and lender. No money passes through her hands.",
-       "why_no": "She reads 'did you ... receive alimony' literally: she received no payments. The help's 'Count payments made for the other person' reads as written for the payer, since from her side the 'other person' is the ex-spouse.",
-       "line": "s1.alimony_if_any (Schedule 1 line 2a)",
-       "irs_text": "p504 (2025) p. 13, Payments to a third party: 'Cash payments, checks, or money orders to a third party on behalf of your spouse ... can be alimony ... The payments are treated as received by your spouse and then paid to the third party.' Example 2: 'your spouse must report them as alimony received.'",
-       "severity": "medium",
-       "fix": "Reword the help: 'Count payments one of you made to someone else for the other, such as rent, a mortgage on a home the other owns, medical bills or tuition. If your ex-spouse paid such bills for you, you received them.'"
+       "who": "A filer whose former spouse, under a 2018 decree, paid the filer's rent, mortgage, medical bills or tuition directly to the landlord, lender or provider in 2025. The filer never received cash from the former spouse.",
+       "why_no": "The gate asks whether they 'pay or receive' alimony. The help says 'Count payments made for the other person, such as rent', which reads as advice to the payer. A recipient may decide that money sent to a third party was never 'received'.",
+       "line": "s1.alimony_if_any (Schedule 1, line 2a alimony received)",
+       "irs_text": "i1040gi p. 89, Line 2a: 'Enter amounts received as alimony or separate maintenance pursuant to a divorce or separation agreement entered into on or before December 31, 2018'; p. 95, Line 19a: 'payments to or for your spouse or former spouse'",
+       "severity": "low",
+       "fix": "Add to the help: 'If your spouse or former spouse paid someone else on your behalf (for example your rent, mortgage or medical bills), count that as alimony you received.'"
       }
      ],
-     "prompt_sha": "5db54a7b8af0ea5974270c9fc94ec3affb3568d48f95819903da95b5cd81e1f2",
+     "prompt_sha": "8a31d00ba2dddb86cc4880c9467314c3679c6d73fd0c84ccacd896a80d3f502e",
      "system_sha": "b4c469b3fc4a3db583b7958f8460c453eb4e63fa5f23e2ab5eedc930fe1423ad",
      "model": "claude-opus-5-5",
-     "cost": 0.107176,
+     "cost": 0.091584,
      "date": "2026-11-30",
-     "response": "reviews/raw/transcription/false_no/gate_s1.alimony_any.6b23e1dfb2cd.1.response.txt"
+     "response": "reviews/raw/transcription/false_no/gate_s1.alimony_any.a4be0527630b.1.response.txt"
     }
    ],
    "condition": "s1.alimony_any",
@@ -181,8 +161,7 @@
      "how": "cited pages",
      "locators": [
       "p. 89, Line 2a, \"Enter amounts received as alimony or separate maintenance pursuant to a divorce or separation agreement entered into on or before December 31, 2018\"; p. 95, Line 19a, \"You can't take a deduction for alimony payments you made to or for your spouse if you entered into your divorce or separation agreement after December 31, 2018\"; , Certain Rules for Instruments Executed or Modified After 2018, \"if the modification expressly states that the alimony isn’t deductible to the payer or includible in the income of the recipient\", and Example 2, \"the modification expressly provided that the post-2018 alimony rules apply\" and \"The alimony payments made in January 2025 through May 2025 are includible in the recipient’s income and deductible from the payer’s income.\"",
-      "p. 89, Line 2a; p. 95, Line 19a",
-      "p. 89, Line 2a; p. 95, Line 19a; , Divorce or separation instrument, \"A written separation agreement\"; , Payments not alimony, \"Noncash property settlements\""
+      "p. 89, Line 2a; p. 95, Line 19a"
      ],
      "cols_pages": [
       89,
@@ -195,15 +174,11 @@
      "revision": "2025",
      "text_sha256": "ab5181b8bd02383ed4b695d9d83000d78ca95964cb0345629815c6e68a309da1",
      "pages": [
-      12,
-      13,
       16
      ],
      "how": "pages named by another document's citation",
      "locators": [],
      "cols_pages": [
-      12,
-      13,
       16
      ],
      "cols_sha256": "0d985ad253efcd055a01931d1edec50db41ac80ff214206dbb1d969cbaf7fd65"
@@ -517,7 +492,7 @@
    ]
   },
   "gate:s1.has_sc": {
-   "subject_sha": "c48e88a7ea571ab737d1cea6c517c840555a8807d724a9a07896ab523658903b",
+   "subject_sha": "aeb1265e03b3c3bf7fff78341c8eb9b590d0960f634631ff2780c3b1057fdf0a",
    "samples": [
     {
      "verdict": "FALSE_NO",
@@ -525,75 +500,126 @@
       {
        "kind": "FALSE_NO",
        "pattern": "5",
-       "who": "A farmer with no Schedule C deducts part of the interest on a new personal-use pickup loan on Schedule F. Another filer with no Schedule C deducts it on Schedule E for a rental.",
-       "why_no": "The computed gate counts only Schedules C. With none, carloan.sc_interest is forced to zero and the column (ii) question is never asked.",
-       "line": "carloan.sc_interest",
-       "irs_text": "i1040gi p. 110, line 22: \"On line 22, column (ii), enter the amount of the QPVLI, if any, that was deducted elsewhere on your return (for example, on Schedule C, Schedule E, or Schedule F)\" ... \"you can't deduct that same interest as QPVLI on Schedule 1-A.\"",
-       "severity": "high",
-       "fix": "Gate column (ii) on any Schedule C, E, F or Form 4835 on the return, or ask it whenever a qualifying vehicle loan is entered: \"Did you deduct any of this loan's 2025 interest anywhere else on your return, such as for a business, farm or rental?\""
-      },
-      {
-       "kind": "FALSE_NO",
-       "pattern": "5",
-       "who": "A filer with no 2025 Schedule C who has QBI from a partnership K-1, a rental trade or business, or a farm. A loss from that activity or a former sole proprietorship was suspended under section 469 or 465 in 2019-2024 and is released in 2025, for example on disposition.",
-       "why_no": "The gate requires a Schedule C this year. A business that is closed, or held through a K-1, Schedule E or Schedule F, produces none, so the question is never asked and the line is false.",
+       "who": "A filer with no 2025 Schedule C who reports an operating business on Schedule E or a K-1, such as a rental that is a trade or business or a partnership or S corporation interest. A loss on that business was suspended in an earlier year by the passive activity, at-risk or basis limits and is released in 2025, for example because the filer disposed of the interest.",
+       "why_no": "The tool computes the gate as false because the return has no Schedule C. The question is never asked, and the line is set to false.",
        "line": "qbi.suspended_if_business",
-       "irs_text": "i8995 p. 3: \"When losses or deductions previously suspended by other Code provisions are allowed in calculating taxable income, the qualified portion ... is treated as a qualified net loss carryforward from a separate trade or business\"; i8995 p. 4, Line 3: \"even if the loss was from a trade or business that is no longer in existence.\"",
+       "irs_text": "i8995 p. 3: 'When losses or deductions previously suspended by other Code provisions are allowed in calculating taxable income, the qualified portion ... is treated as a qualified net loss carryforward from a separate trade or business'; i8995 p. 4, Line 3: 'even if the loss was from a trade or business that is no longer in existence'",
        "severity": "high",
-       "fix": "Ask whenever the return has any qualified business income source (Schedule C, E, F, K-1, Form 4835), or ask everyone with QBI. Do not tie the question to a current Schedule C."
+       "fix": "Ask this question whenever the return has any trade or business income or loss, from Schedule C, E (business rental or K-1) or F, or any Form 8995 line. Better still, ask it of every filer: 'In 2025, is any business or rental loss or expense from an earlier year now allowed after a limit held it back?'"
       },
       {
        "kind": "FALSE_NO",
        "pattern": "1",
-       "who": "A filer who ran a Schedule C business at a loss in 2022, filed no Form 8995, and closed the business in 2023. In 2025 they have QBI from a partnership K-1, a farm on Schedule F, or a rental trade or business.",
-       "why_no": "No 2025 Schedule C means the gate is false, so the question about an unreported 2018-2024 loss is never asked. The unreported loss still offsets 2025 QBI.",
+       "who": "A filer who ran a Schedule C business at a loss in 2020, filed no Form 8995 that year, and closed the business. In 2025 the filer has no Schedule C but has QBI from a K-1, Schedule F or a business rental. Or the filer files Form 8995 only for REIT dividends.",
+       "why_no": "The gate tests only for a 2025 Schedule C. The earlier year's loss never reaches the question.",
        "line": "qbi.unreported_loss_if_business",
-       "irs_text": "i8995a p. 6: \"This includes prior year loss carryforwards even if the loss was unreported or the trade or business that generated the loss is no longer in existence\"; i8995 p. 5, Line 16: \"This amount will offset QBI in later tax years regardless of whether the trade(s) or business(es) that generated the loss is still in existence.\"",
+       "irs_text": "i8995a p. 6: 'This includes prior year loss carryforwards even if the loss was unreported or the trade or business that generated the loss is no longer in existence'; i8995 p. 5, Line 16: 'This amount will offset QBI in later tax years regardless of whether the trade(s) or business(es) that generated the loss is still in existence'",
        "severity": "high",
-       "fix": "Ask whenever the return has any qualified business income (any Schedule C, E trade or business, F, K-1 or Form 4835 QBI), regardless of a 2025 Schedule C."
+       "fix": "Ask every filer who has any QBI, or who files Form 8995 for any reason, whether they had a business loss in 2018 to 2024. Do not tie the question to a current Schedule C."
       },
       {
        "kind": "FALSE_NO",
        "pattern": "5",
-       "who": "A filer with a working interest in an oil or gas well, or a partnership K-1, who deducts intangible drilling costs on Schedule E. Or a filer who deducts mining exploration or circulation costs through a K-1. None of them has a Schedule C.",
-       "why_no": "The gate counts only Schedules C. These costs flow through Schedule E or a K-1, so the AMT question is never asked and the refusal is missed.",
+       "who": "A filer with no Schedule C who holds a working interest in an oil, gas or geothermal well, reported on Schedule E or passed through a K-1 from a drilling program. Intangible drilling costs are expensed in full, or mining exploration costs come through a K-1.",
+       "why_no": "No Schedule C makes the gate false, so the AMT question is never asked.",
        "line": "s2.amt_business_if_sc",
-       "irs_text": "i6251 p. 7, Line 2t: \"IDCs from oil, gas, and geothermal wells are a preference\"; Line 2q: \"Mining exploration and development costs deducted in full for the regular tax ... must be capitalized and amortized over 10 years for the AMT\"; Line 2o: \"Circulation costs ... deducted in full for the regular tax ... must be capitalized and amortized over 3 years for the AMT.\"",
+       "irs_text": "i6251 p. 7, Line 2t: 'IDCs from oil, gas, and geothermal wells are a preference to the extent that the excess IDCs are more than 65% of the net income from the wells'; Line 2q: 'Mining exploration and development costs deducted in full for the regular tax ... must be capitalized and amortized over 10 years for the AMT'",
        "severity": "high",
-       "fix": "Ask whenever the return has a Schedule C, E or F or any K-1. Word it \"in a business, partnership, S corporation, or oil, gas or mineral interest\"."
+       "fix": "Ask this question of every filer, or at least of every return with Schedule C, E (including K-1 items) or F: 'Did you or your spouse deduct, directly or through a partnership or S corporation, ...'"
+      },
+      {
+       "kind": "FALSE_NO",
+       "pattern": "1",
+       "who": "A Schedule C publisher who deducted circulation costs in full in 2023, or mining exploration costs in full in 2020. The AMT amortization of those costs continues in 2025, which gives a negative AMT adjustment.",
+       "why_no": "'Do you ... deduct' in the present tense reads as 2025 costs only. The filer deducts nothing new in 2025 and answers no.",
+       "line": "s2.amt_business_if_sc",
+       "irs_text": "i6251 p. 7, Line 2o: 'deducted in full for the regular tax in the year they were paid or incurred must be capitalized and amortized over 3 years for the AMT ... If the AMT deduction is more than the regular tax deduction, enter the difference as a negative amount'",
+       "severity": "high",
+       "fix": "Reword: 'In 2025 or any of the previous 9 years, did you or your spouse deduct in full ... ?'"
       },
       {
        "kind": "FALSE_NO",
        "pattern": "5",
-       "who": "A farmer filing Schedule F with no Schedule C who wants to average farm income. Or a fisher whose fishing income comes through a partnership K-1, or a vessel owner leasing a boat for a share of the catch, reported on Schedule E.",
-       "why_no": "The gate requires a Schedule C, and the gated question names only fishing. Schedule J farm averaging, and fishing income outside Schedule C, never reach the question.",
-       "line": "scope.income_averaging_if_business",
-       "irs_text": "i1040gi p. 36: \"If you had income from farming or fishing, your tax may be less if you choose to figure it using income averaging on Schedule J\"; i1040sj p. 1: \"Leasing a fishing vessel ... based on a share of the catch\" and farming business definitions.",
-       "severity": "medium",
-       "fix": "Ask whenever the return has a Schedule C, F, Form 4835 or K-1: \"Is any of your income from farming or fishing, and do you choose to average it over three years (Schedule J)?\""
-      },
-      {
-       "kind": "FALSE_NO",
-       "pattern": "5",
-       "who": "A general partner whose only self-employment income is from a partnership K-1, or a farmer filing only Schedule F. Either one contributed to a solo 401(k) or Keogh plan for 2025.",
-       "why_no": "With no Schedule C, the gate is false, so the plan question is never asked. The Schedule 1 line 16 deduction is dropped silently or prepared out of scope.",
+       "who": "A general partner with self-employment earnings from a partnership on a K-1 (Schedule E, no Schedule C) who contributed to a 401(k) or Keogh plan for 2025. Also a Schedule F farmer with a solo 401(k).",
+       "why_no": "The gate is false without a Schedule C. A partner also may not call the partnership's plan 'a retirement plan of your own business'.",
        "line": "scope.se_plan_other_if_business",
-       "irs_text": "i1040gi p. 93, Line 16: \"If you were self-employed or a partner, you may be able to take this deduction.\"",
+       "irs_text": "i1040gi p. 93, Line 16: 'If you were self-employed or a partner, you may be able to take this deduction'",
        "severity": "high",
-       "fix": "Gate on any self-employment income (Schedule C, Schedule F, a partnership K-1 with self-employment earnings, Schedule SE), not on Schedule C alone."
+       "fix": "Base the gate on any self-employment earnings (Schedule C, Schedule F or K-1 box 14), not on Schedule C alone. Word the question as 'a retirement plan of your business or partnership'."
+      },
+      {
+       "kind": "UNCLEAR",
+       "pattern": "1",
+       "who": "A sole proprietor who contributed more to a solo 401(k) for 2024 than could be deducted. The excess carries over and is deductible in 2025.",
+       "why_no": "'Put money into ... for 2025' does not cover a contribution made for 2024 that is deducted in 2025.",
+       "line": "scope.se_plan_other_if_business",
+       "irs_text": "i1040gi p. 93, Line 16: 'Self-Employed SEP, SIMPLE, and Qualified Plans' deduction",
+       "severity": "medium",
+       "fix": "Add: 'or are you deducting in 2025 an amount carried over from contributions to such a plan for an earlier year?'"
+      },
+      {
+       "kind": "UNCLEAR",
+       "pattern": "5",
+       "who": "A general partner who made traditional IRA contributions, whose self-employment earnings come from a partnership (K-1, no Schedule C) in which their personal services are not a material income-producing factor.",
+       "why_no": "The question is reached only through a Schedule C, so a partner is never asked. The K-1 earnings are then counted as IRA compensation.",
+       "line": "ira.se_capital_if_sc",
+       "irs_text": "p590a p. 7: compensation doesn't include 'Income from a partnership for which you don't provide services that are a material income-producing factor'",
+       "severity": "medium",
+       "fix": "Base the gate on any self-employment earnings, including K-1 box 14. Word the question as 'any business or partnership income'."
+      },
+      {
+       "kind": "UNCLEAR",
+       "pattern": "3",
+       "who": "A married couple filing jointly whose fishing business belongs to the spouse alone. The filer has a different Schedule C business.",
+       "why_no": "'Is your business fishing' reads as the filer's own business. The spouse's fishing business then gets a no.",
+       "line": "scope.income_averaging_if_business",
+       "irs_text": "i1040sj p. 1: 'elect to figure your 2025 income tax by averaging ... all or part of your 2025 taxable income from your trade or business of farming or fishing'",
+       "severity": "medium",
+       "fix": "Reword: 'Do you or your spouse have a fishing (or farming) business, and do you choose to average its income (Schedule J)?'"
+      },
+      {
+       "kind": "UNCLEAR",
+       "pattern": "5",
+       "who": "A filer with no Schedule C who leases a fishing vessel for a share of the catch, reported on Schedule E. Also a farmer on Schedule F, or a share-rent landlord on Form 4835. Each can elect income averaging.",
+       "why_no": "No Schedule C makes the gate false. The question also names only fishing, not farming.",
+       "line": "scope.income_averaging_if_business",
+       "irs_text": "i1040sj p. 1, Fishing business includes '5. Leasing a fishing vessel, but only if the lease payments are (a) based on a share of the catch'; i1040gi p. 36: 'If you had income from farming or fishing, your tax may be less'",
+       "severity": "medium",
+       "fix": "Ask whenever the return has Schedule C, E, F or Form 4835 income, and name farming and fishing both."
+      },
+      {
+       "kind": "UNCLEAR",
+       "pattern": "8",
+       "who": "A sole proprietor whose 2024 business loss was limited by section 461(l) and carried as an NOL into 2025. Or one with business interest disallowed under 163(j) in 2024 and allowed in 2025.",
+       "why_no": "The filer sees an 'NOL' or an 'interest carryforward', not 'a business loss or expense ... a tax limit kept you from deducting'. The help gives only at-risk and passive examples.",
+       "line": "qbi.suspended_if_business",
+       "irs_text": "i8995 p. 3: 'Such Code provisions include, but aren't limited to, sections 163(j), 179, 461(l), 465, 469, 704(d), and 1366(d)'",
+       "severity": "medium",
+       "fix": "Add examples to the help: 'an excess business loss carried forward, business interest carried forward, a loss limited by your basis in a partnership or S corporation'."
+      },
+      {
+       "kind": "UNCLEAR",
+       "pattern": "3",
+       "who": "A married couple filing jointly. The vehicle loan's interest is deducted on the spouse's Schedule C, not the filer's.",
+       "why_no": "'Deduct as an expense of your own business' does not mention the spouse, so the filer answers zero. The same interest is then taken again as QPVLI.",
+       "line": "carloan.sc_interest",
+       "irs_text": "i1040gi p. 110: 'if you deducted some or all of the interest ... as interest on Schedule C, Schedule E, or Schedule F, then you can't deduct that same interest as QPVLI on Schedule 1-A'",
+       "severity": "medium",
+       "fix": "Reword: '... as an expense of your or your spouse's business (Schedule C)?' Also confirm that a separate line captures interest deducted on Schedule E or F for column (ii)."
       }
      ],
-     "prompt_sha": "eacbd913813425100c020c7504ab7a2fe12faa06a30fbbad8eb9a5c2788b4a79",
+     "prompt_sha": "b6fbf61e37664dd50275d10ce2fca61ccdf5f954dfc96808b6ad42212259eba6",
      "system_sha": "b4c469b3fc4a3db583b7958f8460c453eb4e63fa5f23e2ab5eedc930fe1423ad",
      "model": "claude-opus-5-5",
-     "cost": 0.220788,
-     "date": "2026-11-25",
-     "response": "reviews/raw/transcription/false_no/gate_s1.has_sc.c48e88a7ea57.1.response.txt"
+     "cost": 0.302512,
+     "date": "2026-11-30",
+     "response": "reviews/raw/transcription/false_no/gate_s1.has_sc.aeb1265e03b3.1.response.txt"
     }
    ],
    "condition": "s1.has_sc",
    "lines": [
     "carloan.sc_interest",
+    "ira.se_capital_if_sc",
     "qbi.suspended_if_business",
     "qbi.unreported_loss_if_business",
     "s2.amt_business_if_sc",
@@ -602,6 +628,7 @@
    ],
    "inputs": [
     "carloan.col_ii_input",
+    "ira.se_capital",
     "qbi.suspended",
     "qbi.unreported_loss",
     "s2.amt_business",
@@ -646,6 +673,25 @@
       110
      ],
      "cols_sha256": "af24119d58f0b99fbe0f83494c36b62e6d043170ab7fe810469f9c5230cf8420"
+    },
+    {
+     "doc": "p590a",
+     "revision": "2025",
+     "text_sha256": "be942a345a01a8f875a2a625b400d7760221e1a55a2c85dca5ab75826e6c801a",
+     "pages": [
+      6,
+      7
+     ],
+     "how": "cited pages",
+     "locators": [
+      "pp. 6–7, Self-employment income, \"earnings from your trade or business (provided your personal services are a material income-producing factor)\"",
+      "pp. 6–7, Self-employment income, \"provided your personal services are a material income-producing factor\""
+     ],
+     "cols_pages": [
+      6,
+      7
+     ],
+     "cols_sha256": "cbe3b3b920a64ff514424a52a467ab8efabacfe958197d1ca8aabaee71ca5a3b"
     },
     {
      "doc": "i8995",

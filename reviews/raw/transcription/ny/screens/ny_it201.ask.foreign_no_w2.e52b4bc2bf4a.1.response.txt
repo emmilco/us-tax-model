@@ -1,0 +1,16 @@
+```yaml
+verdict: "NARROW"
+findings:
+  - kind: "NARROW"
+    situation: "A filer received foreign income that is not pay for work, such as a pension, interest or dividends from a foreign payer, with no federal Form W-2, and truthfully answers NO because nobody paid them for work done abroad."
+    irs_text: "ny_it201i p. 21, Lines 72, 73, and 74: \"Foreign income If you received foreign income but did not receive a federal Form W-2, you must complete Form IT-2.\""
+    why: "The IT-201 instructions for these lines say \"foreign income,\" not only foreign earned income, so they reach non-wage foreign income. The question asks only about being \"paid for work,\" so this filer answers NO and the tool computes lines 72 and 73 without the required IT-2 record."
+  - kind: "UNCLEAR"
+    situation: "A filer working abroad received noncash income or allowances or reimbursements (for example employer-provided housing or a cost-of-living allowance) with no federal Form W-2, and may not count these as being \"paid for work.\""
+    irs_text: "ny_it2 p. 2, General instructions: \"Foreign earned income includes, but is not limited to salaries, wages, commissions, bonuses, professional fees, certain noncash income, and allowances or reimbursements.\""
+    why: "\"Paid for work\" naturally suggests cash compensation, so a filer could read noncash benefits and reimbursements as outside it and answer NO. The IT-2 instructions expressly count these as foreign earned income."
+  - kind: "UNCLEAR"
+    situation: "A filer paid for work in Puerto Rico or another U.S. territory with no federal Form W-2 (for example with a Form W-2PR) answers YES because of the help text, although New York's text speaks only of \"foreign\" earned income."
+    irs_text: "ny_it2 p. 2, General instructions: \"If you received foreign earned income but did not receive a federal Form W-2 you must also complete Form IT-2.\""
+    why: "The help says to count U.S. territories as outside the United States, but New York does not define \"foreign,\" and territories are not foreign countries in the ordinary federal sense. It is unclear whether this pay requires an IT-2 record, so the instruction may refuse cases New York does not require."
+```

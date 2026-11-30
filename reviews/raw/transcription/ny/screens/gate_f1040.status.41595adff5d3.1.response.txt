@@ -1,0 +1,8 @@
+```yaml
+verdict: "NARROW"
+findings:
+  - kind: "NARROW"
+    situation: "A married couple files jointly on the federal return but separately in New York (for example, one spouse is a New York resident and the other is a nonresident), so the filer checks New York filing status ③ but answered 'mfj' to the federal filing-status question and is never asked whether the spouse itemizes."
+    irs_text: "ny_it201i p. 11, Notes: \"If you are married and filing separate returns (filing status ③), both of you must take the standard deduction unless both of you choose to itemize deductions on your New York returns.\""
+    why: "The rule turns on the New York filing status (③), but the gate reads the federal Form 1040 status. A federal joint filer can still be married filing separately in New York, so the spouse-itemizes line is forced to false where the New York text makes it matter."
+```

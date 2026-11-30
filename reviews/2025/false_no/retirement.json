@@ -1499,6 +1499,90 @@
      "cols_sha256": "e46adbf118d780a00b73957b6ef4c6e436e651f6f076a36fa9b6717bd138ee5d"
     }
    ]
+  },
+  "gate:retirement.used_last_year": {
+   "subject_sha": "f726bfcef38e94c493deeed9ef87190d6877fba4baf734e1b171498fcf35497d",
+   "samples": [
+    {
+     "verdict": "FALSE_NO",
+     "findings": [
+      {
+       "kind": "FALSE_NO",
+       "pattern": "1",
+       "who": "The survivor of a retiree under a joint and survivor annuity. The retiree reported it under the Simplified Method and died two or more years ago. Neither the survivor nor the retiree completed the worksheet last year, for example because the survivor's income was below the filing threshold or no return was filed.",
+       "why_no": "The gate asks whether 'you or the retiree completed it for this annuity last year.' The last completion was earlier, so no is truthful. Yet Pub 575 fixes the tax-free amount at the retiree's original figure regardless of which year it was last computed.",
+       "line": "retirement.last_line4_if_used",
+       "irs_text": "p575 p. 34, Survivors of retirees: 'If the retiree was reporting the annuity under the Simplified Method, the part of each payment that is tax free is the same as the tax-free amount figured by the retiree at the annuity starting date. This amount remains fixed even if the annuity payments are increased or decreased.'",
+       "severity": "medium",
+       "fix": "Ask whether this annuity's taxable part was ever figured under the Simplified Method in an earlier year, by you or by the retiree you survive. If yes, ask for the line 4 amount from the most recent such worksheet. Tell survivors that the retiree's original monthly tax-free amount carries over and that they must not recompute it from their own age."
+      },
+      {
+       "kind": "UNCLEAR",
+       "pattern": "4",
+       "who": "A retiree whose 2024 return was prepared by a paid preparer or by tax software, which computed the Simplified Method internally. Alternatively, the filer used the equivalent worksheet in Pub 575 or Pub 721 (OPM/CSRS), or the worksheet in the 1040-NR instructions, instead of the Form 1040 instructions worksheet.",
+       "why_no": "'Did you complete the Simplified Method Worksheet' reads as a personal act on a particular form. The filer never filled it out by hand, or used a differently titled worksheet in a publication, and answers no.",
+       "line": "retirement.last_line4_if_used",
+       "irs_text": "i1040gi p. 29, note under line 2: 'If you completed this worksheet last year, skip line 3 and enter the amount from line 4 of last year's worksheet on line 4 below (even if the amount of your pension or annuity has changed).'",
+       "severity": "medium",
+       "fix": "Ask: 'Was the taxable part of this annuity figured using the Simplified Method last year (by you, your preparer, or software, on any IRS worksheet including those in Pub 575 or Pub 721)?' In the help, explain that line 4 is the monthly tax-free amount, usually shown in the prior-year software summary or the preparer's worksheet."
+      },
+      {
+       "kind": "UNCLEAR",
+       "pattern": "1",
+       "who": "A retiree who completed the worksheet in 2023 but did not file a 2024 return, or filed one without completing the worksheet, because the 2024 income was below the filing threshold. The annuity continues in 2025.",
+       "why_no": "The gate is limited to 'last year,' so the filer truthfully answers no. The tool then zeroes the prior line 4 and recomputes from Table 1 or Table 2. That risks an inconsistent monthly exclusion if age or cost is re-entered differently than at the annuity starting date.",
+       "line": "retirement.last_line4_if_used",
+       "irs_text": "i1040gi p. 29, line 3: 'Enter the appropriate number from Table 1 below' (age 'at annuity starting date'); note under line 2: 'enter the amount from line 4 of last year's worksheet ... (even if the amount of your pension or annuity has changed).'",
+       "severity": "low",
+       "fix": "Broaden the gate to 'in any earlier year' and ask for the most recent line 4. Otherwise, state that a recomputation must use age and cost as of the original annuity starting date."
+      }
+     ],
+     "prompt_sha": "bdd747b5d106bb22452bf39adb1986e5d3a06a36d081776e1ef8e7b30d45e510",
+     "system_sha": "b4c469b3fc4a3db583b7958f8460c453eb4e63fa5f23e2ab5eedc930fe1423ad",
+     "model": "claude-opus-5-5",
+     "cost": 0.09448799999999999,
+     "date": "2026-11-30",
+     "response": "reviews/raw/transcription/false_no/gate_retirement.used_last_year.f726bfcef38e.1.response.txt"
+    }
+   ],
+   "condition": "retirement.used_last_year",
+   "lines": [
+    "retirement.last_line4_if_used"
+   ],
+   "inputs": [
+    "retirement.last_line4"
+   ],
+   "used": [
+    {
+     "doc": "i1040gi",
+     "revision": "2025; printed date 2026-02-25",
+     "text_sha256": "6024dc94dd1f545ed6e2068a42ea11859be546e8fe18ec3082021259f9b45ff1",
+     "pages": [
+      29
+     ],
+     "how": "cited pages",
+     "locators": [
+      "p. 29, Simplified Method Worksheet, line 4, and the note under line 2",
+      "p. 29, Simplified Method Worksheet, note under line 2; , Survivors of retirees, \"If the retiree was reporting the annuity under the Simplified Method, the part of each payment that is tax free is the same as the tax-free amount figured by the retiree at the annuity starting date\""
+     ],
+     "cols_pages": [],
+     "cols_sha256": "af24119d58f0b99fbe0f83494c36b62e6d043170ab7fe810469f9c5230cf8420"
+    },
+    {
+     "doc": "p575",
+     "revision": null,
+     "text_sha256": "4d6ee3802a2906a4633dcfc104aa33bb3d9ddedebddc9eadbd0393cfdb61e07b",
+     "pages": [
+      34
+     ],
+     "how": "pages named by another document's citation",
+     "locators": [],
+     "cols_pages": [
+      34
+     ],
+     "cols_sha256": "3962801dde168fda9f4ee239245d9746b12e2d60bf358b25186ae4a57aa5b837"
+    }
+   ]
   }
  }
 }

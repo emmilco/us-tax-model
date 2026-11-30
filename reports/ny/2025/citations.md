@@ -11,16 +11,16 @@ pages, a quote found in the document, or one printed line number of a form docum
 of the form's text beside three consecutive words of the label. The segments that do not are listed
 under "Locators to rewrite"; they fail the check only with `--strict`.
 
-- anchors: 422
-- quotes: 434
+- anchors: 428
+- quotes: 440
 - quotes ruled: 1
-- segments checked: 425
+- segments checked: 431
 - findings without a ruling: 0
 - rulings no anchor uses: 0
 
-- computed lines: 374
-- computed-line segments: 377
+- computed lines: 376
+- computed-line segments: 379
 - computed-line segments with a quote and no page: 177
-- computed-line segments with pages: 200
+- computed-line segments with pages: 202
 - quotes without a page found: 177
 - locators to rewrite: 0

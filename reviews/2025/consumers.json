@@ -151,12 +151,6 @@
    "source_phrase": "This treatment applies for all years until the earlier of ... 2. The year the child would have reached age 18 (p501 p. 18, Kidnapped child)",
    "reason": "Age at the end of 2025 identifies whether the child reached 18 in or before 2025; the gate refuses through age 18, the safe side of the page's unclear treatment of that year."
   },
-  "consumer:dependent.absence_no_return@i1040gi:p14": {
-   "verdict": "same",
-   "question_phrase": "did you count as time lived with you an absence by you or the person from which it was not reasonable to assume the absent person would return to the home, or during which you did not continue to keep up the home?",
-   "source_phrase": "Temporary absences by you or the other person for special circumstances, such as school, vacation, business, medical care, military service, or detention in a juvenile facility, count as time lived with you (i1040gi p. 14, Exception to time lived with you)",
-   "reason": "The question picks out the absences that are not temporary under p501 p. 9's head-of-household conditions, which the line also cites; Test 2 on p. 14 counts only temporary absences."
-  },
   "consumer:f1040.status@i1040gi:p13": {
    "verdict": "same",
    "question_phrase": "Form 1040, Filing Status checkboxes",
@@ -4124,6 +4118,24 @@
    "question_phrase": "Is this return for a tax year other than January 1 through December 31, 2025 (a fiscal year)?",
    "source_phrase": "If you were adversely affected by a qualified 2021 or later disaster, use Form 8915-F to report",
    "reason": "The input is read on scope.other_income only as one Yes among the refusal's screening questions; the page is cited for disaster distributions, another item, and states no rule about what the question means."
+  },
+  "consumer:sc.at_risk_prior@i1040sc:p5": {
+   "verdict": "same",
+   "question_phrase": "Was Form 6198 (at-risk limits) filed for this business on any of your earlier returns, or was a loss from it held back on one because amounts were not at risk?",
+   "source_phrase": "Line 1, \"Enter gross receipts from your trade or business\"",
+   "reason": "The answer is read on this line only as a refusal gate: a Yes refuses the line before its expression is read, and a No leaves the line as the cited page states it. The page states no rule that the question's meaning could differ from."
+  },
+  "consumer:sc.at_risk_prior@i1040sc:p6": {
+   "verdict": "same",
+   "question_phrase": "Was Form 6198 (at-risk limits) filed for this business on any of your earlier returns, or was a loss from it held back on one because amounts were not at risk?",
+   "source_phrase": "Name, image, likeness (NIL) income, \"However, report royalties and other NIL income that is not self-employment income on Schedule E instead\"",
+   "reason": "The answer is read on this line only as a refusal gate: a Yes refuses the line before its expression is read, and a No leaves the line as the cited page states it. The page states no rule that the question's meaning could differ from."
+  },
+  "consumer:sc.at_risk_prior@i1040sc:p9": {
+   "verdict": "same",
+   "question_phrase": "Was Form 6198 (at-risk limits) filed for this business on any of your earlier returns, or was a loss from it held back on one because amounts were not at risk?",
+   "source_phrase": "Line 23, \"If you collected this tax from the buyer, you must also include the amount collected in gross receipts or sales on line 1\"",
+   "reason": "The answer is read on this line only as a refusal gate: a Yes refuses the line before its expression is read, and a No leaves the line as the cited page states it. The page states no rule that the question's meaning could differ from."
   }
  },
  "baseline": {

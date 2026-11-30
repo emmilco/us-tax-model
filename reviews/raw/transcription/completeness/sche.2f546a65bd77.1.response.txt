@@ -1,0 +1,27 @@
+```yaml
+claims:
+  - item: "sche.rents"
+    sentences:
+      - quote: "Generally, rental real estate activity is reported on Schedule E even if it is also a trade or business activity; however, if you provided significant services to the renter, such as maid service, report the rental activity on Schedule C, not on Schedule E."
+        page: "i1040se p. 5"
+      - quote: "Significant services do not include the furnishing of heat and light, cleaning of public areas, trash collection, or similar services."
+        page: "i1040se p. 5"
+      - quote: "Do not use Schedule E to report income and expenses from the rental of personal property, such as equipment or vehicles."
+        page: "i1040se p. 5"
+      - quote: "Instead, use Schedule C if you are in the business of renting personal property."
+        page: "i1040se p. 5"
+      - quote: "If you were a real estate dealer, include only the rent received from real estate (including personal property leased with this real"
+        page: "i1040se p. 5"
+    why_uncovered: "No encoded question asks whether the filer provided significant services such as maid service, whether a rental is of personal property only, or whether the filer is a real estate dealer, and no refusal routes these cases to Schedule C. The sche.qbi_business question asks about trade-or-business status for the QBI deduction. It does not ask about significant services, and the instructions say a trade-or-business rental generally stays on Schedule E. The EIC Worksheet 1 refusal for personal-property rentals applies only when the filer claims the EIC, so filers who don't claim it are not covered."
+    effect: "amount"
+  - item: "sche.rental_count"
+    sentences:
+      - quote: "You must divide all items of income, gain, loss, deduction, and credit attributable to the rental real estate business between you and your spouse in accordance with your respective interests in the venture."
+        page: "i1040se p. 2"
+      - quote: "Although you and your spouse will not each file your own Schedule E as part of the QJV, each of you must report your interest as separate properties on line 1 of Schedule E."
+        page: "i1040se p. 2"
+      - quote: "Only businesses that are owned and operated by spouses as co-owners (and not in the name of a state law entity) qualify for the election."
+        page: "i1040se p. 2"
+    why_uncovered: "Nothing in the encoding asks about a qualified joint venture election, checks the QJV box, or splits a jointly owned property into one property per spouse. That split changes the property count and how properties are listed and totaled across Schedules E. The combined totals stay the same on a joint return."
+    effect: "presentation"
+```

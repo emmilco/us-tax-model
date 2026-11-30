@@ -1,0 +1,20 @@
+```yaml
+verdict: "WIDE"
+findings:
+  - kind: "WIDE"
+    situation: "A couple married in 2025 who file married filing separately, with one spouse alone on a Marketplace plan before the marriage and no policy shared with the other spouse's tax family, must answer YES, yet Part V is not open to them."
+    irs_text: "i8962 p. 13, Table 4, Q3: \"Are you filing a joint return with your spouse for 2025? ... No. You are not eligible to elect the alternative calculation. Do not complete Part V.\""
+    why: "The question asks only about the marriage date and pre-marriage coverage, not about a joint return. This filer is refused even though the year-of-marriage calculation cannot apply and lines 24 and 25 follow the ordinary rules (line 24 is zero for married filing separately without line A, and line 25 is the line 11(f) or lines 12–23(f) total)."
+  - kind: "WIDE"
+    situation: "A couple married in 2025 with Marketplace coverage before the first full month of marriage but no APTC paid for anyone in the tax family must answer YES, although Part V is unavailable to them."
+    irs_text: "i8962 p. 13, Table 4, Q5: \"Was APTC paid for anyone in your tax family during 2025? ... No. You are not eligible to elect the alternative calculation. Do not complete Part V.\"; i8962 p. 12: \"If you got married during 2025 and APTC was paid for an individual in your tax family, you may want to use the alternative calculation\""
+    why: "The question does not ask about APTC. A couple whose only option is the general calculation is refused for a Part V reason that cannot apply to them."
+  - kind: "WIDE"
+    situation: "A filer whose only pre-marriage Marketplace coverage was a catastrophic plan or a stand-alone dental plan must answer YES, although that is not a qualified health plan for Table 4."
+    irs_text: "i8962 p. 5: \"Catastrophic health plans and stand-alone dental plans purchased through the Marketplace ... are not qualified health plans for purposes of the PTC\"; Table 4 Q4: \"Was anyone in your tax family enrolled in a qualified health plan before your first full month of marriage?\""
+    why: "\"A Marketplace plan\" is broader than \"qualified health plan\", so the question catches coverage that does not meet Table 4."
+  - kind: "UNCLEAR"
+    situation: "A couple married July 15 whose Marketplace coverage began only in July could read 'before your first full month of marriage' as 'before the marriage' and answer NO, although July is before the first full month (August)."
+    irs_text: "i8962 p. 13, Table 4, Q4: \"(For example, if you got married on July 15, your first full month of marriage was August.)\""
+    why: "The question gives no example or definition of 'first full month'. A filer could reasonably leave out coverage in the month of the wedding itself, which Table 4 counts."
+```

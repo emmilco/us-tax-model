@@ -1,0 +1,8 @@
+```yaml
+verdict: "COVERS"
+findings:
+  - kind: "WIDE"
+    situation: "A person born after 1952 who never inherited a retirement account is asked whether they inherited one, though nothing in Part IX gives them a minimum required distribution for 2025."
+    irs_text: "i5329 p. 9, \"Generally, you must start receiving distributions from your IRA by April 1 of the year following the year in which you reach age 73.\""
+    why: "Before age 73, only a beneficiary has a required distribution (\"Following the death of the Roth IRA owner, required distribution rules apply to the beneficiary\"), so the question is extra for most people under 73. This lean toward yes is acceptable."
+```

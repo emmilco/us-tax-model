@@ -1,0 +1,12 @@
+```yaml
+verdict: "NARROW"
+findings:
+  - kind: "NARROW"
+    situation: "A child born in January 2025 is lawfully placed with the filer for legal adoption in August 2025 and lives with the filer from then through December, so the filer answers yes to 'born or died in 2025' and the placement question is never asked."
+    irs_text: "p501 p. 13: 'This child is considered to have lived with you for more than half of 2025 if your main home was this child's main home for more than half the time since this child was adopted or placed with you in 2025.' Compare p501 p. 13: 'A child who was born or died during the year is treated as having lived with you more than half the year if your home was the child's home more than half the time the child was alive during the year.'"
+    why: "The adoption/placement rule has no exception for children born in 2025. Here it gives residency: the child lived with the filer for all of the time since placement. The birth rule fails: 5 of about 12 months alive. Because the gate forces 'placed' to false whenever the child was born in 2025, it drops the placement rule exactly where it is the only route to meeting residency."
+  - kind: "NARROW"
+    situation: "A foster child is placed with the filer in October 2025 and dies in November 2025, so the filer answers yes to 'born or died' and the placement question is not asked."
+    irs_text: "i1040gi p. 15: 'the person was an eligible foster child placed with you during 2025, the person is considered to have lived with you for more than half of 2025 if your main home was this person's main home for more than half the time since the person was adopted or placed with you in 2025.'"
+    why: "The person lived with the filer for all of the time since placement, which meets the placement rule. They did not live with the filer for more than half the time they were alive in 2025, which fails the death rule. The IRS text does not make the two rules mutually exclusive, so a gate that treats them as exclusive silently loses the placement rule."
+```

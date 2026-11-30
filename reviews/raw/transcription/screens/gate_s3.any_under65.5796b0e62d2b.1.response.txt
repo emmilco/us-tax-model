@@ -1,0 +1,12 @@
+```yaml
+verdict: "NARROW"
+findings:
+  - kind: "NARROW"
+    situation: "A taxpayer born in 1960 who died in 2025 before the day before their 65th birthday is under 65 for the credit, but the birth-date count does not include them, so the disability question is never asked for them (for example, when the surviving spouse is 65 or older)."
+    irs_text: "i1040sr p. 1, Age 65: \"If you are preparing a return for someone who died in 2025, consider the taxpayer to be age 65 at the end of 2025 if they were age 65 or older on the day before their death... if the taxpayer died on February 12, 2025, the taxpayer isn't considered age 65 at the time of death or at the end of 2025.\""
+    why: "The gate counts only people born after January 1, 1961. A decedent born between January 2, 1960 and January 1, 1961 who died before turning 65 is under 65 under the IRS rule, so the gate is false and any disability qualification for that person is dropped."
+  - kind: "WIDE"
+    situation: "On a joint return where one spouse is under 65 and the other is 65 or older and retired on disability, the filer could answer yes for the older spouse even though the disability route applies only to someone under 65."
+    irs_text: "i1040sr p. 1, Qualified Individual: \"You were under age 65 (discussed later) at the end of 2025 and all three of the following statements are true. a. You retired on permanent and total disability.\""
+    why: "The gated question asks about \"you (or, on a joint return, your spouse)\" without the qualifier \"if under age 65\" that the helper wording has, so a yes can come from a spouse to whom the disability test does not apply."
+```

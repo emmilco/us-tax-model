@@ -1,0 +1,6 @@
+verdict: "COVERS"
+findings:
+  - kind: "WIDE"
+    situation: "The computed condition is true for a dependent claimed under a multiple support agreement or under the divorced-or-separated-parents rule, so the absence question is asked about a person Test 2 already excludes."
+    irs_text: "i1040gi p. 14, Test 2: \"But don't include: a. Your child whom you claim as your dependent because of the rule for Children of divorced or separated parents ... c. Any person you claimed as a dependent under a multiple support agreement.\""
+    why: "For such a person the absence answer cannot make them a Test 2 person, so the question is unneeded. This only adds a question and never drops an amount."

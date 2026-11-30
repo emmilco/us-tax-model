@@ -1,0 +1,20 @@
+```yaml
+verdict: "NARROW"
+findings:
+  - kind: "NARROW"
+    situation: "In 2025 the filer paid college tuition for a student who is not the filer, the spouse or a claimed dependent, such as an adult child no one claims."
+    irs_text: "ny_it201i p. 19, Line 68: \"Did you or your spouse or any dependents pay college tuition expenses during 2025?\""
+    why: "The NY question asks who paid, not who the student was. The gate asks only whether tuition was paid for the filer, the spouse or a claimed dependent, so this filer can truthfully answer no and the line becomes false."
+  - kind: "NARROW"
+    situation: "Tuition paid during 2025 is for an academic period that does not begin in 2025 or the first 3 months of 2026, such as a fall 2026 term or a past term, so it is not a federal qualified education expense for 2025."
+    irs_text: "i8863 p. 2: \"adjusted qualified education expenses paid for the student in 2025 for academic periods beginning in 2025 or beginning in the first 3 months of 2026\"; ny_it201i p. 19, Line 68: \"pay college tuition expenses during 2025?\""
+    why: "The line is set from the f8863 helper 'Qualified education expenses paid in 2025', which can be false here. That forces 'No', even though under NY's wording college tuition was paid during 2025."
+  - kind: "NARROW"
+    situation: "A claimed dependent paid some college tuition and neither the filer nor the spouse paid any."
+    irs_text: "ny_it201i p. 19, Line 68: \"Did you or your spouse or any dependents pay college tuition expenses during 2025?\""
+    why: "The gated question asks only whether the filer or spouse paid 'any of it yourselves'. A truthful no drops a case the NY question answers yes for."
+  - kind: "WIDE"
+    situation: "Only books, supplies or equipment were bought, or the education was at a trade school, or tuition was paid entirely by a third party or with a scholarship."
+    irs_text: "ny_it201i p. 19, Line 68: \"pay college tuition expenses\""
+    why: "The gate's help counts non-tuition costs, trade schools and payments by anyone, which goes beyond the NY question's college tuition the household paid."
+```

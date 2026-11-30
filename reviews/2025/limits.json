@@ -508,6 +508,9 @@
     "person.ira_excess_gate"
    ],
    "reason": "The cap on contributions toward an annuity or endowment contract under an individual retirement annuity is the same $7,000 ($8,000 at 50 or older) per-year limit; person.ira_over_limit refuses a person's traditional and Roth contributions above it and person.ira_excess_gate refuses an unwithdrawn excess, so the disqualifying contribution the sentence describes is never computed."
+  },
+  "limit:i8939:p2:5eb9cd49": {
+   "not_applicable": "A rule for the executor filing an amended Form 8939 to allocate the Spousal Property Basis Increase, another form's rule; the sales basis line cites i8939 p. 2 only for the basis the recipient takes from the executor's statement, and states no limit on the amount the filer enters."
   }
  },
  "baseline": {

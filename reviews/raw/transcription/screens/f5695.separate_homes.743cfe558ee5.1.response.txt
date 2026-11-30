@@ -1,0 +1,12 @@
+```yaml
+verdict: "WIDE"
+findings:
+  - kind: "WIDE"
+    situation: "A married couple filing jointly own and live in separate main homes, but only one spouse's home had qualifying 2025 Part II expenditures, so a single Form 5695 gives the correct credit, yet the wording makes them answer YES and the tool refuses."
+    irs_text: "i5695 (2025) p. 3: \"If both you and your spouse owned and lived apart in separate main homes, the limit on the amount of the credit applies to each of you separately... 1. Complete lines 17a through 30 of a separate Form 5695 for each main home.\""
+    why: "The separate-form and separate-limit computation only changes line 30 when both main homes have qualifying costs. The question asks only about the living arrangement, not whether improvements were made at both homes."
+  - kind: "UNCLEAR"
+    situation: "Spouses who had separate main homes for only part of 2025, for example after moving apart mid-year, cannot tell whether 'live apart in separate main homes in 2025' means all of the year or any part of it."
+    irs_text: "i5695 (2025) p. 1: \"Main home. Your main home is generally the home where you live most of the time... You may only have one main home at a time.\""
+    why: "The IRS rule looks at each spouse's main home when the expenditures were made. 'In 2025' can be read as the whole year or as at any time, so a filer in a part-year situation could reasonably answer either way."
+```

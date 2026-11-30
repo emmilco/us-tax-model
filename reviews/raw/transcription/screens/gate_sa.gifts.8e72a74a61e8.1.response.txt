@@ -1,0 +1,12 @@
+```yaml
+verdict: "COVERS"
+findings:
+  - kind: "WIDE"
+    situation: "A filer whose only 2025 payment to a charity was fully offset by what they got back, such as paying no more than fair rental value for an auction beach-house week, answers yes, yet line 11 gets nothing and no limit applies."
+    irs_text: "p526 (2025) p. 5, Example 2: \"The amount you pay is no more than the fair rental value. You haven't made a deductible charitable contribution.\""
+    why: "The help text tells filers to count payments that got something back, so the gate opens even when the deductible part is zero. This is acceptable because gates are meant to lean toward yes."
+  - kind: "WIDE"
+    situation: "A filer who gave only to non-qualifying recipients or for non-deductible items, such as a foreign organization, a government-program student host, or tuition-substitute payments, may answer yes, yet both gated lines are zero."
+    irs_text: "i1040sca (2025) p. 10, Amounts You Can't Deduct: \"Gifts to foreign organizations\" ... \"Cost of tuition\"; p526 (2025) p. 6: \"if you are providing a home for a student as part of a state or local government program, you can't deduct your expenses as charitable contributions\""
+    why: "The broad wording 'a charity' and 'hosting a student' opens the gate in some cases where nothing reaches line 11 or the limit question. This only costs extra questions; it does not drop any amount."
+```

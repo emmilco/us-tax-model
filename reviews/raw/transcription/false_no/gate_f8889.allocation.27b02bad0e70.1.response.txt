@@ -1,0 +1,20 @@
+```yaml
+verdict: "UNCLEAR"
+findings:
+  - kind: "UNCLEAR"
+    pattern: "8"
+    who: "Married spouses with separate HSAs and family HDHP coverage who never discussed the limit. One spouse put the whole $8,550 into their own HSA, by payroll or by their employer's contributions, and the other put in nothing."
+    why_no: "They never 'agreed' on anything, so they pick the equal split. They do not see their unequal contributions as an allocation they both agreed on. The tool then splits the limit equally, and the contributing spouse appears to have an excess contribution."
+    line: "f8889.allocated_if_agreed"
+    irs_text: "i8889 (2025) p. 7, Line 6, Step 2: \"Divide the refigured contribution limit from Step 1 equally between you and your spouse, unless you both agree on a different allocation (such as allocating nothing to one spouse)\""
+    severity: "medium"
+    fix: "Ask about the fact before the label: 'Did you and your spouse contribute unequal amounts (including employer contributions) to your HSAs for the months you shared family coverage? If so, you may allocate the family limit to match, for example all of it to one spouse.' Default to 'agreed' when the contributions differ, and show the equal split as the alternative."
+  - kind: "UNCLEAR"
+    pattern: "6"
+    who: "A couple with family HDHP coverage and separate HSAs for all twelve months of 2025 who want an unequal split."
+    why_no: "The help ties the shared limit to 'Step 1 of the Form 8889 line 6 instructions'. Step 1 applies only when a filer is 'not treated as having family coverage for each month'. A full-year couple may conclude the agreed-allocation choice is not for them and answer 'equal'."
+    line: "f8889.allocated_if_agreed"
+    irs_text: "i8889 (2025) p. 7, Line 6: \"If you are treated as having family coverage for each month, divide the amount on line 5 equally between you and your spouse, unless you both agree on a different allocation (such as allocating nothing to one spouse).\""
+    severity: "medium"
+    fix: "Reword the help: 'The shared limit is the family amount for the months both of you are treated as having family coverage, for the full year or only some months. In either case you may split it equally or by any allocation you both agree on.'"
+```

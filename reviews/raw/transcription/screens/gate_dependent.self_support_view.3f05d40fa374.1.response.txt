@@ -1,0 +1,20 @@
+```yaml
+verdict: "NARROW"
+findings:
+  - kind: "NARROW"
+    situation: "The person lives in a home they own outright, so they pay little or no cash for housing, yet the home's fair rental value makes their own contribution more than half of total support."
+    irs_text: "p501 p. 21: \"The total fair rental value of a person's home that the person owns is considered support contributed by that person.\""
+    why: "The gate asks whether the person 'paid' for living costs 'out of their own money'. A filer can truthfully answer no because no housing payment was made, even though the IRS credits the home's imputed rental value to the person, so the over-half case is never asked."
+  - kind: "NARROW"
+    situation: "The person's education is funded mainly by GI Bill tuition payments and allowances, and the filer pays the rest."
+    irs_text: "p501 p. 21: \"Amounts veterans receive under the GI Bill for tuition payments and allowances while they attend school are included in total support... You haven't provided more than half of your child's support.\""
+    why: "The help text tells the filer that a scholarship is not the person's own money. GI Bill education benefits look like a scholarship, so a filer following the help would answer no, but the IRS counts them toward the person's own support."
+  - kind: "UNCLEAR"
+    situation: "The person pays for college with a student loan for which they are personally responsible."
+    irs_text: "p501 p. 20: \"include tax-exempt income, savings, and borrowed amounts used to support that person... Your sibling takes out a student loan of $2,500... You can't claim them as a dependent\""
+    why: "Many filers would not consider borrowed money the person's 'own money', so they could answer no even though the IRS treats the borrowed amounts as support the person provided."
+  - kind: "UNCLEAR"
+    situation: "The person's own contribution is close to half of their total support."
+    irs_text: "p501 p. 15: \"If you aren't sure whether a child provided more than half of their own support, you may find Worksheet 2 helpful.\""
+    why: "The help says 'If it is close, choose the last answer', but the gate is presented as a yes/no question. If 'no' is the last answer, close cases are routed to no and the detailed support question is never reached."
+```

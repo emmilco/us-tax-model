@@ -253,58 +253,68 @@
    ]
   },
   "gate:household.marriage_possible": {
-   "subject_sha": "969ff5ce3d5d743a0725bb149ae3185e5fe604bbda6e431b6d6ddaf022d2c051",
+   "subject_sha": "3a772ff86c0f5358d260cc74b43f636f02de020d25835a1e7f192952592ed313",
    "samples": [
     {
-     "verdict": "UNCLEAR",
+     "verdict": "FALSE_NO",
      "findings": [
       {
-       "kind": "UNCLEAR",
-       "pattern": "8",
-       "who": "A Texas resident who has lived for years with a partner, held themselves out as married and never had a ceremony or licence, so Texas recognizes a common-law marriage. They file as single or head of household.",
-       "why_no": "\"Have you ever been married?\" has no help text. People in informal marriages usually think of \"married\" as a licence and a ceremony, so they answer No. The help explaining that a common-law marriage counts appears only with the gated question, which they never see.",
-       "line": "household.married (married at the end of 2025), and also household.cp_married_if_ever_married. The filer is in a community property state, so the CP Yes that ends the interview is also missed.",
-       "irs_text": "p501 p. 6, Considered married: \"You are living together in a common law marriage recognized in the state where you now live or in the state where the common law marriage began.\" i1040gi p. 23: \"If you and your spouse lived in a community property state, you must usually follow state law...\"",
-       "severity": "medium",
-       "fix": "Add help to the gate question: \"Count any marriage, including a common-law marriage a state recognizes, a marriage entered into abroad or under tribal law, and a marriage that ended in divorce or your spouse's death. A registered domestic partnership or civil union does not count.\" Or ask the gate as \"Have you ever been married, including by common-law marriage?\""
+       "kind": "FALSE_NO",
+       "pattern": "6",
+       "who": "A registered domestic partner in California, Nevada or Washington who has never married and files as single or head of household. The partner had wages in 2025.",
+       "why_no": "The gate asks whether the filer was ever married. A registered domestic partnership is not a marriage, so 'never married' is the truthful answer. The gate is then false, and the community-property question and its refusal are never reached.",
+       "line": "household.cp_married_if_ever_married",
+       "irs_text": "i1040gi p. 23, Nevada, Washington, and California domestic partners: \"A registered domestic partner in Nevada, Washington, or California must generally report half the combined community income of the individual and their domestic partner. See Form 8958 and Pub. 555.\"",
+       "severity": "high",
+       "fix": "Ask every filer, outside this gate, whether they were a registered domestic partner in Nevada, Washington or California at any time in 2025. A yes should end the interview just as the community-property yes does, because Form 8958 is not supported. Alternatively, open the gate on 'married or in a registered domestic partnership at any time'."
       },
       {
        "kind": "UNCLEAR",
        "pattern": "8",
-       "who": "A filer whose marriage was entered under a foreign country's or tribe's law, possibly religious-only. A state would recognize it, but the filer doubts it counts in the U.S. and files as single or head of household.",
-       "why_no": "They read \"married\" as a U.S. state marriage and answer No to \"Have you ever been married?\"",
-       "line": "household.married (and household.cp_married_if_ever_married if the filer lived in a community property state)",
-       "irs_text": "p501 p. 6, Definition of marriage: \"Two individuals who enter into a relationship that is denominated as marriage under the laws of a foreign jurisdiction or an American Indian tribe are recognized as married for federal tax purposes if the relationship would be recognized as marriage under the laws of at least one state...\"",
+       "who": "A couple living together in a common-law marriage recognized by their state, for example Texas, with no ceremony or license. One of them files as single.",
+       "why_no": "The question 'Married at some time' has no help text. A common-law spouse who never had a wedding or license reads it as asking about a formal marriage and answers no. The help that says a common-law marriage counts appears only on the gated Dec 31 question, which is never shown.",
+       "line": "household.married",
+       "irs_text": "p501 p. 6, Considered married: \"You are living together in a common law marriage recognized in the state where you now live or in the state where the common law marriage began.\"",
+       "severity": "medium",
+       "fix": "Add help to the gate question: 'Count a common-law marriage your state recognizes, a marriage entered abroad or under tribal law, and a marriage now ended by death, divorce or separation. Do not count an annulled marriage.'"
+      },
+      {
+       "kind": "UNCLEAR",
+       "pattern": "8",
+       "who": "The same common-law couple living in Texas, a community property state, with the filer filing as single or head of household.",
+       "why_no": "The filer does not consider themselves ever married, so the community-property question is skipped. Their income may still be half community income under state law.",
+       "line": "household.cp_married_if_ever_married",
+       "irs_text": "i1040gi p. 23, Community Property States: \"If you and your spouse lived in a community property state, you must usually follow state law to determine what is community income and what is separate income. For details, see Form 8958 and Pub. 555.\"",
+       "severity": "medium",
+       "fix": "Use the same gate help as above, stating that a common-law marriage counts, so the community-property question and its refusal are reached."
+      },
+      {
+       "kind": "UNCLEAR",
+       "pattern": "8",
+       "who": "A filer married in a foreign country, or under the law of an American Indian tribe, to a spouse living elsewhere. The filer believes the marriage does not count in the United States and files as single.",
+       "why_no": "The filer reads 'married' as a marriage they registered in the United States and answers no. Such a marriage is recognized for federal tax purposes if at least one state or territory would recognize it.",
+       "line": "household.married",
+       "irs_text": "p501 p. 6, Definition of marriage: \"...are recognized as married for federal tax purposes if the relationship would be recognized as marriage under the laws of at least one state or territory of the United States, regardless of legal residence.\"",
        "severity": "low",
-       "fix": "Use the same gate help text as above, naming foreign and tribal marriages explicitly."
+       "fix": "In the gate help, state that marriages entered abroad or under tribal law count if a U.S. state would recognize them."
       },
       {
        "kind": "UNCLEAR",
        "pattern": "other",
-       "who": "A Californian whose 2025 marriage was annulled during 2025 and who files as single. Under state putative-spouse rules, income earned during the void marriage may still be treated as quasi-community property.",
-       "why_no": "The annulment decree holds that no valid marriage ever existed, and p501 calls such a filer \"considered unmarried\". They truthfully read \"Have you ever been married?\" as No.",
-       "line": "household.cp_married_if_ever_married (state-law division of income for the months together; the refusal is missed)",
-       "irs_text": "p501 p. 6, Annulled marriages: \"you are considered unmarried even if you filed joint returns for earlier years.\" i1040gi p. 23: \"you must usually follow state law to determine what is community income and what is separate income.\"",
+       "who": "A filer whose spouse died in 2025, who does not remarry and files as single, for example because they consider themselves 'not married any more'.",
+       "why_no": "The filer will most likely answer yes, since they were married at some time. A filer who reads the question as 'are you married' in the present tense may answer no. The spouse-death question is then skipped, along with its refusal of the single filing status.",
+       "line": "household.spouse_died_this_year_if_ever_married",
+       "irs_text": "p501 p. 6, Spouse died during the year: \"If your spouse died during the year, you are considered married for the whole year for filing status purposes.\"",
        "severity": "low",
-       "fix": "Have the gate help say \"Answer Yes if a marriage was annulled\", or ask separately about an annulment in 2025 while living in a community property state and refuse on Yes."
-      },
-      {
-       "kind": "UNCLEAR",
-       "pattern": "6",
-       "who": "A registered domestic partner in California, Nevada or Washington who files as single. They must report half of the partners' combined community income.",
-       "why_no": "They have never been married, so they answer No to the gate truthfully. The CP question would not catch them either, because it lists only marriage.",
-       "line": "household.cp_married_if_ever_married (the Form 8958 split, and the refusal its Yes produces, are not reached)",
-       "irs_text": "i1040gi p. 23: \"A registered domestic partner in Nevada, Washington, or California must generally report half the combined community income of the individual and their domestic partner. See Form 8958 and Pub. 555.\"",
-       "severity": "low",
-       "fix": "Outside this gate, add a question asked of everyone: \"Were you a registered domestic partner in California, Nevada or Washington at any time in 2025?\" Refuse on Yes, as the CP question does."
+       "fix": "Word the gate as 'Have you ever been married, including a marriage that ended by death, divorce or legal separation?'"
       }
      ],
-     "prompt_sha": "4494d83a9f3be58f8ae2a406ae813711ac38e42d78df98fd428d092885e91893",
+     "prompt_sha": "55b00dc01ef4848be25d3629b7fbd0c5f2c016dfda53bf14070bff959d53cb59",
      "system_sha": "b4c469b3fc4a3db583b7958f8460c453eb4e63fa5f23e2ab5eedc930fe1423ad",
      "model": "claude-opus-5-5",
-     "cost": 0.12664799999999998,
-     "date": "2026-11-25",
-     "response": "reviews/raw/transcription/false_no/gate_household.marriage_possible.969ff5ce3d5d.1.response.txt"
+     "cost": 0.1183,
+     "date": "2026-11-30",
+     "response": "reviews/raw/transcription/false_no/gate_household.marriage_possible.3a772ff86c0f.1.response.txt"
     }
    ],
    "condition": "household.marriage_possible",
@@ -514,7 +524,7 @@
    ]
   },
   "gate:household.mfs": {
-   "subject_sha": "5a4104ae82c48a091fd909303adf47f241e2e6749baf80d7c1235e8b23533fdb",
+   "subject_sha": "078394c9eda47ca4afdedb57ff964ea1236c9af8c63475f169fdb0ed49aaa759",
    "samples": [
     {
      "verdict": "FALSE_NO",
@@ -522,40 +532,74 @@
       {
        "kind": "FALSE_NO",
        "pattern": "other",
-       "who": "A married filer who lived apart from their spouse for the last six months of 2025 and therefore files as head of household (considered unmarried) rather than married filing separately.",
-       "why_no": "The gate is only Filing status married filing separately. Their filing status is HOH, so the computed gate is false and the living-with-spouse question is never shown.",
-       "line": "household.mfs_living_if_mfs",
-       "irs_text": "i1040gi p. 15, Married persons who live apart: \"You lived apart from your spouse for the last 6 months of 2025.\"",
+       "who": "A married filer on a married filing separately return claims the EIC with a qualifying child. The spouse lived in the same home with them from July through December 2025, and they are not legally separated under a written agreement or decree.",
+       "why_no": "The EIC question 'Did you and your spouse have the same principal residence for the last 6 months of 2025?' is asked only when the status is not MFS. On an MFS return the tool never asks it and sets the line to false, which records that they did not share a home. The branch is backwards: the IRS question applies exactly to MFS and married HOH filers, and does not apply to joint filers.",
+       "line": "eic.same_home_if_not_mfs",
+       "irs_text": "i1040gi p. 41, Step 3: '3. Are you a married taxpayer whose filing status is married filing separately or head of household? Yes. Continue ... 4. Did you and your spouse have the same principal residence for the last 6 months of 2025? Yes. Continue ... 5. Are you legally separated ... No. STOP You can't take the credit.'",
        "severity": "high",
-       "fix": "Ask the living-with-spouse question whenever a married filer is not filing jointly and a lived-apart test can matter (HOH/considered unmarried, EIC, line 6d), not only when the status is MFS."
+       "fix": "Ask eic.same_home when the filer is married and the status is MFS or HOH. On MFS, derive it from household.mfs_living: together_late means yes. Use the default only on joint, single and QSS returns."
       },
       {
-       "kind": "FALSE_NO",
-       "pattern": "other",
-       "who": "A married filer on a separate return who files HOH rather than MFS (for example, considered unmarried because of a nonresident-alien spouse or because they lived apart) and claims a child who could also be the spouse's qualifying child; the spouse is the only other person who could claim the child.",
-       "why_no": "The gate is only MFS, so a HOH separate return never reaches the question; the tool forces the line false even though the filer is married and not filing jointly.",
+       "kind": "UNCLEAR",
+       "pattern": "5",
+       "who": "A married filer files as head of household because the spouse moved out in March 2025. A child lived with the filer, and the spouse is the child's only other parent and could also claim the child.",
+       "why_no": "The question about when the spouse lived with the filer is asked only on an MFS return. Every other status gets together_late, 'so that neither lived-apart test is met.' A married HOH filer is never asked, yet considered-unmarried status and the separated-spouse EIC route both depend on the same lived-apart fact. If any later check reads this line, the filer fails it.",
+       "line": "household.mfs_living_if_mfs",
+       "irs_text": "i1040gi p. 15, Married persons who live apart: 'You lived apart from your spouse for the last 6 months of 2025 ... You file a separate return from your spouse'; p501 p. 8, Considered Unmarried test 3: 'Your spouse didn't live in your home during the last 6 months of the tax year.' A separate return includes HOH (p501 p. 8).",
+       "severity": "medium",
+       "fix": "Gate the question on 'married at the end of 2025 and not filing jointly' (MFS or HOH), not on MFS alone. Alternatively, confirm that no HOH or EIC test reads this line, and use a separate question for those tests."
+      },
+      {
+       "kind": "UNCLEAR",
+       "pattern": "5",
+       "who": "A married filer files as head of household while living apart from the spouse. The spouse, as the child's other parent, is the only other person who could claim the child as a qualifying child.",
+       "why_no": "The question 'Is your husband or wife the only relative ... who could claim them?' is asked only on MFS and is false on every other status. The IRS carve-out excludes the spouse only 'if filing jointly.' So on HOH, as on MFS, the spouse is another person who could claim the child, and the tie-breaker applies. Forcing false on HOH records that someone other than the spouse could claim the child, which may send the filer down the wrong tie-breaker path.",
        "line": "dependent.other_only_spouse_if_mfs",
-       "irs_text": "i1040gi p. 17, Step 1: \"If the child meets the conditions to be a qualifying child of any other person (other than your spouse if filing jointly) for 2025...\"",
-       "severity": "high",
-       "fix": "Gate on any married filer who is not filing jointly (MFS, HOH, or other separate-return status), because the spouse is excluded only on a joint return."
+       "irs_text": "i1040gi p. 17, Step 1: 'If the child meets the conditions to be a qualifying child of any other person (other than your spouse if filing jointly) for 2025, see Qualifying child of more than one person, later.'",
+       "severity": "medium",
+       "fix": "Ask the question on every return where the filer is married and not filing jointly (MFS and married HOH). On a joint return, ask instead whether anyone other than the two spouses could claim the child."
+      },
+      {
+       "kind": "UNCLEAR",
+       "pattern": "8",
+       "who": "A parent files MFS, and the child lived over half of 2025 with the parent, the spouse, and the parent's mother.",
+       "why_no": "The help says 'Answer No if a grandparent ... also lived with the child over half of 2025. A No may end the interview here.' That reads as if any other qualifying claimant disqualifies the filer. Under the tie-breaker rules, a parent wins over a grandparent, so this truthful No may wrongly stop the dependent claim.",
+       "line": "dependent.other_only_spouse_if_mfs",
+       "irs_text": "i1040gi p. 17, Step 1: 'If the child meets the conditions to be a qualifying child of any other person ... see Qualifying child of more than one person, later.'",
+       "severity": "medium",
+       "fix": "On a No, send the filer to the tie-breaker questions (parent versus non-parent, AGI, time lived with the child) instead of ending the interview. Remove 'A No may end the interview here,' or explain that a parent usually wins the tie-breaker."
+      },
+      {
+       "kind": "UNCLEAR",
+       "pattern": "8",
+       "who": "A single filer repaying a student loan believes the payments went only to principal, but part of each payment went to capitalized interest or loan origination fees.",
+       "why_no": "'Did you ... pay interest on a student loan in 2025?' The filer thinks of the payments as principal or as 'just my loan payment,' and does not recognize the capitalized interest inside them.",
+       "line": "sli.any_if_not_mfs",
+       "irs_text": "i1040gi p. 98, Schedule 1, line 21: 'You paid interest in 2025 on a qualified student loan'",
+       "severity": "low",
+       "fix": "Ask 'Did you (or your spouse) make any payment on a loan used for college costs in 2025?' and let the follow-up questions, using Form 1098-E or lender statements, find the interest."
       }
      ],
-     "prompt_sha": "15d13e2a068b30bacd1a964bb79bb87dd8252b329fd4b302bba5a3f294635f51",
+     "prompt_sha": "6f31b3aa3318983159b17546d2868579ce9e967a5deef2d9b0b683425f90b450",
      "system_sha": "b4c469b3fc4a3db583b7958f8460c453eb4e63fa5f23e2ab5eedc930fe1423ad",
-     "model": "deepseek-flash",
-     "cost": 0,
-     "date": "2026-11-18",
-     "response": "reviews/raw/transcription/false_no/gate_household.mfs.5a4104ae82c4.1.response.txt"
+     "model": "claude-opus-5-5",
+     "cost": 0.179292,
+     "date": "2026-11-30",
+     "response": "reviews/raw/transcription/false_no/gate_household.mfs.078394c9eda4.1.response.txt"
     }
    ],
    "condition": "household.mfs",
    "lines": [
     "dependent.other_only_spouse_if_mfs",
-    "household.mfs_living_if_mfs"
+    "eic.same_home_if_not_mfs",
+    "household.mfs_living_if_mfs",
+    "sli.any_if_not_mfs"
    ],
    "inputs": [
     "dependent.other_only_spouse",
-    "household.mfs_living"
+    "eic.same_home",
+    "household.mfs_living",
+    "sli.any"
    ],
    "used": [
     {
@@ -567,20 +611,28 @@
       15,
       17,
       31,
-      32
+      32,
+      41,
+      98
      ],
      "how": "cited pages",
      "locators": [
       "p. 14, Married Filing Separately, \"Check the “Married filing separately” box in the Filing Status section on page 1 of Form 1040 or 1040-SR if you are married at the end of 2025 and file a separate return\"",
       "p. 15, Married persons who live apart, \"You lived apart from your spouse for the last 6 months of 2025. Temporary absences for special circumstances, such as for business, medical care, school, or military service, count as time lived in the home\"; p. 32, Social Security Benefits Worksheet, line 8, \"Married filing separately and you lived with your spouse at any time in 2025\"; p. 31, Line 6d, \"If you are married filing separately and you lived apart from your spouse for all of 2025, check the box on line 6d\"; , Considered Unmarried, \"Your spouse didn't live in your home during the last 6 months of the tax year\"",
       "p. 17, Step 1, \"If the child meets the conditions to be a qualifying child of any other person (other than your spouse if filing jointly) for 2025, see Qualifying child of more than one person, later.\"",
-      "p. 31, Line 6d, \"If you are married filing separately and you lived apart from your spouse for all of 2025, check the box on line 6d\"; p. 15, Married persons who live apart, \"You lived apart from your spouse for the last 6 months of 2025\""
+      "p. 31, Line 6d, \"If you are married filing separately and you lived apart from your spouse for all of 2025, check the box on line 6d\"; p. 15, Married persons who live apart, \"You lived apart from your spouse for the last 6 months of 2025\"",
+      "p. 41, Step 3, question 4",
+      "p. 41, Step 3, question 4, \"Did you and your spouse have the same principal residence for the last 6 months of 2025?\"",
+      "p. 98, Schedule 1, line 21, \"Your filing status is any status except married filing separately\"",
+      "p. 98, Schedule 1, line 21, 'You paid interest in 2025 on a qualified student loan'"
      ],
      "cols_pages": [
       14,
       15,
       17,
-      31
+      31,
+      41,
+      98
      ],
      "cols_sha256": "af24119d58f0b99fbe0f83494c36b62e6d043170ab7fe810469f9c5230cf8420"
     },

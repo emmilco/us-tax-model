@@ -13,24 +13,28 @@
    "subject_sha": "c9d8750c329d3459bf28a7aed9754844cd5c17bc7949e7dc23f64dbeefe34b7d"
   },
   "unruled:ny_it201#1.1": {
-   "class": "wrong",
-   "evidence": "ny_it201i p. 20, Line 69a: a City resident who 'marked Yes at item C ... do[es] not qualify to claim this credit'. The encoding does zero it: ny_it201.line69a chooses ny_it201.zero_stc when ny_it201.item_c is true and ny_it201.stc_rr only when item_c is false (forms/ny/2025/ny_it201.yaml:2643-2653); the reviewer missed the choose on line 69a itself.",
-   "subject_sha": "c902c934ad77b2b8da8bc644c064a8a0c79b8fed6aa2f4d80200793047258592"
+   "class": "presentation",
+   "evidence": "Item F (number of months in New York City, ny_it201i p. 5: 'We need this information to verify your New York City school tax credit') is an information entry; the tool accepts only full-year New York City residents (part-year refused by ny_it201.gate.part_year_city), so the entry would be 12 and line 69 (ny_it201.line69) is computed from Table 1. No amount changes.",
+   "subject_sha": "14925f7f7f799a046aa1bbff9506d5ae26ffbc0c28f6dc096e85fdb22d2c2dc0",
+   "adjudication": "release agent of wave 2026-11-25 (claude-opus-5-5, judgment), 2026-11-30"
   },
   "unruled:ny_it201#1.2": {
    "class": "presentation",
-   "evidence": "ny_it201i p. 7: 'Write each type of income and each adjustment and its amount in the Identify areas on lines 16 and 18' and the overflow sheet. These are descriptive entries beside the amount of ny_it201.line16; no amount changes.",
-   "subject_sha": "c902c934ad77b2b8da8bc644c064a8a0c79b8fed6aa2f4d80200793047258592"
+   "evidence": "Item B (ny_it201i p. 5: 'If you itemized your deductions on your 2025 federal income tax return, mark an X in the Yes box') and the Standard/Itemized box on line 34 (p. 11) are check boxes; New York itemizing is refused by ny_it201.gate.itemize (Form IT-196), so line 34 is always the standard deduction and its amount is unaffected.",
+   "subject_sha": "14925f7f7f799a046aa1bbff9506d5ae26ffbc0c28f6dc096e85fdb22d2c2dc0",
+   "adjudication": "release agent of wave 2026-11-25 (claude-opus-5-5, judgment), 2026-11-30"
   },
   "unruled:ny_it201#1.3": {
    "class": "presentation",
-   "evidence": "ny_it201i p. 7, the same Identify-area sentences for line 18: a list of each federal adjustment beside the total in ny_it201.line18; no amount changes.",
-   "subject_sha": "c902c934ad77b2b8da8bc644c064a8a0c79b8fed6aa2f4d80200793047258592"
+   "evidence": "Item D1 (ny_it201i p. 5: 'If you marked Yes on federal Schedule B ... Part III then mark an X in the Yes box') copies the federal foreign-account answer into a check box; it changes no amount on Form IT-201 (line 2 is f1040.line2b, rounded).",
+   "subject_sha": "14925f7f7f799a046aa1bbff9506d5ae26ffbc0c28f6dc096e85fdb22d2c2dc0",
+   "adjudication": "release agent of wave 2026-11-25 (claude-opus-5-5, judgment), 2026-11-30"
   },
   "unruled:ny_it201#1.4": {
    "class": "presentation",
-   "evidence": "ny_it201i p. 5, Item F: 'Enter in the applicable box the number of months you and your spouse ... lived in New York City during 2025.' An entry on the return that changes no amount; a part-year City resident is refused by ny_it201.gate.part_year_city (same claim as an earlier subject, rechecked).",
-   "subject_sha": "c902c934ad77b2b8da8bc644c064a8a0c79b8fed6aa2f4d80200793047258592"
+   "evidence": "ny_it201i p. 7: 'Write each type of income and each adjustment and its amount in the Identify areas on lines 16 and 18.' Line 16 (ny_it201.line16 = Schedule 1 line 9, rounded) carries the correct total; the itemized identification is a listing on the printed form and changes no amount.",
+   "subject_sha": "14925f7f7f799a046aa1bbff9506d5ae26ffbc0c28f6dc096e85fdb22d2c2dc0",
+   "adjudication": "release agent of wave 2026-11-25 (claude-opus-5-5, judgment), 2026-11-30"
   },
   "unruled:ny_it2#1.1": {
    "class": "out of scope",
@@ -39,18 +43,27 @@
   },
   "unruled:ny_it201#1.5": {
    "class": "presentation",
-   "evidence": "ny_it201i p. 6, Item H: 'If you have more than seven dependents and are filing a paper return, attach a separate sheet marked Form IT-201: Item H continued'. The only amount item H drives is the line 36 exemption (p. 9, 'Multiply the number of your dependents listed on ... item H ... by 1,000'), which reads ny_it201.item_h_count; the continuation sheet is an attachment.",
-   "subject_sha": "c902c934ad77b2b8da8bc644c064a8a0c79b8fed6aa2f4d80200793047258592"
+   "evidence": "ny_it201i p. 7: 'Write each type of income and each adjustment and its amount in the Identify areas on lines 16 and 18.' Line 18 (ny_it201.line18 = Schedule 1 line 26, rounded) carries the correct total; the identification changes no amount.",
+   "subject_sha": "14925f7f7f799a046aa1bbff9506d5ae26ffbc0c28f6dc096e85fdb22d2c2dc0",
+   "adjudication": "release agent of wave 2026-11-25 (claude-opus-5-5, judgment), 2026-11-30"
   },
   "unruled:ny_it201#1.6": {
-   "class": "presentation",
-   "evidence": "ny_it201i pp. 23-24: 'Mark an X in one box to indicate your choice' (direct deposit or paper check) and the line 83 account information. Refund-delivery entries; the refund amount in ny_it201.line78b is unchanged.",
-   "subject_sha": "c902c934ad77b2b8da8bc644c064a8a0c79b8fed6aa2f4d80200793047258592"
+   "class": "out of scope",
+   "evidence": "ny_it201i p. 22: 'complete Form IT-280, Nonobligated Spouse Allocation, and submit it with your original return.' IT-280 governs how the Department applies an overpayment it would keep for one spouse's debt; it changes no amount on Form IT-201 lines 77 to 79 (ny_it201.line77 is the net overpayment, p. 22), and the tool models no offsets. Same ruling as the earlier round (out3/S1-ny, ny_it201#1.6).",
+   "subject_sha": "14925f7f7f799a046aa1bbff9506d5ae26ffbc0c28f6dc096e85fdb22d2c2dc0",
+   "adjudication": "release agent of wave 2026-11-25 (claude-opus-5-5, judgment), 2026-11-30"
   },
   "unruled:ny_it201#1.7": {
    "class": "presentation",
-   "evidence": "ny_it201i pp. 23-24: electronic funds withdrawal details, 'You must specify a future payment date up to and including April 15, 2026', and Form IT-201-V for a check. Payment-method entries and a voucher; the balance due in ny_it201.line80 is unchanged.",
-   "subject_sha": "c902c934ad77b2b8da8bc644c064a8a0c79b8fed6aa2f4d80200793047258592"
+   "evidence": "ny_it201i p. 23: 'Mark an X in one box to indicate your choice' (direct deposit, paper check or debit card) and p. 24 on lines 83a to 83c are refund-delivery choices and account data; line 78b (ny_it201.line78b = line 78 less line 78a) is computed correctly and no amount depends on the delivery method.",
+   "subject_sha": "14925f7f7f799a046aa1bbff9506d5ae26ffbc0c28f6dc096e85fdb22d2c2dc0",
+   "adjudication": "release agent of wave 2026-11-25 (claude-opus-5-5, judgment), 2026-11-30"
+  },
+  "unruled:ny_it201#1.8": {
+   "class": "presentation",
+   "evidence": "ny_it201i pp. 23-24 (electronic funds withdrawal box, line 83 and 84 entries, 'You must submit Form IT-201-V ... if you are making a payment by check or money order') govern how the amount owed is paid; line 80 (ny_it201.line80 = tax due + line 81 + line 82) is unchanged by the payment method.",
+   "subject_sha": "14925f7f7f799a046aa1bbff9506d5ae26ffbc0c28f6dc096e85fdb22d2c2dc0",
+   "adjudication": "release agent of wave 2026-11-25 (claude-opus-5-5, judgment), 2026-11-30"
   }
  },
  "baseline": {}

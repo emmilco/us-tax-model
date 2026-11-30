@@ -1,0 +1,8 @@
+```yaml
+verdict: "UNCLEAR"
+findings:
+  - kind: "UNCLEAR"
+    situation: "A filer (or spouse) gets a Form W-2 with New York withholding for non-wage-like payments, such as third-party sick pay from an insurer or nonqualified deferred compensation (box 11) paid after retirement. The filer may read these as a 'retirement ... or other payment' rather than 'pay on a Form W-2' and answer YES, even though the tool already counts that withholding through Form IT-2."
+    irs_text: "ny_it201i p. 21: \"Complete Form IT-2, Summary of W-2 Statements, for all federal Forms W-2 (or W-2c) you received.\"; ny_it2 p. 2: \"Box 13 – If your federal Form W-2 has a check mark in any of the following boxes: Statutory employee, Retirement plan, or Third-party sick pay...\" and \"Boxes 8, 10, and 11 – ... nonqualified plans\""
+    why: "The question says 'retirement, unemployment or other payment (not pay on a Form W-2)'. A retiree or sick-pay recipient could see these W-2 amounts as retirement or other payments rather than 'pay', so they would answer YES and be refused for withholding the tool computes from IT-2. The question would be clearer if it said 'any form other than Form W-2'."
+```

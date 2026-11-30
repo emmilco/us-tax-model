@@ -17450,3 +17450,257 @@ Note on `ss.hoh` (`fixtures/2025/s3.json`): the T-269 draft said a truthful `hou
 - **Proposed fix lines:** sc.at_risk_prior
 - **Severity:** low
 - **Tags:** sc, Form 6198, screen review, wording, open
+
+## BUG-1498 — New York college tuition screen asks only whether the filer or spouse paid tuition themselves, so tuition a claimed dependent paid, or a relative paid for the student, never refuses line 68
+
+- **Caught by:** the sampled reviews of the release of wave 2026-11-25 (claude-opus-5-5), adjudicated by the release agent's adjudicator A (claude-opus-5-5, judgment), 2026-11-30: gate:f8863.paid#1 (screen); ny_it201.ask.college_tuition#1 (screen).
+- **Source:** ny_it201i p. 19, Line 68: "Did you or your spouse or any dependents pay college tuition expenses during 2025? ... If Yes ... complete Form IT-272"; ny_it272i p. 2: "qualified college tuition expenses paid on behalf of an eligible student by someone other than the student (such as a relative) are treated as paid by the student. However, if another person claims the eligible student as a dependent, only that person may claim the credit ... for college tuition expenses that were paid (or treated as paid) by the student"; p. 2, Line H: expenses "may be paid ... with borrowed funds".
+- **Symptom:** After a Yes to f8863.paid, ny_it201.ask.college_tuition asks "Did you (or, on a joint return, your spouse) pay any of it yourselves?". A filer whose claimed dependent paid the dependent's own undergraduate tuition, or whose tuition (or a dependent's) was paid by a relative, truthfully answers No; line 68 is $0 and the IT-272 refusal is missed, though IT-272 treats those payments as paid by the student and lets the filer who claims the student take the refundable credit (up to $400 per student). The form YAML's own source text for the input says "Did you, your spouse or any dependent pay", so the prompt is narrower than the encoded question.
+- **Fix:** interview/ny/2025/questions.yaml: the ny_it201.ask.college_tuition prompt now reads 'Was any of it paid by you, your spouse (on a joint return) or a dependent you claim? Count tuition paid with a loan or from a 529 account, and tuition someone else, such as a relative, paid for the student.' (ny_it201i p. 19, Line 68; ny_it272i p. 2, Line H). A Yes refuses line 68 as before.
+- **Fix lines:** ny_it201.ask.college_tuition
+- **Siblings checked:** ny_it201.gate.college_tuition and ny_it201.line68 (read or anchor it; unchanged); f8863.paid (the federal gate; unchanged; the dual-enrollment wording of its help wording is filed open in this round).
+- **Regression predictions:** wording only; no value of any fixture changes.
+- **Severity:** medium
+- **Tags:** sampled review, wording, fixed
+
+## BUG-1499 — New York other-withholding gate tests net unemployment and net other income, so a Form 1099-G or W-2G with New York withholding whose net amount is zero never opens the question
+
+- **Caught by:** the sampled reviews of the release of wave 2026-11-25 (claude-opus-5-5), adjudicated by the release agent's adjudicator A (claude-opus-5-5, judgment), 2026-11-30: gate:ny_it201.has_other_payments#1 (false_no); gate:ny_it201.has_other_payments#1 (screen).
+- **Source:** ny_it201i p. 21, Lines 72, 73, and 74: "Enter on the appropriate line your total New York State, New York City, and Yonkers tax withheld from any of the following: ... Form 1099-G, Certain Government Payments ... Form W-2G, Certain Gambling Winnings"; i1040gi p. 89, Schedule 1, line 7: "subtract the amount you repaid from the total amount you received".
+- **Symptom:** ny_it201.has_other_payments reads s1.line7 > 0 and s1.line9 != 0. s1.line7 is s1.line7_figured = unemployment received less a 2025 repayment (subtract_floor0), so a filer who repaid all of the year's benefits in 2025 has line 7 = $0 though the Form 1099-G shows New York tax withheld; with no other trigger the question is not asked and that withholding is left off lines 72 and 73 (balance overstated). The same holds in the rarer case where a net operating loss on line 8a exactly offsets gambling winnings so line 9 is $0.
+- **Where:** forms/ny/2025/ny_it201.yaml:2728 (ny_it201.has_other_payments)
+- **Proposed fix:** test receipt rather than net amounts: replace s1.line7 > 0 with s1.has_uc, and add s1.line8b > 0 (or the gambling-winnings input) beside s1.line9 != 0. Small, local fix (one gate expression). Left for the next change of the question or line under the one-review-per-round rule.
+- **Severity:** low
+- **Tags:** sampled review, open
+
+## BUG-1500 — New York late-payment screen is reached only with a balance due, so a 2025 balance paid after April 15, 2026 and counted on line 75 leaves line 82 at $0 without asking
+
+- **Caught by:** the sampled reviews of the release of wave 2026-11-25 (claude-opus-5-5), adjudicated by the release agent's adjudicator A (claude-opus-5-5, judgment), 2026-11-30: gate:ny_it201.tax_due_positive#1 (false_no); gate:ny_it201.tax_due_positive#1 (screen).
+- **Source:** ny_it201i p. 24, Line 82: "If you owe a late filing penalty, late payment penalty, or interest: 1. Calculate the penalty and interest ... 2. Enter the penalty and interest amount on line 82. 3. Include that amount in the total on line 80."; p. 24: "To avoid interest and penalty charges, you must file your return and pay the total amount you owe by April 15, 2026."
+- **Symptom:** ny_it201.gate.late asks ny_it201.ask.late_penalty only when ny_it201.tax_due (line 62 less line 76) is above zero. ny_it201.line75_amount asks for each 2025 estimated payment and extension payment without excluding a payment made after April 15, 2026, so a filer who missed April 15, paid the balance online in, say, June, and files in July counts it on line 75: tax_due is $0, the late-payment question is never asked, and line 82 is $0 although interest from April 15 (and a late payment penalty) is owed. The prompt's future tense ("Will you pay ... after April 15, 2026") also does not fit a payment already made late. Re-rated low by the release agent (proposed medium): line 75 holds only estimated payments and amounts paid with Form IT-370 (ny_it201i p. 22), so the case is an IT-370 payment made after April 15, 2026; a late fourth installment is the estimated tax penalty of line 81, asked separately.
+- **Where:** forms/ny/2025/ny_it201.yaml:2887 (ny_it201.gate.late), :2840 (ny_it201.tax_due_positive); interview/ny/2025/questions.yaml:405 (ny_it201.ask.late_penalty)
+- **Proposed fix:** open the gate when tax_due is above zero or line 75 is above zero, and reword the prompt to "Did you or will you pay any of your 2025 New York tax after April 15, 2026, or file this return after its due date?" (help: an extension of time to file does not extend the time to pay). Small, local fix (one gate condition and one prompt). Left for the next change of the question or line under the one-review-per-round rule.
+- **Severity:** low
+- **Tags:** sampled review, open
+
+## BUG-1501 — The filer's EIC SSN question does not count a filer who became eligible for an unrestricted card by the due date while still holding a "Not Valid for Employment" card
+
+- **Caught by:** the sampled reviews of the release of wave 2026-11-25 (claude-opus-5-5), adjudicated by the release agent's adjudicator B (claude-opus-5-5, judgment), 2026-11-30: eic#1.1 (completeness).
+- **Source:** p596 p. 5, SSN missing or incorrect: "However, if you or your spouse were issued an SSN that wasn't valid for the EIC, but by the due date of your 2025 return (including extensions) you or your spouse became eligible for a social security card without 'Not valid for employment' printed on it, you may claim the EIC on an original or amended 2025 return even if the social security card wasn't updated by the due date of your 2025 return (including extensions)."
+- **Symptom:** person.eic_ssn: "Any number issued by the Social Security Administration is valid unless the card says 'Not Valid for Employment' and the number was issued solely to apply for or receive a federally funded benefit". A filer or spouse whose card still says so, but who became eligible for an unrestricted card by the due date (for example after gaining work authorization), answers No; household.all_eic_ssn and eic.step1_ssn are false and the EIC is zero.
+- **Where:** forms/2025/person.yaml:268 (person.eic_ssn); read by forms/2025/household.yaml:292 and forms/2025/eic.yaml:549
+- **Proposed fix:** small, local: one sentence in person.eic_ssn's question (and its help): "Answer Yes also if, by the due date of your return, you became eligible for a card without 'Not Valid for Employment', even if your card was not updated." Left for the next change of the question or line under the one-review-per-round rule.
+- **Severity:** low
+- **Tags:** sampled review, open
+
+## BUG-1502 — Form 1040 page 1's "main home in the U.S." box, which the EIC instructions say to check, is not encoded
+
+- **Caught by:** the sampled reviews of the release of wave 2026-11-25 (claude-opus-5-5), adjudicated by the release agent's adjudicator B (claude-opus-5-5, judgment), 2026-11-30: eic#1.4 (completeness).
+- **Source:** i1040gi p. 42, Step 4, question 3: "If your main home (and spouse's if filing a joint return) was in the United States for more than half of 2025, check the box to the right of the address block on page 1 of Form 1040 or 1040-SR."; f1040 (2025) p. 1.
+- **Symptom:** A filer claiming the EIC who answers eic.us_home Yes gets no check in the address-block box on the values sheet; the box is printed on the 2025 form and the instructions require it for the EIC (with or without a qualifying child through Step 3).
+- **Where:** forms/2025/eic.yaml:119 (eic.us_home); forms/2025/f1040.yaml (no line for the box)
+- **Proposed fix:** small, local: one Bool line in f1040.yaml (printed "main home in U.S. box", display only) equal to eic.us_home where it is asked, false otherwise, cited to i1040gi p. 42. Left for the next change of the question or line under the one-review-per-round rule.
+- **Severity:** low
+- **Tags:** sampled review, open
+
+## BUG-1503 — The plain self-support question's help omits the support rules that make a person's own contribution larger than 'their own money' suggests
+
+- **Caught by:** the sampled reviews of the release of wave 2026-11-25 (claude-opus-5-5), adjudicated by the release agent's adjudicator B (claude-opus-5-5, judgment), 2026-11-30: gate:dependent.self_support_view#1 (false_no); gate:dependent.self_support_view#1 (screen).
+- **Source:** p501 p. 21, Person living in their own home: "The total fair rental value of a person's home that the person owns is considered support contributed by that person."; p501 p. 20: "include tax-exempt income, savings, and borrowed amounts used to support that person" and "If a child receives social security benefits and uses them toward their own support, the benefits are considered as provided by the child."; p501 p. 20, "You can't include in your contribution to your child's support any support paid for by the child with the child's own wages, even if you paid the wages."; p501 p. 21, GI Bill and Capital expenses (car at fair market value).
+- **Symptom:** dependent.self_support_view asks "Did this person pay for more than half of their own living costs in 2025 out of their own money?" with help that says only that a scholarship is not the person's own money. A filer whose child owns their home, borrowed or used savings, received social security benefits through the parent as payee, was paid wages by the parent, bought a car, or had GI Bill payments can plainly answer "clearly less than half"; the full test (dependent.self_support, which states every one of these rules) is never asked and a child who provided over half of their own support is claimed as a qualifying child (child tax credit, head of household).
+- **Where:** interview/2025/questions.yaml:2643 (dependent.self_support_view help); forms/2025/dependent.yaml:4105
+- **Proposed fix:** small, local: one help sentence, e.g. "Their own money includes money they borrowed or saved, social security or GI Bill benefits used for them, wages (even ones you paid), and the rental value of a home they own; if any of these applies, choose the last answer." The three-answer design (docs/provisional/DECISIONS.md) is unchanged. Left for the next change of the question or line under the one-review-per-round rule.
+- **Severity:** low
+- **Tags:** sampled review, open
+
+## BUG-1504 — The plain 'did you pay over half' support question's help omits support the filer is credited with but may not count as paid
+
+- **Caught by:** the sampled reviews of the release of wave 2026-11-25 (claude-opus-5-5), adjudicated by the release agent's adjudicator B (claude-opus-5-5, judgment), 2026-11-30: gate:dependent.supported_view#1 (false_no); gate:dependent.supported_view#1 (screen).
+- **Source:** p501 p. 20, Armed Forces dependency allotments: "The part of the allotment contributed by the government and the part taken out of your military pay are both considered provided by you"; "Tax-exempt military quarters allowances. These allowances are treated the same way"; p501 p. 20, Home for the aged: "the amount of support you provide each year is the lump-sum payment divided by the relative's life expectancy"; p501 p. 21, Childcare expenses: "If you pay someone to provide child or dependent care, you can include these payments in the amount you provided"; p501 p. 21, Property: "Property provided as support is measured by its fair market value."
+- **Symptom:** dependent.supported_view asks "Did you pay for more than half of this person's living costs in 2025?"; its help lists housing, food, clothing, schooling, medical care, recreation and transport only. A service member whose allotment or quarters allowance is largely government-funded, a filer who prepaid a home for the aged in an earlier year, one whose share is carried over half by childcare payments or property given, can plainly answer "clearly less than half"; the full test (dependent.supported, which states each rule) is not asked and a qualifying relative is lost (credit for other dependents, head of household).
+- **Where:** interview/2025/questions.yaml:2677 (dependent.supported_view help); forms/2025/dependent.yaml:4183
+- **Proposed fix:** small, local: one help sentence, e.g. "Count also a military dependency allotment or quarters allowance (the government's part too), childcare you paid for them, property you gave them, and a lump sum paid earlier to a home for the aged; if any applies, choose the last answer." Left for the next change of the question or line under the one-review-per-round rule.
+- **Severity:** low
+- **Tags:** sampled review, open
+
+## BUG-1505 — The dependent citizen-with-SSN gate is asked in the present tense, so a person who became a citizen only after 2025 skips the 2025 citizenship question
+
+- **Caught by:** the sampled reviews of the release of wave 2026-11-25 (claude-opus-5-5), adjudicated by the release agent's adjudicator B (claude-opus-5-5, judgment), 2026-11-30: gate:dependent.citizen_ssn#1 (false_no).
+- **Source:** i1040gi p. 18, Step 2, question 1: "Was the child a U.S. citizen, U.S. national, U.S. resident alien, or a resident of Canada or Mexico? ... No. STOP You can't claim this child as a dependent." (the test is of 2025; dependent.citizen asks "In 2025, was this person a U.S. citizen ...")
+- **Symptom:** dependent.citizen_ssn asks "Is this person a U.S. citizen with a social security number?"; a person who was a nonresident alien (not of Canada or Mexico) throughout 2025 and naturalized in 2026 before filing truthfully answers Yes, dependent.citizen_known takes the Yes, and the person passes the citizen test and the SSN tests for 2025 without dependent.citizen being asked.
+- **Where:** interview/2025/questions.yaml:2689 (dependent.citizen_ssn prompt); forms/2025/dependent.yaml:4261
+- **Proposed fix:** small, local: wording only, "Was this person a U.S. citizen at any time in 2025, with a social security number ...?" (or add to the help: answer No if they became a citizen only after 2025). Left for the next change of the question or line under the one-review-per-round rule.
+- **Severity:** low
+- **Tags:** sampled review, open
+
+## BUG-1506 — f8863.paid's help "Only education after high school counts" can exclude college courses a high-school student takes at an eligible institution
+
+- **Caught by:** the sampled reviews of the release of wave 2026-11-25 (claude-opus-5-5), adjudicated by the release agent's adjudicator B (claude-opus-5-5, judgment), 2026-11-30: gate:f8863.paid#1 (false_no).
+- **Source:** i8863 p. 6 (Eligible educational institution): "An eligible educational institution is generally any accredited public, nonprofit, or proprietary (private) college, university, vocational school, or other postsecondary institution."; ny_it201i p. 19, Line 68: "Did you or your spouse or any dependents pay college tuition expenses during 2025?"
+- **Symptom:** A parent who paid a community college's tuition for a claimed dependent's dual-enrollment courses reads "Only education after high school counts" as excluding a student still in high school and answers No; the federal education-credit questions and New York's line 68 question (and its IT-272 refusal) are not reached. The sources test the institution (postsecondary), not whether the student has finished high school.
+- **Where:** interview/2025/questions.yaml:3427 (f8863.paid help)
+- **Proposed fix:** small, local: one help sentence, "Only courses at a college, university or trade school count (including college courses taken while still in high school); high school tuition does not." Left for the next change of the question or line under the one-review-per-round rule.
+- **Severity:** low
+- **Tags:** sampled review, open
+
+## BUG-1507 — qbi.unreported_loss is asked only with a 2025 Schedule C, so a Form 8995 filed without one (section 199A dividends or a carryforward) prints line 16 without an unreported 2018-2024 business loss
+
+- **Caught by:** the sampled reviews of the release of wave 2026-11-25 (claude-opus-5-5), adjudicated by the release agent's adjudicator C (claude-opus-5-5, judgment), 2026-11-30: gate:s1.has_sc#1 (false_no); gate:s1.has_sc#1 (screen).
+- **Source:** i8995a (2025) p. 6, Schedule C (Form 8995-A): "This includes prior year loss carryforwards even if the loss was unreported or the trade or business that generated the loss is no longer in existence"; i8995 p. 5, Line 16: "This amount will offset QBI in later tax years regardless of whether the trade(s) or business(es) that generated the loss is still in existence"
+- **Symptom:** A filer whose Schedule C business lost money in a 2018-2024 year filed without Form 8995, and who has no Schedule C in 2025 but files Form 8995 for section 199A dividends or a reported carryforward, is never asked qbi.unreported_loss (qbi.unreported_loss_if_business is qbi.no without s1.has_sc). The return is not refused and Form 8995 line 3 and line 16 omit the loss. With no 2025 QBI the 2025 deduction does not change; the printed line 16 carryforward is understated. Related to BUG-1061 (fixed by BUG-1142 for returns with a Schedule C only). Not walked.
+- **Where:** forms/2025/qbi.yaml:180
+- **Proposed fix:** in qbi.unreported_loss_if_business, ask qbi.unreported_loss also when s1.has_sc is false and scope.business_before is Yes (a loss of 2018 to 2024 needs a business before 2025); a Yes refuses as now. Small, local fix (one guard condition). Left for the next change of the question or line under the one-review-per-round rule.
+- **Severity:** low
+- **Tags:** sampled review, open
+
+## BUG-1508 — Schedule A: an owner of real estate is never told that a loan on a boat, camper or mobile home used as a home is a home mortgage, so its interest can be left out instead of entered or refused
+
+- **Caught by:** the sampled reviews of the release of wave 2026-11-25 (claude-opus-5-5), adjudicated by the release agent's adjudicator C (claude-opus-5-5, judgment), 2026-11-30: gate:sa.home_owner#1 (false_no); gate:sa.home_owner#1 (screen).
+- **Source:** i1040sca (2025) p. 8, Line 8: "A home mortgage is any loan that is secured by your main home or second home, regardless of how the loan is labeled"; "A home can be a house, condominium, cooperative, mobile home, boat, or similar property. It must provide basic living accommodations including sleeping space, toilet, and cooking facilities."
+- **Symptom:** sa.home_other, the only question that names a boat, camper or mobile home loan, is asked only when sa.home_owner is No. A filer who owns a house or land (or sold one in 2025) and pays interest on a loan secured by a liveaboard boat or camper used as a second (or later main) home reaches only sa.mortgage_interest ('home mortgage interest ... boxes 1 and 6 of each Form 1098', help 'Only loans on your main home and one second home count') and sa.mortgage_unreported ('mortgage interest or points ... that no Form 1098 in your name shows, for example to a person who sold you the home ...'). Neither says such a loan is a home mortgage; a filer with no Form 1098 for it answers No, and the interest (line 8b, which the tool refuses) is dropped. Understated deduction, no refusal. Not walked.
+- **Fix:** interview/2025/questions.yaml: sa.mortgage_unreported help adds 'Count interest on a loan secured by a boat, camper or mobile home with a place to sleep, a kitchen and a toilet; it is home mortgage interest, and no Form 1098 shows it.' (i1040sca p. 8, Line 8; p936 p. 2). Such a loan has no Form 1098, so an owner now answers Yes and the return refuses as for other unreported mortgage interest; a filer who owns no home is asked sa.home_other as before.
+- **Fix lines:** sa.mortgage_unreported
+- **Siblings checked:** sa.mortgage_unreported_if_home and sa.unsupported (read or anchor it; unchanged); sa.mortgage_interest (Form 1098 amounts only; unchanged); sa.home_other (asked of non-owners; unchanged).
+- **Regression predictions:** wording only; no value of any fixture changes.
+- **Severity:** medium
+- **Tags:** sampled review, wording, fixed
+
+## BUG-1509 — scope.se_plan_other asks only about money put in for 2025, so a solo 401(k) or other qualified-plan excess contribution carried over from an earlier year and deducted in 2025 is dropped instead of refused
+
+- **Caught by:** the sampled reviews of the release of wave 2026-11-25 (claude-opus-5-5), adjudicated by the release agent's adjudicator C (claude-opus-5-5, judgment), 2026-11-30: gate:s1.has_sc#1 (false_no).
+- **Source:** p560 (2025) p. 24, Carryover of Excess Contributions: 'If you contribute more to a plan than you can deduct for the year, you can carry over and deduct the difference in later years, combined with your contributions for those years'; i1040gi p. 93, Line 16, 'Self-Employed SEP, SIMPLE, and Qualified Plans'
+- **Symptom:** A Schedule C filer who contributed more to a solo 401(k) or other non-SEP, non-SIMPLE plan for 2024 than was deductible, and puts nothing in for 2025, truthfully answers No to 'Did you ... put money into a retirement plan of your own business other than a SEP or a SIMPLE, such as a solo 401(k), for 2025?'; the return is not refused and the Schedule 1 line 16 carryover deduction is omitted. Rare. The SEP twin was fixed by BUG-0721. Not walked.
+- **Where:** interview/2025/questions.yaml:2246 (scope.se_plan_other help); forms/2025/scope.yaml:952
+- **Proposed fix:** add to the scope.se_plan_other help (and source): 'Count also an amount put in for an earlier year that was more than you could deduct then and is carried over to 2025.' Small, local fix (one help sentence). Left for the next change of the question or line under the one-review-per-round rule.
+- **Severity:** low
+- **Tags:** sampled review, open
+
+## BUG-1510 — s2.amt_business asks only about costs deducted now, so the AMT amortization of circulation or mining costs expensed in an earlier year (a negative Form 6251 adjustment in 2025) is dropped instead of refused
+
+- **Caught by:** the sampled reviews of the release of wave 2026-11-25 (claude-opus-5-5), adjudicated by the release agent's adjudicator C (claude-opus-5-5, judgment), 2026-11-30: gate:s1.has_sc#1 (false_no).
+- **Source:** i6251 (2025) p. 7, Line 2o: 'Circulation costs ... deducted in full for the regular tax in the year they were paid or incurred must be capitalized and amortized over 3 years for the AMT. Enter the difference between the regular tax and AMT deduction. If the AMT deduction is more than the regular tax deduction, enter the difference as a negative amount'; Line 2q (mining exploration and development costs, amortized over 10 years)
+- **Symptom:** A Schedule C publisher who deducted circulation costs in full in 2023 or 2024 (or a filer who expensed mining costs in one of the nine years before 2025) and deducts none in 2025 truthfully answers No to 'Do you (or, on a joint return, your spouse) deduct in a business costs of gaining or keeping readers ...'; the return is not refused and Form 6251 omits the negative line 2o or 2q adjustment, so AMT income is overstated. Matters only where AMT applies; rare. Not walked.
+- **Where:** interview/2025/questions.yaml:1142 (s2.amt_business prompt); forms/2025/s2.yaml:952
+- **Proposed fix:** reword the prompt and source: 'In 2025, or for circulation costs in 2023 or 2024, or for mining costs in any of the nine years before 2025, did you (or, on a joint return, your spouse) deduct in full in a business ...?' Small, local fix (wording; the gate on a 2025 Schedule C would still miss a closed business, a residual). Left for the next change of the question or line under the one-review-per-round rule.
+- **Severity:** low
+- **Tags:** sampled review, open
+
+## BUG-1511 — sa.home_owner help names neither a deeded timeshare nor a home sold before 2025 whose tax or mortgage interest was paid in 2025
+
+- **Caught by:** the sampled reviews of the release of wave 2026-11-25 (claude-opus-5-5), adjudicated by the release agent's adjudicator C (claude-opus-5-5, judgment), 2026-11-30: gate:sa.home_asked#1 (false_no).
+- **Source:** i1040sca (2025) p. 6, Line 5b: 'Enter on line 5b the state and local taxes you paid on real estate you own that wasn't used for business' and 'Only taxes paid in 2025 and assessed prior to 2026 can be deducted for 2025'; p. 8, Line 8: 'A home mortgage is any loan that is secured by your main home or second home'
+- **Symptom:** A renter whose only real estate is a deeded timeshare may answer No to 'At any time in 2025, did you ... own a home or other real estate?' (help lists a house, condo, co-op, mobile home, vacation home or land), and a filer who sold the only home in 2024 but paid its tax or a last interest payment in 2025 truthfully answers No; sa.home_other does not reach either. sa.home_asked is false, so lines 5b and 8a are zero and sa.mortgage_unreported is not asked. Understated deduction; rare. Not walked.
+- **Where:** interview/2025/questions.yaml:1464 (sa.home_owner help)
+- **Proposed fix:** add to the sa.home_owner help: 'Count a deeded timeshare, and answer Yes too if in 2025 you paid property tax or mortgage interest on a home you sold before 2025.' Small, local fix (one help sentence). Left for the next change of the question or line under the one-review-per-round rule.
+- **Severity:** low
+- **Tags:** sampled review, open
+
+## BUG-1512 — sa.medical_any help lists only doctors, dentists, hospitals, prescriptions and insurance, so a filer whose large costs are nursing care, medical aids or lodging for care can answer No
+
+- **Caught by:** the sampled reviews of the release of wave 2026-11-25 (claude-opus-5-5), adjudicated by the release agent's adjudicator C (claude-opus-5-5, judgment), 2026-11-30: gate:sa.medical_any#1 (false_no).
+- **Source:** i1040sca (2025) p. 1, Medical and Dental Expenses: 'Nursing help (including your share of the employment taxes paid)', 'Medical aids such as eyeglasses, contact lenses, hearing aids, braces, crutches, wheelchairs, and guide dogs', 'Lodging expenses (but not meals) while away from home to receive medical care'
+- **Symptom:** A filer whose 2025 costs above 7.5% of AGI are mainly nursing-home or in-home nursing care, hearing aids or wheelchairs, or lodging for treatment, with job insurance paid from pay before tax, may read the help's list as complete and answer No to sa.medical_any, then truthfully No to sa.medical_premiums; sa.medical_asked is false and Schedule A line 1 is zero. 'If not sure, answer Yes' reduces but does not remove the risk. Understated deduction; low. Not walked.
+- **Where:** interview/2025/questions.yaml:1744 (sa.medical_any help)
+- **Proposed fix:** help 'Count what you paid for doctors, dentists, hospitals, prescriptions, insurance, nursing or long-term care, equipment such as hearing aids, glasses or a wheelchair, and travel and lodging to get care, including charges on a card in 2025.' Small, local fix (help wording). Left for the next change of the question or line under the one-review-per-round rule.
+- **Severity:** low
+- **Tags:** sampled review, open
+
+## BUG-1513 — f8889.allocation: help does not say spouses may agree on the split when filing, so a couple who never discussed it picks the equal split and shows an avoidable excess
+
+- **Caught by:** the sampled reviews of the release of wave 2026-11-25 (claude-opus-5-5), adjudicated by the release agent's adjudicator D (claude-opus-5-5, judgment), 2026-11-30: gate:f8889.allocation#1 (false_no).
+- **Source:** i8889 p. 7, Line 6: "divide the amount on line 5 equally between you and your spouse, unless you both agree on a different allocation (such as allocating nothing to one spouse)"; Step 2, same words for the refigured limit
+- **Symptom:** Spouses with separate HSAs and family coverage, one of whom received the whole family limit (employer or payroll) while the other received nothing, answer 'Half each' because they never made an agreement. The tool allocates $4,275 to each, and the contributing spouse shows a $4,275 excess, included in income (or added to Schedule 1) with the 6% Form 5329 Part VII tax. An allocation agreed at filing (all to that spouse) would have produced no excess.
+- **Where:** interview/2025/questions.yaml:4874 (f8889.allocation help)
+- **Proposed fix:** add one help sentence: 'You can agree on the split now, when you file. To avoid an excess, give each of you at least what was put into that person's HSA.' Small, local fix (help text only); rerun the f8889 question review. Left for the next change of the question or line under the one-review-per-round rule.
+- **Severity:** low
+- **Tags:** sampled review, open
+
+## BUG-1514 — person.inherited_account and the RMD gate lines still cite f5329 Part II (Coverdell/QTP/ABLE), which BUG-1381 reported fixed for the Form 5329 screen lines
+
+- **Caught by:** the sampled reviews of the release of wave 2026-11-25 (claude-opus-5-5), adjudicated by the release agent's adjudicator D (claude-opus-5-5, judgment), 2026-11-30: gate:person.rmd_age#1 (false_no).
+- **Source:** f5329 p. 3, Part IX, "Complete this part if you did not receive the minimum required distribution from your qualified retirement plan."; i5329 p. 9, Roth IRA and inherited-IRA rules; the cited f5329 p. 1, Part II text concerns only Coverdell ESA, QTP and ABLE distributions
+- **Symptom:** The locators of person.inherited_account, person.inherited_account_if_under_73, person.rmd_possible and person.rmd_missed still begin with the f5329 Part II quote, so a reviewer checking the RMD gate reads an unrelated part (the sampled false-no review flagged it again). BUG-0865 (closed by BUG-1381) gave each other x_* line its own Part, but these four kept the shared quote. No value changes.
+- **Where:** forms/2025/person.yaml:7816 (person.inherited_account; also 7831, 7857, 7879)
+- **Proposed fix:** replace the four locators with f5329 p. 3, Part IX and i5329 p. 9 (the beneficiary text 'Following the death of the Roth IRA owner, required distribution rules apply to the beneficiary' and the inherited-IRA aggregation sentence), as person.rmd_age already has. Small, local fix (citation only; no value change; supersedes BUG-1381's claim for these lines). Left for the next change of the question or line under the one-review-per-round rule.
+- **Severity:** low
+- **Tags:** sampled review, open
+
+## BUG-1515 — sc.line48: the other-expenses question does not leave out fines and penalties paid to a government or charitable contributions
+
+- **Caught by:** the sampled reviews of the release of wave 2026-11-25 (claude-opus-5-5), adjudicated by the release agent's adjudicator E (claude-opus-5-5, judgment), 2026-11-30: sc#1.2 (completeness).
+- **Source:** i1040sc p. 16, Line 48, 'Do not include charitable contributions.' and 'Also, you can't deduct fines or penalties paid to a government for violating any law.'
+- **Symptom:** A sole proprietor who paid, for example, an overweight-vehicle or late-permit fine, or gave to a charity in the business's name, can include it in the line 48 total; Schedule C line 27a/28, net profit, SE tax and income tax are understated by the deducted amount.
+- **Where:** interview/2025/questions.yaml:5483 (sc.line48 help); forms/2025/sc.yaml:924
+- **Proposed fix:** add one help sentence to sc.line48: 'Leave out fines or penalties paid to a government, and gifts to charity (those go on Schedule A, if you itemize).' Small, local wording fix. Left for the next change of the question or line under the one-review-per-round rule.
+- **Severity:** low
+- **Tags:** sampled review, open
+
+## BUG-1516 — sc.ho_uses: the home office screen never applies the principal-place-of-business test (another fixed location for the business's administrative work)
+
+- **Caught by:** the sampled reviews of the release of wave 2026-11-25 (claude-opus-5-5), adjudicated by the release agent's adjudicator E (claude-opus-5-5, judgment), 2026-11-30: sc#1.3 (completeness).
+- **Source:** p587 p. 3, Principal Place of Business, 'You have no other fixed location where you conduct substantial administrative or management activities of your trade or business' and 'If, after considering your business locations, your home cannot be identified as your principal place of business, you cannot deduct home office expenses.'
+- **Symptom:** A filer with an outside office or desk where the business's books, billing and scheduling are done, who earns the income at customers' sites and also keeps a room at home used only for the business, answers Yes to sc.ho_uses and No to sc.ho_other; the simplified home office deduction (up to $1,500) is allowed though the home is not the principal place of business, no clients are met there and it is not a separate structure.
+- **Where:** forms/2025/sc.yaml:1036 (sc.ho_uses), forms/2025/sc.yaml:1050 (sc.ho_other)
+- **Proposed fix:** add one condition to sc.ho_other (a Yes refuses): 'this business has another fixed place where you or your staff do substantial administrative or management work (billing, books, scheduling), and you do not meet clients at home and the space is not a separate building'. Small, local fix (one refusal condition). Left for the next change of the question or line under the one-review-per-round rule.
+- **Severity:** low
+- **Tags:** sampled review, open
+
+## BUG-1517 — sd.special_any: a sale of an annuity contract before maturity is not screened, so its accumulated-interest gain is taxed as capital gain
+
+- **Caught by:** the sampled reviews of the release of wave 2026-11-25 (claude-opus-5-5), adjudicated by the release agent's adjudicator E (claude-opus-5-5, judgment), 2026-11-30: sd#1.3 (completeness).
+- **Source:** p550 p. 78, Sale of Annuity, 'The part of any gain on the sale of an annuity contract before its maturity date that is based on interest accumulated on the contract is ordinary income.'
+- **Symptom:** A filer who sells (not surrenders) a commercial annuity contract before maturity and lists it as a sale gets long-term capital gain rates on the part of the gain that is accumulated interest; tax understated. Rare.
+- **Where:** forms/2025/sd.yaml:316 (sd.special_any)
+- **Proposed fix:** add a bullet to sd.special_any: 'the sale of an annuity contract (not a surrender reported on Form 1099-R) before its maturity date'. Small, local fix (one item of an existing refusal screen). Left for the next change of the question or line under the one-review-per-round rule.
+- **Severity:** low
+- **Tags:** sampled review, open
+
+## BUG-1518 — $sales: the sales roster's prompt asks only about sales and trades, so a nonbusiness bad debt (a worthless personal loan, a loss on a deposit in an insolvent institution) is never entered
+
+- **Caught by:** the sampled reviews of the release of wave 2026-11-25 (claude-opus-5-5), adjudicated by the release agent's adjudicator E (claude-opus-5-5, judgment), 2026-11-30: sd#1.4 (completeness).
+- **Source:** p550 p. 78, Nonbusiness bad debt, 'deduct it as a nonbusiness bad debt in that year. Report it as a short-term capital loss on Form 8949, Part I, line 1'; i8949 (cited by sales.box), 'nonbusiness bad debt must be treated as a short-term capital loss'.
+- **Symptom:** A filer whose personal loan to a friend or relative became totally worthless in 2025 answers the $sales prompt No (nothing was sold or traded); Schedule D line 1b/7 omits the short-term capital loss, so up to $3,000 of ordinary income (and any capital gains) are not offset and tax is overstated. The tool does not refuse the case.
+- **Fix:** interview/2025/questions.yaml: the $sales help adds 'Also add an entry for a loan you made outside a business that became completely worthless in 2025 (a nonbusiness bad debt); its sale price is zero, its basis is the amount you were owed, and it is short-term.' (p550 p. 78, Nonbusiness bad debt). sales.box already classes a nonbusiness bad debt as short-term.
+- **Fix lines:** sales.box
+- **Siblings checked:** f1040.digital_assets, s1.digital_income_if_assets, sales.bad_code, sales.code, sales.correct_basis, sales.covered, sales.digital, sales.proceeds, sales.special, sd.line10.d, sd.line10.e, sd.line10.g, sd.line10.h, sd.line1a.d, sd.line1a.e, sd.line1a.g, sd.line1a.h, sd.line1b.d, sd.line1b.e, sd.line1b.g, sd.line1b.h, sd.line2.d, sd.line2.e, sd.line2.g, sd.line2.h, sd.line3.d, sd.line3.e, sd.line3.g, sd.line3.h, sd.line8a.d, sd.line8a.e, sd.line8a.g, sd.line8a.h, sd.line8b.d, sd.line8b.e, sd.line8b.g, sd.line8b.h, sd.line9.d, sd.line9.e, sd.line9.g, sd.line9.h, sd.special_any (the lines that read sales.box, the predicates on its codes and the lines anchored on its pages; all unchanged: the fix is help text on the $sales roster, and a bad debt entered there takes the short-term code sales.box already gives it).
+- **Regression predictions:** wording only; no value of any fixture changes.
+- **Severity:** medium
+- **Tags:** sampled review, wording, fixed
+
+## BUG-1519 — sb.account_any / sb.asset_any: a >50% beneficiary of a domestic trust, a grantor trust's non-account foreign assets, signature authority by instruction, an account held in another's name for the filer, and a foreign deferred-pay or provident plan may be answered No
+
+- **Caught by:** the sampled reviews of the release of wave 2026-11-25 (claude-opus-5-5), adjudicated by the release agent's adjudicator E (claude-opus-5-5, judgment), 2026-11-30: gate:sb.foreign_any#1 (false_no).
+- **Source:** fincen114 p. 5, Financial Interest 2.a ('An agent, nominee, attorney, or a person acting in some other capacity on behalf of the United States person') and 2.e (a trust with 'a greater than 50 percent present beneficial interest'), Signature Authority ('by direct communication (whether in writing or otherwise)'); i8938 p. 8, 'If you are considered the owner under the grantor trust rules ... you have an interest in any specified foreign financial asset held by that part of the trust' and 'Report in Part VI your interest in the foreign pension plan or foreign deferred compensation plan'.
+- **Symptom:** A filer in one of these roles answers No to every outside-the-US helper; sb.line7a, sb.fbar_required and sb.form8938 are not asked, so a return that needs an FBAR or Form 8938 is not refused and line 7a is answered No. Information-return duties; no amount on lines 1 to 37 changes. Not walked.
+- **Where:** interview/2025/questions.yaml:1895 (sb.account_any help), interview/2025/questions.yaml:1902 (sb.asset_any help); forms/2025/sb.yaml:72, 82
+- **Proposed fix:** help only. sb.account_any: 'Count an account held in someone else's name for you, one you can move money from by instruction or online without signing, and one of a trust whose income or assets are more than half for you now.' sb.asset_any: 'Count what your own living (grantor) trust holds, and a deferred pay, provident or savings plan from a foreign employer or government.' Small, local wording fix; under the one-review-per-round rule it waits for the questions' next change. Left for the next change of the question or line under the one-review-per-round rule.
+- **Severity:** low
+- **Tags:** sampled review, open
+
+## BUG-1520 — sa.home_owner: a home held in the filer's revocable trust or single-member LLC may be answered No
+
+- **Caught by:** the sampled reviews of the release of wave 2026-11-25 (claude-opus-5-5), adjudicated by the release agent (claude-opus-5-5, judgment), 2026-11-30: false-no review gate:sa.home_asked#1 finding 3.
+- **Source:** i1040sca p. 6, Line 5b, 'Enter on line 5b the state and local taxes you paid on real estate you own'; p. 8, Line 8, 'A home mortgage is any loan that is secured by your main home or second home'.
+- **Symptom:** A filer whose home is titled in a revocable living trust or a disregarded single-member LLC may read 'owned a home' as the trust's or LLC's ownership and answer No; the mortgage interest and real estate tax questions are then not asked and Schedule A loses them (a lost deduction, tax overstated). Not walked.
+- **Where:** interview/2025/questions.yaml sa.home_owner (help).
+- **Proposed fix:** Help: 'Count a home held in your own revocable trust or in an LLC you alone own.' Left for the question's next change under the one-review-per-round rule.
+- **Severity:** low
+- **Tags:** sa, sampled review, wording, open
+
+## BUG-1521 — New York line 68 gate (f8863.paid): a separate-return filer who paid tuition for a spouse who is not a dependent, and tuition paid in 2025 for a term starting in early 2026, may be answered No
+
+- **Caught by:** the sampled reviews of the release of wave 2026-11-25 (claude-opus-5-5), adjudicated by the release agent (claude-opus-5-5, judgment), 2026-11-30: New York false-no review gate:f8863.paid#1 findings 0 and 2.
+- **Source:** ny_it272i p. 1, Spouses filing separately, 'based only on the amount of qualified college tuition expenses you paid (or that were treated as if paid by you) for yourself, your spouse, or a person whom you claim as a dependent'; ny_it201i p. 19, Line 68.
+- **Symptom:** f8863.paid asks about tuition for 'you (or, on a joint return, your spouse) or for a dependent you claim'. A married-filing-separately New York filer who paid the spouse's tuition answers No, so ny_it201.ask.college_tuition is not asked and the IT-272 refusal is missed (the credit is lost, tax overstated). A December 2025 payment for a January 2026 term may also be left out. Not walked.
+- **Where:** interview/2025/questions.yaml f8863.paid (prompt, help); forms/ny/2025/ny_it201.yaml ny_it201.gate.college_tuition.
+- **Proposed fix:** Help: 'On a separate return, count tuition you paid for your spouse; count tuition paid in 2025 for a term starting in the first three months of 2026.' Left for the question's next change under the one-review-per-round rule.
+- **Severity:** low
+- **Tags:** ny, f8863, sampled review, wording, open
+
+## BUG-1522 — Closure: BUG-1458 is fixed (its whole entry is the Schedule C case BUG-1488 fixed)
+
+- **Closes:** BUG-1458
+- **Closure:** fixed
+- **Caught by:** the release agent of wave 2026-11-25 (claude-opus-5-5, judgment), 2026-11-30: reports/bug_status.md listed BUG-1458 open with no task row, because BUG-1488's Closes field reads 'BUG-1458 and BUG-1426, in part' and the partial applied to both.
+- **Evidence:** forms/2025/sc.yaml: sc.at_risk_prior is an input asked of every business and sc.line1 refuses when it is Yes (remedy 'A business with Form 6198 on an earlier return, or a loss held back because amounts were not at risk, can carry that loss into 2025 ...'), which is the proposed fix of BUG-1458; BUG-1458 names no K-1 part (that part is BUG-1426's, open under T-367).
+- **Tags:** sc, closure, fixed

@@ -1,0 +1,29 @@
+claims:
+  - item: "eic.step1_ssn"
+    sentences:
+      - quote: "However, if “Valid for Work Only With DHS Authorization” is printed on your social security card, your SSN is valid for EIC purposes only as long as the DHS authorization is still valid."
+        page: "i1040gi p. 45"
+      - quote: "If your social security card reads “Valid for work only with INS authorization” or “Valid for work only with DHS authorization,” you have a valid SSN, but only if that authorization is still valid."
+        page: "p596 p. 5"
+      - quote: "However, if you or your spouse were issued an SSN that wasn’t valid for the EIC, but by the due date of your 2025 return (including extensions) you or your spouse became eligible for a social security card without “Not valid for employment” printed on it, you may claim the EIC on an original or amended 2025 return even if the social security card wasn’t updated by the due date of your 2025 return (including extensions)."
+        page: "p596 p. 5"
+    why_uncovered: "eic.step1_ssn uses only one rule: an SSN marked \"Not Valid for Employment\" and issued only for federally funded benefits is not valid. No question, input or refusal checks whether a card limited to work with DHS (or INS) authorization still has valid authorization. Nothing checks for a filer who became eligible for an unrestricted card by the due date of the return but still holds the old card. The first rule can turn a valid-looking SSN into an invalid one, and the second can turn an invalid-looking SSN into a valid one."
+    effect: "eligibility"
+  - item: "eic.wsb_se"
+    sentences:
+      - quote: "Don’t include on these lines any statutory employee income, any net profit from services performed as a notary public, any amount exempt from self-employment tax as the result of the filing and approval of Form 4029 or Form 4361, or any other amounts exempt from self-employment tax."
+        page: "i1040gi p. 47"
+    why_uncovered: "eic.wsb_se takes Worksheet B lines 1e and 2c from Schedule SE and Schedule C line 31. No input or refusal removes net profit from notary public services or amounts exempt from self-employment tax under an approved Form 4029. This matters most in Part 2, where Schedule C line 31 is used directly. The existing refusals cover only clergy (Form 4361) and statutory employees, not notary income or Form 4029 exemptions."
+    effect: "amount"
+  - item: "eic.check_27c"
+    sentences:
+      - quote: "Check the box on line 27c if you do not want to claim the earned income credit or if you have been instructed to check the box in the instructions for line 27a."
+        page: "i1040gi p. 43"
+    why_uncovered: "eic.check_27c says outright that the filer's own choice not to claim the EIC is not asked. No question or refusal covers it, so a filer who chooses not to claim still gets a credit on line 27a and no check on line 27c."
+    effect: "amount"
+  - item: "eic.us_home"
+    sentences:
+      - quote: "If your main home (and spouse’s if filing a joint return) was in the United States for more than half of 2025, check the box to the right of the address block on page 1 of Form 1040 or 1040–SR."
+        page: "i1040gi p. 42"
+    why_uncovered: "eic.us_home asks whether the main home was in the United States, but no encoded item checks the box to the right of the address block on Form 1040 page 1 when the answer is yes. This box is required both for filers with no qualifying child and, through Step 3, for filers with a qualifying child."
+    effect: "presentation"

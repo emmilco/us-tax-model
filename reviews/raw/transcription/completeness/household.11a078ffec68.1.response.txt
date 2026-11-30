@@ -1,0 +1,47 @@
+```yaml
+claims:
+  - item: "household.filing_status_conflict"
+    sentences:
+      - quote: "Generally, a married couple can't file a joint return if either spouse is a nonresident alien at any time during the year."
+        page: "i1040gi p. 13"
+      - quote: "To make either choice for 2025, you and your spouse must file a joint return and attach a statement, signed by both spouses, to your return."
+        page: "i1040gi p. 14"
+      - quote: "If you and your spouse are making either of these choices to be treated as U.S. residents for 2025, check the box in the Filing Status section and enter the name of the nonresident spouse or dual-status spouse(s) (whichever applies to you) in the entry space."
+        page: "i1040gi p. 14"
+    why_uncovered: "The filing-status conflict gate only compares the filing status with marriage, death and divorce facts. No question, check or refusal covers a joint return where a spouse was a nonresident alien during the year and no resident election was made. Nothing asks about the election statement or the Filing Status box and name entry either. The nonresident alien question in considered_unmarried applies only to head of household, and the EIC refusal for nonresident aliens on another form covers only the EIC."
+    effect: "eligibility"
+  - item: "household.test2_persons"
+    sentences:
+      - quote: "A person can't qualify more than one taxpayer to use the head of household filing status for the year."
+        page: "p501 p. 10"
+      - quote: "You can claim head of household filing status if all the following statements are true."
+        page: "p501 p. 9"
+      - quote: "In the year of the kidnapping, the child lived with you for more than half the part of the year before the kidnapping."
+        page: "p501 p. 10"
+      - quote: "You would have qualified for head of household filing status if the child hadn't been kidnapped."
+        page: "p501 p. 10"
+    why_uncovered: "The Test 2 count and the absence gate deal only with temporary absences. The kidnapped-child rule is excluded only for qualifying surviving spouse (inside the qss_eligible question), and nothing refuses or asks about it for head of household. Nothing asks whether the same person also qualifies another taxpayer for head of household."
+    effect: "eligibility"
+  - item: "household.hoh_eligible"
+    sentences:
+      - quote: "If the child isn't claimed as your dependent, enter the child's name in the entry space below qualifying surviving spouse."
+        page: "i1040gi p. 14"
+    why_uncovered: "There is a notice for the spouse's name on a married filing separately return. Nothing tells a head of household filer to enter the name of a qualifying child who isn't claimed as a dependent (Test 2 items 2–4)."
+    effect: "presentation"
+  - item: "household.qss_eligible"
+    sentences:
+      - quote: "If the child isn't claimed as your dependent, enter the child's name in the entry space."
+        page: "i1040gi p. 15"
+    why_uncovered: "The qss_no_child_notice only asks the filer to list a child among the household members. Nothing tells the filer to enter the name of a child who isn't claimed as a dependent in the Filing Status entry space."
+    effect: "presentation"
+  - item: "household.hsa_both"
+    sentences:
+      - quote: "If you and your spouse are considered covered by a family HDHP, you are considered covered by a family HDHP regardless of whether you file jointly or separately."
+        page: "i8889 p. 4"
+      - quote: "Spouses who have separate HSAs and had family coverage under an HDHP at any time during 2025, use the following rules to figure the amount on line 6."
+        page: "i8889 p. 7"
+      - quote: "After that reduction, the contribution limit is split equally between the spouses unless you agree on a different division."
+        page: "p969 p. 6"
+    why_uncovered: "The HSA spouse helpers (hsa_both, hsa_family_sum, hsa_step1_sum, hsa_share_sum) count only Forms 8889 for people on the return, so they work only on a joint return. On a married filing separately return, the spouse with family coverage isn't on the return. Nothing asks about that spouse's coverage or HSA, or about the agreed split, and there is no refusal for this case."
+    effect: "amount"
+```

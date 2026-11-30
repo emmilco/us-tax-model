@@ -1,4 +1,110 @@
-# 2026-11-25: released `r2026.11.25.1`, the 2026-11-24 wave (the owner's order of 2026-11-23 worked through)
+# 2026-11-30: released `r2026.11.30.1`, the 2026-11-25 wave (backlog clearance; tracked review evidence)
+
+**State (2026-11-30).** The release `r2026.11.30.1` is `next`'s tip at the time of release, on `main` and `next`
+(`git describe --tags --match 'r*'`). It holds the 2026-11-25 wave, integrated on `next` in three steps and released by
+the commit after them: `b30437d9` (batch w2a: lanes infra, claimsfix, tools, docs, ty26c), `01295ef1` (batch w2b: lanes
+corpus, lows-af, lows-gr, lows-sz, lows-ny), `ff52a518` (lane iorder: interview order, keyed generated returns, gated
+inputs, year-guarded baselines, its mutation reports and the T-276 sweep), then the release commit (agent-run fold, the
+release's reviews ruled, three medium wording defects fixed, release-prep findings, this bookkeeping). Each commit's
+message lists its lanes, merge resolutions and reviews. Open bugs: 43, every one with a `TASKS.md` row
+(`reports/bug_status.md`), none of medium or high severity confirmed by a ruling; the release allowed none.
+
+**Raw review evidence is tracked.** The raw model requests, replies and metadata the review records name live under
+`reviews/raw/` (tools/README.md, "Raw review evidence and the scratch folders"); every review tool writes its receipt
+there, and the light step `raw_evidence` fails on a record naming a raw file the tree does not hold. `.transcription/`
+and `.classm/` are scratch, but for the cost ledger. A fresh clone of the published `main`, with `npm install` and no
+local data, runs every light-tier check green (checked after w2a, after w2b and on the released `main`).
+`worktree_data.py clone` copies only what checks read; engine intermediates are deleted after each run.
+
+**Claims.** Lanes commit as they go on their own branches; the `inputs` claim is held only on the integration path
+(`next`, `integrate*`), and a lane commit is refused only for a new input id another live branch defines differently
+(`CLAUDE.md`, "How a wave of lanes runs"). This wave's lanes still ran staged-only; the next wave's lanes commit.
+
+**The release's reviews** (claude-opus-5-5, $46.29 in the cost ledger): class M of person, whole form ($31.86; 10
+disagreements, all the model summing W-2 box 1 where `person.wages` is boxes 3 and 7, ruled model error); the sampled
+reviews the gate required: completeness of 14 federal forms and `ny_it201` (63 claims), 43 screen and 35 false-no samples
+federal and New York ($13.90); five units again after the fixes below ($0.53). Adjudicated by five Opus agents and the
+release agent under RUBRIC2. Three medium defects found and fixed in wording: BUG-1498 (New York line 68 asked only
+whether the filer or spouse paid tuition), BUG-1508 (a home owner's boat, camper or mobile-home loan interest, which no
+Form 1098 shows), BUG-1518 (a nonbusiness bad debt left off the sales roster). BUG-1500 (New York late payment) was
+proposed medium and filed low by the release agent: line 75 holds only estimated and extension payments. 21 lows filed
+open (BUG-1499 to BUG-1521 less the three fixed) and given to T-367; BUG-1522 records that BUG-1458 is fixed.
+
+**The efficiency list (owner, 2026-11-30), from the next wave on:** smaller lanes (context size drives the cache reads);
+a planning scout that checks every row and bug against the tree before lanes launch; no paid review whose outcome is
+mechanical, exempted in the rule (T-369); line-scoped class M (T-370); integrators commit before long waits and keep a
+state file; one review round per form per lane. Measured since 2026-11-24 before this release: 783 paid review calls,
+$245.00 (class M $103); 46 agent runs.
+
+**Readings decided under the owner's delegation of 2026-11-24** (each registered with its alternative and how to reverse
+it): `amb.2025.household_carer_relative_home` (BUG-1436, wording only; `ambiguities/2025.yaml`),
+`amb.ny.2025.foreign_no_w2` (BUG-0424: foreign earned income without a Form W-2 refuses; `ambiguities/ny/2025.yaml`),
+and the 2026 operations for Schedule 1 line 14's moving expenses (C-PRI-11: `scope.armed_forces` also asks about the
+intelligence community, so a Yes reaches the moving refusal, rather than a separate intelligence-community screen;
+`changes/2026/scope.moving.yaml`).
+
+**Waiting on the owner:** T-326; whether refusal reach stays in the light tier; the Roth path's own-compensation test
+(BUG-1416); T-355; T-354; T-312; T-305. **Waiting on the IRS:** the final 2026 documents (T-011, T-322, T-328; the
+archive refresh of 2026-11-30 brought the final Schedule B and Form 4137, and reposted drafts of i8995 and i6251).
+
+**Records to know:** the wave's coordinator record (`queue.md`, with the efficiency list), lane message files and the
+release state file are in the main checkout's `.claude/wave-2026-11-25/` (untracked). Its lane worktrees are archived.
+
+## State
+
+<!-- figures:handoff-state -->
+<!-- Generated by tools/doc_figures.py (check-all runs it with --check); do not edit between these markers. -->
+
+- **Last release:** `r2026.11.25.1` (2026-11-25), the newest release tag before this commit; `git describe --tags
+  --match 'r*'` gives the commits after it (a file cannot name the commit that holds it).
+- **Figures**, read from this tree: `BUG_INVENTORY.md` 1,522 entries (highest BUG-1522), 43 open, 43 of them covered
+  by a `TASKS.md` row (`reports/bug_status.md`); `TASKS.md` 58 rows not done; scoreboard 693 of 4,114 computed lines
+  (16.8%, `reports/2025/evidence.md`); estimated filer coverage 85.9% of returns (`reports/2025/filer_coverage.md`);
+  171 ambiguity entries, 165 linked to a line (`ambiguities/2025.yaml`).
+<!-- /figures:handoff-state -->
+
+- **Tax years:** 2025 is the only adopted year (`years.json`). 2026 is prepared, not adopted: the definition changes as
+  operations in `changes/2026/`, parameters and tables staged in `research/ty2026/`, plan in `docs/ty2026/ADOPTION.md`.
+- **Reviews:** a form is satisfied by any qualified family's current log (`tools/transcription/families.json`); new
+  review calls run on Claude (`claude-opus-5-5`).
+
+## What governs the work
+
+Normative documents, by the kind of work. Read the one that applies before the first change.
+
+| Work | Read |
+| --- | --- |
+| Any work | `CLAUDE.md` (the owner's standing rules: models, inference cost, worktrees, background waits, parallel lanes); `docs/consolidation_charter.md` (architecture, the verification system, the order of work, the documentation conventions in section 6) |
+| Validation, rulings, human review | `docs/2026-10-24_validation_policy.md` |
+| Adding or changing an interview question, topic or form | `docs/2026-11-13_interview_construction_protocol.md` |
+| Bringing a refused form or situation into scope | `docs/2026-11-15_coverage_expansion_protocol.md` (owner decision 2026-11-15) |
+| Releases and the check tiers | `docs/2026-11-05_release_gating_design.md` (approved 2026-11-05); `tools/README.md` ("Review rerun guards"; "Sampled completeness, screen and false-no reviews") |
+| Tax year 2026 | `docs/ty2026/ADOPTION.md`; `docs/2026-11-14_year_change_operations.md`; `changes/2026/README.md` |
+| New York | `docs/ny/INTEGRATION.md`; `docs/ny/2026-11-14_ny_year_handling.md` |
+
+**Standing decisions** are in `CLAUDE.md`, `handoffs/HANDOFF-HARDENING-1.md` (the owner's decisions of the hardening
+phase), `docs/provisional/DECISIONS.md` (questions of the interview redraft settled by the coordinator under the
+owner's delegation of 2026-11-14; each says how to reverse it) and the `TASKS.md` rows that name an owner decision
+(T-326 lists the 2026 preparation decisions taken on the owner's behalf, for the owner to confirm).
+
+## What is a record, not guidance
+
+These are records of past work. Cite them as evidence of what an agent did or found on a date; never follow them as
+instructions, and check any claim in them against the tree before relying on it:
+
+- `docs/provisional/lanes/` (one note per agent lane, with the lanes' `*_work/` scratch), `docs/provisional/walks/`,
+  `docs/provisional/map_work/`, and `docs/provisional/STATUS.md`, `MAP.md`, `NORMS.md` (the redraft's working
+  documents, superseded by the landing and the interview construction protocol). See `docs/provisional/README.md`.
+- `docs/records/` (dated folders of a round's lane briefs, design scouts and coordinator notes, kept verbatim as worked
+  examples for the coverage expansion protocol's section 8.7; placeholder ids in them are not rewritten).
+- `handoffs/`, except `HANDOFF-HARDENING-1.md`; the archive of this file.
+- Dated documents in `docs/` other than the normative ones above: each is a point-in-time document.
+
+## Next
+
+The order of work is at the top of `TASKS.md`. Open owner-facing points and open work are listed in the entry above.
+
+# 2026-11-25: released `r2026.11.25.1`, the 2026-11-24 wave (the owner's order of 2026-11-23 worked through; superseded by the entry above where they differ)
 
 **State (2026-11-25).** The release `r2026.11.25.1` is `next`'s tip at the time of release, on `main` and `next`
 (`git describe --tags --match 'r*'`). It holds the 2026-11-24 wave, integrated on `next` in five commits and released
@@ -48,90 +154,3 @@ extended through this release, has now been used; whether it continues is the ow
 
 **Records to know:** the wave's coordinator record and every lane's message and state file are in the main checkout's
 `.claude/wave-2026-11-24/` (untracked). Its worktrees are archived.
-
-## State
-
-<!-- figures:handoff-state -->
-<!-- Generated by tools/doc_figures.py (check-all runs it with --check); do not edit between these markers. -->
-
-- **Last release:** `r2026.11.25.1` (2026-11-25), the newest release tag before this commit; `git describe --tags
-  --match 'r*'` gives the commits after it (a file cannot name the commit that holds it).
-- **Figures**, read from this tree: `BUG_INVENTORY.md` 1,497 entries (highest BUG-1497), 23 open, 22 of them covered
-  by a `TASKS.md` row (`reports/bug_status.md`); `TASKS.md` 56 rows not done; scoreboard 693 of 4,114 computed lines
-  (16.8%, `reports/2025/evidence.md`); estimated filer coverage 85.9% of returns (`reports/2025/filer_coverage.md`);
-  171 ambiguity entries, 165 linked to a line (`ambiguities/2025.yaml`).
-<!-- /figures:handoff-state -->
-
-- **Tax years:** 2025 is the only adopted year (`years.json`). 2026 is prepared, not adopted: the definition changes as
-  operations in `changes/2026/`, parameters and tables staged in `research/ty2026/`, plan in `docs/ty2026/ADOPTION.md`.
-- **Reviews:** a form is satisfied by any qualified family's current log (`tools/transcription/families.json`); new
-  review calls run on Claude (`claude-opus-5-5`).
-
-## What governs the work
-
-Normative documents, by the kind of work. Read the one that applies before the first change.
-
-| Work | Read |
-| --- | --- |
-| Any work | `CLAUDE.md` (the owner's standing rules: models, inference cost, worktrees, background waits, parallel lanes); `docs/consolidation_charter.md` (architecture, the verification system, the order of work, the documentation conventions in section 6) |
-| Validation, rulings, human review | `docs/2026-10-24_validation_policy.md` |
-| Adding or changing an interview question, topic or form | `docs/2026-11-13_interview_construction_protocol.md` |
-| Bringing a refused form or situation into scope | `docs/2026-11-15_coverage_expansion_protocol.md` (owner decision 2026-11-15) |
-| Releases and the check tiers | `docs/2026-11-05_release_gating_design.md` (approved 2026-11-05); `tools/README.md` ("Review rerun guards"; "Sampled completeness, screen and false-no reviews") |
-| Tax year 2026 | `docs/ty2026/ADOPTION.md`; `docs/2026-11-14_year_change_operations.md`; `changes/2026/README.md` |
-| New York | `docs/ny/INTEGRATION.md`; `docs/ny/2026-11-14_ny_year_handling.md` |
-
-**Standing decisions** are in `CLAUDE.md`, `handoffs/HANDOFF-HARDENING-1.md` (the owner's decisions of the hardening
-phase), `docs/provisional/DECISIONS.md` (questions of the interview redraft settled by the coordinator under the
-owner's delegation of 2026-11-14; each says how to reverse it) and the `TASKS.md` rows that name an owner decision
-(T-326 lists the 2026 preparation decisions taken on the owner's behalf, for the owner to confirm).
-
-## What is a record, not guidance
-
-These are records of past work. Cite them as evidence of what an agent did or found on a date; never follow them as
-instructions, and check any claim in them against the tree before relying on it:
-
-- `docs/provisional/lanes/` (one note per agent lane, with the lanes' `*_work/` scratch), `docs/provisional/walks/`,
-  `docs/provisional/map_work/`, and `docs/provisional/STATUS.md`, `MAP.md`, `NORMS.md` (the redraft's working
-  documents, superseded by the landing and the interview construction protocol). See `docs/provisional/README.md`.
-- `docs/records/` (dated folders of a round's lane briefs, design scouts and coordinator notes, kept verbatim as worked
-  examples for the coverage expansion protocol's section 8.7; placeholder ids in them are not rewritten).
-- `handoffs/`, except `HANDOFF-HARDENING-1.md`; the archive of this file.
-- Dated documents in `docs/` other than the normative ones above: each is a point-in-time document.
-
-## Next
-
-The order of work is at the top of `TASKS.md`. Open owner-facing points and open work are listed in the entry above.
-
-# 2026-11-24: released `r2026.11.24.1`; next release prioritizes process and tool fixes, then open bugs, then 2026 (superseded by the entry above where they differ)
-
-**State (2026-11-24).** Release `r2026.11.24.1` is `main` = `d63d282a`, pushed with its tag; `next` is `main` plus this
-commit. The release holds every lane of the 2026-11-22/23 wave (the entry below lists its integration commits) and the
-release preparation after it: T-353 (`7466debd`, the 67 year-drifting ids and the two s2 add-back helpers renamed),
-`f2377cc2` and `2bbcb319` (year changes apply again, review debt cleared, full-tier findings), `4c8ebd83` (sampled
-reviews ruled, BUG-1202 fixed), `d63d282a` (mutation lanes A to H, the defaults fill of `scope.trade_act_repaid` and
-`scope.remic` into the no-default fixture files, the engine differential repaired). It was tagged on a release-mode
-full run green on tree `4a9ff814`; no open bug was allowed. Every linked worktree is archived; only `main` and `next`
-remain as branches (the others are local `archive/*` tags).
-
-**Autonomy (owner, 2026-11-24).** Through the next release (the one after `r2026.11.24.1`), the owner's grant of
-2026-11-22 stands: operate autonomously and treat any course of action the coordinator would recommend as approved.
-Decisions taken under it are recorded where the work is (briefs, commit messages, bug entries, ambiguity entries) and
-reported to the owner. Still referred to the owner: choices between readings of the tax law that change amounts
-(ambiguity entries marked for the owner), releasing with `--allow-open-bugs`, any `--no-verify`, pushing anything other
-than a release, and any change to this grant. How the work is run: `CLAUDE.md`, "How a wave of lanes runs".
-
-**Owner direction (2026-11-23) for the next release.** In order: (1) process and tool fixes, first those that cut
-development time and cost; (2) all open bugs; (3) 2026 and model work. Coverage expansion is frozen until all three are
-done; fixes inside existing coverage count as bugs. The ranked work is at the top of `TASKS.md`; its source is the bug
-characterization in the main checkout, `.claude/scouts-2026-11-23/bug-characterization.md` (untracked): 212 defects
-and 107 closures since `r2026.11.16.1`, 63 defects open at the time, and 25 candidate new instances not yet confirmed.
-
-**Owner decisions of 2026-11-23** are in the entry below (EIC, HSA split, charity band).
-
-**Records to know:** the 68 agent-run rows of 2026-11-22/23 that sat uncommitted in the main checkout's
-`research/costs/agent_runs.jsonl` are in `<git common dir>/agent-runs/pending.jsonl` (copy of the file before the move:
-`.claude/wave-2026-11-22/agent-runs-backup/`); they reach the ledger at the next fold. BUG-1114 is closed by BUG-1225
-(fixed by BUG-1182). Several items the entry below lists as open were done in the release preparation (the year-change
-operations, the pinned mutation arguments, the review debt, BUG-1214's reaches); check each against `reports/bug_status.md`
-before relying on the list.

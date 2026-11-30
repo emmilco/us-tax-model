@@ -415,27 +415,25 @@
    "gate": "sb.bond_special"
   },
   "unruled:ira#1.1": {
-   "class": "covered",
-   "evidence": "i1040gi p. 95, items 7 and 8. person.ira_trad, the source of the contribution total, has the help 'Leave out rollovers, repayments of a reservist distribution, money you deducted on your 2024 return, ... trustee's fees billed separately, and SEP or SIMPLE contributions'. (Same claim as an earlier subject, rechecked.)",
-   "subject_sha": "fb75e005e383783291ba0bcf8ff6ee19dcb05744da7c82bb95e4e0c37a57db33",
-   "line": "person.ira_trad"
+   "class": "out of scope",
+   "evidence": "p590a p. 35 (excess over $7,000/$8,000). Besides ira.over_comp, the person form refuses on person.ira_over_limit: \"Your traditional and Roth IRA contributions for 2025 are together more than $7,000 ($8,000 if age 50 or older), an excess contribution, which is outside this tool.\" person.ira_excess_gate refuses on person.ira_extra_left, whose question names \"more than $7,000, or $8,000 if age 50 or older at the end of 2025\". The 6% tax and the i1040gi p. 95 item 10 rules are never reached.",
+   "subject_sha": "98ffd18b381fa6fb63dd5d1bf51fa9cf9ca0e0dc5928bbc34f9015c8e24f98f6",
+   "gate": "person.ira_over_limit",
+   "adjudication": "release agent of wave 2026-11-25 (claude-opus-5-5, judgment), 2026-11-30"
   },
   "unruled:ira#1.2": {
-   "class": "out of scope",
-   "evidence": "i1040gi p. 95; i8606 p. 5; p590a p. 35. person.ira_over_limit ('This person's traditional and Roth IRA contributions for 2025 together are more than the applicable amount') refuses contributions over the $7,000/$8,000 dollar limit, not only over compensation. person.ira_extra_left's help states 'The limit for traditional and Roth IRAs together is $7,000 ($8,000 if you were 50 or older ...)'. (Same claim as an earlier subject, rechecked.)",
-   "subject_sha": "fb75e005e383783291ba0bcf8ff6ee19dcb05744da7c82bb95e4e0c37a57db33",
-   "gate": "person.ira_over_limit"
+   "class": "covered",
+   "evidence": "i1040gi p. 95, item 8: \"Don't include trustees' fees that were billed separately\". The source of person.ira_trad (summed into ira.line11a) says \"do not include ... trustees' fees billed separately\", and its interview help says \"Leave out ... trustee's fees billed separately\".",
+   "subject_sha": "98ffd18b381fa6fb63dd5d1bf51fa9cf9ca0e0dc5928bbc34f9015c8e24f98f6",
+   "line": "person.ira_trad",
+   "adjudication": "release agent of wave 2026-11-25 (claude-opus-5-5, judgment), 2026-11-30"
   },
   "unruled:ira#1.3": {
    "class": "covered",
-   "evidence": "i1040gi p. 96, 'You are also covered by a plan if you were self-employed and had a SEP, SIMPLE, or qualified retirement plan.' person.ira_cov is person.ira_work_plan or person.ira_se_plan. person.ira_se_plan is true when the person has a Schedule C and person.plan ('Did you put money into a SEP IRA or a SIMPLE IRA for yourself for 2025, as a self-employed person?') is not none; it is asked per person, so it applies to the spouse on line 1b. A self-employed qualified plan such as a solo 401(k) is refused by scope ('a retirement plan of your own business other than a SEP or a SIMPLE').",
-   "subject_sha": "fb75e005e383783291ba0bcf8ff6ee19dcb05744da7c82bb95e4e0c37a57db33",
-   "line": "person.ira_cov"
-  },
-  "unruled:ira#1.4": {
-   "class": "presentation",
-   "evidence": "i1040gi p. 96, 'If you are married filing separately and you lived apart from your spouse for all of 2025, check the box on line 20.' The lived-apart answer is asked and used for the amounts (deemed coverage and the line 2 amount). The Schedule 1 line 20 checkbox is a mark on the printed form and changes no amount. (Same claim as an earlier subject, rechecked.)",
-   "subject_sha": "fb75e005e383783291ba0bcf8ff6ee19dcb05744da7c82bb95e4e0c37a57db33"
+   "evidence": "i1040gi p. 96: \"If you are married filing separately and you lived apart from your spouse for all of 2025, check the box on line 20.\" s1.line20_box (printed \"20 (box)\") is household.mfs_apart_all_year when there are traditional IRA contributions. The reviewer looked only at the ira form.",
+   "subject_sha": "98ffd18b381fa6fb63dd5d1bf51fa9cf9ca0e0dc5928bbc34f9015c8e24f98f6",
+   "line": "s1.line20_box",
+   "adjudication": "release agent of wave 2026-11-25 (claude-opus-5-5, judgment), 2026-11-30"
   },
   "unruled:ltc#1.1": {
    "class": "out of scope",
@@ -530,27 +528,31 @@
    "evidence": "Same as rf4562#1.3, for line 19j (nonresidential real property placed in service in 2025): land excluded by rprop.basis and its help; placed-in-service date asked as first ready and available for rent (rprop.month/rprop.year); a 2025 like-kind exchange or involuntary conversion is refused at sd.other_forms (eval: sd.sold_other and sd.business_property true refuse f1040.line11a at sd.other_forms)."
   },
   "unruled:s179#1.1": {
-   "class": "out of scope",
-   "gate": "asset.screened",
-   "evidence": "p946 pp. 17-18; i4562 p. 5. Checked per property: a trade-in, like-kind exchange, involuntary conversion or purchase from a related person is asset.got_other ('Did you get it with a trade-in, in an exchange, ... from a relative or a business you control'), and use predominantly outside the United States is asset.outside_use; both make asset.screened true, which refuses the property. Land is real property, refused by asset.screened; land improvements, investment property, property bought and leased to others (with the noncorporate-lessor exceptions in the help) and use by exempt, governmental or foreign users are asset.not179, and an election on such property is refused by asset.s179_bad ('or it is not section 179 property'). The $31,300 heavy SUV cap is applied to vehicles (a scveh entry) by scveh.suv_cap and scveh.s179_bad. So no disqualified or traded-in cost reaches line 6.",
-   "subject_sha": "d31b8bad1d79b3f6a0c87083ea94b2ef0e432f895d705e580d5edf202e6a8268"
+   "class": "covered",
+   "evidence": "The reviewer missed the asset roster. asset.not179 asks whether the property is 'a land improvement (such as a swimming pool, paved parking area ...)', 'property you purchased and lease to others, unless ...', or used by a tax-exempt organization, government or foreign person; asset.kind_excluded asks about 'a building or part of one, land'; asset.outside_use asks about use 'mostly outside the United States'; asset.is_section179 drops such property from line 2 and asset.s179_bad refuses an election on it (p946 p. 17, 'Land and land improvements do not qualify as section 179 property').",
+   "subject_sha": "78732d2d988f1bf25360a7a5d934f8238c0930cdb8eab0bbb6954de6697c6367",
+   "line": "asset.is_section179",
+   "adjudication": "release agent of wave 2026-11-25 (claude-opus-5-5, judgment), 2026-11-30"
   },
   "unruled:s179#1.2": {
    "class": "out of scope",
-   "evidence": "p946 pp. 18-19, Joint return after filing separate returns: 'If you and your spouse elect to amend your separate returns by filing a joint return after the due date'. That joint return replaces separate returns already filed, an amended return (Form 1040-X); the tool prepares the original 2025 return and asks nothing about earlier filings. A separate return with a section 179 election or carryover is itself refused (s179.mfs at s179.line5), so no separate return made by this tool carries an election. No gate names the amended case; residual accepted as before (earlier s179#1.4).",
-   "subject_sha": "d31b8bad1d79b3f6a0c87083ea94b2ef0e432f895d705e580d5edf202e6a8268"
+   "evidence": "asset.got_other ('Did you get it with a trade-in, in an exchange, as a replacement ...') and scveh.got_other feed asset.screened / scveh.screened, which refuse the property ('Form 4562 property outside this tool (... exchange ...)'); so the i4562 p. 5 rule 'Include only the excess of the cost of the property over the value of the property traded in' is never needed on a computed return.",
+   "subject_sha": "78732d2d988f1bf25360a7a5d934f8238c0930cdb8eab0bbb6954de6697c6367",
+   "gate": "asset.screened",
+   "adjudication": "release agent of wave 2026-11-25 (claude-opus-5-5, judgment), 2026-11-30"
   },
   "unruled:s179#1.3": {
-   "class": "out of scope",
-   "gate": "sc.screened",
-   "evidence": "i4562 p. 5; p946 p. 19, active conduct means meaningful participation. s179.income_sc sums person.income179, i.e. Schedule C line 31 before section 179 only. Every Schedule C is asked sc.passive (line G: 'did you yourself do all or most of the work of this business, or work in it more than 500 hours?', with the other material-participation tests in the help); a No makes sc.screened true and refuses the business. Material participation is a stricter test than meaningful participation, so every business counted is actively conducted. The one Yes not based on work, an oil or gas working interest, deducts depletion, which sc.special refuses (same gate). Other trades or businesses (partnerships, rentals, farms) are refused by scope.schedule1.",
-   "subject_sha": "d31b8bad1d79b3f6a0c87083ea94b2ef0e432f895d705e580d5edf202e6a8268"
+   "class": "covered",
+   "evidence": "scveh.suv asks the SUV definition, scveh.suv_cap and scveh.s179_bad refuse an election above $31,300 ('A section 179 election must not exceed ... $31,300 for an SUV', p946 p. 18), and scveh.s179_line10 limits section 179 on a passenger automobile to the first-year limit ('not more than line 9 for a passenger automobile', p946 p. 17).",
+   "subject_sha": "78732d2d988f1bf25360a7a5d934f8238c0930cdb8eab0bbb6954de6697c6367",
+   "line": "scveh.s179_this_year_ok",
+   "adjudication": "release agent of wave 2026-11-25 (claude-opus-5-5, judgment), 2026-11-30"
   },
   "unruled:s179#1.4": {
    "class": "out of scope",
-   "gate": "sc.ho_both_limits",
-   "evidence": "p946 p. 19, the eight steps 'if you have a taxable income limit for some other deduction'. The steps are needed only when each limit depends on the other. i4562 p. 5, Line 11: business income is 'computed without regard to any section 179 expense deduction, the deduction for one-half of self-employment taxes ... or any net operating loss deduction'. It does not subtract self-employed retirement contributions (Schedule 1), so the SEP or SIMPLE limit (person.plan) is figured after line 12 in one pass, which is what the encoding does. The interdependent case this tool can reach, the home office simplified-method gross income limit together with the section 179 business income limit, is refused by sc.ho_both_limits at sc.ho_both ('Figuring two income-based limits in the order of Pub. 946 is outside this tool').",
-   "subject_sha": "d31b8bad1d79b3f6a0c87083ea94b2ef0e432f895d705e580d5edf202e6a8268"
+   "evidence": "p946 pp. 18-19: 'If you and your spouse elect to amend your separate returns by filing a joint return after the due date' describes an amended filing replacing two filed separate returns; the tool prepares only an original 2025 return (forms/2025/f1116.yaml: 'an amended 2024 return, which this tool does not prepare'), and s179.mfs refuses any section 179 amount on the separate returns themselves.",
+   "subject_sha": "78732d2d988f1bf25360a7a5d934f8238c0930cdb8eab0bbb6954de6697c6367",
+   "adjudication": "release agent of wave 2026-11-25 (claude-opus-5-5, judgment), 2026-11-30"
   },
   "unruled:s1a#1.1": {
    "class": "covered",
@@ -592,37 +594,38 @@
    "bug": "BUG-0795"
   },
   "unruled:sales#1.1": {
-   "class": "real gap",
-   "evidence": "p550 p. 61. sales.correct_basis's inherited-property bullet gives fair market value at death without the 2010 Form 8939 exception, which only the holding-period bullet of sales.box names. The i8949 p. 6 explanation of a non-cost basis is an attachment (presentation). No existing entry found.",
-   "subject_sha": "a19a2f7e070f772e6f846c07c2843622953712e51d049acac1873ee6ed8c71aa",
-   "bug": "BUG-1457"
+   "class": "out of scope",
+   "evidence": "Every case is screened in sd: sd.small_business_stock ('lose money on stock that a small company issued to you ... (section 1244 or section 1242 stock)') covers section 1244 and SBIC stock, sd.trader_election ('under a mark-to-market election made in an earlier year') covers the 475(f) trader, and a sale of farmland is a sale of real estate used in a business (sd.sold_other, sd.business_property); all refuse through sd.other_forms (p550 pp. 80-81; i1040sd pp. 4-5).",
+   "subject_sha": "bee57d5ff383885518839ad76de75ec3b7b9c1004fe86fda0d259f29c62776f0",
+   "gate": "sd.other_forms",
+   "adjudication": "release agent of wave 2026-11-25 (claude-opus-5-5, judgment), 2026-11-30"
   },
   "unruled:sales#1.2": {
-   "class": "presentation",
-   "evidence": "i1040sd p. 6: the short-sale rules choose box C, F, I or L of Form 8949, a reporting category; proceeds, basis and the short- or long-term class (sales.box's short-sale bullets) are unchanged, so no amount moves.",
-   "subject_sha": "a19a2f7e070f772e6f846c07c2843622953712e51d049acac1873ee6ed8c71aa"
+   "class": "covered",
+   "evidence": "sales.box gives the general rule 'To count the holding period, begin on the day after you acquired the property and include the day you sold it', which yields i1040sd p. 6 'Your holding period for the new stock begins on the day after you received the stock' for a taxable demutualization; the only exception (a tax-free reorganization) is stated separately.",
+   "subject_sha": "bee57d5ff383885518839ad76de75ec3b7b9c1004fe86fda0d259f29c62776f0",
+   "line": "sales.box",
+   "adjudication": "release agent of wave 2026-11-25 (claude-opus-5-5, judgment), 2026-11-30"
   },
   "unruled:sales#1.3": {
    "class": "presentation",
-   "evidence": "i1040sd p. 6; i8949 p. 6: the description, 'EXPIRED', 'INHERITED', '(NAV)' and short-sale date entries are columns (a) to (c); a NAV fund's net entered through proceeds and basis gives the same column (h). No amount changes.",
-   "subject_sha": "a19a2f7e070f772e6f846c07c2843622953712e51d049acac1873ee6ed8c71aa"
-  },
-  "unruled:sb#1.1": {
-   "class": "presentation",
-   "evidence": "i1040sb p. 1, Line 1: the payer names and per-payer amounts are listing entries; the line 2 total the tool computes is unchanged.",
-   "subject_sha": "d94c2abc80025f5a9d7af7ca95937220275b7511f8e475e628af5fa826d77e2f"
+   "evidence": "i8949 p. 6, 'If you don't use the actual cost, attach an explanation of your basis', asks for an attached statement; the basis entered in column (e) is what the tool computes from, and the statement changes no amount. Basis wording gaps of this question are already recorded open as BUG-1490 (low).",
+   "subject_sha": "bee57d5ff383885518839ad76de75ec3b7b9c1004fe86fda0d259f29c62776f0",
+   "adjudication": "release agent of wave 2026-11-25 (claude-opus-5-5, judgment), 2026-11-30"
   },
   "unruled:sc#1.1": {
    "class": "covered",
-   "evidence": "i1040sc p. 6, Line 9. scveh.smr_always and scveh.smr_first ask whether the rate was used in the first year (or the whole lease), scveh.fleet asks 'One of five or more vehicles used in the business at the same time', and scveh.lease_smr_before refuses actual expenses for a lease after the standard rate; scveh.smr_ok reads them.",
-   "subject_sha": "68874240028d2d24d659a60c64e83d40c058b14cc97ea76f161ea45894e6825a",
-   "line": "scveh.smr_ok"
+   "evidence": "The sc.line23 help says 'Leave out income tax, self-employment tax, sales tax on things you bought, property tax on your home, charges for improvements such as paving or sewers ...', which is i1040sc p. 9 'Taxes assessed to pay for improvements, such as paving and sewers'; estate and gift taxes are not among the business taxes the question lists ('sales tax imposed on you as the seller, real estate and personal property taxes on business assets, licenses ...'), so a filer has no reading that includes them.",
+   "subject_sha": "2a70fa5f7d184f550db778899dc3b99c42c7f55fc0914a87a535d017cd5065e3",
+   "line": "sc.line23",
+   "adjudication": "release agent of wave 2026-11-25 (claude-opus-5-5, judgment), 2026-11-30"
   },
   "unruled:sc#1.2": {
    "class": "real gap",
-   "evidence": "i1040sc p. 16. The rest is covered as on the earlier subject: sc.line48 asks costs 'needed to run' the business and its help leaves out equipment, vehicles, the home, own health insurance and retirement plan; reforestation is refused (scope.reforestation); barrier removal and de minimis are elections. But the prior-year at-risk loss carryover is not asked: sc.at_risk asks only this year's at-risk status, while rental.at_risk_prior and royalty.at_risk_prior ask the earlier Form 6198. No existing entry (BUG-1426 is recapture).",
-   "subject_sha": "68874240028d2d24d659a60c64e83d40c058b14cc97ea76f161ea45894e6825a",
-   "bug": "BUG-1458"
+   "evidence": "Most sentences are handled: capital items by the help ('equipment that lasts more than a year ... asked about separately') and the asset roster (including software), reforestation by scope.reforestation, Medicaid waiver business income by person.mw_business_if_1099, bad debts by the prompt's 'spend'. But i1040sc p. 16, 'Do not include charitable contributions' and 'you can't deduct fines or penalties paid to a government for violating any law', is in neither the sc.line48 prompt ('How much did this business spend in 2025 on anything else needed to run it ...?') nor its help, so a filer can deduct a fine paid in the course of the business or a donation made in the business's name. No refusal covers it; no open bug records it.",
+   "subject_sha": "2a70fa5f7d184f550db778899dc3b99c42c7f55fc0914a87a535d017cd5065e3",
+   "bug": "BUG-1515",
+   "adjudication": "release agent of wave 2026-11-25 (claude-opus-5-5, judgment), 2026-11-30"
   },
   "unruled:scveh#1.1": {
    "class": "out of scope",
@@ -632,9 +635,10 @@
   },
   "unruled:sd#1.1": {
    "class": "out of scope",
-   "evidence": "i1040sd p. 2. sb.nominee ('Does any of the interest or dividends you ... received in 2025 belong to someone else') is asked whenever capital gain distributions are above zero (sb.nominee_if_income) and a Yes is refused through sb.unsupported. (Same claim as an earlier subject, rechecked.)",
-   "subject_sha": "74557ba65e67295e78673838c8183490188fac385ab706e621c27e7560a9dfb2",
-   "gate": "sb.nominee_if_income"
+   "evidence": "sb.nominee is asked whenever capital gain distributions, interest or dividends are above zero ('Does any of the interest or dividends you ... received in 2025 belong to someone else ...?', help 'If part of what a form shows in your name is really another person's, answer Yes'), and a Yes refuses through sb.unsupported_if_income, covering i1040sd p. 2 nominee capital gain distributions.",
+   "subject_sha": "291064fe5e45beae50e75ad03d44170720250294675c9ff99175f03f3f4d2473",
+   "gate": "sb.unsupported_if_income",
+   "adjudication": "release agent of wave 2026-11-25 (claude-opus-5-5, judgment), 2026-11-30"
   },
   "unruled:sdtw#1.1": {
    "class": "out of scope",
@@ -817,32 +821,38 @@
    "line": "sa.property_tax_other_any"
   },
   "unruled:household#1.1": {
-   "class": "presentation",
-   "evidence": "i1040gi p. 14 and p501 p. 8, 'enter the child's name in the entry space ... If you don't enter the name, it will take us longer to process your return.' The name is an entry on the printed form; head of household eligibility and every amount are figured without it. The instruction itself names only slower processing as the consequence.",
-   "subject_sha": "20e1040b33f394b2250933292d61bb76a11ee5c10fcc9c7fef13cd773f80b894"
+   "class": "out of scope",
+   "evidence": "i1040gi p. 13: \"Generally, a married couple can't file a joint return if either spouse is a nonresident alien at any time during the year.\" scope.noncitizen and then scope.nonresident ask: \"For any part of 2025, were you (or, on a joint return, your spouse) a nonresident alien ...? ... A Yes ends the interview here.\" A Yes makes scope.other_income true. So every joint return with a nonresident-alien spouse is refused, with or without the election, and the election statement and the Filing Status entry are never needed.",
+   "subject_sha": "11a078ffec68cbd40dd5d2221af43c35082be0d64d57af98e991ae1391f9a4a9",
+   "gate": "scope.other_income",
+   "adjudication": "release agent of wave 2026-11-25 (claude-opus-5-5, judgment), 2026-11-30"
   },
   "unruled:household#1.2": {
-   "class": "presentation",
-   "evidence": "i1040gi p. 15 and p501 p. 11, the name of a qualifying surviving spouse's non-dependent child in the entry space. This is a printed-form entry ('it will take us longer to process your return'). household.qss_eligible decides the status and no amount depends on the name.",
-   "subject_sha": "20e1040b33f394b2250933292d61bb76a11ee5c10fcc9c7fef13cd773f80b894"
+   "class": "out of scope",
+   "evidence": "p501 p. 10 (kidnapped child, head of household): the tool refuses it. When a listed child did not live with the filer all year, dependent.kidnapped is asked. dependent.lived_half then refuses through dependent.kidnap_residency (\"A child presumed kidnapped ... who lived with you for fewer than 7 months of 2025 without counting the time missing, may count as living with you under rules this tool does not apply\"), and dependent.qr_kidnapped refuses the qualifying-relative path. p501 p. 10 also says \"A person can't qualify more than one taxpayer to use the head of household filing status\": a child two taxpayers could both claim reaches dependent.other_claimant and is refused by dependent.qc_tiebreak (dependent.qualifying_child: \"The tie-breaker rules are outside this tool\").",
+   "subject_sha": "11a078ffec68cbd40dd5d2221af43c35082be0d64d57af98e991ae1391f9a4a9",
+   "gate": "dependent.kidnap_residency",
+   "adjudication": "release agent of wave 2026-11-25 (claude-opus-5-5, judgment), 2026-11-30"
   },
   "unruled:household#1.3": {
-   "class": "out of scope",
-   "evidence": "i1040gi pp. 13-14. scope.nonresident asks 'For any part of 2025, were you (or, on a joint return, your spouse) a nonresident alien' ('A Yes ends the interview here'). That refuses every joint return with a nonresident or dual-status spouse, including one making the election to be treated as residents with its statement, box and name entry. (Same claim as an earlier subject, rechecked.)",
-   "subject_sha": "20e1040b33f394b2250933292d61bb76a11ee5c10fcc9c7fef13cd773f80b894",
-   "gate": "scope.nonresident"
+   "class": "presentation",
+   "evidence": "i1040gi p. 14: \"If the child isn't claimed as your dependent, enter the child's name in the entry space below qualifying surviving spouse.\" There is a notice for the spouse's name on a married filing separately return (household.mfs_spouse_notice) but none for this name. The omission affects only an entry on page 1; no amount or eligibility test depends on it.",
+   "subject_sha": "11a078ffec68cbd40dd5d2221af43c35082be0d64d57af98e991ae1391f9a4a9",
+   "adjudication": "release agent of wave 2026-11-25 (claude-opus-5-5, judgment), 2026-11-30"
   },
   "unruled:scope#1.2": {
    "class": "out of scope",
-   "evidence": "i1040gi pp. 23, 25, 36; i1040s8812 p. 3. Form 2555 is refused by sa.excluded_income ('file Form 2555 or Form 4563'); a disability pension before minimum retirement age is asked and put on line 1h by retirement.dis_wages; a corrective distribution (box 7 code 8 or P) is 'other' and refused by retirement.bad_code ('a distribution code other than 7, 4, 2, 1, S, 3, G or Q, is outside'). (Same claims as earlier subjects, rechecked; corrective distributions new.)",
-   "subject_sha": "c0199a619375dab190e1710e6a958278752f93746f93a97ba86b46a4c28013aa",
-   "gate": "sa.excluded_income"
+   "evidence": "s1.inmate_wages ('amounts for services performed while an inmate in a penal institution (Schedule 1, line 8u)') and s1.nqdc_pension ('a pension or annuity from a nonqualified deferred compensation plan or a nongovernmental section 457 plan (Schedule 1, line 8t; it may be shown in box 11 of Form W-2)') feed s1.line8_other, which refuses ('Other income on Schedule 1 line 8 other than ... is outside this tool'); i1040gi pp. 23-24.",
+   "subject_sha": "c29231d06fff4e3c066125ac53ba0779925d40a2810739354b63e17d69aa17b9",
+   "gate": "s1.line8_other",
+   "adjudication": "release agent of wave 2026-11-25 (claude-opus-5-5, judgment), 2026-11-30"
   },
   "unruled:scope#1.3": {
    "class": "out of scope",
-   "evidence": "i1040gi p. 36, '965INC'. A section 965(i) deferral is held only by an S corporation shareholder, and every triggering event (the corporation ceasing to be an S corporation, liquidating or selling substantially all its assets, or a transfer of its stock) comes with a 2025 Schedule K-1 from that S corporation, which scope.k1 refuses ('did you ... have income or a loss from a partnership, an S corporation ... A paper called Schedule K-1 reports it').",
-   "subject_sha": "c0199a619375dab190e1710e6a958278752f93746f93a97ba86b46a4c28013aa",
-   "gate": "scope.k1"
+   "evidence": "Form 2555 is asked by sa.excluded_income ('leave out of this return any income earned abroad ... or deduct housing costs abroad (Form 2555)?', help 'A Yes ends the interview here'), refused at s1a, s8812 (ACTC), eic and the other readers; the exclusion is elective ('you may be able to exclude', i1040gi p. 23), so a return without it is a valid return. A pre-retirement disability pension is asked by retirement.dis_early (line 1h). A foreign retirement plan's undistributed income ('you may have to report', i1040gi p. 23) depends on the plan and treaty; treaty positions are refused by scope.treaty and a plan account over $10,000 by sb.fbar_required_if_foreign; the small-plan residual is not settled by this packet.",
+   "subject_sha": "c29231d06fff4e3c066125ac53ba0779925d40a2810739354b63e17d69aa17b9",
+   "gate": "sa.excluded_income",
+   "adjudication": "release agent of wave 2026-11-25 (claude-opus-5-5, judgment), 2026-11-30"
   },
   "unruled:f8582#1.1": {
    "class": "covered",
@@ -894,14 +904,17 @@
   },
   "unruled:sche#1.1": {
    "class": "out of scope",
-   "evidence": "i1040se p. 5, code 7 self-rental; i8995 p. 2. The property-type question offers 'self_rental: property rented to a business you or your spouse run', and rental.self_rental refuses it ('Property rented to a business you or your spouse run ... are outside this tool', forms/2025/rental.yaml:1667); a rental run as a trade or business (sche.qbi_business Yes) is refused by sche.line26. No completed return has a self-rental.",
-   "subject_sha": "e30c3a4249e6e2dfdede34e37bd11e51605a565e64e24605c9b4d3625937b368",
-   "gate": "rental.self_rental"
+   "evidence": "The reviewer missed the rental roster: rental.services ('Significant services provided to renters (Schedule C)') refuses ('A rental where you provide significant services, such as maid service, is reported on Schedule C'), rental.held_for_sale refuses property held mainly for sale by a real estate dealer, and scope.rent_personal ('Was any of what you rented out something other than a building, a room or land, such as a car, a trailer or equipment?') refuses personal-property rentals through scope.schedule1 (i1040se p. 5).",
+   "subject_sha": "2f546a65bd77f3a0b0f11a5debf84046523c3bb6034236a8ee82908854945454",
+   "gate": "rental.services",
+   "adjudication": "release agent of wave 2026-11-25 (claude-opus-5-5, judgment), 2026-11-30"
   },
   "unruled:dependent#1.1": {
-   "class": "presentation",
-   "evidence": "i1040gi p. 17, 'If you have more than four dependents, check the box ... and include a statement showing the information requested in the Dependents section.' The box and the statement are what is printed on and attached to Form 1040. Every listed dependent is counted for the credits whatever their number, so no amount changes. The earlier ruling under this key was about a different claim (qualifying surviving spouse).",
-   "subject_sha": "40a4601b195c0df9b16a0d70229ab115be037752913a41b422896078fdf50dee"
+   "class": "covered",
+   "evidence": "Line 30 subtracts the benefits in aggregate: f2441.line30 = paid_total less f2441.line28 (\"Complete line 2 ... Don't include in column (d) any benefits shown on line 28 above. Then, add the amounts in column (d)\", f2441 line 30), and line 3 takes line 31 whenever Part III is completed. Column (d) per person including benefits is the owner's ruling recorded as amb.2025.dc_line30 (no allocation rule exists; the Pub. 503 Paris example uses total less benefits); no amount changes.",
+   "subject_sha": "c20a679bc3842a1c1f468765067678e58020e2cd3fd694b19c05735d117e956a",
+   "line": "f2441.line30",
+   "adjudication": "release agent of wave 2026-11-25 (claude-opus-5-5, judgment), 2026-11-30"
   },
   "unruled:f5695#1.1": {
    "class": "presentation",
@@ -1014,21 +1027,24 @@
   },
   "unruled:s2#1.1": {
    "class": "out of scope",
-   "evidence": "i6251 pp. 3-4, box 13 of Form 1099-DIV. div.amt (box 13 above $0) refuses ('Review private activity bond interest for the alternative minimum tax; Form 6251 is outside scope', forms/2025/div.yaml:273), so no completed return leaves a box 13 amount out of line 2g. (Same claim as an earlier subject, rechecked.)",
-   "subject_sha": "f7c55116e93ad2ef8b9531ad3df6cea3a67e376042e3bd4b06c3b169e965b476",
-   "gate": "div.screen"
+   "evidence": "The reviewer missed div.yaml: div.box13 asks 'Specified private activity bond interest dividends, box 13', div.amt is true when it is above zero, and div.yaml refuses 'when: div.amt' ('Review private activity bond interest for the alternative minimum tax; Form 6251 is outside scope'), matching i6251 p. 4, 'reported to you in box 13 of Form 1099-DIV'.",
+   "subject_sha": "1ce170b36220b4c8b0e1bbc0cfeac7e7337c7a6871f69a4f8363c7d4d2126e43",
+   "gate": "div.amt",
+   "adjudication": "release agent of wave 2026-11-25 (claude-opus-5-5, judgment), 2026-11-30"
   },
   "unruled:s2#1.2": {
    "class": "out of scope",
-   "evidence": "i6251 p. 3, line 2h (7% of section 1202 excluded gain). A section 1202 exclusion is refused upstream: sd.special_any asks 'qualified small business stock with a section 1202 exclusion' and sales.one refuses sales.special ('Sales of ... section 1202 stock ... are unsupported'); a box 2c distribution is refused by div.section1202 ('Code Q and Form 6251 remain outside scope'); K-1 amounts by scope.k1. No completed return has a line 2h amount.",
-   "subject_sha": "f7c55116e93ad2ef8b9531ad3df6cea3a67e376042e3bd4b06c3b169e965b476",
-   "gate": "sales.one"
+   "evidence": "Line 2h needs a section 1202 exclusion, which the tool refuses (sd.special_any lists 'qualified small business stock with a section 1202 exclusion', refused through sales.special; Form 1099-DIV box 2c through div.section1202); line 2d needs a depletion deduction, refused for royalties (royalty.depletion: 'Depletion is outside this tool'), rentals (rental.depletion) and Schedule C (sc.special, 'depletion (line 12)'). With neither possible on a computed return the line 4 bound needs no term for them (i6251 p. 3).",
+   "subject_sha": "1ce170b36220b4c8b0e1bbc0cfeac7e7337c7a6871f69a4f8363c7d4d2126e43",
+   "gate": "sales.special",
+   "adjudication": "release agent of wave 2026-11-25 (claude-opus-5-5, judgment), 2026-11-30"
   },
   "unruled:s2#1.3": {
    "class": "out of scope",
-   "evidence": "i6251 pp. 7-8. sc.method_other refuses a business that 'does it have long-term contracts (section 460)'; the line 2r adjustment applies only without material participation ('Don't make this adjustment for ... an activity in which you materially participated'), and sc.passive No refuses through sc.screened; section 169 pollution-control amortization reaches the return only as amortization, which sc.special and the asset roster ('amortization', asset.yaml:695) refuse. (Same claim as an earlier subject, rechecked; pollution-control sentence added.)",
-   "subject_sha": "f7c55116e93ad2ef8b9531ad3df6cea3a67e376042e3bd4b06c3b169e965b476",
-   "gate": "sc.screened"
+   "evidence": "Line 2p needs a long-term contract, and sc.method_other asks 'or does it have long-term contracts (section 460)?' and is refused through sc.screened; line 2r applies only to an activity without material participation (i6251 p. 7, 'Don't make this adjustment for ... an activity in which you materially participated'), and sc.passive (line G) No is refused through sc.screened, with K-1 activities refused by scope.k1.",
+   "subject_sha": "1ce170b36220b4c8b0e1bbc0cfeac7e7337c7a6871f69a4f8363c7d4d2126e43",
+   "gate": "sc.screened",
+   "adjudication": "release agent of wave 2026-11-25 (claude-opus-5-5, judgment), 2026-11-30"
   },
   "unruled:refund#1.1": {
    "class": "covered",
@@ -1043,24 +1059,25 @@
    "gate": "scope.farm"
   },
   "unruled:eic#1.1": {
-   "class": "out of scope",
-   "evidence": "i1040gi p. 43, Line 27c: the first case is the filer's own election not to claim the credit; it requires no amount, and the instructed cases are covered by eic.check_27c, as ruled on the earlier subject.",
-   "subject_sha": "8192e267c3e4fdb492e9d69fdd545609ddf98fc7a2214406b22de2940dbb471f",
-   "adjudication": "lane advland sampled-review adjudication, 2026-11-23 (claude-opus-5-5, RUBRIC2)"
+   "class": "real gap",
+   "evidence": "The DHS sentences are covered: person.eic_ssn asks \"a card that says 'Valid for Work Only With DHS Authorization' is valid only while the authorization is valid\". The third sentence is not: p596 p. 5, \"if you or your spouse were issued an SSN that wasn't valid for the EIC, but by the due date of your 2025 return ... became eligible for a social security card without 'Not valid for employment' printed on it, you may claim the EIC ... even if the social security card wasn't updated\"; the question defines validity only by what the card says, so such a filer answers No and loses the EIC, and no refusal covers it.",
+   "subject_sha": "805745d133607ab1b2485efb74ae1d124994a0644d522a2908623e17c24ff632",
+   "bug": "BUG-1501",
+   "adjudication": "release agent of wave 2026-11-25 (claude-opus-5-5, judgment), 2026-11-30"
   },
   "unruled:eic#1.2": {
-   "class": "covered",
-   "evidence": "i1040gi p. 45; p596 p. 5. person.eic_ssn (read by eic.step1_ssn) asks for a number issued by the due date, extensions included, and its help says a card \"Valid for Work Only With DHS Authorization\" counts only while the authorization is valid and which \"Not Valid for Employment\" cards count. The amended-return sentence concerns a later amended return, which this tool does not prepare.",
-   "subject_sha": "8192e267c3e4fdb492e9d69fdd545609ddf98fc7a2214406b22de2940dbb471f",
-   "adjudication": "lane advland sampled-review adjudication, 2026-11-23 (claude-opus-5-5, RUBRIC2)",
-   "line": "eic.step1_ssn"
+   "class": "out of scope",
+   "evidence": "Form 4029 and other SE-exempt amounts are refused by person.se_screen (\"having an approved Form 4361 or Form 4029\"; \"self-employment income exempt under an international social security agreement or earned as a U.S. citizen employed by a foreign government\"), refused at person.se_line2, which every person with a Schedule C reaches (person.files_se reads se_line4c from se_line2). Notary fees are refused per business by sc.statutory (\"or fees you received as a notary public?\") through sc.screened. i1040gi p. 47's exclusions therefore never reach eic.wsb_se.",
+   "subject_sha": "805745d133607ab1b2485efb74ae1d124994a0644d522a2908623e17c24ff632",
+   "gate": "person.se_screened",
+   "adjudication": "release agent of wave 2026-11-25 (claude-opus-5-5, judgment), 2026-11-30"
   },
   "unruled:eic#1.3": {
    "class": "out of scope",
-   "evidence": "i1040gi p. 47, Worksheet B. Notary public fees and statutory employee income are refused by sc.statutory (\"fees you received as a notary public\") through sc.line1; Forms 4029 and 4361 and SE income exempt under an agreement are refused by person.se_screen through person.se_screened.",
-   "subject_sha": "8192e267c3e4fdb492e9d69fdd545609ddf98fc7a2214406b22de2940dbb471f",
-   "adjudication": "lane advland sampled-review adjudication, 2026-11-23 (claude-opus-5-5, RUBRIC2)",
-   "gate": "sc.line1"
+   "evidence": "i1040gi p. 43: \"Check the box on line 27c if you do not want to claim the earned income credit\". The STOP cases are encoded in eic.check_27c; the voluntary opt-out is a recorded design limit (the line's label: \"the filer's own choice not to claim the EIC is not asked\"; T-027, done, in TASKS-DONE.md; earlier ruled out of scope in docs/2026-10-30_completeness_experiment/adjudication.md item 13). The credit computed is one the filer is entitled to.",
+   "subject_sha": "805745d133607ab1b2485efb74ae1d124994a0644d522a2908623e17c24ff632",
+   "gate": "eic.check_27c",
+   "adjudication": "release agent of wave 2026-11-25 (claude-opus-5-5, judgment), 2026-11-30"
   },
   "unruled:gift#1.1": {
    "class": "out of scope",
@@ -1088,9 +1105,10 @@
   },
   "unruled:scope#1.1": {
    "class": "out of scope",
-   "evidence": "i1040gi pp. 23, 24, 92, 95. The reviewer read only the scope form: s1.inmate_wages ('amounts for services performed while an inmate in a penal institution (Schedule 1, line 8u)') and s1.nqdc_pension (asked when a W-2 is listed) refuse through s1.line8_other; digital-asset ordinary income is asked (s1.digital_income) and entered on s1.line8v; a Schedule C loss above the excess business loss threshold is refused (s1.line3, 'Form 461'); Form 7206 is figured (sc.f7206_line1 on), and its Marketplace/premium tax credit, Form 2555 and multi-business long-term care cases are refused by sc.hi_screened.",
-   "subject_sha": "c0199a619375dab190e1710e6a958278752f93746f93a97ba86b46a4c28013aa",
-   "gate": "s1.line8_other"
+   "evidence": "s2.w2_marks asks 'Does any Form W-2 ... show an amount in box 8 (allocated tips) ...?', and its interview help says 'A Yes ends the interview here' (refused through s2.other), so i1040gi p. 24 allocated tips never reach a computed return.",
+   "subject_sha": "c29231d06fff4e3c066125ac53ba0779925d40a2810739354b63e17d69aa17b9",
+   "gate": "s2.w2_marks_if_w2",
+   "adjudication": "release agent of wave 2026-11-25 (claude-opus-5-5, judgment), 2026-11-30"
   },
   "unruled:f8582#1.5": {
    "class": "out of scope",
@@ -1110,9 +1128,10 @@
   },
   "unruled:s2#1.4": {
    "class": "out of scope",
-   "evidence": "i6251 p. 1, items 2 and 3. A general business credit is refused (sc.business_credit, 'Business credits (Form 3800) are outside this tool'; rentals likewise in s3); Form 8911 by s3.ev_equipment; Form 8801 and 8834 carryforwards by the earlier-year credit refusal ('Credit carried from an earlier year (Form 3800, 8396, 8801, 8834, ...)', forms/2025/s3.yaml:1521) reached through s3.prior_other_forms and s3.prior_amt. (Same claim as an earlier subject, rechecked.)",
-   "subject_sha": "f7c55116e93ad2ef8b9531ad3df6cea3a67e376042e3bd4b06c3b169e965b476",
-   "gate": "s3.prior_amt"
+   "evidence": "Each Who Must File statement (i6251 p. 1) is refused upstream: a Schedule C general business credit by sc.business_credit ('Business credits (Form 3800) are outside this tool'), a rental's by the rental screen, Form 8911 by s3.ev_equipment_if_ev and Form 8801 or a 2024 Form 3800/8801 by s3.prior_amt_if_forms and s3.prior_forms_if_forms, all through scope.ready_credits; the Form 8834 credit is no longer available for vehicles bought now. Attaching Form 6251 with no AMT changes no amount.",
+   "subject_sha": "1ce170b36220b4c8b0e1bbc0cfeac7e7337c7a6871f69a4f8363c7d4d2126e43",
+   "gate": "scope.ready_credits",
+   "adjudication": "release agent of wave 2026-11-25 (claude-opus-5-5, judgment), 2026-11-30"
   },
   "unruled:gift#1.2": {
    "class": "presentation",
@@ -1198,14 +1217,15 @@
   },
   "unruled:retirement#1.1": {
    "class": "presentation",
-   "evidence": "i1040gi p. 27; p590a p. 25: the statement explaining a rollover to a qualified plan or one made in 2026 is an attachment; the rollover amount on the retirement roster and line 4b/5b are unchanged. (Same claim as an earlier subject, rechecked.)",
-   "subject_sha": "0b02b48f54e094c937bb33c35602c4d6fc3994a07b7efd667d6d459da2f96298"
+   "evidence": "i1040gi p. 27: \"If you rolled over the distribution into a qualified plan or you made the rollover in 2026, include a statement explaining what you did.\" This is an explanatory attachment. The rolled-over amount and the taxable amount on lines 4a/4b are figured from the rollover answers whether or not the statement exists, so no amount changes.",
+   "subject_sha": "21ce74771aa3f7b716170bded51073e81671b2602328963b00c14880b0770962",
+   "adjudication": "release agent of wave 2026-11-25 (claude-opus-5-5, judgment), 2026-11-30"
   },
   "unruled:retirement#1.2": {
-   "class": "out of scope",
-   "evidence": "p590a p. 25: 'An IRA distribution made from a failed financial institution by the Federal Deposit Insurance Corporation as receiver is not treated as a rollover for purposes of the one-rollover-per-year limitation'. The claim's effect is wrong: a Yes to retirement.rollover_second is not taxed but refused (help: 'A Yes ends the interview here'; retirement.special includes retirement.rollover_second_if_ira and refuses), so a filer whose earlier distribution was an FDIC-receiver one is refused, a WIDE cost with no wrong amount.",
-   "subject_sha": "0b02b48f54e094c937bb33c35602c4d6fc3994a07b7efd667d6d459da2f96298",
-   "gate": "retirement.special"
+   "class": "presentation",
+   "evidence": "i5329 p. 5 (exception 19): \"Attach a statement that provides the name, age, and TIN of the child or eligible adoptee.\" This is a supporting statement. The exception's conditions and its per-birth limit are encoded (retirement.exception, person.x_births, retirement.l2_e19), and the missing statement changes no amount.",
+   "subject_sha": "21ce74771aa3f7b716170bded51073e81671b2602328963b00c14880b0770962",
+   "adjudication": "release agent of wave 2026-11-25 (claude-opus-5-5, judgment), 2026-11-30"
   },
   "unruled:sli#1.1": {
    "class": "covered",
@@ -1215,16 +1235,17 @@
    "adjudication": "release preparation, 2026-11-23 (claude-opus-5-5, judgment, RUBRIC2)"
   },
   "unruled:retirement#1.3": {
-   "class": "real gap",
-   "evidence": "p590b p. 25 (07: 12 consecutive weeks of unemployment compensation, distribution that year or the next, within 60 days of reemployment; 20: not certified by the owner-physician). retirement.exception (forms/2025/retirement.yaml:3075) still lists conditions for 01-04, 08, 09, 11 and 19 only, so this is the point of open BUG-1453 (severity low, status open); no new bug. The i5329 p. 5 statement for exception 19 is an attachment and changes no amount; 19's conditions are in the question. (Same claim as an earlier subject, rechecked.)",
-   "subject_sha": "0b02b48f54e094c937bb33c35602c4d6fc3994a07b7efd667d6d459da2f96298",
-   "bug": "BUG-1453"
+   "class": "covered",
+   "evidence": "p590b p. 27: \"When added to all your prior qualified first-time homebuyer distributions, if any, total qualifying distributions can't be more than $10,000.\" person.x_prior09 asks \"Total of your earlier IRA distributions (before 2025) for which the first-home exception was used\". person.x_cap09 = $10,000 less that amount, and it caps person.x_e09, the sum of retirement.l2_e09. The reviewer read only the retirement form.",
+   "subject_sha": "21ce74771aa3f7b716170bded51073e81671b2602328963b00c14880b0770962",
+   "line": "person.x_cap09",
+   "adjudication": "release agent of wave 2026-11-25 (claude-opus-5-5, judgment), 2026-11-30"
   },
   "unruled:retirement#1.4": {
-   "class": "covered",
-   "evidence": "p590b p. 27, the $10,000 lifetime limit. person.x_prior09 asks the total of earlier IRA distributions (before 2025) for which the first-home exception was used, and the line 2 cap reads it (forms/2025/person.yaml:7170). (Same claim as an earlier subject, rechecked.)",
-   "subject_sha": "0b02b48f54e094c937bb33c35602c4d6fc3994a07b7efd667d6d459da2f96298",
-   "line": "person.x_prior09"
+   "class": "wrong",
+   "evidence": "i5329 p. 5: exception 06 is for \"Qualified retirement plan distributions made to an alternate payee under a qualified domestic relations order (doesn't apply to IRAs).\" retirement.wrong_kind_named is true for an IRA with e06, alongside e01 and e13 to e18. The line 2 refusal says \"Exceptions 01, 06 and 13 to 18 do not apply to IRAs\". The reviewer judged from the cite text, which omits the QDRO quote, and not from the expression.",
+   "subject_sha": "21ce74771aa3f7b716170bded51073e81671b2602328963b00c14880b0770962",
+   "adjudication": "release agent of wave 2026-11-25 (claude-opus-5-5, judgment), 2026-11-30"
   },
   "unruled:f8919firm#1.3": {
    "class": "presentation",
@@ -1241,9 +1262,10 @@
   },
   "unruled:sd#1.2": {
    "class": "out of scope",
-   "evidence": "i1040sd p. 10. clcw.spouse_screen asks whether 'the 2024 return these figures come from was a joint return, and for 2025 you are not filing a joint return with the same spouse', refused on clcw.line1; canceled debt excluded on Form 982 is refused by the s1 canceled-debt screen ('Form 982 ... A Yes ends the interview here'). (Same claim as an earlier subject, rechecked.)",
-   "subject_sha": "74557ba65e67295e78673838c8183490188fac385ab706e621c27e7560a9dfb2",
-   "gate": "clcw.spouse_screen"
+   "evidence": "clcw.spouse_screen asks whether 'the 2024 return these figures come from was a joint return, and for 2025 you are not filing a joint return with the same spouse' and refuses (i1040sd p. 10, joint carryover to separate returns); canceled debt excluded from income is refused by s1.cod_refused ('Canceled debt that is excluded from income or excepted ... is outside this tool'), so the Pub. 4681 attribute reduction never arises.",
+   "subject_sha": "291064fe5e45beae50e75ad03d44170720250294675c9ff99175f03f3f4d2473",
+   "gate": "clcw.spouse_screen",
+   "adjudication": "release agent of wave 2026-11-25 (claude-opus-5-5, judgment), 2026-11-30"
   },
   "unruled:f4952#1.2": {
    "class": "covered",
@@ -1274,44 +1296,51 @@
   },
   "unruled:s2#1.5": {
    "class": "out of scope",
-   "evidence": "i1040gi p. 112; i1040sse p. 2. person.se_screen lists 'having an approved Form 4361 or Form 4029' and 'self-employment income exempt under an international social security agreement or earned as a U.S. citizen employed by a foreign government' and refuses (person.yaml:2510); notary fees are refused by sc.statutory ('or fees you received as a notary public'). (Same claim as an earlier subject, rechecked.)",
-   "subject_sha": "f7c55116e93ad2ef8b9531ad3df6cea3a67e376042e3bd4b06c3b169e965b476",
-   "gate": "person.se_screen"
+   "evidence": "person.se_screen asks about 'having an approved Form 4361 or Form 4029' and 'self-employment income exempt under an international social security agreement', refused through person.se_screened ('Schedule SE items outside this tool ... Forms 4361 and 4029'); notary fees are refused at Schedule C line 1 through sc.screened (sc.yaml: 'fees you received as a notary public'). So the line 4 boxes 1-3 cases of i1040gi p. 112 never reach a computed return.",
+   "subject_sha": "1ce170b36220b4c8b0e1bbc0cfeac7e7337c7a6871f69a4f8363c7d4d2126e43",
+   "gate": "person.se_screened",
+   "adjudication": "release agent of wave 2026-11-25 (claude-opus-5-5, judgment), 2026-11-30"
   },
   "unruled:f8889#1.1": {
-   "class": "out of scope",
-   "evidence": "i5329 p. 8; i8889 p. 8; p969 p. 8, deducting a prior year's excess still in the HSA. person.x_hsa_prior_excess asks every person with an HSA 'Before 2025, was more put into your HSA than the limit for the year, with some of the extra still in the account at the start of 2025?' (help 'Answer Yes if your 2024 Form 5329 has an amount on line 48 ... a Yes ends the interview here'). A Yes refuses through person.x_other. (Same claim as an earlier subject, rechecked.)",
-   "subject_sha": "e708bd13a8743cab14b021dfa209f01a03bb3cb11d1ad41d5ca6c4ca8bed9a9c",
-   "gate": "person.x_other"
+   "class": "covered",
+   "evidence": "BUG-0453 recorded this item; BUG-0678 closed it (2026-11-15), and the tree bears that out: the f8889.coverage_year help says plan papers call such a plan \"HSA-eligible\" or \"HDHP\" (that covers the minimum deductible and out-of-pocket tests) and \"A plan covering more than one person does not count if its deductible for any one person on it is below $3,300\" (p969 p. 4, embedded deductible). A separate drug plan that pays before the deductible is caught by f8889.clear_all_year's help, \"Other health coverage means a second plan that pays medical bills before the high deductible is met\" (p969 p. 5). The test for a plan mostly of disregarded coverage (p969 p. 5 Caution) is deliberately left to the plan's \"HSA-eligible\" label, per BUG-0678.",
+   "subject_sha": "782517366e3e5bbc45347eab16811feef434d916a0b4c2c81d2743d18b560bc8",
+   "line": "f8889.coverage_year",
+   "adjudication": "release agent of wave 2026-11-25 (claude-opus-5-5, judgment), 2026-11-30"
   },
   "unruled:f8889#1.2": {
-   "class": "out of scope",
-   "evidence": "i8889 p. 8; p969 p. 9, an excess contribution distributed after the return's due date. Such a distribution in 2025 removes an excess of an earlier year that stayed in the account past that year's due date. That is a prior-year excess, which person.x_hsa_prior_excess asks ('... with some of the extra still in the account at the start of 2025?') and person.x_other refuses. A 2025 excess removed after the 2025 return's due date falls in 2026 and is not on this return.",
-   "subject_sha": "e708bd13a8743cab14b021dfa209f01a03bb3cb11d1ad41d5ca6c4ca8bed9a9c",
-   "gate": "person.x_other"
+   "class": "covered",
+   "evidence": "p969 p. 5: \"Coverage during a grace period by a general purpose health FSA is allowed if the balance in the health FSA at the end of its prior-year plan is zero.\" The f8889.fsa help says: \"A 2024 health FSA's extra months in early 2025 count only if money was left in it at the end of 2024.\" So a grace period with a zero balance is answered No. The reviewer read only the input source, not the help.",
+   "subject_sha": "782517366e3e5bbc45347eab16811feef434d916a0b4c2c81d2743d18b560bc8",
+   "line": "f8889.fsa",
+   "adjudication": "release agent of wave 2026-11-25 (claude-opus-5-5, judgment), 2026-11-30"
   },
   "unruled:f8889#1.3": {
    "class": "covered",
-   "evidence": "p969 p. 5. The f8889.fsa help says 'A 2024 health FSA's extra months in early 2025 count only if money was left in it at the end of 2024', which covers a grace period with a zero balance. It also says 'Answer Yes if it was suspended for only part of 2025', which covers coverage after a suspension ends. (Same claim as an earlier subject, rechecked.)",
-   "subject_sha": "e708bd13a8743cab14b021dfa209f01a03bb3cb11d1ad41d5ca6c4ca8bed9a9c",
-   "line": "f8889.fsa"
+   "evidence": "p969 p. 5: \"Contributions to an HSA must be made in cash. Contributions of stock or property aren't allowed.\" The f8889.line2 help says \"Only money can be put in, not stock or other property\" (added by BUG-0678, which closed this part of BUG-0453).",
+   "subject_sha": "782517366e3e5bbc45347eab16811feef434d916a0b4c2c81d2743d18b560bc8",
+   "line": "f8889.line2",
+   "adjudication": "release agent of wave 2026-11-25 (claude-opus-5-5, judgment), 2026-11-30"
   },
   "unruled:f8889#1.4": {
-   "class": "covered",
-   "evidence": "i8889 p. 3; p969 pp. 4-5. The f8889.coverage_year help says 'A plan covering more than one person does not count if its deductible for any one person on it is below $3,300' (the embedded-deductible test). It also says 'plan papers usually call such a plan “HSA-eligible” or “HDHP”', which a plan made up of disregarded coverage is not. The f8889.clear_all_year help says 'Other health coverage means a second plan that pays medical bills before the high deductible is met', which reaches a prescription plan paying first. (Same claim as an earlier subject, rechecked.)",
-   "subject_sha": "e708bd13a8743cab14b021dfa209f01a03bb3cb11d1ad41d5ca6c4ca8bed9a9c",
-   "line": "f8889.coverage_year"
+   "class": "out of scope",
+   "evidence": "The added deduction on line 13 for a prior-year excess (i8889 p. 8; i5329 p. 8) arises only when an earlier year's excess remains in the HSA. person.x_hsa_prior_excess asks every person who listed an HSA: \"Was more put into your HSA for 2024 or an earlier year than that year's limit, with some of the extra not taken out by that year's return due date and not used up since?\" Its help says \"Yes if your 2024 Form 5329 has an amount on line 48 ... A Yes ends the interview here.\" The Yes feeds person.x_other, which refuses f5329 lines 4 and 49 (\"earlier-year HSA excess\").",
+   "subject_sha": "782517366e3e5bbc45347eab16811feef434d916a0b4c2c81d2743d18b560bc8",
+   "gate": "person.x_other",
+   "adjudication": "release agent of wave 2026-11-25 (claude-opus-5-5, judgment), 2026-11-30"
   },
   "unruled:f8889#1.5": {
    "class": "out of scope",
-   "evidence": "p969 pp. 5, 7-8. Non-cash contributions are covered by the f8889.line2 help, 'Only money can be put in, not stock or other property.' A partner or a 2% S corporation shareholder-employee has a Schedule K-1, which scope.k1 refuses ('Income or a loss from a partnership, S corporation, estate or trust', 'A Yes ends the interview here'). This is BUG-0877 item 1 (severity low; open, latent): BUG-1347 closed items 2 and 3 and records item 1 as 'not reachable today ... scope.k1 ends the interview'.",
-   "subject_sha": "e708bd13a8743cab14b021dfa209f01a03bb3cb11d1ad41d5ca6c4ca8bed9a9c",
-   "gate": "scope.k1"
+   "evidence": "i8889 p. 8, Line 15: \"Do not include the distribution of an excess contribution taken out after the due date ... even if used for qualified medical expenses.\" In 2025, such a withdrawal is of an excess for 2024 or earlier that was still in the account. person.x_hsa_prior_excess refuses that case, and its help now covers the gap BUG-0678 named: \"Money put in for 2024 by April 15, 2025 counts ... Money taken out in 2025 does not count as used up. A Yes ends the interview here.\" An excess for 2025 withdrawn after the 2025 due date is a 2026 distribution, and a code 2 on Form 1099-SA refuses at f8889.dist_code.",
+   "subject_sha": "782517366e3e5bbc45347eab16811feef434d916a0b4c2c81d2743d18b560bc8",
+   "gate": "person.x_other",
+   "adjudication": "release agent of wave 2026-11-25 (claude-opus-5-5, judgment), 2026-11-30"
   },
   "unruled:f8889#1.6": {
    "class": "presentation",
-   "evidence": "i8889 p. 4, Line 1 self-only/family checkbox. The box is not encoded, but the amounts it would select are computed from f8889.coverage_year (month by month when coverage changed) and from the December coverage under the last-month rule. The checkbox changes no amount. (Same claim as an earlier subject, rechecked.)",
-   "subject_sha": "e708bd13a8743cab14b021dfa209f01a03bb3cb11d1ad41d5ca6c4ca8bed9a9c"
+   "evidence": "i8889 p. 4, Line 1: \"check the box for the plan that was in effect for a longer period ... If, on the first day of the last month of your tax year ... you had family coverage, check the 'family' box.\" Form 8889 has no line 1 checkbox line; the reviewer is right about that. The box changes no amount, though: line 3 follows its own rules from f8889.coverage and the month counts (i8889 p. 4, Line 3 rules 1-6). The cost is a missing checkbox on the printed form, not a value.",
+   "subject_sha": "782517366e3e5bbc45347eab16811feef434d916a0b4c2c81d2743d18b560bc8",
+   "adjudication": "release agent of wave 2026-11-25 (claude-opus-5-5, judgment), 2026-11-30"
   },
   "unruled:f2441#1.5": {
    "class": "out of scope",
@@ -1370,40 +1399,32 @@
    "subject_sha": "8f9f3113b4071b73e0c018c3bcc3183778463190a26de279e0bc347f3744954a",
    "gate": "scope.ready_credits"
   },
-  "unruled:sb#1.2": {
-   "class": "presentation",
-   "evidence": "i1040sb p. 1, Line 5: the payer names and per-payer amounts are listing entries; the line 6 total is unchanged.",
-   "subject_sha": "d94c2abc80025f5a9d7af7ca95937220275b7511f8e475e628af5fa826d77e2f"
-  },
   "unruled:sc#1.3": {
-   "class": "covered",
-   "evidence": "i1040sc p. 9, Line 23. The prompt asks 'business taxes and licenses' this business paid, and the help leaves out 'income tax, self-employment tax ..., property tax on your home, charges for improvements such as paving or sewers'; estate and gift taxes and taxes on personal-use or unrelated property are not business taxes the prompt asks.",
-   "subject_sha": "68874240028d2d24d659a60c64e83d40c058b14cc97ea76f161ea45894e6825a",
-   "line": "sc.line23"
+   "class": "real gap",
+   "evidence": "p587 p. 3: 'your home must be your principal place of business for that trade or business' and 'If ... your home cannot be identified as your principal place of business, you cannot deduct home office expenses' (unless it is a place to meet clients or a separate structure). sc.ho_uses asks only about regular and exclusive use, daycare or storage, and sc.ho_other refuses only when 'some of this business's gross income is from a place of business other than your home'; a business that has another fixed location for its substantial administrative work but earns its income at customers' sites passes both and gets the simplified deduction. No open bug records it.",
+   "subject_sha": "2a70fa5f7d184f550db778899dc3b99c42c7f55fc0914a87a535d017cd5065e3",
+   "bug": "BUG-1516",
+   "adjudication": "release agent of wave 2026-11-25 (claude-opus-5-5, judgment), 2026-11-30"
   },
   "unruled:sc#1.4": {
-   "class": "covered",
-   "evidence": "p587 p. 3. sc.ho_other refuses a business where 'some of the income of this business was earned at another place of business', so the simplified method is reached only where the home is the business's place of business; sc.ho_uses limits storage to a home that is 'its only fixed place of business'. (Same claim as an earlier subject, rechecked.)",
-   "subject_sha": "68874240028d2d24d659a60c64e83d40c058b14cc97ea76f161ea45894e6825a",
-   "line": "sc.ho_other"
-  },
-  "unruled:sc#1.5": {
-   "class": "out of scope",
-   "evidence": "i1040sc p. 13. The home cannot reach line 13 through the asset roster: asset.kind_excluded asks 'Is this a building or part of one, land, ...' and refuses through asset.screened ('real property'); the business-use part of a home is part of a building.",
-   "subject_sha": "68874240028d2d24d659a60c64e83d40c058b14cc97ea76f161ea45894e6825a",
-   "gate": "asset.screened"
+   "class": "presentation",
+   "evidence": "i1040sc p. 5, 'If the total amounts that were reported in box 1 of Forms 1099-NEC are more than the total you are reporting on line 1, attach a statement explaining the difference', requires an attached explanation only; sc.line1 already asks for gross receipts 'including amounts properly shown on Forms 1099-NEC', so no amount changes.",
+   "subject_sha": "2a70fa5f7d184f550db778899dc3b99c42c7f55fc0914a87a535d017cd5065e3",
+   "adjudication": "release agent of wave 2026-11-25 (claude-opus-5-5, judgment), 2026-11-30"
   },
   "unruled:sd#1.3": {
    "class": "real gap",
-   "evidence": "i1040sd p. 2. sd.special_any names partnership interests that hold collectibles or section 1250 property and constructive ownership transactions, but not an applicable partnership interest; a direct sale held 1 to 3 years is reported long-term. No existing entry found.",
-   "subject_sha": "74557ba65e67295e78673838c8183490188fac385ab706e621c27e7560a9dfb2",
-   "bug": "BUG-1459"
+   "evidence": "p550 p. 78: 'The part of any gain on the sale of an annuity contract before its maturity date that is based on interest accumulated on the contract is ordinary income.' sd.special_any lists collectibles, section 1202, section 1250, extraordinary dividends, constructive ownership, carried interests, conversion transactions and QOFs, not an annuity contract; a sale entered in the sales roster is taxed as capital gain. A surrender goes on Form 1099-R, so only a sale to a third party is affected (rare). No open bug records it.",
+   "subject_sha": "291064fe5e45beae50e75ad03d44170720250294675c9ff99175f03f3f4d2473",
+   "bug": "BUG-1517",
+   "adjudication": "release agent of wave 2026-11-25 (claude-opus-5-5, judgment), 2026-11-30"
   },
   "unruled:sd#1.4": {
    "class": "real gap",
-   "evidence": "p550 p. 79. sd.sec1256 asks 'section 1256 contracts ... or hold offsetting positions taxed as a straddle', which covers straddle conversions; a buy-and-contract-to-sell conversion is not asked anywhere. No existing entry found.",
-   "subject_sha": "74557ba65e67295e78673838c8183490188fac385ab706e621c27e7560a9dfb2",
-   "bug": "BUG-1460"
+   "evidence": "Expatriation is refused: a former citizen or green-card holder answers scope.noncitizen ('At any time in 2025, were you ... not a U.S. citizen?') and scope.nonresident Yes, refused through scope.other_income. But p550 p. 78, a nonbusiness bad debt is reported 'as a short-term capital loss on Form 8949, Part I, line 1', and the only way in is the $sales roster, whose prompt asks only 'did you ... sell or trade stocks, bonds, options, fund shares, crypto or land'; a personal loan that became worthless (or a deposit lost in an insolvent bank) is not a sale, so the filer leaves the list empty and loses the loss, although sales.box already classifies it ('A nonbusiness bad debt is short-term'). No open bug records it.",
+   "subject_sha": "291064fe5e45beae50e75ad03d44170720250294675c9ff99175f03f3f4d2473",
+   "bug": "BUG-1518",
+   "adjudication": "release agent of wave 2026-11-25 (claude-opus-5-5, judgment), 2026-11-30"
   },
   "unruled:k1p#1.8": {
    "class": "out of scope",
@@ -1431,13 +1452,78 @@
   },
   "unruled:sche#1.2": {
    "class": "presentation",
-   "evidence": "i1040se p. 4, Lines A and B: the Form 1099 Yes/No boxes are filing information; no amount on Schedule E changes. (Same claim as an earlier subject, rechecked.)",
-   "subject_sha": "e30c3a4249e6e2dfdede34e37bd11e51605a565e64e24605c9b4d3625937b368"
+   "evidence": "i1040se p. 2, the QJV election makes each spouse 'report your interest as separate properties on line 1 of Schedule E'; on a joint return the totals, the passive-loss allowance and the tax are unchanged (rental income is not self-employment income), so only the listing of properties differs.",
+   "subject_sha": "2f546a65bd77f3a0b0f11a5debf84046523c3bb6034236a8ee82908854945454",
+   "adjudication": "release agent of wave 2026-11-25 (claude-opus-5-5, judgment), 2026-11-30"
   },
-  "unruled:sche#1.3": {
+  "unruled:dependent#1.2": {
+   "class": "real gap",
+   "evidence": "i8863 p. 6, Tip: \"you may choose to reduce the qualified education expenses you paid in 2026 instead of reducing the qualified education expenses you paid in 2025.\" The worksheet lines dependent.edu_a_this_year, edu_a_next_year and edu_refunds always reduce 2025 expenses; f8863.adj_choice_notice only tells the filer the choice exists. Already recorded as open BUG-0932 (severity low).",
+   "subject_sha": "c20a679bc3842a1c1f468765067678e58020e2cd3fd694b19c05735d117e956a",
+   "bug": "BUG-0932",
+   "adjudication": "release agent of wave 2026-11-25 (claude-opus-5-5, judgment), 2026-11-30"
+  },
+  "unruled:eic#1.4": {
+   "class": "real gap",
+   "evidence": "i1040gi p. 42, Step 4, question 3: \"If your main home (and spouse's if filing a joint return) was in the United States for more than half of 2025, check the box to the right of the address block on page 1 of Form 1040 or 1040-SR.\" The 2025 Form 1040 prints the box (f1040 p. 1, \"Check here if your main home, and your spouse's if filing a joint return, was in the U.S. for more than half of 2025\"); eic.us_home asks the fact, but no f1040 line carries the box, unlike the other printed boxes (digital assets, 27b, 27c). No amount changes; no BUG entry or task records it.",
+   "subject_sha": "805745d133607ab1b2485efb74ae1d124994a0644d522a2908623e17c24ff632",
+   "bug": "BUG-1502",
+   "adjudication": "release agent of wave 2026-11-25 (claude-opus-5-5, judgment), 2026-11-30"
+  },
+  "unruled:household#1.4": {
    "class": "presentation",
-   "evidence": "i1040se p. 2, QJV: the election lists each spouse's interest as a separate property and ticks the QJV box; on the joint return line 26 and the passive-loss totals are unchanged. (Same claim as an earlier subject, rechecked.)",
-   "subject_sha": "e30c3a4249e6e2dfdede34e37bd11e51605a565e64e24605c9b4d3625937b368"
+   "evidence": "i1040gi p. 15: \"If the child isn't claimed as your dependent, enter the child's name in the entry space.\" This is a name in the Filing Status entry space. household.qss_no_child_notice does not ask for it, but no amount or test depends on it.",
+   "subject_sha": "11a078ffec68cbd40dd5d2221af43c35082be0d64d57af98e991ae1391f9a4a9",
+   "adjudication": "release agent of wave 2026-11-25 (claude-opus-5-5, judgment), 2026-11-30"
+  },
+  "unruled:household#1.5": {
+   "class": "out of scope",
+   "evidence": "i8889 p. 7, Line 6: \"Spouses who have separate HSAs and had family coverage under an HDHP at any time during 2025, use the following rules\". On a married filing separately return with family coverage (f8889.mfs_ask), f8889.mfs_spouse_hsa asks whether the spouse had an HSA. A Yes refuses f8889.line13 through f8889.mfs: \"this tool figures that division only on a joint return.\" The spouse's family coverage itself is asked on a separate return through f8889.spouse_family (\"Answer Yes even if your spouse has no HSA\"). Where the spouse has no HSA, the line 6 division does not apply.",
+   "subject_sha": "11a078ffec68cbd40dd5d2221af43c35082be0d64d57af98e991ae1391f9a4a9",
+   "gate": "f8889.mfs",
+   "adjudication": "release agent of wave 2026-11-25 (claude-opus-5-5, judgment), 2026-11-30"
+  },
+  "unruled:s179#1.5": {
+   "class": "out of scope",
+   "evidence": "For an individual the business income of Form 4562 line 11 is figured without Schedule 1 adjustments, so the only other income-limited deduction that interacts with it on a supported return is the home office gross-income limit, and sc.ho_both_limits refuses that case ('Figuring two income-based limits in the order of Pub. 946 is outside this tool'; p946 p. 19, 'Two different taxable income limits ... complete the following steps').",
+   "subject_sha": "78732d2d988f1bf25360a7a5d934f8238c0930cdb8eab0bbb6954de6697c6367",
+   "gate": "sc.ho_both_limits",
+   "adjudication": "release agent of wave 2026-11-25 (claude-opus-5-5, judgment), 2026-11-30"
+  },
+  "unruled:s179#1.6": {
+   "class": "out of scope",
+   "evidence": "p946 p. 19 counts 'Section 1231 gains (or losses)' in business income; such gains arise on Form 4797, which the tool never prepares: sd.business_property ('Was any of that property used in a business or rented out ...') and sd.casualty feed sd.other_forms, which refuses, and K-1 section 1231 items are refused by scope.k1 (k1s: 'Form 4797, which this tool does not prepare').",
+   "subject_sha": "78732d2d988f1bf25360a7a5d934f8238c0930cdb8eab0bbb6954de6697c6367",
+   "gate": "sd.other_forms",
+   "adjudication": "release agent of wave 2026-11-25 (claude-opus-5-5, judgment), 2026-11-30"
+  },
+  "unruled:scope#1.4": {
+   "class": "covered",
+   "evidence": "Each item has its own Schedule 1 question outside the scope screen: s1.winnings_any/s1.gambling_winnings (8b), s1.cod_any (8c), s1.jury_any and s1.jury_to_employer (8h, 24a), s1.prizes and s1.olympic (8i, 8m, 24c), s1.digital_income (8v), s1.hobby_any (8j), and private unemployment fund benefits are entered as oi8z.kind 'other' with oi8z.amount 'The amount of this item to include in income' (8z); all are totaled on Schedule 1 line 9 (i1040gi pp. 91-92).",
+   "subject_sha": "c29231d06fff4e3c066125ac53ba0779925d40a2810739354b63e17d69aa17b9",
+   "line": "s1.line9",
+   "adjudication": "release agent of wave 2026-11-25 (claude-opus-5-5, judgment), 2026-11-30"
+  },
+  "unruled:scope#1.5": {
+   "class": "out of scope",
+   "evidence": "retirement.disaster is asked for every Form 1099-R ('Did you take this money out, or put money back, because of a federally declared disaster (Form 8915-F)?'; help: 'Count money taken out to buy or build a home that a disaster then stopped, if you put it back'), and retirement.special refuses ('Form 1099-R special cases (Forms ... 8915-F ...)'), covering i8915f p. 2 qualified 2025 disaster distributions and qualified distributions.",
+   "subject_sha": "c29231d06fff4e3c066125ac53ba0779925d40a2810739354b63e17d69aa17b9",
+   "gate": "retirement.special",
+   "adjudication": "release agent of wave 2026-11-25 (claude-opus-5-5, judgment), 2026-11-30"
+  },
+  "unruled:scope#1.6": {
+   "class": "covered",
+   "evidence": "s1.ltc_payout asks 'payments under a long-term care insurance contract, or accelerated death benefits under a life insurance contract (Form 1099-LTC; Form 8853)', and the ltc and f8853c rosters figure them, including the per diem case (f8853c.periodic: 'made at a set amount per day, week or month'); i8853 p. 1, p525 p. 24.",
+   "subject_sha": "c29231d06fff4e3c066125ac53ba0779925d40a2810739354b63e17d69aa17b9",
+   "line": "s1.ltc_payout",
+   "adjudication": "release agent of wave 2026-11-25 (claude-opus-5-5, judgment), 2026-11-30"
+  },
+  "unruled:scope#1.7": {
+   "class": "out of scope",
+   "evidence": "s2.household_employee asks 'Do you ... owe household employment taxes (Schedule H) ...?' after s2.household_help, and a Yes refuses through s2.other ('Prepare the other required tax forms'); p926 p. 3.",
+   "subject_sha": "c29231d06fff4e3c066125ac53ba0779925d40a2810739354b63e17d69aa17b9",
+   "gate": "s2.other",
+   "adjudication": "release agent of wave 2026-11-25 (claude-opus-5-5, judgment), 2026-11-30"
   }
  },
  "baseline": {}

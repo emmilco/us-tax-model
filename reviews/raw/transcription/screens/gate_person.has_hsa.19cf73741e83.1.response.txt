@@ -1,0 +1,12 @@
+```yaml
+verdict: "NARROW"
+findings:
+  - kind: "NARROW"
+    situation: "A person carried an excess HSA contribution from 2024, still in the account, but had no HSA contributions or distributions in 2025, so no Form 8889 was entered for them and the gated question is never asked."
+    irs_text: "f5329 (2025) p. 2, Part VII: \"Complete this part if you ... contributed more to your HSAs for 2025 than is allowable or you had an amount on line 49 of your 2024 Form 5329.\" Line 42: \"Enter the excess contributions from line 48 of your 2024 Form 5329.\""
+    why: "The prior-year excess keeps drawing the 6% tax on line 49 for as long as it stays in the HSA, whether or not there was any 2025 activity. A gate that needs at least one Form 8889 entered treats line 42 as zero for an HSA holder who had nothing to report on Form 8889 for 2025."
+  - kind: "SOURCE"
+    situation: "The cited text states its own condition for completing Part VII, but the gate checks whether a Form 8889 was entered."
+    irs_text: "f5329 (2025) p. 2, Part VII: \"or you had an amount on line 49 of your 2024 Form 5329\"; gate: \"Number of Forms 8889 entered for this person\" > 0"
+    why: "The cited condition depends on the 2024 Form 5329 line 49 amount, not on a 2025 Form 8889. The gate should be the prior-year excess question itself, or that question combined with the Form 8889 count using 'or'."
+```

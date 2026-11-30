@@ -1,0 +1,16 @@
+```yaml
+verdict: "WIDE"
+findings:
+  - kind: "WIDE"
+    situation: "A business owner drives a licensed pickup or truck (a registered highway vehicle) partly off the road on job sites and wants the fuel tax back for those miles; no credit is allowed, so computing zero is correct, yet the wording invites YES."
+    irs_text: "i4136 (2025) p. 3, Type of Use Table, 2: \"Off-highway business use (for business use other than in a highway vehicle registered or required to be registered for highway use)\"; Line 1, Allowable uses: \"the gasoline must have been used ... for a business use other than in a highway vehicle registered (or required to be registered) for highway use\""
+    why: "The question says \"off the road in equipment\" and never excludes registered highway vehicles. A filer can truthfully say the fuel was used off the road, and the tool then refuses a case where the correct credit is zero."
+  - kind: "WIDE"
+    situation: "A business used gasoline in a motorboat other than a commercial fishing boat (for example, a tour or work boat) and wants the fuel tax back, although no Form 4136 credit is allowed for that use."
+    irs_text: "i4136 (2025) p. 3, Line 1, Allowable uses: \"for lines 1a and 1c, a claim can't be made for any use in a motorboat, other than commercial fishing\""
+    why: "Boat use is not on a public road, so the filer can read it as \"off the road\" or as an untaxed use and answer YES. The tool would then refuse a return whose correct credit is zero."
+  - kind: "UNCLEAR"
+    situation: "A business already got the federal fuel tax refunded during the year through Form 8849 or Form 720 Schedule C, so it has nothing to claim on Form 4136."
+    irs_text: "i4136 (2025) p. 3: \"Claims by registered credit card issuers and registered ultimate vendors ... must be made on Form 8849; or Form 720, Schedule C\"; i1040gi p. 117, Line 12: \"Enter any credit for federal excise taxes paid on fuels ... Attach Form 4136\""
+    why: "\"Want the federal fuel tax back\" does not say whether it means claiming it on this return or a refund already received another way. A filer whose refund was already paid could answer either way."
+```

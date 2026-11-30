@@ -1,0 +1,12 @@
+```yaml
+verdict: "UNCLEAR"
+findings:
+  - kind: "UNCLEAR"
+    situation: "On a joint return where neither spouse owned real estate, only the spouse paid interest on a loan secured by a mortgaged home in another person's name, or on a liveaboard boat, camper or mobile home used as a main or second home."
+    irs_text: "i1040sca p. 8, Line 8: \"A home mortgage is any loan that is secured by your main home or second home\"; \"A home can be a house, condominium, cooperative, mobile home, boat, or similar property\""
+    why: "The fallback helper reads \"Paid interest on a loan secured by a boat, camper or mobile home, or on a mortgage on a home in the name of another person\" and names no spouse, unlike the first helper. A filer whose spouse alone paid that interest could answer no, which would zero lines 8a and the 8b/8c gate."
+  - kind: "WIDE"
+    situation: "A filer owns only business or rental real estate, with no home mortgage, no personal-use real estate tax and no subsidized-mortgage home sale."
+    irs_text: "i1040sca p. 6, Line 5b: \"Enter on line 5b the state and local taxes you paid on real estate you own that wasn't used for business\""
+    why: "Owning any real estate makes the condition true, but none of the gated lines gets an amount in this case."
+```

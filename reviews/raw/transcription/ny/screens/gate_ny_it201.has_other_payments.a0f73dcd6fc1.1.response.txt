@@ -1,0 +1,12 @@
+```yaml
+verdict: "NARROW"
+findings:
+  - kind: "NARROW"
+    situation: "A filer, or a spouse on a joint return, received unemployment compensation with New York tax withheld (Form 1099-G) but repaid all of it in the same year, so Schedule 1 line 7 is $0 and no other trigger is present."
+    irs_text: "ny_it201i p. 21: \"Enter on the appropriate line your total New York State, New York City, and Yonkers tax withheld from any of the following: ... • Form 1099-G, Certain Government Payments\""
+    why: "The New York text credits tax withheld on a Form 1099-G whatever the net taxable amount. The federal rule nets a same-year repayment against line 7, so the computed condition can be false while 1099-G withholding still exists, and lines 72–74 lose that amount."
+  - kind: "WIDE"
+    situation: "A filer has IRA or pension distributions, unemployment, or other Schedule 1 income with no New York withholding."
+    irs_text: "ny_it201i p. 21: \"If you had New York State, New York City, or Yonkers tax withheld from annuities, pensions, retirement pay, or IRA payments, you must complete Form IT-1099-R\""
+    why: "The condition triggers on any such income, not on withholding. The extra yes/no question is the intended lean to yes."
+```

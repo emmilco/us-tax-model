@@ -1,0 +1,8 @@
+```yaml
+verdict: "COVERS"
+findings:
+  - kind: "WIDE"
+    situation: "A filer whose only link is an ordinary Schedule C business, a past rental, or a royalty with no long-term contract and no income-forecast property reaches the look-back question."
+    irs_text: "f1040s2 Schedule 2 (2025) p. 2, line 17n: \"Look-back interest under section 167(g) or 460(b) from Form 8697 or 8866\""
+    why: "Look-back interest needs a long-term contract that spans tax years or property depreciated under the income forecast method, and most such filers have neither. This costs only one extra question."
+```

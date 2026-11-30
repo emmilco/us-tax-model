@@ -256,58 +256,68 @@
    ]
   },
   "gate:s2.lookback_ask": {
-   "subject_sha": "1948b0dd4554ce31ba0b16874ac8492a96b4f61439d26ae06a8eef48d544739b",
+   "subject_sha": "59e954eed34b89bca8d2a015d3f83cec2407f72d70f55089a07909e8e7e24b0c",
    "samples": [
     {
      "verdict": "FALSE_NO",
      "findings": [
       {
-       "kind": "UNCLEAR",
-       "pattern": "7",
-       "who": "A small commercial remodeling contractor on Schedule C uses the completed-contract method for regular tax, as section 460(e)(1)(B) allows. The contractor never files Form 6251 or works out income as the job progresses, and a multi-year contract finished in 2025.",
-       "why_no": "The question asks about a contract 'with its income figured as the work went on'. This filer never figured it that way. The help sentence 'Count a contract whose income was figured as the work went on for the alternative minimum tax only' describes a computation that was never made, so the filer answers No. 'If neither is familiar, answer No' supports that answer.",
-       "line": "s2.lookback_if_business (Schedule 2 line 17n; a Yes should end the interview, so the refusal is missed)",
-       "irs_text": "i6251 (2025) p. 7, Line 2p: 'For the AMT, you must generally use the percentage-of-completion method ... If you are required to use the percentage-of-completion method for either the regular tax or the AMT, you may owe or be entitled to a refund of interest for the tax year the contract is completed or adjusted.'",
-       "severity": "medium",
-       "fix": "Ask about the fact the filer can check, then classify: 'Did you (or your spouse) have a contract to build, install, make or manufacture something that began in one tax year and was finished, or had its price or costs changed, in 2025? Answer Yes even if you report the income only when the job is done, unless it is a contract to build or improve homes (or other dwellings of 4 or fewer units).'"
-      },
-      {
-       "kind": "UNCLEAR",
-       "pattern": "3",
-       "who": "A married filer owns 40% of a closely held partnership or S corporation that has a multi-year construction contract finished in 2025. The owner's share of the look-back interest is figured on the owner's own Form 8697 from Schedule K-1 information.",
-       "why_no": "The question reads 'Did you (or, on a joint return, your spouse) have a contract'. The contract belongs to the entity, not the filer personally. The filer also cannot see the entity's accounting method.",
-       "line": "s2.lookback_if_business (Schedule 2 line 17n; missed refusal)",
-       "irs_text": "f1040s2 Schedule 2 (2025) p. 2, line 17n: 'Look-back interest under section 167(g) or 460(b) from Form 8697 or 8866'",
-       "severity": "medium",
-       "fix": "Add: 'including a contract or property of a partnership, S corporation, estate or trust in which you hold a share; check your Schedule K-1 for look-back (Form 8697 or 8866) information.'"
-      },
-      {
        "kind": "FALSE_NO",
-       "pattern": "5",
-       "who": "A filer reports no Schedule C and no 2025 royalties. The filer holds film or music rights as an investment and depreciates them under the income forecast method, and 2025 is the third recomputation year. The rights earned nothing in 2025, or were sold in 2025 with the gain reported on Form 8949.",
-       "why_no": "The computed gate is false. No Schedule C is filed and no royalty is listed in 2025. The filer also truthfully says no to having owned 'a business, a farm, a rental property, or a share of a partnership or an S corporation', because investment rights to a film are none of these. The question is never asked.",
-       "line": "s2.lookback_if_business (Schedule 2 line 17n; Form 8866 amount and refusal missed)",
-       "irs_text": "f1040s2 Schedule 2 (2025) p. 2, line 17n: 'Look-back interest under section 167(g) ... from Form 8697 or 8866'",
+       "pattern": "1",
+       "who": "A filer (or spouse) who first bought or inherited a share of a closely held partnership or S corporation in 2025. The entity has a long-term contract begun in 2023 and finished in 2025. The return has no Schedule C and no royalty source.",
+       "why_no": "The computed gate covers only a Schedule C, ownership before 2025, or a listed royalty source. A share first held in 2025 meets none of these, so the gate is false and the question is never asked.",
+       "line": "s2.lookback_if_business",
+       "irs_text": "i6251 p. 7, Line 2p: 'you may owe or be entitled to a refund of interest for the tax year the contract is completed or adjusted'; f1040s2 p. 2, line 17n: 'Look-back interest under section 167(g) or 460(b) from Form 8697 or 8866'",
        "severity": "high",
-       "fix": "Broaden the gate's scope question: 'In any year before 2025, did you (or your spouse) own a business, farm, rental, royalty-producing property (such as a film, book, recording or patent), or a share of a partnership or S corporation?' Alternatively, also trigger the gate on any depreciation or amortization reported, or on a 2025 sale of such property."
+       "fix": "Add to the gate: 'the return reports a 2025 share of a partnership, S corporation, trust or estate (any Schedule K-1)' and 'any Schedule F or Form 4835'. Better, add 'owns or owned at any time through 2025' rather than 'before 2025'."
+      },
+      {
+       "kind": "UNCLEAR",
+       "pattern": "5",
+       "who": "A partner or S corporation shareholder whose closely held entity completed a long-term contract in 2025 or depreciates a film under the income forecast method. The Schedule K-1 passes through the look-back information for the owner's own Form 8697 or 8866.",
+       "why_no": "The question asks 'Did you ... have a contract' and 'do you depreciate a film'. The owner reads these as the entity's contract and property, not their own, and answers No. The help adds 'If neither is familiar, answer No.'",
+       "line": "s2.lookback_if_business",
+       "irs_text": "f1040s2 p. 2, line 17n: 'Look-back interest under section 167(g) or 460(b) from Form 8697 or 8866'",
+       "severity": "medium",
+       "fix": "Add: 'This includes a contract or property of a partnership, S corporation, estate or trust you have a share in. Answer Yes if a Schedule K-1 mentions look-back interest, Form 8697, Form 8866, long-term contracts or the income forecast method.'"
+      },
+      {
+       "kind": "UNCLEAR",
+       "pattern": "8",
+       "who": "A small contractor exempt under section 460(e) who uses the completed-contract method for regular tax. The contractor must use percentage of completion for the AMT only, and a multi-year contract finished in 2025.",
+       "why_no": "The question says 'with its income figured as the work went on'. For the return they actually file, the contractor figured income on completion, so they answer No. The help line 'Count a contract whose income was figured as the work went on for the alternative minimum tax only' can read as 'count it only for the AMT' rather than 'count it even if only the AMT figure used percentage of completion'.",
+       "line": "s2.lookback_if_business",
+       "irs_text": "i6251 p. 7, Line 2p: 'If you are required to use the percentage-of-completion method for either the regular tax or the AMT, you may owe or be entitled to a refund of interest for the tax year the contract is completed or adjusted.'",
+       "severity": "medium",
+       "fix": "Reword: 'Count the contract even if you reported its income only when it was finished, if for the alternative minimum tax its income must be figured as the work goes on (percentage of completion).' Or ask about any contract that spanned more than one tax year and was finished or adjusted in 2025, whatever the method, and classify after a Yes."
       },
       {
        "kind": "UNCLEAR",
        "pattern": "1",
-       "who": "A filer first acquired a partnership or S corporation interest in 2025, by purchase or gift, and reports it only on Schedule E with no Schedule C or royalties. The entity's long-term contract or income-forecast property passes a look-back computation through to owners in 2025.",
-       "why_no": "The scope question asks only about ownership 'In any year before 2025'. A 2025-only owner truthfully answers No, so the gate is false and the question is never asked.",
-       "line": "s2.lookback_if_business (Schedule 2 line 17n)",
-       "irs_text": "f1040s2 Schedule 2 (2025) p. 2, line 17n: 'Look-back interest under section 167(g) or 460(b) from Form 8697 or 8866'",
+       "who": "A filer who owned a film, book, recording or similar property depreciated under the income forecast method and sold it or stopped depreciating it earlier in 2025. The look-back recomputation still falls in 2025, and no royalty is reported this year.",
+       "why_no": "The question is in the present tense: 'do you depreciate a film, book or similar property'. Having disposed of it, the filer answers No. If the filer also never saw the property as 'a business ... or rental', the gate can be false too.",
+       "line": "s2.lookback_if_business",
+       "irs_text": "f1040s2 p. 2, line 17n: 'Look-back interest under section 167(g) ... from Form 8697 or 8866'",
+       "severity": "medium",
+       "fix": "Ask: 'Did you (or your spouse), at any time through 2025, depreciate a film, book, recording or similar property by the income it was expected to earn, including property sold or fully depreciated in 2025?' Add to the gate: 'owned income-forecast property at any time before or during 2025'."
+      },
+      {
+       "kind": "UNCLEAR",
+       "pattern": "6",
+       "who": "A filer whose only pre-2025 holding was royalty-producing intellectual property, such as a film interest or a book they own. They reported no royalty in 2025 and have no Schedule C.",
+       "why_no": "The gate's ownership question lists 'a business, a farm, a rental property, or a share of a partnership or an S corporation ... trust or estate'. A filer who holds a film or book directly does not see it as any of these and answers No. The royalty helper is false when no royalty is reported this year.",
+       "line": "s2.lookback_if_business",
+       "irs_text": "f1040s2 p. 2, line 17n: 'Look-back interest under section 167(g) or 460(b) from Form 8697 or 8866'",
        "severity": "low",
-       "fix": "Also open the gate when the return reports any 2025 Schedule E partnership or S corporation income or Schedule F/Form 4835 activity: '... owned ... before or during 2025'."
+       "fix": "Add to the scope list: 'or property such as a film, book, recording or patent that earns royalties or is depreciated by its expected income'."
       }
      ],
-     "prompt_sha": "a85b51c55c278c6ed0a70875dcc014d4a86ebcb3a66025dfa90fe46b1c8340c2",
+     "prompt_sha": "0a067095f24fe84cc5a25ac3f04879c5d38e9d6589a40298dbd3f2b956bece94",
      "system_sha": "b4c469b3fc4a3db583b7958f8460c453eb4e63fa5f23e2ab5eedc930fe1423ad",
      "model": "claude-opus-5-5",
-     "cost": 0.12316799999999999,
-     "date": "2026-11-25",
-     "response": "reviews/raw/transcription/false_no/gate_s2.lookback_ask.1948b0dd4554.1.response.txt"
+     "cost": 0.12143599999999999,
+     "date": "2026-11-30",
+     "response": "reviews/raw/transcription/false_no/gate_s2.lookback_ask.59e954eed34b.1.response.txt"
     }
    ],
    "condition": "s2.lookback_ask",

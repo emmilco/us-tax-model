@@ -1,0 +1,10 @@
+verdict: "NARROW"
+findings:
+  - kind: "NARROW"
+    situation: "Before 2018, a filer (or spouse) who was only an employee elected to expense section 179 property used in that job, and part of it was disallowed by the business income limitation. The filer starts a business in 2025 and could truthfully answer no to the scope question, which asks only about owning a business, farm, rental, partnership/S corporation share, or trust/estate share."
+    irs_text: "i4562 (2025) p. 5, Line 10: \"the amount of section 179 property, if any, you elected to expense in previous years that was not allowed as a deduction because of the business income limitation\"; Line 11: \"Also, include all wages, salaries, tips, and other compensation you earned as an employee\""
+    why: "The carryover belongs to any prior section 179 election, and the instructions treat employee compensation as business income for the limitation. An employee-only filer is therefore outside the ownership-based scope question, and line 10 silently becomes zero."
+  - kind: "WIDE"
+    situation: "A filer who only had a share in a trust or estate, or only held a passive rental property, in a year before 2025 answers yes to the scope question even though no section 179 carryover could have arisen."
+    irs_text: "i4562 (2025) p. 5, Line 11: \"A mere passive investor is not considered to actively conduct a trade or business.\""
+    why: "These situations make the condition true where a carryover is unlikely or impossible. This only adds questions and is acceptable under the lean-to-yes design."

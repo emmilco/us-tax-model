@@ -1,0 +1,31 @@
+```yaml
+claims:
+  - item: "retirement.has_rollover"
+    sentences:
+      - quote: "If you rolled over the distribution into a qualified plan or you made the rollover in 2026, include a statement explaining what you did."
+        page: "i1040gi p. 27"
+      - quote: "If you rolled over the distribution into a qualified plan (other than an IRA) or you make the rollover in 2026, attach a statement explaining what you did."
+        page: "p590a p. 25"
+    why_uncovered: "The encoding asks how much was rolled over and flags line 4c box 1. It never asks whether an IRA distribution went into a qualified plan, or whether the rollover was completed in 2026. It also never produces or requires the explanatory statement."
+    effect: "presentation"
+  - item: "retirement.exception"
+    sentences:
+      - quote: "Attach a statement that provides the name, age, and TIN of the child or eligible adoptee."
+        page: "i5329 p. 5"
+      - quote: "If the child died before you obtained a TIN, then write that the child died on the statement and include a copy of the child’s birth certificate, death certificate, or hospital records."
+        page: "i5329 p. 5"
+    why_uncovered: "The exception question gives the eligibility conditions for exception 19. Neither it nor any line asks for or produces the required statement about the child or adoptee, or the records required when the child died."
+    effect: "presentation"
+  - item: "retirement.l2_e09"
+    sentences:
+      - quote: "When added to all your prior qualified first-time homebuyer distributions, if any, total qualifying distributions can't be more than $10,000."
+        page: "p590b p. 27"
+    why_uncovered: "The $10,000 first-home cap is a lifetime limit that counts first-home distributions from earlier years. The encoding applies the $10,000 limit per person on this year's distributions only. Neither exc_amount nor any other question asks about earlier first-time homebuyer distributions."
+    effect: "amount"
+  - item: "retirement.wrong_kind"
+    sentences:
+      - quote: "Qualified retirement plan distributions made to an alternate payee under a qualified domestic relations order (doesn’t apply to IRAs)."
+        page: "i5329 p. 5"
+    why_uncovered: "The cites for the wrong_kind refusal cover exception 01 and exceptions 13–18 only. The exception question does not describe exception 06 or its restriction to plans. As a result, an IRA distribution claimed under exception 06 is not refused or restricted."
+    effect: "amount"
+```

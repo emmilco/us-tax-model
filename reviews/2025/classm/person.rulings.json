@@ -231,9 +231,9 @@
    "model": "$30,000.00",
    "ruling": "Ruling: model error; person.wages totals w2.wages, social security wages and tips (boxes 3 and 7), which are $0 on this case's W-2; the model added box 1 ($30,000). (carried over from reviews/2025/classm/person.index.json at 4c8ebd83, review of 2026-11-23)",
    "drop": true,
-   "context": "ef656d37137e59d9d9161f6282d8dfda710f04d030912f6ff4f4ed264d43ef5f",
-   "date": "2026-11-24",
-   "run": "a850df93cf4f373de01ff0cc2fb1dc0104a49bb362eb5dcf56224aaf77a0951c",
+   "context": "a49685236a37768a59fa03a5b9dd360bf9fea0994b68da675613076c98206d53",
+   "date": "2026-11-30",
+   "run": "002949d4924148a79b7ed88d4a1bb29b50342a115caa00e9537534ab5ea2c3d9",
    "subject_key": "7dcd8639cc95e53a2389de1e2e14bb34581d4ba491757c9163c85a91c29f3ed5"
   },
   {
@@ -315,9 +315,9 @@
    "model": "$45,000.00",
    "ruling": "Ruling: model error; project retained; model value dropped from the fixture, as ruled on this line in earlier rounds (classm.person.10, .12). person.wages is the sum of w2.wages, social security wages plus social security tips, W-2 boxes 3 and 7 (iw2w3 p. 18, Box 3, \"Show the total wages paid ... subject to employee social security tax\"; amb.2025.ss_wages, owner approved: \"Use boxes 3 plus 7\"; i1040gi p. 117, Schedule 3 line 11). The case's W-2 (emp_a) has box 3 $0 and box 7 $0, so the project's $0.00 is right; the model summed box 1 ($45,000.00). (carried over from reviews/2025/classm/person.index.json at 8175c23d, review of 2026-11-22)",
    "drop": true,
-   "context": "5b942277c16d8e5773779663d0eda21529c43839844ff27008254b1b9ba75d82",
-   "date": "2026-11-23",
-   "run": "d48525e5d01b851d90638dc6ae584834c193c85635b51f87d5d8008338d6f104",
+   "context": "a49685236a37768a59fa03a5b9dd360bf9fea0994b68da675613076c98206d53",
+   "date": "2026-11-30",
+   "run": "d898c81410b0a615128cfc973fe163665e4e29761fdd9257a209c031bc17a1db",
    "subject_key": "7dcd8639cc95e53a2389de1e2e14bb34581d4ba491757c9163c85a91c29f3ed5"
   },
   {
@@ -339,9 +339,9 @@
    "model": "$38,000.00",
    "ruling": "Ruling: model error; project retained; model value dropped from the fixture, as ruled on this line in earlier rounds (classm.person.10, .12). person.wages is the sum of w2.wages, social security wages plus social security tips, W-2 boxes 3 and 7 (iw2w3 p. 18, Box 3, \"Show the total wages paid ... subject to employee social security tax\"; amb.2025.ss_wages, owner approved: \"Use boxes 3 plus 7\"; i1040gi p. 117, Schedule 3 line 11). The case's W-2 (emp_a) has box 3 $0 and box 7 $0, so the project's $0.00 is right; the model summed box 1 ($38,000.00). (carried over from reviews/2025/classm/person.index.json at 8175c23d, review of 2026-11-22)",
    "drop": true,
-   "context": "ef656d37137e59d9d9161f6282d8dfda710f04d030912f6ff4f4ed264d43ef5f",
-   "date": "2026-11-24",
-   "run": "deda710053b5ca540986d95ce9d99cb2bb08e6031204691dc50e518446a86370",
+   "context": "a49685236a37768a59fa03a5b9dd360bf9fea0994b68da675613076c98206d53",
+   "date": "2026-11-30",
+   "run": "3db4e0c2f20d76fa31f6773c40d2d54f92486712608fd6aba1cfc7f4dae67030",
    "subject_key": "7dcd8639cc95e53a2389de1e2e14bb34581d4ba491757c9163c85a91c29f3ed5"
   },
   {
@@ -351,9 +351,9 @@
    "model": "$22,000.00",
    "ruling": "Ruling: model error; project retained; model value dropped from the fixture, as ruled on this line in earlier rounds (classm.person.10, .12). person.wages is the sum of w2.wages, social security wages plus social security tips, W-2 boxes 3 and 7 (iw2w3 p. 18, Box 3, \"Show the total wages paid ... subject to employee social security tax\"; amb.2025.ss_wages, owner approved: \"Use boxes 3 plus 7\"; i1040gi p. 117, Schedule 3 line 11). The case's W-2 (emp_a) has box 3 $0 and box 7 $0, so the project's $0.00 is right; the model summed box 1 ($22,000.00). (carried over from reviews/2025/classm/person.index.json at 8175c23d, review of 2026-11-22)",
    "drop": true,
-   "context": "ef656d37137e59d9d9161f6282d8dfda710f04d030912f6ff4f4ed264d43ef5f",
-   "date": "2026-11-24",
-   "run": "a7bbb66263f5a386e9e3507ecfd1f224d141b4c96c30bf9f70013022a714858d",
+   "context": "a49685236a37768a59fa03a5b9dd360bf9fea0994b68da675613076c98206d53",
+   "date": "2026-11-30",
+   "run": "ce732e1f6dc31a1940a1ac43d0a33fcc5421d0439959f6f05d5ff2a596f242e8",
    "subject_key": "7dcd8639cc95e53a2389de1e2e14bb34581d4ba491757c9163c85a91c29f3ed5"
   },
   {
@@ -492,6 +492,18 @@
    "case": "classm.person.19",
    "printed": "person[taxpayer].wages",
    "project": "$0.00",
+   "model": "$35,000.00",
+   "ruling": "Ruling: model error; project retained; model value dropped from the fixture, as ruled on this line in earlier rounds. person.wages is the sum of w2.wages, social security wages plus social security tips, W-2 boxes 3 and 7 (iw2w3 p. 18, Box 3, \"Show the total wages paid ... subject to employee social security tax\"; amb.2025.ss_wages, owner approved: \"Use boxes 3 plus 7\"; i1040gi p. 117, Schedule 3 line 11). The case's W-2 (emp_a) has box 3 $0 and box 7 $0, so the project's $0.00 is right; the model summed box 1 ($35,000.00).",
+   "drop": true,
+   "context": "a49685236a37768a59fa03a5b9dd360bf9fea0994b68da675613076c98206d53",
+   "date": "2026-11-30",
+   "run": "1eeece443e1c7c9954234dc7e3cbb777a5bfccdac224d3565c34cafac7947c5d",
+   "subject_key": "7dcd8639cc95e53a2389de1e2e14bb34581d4ba491757c9163c85a91c29f3ed5"
+  },
+  {
+   "case": "classm.person.19",
+   "printed": "person[taxpayer].wages",
+   "project": "$0.00",
    "model": "$48,000.00",
    "ruling": "Ruling: model error; project retained; model value dropped from the fixture. person.wages is the sum of w2.wages, social security wages plus social security tips, W-2 boxes 3 and 7 (iw2w3 p. 18, Box 3, \"Show the total wages paid ... subject to employee social security tax\"; amb.2025.ss_wages, owner approved: \"Use boxes 3 plus 7\"; i1040gi p. 117, Schedule 3 line 11). The prompt (reviews/raw/classm/classm.person.19.prompt.txt) gives this person's W-2 entry as 'Add social security wages and social security tips = $0.00' beside 'Wages, tips, other compensation' (box 1); the model summed box 1 ($48,000.00) instead of the amount given, the error ruled the same way on classm.person.1, classm.person.5 and classm.person.9 in earlier rounds (person class M sidecar). The sum of the given w2.wages is $0.00, the project's value. (carried over from reviews/2025/classm/person.index.json at b607a5f5, review of 2026-11-10)",
    "drop": true,
@@ -594,6 +606,18 @@
    "context": "56b60b691ca81eb981d4c44c8131bf5b4198475f4518d73344f9b3a8950aa509",
    "date": "2026-11-22",
    "run": "d46799128c6a15818be713c81ee4f877513be66892fdcc99481fde3c89b37253",
+   "subject_key": "7dcd8639cc95e53a2389de1e2e14bb34581d4ba491757c9163c85a91c29f3ed5"
+  },
+  {
+   "case": "classm.person.2",
+   "printed": "person[taxpayer].wages",
+   "project": "$0.00",
+   "model": "$88,800.00",
+   "ruling": "Ruling: model error; project retained; model value dropped from the fixture, as ruled on this line in earlier rounds. person.wages is the sum of w2.wages, social security wages plus social security tips, W-2 boxes 3 and 7 (iw2w3 p. 18, Box 3, \"Show the total wages paid ... subject to employee social security tax\"; amb.2025.ss_wages, owner approved: \"Use boxes 3 plus 7\"; i1040gi p. 117, Schedule 3 line 11). The case's W-2 (emp_a) has box 3 $0 and box 7 $0, so the project's $0.00 is right; the model summed box 1 ($88,800.00).",
+   "drop": true,
+   "context": "a49685236a37768a59fa03a5b9dd360bf9fea0994b68da675613076c98206d53",
+   "date": "2026-11-30",
+   "run": "9c03e3f40436bd3e4481cc0011889cab36b9bf4aa868e9955ee22d92636e1a9c",
    "subject_key": "7dcd8639cc95e53a2389de1e2e14bb34581d4ba491757c9163c85a91c29f3ed5"
   },
   {
@@ -744,12 +768,36 @@
    "case": "classm.person.24",
    "printed": "person[taxpayer].wages",
    "project": "$0.00",
+   "model": "$48,000.00",
+   "ruling": "Ruling: model error; project retained; model value dropped from the fixture, as ruled on this line in earlier rounds. person.wages is the sum of w2.wages, social security wages plus social security tips, W-2 boxes 3 and 7 (iw2w3 p. 18, Box 3, \"Show the total wages paid ... subject to employee social security tax\"; amb.2025.ss_wages, owner approved: \"Use boxes 3 plus 7\"; i1040gi p. 117, Schedule 3 line 11). The case's W-2 (emp_a) has box 3 $0 and box 7 $0, so the project's $0.00 is right; the model summed box 1 ($48,000.00).",
+   "drop": true,
+   "context": "a49685236a37768a59fa03a5b9dd360bf9fea0994b68da675613076c98206d53",
+   "date": "2026-11-30",
+   "run": "cbc1a45a530f0439392c617d1bfd8d4f297ed0b57da150c878d0398bcc1a67b8",
+   "subject_key": "7dcd8639cc95e53a2389de1e2e14bb34581d4ba491757c9163c85a91c29f3ed5"
+  },
+  {
+   "case": "classm.person.24",
+   "printed": "person[taxpayer].wages",
+   "project": "$0.00",
    "model": "$62,000.00",
    "ruling": "Ruling: model error; as the prior rulings on this line: w2.wages is social security wages plus social security tips, boxes 3 and 7 (iw2w3 p. 18; amb.2025.ss_wages, owner approved). The case's Form W-2 has boxes 3 and 7 at $0 (box 1 $62,000), so the project's total is $0; the model added box 1 instead.",
    "drop": true,
    "context": "ef656d37137e59d9d9161f6282d8dfda710f04d030912f6ff4f4ed264d43ef5f",
    "date": "2026-11-24",
    "run": "01669669b903c81b93299d5f5d73c8941d2df89602b79f65ca8b1f4578d36eea",
+   "subject_key": "7dcd8639cc95e53a2389de1e2e14bb34581d4ba491757c9163c85a91c29f3ed5"
+  },
+  {
+   "case": "classm.person.25",
+   "printed": "person[taxpayer].wages",
+   "project": "$0.00",
+   "model": "$50,000.00",
+   "ruling": "Ruling: model error; project retained; model value dropped from the fixture, as ruled on this line in earlier rounds. person.wages is the sum of w2.wages, social security wages plus social security tips, W-2 boxes 3 and 7 (iw2w3 p. 18, Box 3, \"Show the total wages paid ... subject to employee social security tax\"; amb.2025.ss_wages, owner approved: \"Use boxes 3 plus 7\"; i1040gi p. 117, Schedule 3 line 11). The case's W-2 (emp_a) has box 3 $0 and box 7 $0, so the project's $0.00 is right; the model summed box 1 ($50,000.00).",
+   "drop": true,
+   "context": "a49685236a37768a59fa03a5b9dd360bf9fea0994b68da675613076c98206d53",
+   "date": "2026-11-30",
+   "run": "567ffef035c20c42177dbe9691afd38920b6ed49939b340c7e73f21b1299bd63",
    "subject_key": "7dcd8639cc95e53a2389de1e2e14bb34581d4ba491757c9163c85a91c29f3ed5"
   },
   {
@@ -867,9 +915,9 @@
    "model": "$50,000.00",
    "ruling": "Ruling: model error; project $0.00, model W-2 box 1 ($50,000). person.wages totals w2.wages, social security wages plus tips (boxes 3 and 7), which the prompt states; the model summed box 1. iw2w3 p. 18, Box 3; amb.2025.ss_wages; i1040gi p. 117. Same pattern as the Goal-1 round class M ruling. (carried over from reviews/2025/classm/person.index.json at deca6831, review of 2026-11-15)",
    "drop": true,
-   "context": "ef656d37137e59d9d9161f6282d8dfda710f04d030912f6ff4f4ed264d43ef5f",
-   "date": "2026-11-24",
-   "run": "63192a1c40bcaf11031c8c1051ea87f10c060498f0d7018fdd92fc82bd7a5a4f",
+   "context": "a49685236a37768a59fa03a5b9dd360bf9fea0994b68da675613076c98206d53",
+   "date": "2026-11-30",
+   "run": "4feb9219d5fb5fda6f3b316354f0bb3991fdc1185f8c1ab99b1ed4315ba878bd",
    "subject_key": "7dcd8639cc95e53a2389de1e2e14bb34581d4ba491757c9163c85a91c29f3ed5"
   },
   {
@@ -882,6 +930,18 @@
    "context": "ef656d37137e59d9d9161f6282d8dfda710f04d030912f6ff4f4ed264d43ef5f",
    "date": "2026-11-24",
    "run": "7c99c29a087539df4e32b1873c8cbfca72d8587a003844c948a9a32a1252565c",
+   "subject_key": "7dcd8639cc95e53a2389de1e2e14bb34581d4ba491757c9163c85a91c29f3ed5"
+  },
+  {
+   "case": "classm.person.6",
+   "printed": "person[taxpayer].wages",
+   "project": "$0.00",
+   "model": "$4,000.00",
+   "ruling": "Ruling: model error; project retained; model value dropped from the fixture, as ruled on this line in earlier rounds. person.wages is the sum of w2.wages, social security wages plus social security tips, W-2 boxes 3 and 7 (iw2w3 p. 18, Box 3, \"Show the total wages paid ... subject to employee social security tax\"; amb.2025.ss_wages, owner approved: \"Use boxes 3 plus 7\"; i1040gi p. 117, Schedule 3 line 11). The case's W-2 (emp_a) has box 3 $0 and box 7 $0, so the project's $0.00 is right; the model summed box 1 ($4,000.00).",
+   "drop": true,
+   "context": "a49685236a37768a59fa03a5b9dd360bf9fea0994b68da675613076c98206d53",
+   "date": "2026-11-30",
+   "run": "41aec10cb7b26544a41c2315bce725c2ecfa4b30b7995bbd4fa6006e76b8105b",
    "subject_key": "7dcd8639cc95e53a2389de1e2e14bb34581d4ba491757c9163c85a91c29f3ed5"
   },
   {

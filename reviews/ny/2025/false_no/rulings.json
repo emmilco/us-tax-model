@@ -996,26 +996,261 @@
    "adjudication": "release adjudication of the 2026-11-24 wave, 2026-11-25 (claude-opus-5-5, judgment, RUBRIC2)"
   },
   "unruled:gate:s1.alimony_any#1": {
-   "reason": "The help says 'a division of property' is not alimony, where the source excludes only noncash property settlements, and the prompt's instrument list omits a written instrument incident to the decree (new, low).",
+   "reason": "The gate asks a fact (support paid or received under a decree, order or written agreement), not federal reportability; the third-party-payment reading is the open BUG-1495.",
    "findings": [
     {
      "n": 0,
      "kind": "UNCLEAR",
-     "class": "low defect: BUG-1463",
-     "evidence": "p504 p. 13, Payments not alimony: 'Alimony doesn't include: Child support, Noncash property settlements, ...'; A-119 (ny_it225i p. 10) adopts former IRC 71. The s1.alimony_any help says 'Child support and a division of property are not alimony', so a filer receiving cash installments under a post-2018 decree that end at death and are not designated as non-alimony may answer No, and the A-119/S-136 refusal is not reached. No existing BUG entry; low (rare: most property-settlement installments survive death)."
+     "class": "model error",
+     "evidence": "The prompt asks 'In 2023 or later, did you ... pay or receive alimony, maintenance or other support for a spouse or former spouse under a divorce or separation decree, a court order, or a written agreement'; nothing limits it to amounts reported federally, so a 2020-agreement payer truthfully answers Yes and reaches ny_it201.ask.alimony_later (ny_it225i p. 10, A-119)."
     },
     {
      "n": 1,
      "kind": "UNCLEAR",
-     "class": "low defect: BUG-1463",
-     "evidence": "p504 p. 12, Divorce or separation instrument: 'A decree of divorce or separate maintenance or a written instrument incident to that decree; A written separation agreement; or A decree or any type of court order'. The prompt names only 'a court order or a written separation agreement'; a signed post-decree modification or stipulation not entered as an order is an instrument incident to the decree that a literal reader may leave out. Same bug as finding 0; low."
+     "class": "defect: ",
+     "evidence": "p504 p. 13 makes some third-party payments alimony (a co-owned home's mortgage, taxes and insurance; premiums on a policy the former spouse owns), and ny_it225i p. 10, A-119 takes the pre-2018 section 71 definition. The help's 'Count payments made for the other person, such as rent' can be read to leave these out. Open entry BUG-1495 records this wording issue for the same input s1.alimony_any (severity low; its symptom names the federal lines); the New York effect is the missed A-119/S-136 refusal through ny_it201.alimony_later_if_any, a sibling of the same fix."
+    },
+    {
+     "n": 2,
+     "kind": "UNCLEAR",
+     "class": "model error",
+     "evidence": "The gate names 'a divorce or separation decree, a court order, or a written agreement'; a separate-maintenance or support order without divorce is a court order or written agreement in those words, and the help adds 'A temporary order while a divorce is pending counts' (ny_it225i p. 10, A-119, 'alimony or separation instrument')."
     }
    ],
-   "subject_sha": "5852447885a54d7b1dd524d76513e3cb96f8a090bf5e42a79ec2ef927876d480",
-   "adjudication": "release adjudication of the 2026-11-24 wave, 2026-11-25 (claude-opus-5-5, judgment, RUBRIC2)",
    "bugs": [
-    "BUG-1463"
-   ]
+    "BUG-1495"
+   ],
+   "class": "defect: BUG-1495",
+   "subject_sha": "6363d84e3452fe442c322c6263ebc48751cfd6425ca4ed40731f00c161b62a5a",
+   "adjudication": "release agent of wave 2026-11-25 (claude-opus-5-5, judgment), 2026-11-30"
+  },
+  "unruled:gate:f1040.status#1": {
+   "reason": "Federal joint filers with a nonresident spouse are refused; the spouse-itemizes question names the New York return.",
+   "findings": [
+    {
+     "n": 0,
+     "kind": "FALSE_NO",
+     "class": "out of scope",
+     "evidence": "ny_it201.gate.spouse_nonresident refuses a federal joint return whose spouse was not a full-year New York State and City resident (forms/ny/2025/ny_it201.yaml:542), citing ny_it201i p. 3, 'If one of you was a New York State resident and the other was a nonresident or part-year resident, you must each file a separate'. The spouse-cannot-sign route is refused by ny_it201.gate.spouse_cannot_sign."
+    },
+    {
+     "n": 1,
+     "kind": "UNCLEAR",
+     "class": "presentation",
+     "evidence": "ny_it201i p. 11: 'both of you must take the standard deduction unless both of you choose to itemize'. A No leaves this filer on the standard deduction, which the rule permits when the spouse also takes it; the tense affects the spouse's later choice, not an amount on this return. A Yes refuses (ny_it201.gate.itemize)."
+    },
+    {
+     "n": 2,
+     "kind": "UNCLEAR",
+     "class": "model error",
+     "evidence": "The question reads 'Is your husband or wife itemizing deductions on their own New York return?' (forms/ny/2025/ny_it201.yaml, ny_it201.ask.spouse_itemizes), naming the New York return, not the federal one."
+    }
+   ],
+   "bugs": [],
+   "class": "no defect",
+   "subject_sha": "41595adff5d34e8473da598ae6b95c8d2ac69b4f3e5540a6e563ef5bec8f7805",
+   "adjudication": "release agent of wave 2026-11-25 (claude-opus-5-5, judgment), 2026-11-30"
+  },
+  "unruled:gate:ny_it201.ask.use_tax_st141#1": {
+   "reason": "'Those purchases' are the purchases of the bought-untaxed question, which names the spouse and lower-rate purchases; the exact-wish mapping is not inverted.",
+   "findings": [
+    {
+     "n": 0,
+     "kind": "UNCLEAR",
+     "class": "covered",
+     "evidence": "'Those purchases' refers to ny_it201.ask.bought_untaxed: 'In 2025, did you (or, on a joint return, your spouse) buy anything taxable in New York without paying New York sales tax', so the husband's camera is one of them."
+    },
+    {
+     "n": 1,
+     "kind": "UNCLEAR",
+     "class": "covered",
+     "evidence": "The bought-untaxed help says 'Count a purchase taxed below the combined state and local rate where you lived', so an item taxed at a lower rate elsewhere is one of 'those purchases'. Only full-year New York City residents reach line 59 (ny_it201.gate.part_year_city), so the Westchester case does not arise."
+    },
+    {
+     "n": 2,
+     "kind": "UNCLEAR",
+     "class": "presentation",
+     "evidence": "ny_it201i p. 18: 'an item or service costing $1,000 or more (excluding shipping and handling)'. The prompt's 'any one of those purchases' covers a service bought untaxed; naming 'item or service' and shipping is a wording improvement, no amount turns on it for a filer who counted the service at the first question."
+    },
+    {
+     "n": 3,
+     "kind": "UNCLEAR",
+     "class": "presentation",
+     "evidence": "The prompt says 'a business not registered for sales tax' and the first question's help 'Leave out purchases of a business registered for sales tax', which name sales-tax registration, not an EIN or DBA; 'for a rental' takes in a rental property (ny_it201i p. 18: 'purchases related to a business, rental real estate, or royalty activities'). Wording could say 'rental real estate'; low."
+    },
+    {
+     "n": 4,
+     "kind": "UNCLEAR",
+     "class": "presentation",
+     "evidence": "The help ('Then the tax must be worked out exactly on Form ST-141, which this tool does not do') states the consequence truthfully, as every refusal help does; it changes no rule the question asks about."
+    },
+    {
+     "n": 5,
+     "kind": "UNCLEAR",
+     "class": "model error",
+     "evidence": "ny_it201.use_tax_exact_if_small is choose(ask.use_tax_st141 = true -> ny_it201.no; ask.use_tax_st141 = false -> ny_it201.ask.use_tax_exact), so a filer who wants the exact amount answers Yes to ny_it201.ask.use_tax_exact and ny_it201.gate.use_tax_st141 refuses. The prompt rendering labelled the guard with the st141 question's text; the mapping is not inverted."
+    }
+   ],
+   "bugs": [],
+   "class": "no defect",
+   "subject_sha": "94b3c14733790c9582b88f948d75b0daf846126768db9ef771d761f4b358594b",
+   "adjudication": "release agent of wave 2026-11-25 (claude-opus-5-5, judgment), 2026-11-30"
+  },
+  "unruled:gate:ny_it201.has_other_payments#1": {
+   "reason": "One real gap (net-zero unemployment or other income with withholding); 1099-R corrective codes are refused, other forms are outside the closed list, and the help names the local boxes.",
+   "findings": [
+    {
+     "n": 0,
+     "kind": "FALSE_NO",
+     "class": "out of scope",
+     "evidence": "Codes 8 and P are not among the retirement.code choices; they fall under 'Any other code, two codes together ...', and retirement.bad_code ('Distribution code the tool does not compute', forms/2025/retirement.yaml) refuses the Form 1099-R."
+    },
+    {
+     "n": 1,
+     "kind": "FALSE_NO",
+     "class": "defect: ",
+     "evidence": "ny_it201i p. 21 credits tax withheld on 'Form 1099-G, Certain Government Payments'; s1.line7 nets a 2025 repayment (i1040gi p. 89), so a full repayment makes s1.line7 = $0 and ny_it201.has_other_payments false though s1.has_uc is true. Same defect as the screen packet's finding 0."
+    },
+    {
+     "n": 2,
+     "kind": "FALSE_NO",
+     "class": "defect: ",
+     "evidence": "ny_it201i p. 21 lists 'Form W-2G, Certain Gambling Winnings'; the gate tests s1.line9 != 0, which an accepted net operating loss on line 8a (s1.nol_amount) can bring to exactly $0. Rare; folded into the same low defect, whose fix tests line 8b."
+    },
+    {
+     "n": 3,
+     "kind": "UNCLEAR",
+     "class": "model error",
+     "evidence": "ny_it201i p. 21 totals tax withheld 'from any of the following': Forms IT-2, IT-1099-R, 1099-G and W-2G, a closed list registered as amb.ny.2025.withholding_forms; BUG-1153 was closed on that reading by BUG-1371. Withholding on a Form 1099-NEC, 1099-INT or 1099-DIV is not credited on lines 72 to 74."
+    },
+    {
+     "n": 4,
+     "kind": "UNCLEAR",
+     "class": "covered",
+     "evidence": "The help says 'Look at the state and local boxes of your (or, on a joint return, your spouse's) Forms 1099-R, 1099-G and W-2G', which sends a filer with only City withholding in the local box to answer Yes; ny_it201i p. 21 'your total New York State, New York City, and Yonkers tax withheld'."
+    }
+   ],
+   "bugs": [
+    "BUG-1499"
+   ],
+   "class": "defect: BUG-1499",
+   "subject_sha": "a0f73dcd6fc138ecab21ecc23fd177feaeafcee1b3866c1c07d8f178fc98d38a",
+   "adjudication": "release agent of wave 2026-11-25 (claude-opus-5-5, judgment), 2026-11-30"
+  },
+  "unruled:gate:ny_it201.has_pay_no_w2#1": {
+   "reason": "Pay for work abroad without a W-2 outside household wages and Schedule C is refused federally; the residual (a net-zero Schedule C) misses only a record, not an amount.",
+   "findings": [
+    {
+     "n": 0,
+     "kind": "FALSE_NO",
+     "class": "out of scope",
+     "evidence": "Foreign-employer wages with no W-2 are refused by scope.wages_no_form ('did an employer pay you ... other wages for which you have no W-2?'; a Yes ends the interview), and Form 2555 by sa.excluded_income; amb.ny.2025.foreign_no_w2: 'Employer wages without a Form W-2 are refused federally (scope.wages_no_form)'."
+    },
+    {
+     "n": 1,
+     "kind": "FALSE_NO",
+     "class": "out of scope",
+     "evidence": "An international organization's pay is wages paid without a W-2 and is refused by scope.wages_no_form; a U.S. citizen employed by a foreign government is also caught by person.se_screen ('earnings exempt ... from work for a foreign government')."
+    },
+    {
+     "n": 2,
+     "kind": "FALSE_NO",
+     "class": "out of scope",
+     "evidence": "Schedule K-1 income is refused by scope.k1 and farm income by scope.farm (both in the return-wide refusal, forms/2025/scope.yaml:1231-1236); a partner's self-employment earnings also by person.se_screen."
+    },
+    {
+     "n": 3,
+     "kind": "FALSE_NO",
+     "class": "accepted residual",
+     "evidence": "Schedule C net of exactly $0 leaves s1.line3 != 0 false and the question unasked; amb.ny.2025.foreign_no_w2 records that the IT-2 record for such pay 'carries no New York withholding the tool would total', so lines 72 and 73 are unchanged. Cost: an IT-2 record (ny_it2 p. 2) not flagged in a rare case; no amount."
+    },
+    {
+     "n": 4,
+     "kind": "UNCLEAR",
+     "class": "out of scope",
+     "evidence": "The foreign-employer wages without a W-2 are refused federally by scope.wages_no_form whatever the filer answers here; the business fees and household pay the question names are the only accepted pay without a W-2."
+    },
+    {
+     "n": 5,
+     "kind": "UNCLEAR",
+     "class": "out of scope",
+     "evidence": "Noncash pay or allowances from an employer are wages; without a W-2 they are refused by scope.wages_no_form, and with one the IT-2 record exists. No amount turns on the record (amb.ny.2025.foreign_no_w2)."
+    },
+    {
+     "n": 6,
+     "kind": "UNCLEAR",
+     "class": "presentation",
+     "evidence": "'Were you ... paid for work done outside the United States with no Form W-2 for it' has no year limit on the work, and ny_it2 p. 2 turns on income 'received'; pay received in 2025 for 2024 work fits the words. Wording only; no amount turns on the record."
+    }
+   ],
+   "bugs": [],
+   "class": "no defect",
+   "subject_sha": "270ffacab7bf975d9ecd0711c78b60455d38bb761f70f84655ec77e4fe4d0094",
+   "adjudication": "release agent of wave 2026-11-25 (claude-opus-5-5, judgment), 2026-11-30"
+  },
+  "unruled:gate:ny_it201.tax_due_positive#1": {
+   "reason": "A balance paid late before filing and counted on line 75 skips the late-penalty question; the extension case is answered by the question's payment clause.",
+   "findings": [
+    {
+     "n": 0,
+     "kind": "FALSE_NO",
+     "class": "defect: ",
+     "evidence": "ny_it201i p. 24, Line 82: 'If you owe a late filing penalty, late payment penalty, or interest ... Enter the penalty and interest amount on line 82'. The line 75 question counts 'each 2025 New York estimated payment' without excluding one made after April 15, 2026, so ny_it201.tax_due is $0, ny_it201.gate.late is false and line 82 is $0 though interest is owed. Same defect as the screen packet's finding 0."
+    },
+    {
+     "n": 1,
+     "kind": "FALSE_NO",
+     "class": "model error",
+     "evidence": "The gate reads ny_it201.tax_due = subtract_floor0(line 62, line 76), the balance before lines 81 and 82, not line 80, so it is not circular: line 82 arises only when tax was unpaid at April 15 (p. 24, 'To avoid interest and penalty charges, you must ... pay the total amount you owe by April 15, 2026'), which leaves tax_due above zero unless the late payment is counted on line 75, the case of finding 0."
+    },
+    {
+     "n": 2,
+     "kind": "UNCLEAR",
+     "class": "covered",
+     "evidence": "With a balance due the question is asked, and its first clause 'Will you pay the New York tax you owe after April 15, 2026' is true for a June payment whatever the extension; a Yes refuses line 82 (ny_it201i p. 23, 'To avoid other penalties and interest, pay any tax you owe by April 15, 2026')."
+    }
+   ],
+   "bugs": [
+    "BUG-1500"
+   ],
+   "class": "defect: BUG-1500",
+   "subject_sha": "a9a7a847129d2e847237158fb7805f38d35e3a7b580933cdb88bf5591d682128",
+   "adjudication": "release agent of wave 2026-11-25 (claude-opus-5-5, judgment), 2026-11-30"
+  },
+  "unruled:gate:f8863.paid#1": {
+   "reason": "A separate-return spouse case and an early-2026 term filed low (BUG-1521); the federal-helper reading is a model error.",
+   "findings": [
+    {
+     "n": 0,
+     "kind": "UNCLEAR",
+     "class": "defect: BUG-1521",
+     "evidence": "ny_it272i p. 1, Spouses filing separately: each claims \"based only on the amount ... you paid ... for yourself, your spouse, or a person whom you claim as a dependent\"; f8863.paid names the spouse only on a joint return. Filed BUG-1521 (low).",
+     "bugs": [
+      "BUG-1521"
+     ]
+    },
+    {
+     "n": 1,
+     "kind": "UNCLEAR",
+     "class": "model error",
+     "evidence": "f8863.paid is the filer's answer (op: input), not a computed federal helper; ny_it201.gate.college_tuition reads it directly, so no federal-only condition keeps the New York question from being asked."
+    },
+    {
+     "n": 2,
+     "kind": "UNCLEAR",
+     "class": "defect: BUG-1521",
+     "evidence": "A December 2025 payment for a term starting in January 2026 (i8863 p. 2) is not named in the help; filed with BUG-1521 (low).",
+     "bugs": [
+      "BUG-1521"
+     ]
+    }
+   ],
+   "bugs": [
+    "BUG-1521"
+   ],
+   "class": "defect: BUG-1521",
+   "subject_sha": "8d401c1bb673834fb81f6a736b6fe57bb86a24381d346dbe9e7053f10986ac2e",
+   "adjudication": "release agent of wave 2026-11-25 (claude-opus-5-5, judgment), 2026-11-30"
   }
  },
  "baseline": {}

@@ -1,0 +1,20 @@
+```yaml
+verdict: "NARROW"
+findings:
+  - kind: "NARROW"
+    situation: "A filer who owns a house or a piece of land, and also pays interest on a loan secured by a boat or camper with sleeping, cooking and toilet facilities that is a second home, truthfully answers yes, so the boat/camper interest question is never asked."
+    irs_text: "i1040sca (2025) p. 8, Line 8: \"A home mortgage is any loan that is secured by your main home or second home\" ... \"A home can be a house, condominium, cooperative, mobile home, boat, or similar property. It must provide basic living accommodations including sleeping space, toilet, and cooking facilities.\""
+    why: "The IRS text makes interest on a loan secured by a qualifying boat or camper deductible home mortgage interest whether or not the filer owns real estate. The gate asks this line only of filers who own no home or real estate, so an owner's boat or camper interest is dropped unless the owner branch picks it up."
+  - kind: "NARROW"
+    situation: "A filer (or spouse) who owns any real estate, such as a vacant lot, and also pays interest on a mortgage on a home titled in another person's name answers yes, so the 'home in someone else's name' question is never reached."
+    irs_text: "i1040sca (2025) p. 8, Line 8b: \"If you paid home mortgage interest to a recipient who didn't provide you a Form 1098, report your deductible mortgage interest on line 8b.\"; Line 8a, More than one borrower: \"Shared interest reported on someone else's Form 1098 ... report your share of the interest on line 8b\""
+    why: "Interest on a mortgage reported in another person's name can be reported on line 8b whether or not the filer owns other real estate. The gate skips the question for anyone who owns real estate."
+  - kind: "UNCLEAR"
+    situation: "A filer whose only home is a liveaboard boat or camper may read 'own a home' to include it and answer yes, which skips the question meant for exactly that loan."
+    irs_text: "i1040sca (2025) p. 8: \"A home can be a house, condominium, cooperative, mobile home, boat, or similar property.\" Gate help: \"Count a house, condo, co-op, mobile home, vacation home or land\""
+    why: "The IRS defines a boat as a 'home', and the gate's help counts a mobile home as owning a home. A boat owner could therefore reasonably answer yes, and their boat-loan interest would never be asked about."
+  - kind: "UNCLEAR"
+    situation: "A filer who owns a mobile home bought on a loan is told by the help text to answer yes, so the gated question about mobile-home loan interest is not asked of them."
+    irs_text: "Gate help: \"Count a house, condo, co-op, mobile home ...\"; gated question: \"pay interest on a loan for a boat, camper or mobile home you can live in\""
+    why: "The gated question names mobile-home loans, but every mobile-home owner is steered to the branch where that question is skipped. That interest is captured only if the owner branch asks for it."
+```

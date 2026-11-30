@@ -376,6 +376,78 @@
     }
    ]
   },
+  "gate:s3.any_under65": {
+   "subject_sha": "5796b0e62d2b889110235af46b0479ce4e32525fae7f07781cdfc4848081713b",
+   "samples": [
+    {
+     "verdict": "FALSE_NO",
+     "findings": [
+      {
+       "kind": "FALSE_NO",
+       "pattern": "other",
+       "who": "A return for someone who died in 2025, born between January 2, 1960 and January 1, 1961, who died before the day before their 65th birthday. For example, born February 14, 1960 and died February 12, 2025, after retiring on permanent and total disability and receiving taxable disability income. This includes a deceased spouse on a joint return.",
+       "why_no": "No one answers no; the tool computes it. The helper counts only people born after January 1, 1961. This decedent was born earlier, so the count is 0, s3.any_under65 is false, and the disability question is never asked. The IRS death rule treats this person as under 65 at the end of 2025.",
+       "line": "s3.disability_if_under65",
+       "irs_text": "i1040sr p. 1, Age 65, Death of taxpayer: \"consider the taxpayer to be age 65 at the end of 2025 if they were age 65 or older on the day before their death ... if the taxpayer died on February 12, 2025, the taxpayer isn't considered age 65 at the time of death or at the end of 2025.\"",
+       "severity": "high",
+       "fix": "Count a person as under 65 if they were born after January 1, 1961, or if they died in 2025 before the day before their 65th birthday. Ask for the date of death of any person on the return who died in 2025 and apply the i1040sr p. 1 rule. Use the same corrected age test wherever the tool treats a person as qualifying by age, so this decedent is not treated as 65 or older."
+      },
+      {
+       "kind": "UNCLEAR",
+       "pattern": "8",
+       "who": "A filer under 65 who stopped working and retired because of a terminal illness, which a doctor expects to result in death within a few months rather than to last a year.",
+       "why_no": "The help says yes only for 'a condition a doctor expects to last at least a year.' A condition expected to end in death sooner does not meet that wording, so the filer answers no. The IRS definition of permanent and total disability also covers a condition expected to result in death.",
+       "line": "s3.disability_if_under65",
+       "irs_text": "i1040sr p. 1, Qualified Individual: \"You retired on permanent and total disability. (See Permanent and Total Disability, later)\"; that later definition covers a condition expected to last at least a year or to result in death.",
+       "severity": "medium",
+       "fix": "Change the help to: 'Yes if a person under 65 stopped working because of a physical or mental condition that keeps them from substantial work, and a doctor says it has lasted or is expected to last at least a year, or is expected to result in death.'"
+      },
+      {
+       "kind": "UNCLEAR",
+       "pattern": "8",
+       "who": "A filer under 65 on long-term disability from an employer plan, whose employer calls the arrangement 'disability leave' rather than retirement, and who has not returned to work.",
+       "why_no": "The question asks whether the filer has 'retired.' Someone still formally employed on leave may say they have not retired, even though they stopped working because of a permanent and total disability.",
+       "line": "s3.disability_if_under65",
+       "irs_text": "i1040sr p. 1, Qualified Individual: \"You retired on permanent and total disability\" and \"You receive taxable disability income for 2025.\"",
+       "severity": "low",
+       "fix": "Add to the help: 'Count it as retired if you stopped working because of the disability, even if your employer calls it disability leave.'"
+      }
+     ],
+     "prompt_sha": "cb3142b02ec3f601364c53fef474556213d0690c9cf4a012d6d2f65a34fef060",
+     "system_sha": "b4c469b3fc4a3db583b7958f8460c453eb4e63fa5f23e2ab5eedc930fe1423ad",
+     "model": "claude-opus-5-5",
+     "cost": 0.07259199999999999,
+     "date": "2026-11-30",
+     "response": "reviews/raw/transcription/false_no/gate_s3.any_under65.5796b0e62d2b.1.response.txt"
+    }
+   ],
+   "condition": "s3.any_under65",
+   "lines": [
+    "s3.disability_if_under65"
+   ],
+   "inputs": [
+    "s3.disability_retired"
+   ],
+   "used": [
+    {
+     "doc": "i1040sr",
+     "revision": "2025 (the revision for tax year 2025, archived from irs-prior after irs.gov posted a later revision)",
+     "text_sha256": "8e01e7e4db0054efbeac87d4246ad14425e599b9e93a4d73ba6eda964726880c",
+     "pages": [
+      1
+     ],
+     "how": "cited pages",
+     "locators": [
+      "p. 1, Qualified Individual, \"You retired on permanent and total disability\"",
+      "p. 1, Qualified Individual, \"You were age 65 or older at the end of 2025\" and \"You were under age 65 (discussed later) at the end of 2025\""
+     ],
+     "cols_pages": [
+      1
+     ],
+     "cols_sha256": "9b45d1c5b76440d18a3d1118b274368669e683ced562a0d8b208e92b856a84db"
+    }
+   ]
+  },
   "gate:s3.elderly_ask": {
    "subject_sha": "531550f50b106b404ca13940618febbfd137b3d4bbc9d511dbe9cc10b31d953c",
    "samples": [

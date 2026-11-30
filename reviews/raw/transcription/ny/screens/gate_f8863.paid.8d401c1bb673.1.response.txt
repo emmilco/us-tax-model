@@ -1,0 +1,8 @@
+```yaml
+verdict: "COVERS"
+findings:
+  - kind: "WIDE"
+    situation: "Tuition is paid for the filer or a dependent only by an unrelated third party, or only books and supplies were bought with no tuition charged, so the gate holds but line 68 asks whether the filer, spouse or dependents paid college tuition."
+    irs_text: "ny_it201i p. 19, Line 68: \"Did you or your spouse or any dependents pay college tuition expenses during 2025?\""
+    why: "The gate counts tuition paid by anyone and also counts fees, books and equipment without tuition, which is broader than the line 68 question. The gated question then resolves this, so it only costs an extra question."
+```

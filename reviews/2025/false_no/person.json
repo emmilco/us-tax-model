@@ -613,7 +613,7 @@
    ]
   },
   "gate:person.has_hsa": {
-   "subject_sha": "e4e530f8a688ed185a1106aef1ffbc79454403510348f8bc865777f878cca06f",
+   "subject_sha": "19cf73741e8391e70b641e40a98c1def434411057afe929b930cde60564a0503",
    "samples": [
     {
      "verdict": "FALSE_NO",
@@ -621,40 +621,30 @@
       {
        "kind": "FALSE_NO",
        "pattern": "5",
-       "who": "A person (you, or your spouse on a joint return) whose HSA got more than the limit for 2024 or earlier, and the excess was never removed. In 2025 they had no HSA contributions and no distributions. For example, they went on Medicare or lost high-deductible coverage, the account just sits invested, and so no 2025 Form 8889 is entered for them.",
-       "why_no": "The gate is a computed count of Forms 8889 entered for this person. A filer with no 2025 HSA contributions or distributions has no reason to enter a Form 8889. The count is zero, so the prior-excess question is never asked, even though the excess still sits in the account.",
+       "who": "A person, or a spouse on a joint return, who overcontributed to an HSA for 2024 or earlier and never removed the excess. In 2025 they were on Medicare or had no high-deductible plan, so nobody contributed, and they took no distributions. The money still sits in the HSA at December 31, 2025.",
+       "why_no": "Form 8889 is needed only for 2025 contributions, 2025 distributions, or income from losing eligibility. With no 2025 activity, the filer and the tool enter no Form 8889. The computed gate 'Number of Forms 8889 entered for this person > 0' is then false, so the prior-excess question is never asked. The dormant account is exactly the case where the excess never gets used up.",
        "line": "person.x_hsa_prior_excess_if_hsa",
-       "irs_text": "f5329 (2025) p. 2, Part VII: \"Complete this part if you ... contributed more to your HSAs for 2025 than is allowable or you had an amount on line 49 of your 2024 Form 5329\"; line 42 \"Enter the excess contributions from line 48 of your 2024 Form 5329\"; line 49 \"6% ... of the smaller of line 48 or the value of your HSAs on December 31, 2025\"",
+       "irs_text": "f5329 (2025) p. 2, Part VII: 'Complete this part if ... you had an amount on line 49 of your 2024 Form 5329'; line 42 'Enter the excess contributions from line 48 of your 2024 Form 5329'; line 43 enters the shortfall below the 'maximum allowable contribution', which is zero for an ineligible person; line 49 'Enter 6% (0.06) of the smaller of line 48 or the value of your HSAs on December 31, 2025'",
        "severity": "high",
-       "fix": "Ask every person, without a Form 8889 gate: \"Do you (or your spouse) have, or did you have at any time in 2025, a health savings account, even one with no 2025 contributions or withdrawals?\" Ask the prior-excess question on that yes. Or ask the prior-excess question directly whenever there is any HSA, or any amount on line 48 or 49 of the 2024 Form 5329."
+       "fix": "Do not gate on whether Form 8889 was entered. Gate on whether the person has ever had an HSA that still holds money at the end of 2025, or had an amount on line 48 or 49 of a 2024 Form 5329, asked of 'you or your spouse'. Otherwise, ask the prior-excess question of everyone whose 2024 return included Form 5329 Part VII."
       },
       {
        "kind": "FALSE_NO",
-       "pattern": "4",
-       "who": "A person whose earlier HSA excess was never reported on any 2024 Form 5329, and who has no 2025 Form 8889 because the account had no 2025 activity. Examples: an employer over-contributed through payroll, or an old excess was simply never noticed.",
-       "why_no": "The gate turns on a document the tool holds (a Form 8889 entered), not on the fact of holding an HSA with an uncorrected excess. The question's own help covers \"you never reported the excess,\" but the gate never reaches it.",
+       "pattern": "5",
+       "who": "A person still HSA-eligible in 2025, with a 2024 excess carried into the account, who made no 2025 contributions and took no 2025 distributions, so they entered no Form 8889.",
+       "why_no": "With no 2025 HSA activity, no Form 8889 is entered and the gate is false. Line 42 still carries the 2024 excess, and line 43 still has to be computed against the 2025 limit.",
        "line": "person.x_hsa_prior_excess_if_hsa",
-       "irs_text": "f5329 (2025) p. 2, Part VII: \"Complete this part if you, someone on your behalf, or your employer contributed more to your HSAs ... or you had an amount on line 49 of your 2024 Form 5329\"",
-       "severity": "high",
-       "fix": "Base the gate on whether the person had an HSA at any time (balance on December 31, 2025, or ever over-funded), not on a count of entered Forms 8889."
-      },
-      {
-       "kind": "UNCLEAR",
-       "pattern": "1",
-       "who": "A person with a 2024 HSA excess who withdrew only part of it in mid-2025, after the 2024 return due date.",
-       "why_no": "The question asks about extra \"not taken out by that year's return due date and not used up since.\" \"Since\" can read as including 2025. After a partial 2025 withdrawal, the filer may think the excess is handled and answer no. But line 42 still takes the full 2024 line 48 amount, and only the part removed through Form 8889 line 16 offsets it.",
-       "line": "person.x_hsa_prior_excess_if_hsa",
-       "irs_text": "f5329 (2025) p. 2, line 42 \"Enter the excess contributions from line 48 of your 2024 Form 5329\"; line 44 \"2025 distributions from your HSAs from Form 8889, line 16\"",
+       "irs_text": "f5329 (2025) p. 2, line 42 'Enter the excess contributions from line 48 of your 2024 Form 5329'; line 43 'If the contributions to your HSAs for 2025 are less than the maximum allowable contribution, see instructions'",
        "severity": "medium",
-       "fix": "Say \"not used up before January 1, 2025\" and add: \"Answer Yes even if you withdrew some or all of it during 2025.\""
+       "fix": "Use the same broader gate as above: any open HSA with money in it, or a 2024 Form 5329 line 48 or 49 amount. Do not condition on a 2025 Form 8889."
       }
      ],
-     "prompt_sha": "10cf32c4c80bba6b1f3f3d06ca233fab0c090292f5a7525f71462c175832cc0f",
+     "prompt_sha": "e05b5ca86604b2b737f2fe049e94cf350cfa2feeb126b65acd5cd03328666f10",
      "system_sha": "b4c469b3fc4a3db583b7958f8460c453eb4e63fa5f23e2ab5eedc930fe1423ad",
      "model": "claude-opus-5-5",
-     "cost": 0.086984,
+     "cost": 0.08304,
      "date": "2026-11-30",
-     "response": "reviews/raw/transcription/false_no/gate_person.has_hsa.e4e530f8a688.1.response.txt"
+     "response": "reviews/raw/transcription/false_no/gate_person.has_hsa.19cf73741e83.1.response.txt"
     }
    ],
    "condition": "person.has_hsa",
@@ -1207,6 +1197,114 @@
       92
      ],
      "cols_sha256": "af24119d58f0b99fbe0f83494c36b62e6d043170ab7fe810469f9c5230cf8420"
+    }
+   ]
+  },
+  "gate:person.rmd_age": {
+   "subject_sha": "6c42ff2061a61f9a409ede110fccc8f351fce87343cf79a7bb5e5b0a6f1e5781",
+   "samples": [
+    {
+     "verdict": "FALSE_NO",
+     "findings": [
+      {
+       "kind": "FALSE_NO",
+       "pattern": "5",
+       "who": "A filer or spouse born in 1952 or earlier who is the beneficiary of a traditional or Roth IRA or a 401(k) inherited from a parent, sibling or spouse. The account requires a beneficiary distribution for 2025, and the filer did not take all of it.",
+       "why_no": "No answer is involved. Because the person was born before 1953, the computed gate is true. The tool never asks the inheritance question and sets person.inherited_account_if_under_73 to false. A beneficiary's required distribution does not depend on the beneficiary's own age 73. If the tool's handling of the person's own required distributions covers only accounts they own, the inherited account's shortfall is silently dropped.",
+       "line": "person.inherited_account_if_under_73 (and the Part IX lines 52a/52b, 53a/53b, 54a/54b and 55 it feeds)",
+       "irs_text": "i5329 p. 9: \"Roth IRA. There are no minimum required distributions during the lifetime of the owner of a Roth IRA. Following the death of the Roth IRA owner, required distribution rules apply to the beneficiary.\" Also: \"If you are the beneficiary of an inherited IRA, then only distributions from IRAs inherited from the same decedent can be combined to satisfy the minimum required distribution for all inherited IRAs from that decedent.\"",
+       "severity": "high",
+       "fix": "Ask the inheritance question of every person regardless of age, or make sure the age-73+ branch has its own question about inherited accounts. An inherited Roth IRA or designated Roth account has no owner required distribution, so the age-73 path alone will never reach it."
+      },
+      {
+       "kind": "UNCLEAR",
+       "pattern": "8",
+       "who": "A surviving spouse under 73 who is the beneficiary of the late spouse's IRA or 401(k). The account was moved into an inherited (beneficiary) IRA, or left in the plan, rather than formally treated as the survivor's own, and a distribution is required for 2025 (for example, the decedent's unsatisfied year-of-death distribution).",
+       "why_no": "A widow or widower commonly thinks of a spouse's account as shared or already theirs, not as something \"inherited from someone who died.\" The help text addresses only where the money sits, not this reading.",
+       "line": "person.inherited_account_if_under_73",
+       "irs_text": "i5329 p. 9: \"You owe this tax if you don't receive the minimum required distribution from your qualified retirement plan, including an IRA or an eligible section 457 deferred compensation plan.\"",
+       "severity": "medium",
+       "fix": "Add to the help text: \"Answer yes if you are the beneficiary of a spouse's account, including when you moved it into your name as an inherited or beneficiary IRA. Also answer yes if you inherited from someone who had themselves inherited the account.\""
+      },
+      {
+       "kind": "UNCLEAR",
+       "pattern": "6",
+       "who": "A filer under 73 who inherited a solo 401(k), SEP IRA, SIMPLE IRA, 403(b), 457(b) or Thrift Savings Plan account. Examples are a self-employed parent's Keogh or a government worker's TSP.",
+       "why_no": "\"A workplace retirement account, such as a 401(k)\" can read as covering only an employer's 401(k). A self-employed decedent's plan or a government plan may not register as a \"workplace\" account. A SEP or SIMPLE IRA may not register as an \"IRA.\"",
+       "line": "person.inherited_account_if_under_73",
+       "irs_text": "i5329 p. 9: \"Qualified retirement plans (other than IRAs and designated Roth accounts) and eligible section 457 deferred compensation plans. ... Following the death of the employee, required distribution rules apply to the beneficiary.\"",
+       "severity": "medium",
+       "fix": "List the account types: \"any IRA (traditional, Roth, SEP, SIMPLE) or any retirement plan account, such as a 401(k), 403(b), 457(b), Thrift Savings Plan, or a self-employed person's plan.\""
+      },
+      {
+       "kind": "UNCLEAR",
+       "pattern": "5",
+       "who": "A filer under 73 who is the beneficiary of a trust or estate that was named beneficiary of a decedent's IRA, and who receives distributions passed through from it.",
+       "why_no": "The filer did not inherit the IRA directly. They inherited from a trust or estate, so a truthful reading of \"have you inherited an IRA\" is no.",
+       "line": "person.inherited_account_if_under_73",
+       "irs_text": "f5329 p. 3, Part IX: \"Complete this part if you did not receive the minimum required distribution from your qualified retirement plan.\"; line 55: \"Include the total on Schedule 2 (Form 1040), line 8, or Form 1041, Schedule G, line 8\"",
+       "severity": "low",
+       "fix": "Add to the help text: \"Answer yes if the account went to a trust or estate of which you are a beneficiary.\" The tool can then direct trust-level shortfalls to the Form 1041 filer."
+      },
+      {
+       "kind": "UNCLEAR",
+       "pattern": "other",
+       "who": "Any reviewer or filer who checks the question against its citations.",
+       "why_no": "The citation includes f5329 Part II (Coverdell ESA, QTP and ABLE distributions), which has nothing to do with inherited retirement accounts. This could lead someone to widen or narrow the question wrongly.",
+       "line": "person.inherited_account (citation)",
+       "irs_text": "f5329 p. 1, Part II: \"Complete this part if you included an amount in income ... from a Coverdell education savings account (ESA) or a qualified tuition program (QTP) ...\"",
+       "severity": "low",
+       "fix": "Drop the Part II citation. Cite i5329 p. 9 on beneficiary required distributions (the Roth IRA, designated Roth account and inherited IRA aggregation text)."
+      }
+     ],
+     "prompt_sha": "60f8c4d57a10ee489a5b13d9a95979af92a98ef833ae2b2c944ba32502a196ca",
+     "system_sha": "b4c469b3fc4a3db583b7958f8460c453eb4e63fa5f23e2ab5eedc930fe1423ad",
+     "model": "claude-opus-5-5",
+     "cost": 0.111848,
+     "date": "2026-11-30",
+     "response": "reviews/raw/transcription/false_no/gate_person.rmd_age.6c42ff2061a6.1.response.txt"
+    }
+   ],
+   "condition": "person.rmd_age",
+   "lines": [
+    "person.inherited_account_if_under_73"
+   ],
+   "inputs": [
+    "person.inherited_account"
+   ],
+   "used": [
+    {
+     "doc": "f5329",
+     "revision": "2025",
+     "text_sha256": "53ac10ecce39dbd1cc0a3b88c04e351c2a61f3ad35d145d5d847f30f47a1b945",
+     "pages": [
+      1,
+      2,
+      3
+     ],
+     "how": "whole document",
+     "locators": [
+      "p. 1, Part II, \"Complete this part if you included an amount in income, on Schedule 1 (Form 1040), line 8z, from a Coverdell education savings account (ESA) or a qualified tuition program (QTP), or on Schedule 1 (Form 1040), line 8q, from an ABLE account.\"; p. 3, Part IX, \"Complete this part if you did not receive the minimum required distribution from your qualified retirement plan.\"; , \"The additional tax is 25% of the excess accumulation, which is the difference between the amount that was required to be distributed and the amount that was actually distributed.\"",
+      "p. 3, Part IX, \"Complete this part if you did not receive the minimum required distribution from your qualified retirement plan.\"; , \"The additional tax is 25% of the excess accumulation, which is the difference between the amount that was required to be distributed and the amount that was actually distributed.\""
+     ],
+     "cols_pages": [],
+     "cols_sha256": "c65e0cd9d9ad8e8a04899ec87a11393ad5a3e281543eb6720b72357811f8f51d"
+    },
+    {
+     "doc": "i5329",
+     "revision": "2025",
+     "text_sha256": "bc85a048e4293ab244d68023ac7bb45333ceede0763b3b1cb3430eb4829a18bf",
+     "pages": [
+      9
+     ],
+     "how": "cited pages",
+     "locators": [
+      "p. 9, Lines 52a and 52b, \"following the year in which you reach age 73\""
+     ],
+     "cols_pages": [
+      9
+     ],
+     "cols_sha256": "e46adbf118d780a00b73957b6ef4c6e436e651f6f076a36fa9b6717bd138ee5d"
     }
    ]
   },

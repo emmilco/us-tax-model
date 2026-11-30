@@ -1060,7 +1060,7 @@ class ConcurrentWorkedReceipts(unittest.TestCase):
                 barrier.wait(timeout=5)
                 return 'lines: []\n# ' + prompt, {'cost_usd': 0}
             with patch.object(M, 'JOBS', str(path)), patch.object(M, 'RAW', temp), \
-                    patch.object(M.subprocess, 'run'), patch.object(M, 'load_form', return_value={'id': 'fake'}), \
+                    patch.object(M.subprocess, 'run'), patch.object(M, 'load_form', return_value={'id': 'fake', 'lines': []}), \
                     patch.object(M, 'manifest', return_value={}), patch.object(M, 'excerpt_for', return_value=('SOURCE', [])), \
                     patch.object(M, 'build_prompt', side_effect=lambda form, excerpt, job: job['id']), \
                     patch.object(M, 'review_response', side_effect=reply), \
@@ -1596,7 +1596,7 @@ class ClassMReplyHandles(unittest.TestCase):
     def test_prompt_does_not_parenthesise_the_value_type_after_the_line_number(self):
         job = {"given": [], "own_inputs": [], "collections": {}, "status": "single",
                "fill": [{"id": "x.line1", "printed": "1", "label": "Enter the gain", "type": "NonNegDollars"}]}
-        prompt = M.build_prompt({"id": "x", "title": "T", "tax_year": 2025}, "", job)
+        prompt = M.build_prompt({"id": "x", "title": "T", "tax_year": 2025, "lines": job["fill"]}, "", job)
         self.assertNotIn("line 1 (NonNegDollars)", prompt)
         self.assertIn("- line 1: Enter the gain [value type: NonNegDollars]", prompt)
 
@@ -1898,7 +1898,7 @@ class ClassMProvenance(unittest.TestCase):
     def run_main(self, extra, stale="planted: the build is stale"):
         sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
         import build_fresh
-        with patch.object(build_fresh, "stale", return_value=stale), patch.object(M, "JOBS", str(self.jobs)), patch.object(M, "RAW", self.temp.name), patch.object(M.subprocess, "run") as build, patch.object(M, "load_form", return_value={"id": "fake"}), patch.object(M, "manifest", return_value={}), patch.object(M, "excerpt_for", return_value=("SOURCE", [])), patch.object(M, "build_prompt", side_effect=lambda f, e, j: f"AMOUNT {j['own_inputs'][0]}"), patch.object(M, "write_outputs", return_value=("LOG", {"AGREE": 0, "DISAGREE": 0, "SKIPPED": 0, "MISSING": 0})) as write, patch.object(sys, "argv", ["classm.py", "--doc", "fake", "--model", "deepseek-v4-pro", *extra]), patch.object(T, "call_model", side_effect=AssertionError("must stay offline")):
+        with patch.object(build_fresh, "stale", return_value=stale), patch.object(M, "JOBS", str(self.jobs)), patch.object(M, "RAW", self.temp.name), patch.object(M.subprocess, "run") as build, patch.object(M, "load_form", return_value={"id": "fake", "lines": []}), patch.object(M, "manifest", return_value={}), patch.object(M, "excerpt_for", return_value=("SOURCE", [])), patch.object(M, "build_prompt", side_effect=lambda f, e, j: f"AMOUNT {j['own_inputs'][0]}"), patch.object(M, "write_outputs", return_value=("LOG", {"AGREE": 0, "DISAGREE": 0, "SKIPPED": 0, "MISSING": 0})) as write, patch.object(sys, "argv", ["classm.py", "--doc", "fake", "--model", "deepseek-v4-pro", *extra]), patch.object(T, "call_model", side_effect=AssertionError("must stay offline")):
             try:
                 M.main()
             finally:

@@ -1,0 +1,29 @@
+```yaml
+claims:
+  - item: "ira.over_comp"
+    sentences:
+      - quote: "Generally, an excess contribution is the amount contributed to your traditional IRAs for the year that is more than the smaller of: • $7,000 ($8,000 if you are age 50 or older), or • Your taxable compensation for the year."
+        page: "p590a p. 35"
+      - quote: "In general, if the excess contributions for a year aren’t withdrawn by the date your return for the year is due (including extensions), you are subject to a 6% tax."
+        page: "p590a p. 35"
+      - quote: "You must pay the 6% tax each year on excess amounts that remain in your traditional IRA at the end of your tax year."
+        page: "p590a p. 35"
+      - quote: "10. If the total of your IRA deduction on line 20 plus any nondeductible contributions to your traditional IRAs shown on Form 8606 is less than your total traditional IRA contributions for 2025, see Pub. 590-A for special rules."
+        page: "i1040gi p. 95"
+    why_uncovered: "The ira.over_comp gate refuses only when contributions are more than the compensation on line 10. Contributions above the $7,000 ($8,000 at age 50 or older) dollar limit per person, with enough compensation, are not refused or asked about. Line 12 caps the deduction, but the excess contribution goes unhandled, along with its 6% additional tax and the item 10 special rules."
+    effect: "amount"
+  - item: "ira.line11a"
+    sentences:
+      - quote: "8. Don’t include trustees’ fees that were billed separately and paid by you for your IRA."
+        page: "i1040gi p. 95"
+    why_uncovered: "No question or screen tells the filer to leave separately billed trustees' fees out of the traditional IRA contributions entered on line 11. If the filer includes them, line 11 is overstated and so is the line 12 deduction."
+    effect: "amount"
+  - item: "ira.line20"
+    sentences:
+      - quote: "If you are married filing separately and you lived apart from your spouse for all of 2025, check the box on line 20."
+        page: "i1040gi p. 96"
+      - quote: "If you don’t check the box on line 20, you may get a math error notice from the IRS."
+        page: "i1040gi p. 96"
+    why_uncovered: "The encoding uses the lived-apart fact only to decide whether the spouse's coverage counts. No encoded item produces the required checkbox on Schedule 1, line 20 for a married filing separately filer who lived apart all year."
+    effect: "presentation"
+```

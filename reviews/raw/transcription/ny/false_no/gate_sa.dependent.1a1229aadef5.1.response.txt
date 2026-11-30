@@ -1,0 +1,20 @@
+```yaml
+verdict: "SOUND"
+findings:
+  - kind: "UNCLEAR"
+    pattern: "other"
+    who: "A single New York filer, age 20 and a full-time student, whose parent can claim them. They correctly answer Yes to the federal dependency question."
+    why_no: "On the Yes branch the gated line is set to 'No' and the New York question is never asked. The line's description, 'asked only after a federal No; otherwise no', can be read as New York item C itself being No. It is not clear that item C on Form IT-201 is built as the federal answer OR this line, rather than from this line alone."
+    line: "ny_it201.item_c_if_not_federal"
+    irs_text: "ny_it201i p. 5, Item C: 'If you can be claimed as a dependent on another taxpayer's federal return, you must mark an X in the Yes box.'"
+    severity: "low"
+    fix: "Rename the line, or state the wiring: IT-201 item C = sa.dependent OR ny_it201.ask.item_c. Make sure no consumer reads ny_it201.item_c_if_not_federal alone as item C."
+  - kind: "UNCLEAR"
+    pattern: "3"
+    who: "A married couple filing jointly where only the spouse, not the filer, could be claimed as someone's dependent. For example, the spouse's parent files only to get a refund."
+    why_no: "The gate and the New York follow-up both ask about 'you (or, on a joint return, your spouse)'. Item C speaks of 'you', and the instructions do not say how it applies per spouse on a joint return. The tool's combined answer may therefore not match the item C box the department expects."
+    line: "ny_it201.item_c_if_not_federal"
+    irs_text: "ny_it201i p. 5, Item C: 'If you can be claimed as a dependent on another taxpayer's federal return, you must mark an X in the Yes box.'"
+    severity: "low"
+    fix: "State how a joint return answers item C when only one spouse can be claimed, and match the gate's wording to that rule."
+```

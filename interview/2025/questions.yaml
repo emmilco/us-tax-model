@@ -1489,7 +1489,9 @@ bank:
     order: 200
     seq: 21
     help: Interest paid to a bank or a mortgage company is on Form 1098. Points paid on a refinance are usually deducted a
-      little each year, and the rest when the loan ends. A Yes ends the interview here.
+      little each year, and the rest when the loan ends. Count interest on a loan secured by a boat, camper or mobile home
+      with a place to sleep, a kitchen and a toilet; it is home mortgage interest, and no Form 1098 shows it. A Yes ends
+      the interview here.
     prompt: Did you (or, on a joint return, your spouse) pay mortgage interest or points in 2025 that no Form 1098 in your name
       shows, for example to a person who sold you the home, or on a loan whose Form 1098 went to a co-borrower, or points paid
       in an earlier year that are deducted over the life of the loan?
@@ -1777,7 +1779,8 @@ bank:
     seq: 11
     help: Your broker's statement (Form 1099-B, or Form 1099-DA for crypto) lists each sale. Swapping one crypto for another,
       or paying with it, is a sale. So is a sale of a second home or an inherited house; a sale inside a retirement account
-      is not.
+      is not. Also add an entry for a loan you made outside a business that became completely worthless in 2025 (a
+      nonbusiness bad debt); its sale price is zero, its basis is the amount you were owed, and it is short-term.
     prompt: In 2025, did you (or, on a joint return, your spouse) sell or trade stocks, bonds, options, fund shares, crypto
       or land, or pay with crypto, outside a retirement account? Add one entry for each sale, or leave the list empty if there
       were none.

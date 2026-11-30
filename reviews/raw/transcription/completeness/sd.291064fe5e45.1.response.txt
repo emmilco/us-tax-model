@@ -1,0 +1,41 @@
+```yaml
+claims:
+  - item: "sd.line13"
+    sentences:
+      - quote: "If you received capital gain distributions as a nominee (that is, they were paid to you but actually belong to someone else), report on Schedule D, line 13, only the amount that belongs to you."
+        page: "i1040sd p. 2"
+      - quote: "Attach a statement showing the full amount you received and the amount you received as a nominee."
+        page: "i1040sd p. 2"
+    why_uncovered: "sd.distributions and sd.line13 take the Form 1099-DIV box 2a total as given. Nothing asks whether any of it was received as a nominee, nothing reduces line 13 to the filer's own share, and nothing requires the attached statement. None of the div refusals in HANDLED ELSEWHERE (corrected amounts, special distribution treatment, dividend components) covers nominee distributions."
+    effect: "amount"
+  - item: "sd.carryover"
+    sentences:
+      - quote: "If you and your spouse once filed a joint return and are filing separate returns for 2025, any capital loss carryover from the joint return can be deducted only on the return of the spouse who actually had the loss."
+        page: "i1040sd p. 10"
+      - quote: "If you and your spouse once filed a joint return and are filing separate returns for 2025, any capital loss carryover from the joint return can be deducted only on the return of the spouse who actually had the loss."
+        page: "p550 p. 102"
+      - quote: "If you excluded canceled debt from income in 2025, see Pub. 4681."
+        page: "i1040sd p. 10"
+    why_uncovered: "The sd.carryover question tells a 2025 joint filer to answer for the 2024 joint return or either spouse's separate 2024 return. It gives no instruction for a 2025 separate filer whose 2024 carryover came from a joint return, so the carryover is not limited to the spouse who actually had the loss. Nothing asks about canceled debt excluded from income in 2025. That exclusion can require the capital loss carryover to be reduced, and no refusal is listed for it."
+    effect: "amount"
+  - item: "sd.special_any"
+    sentences:
+      - quote: "The part of any gain on the sale of an annuity contract before its maturity date that is based on interest accumulated on the contract is ordinary income."
+        page: "p550 p. 78"
+    why_uncovered: "The special-transaction screen lists collectibles, section 1202 stock, section 1250 property, extraordinary dividends, constructive ownership, section 1061 interests, conversion transactions and QOFs. It does not list the sale of an annuity contract before maturity. Such a gain would therefore pass through as capital gain, with no recharacterization as ordinary income and no refusal."
+    effect: "amount"
+  - item: "sd.screen"
+    sentences:
+      - quote: "If you do not choose to deduct your estimated loss as a casualty loss or an ordinary loss, you wait until the year the amount of the actual loss is determined and deduct it as a nonbusiness bad debt in that year."
+        page: "p550 p. 78"
+      - quote: "Report it as a short-term capital loss on Form 8949, Part I, line 1, as explained under How to report bad debts, later."
+        page: "p550 p. 78"
+      - quote: "If the actual loss that is finally determined is more than the amount you deducted as an estimated loss, you can claim the excess loss as a nonbusiness bad debt."
+        page: "p550 p. 78"
+      - quote: "If you give up your U.S. citizenship, you may be treated as having sold all your property for its fair market value on the day before you gave up your citizenship."
+        page: "i1040sd p. 4"
+      - quote: "This also applies to long-term U.S. residents who cease to be lawful permanent residents."
+        page: "i1040sd p. 4"
+    why_uncovered: "Transaction screening and the gate questions cover securities sales and the listed source forms only. None asks about a nonbusiness bad debt or a loss on deposits in an insolvent financial institution. Such a loss must be reported as a short-term capital loss on Form 8949, Part I. Nothing asks about expatriation, which can create deemed sales of all property. Neither situation is refused here or in the HANDLED ELSEWHERE list."
+    effect: "amount"
+```

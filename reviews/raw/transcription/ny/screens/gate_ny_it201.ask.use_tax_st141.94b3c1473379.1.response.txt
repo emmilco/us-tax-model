@@ -1,0 +1,8 @@
+```yaml
+verdict: "COVERS"
+findings:
+  - kind: "WIDE"
+    situation: "A purchase priced $990 plus $20 shipping (or any rental purchase not tied to rental real estate) leads a truthful filer to answer yes, so the exact-amount question is skipped even though the chart could still be used."
+    irs_text: "ny_it201i p. 18: \"You owe sales or use tax on an item or service costing $1,000 or more (excluding shipping and handling).\" / \"purchases related to a business not registered for sales tax purposes, rental real estate, or royalty activities.\""
+    why: "The gate's question leaves out the shipping-and-handling exclusion and says \"a rental\" rather than rental real estate, so it holds more broadly than the source. It still covers the gated line, because whenever the gate holds Form ST-141 is required and the wish to calculate exactly no longer matters."
+```

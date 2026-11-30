@@ -1,0 +1,20 @@
+```yaml
+verdict: "UNCLEAR"
+findings:
+  - kind: "UNCLEAR"
+    pattern: "1"
+    who: "A filer whose husband or wife died during 2025, who did not remarry, and who files a joint return with the deceased spouse. Example: the couple married in March 2025, the spouse was on a Marketplace plan with APTC before the first full month of marriage, and the spouse died in November 2025."
+    why_no: "The question asks 'Which of these fits you on December 31, 2025?' On that date the filer was not married. The help explains only that a final divorce or separation decree means 'you were not married.' It says nothing about a spouse who died during the year. The filer takes 'Single' as the first true line, so the status is not MFJ and every MFJ-gated line is forced to false."
+    line: "f8962.marriage (missed refusal). The same applies to dependent.spouse_relative_joint, for example the deceased spouse's parent supported by the filer, and to f5695.separate_homes_joint."
+    irs_text: "i1040gi p. 13, Married Filing Jointly: 'Your spouse died in 2025 and you didn't remarry in 2025.' Single applies only if 'You were widowed before January 1, 2025.' p501 p. 19: 'Any of these relationships that were established by marriage aren't ended by death or divorce.'"
+    severity: "medium"
+    fix: "Add to the help: 'If your husband or wife died during 2025 and you did not remarry in 2025, you count as married on December 31, 2025, and you may file jointly. Single is only for someone widowed before 2025.' Or ask a separate gate first: 'Did your husband or wife die in 2025?'"
+  - kind: "UNCLEAR"
+    pattern: "other"
+    who: "A married filer, or a qualifying surviving spouse widowed in 2023 or 2024, whose status is MFJ, MFS or QSS."
+    why_no: "The question is never asked of them. The line is set to false ('otherwise no') even though the filer has in fact been married. Any later use of this line as a plain 'ever married' fact would be wrong for these filers."
+    line: "household.ever_married_if_unmarried_status"
+    irs_text: "i1040gi p. 13, Single: 'You were never married.'"
+    severity: "low"
+    fix: "Keep the conditional name. Document that the line means 'ever married, as relevant to Single/HOH eligibility only' and must not be read as a general marital-history fact. Alternatively, set it to true rather than false for MFJ, MFS and QSS."
+```

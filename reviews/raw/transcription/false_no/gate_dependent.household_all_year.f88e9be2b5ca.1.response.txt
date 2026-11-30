@@ -1,0 +1,20 @@
+```yaml
+verdict: "UNCLEAR"
+findings:
+  - kind: "UNCLEAR"
+    pattern: "8"
+    who: "A filer whose unrelated household member, such as a partner's child or a long-time friend, was away part of 2025 for school, military service, illness, business or a vacation. Or the person was placed in a nursing home for an indefinite stay for constant medical care, and the absence may count as temporary."
+    why_no: "The first helper asks plainly whether the person \"Lived with you for all of 2025\". It explains births, deaths and placements, but not temporary absences, so a filer counting months away answers no. The fallback question \"Lived with you all of 2025 as a member of your household\" repeats almost the same words with no help, so the same filer answers no again."
+    line: "dependent.qr_other_lawful (forced false; the member-of-household test fails and the qualifying-relative claim and credit for other dependents are lost)"
+    irs_text: "p501 p. 19, Temporary absences: \"A person is considered to live with you as a member of your household during periods of time when one of you, or both, is temporarily absent due to special circumstances, such as: Illness, Education, Business, Vacation, Military service, or Detention in a juvenile facility. If the person is placed in a nursing home for an indefinite period of time to receive constant medical care, the absence may be considered temporary.\""
+    severity: "medium"
+    fix: "Give the fallback question help or wording that differs from the first question, for example: \"Count time when you or this person was temporarily away (illness, school, business, vacation, military service, juvenile detention, or an indefinite nursing-home stay for constant medical care) as time living with you. Apart from such absences, was your home this person's home for all of 2025?\""
+  - kind: "UNCLEAR"
+    pattern: "3"
+    who: "Married filers on a joint return who began living together partway through 2025. An unrelated person (for example, the spouse's former partner's child who was never adopted) lived all year in the spouse's home, which became the couple's home, but lived with the filer only after the move."
+    why_no: "\"Lived with you\" reads as the filer alone. The filer truthfully says the person did not live with them all year and does not consider the spouse's household."
+    line: "dependent.qr_other_lawful"
+    irs_text: "p501 p. 19, Joint return: \"If you file a joint return, the person can be related to either you or your spouse.\" (The text addresses relationship. Whether either spouse's household counts for the all-year test on a joint return is left unstated, so the treatment is unclear.)"
+    severity: "low"
+    fix: "On a joint return, say \"you or your spouse\" if household membership with either spouse counts. Otherwise state in the help that the person must have lived in the household of the filer who claims them, so the outcome is a deliberate rule rather than a filer's guess."
+```

@@ -1,0 +1,12 @@
+```yaml
+verdict: "SOUND"
+findings:
+  - kind: "UNCLEAR"
+    pattern: "8"
+    who: "A filer whose former spouse, under a 2018 decree, paid the filer's rent, mortgage, medical bills or tuition directly to the landlord, lender or provider in 2025. The filer never received cash from the former spouse."
+    why_no: "The gate asks whether they 'pay or receive' alimony. The help says 'Count payments made for the other person, such as rent', which reads as advice to the payer. A recipient may decide that money sent to a third party was never 'received'."
+    line: "s1.alimony_if_any (Schedule 1, line 2a alimony received)"
+    irs_text: "i1040gi p. 89, Line 2a: 'Enter amounts received as alimony or separate maintenance pursuant to a divorce or separation agreement entered into on or before December 31, 2018'; p. 95, Line 19a: 'payments to or for your spouse or former spouse'"
+    severity: "low"
+    fix: "Add to the help: 'If your spouse or former spouse paid someone else on your behalf (for example your rent, mortgage or medical bills), count that as alimony you received.'"
+```

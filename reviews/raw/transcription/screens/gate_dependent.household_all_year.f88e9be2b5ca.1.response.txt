@@ -1,0 +1,16 @@
+```yaml
+verdict: "UNCLEAR"
+findings:
+  - kind: "UNCLEAR"
+    situation: "An unrelated person was away for part of 2025 for a temporary reason such as military service, school, illness, business, vacation, or an indefinite nursing-home stay for medical care, so the filer truthfully answers no to 'Lived with you for all of 2025'."
+    irs_text: "p501 p. 19: \"A person is considered to live with you as a member of your household during periods of time when one of you, or both, is temporarily absent due to special circumstances, such as: • Illness, • Education, • Business, • Vacation, • Military service...\"; i1040gi p. 19: \"If the person didn't live with you for the required time, see Exception to time lived with you, later.\""
+    why: "The follow-up question 'Lived with you all of 2025 as a member of your household' does not mention temporary absences, and a filer who has just said the person did not live with them all year could reasonably answer no again. That would silently drop dependent.lawful and the qualifying-relative line."
+  - kind: "WIDE"
+    situation: "The person was the filer's spouse at some time in 2025 and lived with the filer all year."
+    irs_text: "p501 p. 19: \"If at any time during the year the person was your spouse, that person can't be your qualifying relative.\"; i1040gi p. 19: \"Any other person (other than your spouse)...\""
+    why: "The computed condition does not exclude a spouse, so the lawfulness question is asked even though the line can give no amount. The cited gate text states an exclusion that the computation does not apply."
+  - kind: "WIDE"
+    situation: "A relative listed under 'Relatives who don't have to live with you' lived with the filer all year."
+    irs_text: "p501 p. 19: \"A person related to you in any of the following ways doesn't have to live with you all year as a member of your household to meet this test.\""
+    why: "The gate holds for this person and the lawfulness question is asked, but the person already meets the test through the relationship path. This costs only extra questions."
+```

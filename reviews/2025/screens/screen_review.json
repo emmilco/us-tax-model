@@ -2486,6 +2486,84 @@
   ]
  },
  {
+  "screen": "f5695.separate_homes",
+  "subject_sha": "743cfe558ee59035e6fdc0ba23790441501399970fa0e014cef684fbf24b9246",
+  "samples": [
+   {
+    "verdict": "WIDE",
+    "findings": [
+     {
+      "kind": "WIDE",
+      "situation": "A married couple filing jointly own and live in separate main homes, but only one spouse's home had qualifying 2025 Part II expenditures, so a single Form 5695 gives the correct credit, yet the wording makes them answer YES and the tool refuses.",
+      "irs_text": "i5695 (2025) p. 3: \"If both you and your spouse owned and lived apart in separate main homes, the limit on the amount of the credit applies to each of you separately... 1. Complete lines 17a through 30 of a separate Form 5695 for each main home.\"",
+      "why": "The separate-form and separate-limit computation only changes line 30 when both main homes have qualifying costs. The question asks only about the living arrangement, not whether improvements were made at both homes."
+     },
+     {
+      "kind": "UNCLEAR",
+      "situation": "Spouses who had separate main homes for only part of 2025, for example after moving apart mid-year, cannot tell whether 'live apart in separate main homes in 2025' means all of the year or any part of it.",
+      "irs_text": "i5695 (2025) p. 1: \"Main home. Your main home is generally the home where you live most of the time... You may only have one main home at a time.\"",
+      "why": "The IRS rule looks at each spouse's main home when the expenditures were made. 'In 2025' can be read as the whole year or as at any time, so a filer in a part-year situation could reasonably answer either way."
+     }
+    ],
+    "prompt_sha": "74a4616330eea99d11efdf7258916b7df10fb6c72cd5d2a58523723cf0056e0a",
+    "system_sha": "9c1c02e07f3a628cc532400efd48dda846d5b19b95592f51b1886a6416fd79fb",
+    "cost": 0.08209999999999999,
+    "model": "claude-opus-5-5",
+    "date": "2026-11-30",
+    "response": "reviews/raw/transcription/screens/f5695.separate_homes.743cfe558ee5.1.response.txt"
+   }
+  ],
+  "question": "Did you and your spouse both own and live apart in separate main homes in 2025?",
+  "lines": [
+   "f5695.line30"
+  ],
+  "used": [
+   {
+    "doc": "i5695",
+    "revision": "2025",
+    "text_sha256": "15c0251e5eda4f529e6767445001f7e30092a93fbb2788c6a82f9a4913c07852",
+    "pages": [
+     1,
+     3,
+     5
+    ],
+    "how": "cited pages",
+    "locators": [
+     "p. 1, Costs, \"The energy efficient home improvement credit (Part II) is only available for existing homes\"",
+     "p. 1, Costs, \"in the case of costs connected with the reconstruction of your home, when your original use of the reconstructed home begins\"",
+     "p. 1, Costs, \"only that portion of the costs that is allocable to the nonbusiness use can be used to determine either credit\"",
+     "p. 3, Joint occupancy, \"If the aggregate credit that would be allowed to all occupants for any item of property exceeds the credit limit below, then you must figure your allocable share of the credit from each property\"",
+     "p. 3, Married taxpayers with more than one home, \"Complete lines 17a through 30 of a separate Form 5695 for each main home\"",
+     "p. 3, Married taxpayers with more than one home, \"If both you and your spouse owned and lived apart in separate main homes, the limit on the amount of the credit applies to each of you separately\"",
+     "p. 5, Lines 17a Through 17e, \"If the qualified improvements for which you are seeking to claim the credit are related to the construction of a new home, check the ... Yes ... box. If you check the ... Yes ... box, skip lines 18a through 20d\""
+    ],
+    "cols_pages": [
+     1,
+     3,
+     5
+    ],
+    "cols_sha256": "8133d56a88c69a6cda8b1858e9dc5e4794a506b4314057c66e59dac863edeb53"
+   },
+   {
+    "doc": "f5695",
+    "revision": "2025; created 2025-03-20",
+    "text_sha256": "1c89f7c11b231339ff7a89fa317bc09812a99ede918d596cece2556d410e1b44",
+    "pages": [
+     1,
+     2,
+     3,
+     4
+    ],
+    "how": "whole document",
+    "locators": [
+     "Form 5695 (2025), line 30"
+    ],
+    "cols_pages": [],
+    "cols_sha256": "652cc58075d848859a281cdad3e2bba9d640b7b05907a9e09bd386347fcd3edc"
+   }
+  ]
+ },
+ {
   "screen": "f7203.election",
   "subject_sha": "10021519e586bec579e4ba095abb8a948c2bdda56ca0400d1b2298e8af675e4e",
   "samples": [
@@ -4587,6 +4665,126 @@
   ]
  },
  {
+  "screen": "f8962.married_this_year",
+  "subject_sha": "11ff30e6e9d75372228588d8add26a7e66298cfeb4a4e5f08749f550cbcc6d7a",
+  "samples": [
+   {
+    "verdict": "WIDE",
+    "findings": [
+     {
+      "kind": "WIDE",
+      "situation": "A couple married in 2025 who file married filing separately, with one spouse alone on a Marketplace plan before the marriage and no policy shared with the other spouse's tax family, must answer YES, yet Part V is not open to them.",
+      "irs_text": "i8962 p. 13, Table 4, Q3: \"Are you filing a joint return with your spouse for 2025? ... No. You are not eligible to elect the alternative calculation. Do not complete Part V.\"",
+      "why": "The question asks only about the marriage date and pre-marriage coverage, not about a joint return. This filer is refused even though the year-of-marriage calculation cannot apply and lines 24 and 25 follow the ordinary rules (line 24 is zero for married filing separately without line A, and line 25 is the line 11(f) or lines 12–23(f) total)."
+     },
+     {
+      "kind": "WIDE",
+      "situation": "A couple married in 2025 with Marketplace coverage before the first full month of marriage but no APTC paid for anyone in the tax family must answer YES, although Part V is unavailable to them.",
+      "irs_text": "i8962 p. 13, Table 4, Q5: \"Was APTC paid for anyone in your tax family during 2025? ... No. You are not eligible to elect the alternative calculation. Do not complete Part V.\"; i8962 p. 12: \"If you got married during 2025 and APTC was paid for an individual in your tax family, you may want to use the alternative calculation\"",
+      "why": "The question does not ask about APTC. A couple whose only option is the general calculation is refused for a Part V reason that cannot apply to them."
+     },
+     {
+      "kind": "WIDE",
+      "situation": "A filer whose only pre-marriage Marketplace coverage was a catastrophic plan or a stand-alone dental plan must answer YES, although that is not a qualified health plan for Table 4.",
+      "irs_text": "i8962 p. 5: \"Catastrophic health plans and stand-alone dental plans purchased through the Marketplace ... are not qualified health plans for purposes of the PTC\"; Table 4 Q4: \"Was anyone in your tax family enrolled in a qualified health plan before your first full month of marriage?\"",
+      "why": "\"A Marketplace plan\" is broader than \"qualified health plan\", so the question catches coverage that does not meet Table 4."
+     },
+     {
+      "kind": "UNCLEAR",
+      "situation": "A couple married July 15 whose Marketplace coverage began only in July could read 'before your first full month of marriage' as 'before the marriage' and answer NO, although July is before the first full month (August).",
+      "irs_text": "i8962 p. 13, Table 4, Q4: \"(For example, if you got married on July 15, your first full month of marriage was August.)\"",
+      "why": "The question gives no example or definition of 'first full month'. A filer could reasonably leave out coverage in the month of the wedding itself, which Table 4 counts."
+     }
+    ],
+    "prompt_sha": "dbe36a904afa4cc2197aa89814dc328831494ae69e8029264c7eea72d555767d",
+    "system_sha": "9c1c02e07f3a628cc532400efd48dda846d5b19b95592f51b1886a6416fd79fb",
+    "cost": 0.157852,
+    "model": "claude-opus-5-5",
+    "date": "2026-11-30",
+    "response": "reviews/raw/transcription/screens/f8962.married_this_year.11ff30e6e9d7.1.response.txt"
+   }
+  ],
+  "question": "a box on a tick-box screen. The filer ticks it for YES, and leaves it unticked or chooses \"None of these\" for NO.\n  Screen heading: About the people on your Marketplace plan in 2025: is any of these true?\n  Label beside the box: You married in 2025 with one of you already on a plan\n  Question shown under the box's \"What this asks\": Did you and your spouse marry during 2025, with either of you, or a dependent, on a Marketplace plan before your first full month of marriage?",
+  "lines": [
+   "f8962.line24",
+   "f8962.line25"
+  ],
+  "used": [
+   {
+    "doc": "i8962",
+    "revision": "2025",
+    "text_sha256": "6b2be38425bc1a8b3073bfec01f18b7042e21187f37eec114ba185878be59976",
+    "pages": [
+     2,
+     3,
+     4,
+     5,
+     6,
+     9,
+     12,
+     13,
+     15,
+     17,
+     18
+    ],
+    "how": "cited pages",
+    "locators": [
+     "p. 12, Allocating policy amounts, \"The policy covered at least one individual in your tax family and at least one individual in another tax family\"",
+     "p. 13, Table 4, \"Was anyone in your tax family enrolled in a qualified health plan before your first full month of marriage?\"",
+     "p. 15, Column (b), \"Enter the amount from column B of only one Form 1095-A—do not add the amounts from each form.\"; , \"may report your applicable SLCSP premium as -0-\", \"In either case, you must determine your correct applicable SLCSP premium.\"",
+     "p. 2, \"Do not use the information on the Form 1095-A with the “VOID” box checked or the previously received Form 1095-A to complete Form 8962.\"",
+     "p. 3, Who Can Take the PTC, \"2. No one can claim you as a dependent for the year.\"; p. 3, \"the person who claims you will\", \"You do not need to file Form 8962.\"",
+     "p. 4, \"Generally, if coverage in a qualified health plan began after the first day of the month, you are not allowed a monthly credit amount for the coverage for that month.\"; p. 4, \"The enrollment premiums are the total amount of the premiums for the month, reduced by any premium amounts for that month that were refunded in 2025\"",
+     "p. 5, \"An individual in your tax family who is eligible for MEC (except coverage in the individual market) for a month is not in your coverage family for that month.\"; p. 6, \"Individuals who are not lawfully present in the United States are not eligible for the PTC for their coverage in a qualified health plan through a Marketplace.\"",
+     "p. 9, Alien lawfully present in the United States, \"Certain aliens with household income below 100% of the federal poverty line are not eligible for Medicaid because of their immigration status.\""
+    ],
+    "cols_pages": [
+     2,
+     3,
+     4,
+     5,
+     6,
+     9,
+     12,
+     15,
+     17,
+     18
+    ],
+    "cols_sha256": "11c5be397953d0f6bf8303148ac17e51c68c3cfed87cf2dc2de8a4173be5f309"
+   },
+   {
+    "doc": "f8962",
+    "revision": "2025",
+    "text_sha256": "3ec0eb173f1f11c2bcc62d77a63d93b4d144f68f27d9ab5324308588925f439d",
+    "pages": [
+     1,
+     2
+    ],
+    "how": "whole document",
+    "locators": [
+     "p. 1, Part II, line 24, \"Total PTC. Enter the amount from line 11, column (e), or add lines 12 through 23, column (e), and enter the total here\"; , Line 24",
+     "p. 1, Part II, line 25, \"Advance payment of PTC. Enter the amount from line 11, column (f), or add lines 12 through 23, column (f), and enter the total here\"; , Line 25"
+    ],
+    "cols_pages": [],
+    "cols_sha256": "7cc6e936bae7166ff84f462fdf8dfb599a5c7cc6db6fb470b434a0bbe85875c5"
+   },
+   {
+    "doc": "p974",
+    "revision": "2025",
+    "text_sha256": "a43961ede46b83c55843cfa2a9222fbcfb48d4a2e932f17d4fddb7b3d6ecf846",
+    "pages": [
+     6
+    ],
+    "how": "pages named by another document's citation",
+    "locators": [],
+    "cols_pages": [
+     6
+    ],
+    "cols_sha256": "5dc498e662bd08d45e2bd3bb4fc91637ffb6046ab787720aa23dde422f7a026d"
+   }
+  ]
+ },
+ {
   "screen": "f8962.other",
   "question": "Does any of these apply?\n\n- someone enrolled in a Marketplace policy was not lawfully present in the United States\n- for any month, anyone in your tax family was eligible for minimum essential coverage other than coverage in the individual market, including:\n  - Medicare Part A or Part C\n  - Medicaid\n  - the Children's Health Insurance Program (CHIP)\n  - TRICARE\n  - certain benefits for veterans and their families\n  - health coverage for Peace Corps volunteers\n  - employer-sponsored coverage that was offered and was affordable and provided minimum value (other than during a waiting period before the benefits begin; the offer is affordable for the employee if the employee's share of the annual cost of self-only coverage is not more than 9.02% of household income (Form 8962, line 3), whatever family coverage costs, and for another member of the tax family allowed to enroll if the employee's share of the annual cost of coverage for the employee and the family members allowed to enroll is not more than 9.02% of household income)\n  - employer-sponsored coverage the person actually enrolled in (including COBRA or retiree coverage) even if it was not affordable or did not provide minimum value\n  - other health coverage the Department of Health and Human Services designates as minimum essential coverage\n- you or a family member were offered or covered by a qualified small employer HRA (QSEHRA, W-2 box 12 code FF) or an individual coverage HRA for 2025\n- any part of a month's premium was not paid by the due date of your return, not including extensions (or, for coverage you enrolled in retroactively after a successful eligibility appeal, by the 120th day after the appeals decision), or a Form 1095-A shows zero in column A for a month whose premium you paid\n- advance payments were made for someone who is in no one's tax family\n- a Marketplace determination that you or a family member was ineligible for Medicaid or CHIP was later found to be based on incorrect information given with intentional or reckless disregard for the facts\n- someone enrolled was incarcerated, other than pending disposition of charges such as awaiting trial\n\nDo not count coverage bought in the individual market outside the Marketplace.",
   "lines": [
@@ -5683,6 +5881,184 @@
   }
  },
  {
+  "screen": "gate:dependent.born_died",
+  "subject_sha": "5048285424248dfedac1712e9878ce5d7549d9452afee48afe5fe076a1667c29",
+  "samples": [
+   {
+    "verdict": "NARROW",
+    "findings": [
+     {
+      "kind": "NARROW",
+      "situation": "A child born in January 2025 is lawfully placed with the filer for legal adoption in August 2025 and lives with the filer from then through December, so the filer answers yes to 'born or died in 2025' and the placement question is never asked.",
+      "irs_text": "p501 p. 13: 'This child is considered to have lived with you for more than half of 2025 if your main home was this child's main home for more than half the time since this child was adopted or placed with you in 2025.' Compare p501 p. 13: 'A child who was born or died during the year is treated as having lived with you more than half the year if your home was the child's home more than half the time the child was alive during the year.'",
+      "why": "The adoption/placement rule has no exception for children born in 2025. Here it gives residency: the child lived with the filer for all of the time since placement. The birth rule fails: 5 of about 12 months alive. Because the gate forces 'placed' to false whenever the child was born in 2025, it drops the placement rule exactly where it is the only route to meeting residency."
+     },
+     {
+      "kind": "NARROW",
+      "situation": "A foster child is placed with the filer in October 2025 and dies in November 2025, so the filer answers yes to 'born or died' and the placement question is not asked.",
+      "irs_text": "i1040gi p. 15: 'the person was an eligible foster child placed with you during 2025, the person is considered to have lived with you for more than half of 2025 if your main home was this person's main home for more than half the time since the person was adopted or placed with you in 2025.'",
+      "why": "The person lived with the filer for all of the time since placement, which meets the placement rule. They did not live with the filer for more than half the time they were alive in 2025, which fails the death rule. The IRS text does not make the two rules mutually exclusive, so a gate that treats them as exclusive silently loses the placement rule."
+     }
+    ],
+    "prompt_sha": "cf6e033bcc17bd10a8241c86858d2cd85f5a7c38b5d1f96089845d5684025700",
+    "system_sha": "9c1c02e07f3a628cc532400efd48dda846d5b19b95592f51b1886a6416fd79fb",
+    "cost": 0.060432,
+    "model": "claude-opus-5-5",
+    "date": "2026-11-30",
+    "response": "reviews/raw/transcription/screens/gate_dependent.born_died.504828542424.1.response.txt"
+   }
+  ],
+  "kind": "gate",
+  "condition": "dependent.born_died",
+  "lines": [
+   "dependent.placed_if_not_born_died"
+  ],
+  "inputs": [
+   "dependent.placed"
+  ],
+  "used": [
+   {
+    "doc": "i1040gi",
+    "revision": "2025; printed date 2026-02-25",
+    "text_sha256": "6024dc94dd1f545ed6e2068a42ea11859be546e8fe18ec3082021259f9b45ff1",
+    "pages": [
+     15
+    ],
+    "how": "cited pages",
+    "locators": [
+     "p. 15, \"If the person for whom you kept up a home was born or died in 2025, you still may be able to file as head of household\"; , Child born alive, \"State or local law must treat the child as having been born alive. There must be proof of a live birth shown by an official document, such as a birth certificate.\"; , Stillborn child, \"You can’t claim a stillborn child as a dependent.\"",
+     "p. 15, \"Similarly, if you adopted the person for whom you kept up a home in 2025, the person was lawfully placed with you for legal adoption by you in 2025, or the person was an eligible foster child placed with you during 2025\""
+    ],
+    "cols_pages": [
+     15
+    ],
+    "cols_sha256": "af24119d58f0b99fbe0f83494c36b62e6d043170ab7fe810469f9c5230cf8420"
+   },
+   {
+    "doc": "p501",
+    "revision": "2025 returns; PDF created 2026-02-04",
+    "text_sha256": "6aca9108a08fb6d4725c630023df5e17084d92135c6607cd7c536e8e0c67f19b",
+    "pages": [
+     9,
+     13
+    ],
+    "how": "cited pages",
+    "locators": [
+     "p. 9, Death or birth, \"To qualify you for head of household filing status, the qualifying person (as defined in Table 4) must be one of the following\"; , \"the person is considered to have lived with you for more than half of 2025 if your main home was this person's main home for more than half the time since the person was adopted or placed with you in 2025\""
+    ],
+    "cols_pages": [
+     13
+    ],
+    "cols_sha256": "2e0a281a7d3f73f1334d5f59a39a9fe4c393fd10dd6e6c6b1b8639c5ef038671"
+   }
+  ]
+ },
+ {
+  "screen": "gate:dependent.citizen_known",
+  "subject_sha": "db81fcf9a0169558f1c31f5eb0039d8b0fd9458f274852ecd08703a938dde2cb",
+  "samples": [
+   {
+    "verdict": "COVERS",
+    "findings": [],
+    "prompt_sha": "ce2bf3623a162866109e877b4e16568dc2c6b3128c6114b927f34592993ad052",
+    "system_sha": "9c1c02e07f3a628cc532400efd48dda846d5b19b95592f51b1886a6416fd79fb",
+    "cost": 0.024084,
+    "model": "claude-opus-5-5",
+    "date": "2026-11-30",
+    "response": "reviews/raw/transcription/screens/gate_dependent.citizen_known.db81fcf9a016.1.response.txt"
+   }
+  ],
+  "kind": "gate",
+  "condition": "dependent.citizen_known",
+  "lines": [
+   "dependent.canada_mexico_if_not_citizen"
+  ],
+  "inputs": [
+   "dependent.canada_mexico"
+  ],
+  "used": [
+   {
+    "doc": "i1040gi",
+    "revision": "2025; printed date 2026-02-25",
+    "text_sha256": "6024dc94dd1f545ed6e2068a42ea11859be546e8fe18ec3082021259f9b45ff1",
+    "pages": [
+     18
+    ],
+    "how": "cited pages",
+    "locators": [
+     "p. 18, Step 2, question 1",
+     "p. 18, Step 2, question 1, \"or a resident of Canada or Mexico\"",
+     "p. 18, Step 2, question 1, and Step 3, question 2"
+    ],
+    "cols_pages": [
+     18
+    ],
+    "cols_sha256": "af24119d58f0b99fbe0f83494c36b62e6d043170ab7fe810469f9c5230cf8420"
+   }
+  ]
+ },
+ {
+  "screen": "gate:dependent.citizen_ssn",
+  "subject_sha": "caddde6a24834bada9e9f26eadc0c567ed555186a51a8c85de6957d03a9d2fed",
+  "samples": [
+   {
+    "verdict": "COVERS",
+    "findings": [],
+    "prompt_sha": "41c9aec71ca074bbb068e6611f5fa7c7c569051cb3d0e21ffe8fed2e9db591fe",
+    "system_sha": "9c1c02e07f3a628cc532400efd48dda846d5b19b95592f51b1886a6416fd79fb",
+    "cost": 0.06970799999999999,
+    "model": "claude-opus-5-5",
+    "date": "2026-11-30",
+    "response": "reviews/raw/transcription/screens/gate_dependent.citizen_ssn.caddde6a2483.1.response.txt"
+   }
+  ],
+  "kind": "gate",
+  "condition": "dependent.citizen_ssn",
+  "lines": [
+   "dependent.citizen_if_not_ssn",
+   "dependent.eic_ssn_if_not_ssn",
+   "dependent.work_ssn_if_not_ssn"
+  ],
+  "inputs": [
+   "dependent.citizen",
+   "dependent.eic_ssn",
+   "dependent.work_ssn"
+  ],
+  "used": [
+   {
+    "doc": "i1040gi",
+    "revision": "2025; printed date 2026-02-25",
+    "text_sha256": "6024dc94dd1f545ed6e2068a42ea11859be546e8fe18ec3082021259f9b45ff1",
+    "pages": [
+     18,
+     19,
+     20,
+     22,
+     44,
+     45
+    ],
+    "how": "cited pages",
+    "locators": [
+     "p. 18, Step 2, question 1, and Step 3, question 2",
+     "p. 18, Step 2, question 1, and Step 3, question 2; p. 18, Step 3, question 1, and p. 19, Step 5, question 2; p. 18, Step 3, question 4; p. 22, \"if “Valid for Work Only With DHS Authorization” is printed on your child’s social security card, your child has the required SSN only as long as the DHS authorization is valid\"",
+     "p. 18, Step 2, question 1, and Step 3, question 2; p. 20, Exception to citizen test (\"If you are a U.S. citizen or U.S. national and your adopted child lived with you all year as a member of your household, that child meets the requirement to be a U.S. citizen in Step 2, question 1; Step 3, question 2; Step 4, question 2; and Step 5, question 3\")",
+     "p. 18, Step 3, question 4; p. 22, \"if “Valid for Work Only With DHS Authorization” is printed on your child’s social security card, your child has the required SSN only as long as the DHS authorization is valid\"",
+     "pp. 44–45, Social security number (SSN), \"For the EIC, a valid SSN is a number issued by the Social Security Administration unless “Not Valid for Employment” is printed on the social security card\" and \"your SSN is valid for EIC purposes only as long as the DHS authorization is still valid\"",
+     "pp. 44–45, Social security number (SSN), EIC"
+    ],
+    "cols_pages": [
+     18,
+     19,
+     20,
+     22,
+     44,
+     45
+    ],
+    "cols_sha256": "af24119d58f0b99fbe0f83494c36b62e6d043170ab7fe810469f9c5230cf8420"
+   }
+  ]
+ },
+ {
   "screen": "gate:dependent.edu_has_adj",
   "subject_sha": "846e8cfa504fda56774fad888be17eb1cedb9e7bf3b3ca750092fbd4969b85d5",
   "samples": [
@@ -5787,34 +6163,171 @@
   ]
  },
  {
-  "screen": "gate:dependent.lived_all_year",
-  "subject_sha": "7e48e2fadcf3a3b7341e85563bd5eb16686e046ddb26c8811be0dde4e841789b",
+  "screen": "gate:dependent.hoh_test2_lived",
+  "subject_sha": "df0a10489217c266dc39fd8387884aa0abb3682b10ff69da73d80fcde39ec635",
   "samples": [
    {
     "verdict": "COVERS",
     "findings": [
      {
       "kind": "WIDE",
-      "situation": "A child who was kidnapped and missing in an earlier year, returned before 2025, and lived with the filer all of 2025 may get a No answer, because the help says 'For a child who was missing because of a kidnapping, answer No' without limiting it to 2025.",
-      "irs_text": "p501 p. 13, Kidnapped child: '3. In the year of the child's return, the child lived with you for more than half the part of the year following the date of the child's return.'",
-      "why": "If the child returned before 2025, the kidnapped-child rule plays no part in 2025, so the gated question is asked needlessly. The gated question itself asks only about being missing in 2025, so it is answered No and nothing is dropped."
+      "situation": "The computed condition is true for a dependent claimed under a multiple support agreement or under the divorced-or-separated-parents rule, so the absence question is asked about a person Test 2 already excludes.",
+      "irs_text": "i1040gi p. 14, Test 2: \"But don't include: a. Your child whom you claim as your dependent because of the rule for Children of divorced or separated parents ... c. Any person you claimed as a dependent under a multiple support agreement.\"",
+      "why": "For such a person the absence answer cannot make them a Test 2 person, so the question is unneeded. This only adds a question and never drops an amount."
      }
     ],
-    "prompt_sha": "78643268c275e761ef056f2495b23cecb57ee59622a3481b758a0d508e93914f",
+    "prompt_sha": "6662e5f12a145828337e502eb6052fe80e54078f76f92ee828cd2ec610040953",
     "system_sha": "9c1c02e07f3a628cc532400efd48dda846d5b19b95592f51b1886a6416fd79fb",
-    "cost": 0.067388,
+    "cost": 0.059392,
     "model": "claude-opus-5-5",
-    "date": "2026-11-15",
-    "response": "reviews/raw/transcription/screens/gate_dependent.lived_all_year.7e48e2fadcf3.1.response.txt"
+    "date": "2026-11-30",
+    "response": "reviews/raw/transcription/screens/gate_dependent.hoh_test2_lived.df0a10489217.1.response.txt"
+   }
+  ],
+  "kind": "gate",
+  "condition": "dependent.hoh_test2_lived",
+  "lines": [
+   "dependent.hoh_absence"
+  ],
+  "inputs": [
+   "dependent.absence_no_return"
+  ],
+  "used": [
+   {
+    "doc": "i1040gi",
+    "revision": "2025; printed date 2026-02-25",
+    "text_sha256": "6024dc94dd1f545ed6e2068a42ea11859be546e8fe18ec3082021259f9b45ff1",
+    "pages": [
+     14
+    ],
+    "how": "cited pages",
+    "locators": [
+     "p. 14, Head of Household, Test 2 (a dependent, other than one who is your dependent only because they lived with you all year, which is any person claimed through the last Step 4 bullet, or your unmarried qualifying child, who lived with you more than half the year)"
+    ],
+    "cols_pages": [
+     14
+    ],
+    "cols_sha256": "af24119d58f0b99fbe0f83494c36b62e6d043170ab7fe810469f9c5230cf8420"
+   },
+   {
+    "doc": "p501",
+    "revision": "2025 returns; PDF created 2026-02-04",
+    "text_sha256": "6aca9108a08fb6d4725c630023df5e17084d92135c6607cd7c536e8e0c67f19b",
+    "pages": [
+     9
+    ],
+    "how": "cited pages",
+    "locators": [
+     "p. 9, Temporary absences, \"It must be reasonable to assume the absent person will return to the home after the temporary absence. You must continue to keep up the home during the absence.\"",
+     "p. 9, Temporary absences, \"You and your qualifying person are considered to live together even if one or both of you are temporarily absent from your home due to special circumstances\" and \"It must be reasonable to assume the absent person will return to the home after the temporary absence.\""
+    ],
+    "cols_pages": [],
+    "cols_sha256": "2e0a281a7d3f73f1334d5f59a39a9fe4c393fd10dd6e6c6b1b8639c5ef038671"
+   }
+  ]
+ },
+ {
+  "screen": "gate:dependent.household_all_year",
+  "subject_sha": "f88e9be2b5caff747f3f0758c2ede9a3106a0916649747435d7341c22f6a1f4f",
+  "samples": [
+   {
+    "verdict": "UNCLEAR",
+    "findings": [
+     {
+      "kind": "UNCLEAR",
+      "situation": "An unrelated person was away for part of 2025 for a temporary reason such as military service, school, illness, business, vacation, or an indefinite nursing-home stay for medical care, so the filer truthfully answers no to 'Lived with you for all of 2025'.",
+      "irs_text": "p501 p. 19: \"A person is considered to live with you as a member of your household during periods of time when one of you, or both, is temporarily absent due to special circumstances, such as: • Illness, • Education, • Business, • Vacation, • Military service...\"; i1040gi p. 19: \"If the person didn't live with you for the required time, see Exception to time lived with you, later.\"",
+      "why": "The follow-up question 'Lived with you all of 2025 as a member of your household' does not mention temporary absences, and a filer who has just said the person did not live with them all year could reasonably answer no again. That would silently drop dependent.lawful and the qualifying-relative line."
+     },
+     {
+      "kind": "WIDE",
+      "situation": "The person was the filer's spouse at some time in 2025 and lived with the filer all year.",
+      "irs_text": "p501 p. 19: \"If at any time during the year the person was your spouse, that person can't be your qualifying relative.\"; i1040gi p. 19: \"Any other person (other than your spouse)...\"",
+      "why": "The computed condition does not exclude a spouse, so the lawfulness question is asked even though the line can give no amount. The cited gate text states an exclusion that the computation does not apply."
+     },
+     {
+      "kind": "WIDE",
+      "situation": "A relative listed under 'Relatives who don't have to live with you' lived with the filer all year.",
+      "irs_text": "p501 p. 19: \"A person related to you in any of the following ways doesn't have to live with you all year as a member of your household to meet this test.\"",
+      "why": "The gate holds for this person and the lawfulness question is asked, but the person already meets the test through the relationship path. This costs only extra questions."
+     }
+    ],
+    "prompt_sha": "b464323dbbf0805d0a9a20042d345734a1957c08484be2032ca3d976eb284323",
+    "system_sha": "9c1c02e07f3a628cc532400efd48dda846d5b19b95592f51b1886a6416fd79fb",
+    "cost": 0.054040000000000005,
+    "model": "claude-opus-5-5",
+    "date": "2026-11-30",
+    "response": "reviews/raw/transcription/screens/gate_dependent.household_all_year.f88e9be2b5ca.1.response.txt"
+   }
+  ],
+  "kind": "gate",
+  "condition": "dependent.household_all_year",
+  "lines": [
+   "dependent.qr_other_lawful"
+  ],
+  "inputs": [
+   "dependent.lawful"
+  ],
+  "used": [
+   {
+    "doc": "p501",
+    "revision": "2025 returns; PDF created 2026-02-04",
+    "text_sha256": "6aca9108a08fb6d4725c630023df5e17084d92135c6607cd7c536e8e0c67f19b",
+    "pages": [
+     19
+    ],
+    "how": "cited pages",
+    "locators": [
+     "p. 19, Member of Household or Relationship Test, \"If at any time during the year the person was your spouse, that person can’t be your qualifying relative.\""
+    ],
+    "cols_pages": [
+     19
+    ],
+    "cols_sha256": "2e0a281a7d3f73f1334d5f59a39a9fe4c393fd10dd6e6c6b1b8639c5ef038671"
+   },
+   {
+    "doc": "i1040gi",
+    "revision": "2025; printed date 2026-02-25",
+    "text_sha256": "6024dc94dd1f545ed6e2068a42ea11859be546e8fe18ec3082021259f9b45ff1",
+    "pages": [
+     19
+    ],
+    "how": "cited pages",
+    "locators": [
+     "p. 19, Step 4, \"Any other person (other than your spouse) who lived with you all year as a member of your household if your relationship didn’t violate local law\"",
+     "p. 19, Step 4, \"Any other person (other than your spouse) who lived with you all year as a member of your household if your relationship didn’t violate local law.\""
+    ],
+    "cols_pages": [
+     19
+    ],
+    "cols_sha256": "af24119d58f0b99fbe0f83494c36b62e6d043170ab7fe810469f9c5230cf8420"
+   }
+  ]
+ },
+ {
+  "screen": "gate:dependent.lived_all_year",
+  "subject_sha": "e01243fba9cfb5ecb34d7be0e2ef023fdcb4bb2689670473fa5071f16ff11bd1",
+  "samples": [
+   {
+    "verdict": "COVERS",
+    "findings": [],
+    "prompt_sha": "7d0f0e303cec3230dce56ea90888025c89f29f108b4aa006f28e1d5ebfd8d717",
+    "system_sha": "9c1c02e07f3a628cc532400efd48dda846d5b19b95592f51b1886a6416fd79fb",
+    "cost": 0.083892,
+    "model": "claude-opus-5-5",
+    "date": "2026-11-30",
+    "response": "reviews/raw/transcription/screens/gate_dependent.lived_all_year.e01243fba9cf.1.response.txt"
    }
   ],
   "kind": "gate",
   "condition": "dependent.lived_all_year",
   "lines": [
-   "dependent.kidnapped_if_part_year"
+   "dependent.kidnapped_if_part_year",
+   "dependent.qr_all_year_if_not_lived_all_year"
   ],
   "inputs": [
-   "dependent.kidnapped"
+   "dependent.kidnapped",
+   "dependent.qr_all_year"
   ],
   "used": [
    {
@@ -5823,6 +6336,7 @@
     "text_sha256": "6024dc94dd1f545ed6e2068a42ea11859be546e8fe18ec3082021259f9b45ff1",
     "pages": [
      17,
+     19,
      21
     ],
     "how": "cited pages",
@@ -5832,6 +6346,7 @@
     ],
     "cols_pages": [
      17,
+     19,
      21
     ],
     "cols_sha256": "af24119d58f0b99fbe0f83494c36b62e6d043170ab7fe810469f9c5230cf8420"
@@ -5842,15 +6357,19 @@
     "text_sha256": "6aca9108a08fb6d4725c630023df5e17084d92135c6607cd7c536e8e0c67f19b",
     "pages": [
      13,
-     18
+     18,
+     19
     ],
     "how": "cited pages",
     "locators": [
-     "p. 13, Kidnapped child, \"You can treat your child as meeting the residency test even if the child has been kidnapped, but the following statements must be true.\" (time the child was missing is not time lived with you, so a person who lived with you for all of 2025 was not missing in 2025)"
+     "p. 13, Kidnapped child, \"You can treat your child as meeting the residency test even if the child has been kidnapped, but the following statements must be true.\" (time the child was missing is not time lived with you, so a person who lived with you for all of 2025 was not missing in 2025)",
+     "p. 19, Member of Household or Relationship Test, \"If at any time during the year the person was your spouse, that person can’t be your qualifying relative.\"",
+     "p. 19, Temporary absences, \"A person is considered to live with you as a member of your household during periods of time when one of you, or both, is temporarily absent due to special circumstances\" and \"If the person is placed in a nursing home for an indefinite period of time to receive constant medical care, the absence may be considered temporary.\"; p. 19, Death or birth, \"A person who died during the year, but lived with you as a member of your household until death, will meet this test.\" through \"your main home was the person’s main home for the entire time since the person was adopted or placed with you in 2025.\"; , Step 4, \"Any other person (other than your spouse) who lived with you all year as a member of your household\""
     ],
     "cols_pages": [
      13,
-     18
+     18,
+     19
     ],
     "cols_sha256": "2e0a281a7d3f73f1334d5f59a39a9fe4c393fd10dd6e6c6b1b8639c5ef038671"
    }
@@ -6210,6 +6729,198 @@
     "cols_pages": [
      15,
      19
+    ],
+    "cols_sha256": "2e0a281a7d3f73f1334d5f59a39a9fe4c393fd10dd6e6c6b1b8639c5ef038671"
+   }
+  ]
+ },
+ {
+  "screen": "gate:dependent.self_support_view",
+  "subject_sha": "3f05d40fa3743b4fbf3989ffe118471ec25c64b523cd571e262a31fa06e1754f",
+  "samples": [
+   {
+    "verdict": "NARROW",
+    "findings": [
+     {
+      "kind": "NARROW",
+      "situation": "The person lives in a home they own outright, so they pay little or no cash for housing, yet the home's fair rental value makes their own contribution more than half of total support.",
+      "irs_text": "p501 p. 21: \"The total fair rental value of a person's home that the person owns is considered support contributed by that person.\"",
+      "why": "The gate asks whether the person 'paid' for living costs 'out of their own money'. A filer can truthfully answer no because no housing payment was made, even though the IRS credits the home's imputed rental value to the person, so the over-half case is never asked."
+     },
+     {
+      "kind": "NARROW",
+      "situation": "The person's education is funded mainly by GI Bill tuition payments and allowances, and the filer pays the rest.",
+      "irs_text": "p501 p. 21: \"Amounts veterans receive under the GI Bill for tuition payments and allowances while they attend school are included in total support... You haven't provided more than half of your child's support.\"",
+      "why": "The help text tells the filer that a scholarship is not the person's own money. GI Bill education benefits look like a scholarship, so a filer following the help would answer no, but the IRS counts them toward the person's own support."
+     },
+     {
+      "kind": "UNCLEAR",
+      "situation": "The person pays for college with a student loan for which they are personally responsible.",
+      "irs_text": "p501 p. 20: \"include tax-exempt income, savings, and borrowed amounts used to support that person... Your sibling takes out a student loan of $2,500... You can't claim them as a dependent\"",
+      "why": "Many filers would not consider borrowed money the person's 'own money', so they could answer no even though the IRS treats the borrowed amounts as support the person provided."
+     },
+     {
+      "kind": "UNCLEAR",
+      "situation": "The person's own contribution is close to half of their total support.",
+      "irs_text": "p501 p. 15: \"If you aren't sure whether a child provided more than half of their own support, you may find Worksheet 2 helpful.\"",
+      "why": "The help says 'If it is close, choose the last answer', but the gate is presented as a yes/no question. If 'no' is the last answer, close cases are routed to no and the detailed support question is never reached."
+     }
+    ],
+    "prompt_sha": "e8b5375f57244fc5093e7b06a1f9168369d619161099b58bdd3e3287515ff0cc",
+    "system_sha": "9c1c02e07f3a628cc532400efd48dda846d5b19b95592f51b1886a6416fd79fb",
+    "cost": 0.094128,
+    "model": "claude-opus-5-5",
+    "date": "2026-11-30",
+    "response": "reviews/raw/transcription/screens/gate_dependent.self_support_view.3f05d40fa374.1.response.txt"
+   }
+  ],
+  "kind": "gate",
+  "condition": "dependent.self_support_view",
+  "lines": [
+   "dependent.self_support_if_unsure"
+  ],
+  "inputs": [
+   "dependent.self_support"
+  ],
+  "used": [
+   {
+    "doc": "i1040gi",
+    "revision": "2025; printed date 2026-02-25",
+    "text_sha256": "6024dc94dd1f545ed6e2068a42ea11859be546e8fe18ec3082021259f9b45ff1",
+    "pages": [
+     17
+    ],
+    "how": "cited pages",
+    "locators": [
+     "p. 17, Step 1, \"Who didn't provide over half of their own support for 2025\"",
+     "p. 17, Step 1, \"Who didn't provide over half of their own support for 2025\"; , Support Test (To Be a Qualifying Child), \"However, to see what is or isn’t support, see Support Test (To Be a Qualifying Relative), later.\"; , \"A person’s own funds aren’t support unless they are actually spent for support.\"; , \"For lodging, the amount of support is the fair rental value of the lodging.\"; , \"You can’t include in your contribution to your child’s support any support paid for by the child with the child’s own wages, even if you paid the wages.\"; , Foster care payments and expenses, \"Payments you receive for the support of a foster child from a child placement agency are considered support provided by the agency.\"; , Scholarships, \"A scholarship received by a child who is a student isn’t taken into account in determining whether the child provided more than half of their own support.\"; , \"If a child receives social security benefits and uses them toward their own support, the benefits are considered as provided by the child.\"; , Total Support, \"Total support includes amounts spent to provide food, lodging, clothing, education, medical and dental care, recreation, transportation, and similar necessities.\"; , Tax-exempt income, \"In figuring a person’s total support, include tax-exempt income, savings, and borrowed amounts used to support that person.\"; , Support provided by the state (welfare, food benefits, housing, etc.), \"Benefits provided by the state to a needy person are generally considered support provided by the state.\"; , \"Similarly, payments you receive for the support of a foster child from a state or county are considered support provided by the state or county.\"; , Person living in their own home, \"The total fair rental value of a person’s home that the person owns is considered support contributed by that person.\"; , Property, \"Property provided as support is measured by its fair market value.\"; , Capital expenses, \"Because the car is bought and owned by your child, the car’s fair market value ($4,500) must be included in your child’s support.\"; , Medical insurance benefits, \"Medical insurance benefits, including basic and supplementary Medicare benefits, aren’t part of support.\"; , Tuition payments and allowances under the GI Bill, \"Amounts veterans receive under the GI Bill for tuition payments and allowances while they attend school are included in total support.\"; , Don’t Include in Total Support, \"1. Federal, state, and local income taxes paid by persons from their own income.\", \"2. Social security and Medicare taxes paid by persons from their own income.\", \"3. Life insurance premiums.\", \"4. Funeral expenses.\" and \"6. Survivors’ and Dependents’ Educational Assistance payments used for the support of the child who receives them.\""
+    ],
+    "cols_pages": [
+     17
+    ],
+    "cols_sha256": "af24119d58f0b99fbe0f83494c36b62e6d043170ab7fe810469f9c5230cf8420"
+   },
+   {
+    "doc": "p501",
+    "revision": "2025 returns; PDF created 2026-02-04",
+    "text_sha256": "6aca9108a08fb6d4725c630023df5e17084d92135c6607cd7c536e8e0c67f19b",
+    "pages": [
+     15,
+     19,
+     20,
+     21
+    ],
+    "how": "pages named by another document's citation",
+    "locators": [],
+    "cols_pages": [
+     15,
+     19,
+     20,
+     21
+    ],
+    "cols_sha256": "2e0a281a7d3f73f1334d5f59a39a9fe4c393fd10dd6e6c6b1b8639c5ef038671"
+   }
+  ]
+ },
+ {
+  "screen": "gate:dependent.supported_view",
+  "subject_sha": "d87a5e8571f6bc482195ffa81552b8446937868f93c3682977cd405ee85963d2",
+  "samples": [
+   {
+    "verdict": "NARROW",
+    "findings": [
+     {
+      "kind": "NARROW",
+      "situation": "A service member whose Armed Forces dependency allotment, or tax-exempt quarters allowance, is mostly paid by the government could truthfully say they did not pay more than half and answer 'clearly not', even though the government's part counts as theirs.",
+      "irs_text": "p501 p. 20: \"The part of the allotment contributed by the government and the part taken out of your military pay are both considered provided by you\"; \"Tax-exempt military quarters allowances. These allowances are treated the same way as dependency allotments\"",
+      "why": "The question asks what the filer paid, and the help does not say that government-funded allotments or allowances count as the filer's payments. A filer who answers 'clearly not' never reaches the full support test that would credit those amounts."
+     },
+     {
+      "kind": "NARROW",
+      "situation": "A filer who paid a lump sum to a home for the aged in an earlier year, based on the relative's life expectancy, paid nothing in 2025 and could truthfully answer 'clearly not'.",
+      "irs_text": "p501 p. 20: \"the amount of support you provide each year is the lump-sum payment divided by the relative's life expectancy\"",
+      "why": "'Did you pay ... in 2025' reads as cash paid this year. The IRS treats an earlier lump sum as support spread over each year, so this filer is cut off before the full test."
+     },
+     {
+      "kind": "NARROW",
+      "situation": "A filer whose payments for child or dependent care push their share over half could answer 'clearly not', because childcare is not in the help's list of living costs.",
+      "irs_text": "p501 p. 21: \"If you pay someone to provide child or dependent care, you can include these payments in the amount you provided for the support of your child or disabled dependent\"",
+      "why": "The help lists housing, food, clothing, schooling, medical care, recreation and transport but not childcare. A filer who counts only the listed items would undercount their share and leave the gated question unreached."
+     },
+     {
+      "kind": "NARROW",
+      "situation": "On a joint return, or as a remarried parent, the spouse paid much of the person's support, and a filer reading 'you' as only themselves answers 'clearly not'.",
+      "irs_text": "p501 p. 19: \"Also, the person doesn't need to be related to the spouse who provides support.\"; p501 p. 15: \"If you remarry, the support provided by your new spouse is treated as provided by you.\"",
+      "why": "Neither the question nor its help says that the spouse's payments count, so support supplied by the spouse can be left out and the full test skipped."
+     },
+     {
+      "kind": "UNCLEAR",
+      "situation": "A filer who gave the person property, such as a car or an appliance, rather than cash may not know whether 'pay for' covers it.",
+      "irs_text": "p501 p. 21: \"Property provided as support is measured by its fair market value.\"",
+      "why": "'Pay for living costs' can be read as cash outlays only, which would leave out property given as support at its fair market value."
+     },
+     {
+      "kind": "WIDE",
+      "situation": "A filer answers 'close or not sure' but, by the full rules, clearly did not provide over half; for example, their foster-care costs were reimbursed by an agency.",
+      "irs_text": "p501 p. 20: \"Payments you receive for the support of a foster child from a child placement agency are considered support provided by the agency.\"",
+      "why": "The full question is asked, but the line ends up false. This only costs the filer extra questions."
+     }
+    ],
+    "prompt_sha": "d00c209fb93ecf12bb73ecbccf6a8f996440deb9a4511cac3979ea73edfa0a80",
+    "system_sha": "9c1c02e07f3a628cc532400efd48dda846d5b19b95592f51b1886a6416fd79fb",
+    "cost": 0.13358,
+    "model": "claude-opus-5-5",
+    "date": "2026-11-30",
+    "response": "reviews/raw/transcription/screens/gate_dependent.supported_view.d87a5e8571f6.1.response.txt"
+   }
+  ],
+  "kind": "gate",
+  "condition": "dependent.supported_view",
+  "lines": [
+   "dependent.supported_if_unsure"
+  ],
+  "inputs": [
+   "dependent.supported"
+  ],
+  "used": [
+   {
+    "doc": "i1040gi",
+    "revision": "2025; printed date 2026-02-25",
+    "text_sha256": "6024dc94dd1f545ed6e2068a42ea11859be546e8fe18ec3082021259f9b45ff1",
+    "pages": [
+     19,
+     21
+    ],
+    "how": "cited pages",
+    "locators": [
+     "p. 19, Step 4, \"For whom you provided over half of the person's support in 2025\"",
+     "p. 19, Step 4, \"For whom you provided over half of the person's support in 2025\"; p. 21, Public assistance payments; , TANF and other governmental payments, \"those payments are considered support you provided for that person\"; , \"For lodging, the amount of support is the fair rental value of the lodging.\"; , Armed Forces dependency allotments, \"The part of the allotment contributed by the government and the part taken out of your military pay are both considered provided by you in figuring whether you provide more than half of the support.\"; , \"A person’s own funds aren’t support unless they are actually spent for support.\"; , Foster care, \"Payments you receive for the support of a foster child from a child placement agency are considered support provided by the agency.\"; , \"Similarly, payments you receive for the support of a foster child from a state or county are considered support provided by the state or county.\"; , Child’s wages used for own support, \"You can’t include in your contribution to your child’s support any support paid for by the child with the child’s own wages, even if you paid the wages.\"; , Support provided by the state (welfare, food benefits, housing, etc.), \"Benefits provided by the state to a needy person are generally considered support provided by the state.\"; , Total Support, \"Total support includes amounts spent to provide food, lodging, clothing, education, medical and dental care, recreation, transportation, and similar necessities.\"; , Tax-exempt income, \"In figuring a person’s total support, include tax-exempt income, savings, and borrowed amounts used to support that person.\"; , \"Expenses not directly related to any one member of a household, such as the cost of food for the household, must be divided among the members of the household.\"; , Year support is provided, \"The year you provide the support is the year you pay for it, even if you do so with borrowed money that you repay in a later year.\"; , Tax-exempt military quarters allowances, \"These allowances are treated the same way as dependency allotments in figuring support.\"; , Home for the aged, \"the amount of support you provide each year is the lump-sum payment divided by the relative’s life expectancy\"; , Person living in their own home, \"The total fair rental value of a person’s home that the person owns is considered support contributed by that person.\"; , Living with someone rent free, \"you must reduce the amount you provide for support of that person by the fair rental value of lodging the person provides you\"; , Property, \"Property provided as support is measured by its fair market value.\"; , Capital expenses, \"Because you own the car and don’t give it to your child but merely let your child use it, don’t include the cost of the car in your child’s total support.\"; , Medical insurance premiums, \"Medical insurance premiums you pay, including premiums for supplementary Medicare coverage, are included in the support you provide.\"; , Medical insurance benefits, \"Medical insurance benefits, including basic and supplementary Medicare benefits, aren’t part of support.\"; , Tuition payments and allowances under the GI Bill, \"Amounts veterans receive under the GI Bill for tuition payments and allowances while they attend school are included in total support.\"; , Childcare expenses, \"If you pay someone to provide child or dependent care, you can include these payments in the amount you provided for the support of your child or disabled dependent\"; , Don’t Include in Total Support, \"1. Federal, state, and local income taxes paid by persons from their own income.\", \"2. Social security and Medicare taxes paid by persons from their own income.\", \"3. Life insurance premiums.\", \"4. Funeral expenses.\", \"5. Scholarships received by your child if your child is a student.\" and \"6. Survivors’ and Dependents’ Educational Assistance payments used for the support of the child who receives them.\"; , Foster care payments and expenses, \"If you are in the trade or business of providing foster care, your unreimbursed expenses aren’t considered support provided by you.\"; , Lodging, \"Fair rental value includes a reasonable allowance for the use of furniture and appliances, and for heat and other utilities that are provided.\"; , \"If you don’t provide the total lodging, the total fair rental value must be divided depending on how much of the total lodging you provide.\"; , Support provided by the state, \"However, payments based on the needs of the recipient won’t be considered as used entirely for that person’s support if it is shown that part of the payments weren’t used for that purpose.\"; , Social security benefits, \"If spouses each receive benefits that are paid by one check made out to both of them, half of the total paid is considered to be for the support of each spouse, unless they can show otherwise.\"; , Alimony, \"Payments to a spouse that are alimony or separate maintenance payments, or similar payments from an estate or trust, aren’t treated as a payment for the support of a dependent.\""
+    ],
+    "cols_pages": [
+     19,
+     21
+    ],
+    "cols_sha256": "af24119d58f0b99fbe0f83494c36b62e6d043170ab7fe810469f9c5230cf8420"
+   },
+   {
+    "doc": "p501",
+    "revision": "2025 returns; PDF created 2026-02-04",
+    "text_sha256": "6aca9108a08fb6d4725c630023df5e17084d92135c6607cd7c536e8e0c67f19b",
+    "pages": [
+     15,
+     19,
+     20,
+     21,
+     22
+    ],
+    "how": "pages named by another document's citation",
+    "locators": [],
+    "cols_pages": [
+     15,
+     19,
+     20,
+     21,
+     22
     ],
     "cols_sha256": "2e0a281a7d3f73f1334d5f59a39a9fe4c393fd10dd6e6c6b1b8639c5ef038671"
    }
@@ -6838,6 +7549,117 @@
     "locators": [],
     "cols_pages": [
      39
+    ],
+    "cols_sha256": "af24119d58f0b99fbe0f83494c36b62e6d043170ab7fe810469f9c5230cf8420"
+   }
+  ]
+ },
+ {
+  "screen": "gate:f1040.status",
+  "subject_sha": "7dccf2084240cbf410aeaafd1186bfebc2c56ff8f1fc4dfb33632c9d4fb01a79",
+  "samples": [
+   {
+    "verdict": "COVERS",
+    "findings": [],
+    "prompt_sha": "f846e036ab23e8270d7a1800a1826ed2ad170deeef35e33e7357dfd1ff0b93e1",
+    "system_sha": "9c1c02e07f3a628cc532400efd48dda846d5b19b95592f51b1886a6416fd79fb",
+    "cost": 0.087428,
+    "model": "claude-opus-5-5",
+    "date": "2026-11-30",
+    "response": "reviews/raw/transcription/screens/gate_f1040.status.7dccf2084240.1.response.txt"
+   }
+  ],
+  "kind": "gate",
+  "condition": "f1040.status",
+  "lines": [
+   "dependent.spouse_relative_joint",
+   "f5695.separate_homes_joint",
+   "f8962.marriage",
+   "household.ever_married_if_unmarried_status"
+  ],
+  "inputs": [
+   "dependent.spouse_relative",
+   "f5695.separate_homes",
+   "f8962.married_this_year",
+   "household.ever_married"
+  ],
+  "used": [
+   {
+    "doc": "f1040",
+    "revision": "2025; created 2025-09-05",
+    "text_sha256": "ac32f00aed489e0722d0b409c0eb12915801d66f3a2fab05bc8391af61426383",
+    "pages": [
+     1,
+     2
+    ],
+    "how": "whole document",
+    "locators": [
+     "Form 1040, Filing Status"
+    ],
+    "cols_pages": [],
+    "cols_sha256": "72926cc2b256a68592e6cf0f2aa384ef8371eec968a0c8c62e050edf5bfea76a"
+   },
+   {
+    "doc": "p501",
+    "revision": "2025 returns; PDF created 2026-02-04",
+    "text_sha256": "6aca9108a08fb6d4725c630023df5e17084d92135c6607cd7c536e8e0c67f19b",
+    "pages": [
+     19
+    ],
+    "how": "cited pages",
+    "locators": [
+     "p. 19, Joint return, \"If you file a joint return, the person can be related to either you or your spouse. Also, the person doesn’t need to be related to the spouse who provides support.\"; p. 19, Relatives who don't have to live with you, \"Your child, stepchild, or foster child, or a descendant of any of them\" through \"mother-in-law, brother-in-law, or sister-in-law.\" and \"Any of these relationships that were established by marriage aren’t ended by death or divorce.\"",
+     "p. 19, Joint return, \"If you file a joint return, the person can be related to either you or your spouse.\""
+    ],
+    "cols_pages": [
+     19
+    ],
+    "cols_sha256": "2e0a281a7d3f73f1334d5f59a39a9fe4c393fd10dd6e6c6b1b8639c5ef038671"
+   },
+   {
+    "doc": "i5695",
+    "revision": "2025",
+    "text_sha256": "15c0251e5eda4f529e6767445001f7e30092a93fbb2788c6a82f9a4913c07852",
+    "pages": [
+     3
+    ],
+    "how": "cited pages",
+    "locators": [
+     "p. 3, Married taxpayers with more than one home, \"If both you and your spouse owned and lived apart in separate main homes, the limit on the amount of the credit applies to each of you separately\"",
+     "p. 3, Married taxpayers with more than one home, \"If you are filing a joint return, figure your energy efficient home improvement credit as follows\""
+    ],
+    "cols_pages": [
+     3
+    ],
+    "cols_sha256": "8133d56a88c69a6cda8b1858e9dc5e4794a506b4314057c66e59dac863edeb53"
+   },
+   {
+    "doc": "i8962",
+    "revision": "2025",
+    "text_sha256": "6b2be38425bc1a8b3073bfec01f18b7042e21187f37eec114ba185878be59976",
+    "pages": [
+     13
+    ],
+    "how": "cited pages",
+    "locators": [
+     "p. 13, Table 4, \"Was anyone in your tax family enrolled in a qualified health plan before your first full month of marriage?\""
+    ],
+    "cols_pages": [],
+    "cols_sha256": "11c5be397953d0f6bf8303148ac17e51c68c3cfed87cf2dc2de8a4173be5f309"
+   },
+   {
+    "doc": "i1040gi",
+    "revision": "2025; printed date 2026-02-25",
+    "text_sha256": "6024dc94dd1f545ed6e2068a42ea11859be546e8fe18ec3082021259f9b45ff1",
+    "pages": [
+     13
+    ],
+    "how": "cited pages",
+    "locators": [
+     "p. 13, Filing Status, Single, \"You were never married\""
+    ],
+    "cols_pages": [
+     13
     ],
     "cols_sha256": "af24119d58f0b99fbe0f83494c36b62e6d043170ab7fe810469f9c5230cf8420"
    }
@@ -9738,6 +10560,49 @@
   ]
  },
  {
+  "screen": "gate:f8889.allocation",
+  "subject_sha": "27b02bad0e706dcf7909886c3365e6fb14c682d48a41144fc4dff9bd9c2fd8a4",
+  "samples": [
+   {
+    "verdict": "COVERS",
+    "findings": [],
+    "prompt_sha": "bc5a5cd20c7e3d0e7056de9735e75e97dc5034907e1178bbd0466a1a0ecab36d",
+    "system_sha": "9c1c02e07f3a628cc532400efd48dda846d5b19b95592f51b1886a6416fd79fb",
+    "cost": 0.031944,
+    "model": "claude-opus-5-5",
+    "date": "2026-11-30",
+    "response": "reviews/raw/transcription/screens/gate_f8889.allocation.27b02bad0e70.1.response.txt"
+   }
+  ],
+  "kind": "gate",
+  "condition": "f8889.allocation",
+  "lines": [
+   "f8889.allocated_if_agreed"
+  ],
+  "inputs": [
+   "f8889.allocated"
+  ],
+  "used": [
+   {
+    "doc": "i8889",
+    "revision": "2025",
+    "text_sha256": "bfbdc8bbe0b85d088325243f176d4c8261b0ca2428f75f4f41e4a339ecb5495c",
+    "pages": [
+     7
+    ],
+    "how": "cited pages",
+    "locators": [
+     "p. 7, Line 6, Step 2, \"Divide the refigured contribution limit from Step 1 equally between you and your spouse, unless you both agree on a different allocation (such as allocating nothing to one spouse)\"",
+     "p. 7, Line 6, Step 2, \"Divide the refigured contribution limit from Step 1 equally between you and your spouse, unless you both agree on a different allocation (such as allocating nothing to one spouse)\"; p. 7, Line 6, Step 3, \"Subtract the part of the contribution limit allocated to your spouse in Step 2 from the amount determined in Step 1\""
+    ],
+    "cols_pages": [
+     7
+    ],
+    "cols_sha256": "533a42f870f12dc6c1984815eae1a4bf59d6fde28cbc909d9a4e76ff41c6eda7"
+   }
+  ]
+ },
+ {
   "screen": "gate:f8889.ask_former_spouse_family",
   "subject_sha": "55e4c868e0a0237e8bba6d4049e50b40671425bf6e05c2c1dc5e8cb713eb317e",
   "samples": [
@@ -11652,30 +12517,24 @@
  },
  {
   "screen": "gate:household.marriage_possible",
-  "subject_sha": "969ff5ce3d5d743a0725bb149ae3185e5fe604bbda6e431b6d6ddaf022d2c051",
+  "subject_sha": "3a772ff86c0f5358d260cc74b43f636f02de020d25835a1e7f192952592ed313",
   "samples": [
    {
-    "verdict": "UNCLEAR",
+    "verdict": "COVERS",
     "findings": [
      {
-      "kind": "UNCLEAR",
-      "situation": "A filer who chose single or head of household lives in a common-law marriage that their state recognizes and may answer No to the bare gate question 'Have you ever been married?'",
-      "irs_text": "p501 p. 6, Considered married: \"You are living together in a common law marriage recognized in the state where you now live or in the state where the common law marriage began.\"",
-      "why": "The gate question has no help text saying a recognized common-law marriage counts, so such a filer could read it as asking only about a ceremonial marriage and answer No. That No would skip household.married_dec31, whose help covers this case, and the 2025 community-property and spouse-died questions."
-     },
-     {
       "kind": "WIDE",
-      "situation": "A single or head-of-household filer whose divorce became final years before 2025, and who has not remarried, answers Yes to 'Have you ever been married?'",
-      "irs_text": "p501 p. 6, Divorced persons: \"If you are divorced under a final decree by the last day of the year, you are considered unmarried for the whole year.\"",
-      "why": "This filer reaches all three gated questions, but each one is no for them: not married at the end of 2025, no spouse who died in 2025, and no marriage during 2025 in a community property state."
+      "situation": "A filer files as single, was divorced under a final decree before 2025, did not remarry, and did not live in a community property state while married in 2025. That filer answers yes to 'married at some time', yet none of the gated questions can produce an amount.",
+      "irs_text": "i1040gi p. 13, Single: \"You were legally separated according to your state law under a decree of divorce or separate maintenance.\"; p501 p. 6, Divorced persons: \"If you are divorced under a final decree by the last day of the year, you are considered unmarried for the whole year.\"",
+      "why": "Any past marriage opens the gate, even one that ended before 2025. Such a filer was not married on Dec 31, 2025, had no spouse die in 2025 and had no 2025 marriage in a community property state, so the gate only costs a few extra questions."
      }
     ],
-    "prompt_sha": "e2469e96313e958577cd9d10954b76f1559a71892841ee217234faade52ed1c3",
+    "prompt_sha": "d0ddd3f8267548cd8c3942164ff71f68241a4b5bda288d8f68cdb1aa25c0160c",
     "system_sha": "9c1c02e07f3a628cc532400efd48dda846d5b19b95592f51b1886a6416fd79fb",
-    "cost": 0.08075199999999999,
+    "cost": 0.087564,
     "model": "claude-opus-5-5",
-    "date": "2026-11-25",
-    "response": "reviews/raw/transcription/screens/gate_household.marriage_possible.969ff5ce3d5d.1.response.txt"
+    "date": "2026-11-30",
+    "response": "reviews/raw/transcription/screens/gate_household.marriage_possible.3a772ff86c0f.1.response.txt"
    }
   ],
   "kind": "gate",
@@ -11847,28 +12706,63 @@
  },
  {
   "screen": "gate:household.mfs",
-  "subject_sha": "5a4104ae82c48a091fd909303adf47f241e2e6749baf80d7c1235e8b23533fdb",
+  "subject_sha": "078394c9eda47ca4afdedb57ff964ea1236c9af8c63475f169fdb0ed49aaa759",
   "samples": [
    {
-    "verdict": "COVERS",
-    "findings": [],
-    "prompt_sha": "695df8039c1ef48e020a34bd30fd567a4aad3cf41ce358b6fd0634c44b9333eb",
+    "verdict": "NARROW",
+    "findings": [
+     {
+      "kind": "NARROW",
+      "situation": "A married filer who files married filing separately or head of household and has a qualifying child for the EIC lived with their spouse for the last 6 months of 2025, but the tool never asks eic.same_home because the filing status is MFS.",
+      "irs_text": "i1040gi p. 41, Step 3: '3. Are you a married taxpayer whose filing status is married filing separately or head of household? Yes. Continue ... 4. Did you and your spouse have the same principal residence for the last 6 months of 2025? Yes. Continue No. Skip question 5'",
+      "why": "Question 4 is reached only on the MFS (or married HOH) branch, but the gate asks it only when the status is not MFS. It forces 'no' on MFS, which skips question 5 and its STOP, so a filer who shared a home can wrongly keep the credit."
+     },
+     {
+      "kind": "SOURCE",
+      "situation": "The cited Step 3 text sets the condition for question 4, and the gate uses a different, opposite condition.",
+      "irs_text": "i1040gi p. 41, Step 3, question 3: 'Are you a married taxpayer whose filing status is married filing separately or head of household?' versus the gate: line household.mfs = false (asked when filing status is not 'mfs')",
+      "why": "The source asks question 4 for married filers whose status is MFS or HOH. The gate asks it for every status except MFS, including joint returns, where Step 3 question 2 skips it."
+     },
+     {
+      "kind": "NARROW",
+      "situation": "A married filer files head of household as a married person who lived apart, so filing status is not MFS and the tool sets mfs_living to together_late without asking.",
+      "irs_text": "i1040gi p. 15, Married persons who live apart: 'You lived apart from your spouse for the last 6 months of 2025 ... You file a separate return from your spouse'; p501 p. 8, Considered Unmarried: 'A separate return includes a return claiming married filing separately, single, or head of household filing status ... 3. Your spouse didn't live in your home during the last 6 months of the tax year'",
+      "why": "The lived-apart test the line cites decides head of household eligibility for filers whose status is HOH, not MFS. The gate's default of together_late makes that test fail for exactly those filers."
+     },
+     {
+      "kind": "NARROW",
+      "situation": "A married filer who is considered unmarried files head of household, and the child could also be the qualifying child of the filer's spouse, but the spouse question is not asked because the status is not MFS.",
+      "irs_text": "i1040gi p. 17, Step 1: 'If the child meets the conditions to be a qualifying child of any other person (other than your spouse if filing jointly) for 2025, see Qualifying child of more than one person'; p501 p. 8: 'A separate return includes a return claiming married filing separately, single, or head of household filing status'",
+      "why": "The spouse is excluded from 'any other person' only on a joint return. On any separate return, including HOH, whether the spouse is the only other claimant matters, but the gate asks only when the status is MFS."
+     },
+     {
+      "kind": "UNCLEAR",
+      "situation": "On an MFS return, the spouse did not live with the child, so no other person could claim the child, and the filer must decide whether the spouse is 'the only relative ... who lived with this child'.",
+      "irs_text": "i1040gi p. 17, Step 1: 'If the child meets the conditions to be a qualifying child of any other person'",
+      "why": "A truthful filer whose spouse did not live with the child would answer No. The help says 'A No may end the interview here,' although that filer has no competing claimant at all. The question also limits other claimants to 'relatives', while a foster parent could also have the child as a qualifying child."
+     }
+    ],
+    "prompt_sha": "33ae3b4f271783902708150cd08d64a4afcd1b3aeb293a9eea787b1542ff7147",
     "system_sha": "9c1c02e07f3a628cc532400efd48dda846d5b19b95592f51b1886a6416fd79fb",
-    "cost": 0,
-    "model": "deepseek-flash",
-    "date": "2026-11-18",
-    "response": "reviews/raw/transcription/screens/gate_household.mfs.5a4104ae82c4.1.response.txt"
+    "cost": 0.136996,
+    "model": "claude-opus-5-5",
+    "date": "2026-11-30",
+    "response": "reviews/raw/transcription/screens/gate_household.mfs.078394c9eda4.1.response.txt"
    }
   ],
   "kind": "gate",
   "condition": "household.mfs",
   "lines": [
    "dependent.other_only_spouse_if_mfs",
-   "household.mfs_living_if_mfs"
+   "eic.same_home_if_not_mfs",
+   "household.mfs_living_if_mfs",
+   "sli.any_if_not_mfs"
   ],
   "inputs": [
    "dependent.other_only_spouse",
-   "household.mfs_living"
+   "eic.same_home",
+   "household.mfs_living",
+   "sli.any"
   ],
   "used": [
    {
@@ -11880,20 +12774,28 @@
      15,
      17,
      31,
-     32
+     32,
+     41,
+     98
     ],
     "how": "cited pages",
     "locators": [
      "p. 14, Married Filing Separately, \"Check the “Married filing separately” box in the Filing Status section on page 1 of Form 1040 or 1040-SR if you are married at the end of 2025 and file a separate return\"",
      "p. 15, Married persons who live apart, \"You lived apart from your spouse for the last 6 months of 2025. Temporary absences for special circumstances, such as for business, medical care, school, or military service, count as time lived in the home\"; p. 32, Social Security Benefits Worksheet, line 8, \"Married filing separately and you lived with your spouse at any time in 2025\"; p. 31, Line 6d, \"If you are married filing separately and you lived apart from your spouse for all of 2025, check the box on line 6d\"; , Considered Unmarried, \"Your spouse didn't live in your home during the last 6 months of the tax year\"",
      "p. 17, Step 1, \"If the child meets the conditions to be a qualifying child of any other person (other than your spouse if filing jointly) for 2025, see Qualifying child of more than one person, later.\"",
-     "p. 31, Line 6d, \"If you are married filing separately and you lived apart from your spouse for all of 2025, check the box on line 6d\"; p. 15, Married persons who live apart, \"You lived apart from your spouse for the last 6 months of 2025\""
+     "p. 31, Line 6d, \"If you are married filing separately and you lived apart from your spouse for all of 2025, check the box on line 6d\"; p. 15, Married persons who live apart, \"You lived apart from your spouse for the last 6 months of 2025\"",
+     "p. 41, Step 3, question 4",
+     "p. 41, Step 3, question 4, \"Did you and your spouse have the same principal residence for the last 6 months of 2025?\"",
+     "p. 98, Schedule 1, line 21, \"Your filing status is any status except married filing separately\"",
+     "p. 98, Schedule 1, line 21, 'You paid interest in 2025 on a qualified student loan'"
     ],
     "cols_pages": [
      14,
      15,
      17,
-     31
+     31,
+     41,
+     98
     ],
     "cols_sha256": "af24119d58f0b99fbe0f83494c36b62e6d043170ab7fe810469f9c5230cf8420"
    },
@@ -15763,30 +16665,30 @@
  },
  {
   "screen": "gate:person.has_hsa",
-  "subject_sha": "e4e530f8a688ed185a1106aef1ffbc79454403510348f8bc865777f878cca06f",
+  "subject_sha": "19cf73741e8391e70b641e40a98c1def434411057afe929b930cde60564a0503",
   "samples": [
    {
     "verdict": "NARROW",
     "findings": [
      {
       "kind": "NARROW",
-      "situation": "A person has an excess HSA contribution carried over from 2024 that is still in the HSA, but had no HSA contributions or distributions in 2025, so the tool has no Form 8889 for them and the prior-excess question is never asked.",
-      "irs_text": "f5329 (2025) p. 2, Part VII: \"Complete this part if you, someone on your behalf, or your employer contributed more to your HSAs for 2025 than is allowable or you had an amount on line 49 of your 2024 Form 5329.\" Line 42: \"Enter the excess contributions from line 48 of your 2024 Form 5329.\"",
-      "why": "Part VII and lines 42/46/48/49 apply because of the 2024 Form 5329 carryover alone, with no 2025 HSA activity needed. A count of Forms 8889 entered for 2025 is zero for this person, so the line is silently set to zero while the 6% tax still applies."
+      "situation": "A person carried an excess HSA contribution from 2024, still in the account, but had no HSA contributions or distributions in 2025, so no Form 8889 was entered for them and the gated question is never asked.",
+      "irs_text": "f5329 (2025) p. 2, Part VII: \"Complete this part if you ... contributed more to your HSAs for 2025 than is allowable or you had an amount on line 49 of your 2024 Form 5329.\" Line 42: \"Enter the excess contributions from line 48 of your 2024 Form 5329.\"",
+      "why": "The prior-year excess keeps drawing the 6% tax on line 49 for as long as it stays in the HSA, whether or not there was any 2025 activity. A gate that needs at least one Form 8889 entered treats line 42 as zero for an HSA holder who had nothing to report on Form 8889 for 2025."
      },
      {
       "kind": "SOURCE",
-      "situation": "The cited text bases the prior-year branch of Part VII on having an amount on line 49 of the 2024 Form 5329, but the gate is whether any Form 8889 was entered for 2025.",
-      "irs_text": "f5329 (2025) p. 2, Part VII: \"or you had an amount on line 49 of your 2024 Form 5329\"; gate computed as: \"Number of Forms 8889 entered for this person\" > 0",
-      "why": "The gate looks at a different event (a 2025 Form 8889 filing) than the condition the cited text states (a 2024 Form 5329 line 49 amount). The two diverge whenever a carryover exists without 2025 HSA activity."
+      "situation": "The cited text states its own condition for completing Part VII, but the gate checks whether a Form 8889 was entered.",
+      "irs_text": "f5329 (2025) p. 2, Part VII: \"or you had an amount on line 49 of your 2024 Form 5329\"; gate: \"Number of Forms 8889 entered for this person\" > 0",
+      "why": "The cited condition depends on the 2024 Form 5329 line 49 amount, not on a 2025 Form 8889. The gate should be the prior-year excess question itself, or that question combined with the Form 8889 count using 'or'."
      }
     ],
-    "prompt_sha": "ba4cc80b65a25f9672b5cf88b6bdca43be01c1e973bd880545b6e2f66f6d0da5",
+    "prompt_sha": "cad1b96db02395eba63588bae0aec10f41ee5b6ee52b083e6e23b19ea4cfeb90",
     "system_sha": "9c1c02e07f3a628cc532400efd48dda846d5b19b95592f51b1886a6416fd79fb",
-    "cost": 0.055488,
+    "cost": 0.053484000000000004,
     "model": "claude-opus-5-5",
     "date": "2026-11-30",
-    "response": "reviews/raw/transcription/screens/gate_person.has_hsa.e4e530f8a688.1.response.txt"
+    "response": "reviews/raw/transcription/screens/gate_person.has_hsa.19cf73741e83.1.response.txt"
    }
   ],
   "kind": "gate",
@@ -16190,6 +17092,72 @@
   ]
  },
  {
+  "screen": "gate:person.rmd_age",
+  "subject_sha": "6c42ff2061a61f9a409ede110fccc8f351fce87343cf79a7bb5e5b0a6f1e5781",
+  "samples": [
+   {
+    "verdict": "COVERS",
+    "findings": [
+     {
+      "kind": "WIDE",
+      "situation": "A person born after 1952 who never inherited a retirement account is asked whether they inherited one, though nothing in Part IX gives them a minimum required distribution for 2025.",
+      "irs_text": "i5329 p. 9, \"Generally, you must start receiving distributions from your IRA by April 1 of the year following the year in which you reach age 73.\"",
+      "why": "Before age 73, only a beneficiary has a required distribution (\"Following the death of the Roth IRA owner, required distribution rules apply to the beneficiary\"), so the question is extra for most people under 73. This lean toward yes is acceptable."
+     }
+    ],
+    "prompt_sha": "a9a12dbf665ee5c4107dfee2fc7f2f514b1d1ef6fb298402cb6f39b9615dfb42",
+    "system_sha": "9c1c02e07f3a628cc532400efd48dda846d5b19b95592f51b1886a6416fd79fb",
+    "cost": 0.06401200000000001,
+    "model": "claude-opus-5-5",
+    "date": "2026-11-30",
+    "response": "reviews/raw/transcription/screens/gate_person.rmd_age.6c42ff2061a6.1.response.txt"
+   }
+  ],
+  "kind": "gate",
+  "condition": "person.rmd_age",
+  "lines": [
+   "person.inherited_account_if_under_73"
+  ],
+  "inputs": [
+   "person.inherited_account"
+  ],
+  "used": [
+   {
+    "doc": "f5329",
+    "revision": "2025",
+    "text_sha256": "53ac10ecce39dbd1cc0a3b88c04e351c2a61f3ad35d145d5d847f30f47a1b945",
+    "pages": [
+     1,
+     2,
+     3
+    ],
+    "how": "whole document",
+    "locators": [
+     "p. 1, Part II, \"Complete this part if you included an amount in income, on Schedule 1 (Form 1040), line 8z, from a Coverdell education savings account (ESA) or a qualified tuition program (QTP), or on Schedule 1 (Form 1040), line 8q, from an ABLE account.\"; p. 3, Part IX, \"Complete this part if you did not receive the minimum required distribution from your qualified retirement plan.\"; , \"The additional tax is 25% of the excess accumulation, which is the difference between the amount that was required to be distributed and the amount that was actually distributed.\"",
+     "p. 3, Part IX, \"Complete this part if you did not receive the minimum required distribution from your qualified retirement plan.\"; , \"The additional tax is 25% of the excess accumulation, which is the difference between the amount that was required to be distributed and the amount that was actually distributed.\""
+    ],
+    "cols_pages": [],
+    "cols_sha256": "c65e0cd9d9ad8e8a04899ec87a11393ad5a3e281543eb6720b72357811f8f51d"
+   },
+   {
+    "doc": "i5329",
+    "revision": "2025",
+    "text_sha256": "bc85a048e4293ab244d68023ac7bb45333ceede0763b3b1cb3430eb4829a18bf",
+    "pages": [
+     9
+    ],
+    "how": "cited pages",
+    "locators": [
+     "p. 9, Lines 52a and 52b, \"following the year in which you reach age 73\""
+    ],
+    "cols_pages": [
+     9
+    ],
+    "cols_sha256": "e46adbf118d780a00b73957b6ef4c6e436e651f6f076a36fa9b6717bd138ee5d"
+   }
+  ]
+ },
+ {
   "screen": "gate:person.rmd_possible",
   "subject_sha": "7fe4273fbf9f49aad5255ff319ade365dc6ad267cc7d3029e0cf907b94b8badf",
   "samples": [
@@ -16589,6 +17557,98 @@
     ],
     "cols_pages": [],
     "cols_sha256": "c65e0cd9d9ad8e8a04899ec87a11393ad5a3e281543eb6720b72357811f8f51d"
+   }
+  ]
+ },
+ {
+  "screen": "gate:qbi.has_amount",
+  "subject_sha": "41b043b01353107b04942ad2a1103d1e6fe28c1e69f08cfe9cb58d6fd43641bd",
+  "samples": [
+   {
+    "verdict": "NARROW",
+    "findings": [
+     {
+      "kind": "NARROW",
+      "situation": "A filer whose only QBI comes from a Schedule F farm, a partnership or S corporation Schedule K-1, a rental real estate trade or business, or qualified payments on Form 1099-PATR receives qualified payments from a specified agricultural or horticultural cooperative, but has no Schedule C and no Form 1099-DIV box 5 amount.",
+      "irs_text": "i8995 p. 3: \"If you received qualified payments reported to you on Form 1099-PATR from a specified agricultural or horticultural cooperative, you must reduce your QBI by the patron reduction and use Form 8995-A to compute your QBI deduction.\"",
+      "why": "The computed gate counts only Schedule C and section 199A dividends. This filer has QBI and is a cooperative patron, but the gate is false, so the patron question is never asked and the line is treated as false. The Form 8995-A referral is then silently missed."
+     },
+     {
+      "kind": "NARROW",
+      "situation": "A filer has qualified PTP income or loss, or a prior-year qualified business or REIT/PTP loss carryforward, and is a cooperative patron, but has no Schedule C and no box 5 dividends this year.",
+      "irs_text": "i8995 p. 1: \"You have QBI, qualified REIT dividends, or qualified PTP income or loss (all defined later); and ... You aren't a patron in a specified agricultural or horticultural cooperative.\"; p. 4, Line 3: \"Include here the qualified portion of trade or business (loss) carryforward ... even if the loss was from a trade or business that is no longer in existence.\"",
+      "why": "PTP income and carryforwards bring the filer under Form 8995 or 8995-A, which makes the patron test matter. The gate does not count them, so the question is not reached."
+     },
+     {
+      "kind": "SOURCE",
+      "situation": "The cited eligibility condition names QBI from any qualified trade or business, plus qualified REIT dividends and qualified PTP income or loss, while the gate tests only for a Schedule C or 1099-DIV box 5 dividends.",
+      "irs_text": "i8995 p. 1: \"Individuals and eligible estates and trusts that have QBI use Form 8995 ... if: • You have QBI, qualified REIT dividends, or qualified PTP income or loss\" versus gate: \"The return has a Schedule C or qualified section 199A dividends\"",
+      "why": "The gate replaces the cited condition with a narrower set of sources. It leaves out QBI from Schedule F, Schedule E/K-1, rental real estate and Form 1099-PATR, and it leaves out PTP income."
+     },
+     {
+      "kind": "UNCLEAR",
+      "situation": "A filer who sells to or belongs to a horticultural cooperative, such as a nursery, flower or greenhouse growers' co-op, reads the question's phrase \"farm cooperative\".",
+      "irs_text": "f8995 p. 1: \"you aren't a patron of an agricultural or horticultural cooperative\"",
+      "why": "The question itself says only \"farm cooperative\". A horticultural grower could reasonably answer no unless they read the help text, which does mention horticultural cooperatives."
+     },
+     {
+      "kind": "WIDE",
+      "situation": "A filer has a Schedule C with no qualified trade or business income, such as an SSTB above the threshold, or has only a net loss and no REIT/PTP income.",
+      "irs_text": "i8995 p. 4, Line 4: \"If you have a qualified business net loss for the year, you don't qualify for the QBI deduction unless you have qualified REIT dividends or qualified PTP income.\"",
+      "why": "The gate holds and asks the patron question even though no deduction results. This costs only a question."
+     }
+    ],
+    "prompt_sha": "a41046e47b959a990de3a7a6a369e99e47199468636cb8f58057251be644884b",
+    "system_sha": "9c1c02e07f3a628cc532400efd48dda846d5b19b95592f51b1886a6416fd79fb",
+    "cost": 0.080052,
+    "model": "claude-opus-5-5",
+    "date": "2026-11-30",
+    "response": "reviews/raw/transcription/screens/gate_qbi.has_amount.41b043b01353.1.response.txt"
+   }
+  ],
+  "kind": "gate",
+  "condition": "qbi.has_amount",
+  "lines": [
+   "qbi.coop_patron_if_amount"
+  ],
+  "inputs": [
+   "qbi.coop_patron"
+  ],
+  "used": [
+   {
+    "doc": "i8995",
+    "revision": "2025; printed date 2026-01-26",
+    "text_sha256": "96284eaad2fe5ec324de9fd4335cea9ea3260e66ff1d8b1725c1cff7fbe1ddc2",
+    "pages": [
+     1,
+     3,
+     4
+    ],
+    "how": "cited pages",
+    "locators": [
+     "p. 1, Who Can Take the Deduction, \"Individuals and eligible estates and trusts that have QBI use Form 8995 to figure the QBI deduction if: • You have QBI, qualified REIT dividends, or qualified PTP income or loss\"",
+     "p. 1, Who Can Take the Deduction, \"You have QBI, qualified REIT dividends, or qualified PTP income or loss (all defined later); and\", \"You aren’t a patron in a specified agricultural or horticultural cooperative\""
+    ],
+    "cols_pages": [
+     1,
+     3,
+     4
+    ],
+    "cols_sha256": "6671a64ba0011f89e03eb5985954073dcd984b3f346495182916b0ecaa42ec1a"
+   },
+   {
+    "doc": "f8995",
+    "revision": "2025; created 2025-09-12",
+    "text_sha256": "49922587df3bd093e24470f5b42d0e3382ef8f5210b3cedccb02ccb864f2f65a",
+    "pages": [
+     1
+    ],
+    "how": "whole document",
+    "locators": [
+     "Form 8995 (2025), lines 1–17; "
+    ],
+    "cols_pages": [],
+    "cols_sha256": "8e2e78d7610e1d45e93c10c8b03f9026d46a1166678c6ed93f852569c382f346"
    }
   ]
  },
@@ -19330,18 +20390,92 @@
   ]
  },
  {
-  "screen": "gate:royalty.expenses_any",
-  "subject_sha": "62004121fadfc38010cca45d37083d5c433509cbedf1d4d41edf8d67bb432c5c",
+  "screen": "gate:retirement.used_last_year",
+  "subject_sha": "f726bfcef38e94c493deeed9ef87190d6877fba4baf734e1b171498fcf35497d",
   "samples": [
    {
     "verdict": "COVERS",
     "findings": [],
-    "prompt_sha": "101435df615e37ba059634df3a251787e8a1bc99e75085f9f194839a820b1b24",
+    "prompt_sha": "c960cbd32c4374c30ae825b6ac2ce68e313a70709c1d7cfd41acb381655fdbd2",
     "system_sha": "9c1c02e07f3a628cc532400efd48dda846d5b19b95592f51b1886a6416fd79fb",
-    "cost": 0.044700000000000004,
+    "cost": 0.038031999999999996,
     "model": "claude-opus-5-5",
     "date": "2026-11-30",
-    "response": "reviews/raw/transcription/screens/gate_royalty.expenses_any.62004121fadf.1.response.txt"
+    "response": "reviews/raw/transcription/screens/gate_retirement.used_last_year.f726bfcef38e.1.response.txt"
+   }
+  ],
+  "kind": "gate",
+  "condition": "retirement.used_last_year",
+  "lines": [
+   "retirement.last_line4_if_used"
+  ],
+  "inputs": [
+   "retirement.last_line4"
+  ],
+  "used": [
+   {
+    "doc": "i1040gi",
+    "revision": "2025; printed date 2026-02-25",
+    "text_sha256": "6024dc94dd1f545ed6e2068a42ea11859be546e8fe18ec3082021259f9b45ff1",
+    "pages": [
+     29
+    ],
+    "how": "cited pages",
+    "locators": [
+     "p. 29, Simplified Method Worksheet, line 4, and the note under line 2",
+     "p. 29, Simplified Method Worksheet, note under line 2; , Survivors of retirees, \"If the retiree was reporting the annuity under the Simplified Method, the part of each payment that is tax free is the same as the tax-free amount figured by the retiree at the annuity starting date\""
+    ],
+    "cols_pages": [],
+    "cols_sha256": "af24119d58f0b99fbe0f83494c36b62e6d043170ab7fe810469f9c5230cf8420"
+   },
+   {
+    "doc": "p575",
+    "revision": null,
+    "text_sha256": "4d6ee3802a2906a4633dcfc104aa33bb3d9ddedebddc9eadbd0393cfdb61e07b",
+    "pages": [
+     34
+    ],
+    "how": "pages named by another document's citation",
+    "locators": [],
+    "cols_pages": [
+     34
+    ],
+    "cols_sha256": "3962801dde168fda9f4ee239245d9746b12e2d60bf358b25186ae4a57aa5b837"
+   }
+  ]
+ },
+ {
+  "screen": "gate:royalty.expenses_any",
+  "subject_sha": "c24c44c1f2e3ae7a8f92f4232ee505b039e41cfa340298656a6a9e3ee82c82e7",
+  "samples": [
+   {
+    "verdict": "COVERS",
+    "findings": [
+     {
+      "kind": "WIDE",
+      "situation": "A filer whose only costs for the royalty were legal fees to defend or protect title, or other capital costs, answers yes, but no gated line gets an amount.",
+      "irs_text": "Do not deduct legal fees paid or incurred to defend or protect title to property, to recover property, or to develop or improve property. Instead, you must capitalize these fees (i1040se 2025 p. 6, Line 10)",
+      "why": "The gate asks about any costs paid for the royalty, including capital ones. The text sends those to basis, not to lines 10, 16 or 19, so the gated questions are reached but all come out zero."
+     },
+     {
+      "kind": "WIDE",
+      "situation": "A filer whose only royalty-related costs were paid in an earlier year answers yes, because the gate question has no time frame.",
+      "irs_text": "You can deduct all ordinary and necessary expenses, such as taxes, interest, repairs, insurance, management fees, agents' commissions, and depreciation. (i1040se 2025 p. 6, General Instructions for Lines 5 Through 21)",
+      "why": "The gated questions ask only for 2025 amounts, so a yes based on prior-year costs only costs extra questions."
+     },
+     {
+      "kind": "WIDE",
+      "situation": "A filer whose only expense is telephone costs (line 17), interest (lines 12–13), or depletion (line 18) answers yes, though lines 10, 16 and 19 get nothing.",
+      "irs_text": "Enter on line 19 any ordinary and necessary expenses not listed on lines 5 through 18. (i1040se 2025 p. 7, Line 19)",
+      "why": "The gate covers costs that belong on ungated lines, so it holds when every gated line is zero. Gates lean to yes, so this does not change the verdict."
+     }
+    ],
+    "prompt_sha": "9bb320df4f8d6c052227ba6fde210012fc7df13e5b19061586bdcac07226dae9",
+    "system_sha": "9c1c02e07f3a628cc532400efd48dda846d5b19b95592f51b1886a6416fd79fb",
+    "cost": 0.054248,
+    "model": "claude-opus-5-5",
+    "date": "2026-11-30",
+    "response": "reviews/raw/transcription/screens/gate_royalty.expenses_any.c24c44c1f2e3.1.response.txt"
    }
   ],
   "kind": "gate",
@@ -19613,30 +20747,30 @@
  },
  {
   "screen": "gate:s1.alimony_any",
-  "subject_sha": "6b23e1dfb2cddf6b78f7b828a86a38ff75fbbbd19ebe20c3faf92c2217aee6af",
+  "subject_sha": "a4be0527630b8ea9a652c8e49c63f400e2bfc6db08e171c8b8ec20fd92eb25f3",
   "samples": [
    {
     "verdict": "COVERS",
     "findings": [
      {
       "kind": "WIDE",
-      "situation": "A filer who paid or received alimony only under a divorce or separation agreement made after 2018 answers yes, though neither the alimony nor any recapture gets an amount.",
+      "situation": "A filer paid or received alimony only under a divorce or separation agreement entered into after December 31, 2018, so neither line 2a nor line 19a gets an amount, but the gate still answers yes.",
       "irs_text": "Alimony received is not included in your income if you entered into a divorce or separation agreement after December 31, 2018. (i1040gi p. 89, Line 2a); You can't take a deduction for alimony payments you made ... if you entered into your divorce or separation agreement after December 31, 2018 (i1040gi p. 95, Line 19a)",
-      "why": "The gate asks only whether alimony was paid or received, not when the agreement was made. The gated question then sorts this case out, so it costs one extra question."
+      "why": "The gate does not depend on the agreement date, so filers under post-2018 agreements reach a gated question that resolves to No. This costs one question and drops no amount."
      },
      {
       "kind": "WIDE",
-      "situation": "A filer whose only alimony was paid or received in 2023 or 2024 under a pre-2019 instrument answers yes, though in many such cases no 2025 alimony or recapture arises.",
-      "irs_text": "You are subject to the recapture rule in the third year if the alimony you pay in the third year decreases by more than $15,000 from the second year or the alimony you pay in the second and third years decreases significantly from the alimony you pay in the first year. (p504 p. 16, Recapture of Alimony)",
-      "why": "The 2023 start date is needed to catch 2025 recapture, because the first year is 2023. As a result, it also catches earlier payers whose payments did not drop enough to trigger recapture."
+      "situation": "A filer paid or received pre-2019 alimony only in 2023 or 2024, and 2025 is not the third year of a recapture period, so nothing is reportable for 2025.",
+      "irs_text": "You are subject to the recapture rule in the third year if the alimony you pay in the third year decreases by more than $15,000 from the second year ... (p504 p. 16, Recapture of Alimony)",
+      "why": "The gate's look-back to 2023 is wide enough to catch every 2025 recapture: the third year is 2025 only if the first payment year is 2023, so payments were made in 2023. It also answers yes for earlier-year-only payers who owe nothing for 2025. That leans to yes by design."
      }
     ],
-    "prompt_sha": "c1d89eb8406b380b6478b546f43114ad503fc883b3602a85dd0326271174a0b6",
+    "prompt_sha": "b1be4cbc31c9c608e848cca6c10f745ac6f258c413eb3917425d80cedbd15680",
     "system_sha": "9c1c02e07f3a628cc532400efd48dda846d5b19b95592f51b1886a6416fd79fb",
-    "cost": 0.07913999999999999,
+    "cost": 0.062168,
     "model": "claude-opus-5-5",
     "date": "2026-11-30",
-    "response": "reviews/raw/transcription/screens/gate_s1.alimony_any.6b23e1dfb2cd.1.response.txt"
+    "response": "reviews/raw/transcription/screens/gate_s1.alimony_any.a4be0527630b.1.response.txt"
    }
   ],
   "kind": "gate",
@@ -19659,8 +20793,7 @@
     "how": "cited pages",
     "locators": [
      "p. 89, Line 2a, \"Enter amounts received as alimony or separate maintenance pursuant to a divorce or separation agreement entered into on or before December 31, 2018\"; p. 95, Line 19a, \"You can't take a deduction for alimony payments you made to or for your spouse if you entered into your divorce or separation agreement after December 31, 2018\"; , Certain Rules for Instruments Executed or Modified After 2018, \"if the modification expressly states that the alimony isn’t deductible to the payer or includible in the income of the recipient\", and Example 2, \"the modification expressly provided that the post-2018 alimony rules apply\" and \"The alimony payments made in January 2025 through May 2025 are includible in the recipient’s income and deductible from the payer’s income.\"",
-     "p. 89, Line 2a; p. 95, Line 19a",
-     "p. 89, Line 2a; p. 95, Line 19a; , Divorce or separation instrument, \"A written separation agreement\"; , Payments not alimony, \"Noncash property settlements\""
+     "p. 89, Line 2a; p. 95, Line 19a"
     ],
     "cols_pages": [
      89,
@@ -19673,15 +20806,11 @@
     "revision": "2025",
     "text_sha256": "ab5181b8bd02383ed4b695d9d83000d78ca95964cb0345629815c6e68a309da1",
     "pages": [
-     12,
-     13,
      16
     ],
     "how": "pages named by another document's citation",
     "locators": [],
     "cols_pages": [
-     12,
-     13,
      16
     ],
     "cols_sha256": "0d985ad253efcd055a01931d1edec50db41ac80ff214206dbb1d969cbaf7fd65"
@@ -19908,54 +21037,67 @@
  },
  {
   "screen": "gate:s1.has_sc",
-  "subject_sha": "c48e88a7ea571ab737d1cea6c517c840555a8807d724a9a07896ab523658903b",
+  "subject_sha": "aeb1265e03b3c3bf7fff78341c8eb9b590d0960f634631ff2780c3b1057fdf0a",
   "samples": [
    {
     "verdict": "NARROW",
     "findings": [
      {
       "kind": "NARROW",
-      "situation": "A filer has no Schedule C, but suspended passive, at-risk or basis-limited losses from a partnership, S corporation, Schedule E rental business or Schedule F farm are allowed in 2025. The QBI question is never reached, so the out-of-scope refusal is skipped.",
-      "irs_text": "i8995 p. 3: 'When losses or deductions previously suspended by other Code provisions are allowed in calculating taxable income, the qualified portion ... is treated as a qualified net loss carryforward from a separate trade or business'; p. 3: 'sections 163(j), 179, 461(l), 465, 469, 704(d), and 1366(d)'; p. 4, Line 3: 'even if the loss was from a trade or business that is no longer in existence'",
-      "why": "Sections 469, 704(d) and 1366(d) mainly suspend losses of partnerships, S corporations and rentals, none of which are on Schedule C. The loss can also come from a business that no longer exists, so having a Schedule C on the return does not mark the situation."
+      "situation": "A partner, or a self-employed farmer filing Schedule F, with no Schedule C on the return makes 2025 contributions to a solo 401(k) or other qualified plan.",
+      "irs_text": "i1040gi p. 93, Line 16: \"If you were self-employed or a partner, you may be able to take this deduc-[tion]\"",
+      "why": "The cited text gives a Schedule 1 line 16 qualified-plan deduction to partners and to any self-employed person, not only to Schedule C filers. The computed condition is false for these filers, so the refusal question is never reached."
      },
      {
       "kind": "NARROW",
-      "situation": "A filer whose 2018–2024 business loss was never reported has no 2025 Schedule C but has QBI from a partnership, S corporation, rental business or farm. The unreported carryforward is never asked about.",
-      "irs_text": "i8995a p. 6: 'This includes prior year loss carryforwards even if the loss was unreported or the trade or business that generated the loss is no longer in existence'; i8995 p. 5, Line 16: 'This amount will offset QBI in later tax years regardless of whether the trade(s) or business(es) that generated the loss is still in existence'",
-      "why": "The carryforward offsets any 2025 QBI, not just Schedule C income, and it survives the end of the business that generated it. Gating on a 2025 Schedule C drops it."
+      "situation": "A filer has no Schedule C in 2025, for example because the sole proprietorship has closed or the business is reported through Schedule E/K-1 or Schedule F, and a loss or deduction suspended in an earlier year (at-risk, passive, 461(l), 704(d), 1366(d)) is allowed in 2025.",
+      "irs_text": "i8995 p. 4, Line 3: \"Include here the qualified portion of trade or business (loss) carryforward allowed in calculating taxable income in the current year, even if the loss was from a trade or business that is no longer in existence\"; i8995 p. 3: \"sections 163(j), 179, 461(l), 465, 469, 704(d), and 1366(d)\"",
+      "why": "Form 8995 lines 3 and 16 can carry an amount without any Schedule C on the current return. The computed condition is false, so the suspended-loss question is never asked."
      },
      {
       "kind": "NARROW",
-      "situation": "A filer deducts intangible drilling costs, mining costs or circulation costs passed through on a partnership or S corporation K-1, or reported on Schedule E, and has no Schedule C.",
-      "irs_text": "i6251 p. 7, Line 2t: 'IDCs from oil, gas, and geothermal wells are a preference to the extent that the excess IDCs are more than 65% of the net income from the wells'; Line 2q: 'Mining exploration and development costs deducted in full for the regular tax ... must be capitalized and amortized over 10 years for the AMT'",
-      "why": "The AMT preference applies to these costs however they are deducted. Oil and gas IDCs very commonly reach individuals through partnership K-1s, not Schedule C, so the gate skips the question."
+      "situation": "A filer whose 2018–2024 businesses had an unreported qualified business net loss has no Schedule C in 2025 (the business ended, or current QBI comes from Schedule E/K-1 or Schedule F).",
+      "irs_text": "i8995 p. 5, Line 16: \"This amount will offset QBI in later tax years regardless of whether the trade(s) or business(es) that generated the loss is still in existence\"; i8995a p. 6: \"This includes prior year loss carryforwards even if the loss was unreported or the trade or business that generated the loss is no longer in existence\"",
+      "why": "The carryforward still sets Form 8995 lines 3 and 16 when there is no current Schedule C. Gating on a current Schedule C drops the question for these filers."
      },
      {
       "kind": "NARROW",
-      "situation": "A filer has fishing-business income through a partnership K-1, or from leasing a fishing vessel for a share of the catch reported on Schedule E, and has no Schedule C.",
-      "irs_text": "i1040sj p. 1: 'elect to figure your 2025 income tax by averaging ... all or part of your 2025 taxable income from your trade or business of farming or fishing'; fishing business includes '5. Leasing a fishing vessel, but only if the lease payments are (a) based on a share of the catch'",
-      "why": "Schedule J eligibility depends on having fishing-business income, not on filing Schedule C. A fishing partner or a vessel lessor with no Schedule C is never asked and could elect income averaging."
+      "situation": "A filer with no Schedule C deducts intangible drilling costs, or circulation or mining costs, passed through from a partnership or S corporation, or reported on Schedule E or F.",
+      "irs_text": "i6251 p. 7, Line 2t: \"IDCs from oil, gas, and geothermal wells are a preference to the extent that the excess IDCs are more than 65% of the net income from the wells\"; Line 2o: \"Circulation costs ... deducted in full for the regular tax\"",
+      "why": "The AMT preference and adjustment apply wherever the costs are deducted, not only on Schedule C. With no Schedule C the refusal question is not reached."
      },
      {
       "kind": "NARROW",
-      "situation": "A partner with self-employment income from a K-1, or a farmer filing Schedule F, has no Schedule C and contributes to a solo 401(k) or other qualified plan for 2025.",
-      "irs_text": "i1040gi p. 93, Line 16: 'If you were self-employed or a partner, you may be able to take this deduction'",
-      "why": "The IRS text names partners explicitly, and Schedule F filers are also self-employed. The Schedule C count misses both, so the plan contribution and its refusal are silently dropped."
+      "situation": "A filer has fishing (or farming) income from a partnership, or farming income on Schedule F, with no Schedule C, and wants to elect income averaging on Schedule J.",
+      "irs_text": "i1040gi p. 36, Schedule J: \"If you had income from farming or fishing, your tax may be less if you choose to figure it using income averaging on Schedule J\"; i1040sj p. 1: \"all or part of your 2025 taxable income from your trade or business of farming or fishing\"",
+      "why": "The cited text ties the election to farming or fishing income from any trade or business, not to a Schedule C. The computed condition is false for these filers, so the choice is never offered."
+     },
+     {
+      "kind": "UNCLEAR",
+      "situation": "A filer with several Schedule C businesses, one of which is fishing, reads 'Is your business fishing'.",
+      "irs_text": "i1040sj p. 1: \"all or part of your 2025 taxable income from your trade or business of farming or fishing\"",
+      "why": "The singular 'your business' could be read as asking about the main business only, so a filer whose fishing business is secondary might answer no."
+     },
+     {
+      "kind": "WIDE",
+      "situation": "A return with a Schedule C but none of the gated items (no vehicle-loan interest, no investment-type Schedule C income, no suspended or unreported losses, no AMT-cost items, no fishing, no non-SEP/SIMPLE plan) is still asked every gated question.",
+      "irs_text": "f1040s1 Schedule 1 (2025), line 3: \"Business income or (loss). Attach Schedule C\"",
+      "why": "The condition holds whenever any Schedule C exists, which is broader than every gated item. This is acceptable by design."
      }
     ],
-    "prompt_sha": "52c925305e4873c1255bd070ffac3c744dff1511bfc2b7c439f0efe9ba4d90d0",
+    "prompt_sha": "10eafd0c3fb2a9ea62d9f498aa4e73884525157fc4f632dcba69c2545dc93945",
     "system_sha": "9c1c02e07f3a628cc532400efd48dda846d5b19b95592f51b1886a6416fd79fb",
-    "cost": 0.184052,
+    "cost": 0.22281600000000001,
     "model": "claude-opus-5-5",
-    "date": "2026-11-25",
-    "response": "reviews/raw/transcription/screens/gate_s1.has_sc.c48e88a7ea57.1.response.txt"
+    "date": "2026-11-30",
+    "response": "reviews/raw/transcription/screens/gate_s1.has_sc.aeb1265e03b3.1.response.txt"
    }
   ],
   "kind": "gate",
   "condition": "s1.has_sc",
   "lines": [
    "carloan.sc_interest",
+   "ira.se_capital_if_sc",
    "qbi.suspended_if_business",
    "qbi.unreported_loss_if_business",
    "s2.amt_business_if_sc",
@@ -19964,6 +21106,7 @@
   ],
   "inputs": [
    "carloan.col_ii_input",
+   "ira.se_capital",
    "qbi.suspended",
    "qbi.unreported_loss",
    "s2.amt_business",
@@ -20008,6 +21151,25 @@
      110
     ],
     "cols_sha256": "af24119d58f0b99fbe0f83494c36b62e6d043170ab7fe810469f9c5230cf8420"
+   },
+   {
+    "doc": "p590a",
+    "revision": "2025",
+    "text_sha256": "be942a345a01a8f875a2a625b400d7760221e1a55a2c85dca5ab75826e6c801a",
+    "pages": [
+     6,
+     7
+    ],
+    "how": "cited pages",
+    "locators": [
+     "pp. 6–7, Self-employment income, \"earnings from your trade or business (provided your personal services are a material income-producing factor)\"",
+     "pp. 6–7, Self-employment income, \"provided your personal services are a material income-producing factor\""
+    ],
+    "cols_pages": [
+     6,
+     7
+    ],
+    "cols_sha256": "cbe3b3b920a64ff514424a52a467ab8efabacfe958197d1ca8aabaee71ca5a3b"
    },
    {
     "doc": "i8995",
@@ -20761,36 +21923,30 @@
  },
  {
   "screen": "gate:s179.prior_form_if_before",
-  "subject_sha": "1f0d0771f7677db077e4843ea7d0f3933006af897a5862ff78f6ff4f526a16de",
+  "subject_sha": "0d27f06d3ee63199a0e32ac01e0089c7c2f9feea8b0ceb076c455f0f815bcedb",
   "samples": [
    {
-    "verdict": "UNCLEAR",
+    "verdict": "NARROW",
     "findings": [
      {
-      "kind": "UNCLEAR",
-      "situation": "A filer who was self-employed before 2025 (for example a freelancer, independent contractor or gig worker filing Schedule C) elected to expense equipment under section 179, and part of it was disallowed by the business income limit. They may not think of themselves as having 'owned a business'.",
-      "irs_text": "i4562 p. 5, Line 10: \"the amount of section 179 property, if any, you elected to expense in previous years that was not allowed as a deduction because of the business income limitation\"; Line 11: \"taxable income from any trade or business you actively conducted\"",
-      "why": "Section 179 applies to any trade or business, including sole self-employment. The scope question asks about owning 'a business', which such a filer could truthfully read as not describing them and answer no. The gate would then drop a real line 10 carryover."
-     },
-     {
-      "kind": "UNCLEAR",
-      "situation": "A filer whose pre-2025 section 179 deduction passed through from an LLC taxed as a partnership might not recognize themselves in 'a share of a partnership'.",
-      "irs_text": "i4562 p. 5, Line 6, Column (c): \"To report your share of a section 179 expense deduction from a partnership or an S corporation, enter 'from Schedule K-1 (Form 1065)'\"",
-      "why": "LLC members often do not think of their interest as a partnership share. They could answer no even though a carried-over deduction from the K-1 belongs on line 10."
+      "kind": "NARROW",
+      "situation": "Before 2018, a filer (or spouse) who was only an employee elected to expense section 179 property used in that job, and part of it was disallowed by the business income limitation. The filer starts a business in 2025 and could truthfully answer no to the scope question, which asks only about owning a business, farm, rental, partnership/S corporation share, or trust/estate share.",
+      "irs_text": "i4562 (2025) p. 5, Line 10: \"the amount of section 179 property, if any, you elected to expense in previous years that was not allowed as a deduction because of the business income limitation\"; Line 11: \"Also, include all wages, salaries, tips, and other compensation you earned as an employee\"",
+      "why": "The carryover belongs to any prior section 179 election, and the instructions treat employee compensation as business income for the limitation. An employee-only filer is therefore outside the ownership-based scope question, and line 10 silently becomes zero."
      },
      {
       "kind": "WIDE",
-      "situation": "A filer who owned a rental or business before 2025 but never elected section 179, or whose deductions were all fully allowed, passes the scope question even though line 10 is zero.",
-      "irs_text": "i4562 p. 5, Line 10: \"the amount of section 179 property, if any, you elected to expense in previous years that was not allowed\"",
-      "why": "Owning such property does not by itself create a carryover. The second helper resolves this case, so it costs only one question."
+      "situation": "A filer who only had a share in a trust or estate, or only held a passive rental property, in a year before 2025 answers yes to the scope question even though no section 179 carryover could have arisen.",
+      "irs_text": "i4562 (2025) p. 5, Line 11: \"A mere passive investor is not considered to actively conduct a trade or business.\"",
+      "why": "These situations make the condition true where a carryover is unlikely or impossible. This only adds questions and is acceptable under the lean-to-yes design."
      }
     ],
-    "prompt_sha": "614de9c6858b76eae129040f0f5db146d89d91fd5da12ce0fb2b53f85d31694c",
+    "prompt_sha": "818205eb3f02ae8641287612117e947394f4f0b5cbfdcdf4c7f2153e481a3483",
     "system_sha": "9c1c02e07f3a628cc532400efd48dda846d5b19b95592f51b1886a6416fd79fb",
-    "cost": 0.049716,
+    "cost": 0.04676,
     "model": "claude-opus-5-5",
-    "date": "2026-11-15",
-    "response": "reviews/raw/transcription/screens/gate_s179.prior_form_if_before.1f0d0771f767.1.response.txt"
+    "date": "2026-11-30",
+    "response": "reviews/raw/transcription/screens/gate_s179.prior_form_if_before.0d27f06d3ee6.1.response.txt"
    }
   ],
   "kind": "gate",
@@ -21069,24 +22225,24 @@
  },
  {
   "screen": "gate:s2.lookback_ask",
-  "subject_sha": "1948b0dd4554ce31ba0b16874ac8492a96b4f61439d26ae06a8eef48d544739b",
+  "subject_sha": "59e954eed34b89bca8d2a015d3f83cec2407f72d70f55089a07909e8e7e24b0c",
   "samples": [
    {
     "verdict": "COVERS",
     "findings": [
      {
       "kind": "WIDE",
-      "situation": "The condition holds for any filer with a Schedule C, any business, farm, rental or partnership/S corporation interest owned before 2025, or any listed royalty source, even when there is no long-term contract and no income-forecast property.",
-      "irs_text": "f1040s2 Schedule 2 (2025), line 17n: \"Look-back interest under section 167(g) or 460(b) from Form 8697 or 8866\"; i6251 (2025) p. 7, Line 2p: \"If you are required to use the percentage-of-completion method for either the regular tax or the AMT, you may owe or be entitled to a refund of interest for the tax year the contract is completed or adjusted.\"",
-      "why": "Look-back interest arises only from a long-term contract under section 460(b) or income-forecast depreciation under section 167(g), so most filers who meet the condition have no amount on line 17n. This only costs extra questions, which is the intended lean toward yes."
+      "situation": "A filer whose only link is an ordinary Schedule C business, a past rental, or a royalty with no long-term contract and no income-forecast property reaches the look-back question.",
+      "irs_text": "f1040s2 Schedule 2 (2025) p. 2, line 17n: \"Look-back interest under section 167(g) or 460(b) from Form 8697 or 8866\"",
+      "why": "Look-back interest needs a long-term contract that spans tax years or property depreciated under the income forecast method, and most such filers have neither. This costs only one extra question."
      }
     ],
-    "prompt_sha": "ed9aa82b817c0ac9f015ade956eb76c755454b21c52478aa0f6738646e2c3c65",
+    "prompt_sha": "d330ee536a014ab020099d3507539cc2057b40b253180fbaccecaf2eb06fc8a3",
     "system_sha": "9c1c02e07f3a628cc532400efd48dda846d5b19b95592f51b1886a6416fd79fb",
-    "cost": 0.067592,
+    "cost": 0.0598,
     "model": "claude-opus-5-5",
-    "date": "2026-11-25",
-    "response": "reviews/raw/transcription/screens/gate_s2.lookback_ask.1948b0dd4554.1.response.txt"
+    "date": "2026-11-30",
+    "response": "reviews/raw/transcription/screens/gate_s2.lookback_ask.59e954eed34b.1.response.txt"
    }
   ],
   "kind": "gate",
@@ -21545,6 +22701,62 @@
      3
     ],
     "cols_sha256": "ba3ee91ddad989767d0c8aa84b7b53b7a4a1161c0d0731cbb8eb275febf19d8b"
+   }
+  ]
+ },
+ {
+  "screen": "gate:s3.any_under65",
+  "subject_sha": "5796b0e62d2b889110235af46b0479ce4e32525fae7f07781cdfc4848081713b",
+  "samples": [
+   {
+    "verdict": "NARROW",
+    "findings": [
+     {
+      "kind": "NARROW",
+      "situation": "A taxpayer born in 1960 who died in 2025 before the day before their 65th birthday is under 65 for the credit, but the birth-date count does not include them, so the disability question is never asked for them (for example, when the surviving spouse is 65 or older).",
+      "irs_text": "i1040sr p. 1, Age 65: \"If you are preparing a return for someone who died in 2025, consider the taxpayer to be age 65 at the end of 2025 if they were age 65 or older on the day before their death... if the taxpayer died on February 12, 2025, the taxpayer isn't considered age 65 at the time of death or at the end of 2025.\"",
+      "why": "The gate counts only people born after January 1, 1961. A decedent born between January 2, 1960 and January 1, 1961 who died before turning 65 is under 65 under the IRS rule, so the gate is false and any disability qualification for that person is dropped."
+     },
+     {
+      "kind": "WIDE",
+      "situation": "On a joint return where one spouse is under 65 and the other is 65 or older and retired on disability, the filer could answer yes for the older spouse even though the disability route applies only to someone under 65.",
+      "irs_text": "i1040sr p. 1, Qualified Individual: \"You were under age 65 (discussed later) at the end of 2025 and all three of the following statements are true. a. You retired on permanent and total disability.\"",
+      "why": "The gated question asks about \"you (or, on a joint return, your spouse)\" without the qualifier \"if under age 65\" that the helper wording has, so a yes can come from a spouse to whom the disability test does not apply."
+     }
+    ],
+    "prompt_sha": "a791a5ef9b5490a25383e56601e5815ac79e1e61ba25354f574e6d0610f39198",
+    "system_sha": "9c1c02e07f3a628cc532400efd48dda846d5b19b95592f51b1886a6416fd79fb",
+    "cost": 0.035935999999999996,
+    "model": "claude-opus-5-5",
+    "date": "2026-11-30",
+    "response": "reviews/raw/transcription/screens/gate_s3.any_under65.5796b0e62d2b.1.response.txt"
+   }
+  ],
+  "kind": "gate",
+  "condition": "s3.any_under65",
+  "lines": [
+   "s3.disability_if_under65"
+  ],
+  "inputs": [
+   "s3.disability_retired"
+  ],
+  "used": [
+   {
+    "doc": "i1040sr",
+    "revision": "2025 (the revision for tax year 2025, archived from irs-prior after irs.gov posted a later revision)",
+    "text_sha256": "8e01e7e4db0054efbeac87d4246ad14425e599b9e93a4d73ba6eda964726880c",
+    "pages": [
+     1
+    ],
+    "how": "cited pages",
+    "locators": [
+     "p. 1, Qualified Individual, \"You retired on permanent and total disability\"",
+     "p. 1, Qualified Individual, \"You were age 65 or older at the end of 2025\" and \"You were under age 65 (discussed later) at the end of 2025\""
+    ],
+    "cols_pages": [
+     1
+    ],
+    "cols_sha256": "9b45d1c5b76440d18a3d1118b274368669e683ced562a0d8b208e92b856a84db"
    }
   ]
  },
@@ -22385,30 +23597,30 @@
  },
  {
   "screen": "gate:sa.gifts",
-  "subject_sha": "63bab6be8cea1d6ca4c11788424be707e8c2f6bb5e2489e496c876054c0fd68a",
+  "subject_sha": "8e72a74a61e8ce9fac160577925d563bb182a3eaece4cae153f8c428af7fa3a4",
   "samples": [
    {
     "verdict": "COVERS",
     "findings": [
      {
       "kind": "WIDE",
-      "situation": "The filer's only 2025 gifts were to a foreign charity, were refunded, or are cash gifts with no bank record or written record from the charity, so the filer answers yes but line 11 is zero.",
-      "irs_text": "i1040sca p. 10: \"Gifts to foreign organizations\"; \"But don't deduct any amounts that were repaid to you\" (p. 9); \"you must maintain as a record of the contribution a bank record (such as a canceled check or credit card statement) or a written record from the charity\"",
-      "why": "The gate counts any giving to a charity, so it holds even when every gift is nondeductible and both gated lines end up zero or no. This only costs extra questions."
+      "situation": "A filer whose only 2025 payment to a charity was fully offset by what they got back, such as paying no more than fair rental value for an auction beach-house week, answers yes, yet line 11 gets nothing and no limit applies.",
+      "irs_text": "p526 (2025) p. 5, Example 2: \"The amount you pay is no more than the fair rental value. You haven't made a deductible charitable contribution.\"",
+      "why": "The help text tells filers to count payments that got something back, so the gate opens even when the deductible part is zero. This is acceptable because gates are meant to lean toward yes."
      },
      {
       "kind": "WIDE",
-      "situation": "The filer gave only property or only small cash gifts well under 20% of income, so the filer answers yes but the limit line is no and line 11 is zero.",
-      "irs_text": "i1040sca p. 10: \"Limit on the amount you can deduct. See Pub. 526 to figure the amount of your deduction if any of the following applies.\"",
-      "why": "Any gift opens both gated questions, even when neither line can take an amount. Gates are meant to lean toward yes."
+      "situation": "A filer who gave only to non-qualifying recipients or for non-deductible items, such as a foreign organization, a government-program student host, or tuition-substitute payments, may answer yes, yet both gated lines are zero.",
+      "irs_text": "i1040sca (2025) p. 10, Amounts You Can't Deduct: \"Gifts to foreign organizations\" ... \"Cost of tuition\"; p526 (2025) p. 6: \"if you are providing a home for a student as part of a state or local government program, you can't deduct your expenses as charitable contributions\"",
+      "why": "The broad wording 'a charity' and 'hosting a student' opens the gate in some cases where nothing reaches line 11 or the limit question. This only costs extra questions; it does not drop any amount."
      }
     ],
-    "prompt_sha": "fe3f914571cb51374287b716554a9548f0a4149a86c6a2f30cfeac8eb73d5ebc",
+    "prompt_sha": "bffb413fca31cc7632e3d84eb37c08fdfa0e5a45478d8f8f51a88b183f909f8d",
     "system_sha": "9c1c02e07f3a628cc532400efd48dda846d5b19b95592f51b1886a6416fd79fb",
-    "cost": 0.10036799999999999,
+    "cost": 0.09108,
     "model": "claude-opus-5-5",
-    "date": "2026-11-24",
-    "response": "reviews/raw/transcription/screens/gate_sa.gifts.63bab6be8cea.1.response.txt"
+    "date": "2026-11-30",
+    "response": "reviews/raw/transcription/screens/gate_sa.gifts.8e72a74a61e8.1.response.txt"
    }
   ],
   "kind": "gate",
@@ -22555,30 +23767,30 @@
  },
  {
   "screen": "gate:sa.home_asked",
-  "subject_sha": "594fc1e8a1b14ee520fcfd7446d62e8668947f51ec77a050157c1322bae44244",
+  "subject_sha": "332d696e183ce4823282685e52d57dc125e9d48f47f68969d9b07ac6022511ff",
   "samples": [
    {
-    "verdict": "UNCLEAR",
+    "verdict": "COVERS",
     "findings": [
      {
-      "kind": "UNCLEAR",
-      "situation": "On a joint return, the filer and spouse own no real estate, and only the spouse pays interest on a loan secured by a boat or mobile home used as a home (or on a mortgage on a home titled in another person's name). The second helper's wording, unlike the first, does not mention the spouse, so the filer could answer no.",
-      "irs_text": "i1040sca p. 8, Line 8: \"A home can be a house, condominium, cooperative, mobile home, boat, or similar property\"; Line 8a: \"Enter on line 8a mortgage interest and points reported to you on Form 1098\"",
-      "why": "The spouse's interest belongs on line 8a, 8b or 8c of the joint return. The second helper reads \"Paid interest on a loan secured by a boat, camper or mobile home...\" with no \"(or, on a joint return, your spouse)\", so the computed condition could be false and the mortgage interest and unreported-interest questions would be skipped."
+      "kind": "WIDE",
+      "situation": "A filer whose only real estate in 2025 was rental or business property, with no mortgage on a main or second home, reaches all the gated questions.",
+      "irs_text": "i1040sca p. 6, Line 5b: \"Enter on line 5b the state and local taxes you paid on real estate you own that wasn't used for business\"; p. 8, Line 8: \"A home mortgage is any loan that is secured by your main home or second home\"",
+      "why": "Owning any real estate turns the gate on, yet business or rental real estate gives no amount on line 5b, 8a, 8b, 8c or 17b. Gates lean to yes by design, so this does not change the verdict."
      },
      {
       "kind": "WIDE",
-      "situation": "A filer whose only real estate in 2025 was used only for business and had no home mortgage still satisfies the condition, although none of the gated lines can have an amount.",
-      "irs_text": "i1040sca p. 6, Line 5b: \"Enter on line 5b the state and local taxes you paid on real estate you own that wasn't used for business\"",
-      "why": "Business-only real estate gives no amount on line 5b, 8a, 8b, 8c or Schedule 2 line 17b, yet the condition is true."
+      "situation": "A filer who owned a home in 2025 with no mortgage, no property tax and no sale reaches all the gated questions.",
+      "irs_text": "i1040gi p. 113, Line 17b: \"If you sold your home in 2025 and it was financed (in whole or in part) from the proceeds of any tax-exempt qualified mortgage bond or you claimed the mortgage interest credit, you may owe a recapture tax\"",
+      "why": "Ownership alone turns the gate on, even when none of the gated lines has an amount. This costs only a few extra questions."
      }
     ],
-    "prompt_sha": "097fb07be5299d456f5ab1df227de451ac2e95b9bcdf250c56cef6779894a740",
+    "prompt_sha": "497296ec8c50e86f03f61d530e9797f998db75a7c2619ee20a4dce4b170203d6",
     "system_sha": "9c1c02e07f3a628cc532400efd48dda846d5b19b95592f51b1886a6416fd79fb",
-    "cost": 0.130152,
+    "cost": 0.125196,
     "model": "claude-opus-5-5",
-    "date": "2026-11-24",
-    "response": "reviews/raw/transcription/screens/gate_sa.home_asked.594fc1e8a1b1.1.response.txt"
+    "date": "2026-11-30",
+    "response": "reviews/raw/transcription/screens/gate_sa.home_asked.332d696e183c.1.response.txt"
    }
   ],
   "kind": "gate",
@@ -22656,6 +23868,151 @@
     ],
     "cols_pages": [],
     "cols_sha256": "129b2541cce9743c9bde3a48fdfcc2512767d88b7cbbbe562d7989b117232d62"
+   },
+   {
+    "doc": "f1040sa",
+    "revision": "2025; created 2025-11-20",
+    "text_sha256": "225b3ec4aa83600179f177807a26d8976343af5c2664b8eb6614fb6abcf8fadd",
+    "pages": [
+     1
+    ],
+    "how": "whole document",
+    "locators": [
+     "Schedule A (2025), lines 1–18"
+    ],
+    "cols_pages": [],
+    "cols_sha256": "bfe55c01a948d1f96bacf363a8b5cbb1bf7273cbc8672598f1a66c31504a59fe"
+   }
+  ]
+ },
+ {
+  "screen": "gate:sa.home_owner",
+  "subject_sha": "6d141234d7c2bcdf5d3cd1761d7892303fdfb5e9a6066cf81e1602dea8279ae0",
+  "samples": [
+   {
+    "verdict": "NARROW",
+    "findings": [
+     {
+      "kind": "NARROW",
+      "situation": "A filer who owns a house or a piece of land, and also pays interest on a loan secured by a boat or camper with sleeping, cooking and toilet facilities that is a second home, truthfully answers yes, so the boat/camper interest question is never asked.",
+      "irs_text": "i1040sca (2025) p. 8, Line 8: \"A home mortgage is any loan that is secured by your main home or second home\" ... \"A home can be a house, condominium, cooperative, mobile home, boat, or similar property. It must provide basic living accommodations including sleeping space, toilet, and cooking facilities.\"",
+      "why": "The IRS text makes interest on a loan secured by a qualifying boat or camper deductible home mortgage interest whether or not the filer owns real estate. The gate asks this line only of filers who own no home or real estate, so an owner's boat or camper interest is dropped unless the owner branch picks it up."
+     },
+     {
+      "kind": "NARROW",
+      "situation": "A filer (or spouse) who owns any real estate, such as a vacant lot, and also pays interest on a mortgage on a home titled in another person's name answers yes, so the 'home in someone else's name' question is never reached.",
+      "irs_text": "i1040sca (2025) p. 8, Line 8b: \"If you paid home mortgage interest to a recipient who didn't provide you a Form 1098, report your deductible mortgage interest on line 8b.\"; Line 8a, More than one borrower: \"Shared interest reported on someone else's Form 1098 ... report your share of the interest on line 8b\"",
+      "why": "Interest on a mortgage reported in another person's name can be reported on line 8b whether or not the filer owns other real estate. The gate skips the question for anyone who owns real estate."
+     },
+     {
+      "kind": "UNCLEAR",
+      "situation": "A filer whose only home is a liveaboard boat or camper may read 'own a home' to include it and answer yes, which skips the question meant for exactly that loan.",
+      "irs_text": "i1040sca (2025) p. 8: \"A home can be a house, condominium, cooperative, mobile home, boat, or similar property.\" Gate help: \"Count a house, condo, co-op, mobile home, vacation home or land\"",
+      "why": "The IRS defines a boat as a 'home', and the gate's help counts a mobile home as owning a home. A boat owner could therefore reasonably answer yes, and their boat-loan interest would never be asked about."
+     },
+     {
+      "kind": "UNCLEAR",
+      "situation": "A filer who owns a mobile home bought on a loan is told by the help text to answer yes, so the gated question about mobile-home loan interest is not asked of them.",
+      "irs_text": "Gate help: \"Count a house, condo, co-op, mobile home ...\"; gated question: \"pay interest on a loan for a boat, camper or mobile home you can live in\"",
+      "why": "The gated question names mobile-home loans, but every mobile-home owner is steered to the branch where that question is skipped. That interest is captured only if the owner branch asks for it."
+     }
+    ],
+    "prompt_sha": "551af311ef9a506a6aa715df818b640b264af78eae4328b713e2c3e30ea1b48d",
+    "system_sha": "9c1c02e07f3a628cc532400efd48dda846d5b19b95592f51b1886a6416fd79fb",
+    "cost": 0.06872800000000001,
+    "model": "claude-opus-5-5",
+    "date": "2026-11-30",
+    "response": "reviews/raw/transcription/screens/gate_sa.home_owner.6d141234d7c2.1.response.txt"
+   }
+  ],
+  "kind": "gate",
+  "condition": "sa.home_owner",
+  "lines": [
+   "sa.home_other_if_not_owner"
+  ],
+  "inputs": [
+   "sa.home_other"
+  ],
+  "used": [
+   {
+    "doc": "f1040sa",
+    "revision": "2025; created 2025-11-20",
+    "text_sha256": "225b3ec4aa83600179f177807a26d8976343af5c2664b8eb6614fb6abcf8fadd",
+    "pages": [
+     1
+    ],
+    "how": "whole document",
+    "locators": [
+     "Schedule A (2025), lines 1–18"
+    ],
+    "cols_pages": [],
+    "cols_sha256": "bfe55c01a948d1f96bacf363a8b5cbb1bf7273cbc8672598f1a66c31504a59fe"
+   },
+   {
+    "doc": "i1040sca",
+    "revision": "2025; printed date 2025-12-08",
+    "text_sha256": "18001c3e295230bbac198d1982e4c52265139aa983ef9cb9fb69d2a41a06119b",
+    "pages": [
+     8
+    ],
+    "how": "cited pages",
+    "locators": [
+     "p. 8, Line 8, \"A home can be a house, condominium, cooperative, mobile home, boat, or similar property\", \"It must provide basic living accommodations including sleeping space, toilet, and cooking facilities\""
+    ],
+    "cols_pages": [
+     8
+    ],
+    "cols_sha256": "5e2e018247f585c4ecb192b2c1a75e444bbf96b9653026722bc9720d70cc114c"
+   }
+  ]
+ },
+ {
+  "screen": "gate:sa.medical_any",
+  "subject_sha": "b93d8816a975cbdbd6d35be78f0592c67e2451b13bbc74cd9458b3df9df5b055",
+  "samples": [
+   {
+    "verdict": "COVERS",
+    "findings": [
+     {
+      "kind": "WIDE",
+      "situation": "A filer whose medical costs, including premiums, are not more than 7.5% of AGI answers No to the gate and Yes to the premium question, and is then asked for medical costs that end up producing a zero line 4.",
+      "irs_text": "f1040sa (2025) line 4: \"Subtract line 3 from line 1. If line 3 is more than line 1, enter -0-\"; i1040sca p. 1: \"You can deduct only the part of your medical and dental expenses that exceeds 7.5% of ... adjusted gross income\"",
+      "why": "On the false branch the premium question is asked even when the total stays under the 7.5% floor and line 4 is zero. This is a lean-to-yes cost of a few questions, not a dropped amount. A filer with large costs answers Yes and is asked for medical costs directly, so no qualifying premium amount is lost."
+     }
+    ],
+    "prompt_sha": "a5ac696f9fde3823a7800ae435c21f5df27c36815fa7162c2e67cf3cb92dedef",
+    "system_sha": "9c1c02e07f3a628cc532400efd48dda846d5b19b95592f51b1886a6416fd79fb",
+    "cost": 0.048888,
+    "model": "claude-opus-5-5",
+    "date": "2026-11-30",
+    "response": "reviews/raw/transcription/screens/gate_sa.medical_any.b93d8816a975.1.response.txt"
+   }
+  ],
+  "kind": "gate",
+  "condition": "sa.medical_any",
+  "lines": [
+   "sa.medical_premiums_if_not_large"
+  ],
+  "inputs": [
+   "sa.medical_premiums"
+  ],
+  "used": [
+   {
+    "doc": "i1040sca",
+    "revision": "2025; printed date 2025-12-08",
+    "text_sha256": "18001c3e295230bbac198d1982e4c52265139aa983ef9cb9fb69d2a41a06119b",
+    "pages": [
+     1
+    ],
+    "how": "cited pages",
+    "locators": [
+     "p. 1, Medical and Dental Expenses, \"Insurance premiums for medical and dental care\", \"You can't include insurance premiums paid by making a pretax reduction to your employee compensation\"",
+     "p. 1, Medical and Dental Expenses, \"You can deduct only the part of your medical and dental expenses that exceeds 7.5% of the amount of your adjusted gross income on Form 1040 or 1040-SR, line 11b\""
+    ],
+    "cols_pages": [
+     1
+    ],
+    "cols_sha256": "5e2e018247f585c4ecb192b2c1a75e444bbf96b9653026722bc9720d70cc114c"
    },
    {
     "doc": "f1040sa",
@@ -23512,42 +24869,48 @@
  },
  {
   "screen": "gate:sb.foreign_any",
-  "subject_sha": "be017bad7cedb6bb4d87bb5e55c9d98c3aa8598acd9b6b6a4b1a5d25fe042eb0",
+  "subject_sha": "47a179252d98641d8c175db90ce6e89ba8bb624ffe06296afb5c083b25ea8e58",
   "samples": [
    {
     "verdict": "NARROW",
     "findings": [
      {
       "kind": "NARROW",
-      "situation": "A filer owns more than 50% of a U.S. corporation, partnership or LLC, or is a more-than-50% present beneficiary of a U.S. trust, and that entity holds a foreign bank account the filer cannot sign on.",
-      "irs_text": "fincen114 p. 5, Financial Interest: \"the owner of record or holder of legal title is one of the following: ... b. A corporation in which the United States person owns directly or indirectly ... more than 50 percent ... e. A trust in which the United States person has a greater than 50 percent present beneficial interest\"; i1040sb p. 3: \"For definitions of 'financial interest' ... see the instructions for FinCEN Form 114.\"",
-      "why": "Line 7a and the FBAR line apply here, but a filer can truthfully answer no to every helper. The entity is domestic, so helpers 4 and 3 do not apply. The account is the entity's and the filer has no power to sign, so helper 1 does not apply. The filer owns nothing abroad directly, so helper 2 does not apply. Line 7a's own help counts such a company's account, but the gate never reaches that help."
+      "situation": "A filer owns more than 50% of a U.S. corporation, partnership or LLC, or is the owner-grantor of a domestic trust, and that entity holds a bank account abroad; the filer holds no account personally and can't sign on it.",
+      "irs_text": "fincen114 p. 5, Financial Interest: 'the owner of record or holder of legal title is one of the following: ... b. A corporation in which the United States person owns directly or indirectly ... more than 50 percent ... d. A trust of which the United States person: (i) is the trust grantor and (ii) has an ownership interest'; i1040sb p. 3: 'For definitions of \"financial interest,\" ... see the instructions for FinCEN Form 114.'",
+      "why": "The filer can truthfully say no to every helper. They have no account abroad and no signing power. The company is not 'outside the United States', and the foreign-trust and foreign-company helpers do not apply to a U.S. entity or a domestic trust. Line 7a and the FBAR question are then never asked. The 7a help mentions 'an account of a company you own more than half of', but the gate does not."
      },
      {
       "kind": "NARROW",
-      "situation": "A parent files Form 8814 to report a child's interest and dividends, and the child holds a foreign account or other specified foreign financial asset.",
-      "irs_text": "i8938 p. 8, Interests in Assets Generating Certain Unearned Income of Children: \"If you file Form 8814 ... you have an interest in any specified foreign financial asset held by the child.\"",
-      "why": "The parent can have to file Form 8938 based on the child's asset. Every helper asks only about the filer or spouse, so the parent truthfully answers no and the 8938 question is never asked."
+      "situation": "Parents file Form 8814 to report their child's interest and dividends, and the child holds a foreign account or other specified foreign asset worth more than the Form 8938 threshold.",
+      "irs_text": "i8938 p. 8, Interests in Assets Generating Certain Unearned Income of Children: 'If you file Form 8814 ... you have an interest in any specified foreign financial asset held by the child.'",
+      "why": "Every helper asks only about 'you (or, on a joint return, your spouse)'. A parent whose child owns the asset can truthfully answer no, so the Form 8938 question is never reached."
+     },
+     {
+      "kind": "NARROW",
+      "situation": "A filer owns a U.S. disregarded LLC, or is treated as owner of a domestic grantor trust, that holds foreign stock, a foreign account or other specified foreign financial assets.",
+      "irs_text": "i8938 p. 8: 'If you are the owner of a disregarded entity, you have an interest in any specified foreign financial assets owned by the disregarded entity.' ... 'If you are considered the owner under the grantor trust rules ... of any part of a trust, you have an interest in any specified foreign financial asset held by that part of the trust'",
+      "why": "The filer does not personally hold anything abroad. The entity is domestic, so the trust and foreign-company helpers do not apply. A truthful no on every helper skips the Form 8938 question."
      },
      {
       "kind": "UNCLEAR",
-      "situation": "A filer holds a cash-value life insurance or annuity policy from a foreign insurer, foreign mutual fund shares, or directly held stock, bonds or swaps of a foreign issuer or counterparty.",
-      "irs_text": "i1040sb p. 2: \"A financial account also includes ... an insurance policy with a cash value ... an annuity policy with a cash value, and shares in a mutual fund\"; i8938 p. 7: \"Stock issued by a foreign corporation ... A note, bond ... issued by a foreign person ... swap ... with a foreign counterparty.\"",
-      "why": "Helper 1 lists only bank, investment, pension, payment or crypto accounts, which may not suggest an insurance policy. Helper 2 asks about things 'outside the United States'; a filer could reasonably decide that a policy or a contract with a foreign issuer is not located abroad and answer no."
+      "situation": "A filer directly holds share certificates or a note issued by a foreign company, or an interest in a foreign estate, not through any account.",
+      "irs_text": "i8938 p. 7: 'Stock issued by a foreign corporation ... A note, bond, debenture, or other form of indebtedness issued by a foreign person ... An interest in a foreign trust or foreign estate.'",
+      "why": "'Own anything else of value outside the United States' can reasonably be read as asking where an asset physically is. A filer holding foreign-issued paper at home, or expecting a share of an estate abroad, may answer no."
      },
      {
       "kind": "WIDE",
-      "situation": "A filer has only an account, investment or company in Puerto Rico or another U.S. territory that is not held at a possession-organized financial institution, or is merely a director of a foreign company with no foreign account.",
-      "irs_text": "fincen114 p. 5, United States: \"includes ... all United States territories and possessions\"; i1040sb p. 3: \"Puerto Rico and the other U.S. territories count as inside the United States here\" (line 7a help).",
-      "why": "These answers turn the condition on, yet line 7a and the FBAR line can have no amount, and Form 8938 may not apply. The cost is only a few extra questions."
+      "situation": "A filer whose only foreign tie is serving as an officer or director of a foreign corporation, with no foreign account, asset or signing power.",
+      "irs_text": "i1040sb p. 2: 'You may have to file Form 5471 if, in 2025, you were an officer or director of a foreign corporation.'",
+      "why": "The gate holds, but none of the gated lines (7a, FBAR, Form 8938) gets an amount from that role alone."
      }
     ],
-    "prompt_sha": "d322be16041736a890e0602c613252afd27a4930ebecf99e69f82b537e8d1558",
+    "prompt_sha": "287025ed791b9dc948572f3bb53e34230e007b9b76f6c7738532cdaaaee370b3",
     "system_sha": "9c1c02e07f3a628cc532400efd48dda846d5b19b95592f51b1886a6416fd79fb",
-    "cost": 0.111752,
+    "cost": 0.11726,
     "model": "claude-opus-5-5",
-    "date": "2026-11-25",
-    "response": "reviews/raw/transcription/screens/gate_sb.foreign_any.be017bad7ced.1.response.txt"
+    "date": "2026-11-30",
+    "response": "reviews/raw/transcription/screens/gate_sb.foreign_any.47a179252d98.1.response.txt"
    }
   ],
   "kind": "gate",
@@ -49209,36 +50572,30 @@
  },
  {
   "screen": "sc.business_credit",
-  "subject_sha": "564afafb8fd5ac0213d63406bba194cdfdb61e63f72a53a9213ec1b104433425",
+  "subject_sha": "54c2d73a05318dc69f91a3fad35b9fa4680ea758cf54b30fd970d4ae448c8aeb",
   "samples": [
    {
-    "verdict": "NARROW",
+    "verdict": "WIDE",
     "findings": [
      {
-      "kind": "NARROW",
-      "situation": "A statutory employee has Form W-2 box 1 income that must be reported on Schedule C line 1 but claims no business credit, so the filer can truthfully answer NO to the business-credit screen.",
-      "irs_text": "i1040sc p. 5, Line 1: 'Enter your statutory employee income from box 1 of Form W-2 on line 1 of Schedule C and check the box on that line.'",
-      "why": "The screen asks only about business credits, so a statutory employee with no credit answers NO; the tool's line 1 input covers 1099 and other gross receipts but does not capture the W-2 statutory-employee amount."
-     },
-     {
-      "kind": "NARROW",
-      "situation": "A partner or S-corporation shareholder claims a general business credit passed through from the entity, not from 'this business,' and could answer NO to the screen for a separate Schedule C business.",
-      "irs_text": "i1040gi p. 116: 'The general business credit consists of a number of credits that usually apply only to individuals who are partners, shareholders in an S corporation, self-employed, or who have rental property.'",
-      "why": "The question asks whether 'this business' claims the credit; a pass-through credit is claimed by the individual on the return, so a truthful NO is possible while Form 3800 is still required and outside the tool."
+      "kind": "WIDE",
+      "situation": "A sole proprietor who claims any general business credit for this business (for example, a research credit or a credit for starting a retirement plan) must tick YES, so the tool refuses line 1, even though line 1 only takes gross receipts as an input and no credit changes it.",
+      "irs_text": "i1040sc p. 5, Line 1: \"Enter gross receipts from your trade or business. Be sure to check any Forms 1099 you received for business income that must be reported on this line.\" Refusal cite, i1040gi p. 116, Line 6a: \"The general business credit consists of a number of credits ... See Form 3800 or Pub. 334.\"",
+      "why": "The question asks: \"Does this business claim any business tax credit, for example for research, for starting a retirement plan, or for making the premises accessible?\" A YES answer reflects an amount the IRS text places on Schedule 3, line 6a (Form 3800), not on Schedule C, line 1. The tool's input already computes line 1 correctly whatever credits are claimed, so the refusal attached to this line covers cases the line does not need."
      },
      {
       "kind": "UNCLEAR",
-      "situation": "A business generates a 2025 general business credit that is limited and carried forward rather than used this year, leaving unclear whether it 'claims' the credit.",
-      "irs_text": "i1040gi p. 116: 'The general business credit consists of a number of credits... See Form 3800 or Pub. 334.'",
-      "why": "The help says to count a credit carried from an earlier year, but 'claims' can reasonably be read as only a credit used on the current return; a current-year unused carryforward could get either answer even though Form 3800 is needed."
+      "situation": "A filer who claims the credit for federal tax on fuels used off-highway in the business (Form 4136) could read it as \"a business tax credit\" and tick YES, or could read the help text (\"Business credits are claimed on Form 3800\") as excluding it and answer NO.",
+      "irs_text": "i1040gi p. 117, Line 12: \"Enter any credit for federal excise taxes paid on fuels that are ultimately used for a nontaxable purpose (for example, an off-highway business use). Attach Form 4136.\"",
+      "why": "The label's broad wording \"any business tax credit\" and the help text's Form 3800 framing point different ways for business credits that are not on Form 3800. Filers in the same situation can therefore answer differently, and neither answer bears on line 1."
      }
     ],
-    "prompt_sha": "2aab6f15946665e9c33dbe89c9a2e136c1495ed348ebbb3730f3f24f373a175e",
+    "prompt_sha": "eba9ccea3962590eb73a8629ec06c934f5bc59a8b15664dc2c4eb1f93aac77cd",
     "system_sha": "9c1c02e07f3a628cc532400efd48dda846d5b19b95592f51b1886a6416fd79fb",
-    "cost": 0,
-    "model": "deepseek-flash",
-    "date": "2026-11-18",
-    "response": "reviews/raw/transcription/screens/sc.business_credit.564afafb8fd5.1.response.txt"
+    "cost": 0.180056,
+    "model": "claude-opus-5-5",
+    "date": "2026-11-30",
+    "response": "reviews/raw/transcription/screens/sc.business_credit.54c2d73a0531.1.response.txt"
    }
   ],
   "question": "a box on a tick-box screen. The filer ticks it for YES, and leaves it unticked or chooses \"None of these\" for NO.\n  Screen heading: For this business — Is any of these true of it?\n  Label beside the box: It claims a business tax credit, such as for research\n  Question shown under the box's \"What this asks\": For this business — Does this business claim any business tax credit, for example for research, for starting a retirement plan, or for making the premises accessible?",
@@ -49305,35 +50662,57 @@
      15
     ],
     "cols_sha256": "616b4ac7b587b39aea0d3295151bd50959103a4b1d2de2355886fd2a18d22918"
+   },
+   {
+    "doc": "p925",
+    "revision": "2025",
+    "text_sha256": "3b1ff7c5ced72cbd4ae594b07eea50189f0886c32e47a3349a7359f852d0b971",
+    "pages": [
+     19
+    ],
+    "how": "cited pages",
+    "locators": [
+     "p. 19, At-Risk Limits, \"You treat any loss that is disallowed because of the at-risk limits as a deduction from the same activity in the next tax year\""
+    ],
+    "cols_pages": [
+     19
+    ],
+    "cols_sha256": "68baa3fca122caa06dfcadad5d675d530287f6d61aa9a18c1659ba11481498e5"
    }
   ]
  },
  {
   "screen": "sc.fuel_credit",
-  "subject_sha": "5f24f6f27fc903abe24c603b149d314a7f9702a0258ed258b27f6f8bd678390d",
+  "subject_sha": "f911c202cdcc16993d8ef7f310f1b4d65a31ac81db9ad4f3117307c8a4cbe7d7",
   "samples": [
    {
-    "verdict": "NARROW",
+    "verdict": "WIDE",
     "findings": [
      {
-      "kind": "NARROW",
-      "situation": "The filer, or a spouse on a joint return, bought undyed kerosene (not from a blocked pump) and burned it at home for heating, lighting or cooking, and wants the Form 4136 credit for it.",
-      "irs_text": "i4136 p. 2, Line A: \"Exemption: If you are claiming a credit for the tax on undyed kerosene you purchased (other than from a blocked pump) and used in your home during the tax period for heating, lighting, or cooking. Answer \"Yes\" on line A\"; i1040gi p. 117, Line 12: \"Enter any credit for federal excise taxes paid on fuels ... Attach Form 4136.\"",
-      "why": "The question asks only about this business, and its help says personal use does not count. A filer with a home kerosene claim truthfully answers NO, or never sees the screen because they have no business, so a Form 4136 credit goes uncomputed."
+      "kind": "WIDE",
+      "situation": "A business owner drives a licensed pickup or truck (a registered highway vehicle) partly off the road on job sites and wants the fuel tax back for those miles; no credit is allowed, so computing zero is correct, yet the wording invites YES.",
+      "irs_text": "i4136 (2025) p. 3, Type of Use Table, 2: \"Off-highway business use (for business use other than in a highway vehicle registered or required to be registered for highway use)\"; Line 1, Allowable uses: \"the gasoline must have been used ... for a business use other than in a highway vehicle registered (or required to be registered) for highway use\"",
+      "why": "The question says \"off the road in equipment\" and never excludes registered highway vehicles. A filer can truthfully say the fuel was used off the road, and the tool then refuses a case where the correct credit is zero."
+     },
+     {
+      "kind": "WIDE",
+      "situation": "A business used gasoline in a motorboat other than a commercial fishing boat (for example, a tour or work boat) and wants the fuel tax back, although no Form 4136 credit is allowed for that use.",
+      "irs_text": "i4136 (2025) p. 3, Line 1, Allowable uses: \"for lines 1a and 1c, a claim can't be made for any use in a motorboat, other than commercial fishing\"",
+      "why": "Boat use is not on a public road, so the filer can read it as \"off the road\" or as an untaxed use and answer YES. The tool would then refuse a return whose correct credit is zero."
      },
      {
       "kind": "UNCLEAR",
-      "situation": "A business that used fuel off-highway and already got the excise tax back during the year through Form 8849 or Form 720 has nothing left to claim on Form 4136, yet may still read itself as one that 'wants fuel tax back'.",
-      "irs_text": "i4136 p. 3: \"Claims by registered credit card issuers and registered ultimate vendors ... must be made on Form 8849; or Form 720, Schedule C\"; i1040gi p. 117, Line 12: \"Attach Form 4136.\"",
-      "why": "The question asks whether the business 'want[s] the federal fuel tax back', not whether it is claiming the credit on this income tax return through Form 4136. A filer whose refund is already settled through another form could answer YES and be refused needlessly, or answer NO; the wording supports either reading."
+      "situation": "A business already got the federal fuel tax refunded during the year through Form 8849 or Form 720 Schedule C, so it has nothing to claim on Form 4136.",
+      "irs_text": "i4136 (2025) p. 3: \"Claims by registered credit card issuers and registered ultimate vendors ... must be made on Form 8849; or Form 720, Schedule C\"; i1040gi p. 117, Line 12: \"Enter any credit for federal excise taxes paid on fuels ... Attach Form 4136\"",
+      "why": "\"Want the federal fuel tax back\" does not say whether it means claiming it on this return or a refund already received another way. A filer whose refund was already paid could answer either way."
      }
     ],
-    "prompt_sha": "e89280f3ccfbcd7e87f49dd678b11af5ba91e587f9c5b2b3a888a9a8b8a8af9c",
+    "prompt_sha": "b99210334a03cd41c1726a1a19294fa88ca51847f6b283f536411a7606760f19",
     "system_sha": "9c1c02e07f3a628cc532400efd48dda846d5b19b95592f51b1886a6416fd79fb",
-    "cost": 0.19015200000000002,
+    "cost": 0.220748,
     "model": "claude-opus-5-5",
-    "date": "2026-11-22",
-    "response": "reviews/raw/transcription/screens/sc.fuel_credit.5f24f6f27fc9.1.response.txt"
+    "date": "2026-11-30",
+    "response": "reviews/raw/transcription/screens/sc.fuel_credit.f911c202cdcc.1.response.txt"
    }
   ],
   "question": "a box on a tick-box screen. The filer ticks it for YES, and leaves it unticked or chooses \"None of these\" for NO.\n  Screen heading: For this business — Is any of these true of it?\n  Label beside the box: It wants fuel tax back, for off-road, export or another untaxed use\n  Question shown under the box's \"What this asks\": For this business — Did this business use gasoline, diesel or another taxed fuel in a way the fuel tax does not apply to, such as off the road in equipment, in a commercial fishing boat, a bus or an aircraft, or exported, and want the federal fuel tax back?",
@@ -49400,6 +50779,22 @@
      15
     ],
     "cols_sha256": "616b4ac7b587b39aea0d3295151bd50959103a4b1d2de2355886fd2a18d22918"
+   },
+   {
+    "doc": "p925",
+    "revision": "2025",
+    "text_sha256": "3b1ff7c5ced72cbd4ae594b07eea50189f0886c32e47a3349a7359f852d0b971",
+    "pages": [
+     19
+    ],
+    "how": "cited pages",
+    "locators": [
+     "p. 19, At-Risk Limits, \"You treat any loss that is disallowed because of the at-risk limits as a deduction from the same activity in the next tax year\""
+    ],
+    "cols_pages": [
+     19
+    ],
+    "cols_sha256": "68baa3fca122caa06dfcadad5d675d530287f6d61aa9a18c1659ba11481498e5"
    },
    {
     "doc": "i4136",

@@ -1,0 +1,16 @@
+```yaml
+verdict: "NARROW"
+findings:
+  - kind: "NARROW"
+    situation: "A filer pays the balance of their 2025 New York tax after April 15, 2026, before filing (for example online), so it counts with the prepayments and the computed line 80 is $0 before line 82, yet they still owe late-payment penalty or interest."
+    irs_text: "ny_it201i p. 24, Line 82: \"If you owe a late filing penalty, late payment penalty, or interest: ... 2. Enter the penalty and interest amount on line 82. 3. Include that amount in the total on line 80.\"; p. 24: \"To avoid interest and penalty charges, you must file your return and pay the total amount you owe by April 15, 2026.\""
+    why: "The text puts the line 82 amount into line 80, so line 80 is above zero because of line 82. The tool computes line 80 with line 82 treated as zero, so where tax was paid late but in full before filing, the gate is false and the late-penalty question is never reached."
+  - kind: "UNCLEAR"
+    situation: "The gate cites the line 81 estimated-tax-penalty text, but the gated item is line 82, and line 80 is defined to include line 82."
+    irs_text: "ny_it201i p. 23, Line 80: \"Enter on line 80 the amount of tax you owe plus any estimated tax penalty you owe (see line 81 instructions) and any other penalties and interest you owe (see line 82 instructions).\""
+    why: "Because line 80 is defined to include line 82, gating line 82 on line 80 > $0 is circular. The gate does not say whether 'column (80)' means the balance before or after line 82 penalties and interest."
+  - kind: "WIDE"
+    situation: "A filer who files and pays the full balance by April 15, 2026 has line 80 > $0 and is asked the late-penalty question, though line 82 is zero."
+    irs_text: "ny_it201i p. 23, Line 80: \"To avoid other penalties and interest, pay any tax you owe by April 15, 2026.\""
+    why: "Any positive balance opens the gate, even when the filing and payment are on time and no line 82 amount arises."
+```

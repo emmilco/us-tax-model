@@ -2,7 +2,7 @@
  "form": "sa",
  "reviews": {
   "gate:sa.gifts": {
-   "subject_sha": "63bab6be8cea1d6ca4c11788424be707e8c2f6bb5e2489e496c876054c0fd68a",
+   "subject_sha": "8e72a74a61e8ce9fac160577925d563bb182a3eaece4cae153f8c428af7fa3a4",
    "samples": [
     {
      "verdict": "FALSE_NO",
@@ -10,70 +10,50 @@
       {
        "kind": "FALSE_NO",
        "pattern": "1",
-       "who": "A filer, or a joint filer's spouse, who gave far more than the AGI limits in 2023 or 2024 and gave nothing in 2025. They now deduct only an unused carryover on line 13.",
-       "why_no": "The gate asks 'In 2025, did you ... give money or things to a charity'. Nothing was given in 2025, so a truthful no sets sa.charity_limited to false. Yet the carryover is still subject to the percentage limits and may exceed them.",
-       "line": "sa.charity_limited_if_gifts (the limit refusal is missed)",
-       "irs_text": "i1040sca p. 11, Line 13: \"Generally, the same limits apply this year to your carryover amounts as applied to those amounts in the earlier year ... After applying those limits, enter the amount of your carryover that you are allowed to deduct this year.\"",
+       "who": "A filer whose large 2023 gift of appreciated stock exceeded the income limits, leaving a carryover. They gave nothing to charity in 2025, and they deduct the carryover on line 13 in 2025.",
+       "why_no": "The gate asks only whether they gave or spent money 'In 2025'. They did not, so they truthfully answer no, even though the gate's own citation mentions line 13 carryovers.",
+       "line": "sa.charity_limited_if_gifts",
+       "irs_text": "i1040sca p. 11, Line 13: 'Generally, the same limits apply this year to your carryover amounts as applied to those amounts in the earlier year ... After applying those limits, enter the amount of your carryover that you are allowed to deduct this year. See Pub. 526 for details.'",
        "severity": "high",
-       "fix": "Broaden the gate: 'In 2025, did you (or your spouse) give ..., or do you have charitable gifts from 2020–2024 that you could not fully deduct (a carryover)?' Alternatively, ask the limit question whenever line 13 is non-zero, and word it to include carryovers."
+       "fix": "Add a separate gate input: 'Do you (or your spouse) have charitable contributions from 2020–2024 that you couldn't deduct because of income limits?' Make sa.charity_limited reachable on yes to either gate. Reword the limit question to cover 2025 gifts plus carryovers, or refuse whenever a carryover exists."
       },
       {
        "kind": "FALSE_NO",
        "pattern": "5",
-       "who": "A partner or S corporation shareholder whose 2025 Schedule K-1 (box 13, code A, or box 12, code A) passes through cash contributions the entity made. The filer personally gave nothing.",
-       "why_no": "The words 'did you ... give money ... to a charity' describe the filer's own act. A passive investor truthfully answers no, although their share of the entity's gifts is treated as their own and belongs on Schedule A.",
-       "line": "sa.line11_if_gifts; also sa.charity_limited_if_gifts if the flow-through gifts are large",
-       "irs_text": "i1040sca p. 10, Line 11: \"Enter on line 11 the total value of gifts you made in cash or by check\". The flow-through treatment comes from the Partner's/Shareholder's Instructions for Schedule K-1, which are not in the excerpts supplied.",
-       "severity": "high",
-       "fix": "Add to the gate: '..., or does a 2025 Schedule K-1 you (or your spouse) received show charitable contributions?' Alternatively, compute the gate as true whenever a K-1 contribution entry is non-zero."
-      },
-      {
-       "kind": "UNCLEAR",
-       "pattern": "8",
-       "who": "A filer who moved cash into a donor-advised fund at a sponsor such as Fidelity Charitable or Schwab Charitable in 2025. They made no grants out of the fund that year.",
-       "why_no": "They think of the transfer as funding their own 'giving account' at a financial firm, not as giving money to a charity. In their view the 'charity' is whoever later receives grants from the fund.",
-       "line": "sa.line11_if_gifts; also sa.charity_limited_if_gifts",
-       "irs_text": "i1040sca p. 9: \"You can deduct contributions or gifts you gave to organizations that are religious, charitable, educational, scientific, or literary in purpose\"",
+       "who": "A partner in a partnership or a shareholder of an S corporation whose Schedule K-1 (box 13 / box 12) reports the entity's cash contributions to charity. The filer personally gave nothing in 2025.",
+       "why_no": "'Did you ... give money or things to a charity' asks about the filer's own giving. The entity made the gift, so a truthful answer is no. The help mentions nothing passed through to them.",
+       "line": "sa.line11_if_gifts",
+       "irs_text": "i1040sca p. 10, Line 11: 'Enter on line 11 the total value of gifts you made in cash or by check (including out-of-pocket expenses)'. A partner's or shareholder's distributive share of the entity's contributions is treated as the filer's own gift (Pub. 526).",
        "severity": "medium",
-       "fix": "Add to the help: 'Count money you put into a donor-advised fund in 2025, even if the fund has not yet granted it out.'"
+       "fix": "Broaden the gate to: '... or did a Schedule K-1 from a partnership, S corporation, estate or trust show charitable contributions passed through to you?' Prompt sa.line11 to include the K-1 cash-contribution amounts."
       },
       {
        "kind": "UNCLEAR",
        "pattern": "8",
-       "who": "A filer who made a state tax-credit contribution, such as to a scholarship-granting organization or a neighborhood assistance program. The credit is less than the full payment (for example 50–70%) or 15% or less.",
-       "why_no": "They regard the payment as a way of paying state tax or 'redirecting' it, not as a gift to a charity, so they answer no. Part or all of the payment remains a deductible contribution.",
+       "who": "A filer who drives their own car weekly to volunteer at a food bank and pays parking, but never bought anything for the charity.",
+       "why_no": "'Spend your own money doing volunteer work' reads as buying supplies or similar. Driving one's own car with gas already in the tank does not feel like spending money, so they answer no.",
        "line": "sa.line11_if_gifts",
-       "irs_text": "p526 p. 5: \"the amount treated as a charitable contribution deduction is reduced by the amount of the state or local tax credit\"; Exception: \"If the state or local tax credit ... doesn't exceed 15% of your payment amount ... your charitable contribution deduction isn't reduced.\"",
+       "irs_text": "i1040sca p. 9, Amounts You Can Deduct: 'If you drove to and from the volunteer work, you can take the actual cost of gas and oil or 14 cents a mile. Add parking and tolls to the amount you claim under either method.'",
        "severity": "medium",
-       "fix": "Add to the help: 'Count payments to a charity that earned you a state or local tax credit; the tool will remove the credited part later.'"
+       "fix": "Reword the gate: '... or drive, travel, or pay any costs (such as mileage, parking, tolls, uniforms or supplies) while volunteering for one'."
       },
       {
        "kind": "UNCLEAR",
        "pattern": "8",
-       "who": "A filer who bought a charitable gift annuity for cash, or who paid a membership to a museum or public radio station.",
-       "why_no": "They see a purchase (an annuity, or a membership with perks), not a gift. The help's 'fundraising dinner' example may not suggest these payments to them.",
+       "who": "A filer who paid annual membership dues to a public radio station or museum, or who paid into a scholarship-granting organization for a partial (e.g., 50%) state tax credit.",
+       "why_no": "The filer sees dues as buying a membership and the credit payment as a state tax payment, not as 'giving money ... to a charity'. The help's fundraising-dinner example does not obviously reach memberships or tax-credit programs.",
        "line": "sa.line11_if_gifts",
-       "irs_text": "i1040sca p. 9: \"If you made a gift and received a benefit in return ... you can generally only deduct the amount that is more than the value of the benefit\"; p526 p. 5: \"You may be able to deduct membership fees or dues you pay to a qualified organization.\"",
+       "irs_text": "p526 p. 5, Membership fees or dues: 'You may be able to deduct membership fees or dues you pay to a qualified organization'; State or local tax credit: 'the amount treated as a charitable contribution deduction is reduced by the amount of the state or local tax credit'.",
        "severity": "low",
-       "fix": "Extend the help examples: 'such as a fundraising dinner, a charity auction item, a museum or public-radio membership, or a charitable gift annuity'."
-      },
-      {
-       "kind": "UNCLEAR",
-       "pattern": "6",
-       "who": "A foster parent with unreimbursed expenses whose child was placed by a county or state child-welfare agency, not by a nonprofit.",
-       "why_no": "The gate says a foster child that 'it' (the charity) placed. The filer does not consider the county agency a charity, even though the help mentions governments in a different context.",
-       "line": "sa.line11_if_gifts",
-       "irs_text": "i1040sca p. 9: \"Contributions can be in cash, property, or out-of-pocket expenses you paid to do volunteer work\"; \"Federal, state, and local governments if the gifts are solely for public purposes.\"",
-       "severity": "low",
-       "fix": "Reword the gate as 'hosting a student or foster child placed with you by a charity or a government agency'."
+       "fix": "Add to the help: 'Count membership dues paid to a charity and payments that earned you a state tax credit; the tool will subtract what can't be deducted.'"
       }
      ],
-     "prompt_sha": "d114824f4009563a9d17562a23a4f35b9b976b7b549bda3fde4fc0875ed96b75",
+     "prompt_sha": "e6caa80e9774e60857bd032d15011638735f9087f96733e822750e1b8e483891",
      "system_sha": "b4c469b3fc4a3db583b7958f8460c453eb4e63fa5f23e2ab5eedc930fe1423ad",
      "model": "claude-opus-5-5",
-     "cost": 0.165904,
-     "date": "2026-11-24",
-     "response": "reviews/raw/transcription/false_no/gate_sa.gifts.63bab6be8cea.1.response.txt"
+     "cost": 0.132976,
+     "date": "2026-11-30",
+     "response": "reviews/raw/transcription/false_no/gate_sa.gifts.8e72a74a61e8.1.response.txt"
     }
    ],
    "condition": "sa.gifts",
@@ -258,78 +238,78 @@
    ]
   },
   "gate:sa.home_asked": {
-   "subject_sha": "594fc1e8a1b14ee520fcfd7446d62e8668947f51ec77a050157c1322bae44244",
+   "subject_sha": "332d696e183ce4823282685e52d57dc125e9d48f47f68969d9b07ac6022511ff",
    "samples": [
     {
      "verdict": "UNCLEAR",
      "findings": [
       {
        "kind": "UNCLEAR",
-       "pattern": "6",
-       "who": "A couple who bought their house on a land contract (contract for deed). The seller keeps legal title until the last payment. The couple pays interest to the seller, who sends no Form 1098, and the couple pays the property tax.",
-       "why_no": "They do not hold title, so they answer no to 'own a home or other real estate'. The follow-up names only 'a loan secured by a boat, camper or mobile home, or ... a mortgage on a home in the name of another person', and a land contract is not called a mortgage.",
-       "line": "sa.mortgage_unreported_if_home (line 8b seller-paid interest; the refusal is missed), sa.line5b_if_home_owner",
-       "irs_text": "i1040sca p. 9, Line 8b: 'If you paid home mortgage interest to the person from whom you bought the home and that person didn't provide you a Form 1098, write that person's name...'; p. 8: 'A home mortgage is any loan that is secured by your main home or second home, regardless of how the loan is labeled'",
+       "pattern": "8",
+       "who": "A cooperative-apartment tenant-stockholder. They hold shares and a proprietary lease, their loan is secured by those shares, and they pay their share of the building's real estate tax through maintenance charges.",
+       "why_no": "They do not hold title to real estate; they own stock. Their loan is not 'a mortgage on a home', and the helper names only a boat, camper or mobile home. They may answer no to 'own a home or other real estate' and no to the second helper.",
+       "line": "sa.line8a (also sa.mortgage_unreported_if_home and sa.line5b_if_home_owner)",
+       "irs_text": "i1040sca p. 8, Line 8: \"A home can be a house, condominium, cooperative, mobile home, boat, or similar property.\"",
        "severity": "medium",
-       "fix": "Ask: 'Did you (or your spouse) own, or buy under a land contract, contract for deed or seller financing, a home or other real estate at any time in 2025?' Also add land contracts and seller financing to the interest follow-up."
+       "fix": "Ask: 'own a home or other real estate (a house, condo, cooperative apartment shares, timeshare, land, or a mobile home)'. Add a co-op loan to the second helper."
+      },
+      {
+       "kind": "UNCLEAR",
+       "pattern": "6",
+       "who": "An owner of a deeded timeshare, or of a vacation lot, who has a loan on it or pays its property tax, and whose main home is rented.",
+       "why_no": "They read 'a home or other real estate' as a house or land. They do not think of a timeshare week as owning real estate, and the second helper's list does not include it.",
+       "line": "sa.line8a, sa.line5b_if_home_owner",
+       "irs_text": "i1040sca p. 8, Line 8: \"A home mortgage is any loan that is secured by your main home or second home\"; p. 6, Line 5b: \"taxes you paid on real estate you own\"",
+       "severity": "medium",
+       "fix": "Name a timeshare and land in the gate's examples."
+      },
+      {
+       "kind": "UNCLEAR",
+       "pattern": "7",
+       "who": "A home buyer under a land contract (contract for deed). The seller keeps legal title until the last payment; the buyer pays interest to the seller and pays the property tax.",
+       "why_no": "Title is in the seller's name, so they answer no to 'own'. A land contract is not called a 'mortgage', so they also answer no to 'a mortgage on a home in the name of another person'.",
+       "line": "sa.mortgage_unreported_if_home (line 8b seller-financed interest), sa.line5b_if_home_owner",
+       "irs_text": "i1040sca p. 9, Seller financed mortgage: \"If you paid home mortgage interest to the person from whom you bought the home and that person didn't provide you a Form 1098...\"",
+       "severity": "medium",
+       "fix": "Ask whether they lived in, were buying, or paid interest or property tax on a home, including under a land contract, rent-to-own deed, or seller financing. Classify after a yes."
       },
       {
        "kind": "UNCLEAR",
        "pattern": "8",
-       "who": "A tenant-stockholder in a housing cooperative. They own shares and a proprietary lease, not a deed. They pay interest on a co-op share loan reported on Form 1098, and their maintenance includes their share of the building's tax and interest. They may also have bought with a mortgage credit certificate and sold in 2025.",
-       "why_no": "They hold stock, not 'real estate', so they answer no to the first question. The follow-up lists 'boat, camper or mobile home' and a 'home in the name of another person' but never a co-op share loan.",
+       "who": "A filer whose home is titled in a revocable living trust, or in a single-member LLC used only for a personal residence, and who pays its mortgage interest and property tax.",
+       "why_no": "'The trust owns the house, not me.' The second helper covers only 'a home in the name of another person', which they may not read as their own trust or LLC.",
        "line": "sa.line8a, sa.line5b_if_home_owner, s2.mortgage_subsidy_if_interest",
-       "irs_text": "i1040sca p. 8, Line 8: 'A home can be a house, condominium, cooperative, mobile home, boat, or similar property'",
+       "irs_text": "i1040sca p. 6, Line 5b: \"Enter on line 5b the state and local taxes you paid on real estate you own\"; p. 8, Line 8a: \"Enter on line 8a mortgage interest and points reported to you on Form 1098\"",
        "severity": "medium",
-       "fix": "Name co-ops in the gate: 'own a house, condominium, co-op apartment (shares in a housing cooperative), mobile home, timeshare, land or other real estate'. Add 'a loan secured by co-op shares' to the interest follow-up."
-      },
-      {
-       "kind": "UNCLEAR",
-       "pattern": "6",
-       "who": "A filer who owns a deeded timeshare used as a second home and pays interest on a loan secured by it, reported on Form 1098.",
-       "why_no": "A timeshare week is not thought of as 'a home or other real estate', and the follow-up's list of boats, campers and mobile homes does not mention timeshares.",
-       "line": "sa.line8a",
-       "irs_text": "i1040sca p. 8, Line 8: 'A home mortgage is any loan that is secured by your main home or second home ... A home can be a house, condominium, cooperative, mobile home, boat, or similar property'",
-       "severity": "medium",
-       "fix": "Include 'timeshare' in the ownership question and in the list of loans in the follow-up."
-      },
-      {
-       "kind": "UNCLEAR",
-       "pattern": "6",
-       "who": "A filer whose house is titled in their revocable living trust or a single-member LLC used only for personal purposes. They pay the property tax and the mortgage interest.",
-       "why_no": "Help that equates ownership with the name on the title leads them to answer that 'the trust owns it' or 'the LLC owns it', not that they own a home.",
-       "line": "sa.line5b_if_home_owner, sa.line8a",
-       "irs_text": "i1040sca p. 6, Line 5b: 'Enter on line 5b the state and local taxes you paid on real estate you own that wasn't used for business'",
-       "severity": "low",
-       "fix": "Add help: 'Count a home held in your revocable trust or in a single-member LLC you own, and a home you are buying under a contract.'"
-      },
-      {
-       "kind": "UNCLEAR",
-       "pattern": "1",
-       "who": "A filer who sold their home in December 2024 and paid a supplemental or delinquent property tax bill in 2025 for the period they owned it.",
-       "why_no": "The question asks 'At any time in 2025, did you ... own', and they did not own it in 2025.",
-       "line": "sa.line5b_if_home_owner",
-       "irs_text": "i1040sca p. 6, Line 5b: 'Only taxes paid in 2025 and assessed prior to 2026 can be deducted for 2025'",
-       "severity": "low",
-       "fix": "Broaden the gate: 'own real estate in 2025, or pay in 2025 any property tax or mortgage interest on real estate you owned earlier'."
+       "fix": "Add to the help: 'Count a home held in your revocable trust or a disregarded LLC as yours.'"
       },
       {
        "kind": "UNCLEAR",
        "pattern": "3",
-       "who": "A joint filer whose spouse alone paid interest on a boat-home loan or on a mortgage on a home titled to the spouse's parent, while neither spouse owns real estate.",
-       "why_no": "The follow-up label reads 'Paid interest on a loan secured by ...' with no 'or your spouse', so the filer answers only for themselves.",
+       "who": "A joint return where the filer owns no real estate, and only the spouse pays interest on a boat or RV loan, or on a mortgage on a home titled to the spouse's parent.",
+       "why_no": "The second helper reads 'Paid interest on a loan...' without 'you or your spouse'. The filer answers about themselves.",
        "line": "sa.line8a, sa.mortgage_unreported_if_home",
-       "irs_text": "i1040sca p. 8, Line 8a: 'If you and at least one other person (other than your spouse if you file a joint return) were liable for and paid interest on a mortgage ...'",
+       "irs_text": "i1040sca p. 8, Line 8: \"A home mortgage is any loan that is secured by your main home or second home\"",
+       "severity": "medium",
+       "fix": "Reword the second helper: 'Did you (or, on a joint return, your spouse) pay interest on...'"
+      },
+      {
+       "kind": "UNCLEAR",
+       "pattern": "6",
+       "who": "A filer whose only home is abroad, owned with a foreign mortgage.",
+       "why_no": "They read the gate as asking about U.S. real estate, since the return is a U.S. return.",
+       "line": "sa.line8a, sa.mortgage_unreported_if_home",
+       "irs_text": "i1040sca p. 8, Line 8: \"A home mortgage is any loan that is secured by your main home or second home, regardless of how the loan is labeled.\"",
        "severity": "low",
-       "fix": "Word the follow-up as 'Did you (or, on a joint return, your spouse) pay interest in 2025 on ...'."
+       "fix": "Add 'anywhere, in the United States or abroad' to the gate."
       }
      ],
-     "prompt_sha": "68a63494cf1ad272234589b928c72030f6bd5349a8b94397821a04164410b300",
+     "prompt_sha": "109c56839e0821dcfbd27b9f9e21a3e32d03271169f85aedfc97b9f8d8aed412",
      "system_sha": "b4c469b3fc4a3db583b7958f8460c453eb4e63fa5f23e2ab5eedc930fe1423ad",
      "model": "claude-opus-5-5",
-     "cost": 0.193608,
-     "date": "2026-11-24",
-     "response": "reviews/raw/transcription/false_no/gate_sa.home_asked.594fc1e8a1b1.1.response.txt"
+     "cost": 0.180392,
+     "date": "2026-11-30",
+     "response": "reviews/raw/transcription/false_no/gate_sa.home_asked.332d696e183c.1.response.txt"
     }
    ],
    "condition": "sa.home_asked",
@@ -406,6 +386,237 @@
      ],
      "cols_pages": [],
      "cols_sha256": "129b2541cce9743c9bde3a48fdfcc2512767d88b7cbbbe562d7989b117232d62"
+    },
+    {
+     "doc": "f1040sa",
+     "revision": "2025; created 2025-11-20",
+     "text_sha256": "225b3ec4aa83600179f177807a26d8976343af5c2664b8eb6614fb6abcf8fadd",
+     "pages": [
+      1
+     ],
+     "how": "whole document",
+     "locators": [
+      "Schedule A (2025), lines 1–18"
+     ],
+     "cols_pages": [],
+     "cols_sha256": "bfe55c01a948d1f96bacf363a8b5cbb1bf7273cbc8672598f1a66c31504a59fe"
+    }
+   ]
+  },
+  "gate:sa.home_owner": {
+   "subject_sha": "6d141234d7c2bcdf5d3cd1761d7892303fdfb5e9a6066cf81e1602dea8279ae0",
+   "samples": [
+    {
+     "verdict": "FALSE_NO",
+     "findings": [
+      {
+       "kind": "FALSE_NO",
+       "pattern": "other",
+       "who": "A filer whose main or second home is a mobile home they own and are paying off on a loan, for example a manufactured home on a rented lot financed by a chattel loan.",
+       "why_no": "The gate's help says to count a mobile home as a home you own, so the filer truthfully answers yes. The tool then skips the one question about interest on a mobile home loan. The gate's own help counts as ownership exactly the property the gated question asks about.",
+       "line": "sa.home_other_if_not_owner",
+       "irs_text": "i1040sca (2025) p. 8, Line 8: \"A home mortgage is any loan that is secured by your main home or second home ... A home can be a house, condominium, cooperative, mobile home, boat, or similar property.\"",
+       "severity": "high",
+       "fix": "Ask the boat, camper and mobile home interest question of every filer, with no ownership gate, or remove mobile home from the gate's help. Base the gate on real property only, and do not let a yes zero this line."
+      },
+      {
+       "kind": "FALSE_NO",
+       "pattern": "other",
+       "who": "A filer who owns a house, or only a vacant lot or vacation land, and also pays interest on a loan secured by a boat or camper with sleeping, cooking and toilet facilities that they treat as their second home.",
+       "why_no": "They truthfully answer yes to owning a home or other real estate, so the tool never asks about the boat or camper loan and sets the line to zero. A boat or camper can be a qualified second home whether or not the filer owns real estate.",
+       "line": "sa.home_other_if_not_owner",
+       "irs_text": "i1040sca (2025) p. 8, Line 8: \"secured by your main home or second home ... A home can be a house, condominium, cooperative, mobile home, boat, or similar property. It must provide basic living accommodations including sleeping space, toilet, and cooking facilities.\"",
+       "severity": "high",
+       "fix": "Ask every itemizing filer whether they paid interest on a loan secured by a boat, camper or mobile home with sleeping, cooking and toilet facilities, whatever they answer about owning real estate."
+      },
+      {
+       "kind": "FALSE_NO",
+       "pattern": "1",
+       "who": "A filer who sold their house in February 2025 and moved onto a financed liveaboard boat or into an RV for the rest of the year, paying loan interest on it.",
+       "why_no": "\"At any time in 2025\" and \"even if sold during the year\" make them answer yes to ownership. The tool then skips the boat or RV loan question, although that interest was paid on what had become their main home.",
+       "line": "sa.home_other_if_not_owner",
+       "irs_text": "i1040sca (2025) p. 8, Line 8: \"A home mortgage is any loan that is secured by your main home or second home, regardless of how the loan is labeled.\"",
+       "severity": "high",
+       "fix": "Do not condition the question on not owning real estate. Ask about boat, camper and mobile home loan interest separately for the whole year."
+      },
+      {
+       "kind": "FALSE_NO",
+       "pattern": "3",
+       "who": "A married couple filing jointly where one spouse owns inherited farmland or a rental lot, and they both live in a parent's house on whose mortgage they pay the interest as the equitable owners.",
+       "why_no": "The spouse's land makes the joint answer to \"you (or ... your spouse) own ... other real estate\" a truthful yes. The tool then never asks about interest on a mortgage for a home in another person's name.",
+       "line": "sa.home_other_if_not_owner",
+       "irs_text": "i1040sca (2025) p. 8, Line 8: \"A home mortgage is any loan that is secured by your main home or second home, regardless of how the loan is labeled.\"",
+       "severity": "high",
+       "fix": "Ask every filer whether they paid interest on a mortgage for a home they live in or use that is in someone else's name. Do not gate the question on owning other real estate."
+      },
+      {
+       "kind": "UNCLEAR",
+       "pattern": "6",
+       "who": "A filer who lives full time on a boat they own and finance, and owns no land or building.",
+       "why_no": "They read \"own a home\" as covering their boat, since it is their home, and answer yes. The help's list (house, condo, co-op, mobile home, vacation home, land) neither includes nor excludes a boat, so the yes looks right to them.",
+       "line": "sa.home_other_if_not_owner",
+       "irs_text": "i1040sca (2025) p. 8, Line 8: \"A home can be a house, condominium, cooperative, mobile home, boat, or similar property.\"",
+       "severity": "medium",
+       "fix": "Add to the gate's help: \"Do not count a boat or camper here; you will be asked about loans on those separately.\" Better still, remove the gate from this question."
+      },
+      {
+       "kind": "UNCLEAR",
+       "pattern": "8",
+       "who": "A filer with no real estate who paid points when financing a liveaboard boat or a mobile home bought in 2025.",
+       "why_no": "The question asks only whether they paid \"interest\". They may not see points or loan origination charges as interest, and answer no if the loan's first payment falls in 2026.",
+       "line": "sa.home_other_if_not_owner",
+       "irs_text": "f1040sa (2025) line 8: \"Home mortgage interest and points\"; line 8c: \"Points not reported to you on Form 1098.\"",
+       "severity": "low",
+       "fix": "Ask \"pay interest or points (loan origination fees)\" in the gated question."
+      }
+     ],
+     "prompt_sha": "e80ce7f09145a510697fbdd32ae57835c1170bdfa31d68e8bbec27dbcd4c821c",
+     "system_sha": "b4c469b3fc4a3db583b7958f8460c453eb4e63fa5f23e2ab5eedc930fe1423ad",
+     "model": "claude-opus-5-5",
+     "cost": 0.09270400000000001,
+     "date": "2026-11-30",
+     "response": "reviews/raw/transcription/false_no/gate_sa.home_owner.6d141234d7c2.1.response.txt"
+    }
+   ],
+   "condition": "sa.home_owner",
+   "lines": [
+    "sa.home_other_if_not_owner"
+   ],
+   "inputs": [
+    "sa.home_other"
+   ],
+   "used": [
+    {
+     "doc": "f1040sa",
+     "revision": "2025; created 2025-11-20",
+     "text_sha256": "225b3ec4aa83600179f177807a26d8976343af5c2664b8eb6614fb6abcf8fadd",
+     "pages": [
+      1
+     ],
+     "how": "whole document",
+     "locators": [
+      "Schedule A (2025), lines 1–18"
+     ],
+     "cols_pages": [],
+     "cols_sha256": "bfe55c01a948d1f96bacf363a8b5cbb1bf7273cbc8672598f1a66c31504a59fe"
+    },
+    {
+     "doc": "i1040sca",
+     "revision": "2025; printed date 2025-12-08",
+     "text_sha256": "18001c3e295230bbac198d1982e4c52265139aa983ef9cb9fb69d2a41a06119b",
+     "pages": [
+      8
+     ],
+     "how": "cited pages",
+     "locators": [
+      "p. 8, Line 8, \"A home can be a house, condominium, cooperative, mobile home, boat, or similar property\", \"It must provide basic living accommodations including sleeping space, toilet, and cooking facilities\""
+     ],
+     "cols_pages": [
+      8
+     ],
+     "cols_sha256": "5e2e018247f585c4ecb192b2c1a75e444bbf96b9653026722bc9720d70cc114c"
+    }
+   ]
+  },
+  "gate:sa.medical_any": {
+   "subject_sha": "b93d8816a975cbdbd6d35be78f0592c67e2451b13bbc74cd9458b3df9df5b055",
+   "samples": [
+    {
+     "verdict": "UNCLEAR",
+     "findings": [
+      {
+       "kind": "UNCLEAR",
+       "pattern": "6",
+       "who": "A filer whose large 2025 costs were nursing-home or in-home nursing care, lodging away from home for treatment, hearing aids or wheelchairs, or addiction treatment. Their only health insurance comes through a job, from pay before tax.",
+       "why_no": "The help says to count 'doctors, dentists, hospitals, prescriptions and insurance'. The filer reads that list as complete and answers the gate no. They then answer the premiums question no truthfully, because their insurance was taken from pay before tax. Medical costs are never asked.",
+       "line": "sa.medical_premiums_if_not_large (stays false, so Schedule A line 1 is never collected)",
+       "irs_text": "i1040sca p. 1: 'Nursing help (including your share of the employment taxes paid)'; 'Qualified long-term care services'; 'Medical aids such as eyeglasses, contact lenses, hearing aids, braces, crutches, wheelchairs, and guide dogs'; 'Lodging expenses (but not meals) while away from home to receive medical care'",
+       "severity": "medium",
+       "fix": "Widen the help: 'Count everything you paid for medical care, including nursing homes or nursing help, long-term care, hospital lodging, travel for care, eyeglasses, hearing aids and other medical equipment, and treatment programs.' Also make the gate's no branch ask about large non-insurance costs, not only premiums."
+      },
+      {
+       "kind": "UNCLEAR",
+       "pattern": "3",
+       "who": "A filer who paid large medical or nursing bills for a child, or for a parent they support. They did not count those bills toward their own costs.",
+       "why_no": "The gate asks about 'medical and dental costs you (or, on a joint return, your spouse) paid'. The filer reads this as costs for their own care, leaves out what they paid for dependents, and answers no. The premiums question then rescues them only if they also paid premiums after tax.",
+       "line": "sa.medical_premiums_if_not_large (Schedule A line 1 dropped)",
+       "irs_text": "i1040sca p. 1: 'Pub. 502 discusses the types of expenses you can and can't deduct'; f1040sa line 1: 'Medical and dental expenses (see instructions)'",
+       "severity": "medium",
+       "fix": "Say 'costs you paid for yourselves, your children or other dependents, or a relative you support, even one you cannot claim as a dependent'."
+      },
+      {
+       "kind": "UNCLEAR",
+       "pattern": "8",
+       "who": "A filer whose adjusted gross income is well below their gross pay or receipts. Examples: a self-employed person with a self-employed health insurance deduction and the deductible part of self-employment tax; someone with student loan interest, alimony paid, or a business loss.",
+       "why_no": "The filer must work out the 7.5% test themselves. The help names only IRA and HSA contributions as adjustments, so they figure 7.5% of gross income. The threshold comes out too high, their costs look small, and they answer no.",
+       "line": "sa.medical_premiums_if_not_large (Schedule A line 1 dropped unless premiums were paid after tax)",
+       "irs_text": "i1040sca p. 1: 'You can deduct only the part of your medical and dental expenses that exceeds 7.5% of the amount of your adjusted gross income on Form 1040 or 1040-SR, line 11b'",
+       "severity": "medium",
+       "fix": "Compute the test in the tool: collect total medical costs whenever the filer has any, compare them to AGI line 11b, and stop relying on the filer's own judgment of 'large'."
+      },
+      {
+       "kind": "UNCLEAR",
+       "pattern": "8",
+       "who": "A filer who pays after-tax premiums only for dental, vision or Medicare Advantage coverage. On the gate they counted only out-of-pocket bills.",
+       "why_no": "The gate says 'after what insurance paid', so the filer leaves premiums out of the gate. The gated question then asks about 'health insurance', which they read as excluding a separate dental or vision plan, and they answer no.",
+       "line": "sa.medical_premiums_if_not_large",
+       "irs_text": "i1040sca p. 1: 'Insurance premiums for medical and dental care, including premiums for qualified long-term care insurance contracts'",
+       "severity": "low",
+       "fix": "Ask about 'health, dental, vision or long-term care insurance (including Medicare Part B, Part D and Medicare Advantage premiums)'."
+      },
+      {
+       "kind": "UNCLEAR",
+       "pattern": "1",
+       "who": "A filer who charged large medical bills to a credit card in December 2025 and paid the card off in 2026.",
+       "why_no": "The gate says 'paid in 2025'. The filer treats the charge as paid in 2026, leaves it out, and answers no.",
+       "line": "sa.medical_premiums_if_not_large (Schedule A line 1 dropped)",
+       "irs_text": "i1040sca p. 1: 'you can include what you paid for' (medical and dental expenses)",
+       "severity": "low",
+       "fix": "Add to the help: 'A charge to a credit card in 2025 counts as paid in 2025, even if you paid the card later.'"
+      },
+      {
+       "kind": "UNCLEAR",
+       "pattern": "other",
+       "who": "Any filer who answers the gate yes, including filers who are unsure (the help tells them to answer Yes).",
+       "why_no": "On the yes branch this line is fixed to false. That is correct only if the yes branch itself goes on to collect Schedule A line 1 in full, and the material does not show that it does.",
+       "line": "sa.medical_premiums_if_not_large",
+       "irs_text": "f1040sa line 1: 'Medical and dental expenses (see instructions)'",
+       "severity": "low",
+       "fix": "Confirm that a gate yes always leads to the full medical-expense questions. Otherwise derive the line as true on the yes branch."
+      }
+     ],
+     "prompt_sha": "d802dd0cd4e1b45204fc009298b8447f9496de1ddbf2a4a0d5f0a11825cb2353",
+     "system_sha": "b4c469b3fc4a3db583b7958f8460c453eb4e63fa5f23e2ab5eedc930fe1423ad",
+     "model": "claude-opus-5-5",
+     "cost": 0.141404,
+     "date": "2026-11-30",
+     "response": "reviews/raw/transcription/false_no/gate_sa.medical_any.b93d8816a975.1.response.txt"
+    }
+   ],
+   "condition": "sa.medical_any",
+   "lines": [
+    "sa.medical_premiums_if_not_large"
+   ],
+   "inputs": [
+    "sa.medical_premiums"
+   ],
+   "used": [
+    {
+     "doc": "i1040sca",
+     "revision": "2025; printed date 2025-12-08",
+     "text_sha256": "18001c3e295230bbac198d1982e4c52265139aa983ef9cb9fb69d2a41a06119b",
+     "pages": [
+      1
+     ],
+     "how": "cited pages",
+     "locators": [
+      "p. 1, Medical and Dental Expenses, \"Insurance premiums for medical and dental care\", \"You can't include insurance premiums paid by making a pretax reduction to your employee compensation\"",
+      "p. 1, Medical and Dental Expenses, \"You can deduct only the part of your medical and dental expenses that exceeds 7.5% of the amount of your adjusted gross income on Form 1040 or 1040-SR, line 11b\""
+     ],
+     "cols_pages": [
+      1
+     ],
+     "cols_sha256": "5e2e018247f585c4ecb192b2c1a75e444bbf96b9653026722bc9720d70cc114c"
     },
     {
      "doc": "f1040sa",

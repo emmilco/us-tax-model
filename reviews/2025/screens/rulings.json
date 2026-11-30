@@ -2150,53 +2150,52 @@
    "bugs": []
   },
   "unruled:sc.business_credit#1": {
-   "reason": "Statutory-employee income and pass-through credits are refused by other lines; the unused-credit case changes no 2025 amount.",
+   "reason": "The refusal sits on line 1 only because every Schedule C reads it; it guards the Form 3800 credit the tool does not compute.",
    "findings": [
     {
      "n": 0,
-     "kind": "NARROW",
-     "class": "covered",
-     "evidence": "sc.statutory asks \"Is this business income you received as a statutory employee (the 'Statutory employee' box in box 13 of your Form W-2 was checked) ...\" and refuses it (i1040sc p. 5, Line 1), so the business-credit question need not.",
-     "bugs": []
+     "kind": "WIDE",
+     "class": "model error",
+     "evidence": "The refusal is 'Form 3800 (general business credit) - Business credits (Form 3800) are outside this tool' (i1040gi p. 116, Lines 6a through 6z): it stops a return that would otherwise omit the credit from Schedule 3 line 6a. Line 1 is only where the refusal is attached, as for sc.screened; the answer Yes is exactly the case the tool cannot compute."
     },
     {
      "n": 1,
-     "kind": "NARROW",
+     "kind": "UNCLEAR",
      "class": "covered",
-     "evidence": "A credit passed through from a partnership or S corporation is refused on the K-1 (k1p.r_b15, \"Box 15 shows an amount with a code other than O\"; k1s.box13_other); sc is a per-business roster entry under a person, and a credit carried from an earlier year is refused return-wide by scope (s3.prior_forms_if_forms).",
-     "bugs": []
+     "evidence": "A Form 4136 fuel credit has its own box on the same tick screen, sc.fuel_credit ('It wants fuel tax back, for off-road, export or another untaxed use'), which also refuses sc.line1 ('Form 4136 ... is outside this tool'); either answer to sc.business_credit leaves the return refused, so no amount depends on the reading (i1040gi p. 117, Line 12)."
+    }
+   ],
+   "bugs": [],
+   "class": "no defect",
+   "subject_sha": "54c2d73a05318dc69f91a3fad35b9fa4680ea758cf54b30fd970d4ae448c8aeb",
+   "adjudication": "release agent of wave 2026-11-25 (claude-opus-5-5, judgment), 2026-11-30"
+  },
+  "unruled:sc.fuel_credit#1": {
+   "reason": "Over-refusal only: each reading the reviewer names leads to a refusal of a case whose correct credit is zero.",
+   "findings": [
+    {
+     "n": 0,
+     "kind": "WIDE",
+     "class": "accepted WIDE",
+     "evidence": "The question asks about fuel used 'in a way the fuel tax does not apply to, such as off the road in equipment'; a filer who reads it to cover a registered pickup driven off-road ticks Yes and is refused, though i4136 p. 3 allows no credit for 'a highway vehicle registered ... for highway use'. The refusal costs coverage, never a value."
+    },
+    {
+     "n": 1,
+     "kind": "WIDE",
+     "class": "accepted WIDE",
+     "evidence": "i4136 p. 3, 'a claim can't be made for any use in a motorboat, other than commercial fishing'; a Yes for a non-fishing work boat refuses a return whose credit is zero, costing coverage only."
     },
     {
      "n": 2,
      "kind": "UNCLEAR",
-     "class": "accepted residual",
-     "evidence": "The help says to count \"a credit carried from an earlier year\"; a current-year credit that is wholly limited and carried forward reduces no 2025 tax, so no 2025 amount changes (i1040gi p. 116, \"See Form 3800 or Pub. 334\"); the loss is only the carryforward record, which the 2026 scope question on credits carried from an earlier year then refuses.",
-     "bugs": []
-    }
-   ],
-   "subject_sha": "564afafb8fd5ac0213d63406bba194cdfdb61e63f72a53a9213ec1b104433425",
-   "adjudication": "round F sampled-review adjudication, 2026-11-21 (Claude agents, RUBRIC2)"
-  },
-  "unruled:sc.fuel_credit#1": {
-   "reason": "Home kerosene is asked on Schedule 3; an already-settled refund only widens.",
-   "findings": [
-    {
-     "n": 0,
-     "kind": "NARROW",
-     "class": "covered",
-     "evidence": "s3.kerosene_credit asks 'Do you (or, on a joint return, your spouse) want to claim a credit for the federal tax on undyed kerosene ... used in your home for heating, lighting or cooking (Form 4136)?' and refuses through scope.ready_credits (i4136 p. 2, Line A).",
-     "bugs": []
-    },
-    {
-     "n": 1,
-     "kind": "UNCLEAR",
      "class": "accepted WIDE",
-     "evidence": "A business whose refund was settled on Form 8849 or 720 and still answers Yes is refused; nothing is lost if it answers No, because no Form 4136 amount remains.",
-     "bugs": []
+     "evidence": "A business already refunded through Form 8849 or Form 720 has nothing to claim on Form 4136 (i4136 p. 3); answering No computes the return correctly, and answering Yes only refuses it."
     }
    ],
-   "subject_sha": "5f24f6f27fc903abe24c603b149d314a7f9702a0258ed258b27f6f8bd678390d",
-   "adjudication": "round F sampled-review adjudication, 2026-11-21 (Claude agents, RUBRIC2)"
+   "bugs": [],
+   "class": "no defect",
+   "subject_sha": "f911c202cdcc16993d8ef7f310f1b4d65a31ac81db9ad4f3117307c8a4cbe7d7",
+   "adjudication": "release agent of wave 2026-11-25 (claude-opus-5-5, judgment), 2026-11-30"
   },
   "unruled:ftc.carryover#1": {
    "reason": "No defect: one rare residual.",
@@ -4634,29 +4633,25 @@
    "subject_sha": "e37aa0f4de6b013565eed449fd2f49ef71dc1b46d9442c96dac5de8ec6abc454"
   },
   "unruled:gate:s179.prior_form_if_before#1": {
-   "class": "no gate defect; the findings are wording points on the parent scope.business_before, low",
-   "reason": "s179.prior_form_if_before asks s179.prior_form only when scope.business_before is Yes (forms/2025/s179.yaml); on the page scope.business_before is the tick 'A business, farm, rental, or share in a partnership or S corporation' under 'Before 2025, did you (or, on a joint return, your spouse) have either of these?' (interview/2025/questions.yaml, group before_2025). A section 179 carryover needs an earlier Form 4562 election in a trade or business (i4562 p. 5, Line 10). (0) a former freelancer who made a section 179 election and filed Form 4562 is unlikely to deny having had a business; low residual. (1) a current LLC member gets a Schedule K-1 (Form 1065) and is refused by scope.k1 in scope.schedule1; a former member is the low residual of the tick's 'share in a partnership'. (2) WIDE, one extra question.",
+   "reason": "The employee-only pre-2018 carryover is a rare residual whose deduction would be a suspended employee expense; the WIDE finding costs a question.",
    "findings": [
     {
      "n": 0,
-     "kind": "UNCLEAR",
+     "kind": "NARROW",
      "class": "accepted residual",
-     "evidence": "i4562 p. 5, Line 10, 'the amount of section 179 property, if any, you elected to expense in previous years that was not allowed'. The tick reads 'A business, farm, rental, ...'; a filer who elected section 179 and filed Form 4562 for a Schedule C activity has had a business in the plain sense. Wording point on the parent, low."
+     "evidence": "An employee's pre-2018 election on property used in a job leaves a carryover attributable to employee property, deductible only as an unreimbursed employee expense, which p946 p. 19 excludes from the business income limit ('figure taxable income without regard to ... Any unreimbursed employee business expenses') and which is suspended for 2025; with a carryover unused since before 2018 and a new 2025 business, the case is rare and its cost is at most that carryover."
     },
     {
      "n": 1,
-     "kind": "UNCLEAR",
-     "class": "accepted residual",
-     "evidence": "i4562 p. 5, Line 6, 'from Schedule K-1 (Form 1065)'. A member still holding the interest in 2025 answers scope.k1 ('income or a loss from a partnership, an S corporation, an estate or a trust? A paper called Schedule K-1 reports it') and is refused through scope.schedule1 (forms/2025/scope.yaml). Only a former LLC member who does not see the LLC as a partnership share remains; low."
-    },
-    {
-     "n": 2,
      "kind": "WIDE",
      "class": "accepted WIDE",
-     "evidence": "An owner with no carryover passes the parent and answers s179.prior_form No; one extra question, no value changes."
+     "evidence": "A filer whose only earlier tie was a trust share or passive rental is asked 'Do you ... have a deduction for business equipment left over from an earlier year?' and answers No (i4562 p. 5, line 11, 'A mere passive investor is not considered to actively conduct a trade or business'); one extra question, no value."
     }
    ],
-   "subject_sha": "1f0d0771f7677db077e4843ea7d0f3933006af897a5862ff78f6ff4f526a16de"
+   "bugs": [],
+   "class": "no defect",
+   "subject_sha": "0d27f06d3ee63199a0e32ac01e0089c7c2f9feea8b0ceb076c455f0f815bcedb",
+   "adjudication": "release agent of wave 2026-11-25 (claude-opus-5-5, judgment), 2026-11-30"
   },
   "unruled:gate:sc.employees#1": {
    "class": "no gate defect; self-employed dependent care contributions are refused by sc.special, former-employee payments a low residual",
@@ -5848,24 +5843,25 @@
    "subject_sha": "c25a86ee05447b2407a85cfd2cd8ba8e231a4c0561d15ddd579ae07814dd43e4"
   },
   "unruled:gate:person.has_hsa#1": {
-   "reason": "As ruled on the earlier subject: an idle HSA is listed.",
+   "reason": "The HSA roster asks whether the person had an HSA at any time in 2025, whether or not anything went in or out, so a prior excess still in the account is reached.",
    "findings": [
     {
      "n": 0,
      "kind": "NARROW",
-     "class": "covered",
-     "evidence": "(same claim as an earlier subject, rechecked) $f8889's help: 'Answer Yes even if nothing went in or out in 2025', so an HSA still holding an earlier excess is listed and the question is asked."
+     "class": "model error",
+     "evidence": "The $f8889 roster asks: \"Did you have a health savings account (HSA) in 2025, or get money from one?\" Its help says \"Answer Yes even if nothing went in or out in 2025\". A 2024 excess still in the HSA (f5329 Part VII, line 42) means the person had an HSA in 2025, so person.has_hsa is true and x_hsa_prior_excess is asked."
     },
     {
      "n": 1,
      "kind": "SOURCE",
-     "class": "covered",
-     "evidence": "f5329 p. 2, Part VII: an amount on 2024 line 49 needs an HSA existing in 2025, which the listing question counts (as ruled on the earlier subject)."
+     "class": "model error",
+     "evidence": "An amount on line 49 of the 2024 Form 5329 means an excess still in an HSA (f5329 p. 2, line 49, \"the value of your HSAs\"), so it implies an HSA held in 2025. The roster asks about holding one, not about 2025 activity, so the gate is implied by the cited condition. BUG-0865, closed by BUG-1381, gave person.has_hsa its own Part VII locator."
     }
    ],
    "bugs": [],
-   "subject_sha": "e4e530f8a688ed185a1106aef1ffbc79454403510348f8bc865777f878cca06f",
-   "adjudication": "lane lows-gr adjudication, wave 2026-11-25 (claude-opus-5-5, judgment, RUBRIC2)"
+   "class": "no defect",
+   "subject_sha": "19cf73741e8391e70b641e40a98c1def434411057afe929b930cde60564a0503",
+   "adjudication": "release agent of wave 2026-11-25 (claude-opus-5-5, judgment), 2026-11-30"
   },
   "unruled:gate:person.ira_files_8606#1": {
    "class": "no gate defect; prior-year basis with a 2025 distribution or conversion is refused on the Form 1099-R",
@@ -6084,23 +6080,43 @@
    "subject_sha": "5e0ce06feab0ab021fe8d6ed5b617547de5699c709a430c52c29dd84440888b7"
   },
   "unruled:gate:household.mfs#1": {
-   "class": "no gate defect; the head of household lived-apart test is a separate question",
-   "reason": "household.mfs_living_if_mfs feeds only married-filing-separately tests: household.mfs_apart_all_year (ssb worksheet line 8, line 6d, ira, s1, person) and household.mfs_apart_last6 (eic.mfs_same_home, f2441 line A). The head of household test for a married filer who lived apart is household.considered_unmarried ('You lived apart from your husband or wife for the last six months of 2025, you paid more than half the cost of your home, ...'), gated by household.married, not by this gate, and filing status is an input, so there is no circularity.",
+   "reason": "On an MFS return the gated questions get their answers from household.mfs_living. Married head-of-household filers are handled by household.considered_unmarried and by the tie-breaker refusal.",
    "findings": [
     {
      "n": 0,
      "kind": "NARROW",
      "class": "model error",
-     "evidence": "i1040gi p. 15, Married persons who live apart. The head of household test reads household.considered_unmarried_if_married (asked of anyone married on December 31), not household.mfs_living. Every consumer of household.mfs_living_if_mfs is an MFS-only rule (grep forms/2025: ssb.yaml, eic.yaml eic.mfs_same_home, f2441.yaml line A, ira.yaml, s1.yaml, person.yaml), where together_late is the right default off MFS."
+     "evidence": "eic.same_principal_home (Step 3 q4) takes eic.mfs_same_home on an MFS return: \"your spouse lived with you at some time in the last 6 months of 2025\" = not household.mfs_apart_last6, from the asked household.mfs_living. So an MFS filer who shared a home answers Yes to q4 and reaches q5 and its STOP (i1040gi p. 41). eic.same_home is the non-MFS source only."
     },
     {
      "n": 1,
-     "kind": "WIDE",
-     "class": "accepted WIDE",
-     "evidence": "i1040gi p. 31, Line 6d. Every MFS filer is asked when they lived with the spouse; it also feeds eic.mfs_same_home and f2441 line A, so it is not idle without benefits. One question, no amount dropped."
+     "kind": "SOURCE",
+     "class": "model error",
+     "evidence": "eic.same_principal_home is read only through eic.step3_from_q4, under eic.married_rules (Step 3 q3, married filing MFS or HOH). So eic.same_home is reached only by a married head-of-household filer, never on a joint return, which matches i1040gi p. 41 q3 to q4."
+    },
+    {
+     "n": 2,
+     "kind": "NARROW",
+     "class": "model error",
+     "evidence": "Head-of-household eligibility for a married filer is asked by household.considered_unmarried: \"You lived apart from your spouse for the last 6 months of 2025, and all of these apply ...\" (i1040gi p. 15). The together_late default of household.mfs_living feeds only MFS-specific rules (Form 2441 line A, IRA $89,000, Social Security line 8, Schedule 1 line 20 box, Form 8582)."
+    },
+    {
+     "n": 3,
+     "kind": "NARROW",
+     "class": "out of scope",
+     "evidence": "On a married head-of-household return, dependent.other_claimant asks \"Besides you (and your spouse, if you file together), did this person live ... with another relative who could claim them\". Its help adds \"On a separate return, your husband or wife counts\" and \"A Yes may end the interview here\". The spouse therefore counts, and the Yes refuses through dependent.qc_tiebreak (\"The tie-breaker rules are outside this tool\")."
+    },
+    {
+     "n": 4,
+     "kind": "UNCLEAR",
+     "class": "model error",
+     "evidence": "dependent.other_only_spouse is reached only through dependent.tiebreak_unsettled, after dependent.other_claimant was answered Yes (dependent.qc_tiebreak_from_age). A filer whose spouse did not live with the child, and with no other claimant, answers other_claimant No and never sees this question. A foster parent can claim the child only if the child lived with that foster parent too, a case the other_claimant question already catches."
     }
    ],
-   "subject_sha": "3ebed3af05460b20e5a51b42a047c0d05649a0223a79ac7b930eb5e4f4d2c508"
+   "bugs": [],
+   "class": "no defect",
+   "subject_sha": "078394c9eda47ca4afdedb57ff964ea1236c9af8c63475f169fdb0ed49aaa759",
+   "adjudication": "release agent of wave 2026-11-25 (claude-opus-5-5, judgment), 2026-11-30"
   },
   "unruled:gate:f1040.digital_assets#1": {
    "reason": "The gate omits 'award' from its wording, which does not change an amount because prizes and awards are asked on their own; the sale case only over-asks.",
@@ -6860,41 +6876,57 @@
    "subject_sha": "62eeefc30fbfa83203394c3dd710b1eb4419e82ce0485c9c99d824431f2b2f6e"
   },
   "unruled:gate:s1.has_sc#1": {
-   "reason": "Every non-Schedule-C source is refused upstream; an unreported loss without a 2025 Schedule C changes only the 2026 carryforward.",
+   "reason": "Every case outside a 2025 Schedule C is refused upstream (K-1, farm, passive, NOL from an excess business loss, rental trade or business) except an unreported 2018-2024 QBI loss on a Form 8995 filed without a Schedule C, which leaves line 16 short (low).",
    "findings": [
     {
      "n": 0,
      "kind": "NARROW",
      "class": "out of scope",
-     "evidence": "(same claim as an earlier subject, rechecked) K-1 and farm losses are refused by scope.k1 and scope.farm, a freed loss of a business owned before 2025 by scope.passive, and a 2025 rental's held-back loss by rental.prior_not_active."
+     "evidence": "i1040gi p. 93, Line 16: 'If you were self-employed or a partner, you may be able to take this deduction.' A partner's plan rests on K-1 earnings, refused by scope.k1 ('income or a loss from a partnership, an S corporation ...'), and a Schedule F farmer is refused by scope.farm (both in scope.schedule1)."
     },
     {
      "n": 1,
      "kind": "NARROW",
-     "class": "accepted residual",
-     "evidence": "(same claim as an earlier subject, rechecked) Without a 2025 Schedule C the tool has no QBI (Schedule F, K-1 and Schedule E QBI refused, qbi.yaml:205); the unreported carryforward changes only Form 8995 line 16. Low."
+     "class": "out of scope",
+     "evidence": "i8995 p. 3 lists 'sections 163(j), 179, 461(l), 465, 469, 704(d), and 1366(d)'. Without a Schedule C: 704(d)/1366(d) losses come only on a K-1 (scope.k1); passive losses are refused by scope.passive (asked under scope.business_before, which a closed business answers Yes); a 461(l) loss carried as an NOL is refused by s1.nol_ebl_if_nol ('A net operating loss from an excess business loss is taken into the qualified business income of the year it is deducted; that is outside this tool'); a rental trade or business is refused in sche.yaml; an at-risk loss allowed this year is deducted on that activity's Schedule C, which opens the gate."
     },
     {
      "n": 2,
      "kind": "NARROW",
-     "class": "out of scope",
-     "evidence": "(same claim as an earlier subject, rechecked) IDCs and mining or circulation costs through a K-1 are refused by scope.k1; a working interest on Schedule E by the royalty working-interest refusal (questions.yaml:222)."
+     "class": "defect: ",
+     "evidence": "i8995a p. 6: 'This includes prior year loss carryforwards even if the loss was unreported or the trade or business that generated the loss is no longer in existence'. A filer with no 2025 Schedule C who files Form 8995 for section 199A dividends (qbi.dividends) or a reported carryforward is not asked qbi.unreported_loss and not refused; K-1, Schedule F and business-rental QBI are refused, so only line 3/16 can be wrong, and with no 2025 QBI only the printed line 16 carryforward is understated. Low; related to BUG-1061/BUG-1142 (fixed for Schedule C returns)."
     },
     {
      "n": 3,
      "kind": "NARROW",
      "class": "out of scope",
-     "evidence": "(same claim as an earlier subject, rechecked) A fishing partnership's income comes on a K-1 (scope.k1); Schedule J is an election that only lowers tax, so a vessel lessor's tax is correct without it."
+     "evidence": "i6251 p. 7, Lines 2o, 2q, 2t. Outside Schedule C, IDC, mining and circulation costs come through a K-1 (scope.k1), Schedule F (scope.farm) or a working interest, which i1040sc p. 2 puts on Schedule C ('If you are filing Schedule C to report income and deductions from an oil or gas well in which you own a working interest') and royalty.business refuses on Schedule E; a royalty owner bears no drilling costs."
     },
     {
      "n": 4,
      "kind": "NARROW",
      "class": "out of scope",
-     "evidence": "(same claim as an earlier subject, rechecked) A partner's plan rests on K-1 earnings (scope.k1); a Schedule F farmer is refused by scope.farm (i1040gi p. 93)."
+     "evidence": "i1040sj p. 1: 'your trade or business of farming or fishing'. Partnership farming or fishing is refused by scope.k1 and farming (including crop-share rent, scope.farm help) by scope.farm; a vessel lease is personal-property rent refused by scope.rent_personal. A W-2 crew member paid by share of the catch is not offered the election, but Schedule J is optional (help: 'This is a choice ... to go on without it, answer No') and the tool refuses it on Yes, so the regular-tax return is still correct."
+    },
+    {
+     "n": 5,
+     "kind": "UNCLEAR",
+     "class": "presentation",
+     "evidence": "The prompt 'Is your business fishing, and do you (or, on a joint return, your spouse) choose to figure your tax by averaging its income over three years (Schedule J)?' asks about an optional election whose Yes only refuses; a No yields a correct return computed without the election, so no amount the source requires is lost. 'A business of yours' would read better for several Schedules C."
+    },
+    {
+     "n": 6,
+     "kind": "WIDE",
+     "class": "accepted WIDE",
+     "evidence": "With a Schedule C every gated question is asked and answered No, leaving each line zero (f1040s1 line 3, 'Business income or (loss). Attach Schedule C'); extra asking only."
     }
    ],
-   "subject_sha": "c48e88a7ea571ab737d1cea6c517c840555a8807d724a9a07896ab523658903b",
-   "adjudication": "release adjudication of the 2026-11-24 wave, 2026-11-25 (claude-opus-5-5, judgment, RUBRIC2)"
+   "bugs": [
+    "BUG-1507"
+   ],
+   "class": "defect: BUG-1507",
+   "subject_sha": "aeb1265e03b3c3bf7fff78341c8eb9b590d0960f634631ff2780c3b1057fdf0a",
+   "adjudication": "release agent of wave 2026-11-25 (claude-opus-5-5, judgment), 2026-11-30"
   },
   "unruled:gate:s1.hobby_any#1": {
    "reason": "Recreational farms are refused by scope.farm, and other not-for-profit activities reported as businesses are refused by the Schedule C screen.",
@@ -7613,35 +7645,43 @@
    "adjudication": "lane advfix sampled-review adjudication, 2026-11-23 (claude-opus-5-5, RUBRIC2)"
   },
   "unruled:gate:sb.foreign_any#1": {
-   "reason": "Owned entities and foreign insurance and shares are named in the gate help; Form 8814 is refused; territory accounts only widen.",
+   "reason": "The gate helpers' help (not shown to the reviewer) names owned companies, single-member LLCs, directly held foreign shares and estates abroad; Form 8814 is refused; the officer case only adds questions.",
    "findings": [
     {
      "n": 0,
      "kind": "NARROW",
      "class": "covered",
-     "evidence": "sb.account_any help: 'and one of a company, partnership or trust you own more than half of' (questions.yaml:1884), fincen114 p. 5, 'more than 50 percent'; BUG-0831 is fixed (BUG-1042)."
+     "evidence": "sb.account_any's help reads 'Count ... one of a company, partnership or trust you own more than half of', which is fincen114 p. 5 financial interest through a corporation owned more than 50 percent; the reviewer's prompt showed only the gate's computed condition, not its helpers' help."
     },
     {
      "n": 1,
      "kind": "NARROW",
      "class": "out of scope",
-     "evidence": "(same claim as an earlier subject, rechecked) Form 8814 is refused for every filer: scope.f8814."
+     "evidence": "Form 8814 is refused for the whole return: scope.f8814 feeds scope.other_line16, refused by scope.ready_other_line16, so i8938 p. 8 'If you file Form 8814 ... you have an interest in any specified foreign financial asset held by the child' never applies to a computed return."
     },
     {
      "n": 2,
-     "kind": "UNCLEAR",
+     "kind": "NARROW",
      "class": "covered",
-     "evidence": "sb.asset_any help: 'shares of a foreign company not held in a U.S. brokerage account, a foreign life insurance policy' and tick 'money owed to you by someone abroad' (questions.yaml:1889-1890); i8938 p. 7."
+     "evidence": "sb.asset_any's help says 'Count what your single-member LLC holds' (i8938 p. 8, disregarded entity) and sb.account_any counts an account of 'a ... trust you own more than half of'. The remaining case, foreign assets other than accounts held in a domestic grantor trust (i8938 p. 8, 'If you are considered the owner under the grantor trust rules'), is included in the low bug filed with the false-no ruling of this gate."
     },
     {
      "n": 3,
+     "kind": "UNCLEAR",
+     "class": "covered",
+     "evidence": "sb.asset_any's help: 'For example shares of a foreign company not held in a U.S. brokerage account, a foreign life insurance policy, a loan to a relative abroad, or a share of an estate abroad, even if nothing has been paid yet' (i8938 p. 7)."
+    },
+    {
+     "n": 4,
      "kind": "WIDE",
      "class": "accepted WIDE",
-     "evidence": "(same claim as an earlier subject, rechecked) Territory accounts or a directorship open the gate with nothing to report; extra questions only."
+     "evidence": "An officer or director of a foreign corporation answers sb.company_any Yes and is then asked about line 7a, the FBAR and Form 8938 (i1040sb p. 2); extra questions, no value; the Form 5471 refusal on that branch is correct."
     }
    ],
-   "subject_sha": "be017bad7cedb6bb4d87bb5e55c9d98c3aa8598acd9b6b6a4b1a5d25fe042eb0",
-   "adjudication": "release adjudication of the 2026-11-24 wave, 2026-11-25 (claude-opus-5-5, judgment, RUBRIC2)"
+   "bugs": [],
+   "class": "no defect",
+   "subject_sha": "47a179252d98641d8c175db90ce6e89ba8bb624ffe06296afb5c083b25ea8e58",
+   "adjudication": "release agent of wave 2026-11-25 (claude-opus-5-5, judgment), 2026-11-30"
   },
   "unruled:gate:sb.foreign_company_any#1": {
    "class": "defect (low): votes and indirect holdings are not named",
@@ -9289,27 +9329,25 @@
    "adjudication": "round F sampled-review adjudication, 2026-11-21 (Claude agents, RUBRIC2)"
   },
   "unruled:gate:sa.home_asked#1": {
-   "reason": "The boat/camper question and the tick heading name the spouse; business-only real estate only adds questions.",
-   "class": "no gate defect",
+   "reason": "The fallback question names the spouse; the computed condition is wide only.",
    "findings": [
     {
      "n": 0,
      "kind": "UNCLEAR",
      "class": "model error",
-     "evidence": "The tick group heading is 'Do any of these apply to you (or, on a joint return, your spouse) for 2025?' and the sa.home_other prompt reads 'did you (or, on a joint return, your spouse) pay interest on a loan for a boat, camper or mobile home'.",
-     "bugs": []
+     "evidence": "The fallback is asked as sa.home_other: 'In 2025, did you (or, on a joint return, your spouse) pay interest on a loan for a boat, camper or mobile home you can live in, or on a mortgage for a home that is in someone else's name?' (interview/2025/questions.yaml, sa.home_other prompt; forms/2025/sa.yaml source). The reviewer read the gate helper's short label, not the question."
     },
     {
      "n": 1,
      "kind": "WIDE",
      "class": "accepted WIDE",
-     "evidence": "Owning only business real estate opens the gated questions; amounts stay zero. Coverage cost only.",
-     "bugs": []
+     "evidence": "Owning only business or rental real estate opens the gated questions; i1040sca p. 6, Line 5b takes only 'real estate you own that wasn't used for business', so each gated amount is answered zero. Extra asking only."
     }
    ],
-   "subject_sha": "594fc1e8a1b14ee520fcfd7446d62e8668947f51ec77a050157c1322bae44244",
-   "adjudication": "lane L2 itemized sampled-review adjudication, 2026-11-24 (claude-opus-5-5, RUBRIC2)",
-   "bugs": []
+   "bugs": [],
+   "class": "no defect",
+   "subject_sha": "04ce5513d32d3a55519839c312247ebe9af5693a4faff3c77faa0b6353ab3212",
+   "adjudication": "release agent of wave 2026-11-25 (claude-opus-5-5, judgment), 2026-11-30"
   },
   "unruled:s3.section960c#2": {
    "reason": "The other line 13z items are asked by their own screens.",
@@ -10768,20 +10806,6 @@
     "BUG-1462"
    ]
   },
-  "unruled:gate:retirement.over59_all_year#1": {
-   "reason": "One extra question for a few filers born in early 1965; no amount dropped.",
-   "findings": [
-    {
-     "n": 0,
-     "kind": "WIDE",
-     "class": "accepted WIDE",
-     "evidence": "The birth year cannot place the 59½ date; a person born January to June 1965 is asked and answers No rightly."
-    }
-   ],
-   "bugs": [],
-   "subject_sha": "80abbd8f6ca7646a094edacf7d9d15034008683d679f630ecc4e12428ff16d16",
-   "adjudication": "lane lows-gr adjudication, wave 2026-11-25 (claude-opus-5-5, judgment, RUBRIC2)"
-  },
   "unruled:sc.at_risk_prior#1": {
    "reason": "Covered or low: recapture is caught by sc.at_risk; the spouse's returns and an unfiled Form 6198 filed as one low.",
    "findings": [
@@ -10857,6 +10881,285 @@
    "class": "low defect: BUG-1493",
    "subject_sha": "1eb4a3f2d120f07d951cd24b2f026c0d9016f8058ab354dc901d34294cf85f78",
    "adjudication": "lane lows-sz (claude-opus-5-5, judgment), 2026-11-30"
+  },
+  "unruled:gate:dependent.born_died#1": {
+   "reason": "The born/died branch skips dependent.placed but asks dependent.part_year_home, whose question already offers the time-since-placement test; nothing is lost.",
+   "findings": [
+    {
+     "n": 0,
+     "kind": "NARROW",
+     "class": "covered",
+     "evidence": "With born_died Yes, dependent.born_died_or_placed is true and dependent.hoh_part_year_relative asks dependent.part_year_home: \"Was your home this person's home for more than half of the part of 2025 they were alive (or, for a person adopted or placed with you in 2025, more than half of the time since the adoption or placement)\". The January-born child placed in August meets the parenthetical, so the filer answers Yes; placed_if_not_born_died has no other reader."
+    },
+    {
+     "n": 1,
+     "kind": "NARROW",
+     "class": "covered",
+     "evidence": "Same line: the foster child placed in October who died in November is \"a person ... placed with you in 2025\" and lived with the filer the whole time since placement, so dependent.part_year_home is answered Yes (i1040gi p. 15, \"more than half the time since the person was adopted or placed with you in 2025\")."
+    }
+   ],
+   "bugs": [],
+   "class": "no defect",
+   "subject_sha": "5048285424248dfedac1712e9878ce5d7549d9452afee48afe5fe076a1667c29",
+   "adjudication": "release agent of wave 2026-11-25 (claude-opus-5-5, judgment), 2026-11-30"
+  },
+  "unruled:gate:dependent.household_all_year#1": {
+   "reason": "Temporary absences, including a nursing-home stay, are stated in both questions behind the gate; the two WIDE findings cost only a question.",
+   "findings": [
+    {
+     "n": 0,
+     "kind": "UNCLEAR",
+     "class": "model error",
+     "evidence": "The first question's help says \"Time away at school, on vacation, on business, in hospital, in military service or in juvenile detention counts as living with you\", and the fallback actually shown (dependent.qr_all_year) asks \"Was this person away from your home in 2025 only for a temporary reason, yours or theirs: illness, school, work, vacation, military service, juvenile detention, or a stay in a nursing home for constant medical care?\" (p501 p. 19, Temporary absences). The reviewer saw only the line labels."
+    },
+    {
+     "n": 1,
+     "kind": "WIDE",
+     "class": "accepted WIDE",
+     "evidence": "A spouse cannot be a qualifying relative (p501 p. 19); asking dependent.lawful for such a person costs one question and changes no amount."
+    },
+    {
+     "n": 2,
+     "kind": "WIDE",
+     "class": "accepted WIDE",
+     "evidence": "A listed relative already meets the test by relationship (p501 p. 19, \"doesn't have to live with you all year\"); the extra lawfulness question changes no amount."
+    }
+   ],
+   "bugs": [],
+   "class": "no defect",
+   "subject_sha": "f88e9be2b5caff747f3f0758c2ede9a3106a0916649747435d7341c22f6a1f4f",
+   "adjudication": "release agent of wave 2026-11-25 (claude-opus-5-5, judgment), 2026-11-30"
+  },
+  "unruled:gate:dependent.self_support_view#1": {
+   "reason": "The three-answer design stands (docs/provisional/DECISIONS.md), but the plain question's help omits rules that make a person's own support larger than 'their own money' suggests; one low help defect.",
+   "findings": [
+    {
+     "n": 0,
+     "kind": "NARROW",
+     "class": "defect: ",
+     "evidence": "p501 p. 21: \"The total fair rental value of a person's home that the person owns is considered support contributed by that person.\" The plain question (\"out of their own money\") and its help omit it, so a filer can answer \"clearly less than half\" and dependent.self_support, which states the rule, is not asked."
+    },
+    {
+     "n": 1,
+     "kind": "NARROW",
+     "class": "defect: ",
+     "evidence": "p501 p. 21: \"Amounts veterans receive under the GI Bill for tuition payments and allowances while they attend school are included in total support.\" The help's only rule, \"A scholarship does not count as the person's own money\", invites leaving GI Bill benefits out of the person's share. Same help defect."
+    },
+    {
+     "n": 2,
+     "kind": "UNCLEAR",
+     "class": "defect: ",
+     "evidence": "p501 p. 20: \"include tax-exempt income, savings, and borrowed amounts used to support that person\" (Example 2, a $2,500 student loan). The help does not say borrowed money counts as the person's own. Same help defect."
+    },
+    {
+     "n": 3,
+     "kind": "UNCLEAR",
+     "class": "model error",
+     "evidence": "The question is not yes/no: dependent.self_support_view has three answers (\"No: clearly less than half\", \"Yes: clearly more than half\", \"It is close, or I am not sure\"), and \"the last answer\" is the unsure one that asks the full test."
+    }
+   ],
+   "bugs": [
+    "BUG-1503"
+   ],
+   "class": "defect: BUG-1503",
+   "subject_sha": "3f05d40fa3743b4fbf3989ffe118471ec25c64b523cd571e262a31fa06e1754f",
+   "adjudication": "release agent of wave 2026-11-25 (claude-opus-5-5, judgment), 2026-11-30"
+  },
+  "unruled:gate:dependent.supported_view#1": {
+   "reason": "The plain 'did you pay over half' question's help omits support credited to the filer (allotments, childcare, lump sums, property); one low help defect. The spouse finding is a per-dependent question under the joint-return rule.",
+   "findings": [
+    {
+     "n": 0,
+     "kind": "NARROW",
+     "class": "defect: ",
+     "evidence": "p501 p. 20: \"The part of the allotment contributed by the government and the part taken out of your military pay are both considered provided by you\"; quarters allowances \"are treated the same way\". The plain question's help is silent, so the government-funded part can be left out and the full test (dependent.supported, which states it) not reached."
+    },
+    {
+     "n": 1,
+     "kind": "NARROW",
+     "class": "defect: ",
+     "evidence": "p501 p. 20, Home for the aged: \"the amount of support you provide each year is the lump-sum payment divided by the relative's life expectancy\"; \"Did you pay ... in 2025\" reads as cash paid in 2025. Same help defect."
+    },
+    {
+     "n": 2,
+     "kind": "NARROW",
+     "class": "defect: ",
+     "evidence": "p501 p. 21, Childcare expenses: \"you can include these payments in the amount you provided for the support of your child or disabled dependent\"; the help's list of living costs omits it. Same help defect."
+    },
+    {
+     "n": 3,
+     "kind": "NARROW",
+     "class": "covered",
+     "evidence": "dependent.supported_view is asked per dependent (roster entry); under the rubric's joint-return rule a per-dependent \"you\" is not a defect, and the dependent is the joint return's. A remarried parent filing jointly is the same case (p501 p. 15, \"the support provided by your new spouse is treated as provided by you\")."
+    },
+    {
+     "n": 4,
+     "kind": "UNCLEAR",
+     "class": "defect: ",
+     "evidence": "p501 p. 21: \"Property provided as support is measured by its fair market value.\" \"Pay for living costs\" can be read as cash only; the full question states it. Same help defect."
+    },
+    {
+     "n": 5,
+     "kind": "WIDE",
+     "class": "accepted WIDE",
+     "evidence": "\"Close or not sure\" asks the full test, which may then be false (p501 p. 20, foster-care payments are support provided by the agency); this costs questions only."
+    }
+   ],
+   "bugs": [
+    "BUG-1504"
+   ],
+   "class": "defect: BUG-1504",
+   "subject_sha": "d87a5e8571f6bc482195ffa81552b8446937868f93c3682977cd405ee85963d2",
+   "adjudication": "release agent of wave 2026-11-25 (claude-opus-5-5, judgment), 2026-11-30"
+  },
+  "unruled:gate:sa.home_owner#1": {
+   "reason": "The owner branch reaches mortgage interest only through sa.mortgage_interest and sa.mortgage_unreported, which never say a boat or camper loan is a home mortgage (medium defect); a mobile home, a liveaboard boat as the owned home, and another person's mortgage are covered there.",
+   "findings": [
+    {
+     "n": 0,
+     "kind": "NARROW",
+     "class": "defect: ",
+     "evidence": "i1040sca p. 8, Line 8: 'A home mortgage is any loan that is secured by your main home or second home' and 'A home can be a house, condominium, cooperative, mobile home, boat, or similar property.' An owner of a house or land with a boat or camper second home skips sa.home_other; sa.mortgage_interest (help 'Only loans on your main home and one second home count') and sa.mortgage_unreported ('mortgage interest ... that no Form 1098 in your name shows, for example to a person who sold you the home') never name such a loan, so without a Form 1098 the interest is dropped rather than refused. No existing entry (BUG_INVENTORY searched for home_other, boat, camper)."
+    },
+    {
+     "n": 1,
+     "kind": "NARROW",
+     "class": "covered",
+     "evidence": "An owner paying interest on a mortgage in another person's name reaches sa.mortgage_unreported: 'Did you ... pay mortgage interest or points in 2025 that no Form 1098 in your name shows, for example ... on a loan whose Form 1098 went to a co-borrower', which fits that loan word for word; a Yes refuses (i1040sca p. 8, Line 8b)."
+    },
+    {
+     "n": 2,
+     "kind": "UNCLEAR",
+     "class": "covered",
+     "evidence": "A filer whose only home is a liveaboard boat and who answers Yes to owning a home has treated the boat as the home, and is then asked sa.mortgage_interest for 'home mortgage interest' (help: 'Only loans on your main home and one second home count') and sa.mortgage_unreported for interest no Form 1098 shows; the boat loan is that home's loan (i1040sca p. 8, 'A home can be a ... boat')."
+    },
+    {
+     "n": 3,
+     "kind": "UNCLEAR",
+     "class": "covered",
+     "evidence": "A mobile-home owner told by the help to answer Yes is asked for 'home mortgage interest' on the loans on 'your main home and one second home' (sa.mortgage_interest) and for interest no Form 1098 shows (sa.mortgage_unreported, Yes refuses); the loan on the mobile home they own is their home loan. i1040sca p. 8: 'A home can be a house, condominium, cooperative, mobile home'."
+    }
+   ],
+   "bugs": [
+    "BUG-1508"
+   ],
+   "class": "defect: BUG-1508",
+   "subject_sha": "6d141234d7c2bcdf5d3cd1761d7892303fdfb5e9a6066cf81e1602dea8279ae0",
+   "adjudication": "release agent of wave 2026-11-25 (claude-opus-5-5, judgment), 2026-11-30"
+  },
+  "unruled:f8962.married_this_year#1": {
+   "reason": "Asked only on a joint return (f8962.marriage). The extra refusals are WIDE. The missing first-full-month example could only lose an optional election.",
+   "findings": [
+    {
+     "n": 0,
+     "kind": "WIDE",
+     "class": "model error",
+     "evidence": "f8962.marriage asks the question only when f1040.status = mfj, and is f8962.no on every other status, so a married-filing-separately couple is never asked and never refused. The prompt showed f1040.status as the gate, but the reviewer missed that only the mfj branch asks."
+    },
+    {
+     "n": 1,
+     "kind": "WIDE",
+     "class": "accepted WIDE",
+     "evidence": "i8962 p. 13, Table 4, Q5: if no APTC was paid, \"You are not eligible to elect the alternative calculation.\" The question does not ask about APTC, so such a couple is refused although the general rules would apply. That loses coverage but no amount."
+    },
+    {
+     "n": 2,
+     "kind": "WIDE",
+     "class": "accepted WIDE",
+     "evidence": "i8962 p. 5: \"Catastrophic health plans and stand-alone dental plans ... are not qualified health plans for purposes of the PTC.\" A Yes for such coverage only refuses a return that may have been computable. No amount changes."
+    },
+    {
+     "n": 3,
+     "kind": "UNCLEAR",
+     "class": "presentation",
+     "evidence": "i8962 p. 12 calls Part V \"an optional calculation that may allow you to repay less excess APTC than you would under the general rules\". A filer married July 15 who misreads \"first full month\" and answers No gets the general calculation, which is a correct return. The cost is a possibly lower repayment the filer was not offered. Adding the Table 4 example (\"if you got married on July 15, your first full month of marriage was August\", p. 13) to the help would close it."
+    }
+   ],
+   "bugs": [],
+   "class": "no defect",
+   "subject_sha": "11ff30e6e9d75372228588d8add26a7e66298cfeb4a4e5f08749f550cbcc6d7a",
+   "adjudication": "release agent of wave 2026-11-25 (claude-opus-5-5, judgment), 2026-11-30"
+  },
+  "unruled:gate:s3.any_under65#1": {
+   "reason": "A decedent born in 1960 counts as a senior by birth year, so the credit question is still asked. The disability question is reached only when nobody on the return is 65 or older.",
+   "findings": [
+    {
+     "n": 0,
+     "kind": "NARROW",
+     "class": "covered",
+     "evidence": "s3.seniors counts person.age65, which is by birth year only (\"Born before January 2, 1961\"; it does not read person.died_before_65). A decedent born in 1960 therefore makes s3.any_senior true. s3.elderly_ask then takes s3.any_senior, s3.elderly_credit is asked, and wanting Schedule R refuses (s3.elderly_credit_if_asked). Nothing is dropped. BUG-0620 (open, low) item 9 describes this person as \"counted neither as 65 nor as under 65\", which does not match the tree."
+    },
+    {
+     "n": 1,
+     "kind": "WIDE",
+     "class": "model error",
+     "evidence": "s3.elderly_ask reaches s3.disability_if_under65 only when s3.any_senior is false, so everyone on a return that reaches the disability question is under 65. An older spouse cannot answer it. The help also says \"Yes if a person under 65 ...\"."
+    }
+   ],
+   "bugs": [],
+   "class": "no defect",
+   "subject_sha": "5796b0e62d2b889110235af46b0479ce4e32525fae7f07781cdfc4848081713b",
+   "adjudication": "release agent of wave 2026-11-25 (claude-opus-5-5, judgment), 2026-11-30"
+  },
+  "unruled:f5695.separate_homes#1": {
+   "reason": "Accepted WIDE for spouses with separate homes and costs at only one; the part-year reading can only under-credit a rare filer.",
+   "findings": [
+    {
+     "n": 0,
+     "kind": "WIDE",
+     "class": "accepted WIDE",
+     "evidence": "i5695 p. 3: 'If both you and your spouse owned and lived apart in separate main homes, the limit on the amount of the credit applies to each of you separately'; with qualifying costs at only one home the single form's limits are that spouse's limits, so the refusal of f5695.line30 costs coverage, never a value."
+    },
+    {
+     "n": 1,
+     "kind": "UNCLEAR",
+     "class": "accepted residual",
+     "evidence": "A couple who separated during 2025 and made qualifying improvements at both homes may answer No ('Did you and your spouse both own and live apart in separate main homes in 2025?') and get one joint limit instead of two (i5695 p. 3); the credit can only be understated, and the case (joint filers who separated mid-year with qualifying costs at both homes) is rare. A Yes refuses."
+    }
+   ],
+   "bugs": [],
+   "class": "no defect",
+   "subject_sha": "743cfe558ee59035e6fdc0ba23790441501399970fa0e014cef684fbf24b9246",
+   "adjudication": "release agent of wave 2026-11-25 (claude-opus-5-5, judgment), 2026-11-30"
+  },
+  "unruled:gate:qbi.has_amount#1": {
+   "reason": "Every source of QBI the gate leaves out (Schedule F, K-1, PTP, rental trade or business) is refused upstream; the patron question only matters with Schedule C QBI.",
+   "findings": [
+    {
+     "n": 0,
+     "kind": "NARROW",
+     "class": "out of scope",
+     "evidence": "Schedule F is refused by scope.farm and K-1 QBI by scope.k1 (both through scope.schedule1), and a rental run as a business by sche.qbi_business ('A rental that is a trade or business is outside this tool'); qbi.unsupported's label says so: 'Qualified business income ... other than section 199A dividends and the Schedule C businesses is refused by the scope questions on Schedule E, Schedule K-1 and Schedule F income'. i8995 p. 3 patron reduction therefore never applies to a computed return outside the gate."
+    },
+    {
+     "n": 1,
+     "kind": "NARROW",
+     "class": "out of scope",
+     "evidence": "PTP income comes only on a K-1 (scope.k1); a REIT/PTP loss carryforward is asked by qbi.reit_loss, gated only by qbi.prior_form, and refused through qbi.unsupported; a qualified business loss carryforward with no current QBI only carries forward (i8995 p. 4, line 3), so patron status changes no amount."
+    },
+    {
+     "n": 2,
+     "kind": "SOURCE",
+     "class": "out of scope",
+     "evidence": "The gate is narrower than i8995 p. 1 ('You have QBI, qualified REIT dividends, or qualified PTP income or loss') only by sources the tool refuses (scope.farm, scope.k1, sche.qbi_business); for every computed return the two conditions agree."
+    },
+    {
+     "n": 3,
+     "kind": "UNCLEAR",
+     "class": "covered",
+     "evidence": "The help shown with qbi.coop_patron says 'This means an agricultural or horticultural cooperative; a person who sells to it, buys from it or belongs to it is its \"patron\"', matching f8995 p. 1."
+    },
+    {
+     "n": 4,
+     "kind": "WIDE",
+     "class": "accepted WIDE",
+     "evidence": "A Schedule C with no positive QBI is still asked the patron question (i8995 p. 4, line 4); this costs one question, never a value."
+    }
+   ],
+   "bugs": [],
+   "class": "no defect",
+   "subject_sha": "41b043b01353107b04942ad2a1103d1e6fe28c1e69f08cfe9cb58d6fd43641bd",
+   "adjudication": "release agent of wave 2026-11-25 (claude-opus-5-5, judgment), 2026-11-30"
   }
  },
  "baseline": {

@@ -1,0 +1,12 @@
+```yaml
+verdict: "NARROW"
+findings:
+  - kind: "NARROW"
+    situation: "A dependent the filer claims paid their own college tuition in 2025, and neither the filer nor the spouse paid any of it."
+    irs_text: "ny_it201i p. 19, Line 68: \"Did you or your spouse or any dependents pay college tuition expenses during 2025? ... If Yes, and you did not claim the college tuition itemized deduction on Form IT-196, complete Form IT-272\""
+    why: "The New York screen sends the filer to Form IT-272 when a dependent paid. The tool asks only whether 'you (or, on a joint return, your spouse)' paid 'yourselves', so this filer truthfully answers NO and line 68 is set to $0."
+  - kind: "UNCLEAR"
+    situation: "The filer or spouse paid tuition with student-loan proceeds, or a relative paid it on their behalf. The filer may not count that as paying it 'yourselves'."
+    irs_text: "ny_it201i p. 19, Line 68: \"Did you or your spouse or any dependents pay college tuition expenses during 2025?\""
+    why: "The gate's help tells the filer to count tuition 'paid by anyone, including with a loan'. The follow-up's 'pay any of it yourselves' can then be read as excluding loan-financed or third-party payments, which may still count as paid for the Line 68 screen."
+```

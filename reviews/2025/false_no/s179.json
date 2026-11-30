@@ -2,7 +2,7 @@
  "form": "s179",
  "reviews": {
   "gate:s179.prior_form_if_before": {
-   "subject_sha": "1f0d0771f7677db077e4843ea7d0f3933006af897a5862ff78f6ff4f526a16de",
+   "subject_sha": "0d27f06d3ee63199a0e32ac01e0089c7c2f9feea8b0ceb076c455f0f815bcedb",
    "samples": [
     {
      "verdict": "FALSE_NO",
@@ -10,50 +10,60 @@
       {
        "kind": "FALSE_NO",
        "pattern": "5",
-       "who": "An Armed Forces reservist, qualified performing artist, fee-basis state or local official, or employee with impairment-related work expenses. Before 2025 they elected section 179 on equipment or a vehicle used in their employment and claimed it through Form 2106. Low wages that year left part of the expense disallowed by the business income limitation, so line 13 of their last Form 4562 shows a carryover.",
-       "why_no": "They were employees and never owned a business, a farm, a rental property, or a share of a partnership or an S corporation. The scope question correctly gets a no, so the tool never asks about line 13.",
+       "who": "A W-2 employee, or the spouse on a joint return, who before 2018 elected section 179 on Form 2106 for equipment used only in their job, such as tools or a computer. They had low wages that year, so part of the deduction was disallowed and carried forward on line 13. They have never owned a business, farm, rental, partnership or S corporation share, or trust or estate interest.",
+       "why_no": "The scope question lists only ownership of a business, farm, rental property, entity share, or trust or estate interest. Property used as an employee fits none of these, so the truthful answer is no and the carryover question is never asked.",
        "line": "s179.carryover_if_prior_form",
-       "irs_text": "i4562 (2025) p. 5, Line 10: \"The carryover of disallowed deduction from 2024 is the amount of section 179 property, if any, you elected to expense in previous years that was not allowed as a deduction because of the business income limitation. If you filed Form 4562 for 2024, enter the amount from line 13 of your 2024 Form 4562.\"",
+       "irs_text": "i4562 (2025) p. 5, Line 10: \"the amount of section 179 property, if any, you elected to expense in previous years that was not allowed as a deduction because of the business income limitation. If you filed Form 4562 for 2024, enter the amount from line 13 of your 2024 Form 4562.\"",
        "severity": "high",
-       "fix": "Ask the fact the filer can check, with no ownership precondition: \"Did you (or, on a joint return, your spouse) file a Form 4562 for any year before 2025?\" If yes, ask for line 13 of the 2024 form, or of the last form filed. At minimum, add \"or claim business expenses as an employee on Form 2106\" to the scope question."
+       "fix": "Gate directly on the fact the filer can check: \"Does line 13 of your (or, on a joint return, your spouse's) 2024 Form 4562, or of the last Form 4562 either of you filed, show an amount?\" Otherwise add \"or used property in your work as an employee\" to the scope question."
       },
       {
        "kind": "UNCLEAR",
-       "pattern": "8",
-       "who": "A freelancer, independent contractor, or gig worker (for example, a rideshare driver) who filed Schedule C before 2025. They elected section 179 on a vehicle or equipment, and the expense exceeded their net business income plus wages, leaving a carryover on line 13 of Form 4562.",
-       "why_no": "Many self-employed people do not think they \"own a business\". They would say they \"did contract work\" or \"drove for an app\", so they answer no to \"own a business\".",
+       "pattern": "6",
+       "who": "A freelancer, independent contractor, gig worker or consultant who filed Schedule C before 2025 and elected section 179 on equipment, such as a camera, vehicle or computer. The election was limited by income and left a carryover.",
+       "why_no": "They do not think of themselves as having \"owned a business\". They see themselves as self-employed or doing contract work, so they read the list as not covering them.",
        "line": "s179.carryover_if_prior_form",
        "irs_text": "i4562 (2025) p. 5, Line 10: \"enter the amount from line 13 of your 2024 Form 4562.\"",
        "severity": "medium",
-       "fix": "Reword the scope question as \"…own a business or work for yourself (including freelance, contract, or gig work, or anything reported on Schedule C or Schedule F)…\". Better, gate on whether a Form 4562 was ever filed."
+       "fix": "Reword to \"own or run a business, including self-employment, freelance, contract or gig work reported on Schedule C or Schedule F\"."
       },
       {
        "kind": "UNCLEAR",
        "pattern": "6",
-       "who": "A member of a multi-member LLC, an LLP partner, or a co-venturer in an informal joint venture taxed as a partnership. Their Schedule K-1 (Form 1065) passed through a section 179 deduction that the business income limitation partly disallowed, so it carried over on their Form 4562.",
-       "why_no": "They hold an \"LLC membership\" or a \"stake in a venture\" and do not read that as \"a share of a partnership\".",
+       "who": "A member of a multi-member LLC taxed as a partnership who received a Schedule K-1 (Form 1065) with a section 179 deduction that was limited at the partner level and carried over.",
+       "why_no": "They own \"an LLC interest\", not \"a share of a partnership\", and do not know the LLC is a partnership for tax purposes.",
        "line": "s179.carryover_if_prior_form",
-       "irs_text": "i4562 (2025) p. 5, Line 6: \"To report your share of a section 179 expense deduction from a partnership or an S corporation, enter 'from Schedule K-1 (Form 1065)'…\"; Line 10: \"enter the amount from line 13 of your 2024 Form 4562.\"",
+       "irs_text": "i4562 (2025) p. 5, Line 6 column (c): \"To report your share of a section 179 expense deduction from a partnership or an S corporation, enter 'from Schedule K-1 (Form 1065)'...\"; Line 10: \"enter the amount from line 13 of your 2024 Form 4562.\"",
        "severity": "medium",
-       "fix": "Add to the scope question: \"(including an LLC, LLP, or joint venture, or anything that sent you a Schedule K-1 from Form 1065 or Form 1120-S)\"."
+       "fix": "Ask whether the filer or spouse received a Schedule K-1 (Form 1065 or 1120-S), including from an LLC."
       },
       {
        "kind": "UNCLEAR",
        "pattern": "6",
-       "who": "An individual who before 2025 leased out equipment, vehicles, or other personal property as a noncorporate lessor and elected section 179 on it. Part of that expense was disallowed and carried over.",
-       "why_no": "They read \"a rental property\" as real estate and do not think occasional equipment leasing counts as \"a business\", so they answer no.",
+       "who": "A statutory employee (Form W-2 box 13 checked) who reports on Schedule C, or the owner of an oil and gas working interest, who elected section 179 and has a carryover on line 13.",
+       "why_no": "A statutory employee sees a W-2 and thinks of themselves as an employee. A working-interest owner thinks of the interest as an investment. Neither reads \"own a business\" as describing them.",
        "line": "s179.carryover_if_prior_form",
        "irs_text": "i4562 (2025) p. 5, Line 10: \"the amount of section 179 property, if any, you elected to expense in previous years that was not allowed as a deduction because of the business income limitation.\"",
        "severity": "medium",
-       "fix": "Reword \"a rental property\" as \"property you rented or leased to others (real estate, equipment, vehicles, or other property)\". Alternatively, gate on whether a Form 4562 was ever filed."
+       "fix": "Use the fact-based gate: \"Did you or your spouse file Form 4562 in any earlier year?\" Then ask about line 13 of the 2024 Form 4562, or of the last one filed."
+      },
+      {
+       "kind": "UNCLEAR",
+       "pattern": "7",
+       "who": "A filer whose scope answer is yes but who does not know what \"a section 179 deduction still carried over\" means. Their preparer filed the earlier Form 4562 and it shows an amount on line 13.",
+       "why_no": "\"Still carried over\" is a legal classification. A filer who remembers taking depreciation but never heard the term \"carryover\" answers no without looking at line 13.",
+       "line": "s179.carryover_if_prior_form",
+       "irs_text": "i4562 (2025) p. 5, Line 10: \"If you filed Form 4562 for 2024, enter the amount from line 13 of your 2024 Form 4562.\"",
+       "severity": "medium",
+       "fix": "Word the inner question as a check: \"Look at line 13 of your (or your spouse's) 2024 Form 4562, or of the last one filed. Is there an amount other than zero?\""
       }
      ],
-     "prompt_sha": "1cdd08ccdbc745d74e57d774b897dcc710b74d0192162bf406fab35dc743246e",
+     "prompt_sha": "59fae5227bc19001db977448a77d4bbc848d5e27677dea25cf1def9708900445",
      "system_sha": "b4c469b3fc4a3db583b7958f8460c453eb4e63fa5f23e2ab5eedc930fe1423ad",
      "model": "claude-opus-5-5",
-     "cost": 0.089896,
-     "date": "2026-11-15",
-     "response": "reviews/raw/transcription/false_no/gate_s179.prior_form_if_before.1f0d0771f767.1.response.txt"
+     "cost": 0.093216,
+     "date": "2026-11-30",
+     "response": "reviews/raw/transcription/false_no/gate_s179.prior_form_if_before.0d27f06d3ee6.1.response.txt"
     }
    ],
    "condition": "s179.prior_form_if_before",

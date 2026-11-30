@@ -1,0 +1,16 @@
+```yaml
+verdict: "WIDE"
+findings:
+  - kind: "WIDE"
+    situation: "A fiscal-year filer pays the balance after April 15, 2026 but by the fiscal-year return's own due date, so no late payment penalty or interest is owed, yet the question makes them answer YES."
+    irs_text: "Question: \"Will you pay the New York tax you owe after April 15, 2026\"; ny_it201 p. 1: \"For the full year January 1, 2025, through December 31, 2025, or fiscal year beginning .... and ending ....\"; ny_it201i p. 24 Line 82: \"If you owe a late filing penalty, late payment penalty, or interest\""
+    why: "The payment clause uses a fixed calendar date instead of the return's actual due date. A fiscal-year return falls due after April 15, 2026, so paying by its real deadline creates no line 82 amount, but the filer is still refused."
+  - kind: "WIDE"
+    situation: "A filer whose payment deadline is postponed (for example by combat-zone service or a declared-disaster postponement) pays after April 15, 2026 but within the postponed period, so no penalty or interest is due, yet the filer must answer YES."
+    irs_text: "Question: \"Will you pay the New York tax you owe after April 15, 2026\"; ny_it201i p. 24: \"To avoid interest and penalty charges, you must file your return and pay the total amount you owe by April 15, 2026.\""
+    why: "The fixed date ignores postponed deadlines. Payments made within the postponed period produce a zero line 82, which the tool computes correctly, but these filers are still refused."
+  - kind: "UNCLEAR"
+    situation: "A filer with a filing extension (Form IT-370) who paid everything by April 15 and files after April 15 but before the extended deadline cannot tell whether \"its due date\" means April 15 or the extended date."
+    irs_text: "ny_it201 p. 4 line 75: \"Total estimated tax payments and amount paid with Form IT-370\"; ny_it201i p. 24: \"You must specify a future payment date up to and including April 15, 2026.\""
+    why: "If the filer reads \"due date\" as April 15, they answer YES even though no late filing penalty applies. If they read it as the extended date, they answer NO, which is the correct answer."
+```

@@ -1,0 +1,20 @@
+```yaml
+verdict: "FALSE_NO"
+findings:
+  - kind: "FALSE_NO"
+    pattern: "5"
+    who: "A person, or a spouse on a joint return, who overcontributed to an HSA for 2024 or earlier and never removed the excess. In 2025 they were on Medicare or had no high-deductible plan, so nobody contributed, and they took no distributions. The money still sits in the HSA at December 31, 2025."
+    why_no: "Form 8889 is needed only for 2025 contributions, 2025 distributions, or income from losing eligibility. With no 2025 activity, the filer and the tool enter no Form 8889. The computed gate 'Number of Forms 8889 entered for this person > 0' is then false, so the prior-excess question is never asked. The dormant account is exactly the case where the excess never gets used up."
+    line: "person.x_hsa_prior_excess_if_hsa"
+    irs_text: "f5329 (2025) p. 2, Part VII: 'Complete this part if ... you had an amount on line 49 of your 2024 Form 5329'; line 42 'Enter the excess contributions from line 48 of your 2024 Form 5329'; line 43 enters the shortfall below the 'maximum allowable contribution', which is zero for an ineligible person; line 49 'Enter 6% (0.06) of the smaller of line 48 or the value of your HSAs on December 31, 2025'"
+    severity: "high"
+    fix: "Do not gate on whether Form 8889 was entered. Gate on whether the person has ever had an HSA that still holds money at the end of 2025, or had an amount on line 48 or 49 of a 2024 Form 5329, asked of 'you or your spouse'. Otherwise, ask the prior-excess question of everyone whose 2024 return included Form 5329 Part VII."
+  - kind: "FALSE_NO"
+    pattern: "5"
+    who: "A person still HSA-eligible in 2025, with a 2024 excess carried into the account, who made no 2025 contributions and took no 2025 distributions, so they entered no Form 8889."
+    why_no: "With no 2025 HSA activity, no Form 8889 is entered and the gate is false. Line 42 still carries the 2024 excess, and line 43 still has to be computed against the 2025 limit."
+    line: "person.x_hsa_prior_excess_if_hsa"
+    irs_text: "f5329 (2025) p. 2, line 42 'Enter the excess contributions from line 48 of your 2024 Form 5329'; line 43 'If the contributions to your HSAs for 2025 are less than the maximum allowable contribution, see instructions'"
+    severity: "medium"
+    fix: "Use the same broader gate as above: any open HSA with money in it, or a 2024 Form 5329 line 48 or 49 amount. Do not condition on a 2025 Form 8889."
+```

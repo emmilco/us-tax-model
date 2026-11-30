@@ -1,5 +1,134 @@
 [
  {
+  "screen": "gate:f1040.status",
+  "subject_sha": "41595adff5d34e8473da598ae6b95c8d2ac69b4f3e5540a6e563ef5bec8f7805",
+  "samples": [
+   {
+    "verdict": "NARROW",
+    "findings": [
+     {
+      "kind": "NARROW",
+      "situation": "A married couple files jointly on the federal return but separately in New York (for example, one spouse is a New York resident and the other is a nonresident), so the filer checks New York filing status ③ but answered 'mfj' to the federal filing-status question and is never asked whether the spouse itemizes.",
+      "irs_text": "ny_it201i p. 11, Notes: \"If you are married and filing separate returns (filing status ③), both of you must take the standard deduction unless both of you choose to itemize deductions on your New York returns.\"",
+      "why": "The rule turns on the New York filing status (③), but the gate reads the federal Form 1040 status. A federal joint filer can still be married filing separately in New York, so the spouse-itemizes line is forced to false where the New York text makes it matter."
+     }
+    ],
+    "prompt_sha": "de1c75b7a5277466dd1cc8dee68cb43503acb82624744c1077d3c8bb486f2c52",
+    "system_sha": "284afe417baac12b9089ad6adef77bd78e1e91f7560f897fe28e6d7cde69299e",
+    "cost": 0.06214,
+    "model": "claude-opus-5-5",
+    "date": "2026-11-30",
+    "response": "reviews/raw/transcription/ny/screens/gate_f1040.status.41595adff5d3.1.response.txt"
+   }
+  ],
+  "kind": "gate",
+  "condition": "f1040.status",
+  "lines": [
+   "ny_it201.spouse_itemizes_if_mfs"
+  ],
+  "inputs": [
+   "ny_it201.ask.spouse_itemizes"
+  ],
+  "used": [
+   {
+    "doc": "f1040",
+    "revision": "2025; created 2025-09-05",
+    "text_sha256": "ac32f00aed489e0722d0b409c0eb12915801d66f3a2fab05bc8391af61426383",
+    "pages": [
+     1,
+     2
+    ],
+    "how": "whole document",
+    "locators": [
+     "Form 1040, Filing Status"
+    ],
+    "cols_pages": [],
+    "cols_sha256": "72926cc2b256a68592e6cf0f2aa384ef8371eec968a0c8c62e050edf5bfea76a"
+   },
+   {
+    "doc": "ny_it201i",
+    "revision": "Form IT-201-I (2025), Instructions for Form IT-201 (including instructions for Forms IT-195 and IT-201-ATT), 41 pages; final 2025 edition; PDF modified 2025-11-20",
+    "text_sha256": "05f677379d60faca0da08ac2dc171a937cf56878f73956511975c1dcc48aeff9",
+    "pages": [
+     10,
+     11
+    ],
+    "how": "cited pages",
+    "locators": [
+     "p. 10, Line 34, \"You may take either the New York standard deduction or the New York itemized deduction.\"",
+     "p. 11, Notes, \"both of you must take the standard deduction unless both of you choose to itemize deductions on your New York returns.\""
+    ],
+    "cols_pages": [
+     10
+    ],
+    "cols_sha256": "460f67bd9e14ac9d7ed2e001426510569307546a5c2cf0a97784808e2678eeaf"
+   }
+  ]
+ },
+ {
+  "screen": "gate:f8863.paid",
+  "subject_sha": "8d401c1bb673834fb81f6a736b6fe57bb86a24381d346dbe9e7053f10986ac2e",
+  "samples": [
+   {
+    "verdict": "COVERS",
+    "findings": [
+     {
+      "kind": "WIDE",
+      "situation": "Tuition is paid for the filer or a dependent only by an unrelated third party, or only books and supplies were bought with no tuition charged, so the gate holds but line 68 asks whether the filer, spouse or dependents paid college tuition.",
+      "irs_text": "ny_it201i p. 19, Line 68: \"Did you or your spouse or any dependents pay college tuition expenses during 2025?\"",
+      "why": "The gate counts tuition paid by anyone and also counts fees, books and equipment without tuition, which is broader than the line 68 question. The gated question then resolves this, so it only costs an extra question."
+     }
+    ],
+    "prompt_sha": "34b44d5cf82bf89ddfc9fb790de9c83edda6a78921f427b3c55943010cbeecf5",
+    "system_sha": "284afe417baac12b9089ad6adef77bd78e1e91f7560f897fe28e6d7cde69299e",
+    "cost": 0.047692,
+    "model": "claude-opus-5-5",
+    "date": "2026-11-30",
+    "response": "reviews/raw/transcription/ny/screens/gate_f8863.paid.8d401c1bb673.1.response.txt"
+   }
+  ],
+  "kind": "gate",
+  "condition": "f8863.paid",
+  "lines": [
+   "ny_it201.gate.college_tuition"
+  ],
+  "inputs": [
+   "ny_it201.ask.college_tuition"
+  ],
+  "used": [
+   {
+    "doc": "i8863",
+    "revision": "2025",
+    "text_sha256": "71d45c0b03b4521697e7f4fd52bbcc489d7dac6a3645b6d36f514ae5992e2e4d",
+    "pages": [
+     2
+    ],
+    "how": "cited pages",
+    "locators": [
+     "p. 2, Who Can Claim an Education Credit, \"You may be able to claim an education credit if you, your spouse, or a dependent you claim on your tax return was a student enrolled at or attending an eligible educational institution.\""
+    ],
+    "cols_pages": [],
+    "cols_sha256": "6d486b4afb1f1647b7b99243cde905cf9def6b2813e5ed0bcb9925329c1e8a2b"
+   },
+   {
+    "doc": "ny_it201i",
+    "revision": "Form IT-201-I (2025), Instructions for Form IT-201 (including instructions for Forms IT-195 and IT-201-ATT), 41 pages; final 2025 edition; PDF modified 2025-11-20",
+    "text_sha256": "05f677379d60faca0da08ac2dc171a937cf56878f73956511975c1dcc48aeff9",
+    "pages": [
+     19
+    ],
+    "how": "cited pages",
+    "locators": [
+     "p. 19, Line 68, \"Did you or your spouse or any dependents pay college tuition expenses during 2025?\""
+    ],
+    "cols_pages": [
+     19
+    ],
+    "cols_sha256": "460f67bd9e14ac9d7ed2e001426510569307546a5c2cf0a97784808e2678eeaf"
+   }
+  ]
+ },
+ {
   "screen": "gate:ny_it201.active_duty_possible",
   "subject_sha": "28563b89baeca56443684a92243a5b3c6bc8cdea0ed678ebc70e14b87d407633",
   "samples": [
@@ -394,6 +523,55 @@
     "cols_pages": [
      4,
      5
+    ],
+    "cols_sha256": "460f67bd9e14ac9d7ed2e001426510569307546a5c2cf0a97784808e2678eeaf"
+   }
+  ]
+ },
+ {
+  "screen": "gate:ny_it201.ask.use_tax_st141",
+  "subject_sha": "94b3c14733790c9582b88f948d75b0daf846126768db9ef771d761f4b358594b",
+  "samples": [
+   {
+    "verdict": "COVERS",
+    "findings": [
+     {
+      "kind": "WIDE",
+      "situation": "A purchase priced $990 plus $20 shipping (or any rental purchase not tied to rental real estate) leads a truthful filer to answer yes, so the exact-amount question is skipped even though the chart could still be used.",
+      "irs_text": "ny_it201i p. 18: \"You owe sales or use tax on an item or service costing $1,000 or more (excluding shipping and handling).\" / \"purchases related to a business not registered for sales tax purposes, rental real estate, or royalty activities.\"",
+      "why": "The gate's question leaves out the shipping-and-handling exclusion and says \"a rental\" rather than rental real estate, so it holds more broadly than the source. It still covers the gated line, because whenever the gate holds Form ST-141 is required and the wish to calculate exactly no longer matters."
+     }
+    ],
+    "prompt_sha": "6c2c63766e50fd625461689ec6bdcfc235f4d7a15fb029d323ce0ba5cab9c068",
+    "system_sha": "284afe417baac12b9089ad6adef77bd78e1e91f7560f897fe28e6d7cde69299e",
+    "cost": 0.035976,
+    "model": "claude-opus-5-5",
+    "date": "2026-11-30",
+    "response": "reviews/raw/transcription/ny/screens/gate_ny_it201.ask.use_tax_st141.94b3c1473379.1.response.txt"
+   }
+  ],
+  "kind": "gate",
+  "condition": "ny_it201.ask.use_tax_st141",
+  "lines": [
+   "ny_it201.use_tax_exact_if_small"
+  ],
+  "inputs": [
+   "ny_it201.ask.use_tax_exact"
+  ],
+  "used": [
+   {
+    "doc": "ny_it201i",
+    "revision": "Form IT-201-I (2025), Instructions for Form IT-201 (including instructions for Forms IT-195 and IT-201-ATT), 41 pages; final 2025 edition; PDF modified 2025-11-20",
+    "text_sha256": "05f677379d60faca0da08ac2dc171a937cf56878f73956511975c1dcc48aeff9",
+    "pages": [
+     18
+    ],
+    "how": "cited pages",
+    "locators": [
+     "p. 18, Line 59: Sales or use tax, \"You must use Form ST-141 to calculate your sales and use tax liability to be reported on this return if any of the following apply:\""
+    ],
+    "cols_pages": [
+     18
     ],
     "cols_sha256": "460f67bd9e14ac9d7ed2e001426510569307546a5c2cf0a97784808e2678eeaf"
    }
@@ -1003,6 +1181,62 @@
   ]
  },
  {
+  "screen": "gate:ny_it201.has_other_payments",
+  "subject_sha": "a0f73dcd6fc138ecab21ecc23fd177feaeafcee1b3866c1c07d8f178fc98d38a",
+  "samples": [
+   {
+    "verdict": "NARROW",
+    "findings": [
+     {
+      "kind": "NARROW",
+      "situation": "A filer, or a spouse on a joint return, received unemployment compensation with New York tax withheld (Form 1099-G) but repaid all of it in the same year, so Schedule 1 line 7 is $0 and no other trigger is present.",
+      "irs_text": "ny_it201i p. 21: \"Enter on the appropriate line your total New York State, New York City, and Yonkers tax withheld from any of the following: ... • Form 1099-G, Certain Government Payments\"",
+      "why": "The New York text credits tax withheld on a Form 1099-G whatever the net taxable amount. The federal rule nets a same-year repayment against line 7, so the computed condition can be false while 1099-G withholding still exists, and lines 72–74 lose that amount."
+     },
+     {
+      "kind": "WIDE",
+      "situation": "A filer has IRA or pension distributions, unemployment, or other Schedule 1 income with no New York withholding.",
+      "irs_text": "ny_it201i p. 21: \"If you had New York State, New York City, or Yonkers tax withheld from annuities, pensions, retirement pay, or IRA payments, you must complete Form IT-1099-R\"",
+      "why": "The condition triggers on any such income, not on withholding. The extra yes/no question is the intended lean to yes."
+     }
+    ],
+    "prompt_sha": "e93bb9f19eec5861596dbc21d9080a193cb17aeb232aabed9afcbc3b3699068d",
+    "system_sha": "284afe417baac12b9089ad6adef77bd78e1e91f7560f897fe28e6d7cde69299e",
+    "cost": 0.063036,
+    "model": "claude-opus-5-5",
+    "date": "2026-11-30",
+    "response": "reviews/raw/transcription/ny/screens/gate_ny_it201.has_other_payments.a0f73dcd6fc1.1.response.txt"
+   }
+  ],
+  "kind": "gate",
+  "condition": "ny_it201.has_other_payments",
+  "lines": [
+   "ny_it201.gate.other_withholding"
+  ],
+  "inputs": [
+   "ny_it201.ask.other_withholding"
+  ],
+  "used": [
+   {
+    "doc": "ny_it201i",
+    "revision": "Form IT-201-I (2025), Instructions for Form IT-201 (including instructions for Forms IT-195 and IT-201-ATT), 41 pages; final 2025 edition; PDF modified 2025-11-20",
+    "text_sha256": "05f677379d60faca0da08ac2dc171a937cf56878f73956511975c1dcc48aeff9",
+    "pages": [
+     21
+    ],
+    "how": "cited pages",
+    "locators": [
+     "p. 21, Lines 72, 73, and 74, \"Enter on the appropriate line your total New York State, New York City, and Yonkers tax withheld from any of the following:\"",
+     "p. 21, Lines 72, 73, and 74, \"Form IT-1099-R, Summary of Federal Form 1099-R Statements\""
+    ],
+    "cols_pages": [
+     21
+    ],
+    "cols_sha256": "460f67bd9e14ac9d7ed2e001426510569307546a5c2cf0a97784808e2678eeaf"
+   }
+  ]
+ },
+ {
   "screen": "gate:ny_it201.has_overpayment",
   "subject_sha": "60f537e1bebe379d0725717aef2b1480f7118067aca23c19f35c3379e835f851",
   "samples": [
@@ -1041,6 +1275,70 @@
      23
     ],
     "cols_sha256": "460f67bd9e14ac9d7ed2e001426510569307546a5c2cf0a97784808e2678eeaf"
+   }
+  ]
+ },
+ {
+  "screen": "gate:ny_it201.has_pay_no_w2",
+  "subject_sha": "270ffacab7bf975d9ecd0711c78b60455d38bb761f70f84655ec77e4fe4d0094",
+  "samples": [
+   {
+    "verdict": "NARROW",
+    "findings": [
+     {
+      "kind": "NARROW",
+      "situation": "A filer (or spouse) is paid wages by a foreign employer for work abroad, gets no federal Form W-2, and has no household employee wages and no Schedule C business, so the computed condition is false and the question is never asked.",
+      "irs_text": "ny_it2 p. 2: \"If you received foreign earned income but did not receive a federal Form W-2 you must also complete Form IT-2. Foreign earned income includes, but is not limited to salaries, wages, commissions, bonuses, professional fees...\"",
+      "why": "Foreign wages with no W-2 go on federal lines other than 1b or Schedule 1 line 3, often line 1a/1h (possibly excluded on Form 2555). The condition only checks line 1b and Schedule 1 line 3, so it is false even though Form IT-2 is required."
+     },
+     {
+      "kind": "NARROW",
+      "situation": "A filer receives professional fees, commissions or allowances for work done abroad outside a Schedule C business, for example as a partner through Schedule E/K-1 or as other income on Schedule 1 line 8, with no W-2 and no household wages.",
+      "irs_text": "ny_it2 p. 2: \"Foreign earned income includes, but is not limited to salaries, wages, commissions, bonuses, professional fees, certain noncash income, and allowances or reimbursements.\"",
+      "why": "The IT-2 requirement covers any foreign earned income received without a W-2, not just household wages or Schedule C income. These amounts leave both computed tests at zero, so the gated line is silently treated as zero."
+     },
+     {
+      "kind": "WIDE",
+      "situation": "A filer has only domestic household wages or a U.S.-only Schedule C business, so the condition holds but no foreign earned income exists.",
+      "irs_text": "ny_it2 p. 2: \"If you received foreign earned income but did not receive a federal Form W-2 you must also complete Form IT-2.\"",
+      "why": "The condition triggers on any household wages or Schedule C income, whether or not the work was foreign. This only costs one extra question."
+     }
+    ],
+    "prompt_sha": "33ab2b7a5456adfa53a31b81c0661d27df65b83b8b0b7fbc589fb603963ec29a",
+    "system_sha": "284afe417baac12b9089ad6adef77bd78e1e91f7560f897fe28e6d7cde69299e",
+    "cost": 0.053964000000000005,
+    "model": "claude-opus-5-5",
+    "date": "2026-11-30",
+    "response": "reviews/raw/transcription/ny/screens/gate_ny_it201.has_pay_no_w2.270ffacab7bf.1.response.txt"
+   }
+  ],
+  "kind": "gate",
+  "condition": "ny_it201.has_pay_no_w2",
+  "lines": [
+   "ny_it201.gate.foreign_no_w2"
+  ],
+  "inputs": [
+   "ny_it201.ask.foreign_no_w2"
+  ],
+  "used": [
+   {
+    "doc": "ny_it2",
+    "revision": "Form IT-2 (2025), Summary of W-2 Statements; final 2025 edition (footer 'IT-2 (2025) (back)'); PDF modified 2025-09-26",
+    "text_sha256": "4884d0d4403f8d1f3bd71a6834951e51fca1ca288ff3ecbab3c6866a286c10b8",
+    "pages": [
+     1,
+     2
+    ],
+    "how": "whole document",
+    "locators": [
+     "p. 2, General instructions, \"Foreign earned income includes, but is not limited to salaries, wages, commissions, bonuses, professional fees, certain noncash income, and allowances or reimbursements.\"",
+     "p. 2, General instructions, \"If you received foreign earned income but did not receive a federal Form W-2 you must also complete Form IT-2. Foreign earned income includes, but is not limited to salaries, wages, commissions, bonuses, professional fees, certain noncash income, and allowances or reimbursements.\"",
+     "p. 2, General instructions, \"If you received foreign earned income but did not receive a federal Form W-2 you must also complete Form IT-2.\""
+    ],
+    "cols_pages": [
+     2
+    ],
+    "cols_sha256": "a6e61a9d7a0cd5464a36232dae9d0f4d5ca5380323f1117a2077f7e621049739"
    }
   ]
  },
@@ -1609,31 +1907,95 @@
   ]
  },
  {
+  "screen": "gate:ny_it201.tax_due_positive",
+  "subject_sha": "a9a7a847129d2e847237158fb7805f38d35e3a7b580933cdb88bf5591d682128",
+  "samples": [
+   {
+    "verdict": "NARROW",
+    "findings": [
+     {
+      "kind": "NARROW",
+      "situation": "A filer pays the balance of their 2025 New York tax after April 15, 2026, before filing (for example online), so it counts with the prepayments and the computed line 80 is $0 before line 82, yet they still owe late-payment penalty or interest.",
+      "irs_text": "ny_it201i p. 24, Line 82: \"If you owe a late filing penalty, late payment penalty, or interest: ... 2. Enter the penalty and interest amount on line 82. 3. Include that amount in the total on line 80.\"; p. 24: \"To avoid interest and penalty charges, you must file your return and pay the total amount you owe by April 15, 2026.\"",
+      "why": "The text puts the line 82 amount into line 80, so line 80 is above zero because of line 82. The tool computes line 80 with line 82 treated as zero, so where tax was paid late but in full before filing, the gate is false and the late-penalty question is never reached."
+     },
+     {
+      "kind": "UNCLEAR",
+      "situation": "The gate cites the line 81 estimated-tax-penalty text, but the gated item is line 82, and line 80 is defined to include line 82.",
+      "irs_text": "ny_it201i p. 23, Line 80: \"Enter on line 80 the amount of tax you owe plus any estimated tax penalty you owe (see line 81 instructions) and any other penalties and interest you owe (see line 82 instructions).\"",
+      "why": "Because line 80 is defined to include line 82, gating line 82 on line 80 > $0 is circular. The gate does not say whether 'column (80)' means the balance before or after line 82 penalties and interest."
+     },
+     {
+      "kind": "WIDE",
+      "situation": "A filer who files and pays the full balance by April 15, 2026 has line 80 > $0 and is asked the late-penalty question, though line 82 is zero.",
+      "irs_text": "ny_it201i p. 23, Line 80: \"To avoid other penalties and interest, pay any tax you owe by April 15, 2026.\"",
+      "why": "Any positive balance opens the gate, even when the filing and payment are on time and no line 82 amount arises."
+     }
+    ],
+    "prompt_sha": "4b22f22c54ee7a8dec520599616e9f6bc2c640b3b372aee17a4dc01eeb8bb7a3",
+    "system_sha": "284afe417baac12b9089ad6adef77bd78e1e91f7560f897fe28e6d7cde69299e",
+    "cost": 0.06292,
+    "model": "claude-opus-5-5",
+    "date": "2026-11-30",
+    "response": "reviews/raw/transcription/ny/screens/gate_ny_it201.tax_due_positive.a9a7a847129d.1.response.txt"
+   }
+  ],
+  "kind": "gate",
+  "condition": "ny_it201.tax_due_positive",
+  "lines": [
+   "ny_it201.gate.late"
+  ],
+  "inputs": [
+   "ny_it201.ask.late_penalty"
+  ],
+  "used": [
+   {
+    "doc": "ny_it201i",
+    "revision": "Form IT-201-I (2025), Instructions for Form IT-201 (including instructions for Forms IT-195 and IT-201-ATT), 41 pages; final 2025 edition; PDF modified 2025-11-20",
+    "text_sha256": "05f677379d60faca0da08ac2dc171a937cf56878f73956511975c1dcc48aeff9",
+    "pages": [
+     23,
+     24
+    ],
+    "how": "cited pages",
+    "locators": [
+     "p. 23, Line 81: Penalty for underpaying your tax (estimated tax penalty), \"You may owe an estimated tax penalty if you did not have enough tax withheld from your wages or did not make enough estimated tax payments on other income you earned during the year.\"",
+     "p. 24, Line 82, \"If you owe a late filing penalty, late payment penalty, or interest:\""
+    ],
+    "cols_pages": [
+     23,
+     24
+    ],
+    "cols_sha256": "460f67bd9e14ac9d7ed2e001426510569307546a5c2cf0a97784808e2678eeaf"
+   }
+  ]
+ },
+ {
   "screen": "gate:s1.alimony_any",
-  "subject_sha": "5852447885a54d7b1dd524d76513e3cb96f8a090bf5e42a79ec2ef927876d480",
+  "subject_sha": "6363d84e3452fe442c322c6263ebc48751cfd6425ca4ed40731f00c161b62a5a",
   "samples": [
    {
     "verdict": "COVERS",
     "findings": [
      {
       "kind": "WIDE",
-      "situation": "A filer whose only alimony in 2023 or later was under a divorce or separation agreement signed on or before December 31, 2018 and never changed to adopt Tax Law § 612(w) answers yes to the gate, but has no applicable alimony for New York.",
-      "irs_text": "ny_it225i p. 10, A-119: \"An applicable alimony or separate maintenance payment is a payment made under an alimony or separation instrument ... that was executed after December 31, 2018. This also applies to any divorce or separation instrument executed on or before December 31, 2018, and modified after December 31, 2018, if the modification to the instrument expressly provides that the addition and subtraction modifications contained in Tax Law § 612(w) apply.\"",
-      "why": "The gate asks about any alimony paid or received since 2023, whatever the agreement date, so it holds in cases where A-119 and S-136 give no amount. This only costs one extra question, which the filer can truthfully answer no."
+      "situation": "A filer who paid or received alimony in 2025 only under a divorce or separation agreement made on or before December 31, 2018, and not modified to adopt Tax Law § 612(w), answers yes to the gate, but neither New York line gets an amount.",
+      "irs_text": "ny_it225i p. 10, A-119: \"An applicable alimony or separate maintenance payment is a payment made under an alimony or separation instrument ... that was executed after December 31, 2018. This also applies to any ... instrument executed on or before December 31, 2018, and modified after December 31, 2018, if the modification to the instrument expressly provides that the addition and subtraction modifications contained in Tax Law § 612(w) apply.\"",
+      "why": "The gate asks about any alimony paid or received since 2023, whatever the agreement date, so pre-2019 unmodified agreements reach the New York question even though A-119 and S-136 give them no amount; this only costs one extra question."
      },
      {
       "kind": "WIDE",
-      "situation": "A filer who paid or received alimony only in 2023 or 2024, and none in 2025, answers yes to the gate but has no 2025 amount.",
+      "situation": "A filer who paid or received alimony only in 2023 or 2024, with nothing in 2025, answers yes to the gate, but A-119 and S-136 count only payments made during the tax year.",
       "irs_text": "ny_it225i p. 10, A-119: \"If you received any applicable alimony or separate maintenance payments during the tax year, then enter the amount received.\"; p. 18, S-136: \"If you made any applicable alimony or separate maintenance payments during the tax year, then enter the amount paid.\"",
-      "why": "Both modifications cover only payments in the tax year (2025). The gate's 2023-or-later window is wider than that, but it still includes every 2025 payment."
+      "why": "The gate covers 2023 or later, which is wider than the 2025 tax year, so the yes leans wide; every 2025 payment is still caught."
      }
     ],
-    "prompt_sha": "9b223022c8bd3a2cb423e8ba32d317ba9f31e77d0b4f6f674143d17d8345a4ee",
+    "prompt_sha": "140e5db1ae2384ea91a31af5890b0aeac98087b2358670c1998b7679dbf6f35b",
     "system_sha": "284afe417baac12b9089ad6adef77bd78e1e91f7560f897fe28e6d7cde69299e",
-    "cost": 0.066276,
+    "cost": 0.070524,
     "model": "claude-opus-5-5",
-    "date": "2026-11-25",
-    "response": "reviews/raw/transcription/ny/screens/gate_s1.alimony_any.5852447885a5.1.response.txt"
+    "date": "2026-11-30",
+    "response": "reviews/raw/transcription/ny/screens/gate_s1.alimony_any.6363d84e3452.1.response.txt"
    }
   ],
   "kind": "gate",
@@ -1774,6 +2136,62 @@
     ],
     "cols_pages": [
      15
+    ],
+    "cols_sha256": "460f67bd9e14ac9d7ed2e001426510569307546a5c2cf0a97784808e2678eeaf"
+   }
+  ]
+ },
+ {
+  "screen": "gate:sa.dependent",
+  "subject_sha": "1a1229aadef5dabf87acda9163565ae8f19a47dfe328da38712cae76816c2e09",
+  "samples": [
+   {
+    "verdict": "COVERS",
+    "findings": [],
+    "prompt_sha": "ca240d547ff20a7d179869d39bc1bca67e8ecbddcdf6d30cf50a698c4532d6ad",
+    "system_sha": "284afe417baac12b9089ad6adef77bd78e1e91f7560f897fe28e6d7cde69299e",
+    "cost": 0.042576,
+    "model": "claude-opus-5-5",
+    "date": "2026-11-30",
+    "response": "reviews/raw/transcription/ny/screens/gate_sa.dependent.1a1229aadef5.1.response.txt"
+   }
+  ],
+  "kind": "gate",
+  "condition": "sa.dependent",
+  "lines": [
+   "ny_it201.item_c_if_not_federal"
+  ],
+  "inputs": [
+   "ny_it201.ask.item_c"
+  ],
+  "used": [
+   {
+    "doc": "f1040sa",
+    "revision": "2025; created 2025-11-20",
+    "text_sha256": "225b3ec4aa83600179f177807a26d8976343af5c2664b8eb6614fb6abcf8fadd",
+    "pages": [
+     1
+    ],
+    "how": "whole document",
+    "locators": [
+     "Schedule A (2025), lines 1–18"
+    ],
+    "cols_pages": [],
+    "cols_sha256": "bfe55c01a948d1f96bacf363a8b5cbb1bf7273cbc8672598f1a66c31504a59fe"
+   },
+   {
+    "doc": "ny_it201i",
+    "revision": "Form IT-201-I (2025), Instructions for Form IT-201 (including instructions for Forms IT-195 and IT-201-ATT), 41 pages; final 2025 edition; PDF modified 2025-11-20",
+    "text_sha256": "05f677379d60faca0da08ac2dc171a937cf56878f73956511975c1dcc48aeff9",
+    "pages": [
+     5
+    ],
+    "how": "cited pages",
+    "locators": [
+     "p. 5, Item C, \"If you can be claimed as a dependent on another taxpayer’s federal return, you must mark an X in the Yes box.\""
+    ],
+    "cols_pages": [
+     5
     ],
     "cols_sha256": "460f67bd9e14ac9d7ed2e001426510569307546a5c2cf0a97784808e2678eeaf"
    }
@@ -2219,6 +2637,69 @@
   ]
  },
  {
+  "screen": "ny_it201.ask.college_tuition",
+  "subject_sha": "6114b640a777fcd0dd19f2d2fe8fdad40c348e132fa5851c38c8e7a87f081adf",
+  "samples": [
+   {
+    "verdict": "WIDE",
+    "findings": [
+     {
+      "kind": "WIDE",
+      "situation": "A relative or other third party, not the filer, spouse or a claimed dependent, paid the student's 2025 tuition, so the question's wording makes the filer answer YES and be refused even though the line 68 instruction screens such a filer out.",
+      "irs_text": "ny_it201i p. 19, Line 68: \"Did you or your spouse or any dependents pay college tuition expenses during 2025? • If No, you do not qualify for this credit. Go to line 69.\"",
+      "why": "The New York test turns on whether the filer, spouse or a dependent paid the tuition. The question explicitly counts \"tuition someone else, such as a relative, paid for the student,\" so it sends to Form IT-272 a filer for whom the instruction says line 68 is correctly $0."
+     }
+    ],
+    "prompt_sha": "526121a9ed7f2419234d6b831019ec84d37826c4763213eded6d44e7a01c6869",
+    "system_sha": "284afe417baac12b9089ad6adef77bd78e1e91f7560f897fe28e6d7cde69299e",
+    "cost": 0.070516,
+    "model": "claude-opus-5-5",
+    "date": "2026-11-30",
+    "response": "reviews/raw/transcription/ny/screens/ny_it201.ask.college_tuition.6114b640a777.1.response.txt"
+   }
+  ],
+  "question": "You said college tuition was paid in 2025. Was any of it paid by you, your spouse (on a joint return) or a dependent you claim? Count tuition paid with a loan or from a 529 account, and tuition someone else, such as a relative, paid for the student.",
+  "lines": [
+   "ny_it201.line68"
+  ],
+  "used": [
+   {
+    "doc": "ny_it201i",
+    "revision": "Form IT-201-I (2025), Instructions for Form IT-201 (including instructions for Forms IT-195 and IT-201-ATT), 41 pages; final 2025 edition; PDF modified 2025-11-20",
+    "text_sha256": "05f677379d60faca0da08ac2dc171a937cf56878f73956511975c1dcc48aeff9",
+    "pages": [
+     19
+    ],
+    "how": "cited pages",
+    "locators": [
+     "p. 19, Line 68, \"Did you or your spouse or any dependents pay college tuition expenses during 2025?\"",
+     "p. 19, Line 68, \"complete Form IT-272, Claim for\""
+    ],
+    "cols_pages": [
+     19
+    ],
+    "cols_sha256": "460f67bd9e14ac9d7ed2e001426510569307546a5c2cf0a97784808e2678eeaf"
+   },
+   {
+    "doc": "ny_it201",
+    "revision": "Form IT-201 (2025), Resident Income Tax Return; final 2025 edition (page footers 'IT-201 (2025)', scan lines 201001250094 to 201004250094); PDF modified 2025-11-12",
+    "text_sha256": "c924371c32a986a1903c9216bd60c6df8fb52f8e506e5c462851226b71e2154d",
+    "pages": [
+     1,
+     2,
+     3,
+     4
+    ],
+    "how": "whole document",
+    "locators": [
+     "p. 4, Payments and refundable credits, \"College tuition credit\""
+    ],
+    "cols_pages": [],
+    "cols_sha256": "895c4b15bba606353fd49f5779f969877e55196eda7f7b9f633f02cbd3dbbb3d"
+   }
+  ]
+ },
+ {
   "screen": "ny_it201.ask.dependent_care",
   "subject_sha": "8e4fbae7d84ad3a0dce212e1580fffee1975cb803a82236c7393074647421d9d",
   "samples": [
@@ -2284,6 +2765,85 @@
     ],
     "cols_pages": [],
     "cols_sha256": "895c4b15bba606353fd49f5779f969877e55196eda7f7b9f633f02cbd3dbbb3d"
+   }
+  ]
+ },
+ {
+  "screen": "ny_it201.ask.foreign_no_w2",
+  "subject_sha": "e52b4bc2bf4a77268de9c5bb7bd092c9d84ae4a5ccbb07927c02e0e687bc504a",
+  "samples": [
+   {
+    "verdict": "NARROW",
+    "findings": [
+     {
+      "kind": "NARROW",
+      "situation": "A filer received foreign income that is not pay for work, such as a pension, interest or dividends from a foreign payer, with no federal Form W-2, and truthfully answers NO because nobody paid them for work done abroad.",
+      "irs_text": "ny_it201i p. 21, Lines 72, 73, and 74: \"Foreign income If you received foreign income but did not receive a federal Form W-2, you must complete Form IT-2.\"",
+      "why": "The IT-201 instructions for these lines say \"foreign income,\" not only foreign earned income, so they reach non-wage foreign income. The question asks only about being \"paid for work,\" so this filer answers NO and the tool computes lines 72 and 73 without the required IT-2 record."
+     },
+     {
+      "kind": "UNCLEAR",
+      "situation": "A filer working abroad received noncash income or allowances or reimbursements (for example employer-provided housing or a cost-of-living allowance) with no federal Form W-2, and may not count these as being \"paid for work.\"",
+      "irs_text": "ny_it2 p. 2, General instructions: \"Foreign earned income includes, but is not limited to salaries, wages, commissions, bonuses, professional fees, certain noncash income, and allowances or reimbursements.\"",
+      "why": "\"Paid for work\" naturally suggests cash compensation, so a filer could read noncash benefits and reimbursements as outside it and answer NO. The IT-2 instructions expressly count these as foreign earned income."
+     },
+     {
+      "kind": "UNCLEAR",
+      "situation": "A filer paid for work in Puerto Rico or another U.S. territory with no federal Form W-2 (for example with a Form W-2PR) answers YES because of the help text, although New York's text speaks only of \"foreign\" earned income.",
+      "irs_text": "ny_it2 p. 2, General instructions: \"If you received foreign earned income but did not receive a federal Form W-2 you must also complete Form IT-2.\"",
+      "why": "The help says to count U.S. territories as outside the United States, but New York does not define \"foreign,\" and territories are not foreign countries in the ordinary federal sense. It is unclear whether this pay requires an IT-2 record, so the instruction may refuse cases New York does not require."
+     }
+    ],
+    "prompt_sha": "df54614b06a50e36d8e6dce1618e630e753c02454573255d3391136257380094",
+    "system_sha": "284afe417baac12b9089ad6adef77bd78e1e91f7560f897fe28e6d7cde69299e",
+    "cost": 0.070648,
+    "model": "claude-opus-5-5",
+    "date": "2026-11-30",
+    "response": "reviews/raw/transcription/ny/screens/ny_it201.ask.foreign_no_w2.e52b4bc2bf4a.1.response.txt"
+   }
+  ],
+  "question": "Were you (or, on a joint return, your spouse) paid for work done outside the United States with no Form W-2 for it, such as fees in your business or pay as a household worker?",
+  "lines": [
+   "ny_it201.line72",
+   "ny_it201.line73"
+  ],
+  "used": [
+   {
+    "doc": "ny_it2",
+    "revision": "Form IT-2 (2025), Summary of W-2 Statements; final 2025 edition (footer 'IT-2 (2025) (back)'); PDF modified 2025-09-26",
+    "text_sha256": "4884d0d4403f8d1f3bd71a6834951e51fca1ca288ff3ecbab3c6866a286c10b8",
+    "pages": [
+     1,
+     2
+    ],
+    "how": "whole document",
+    "locators": [
+     "p. 2, General instructions, \"If you received foreign earned income but did not receive a federal Form W-2 you must also complete Form IT-2. Foreign earned income includes, but is not limited to salaries, wages, commissions, bonuses, professional fees, certain noncash income, and allowances or reimbursements.\"",
+     "p. 2, General instructions, \"If you received foreign earned income but did not receive a federal Form W-2 you must also complete Form IT-2.\""
+    ],
+    "cols_pages": [
+     2
+    ],
+    "cols_sha256": "a6e61a9d7a0cd5464a36232dae9d0f4d5ca5380323f1117a2077f7e621049739"
+   },
+   {
+    "doc": "ny_it201i",
+    "revision": "Form IT-201-I (2025), Instructions for Form IT-201 (including instructions for Forms IT-195 and IT-201-ATT), 41 pages; final 2025 edition; PDF modified 2025-11-20",
+    "text_sha256": "05f677379d60faca0da08ac2dc171a937cf56878f73956511975c1dcc48aeff9",
+    "pages": [
+     21
+    ],
+    "how": "cited pages",
+    "locators": [
+     "p. 21, Lines 72, 73, and 74, \"If you had New York State, New York City, or Yonkers tax withheld from annuities, pensions, retirement pay, or IRA payments, you must complete Form IT-1099-R\"",
+     "p. 21, Lines 72, 73, and 74, \"you must complete Form IT-1099-R, Summary of Federal Form 1099-R Statements\"",
+     "p. 21, Lines 72, 73, and 74: Total New York State, New York City, and Yonkers tax withheld, \"Complete Form IT-2, Summary of W-2 Statements, for all federal Forms W-2 (or W-2c) you received.\"",
+     "p. 21, Lines 72, 73, and 74: Total New York State, New York City, and Yonkers tax withheld, \"Enter on the appropriate line your total New York State, New York City, and Yonkers tax withheld from any of the following:\""
+    ],
+    "cols_pages": [
+     21
+    ],
+    "cols_sha256": "460f67bd9e14ac9d7ed2e001426510569307546a5c2cf0a97784808e2678eeaf"
    }
   ]
  },
@@ -2359,6 +2919,81 @@
     "model": "claude-opus-5-5",
     "system_sha": "284afe417baac12b9089ad6adef77bd78e1e91f7560f897fe28e6d7cde69299e",
     "response": "reviews/raw/transcription/ny/screens/ny_it201.ask.gov_pension.response.txt"
+   }
+  ]
+ },
+ {
+  "screen": "ny_it201.ask.late_penalty",
+  "subject_sha": "b60a60e9c3513e86ec8acbf214dc30c01f686a2af87d5a79ea2fb103edf928c3",
+  "samples": [
+   {
+    "verdict": "WIDE",
+    "findings": [
+     {
+      "kind": "WIDE",
+      "situation": "A fiscal-year filer pays the balance after April 15, 2026 but by the fiscal-year return's own due date, so no late payment penalty or interest is owed, yet the question makes them answer YES.",
+      "irs_text": "Question: \"Will you pay the New York tax you owe after April 15, 2026\"; ny_it201 p. 1: \"For the full year January 1, 2025, through December 31, 2025, or fiscal year beginning .... and ending ....\"; ny_it201i p. 24 Line 82: \"If you owe a late filing penalty, late payment penalty, or interest\"",
+      "why": "The payment clause uses a fixed calendar date instead of the return's actual due date. A fiscal-year return falls due after April 15, 2026, so paying by its real deadline creates no line 82 amount, but the filer is still refused."
+     },
+     {
+      "kind": "WIDE",
+      "situation": "A filer whose payment deadline is postponed (for example by combat-zone service or a declared-disaster postponement) pays after April 15, 2026 but within the postponed period, so no penalty or interest is due, yet the filer must answer YES.",
+      "irs_text": "Question: \"Will you pay the New York tax you owe after April 15, 2026\"; ny_it201i p. 24: \"To avoid interest and penalty charges, you must file your return and pay the total amount you owe by April 15, 2026.\"",
+      "why": "The fixed date ignores postponed deadlines. Payments made within the postponed period produce a zero line 82, which the tool computes correctly, but these filers are still refused."
+     },
+     {
+      "kind": "UNCLEAR",
+      "situation": "A filer with a filing extension (Form IT-370) who paid everything by April 15 and files after April 15 but before the extended deadline cannot tell whether \"its due date\" means April 15 or the extended date.",
+      "irs_text": "ny_it201 p. 4 line 75: \"Total estimated tax payments and amount paid with Form IT-370\"; ny_it201i p. 24: \"You must specify a future payment date up to and including April 15, 2026.\"",
+      "why": "If the filer reads \"due date\" as April 15, they answer YES even though no late filing penalty applies. If they read it as the extended date, they answer NO, which is the correct answer."
+     }
+    ],
+    "prompt_sha": "8fb6542484f0f660a9a4bc3f44b7fb9632dfa615f4d77da8059af9ccf2520c0b",
+    "system_sha": "284afe417baac12b9089ad6adef77bd78e1e91f7560f897fe28e6d7cde69299e",
+    "cost": 0.080752,
+    "model": "claude-opus-5-5",
+    "date": "2026-11-30",
+    "response": "reviews/raw/transcription/ny/screens/ny_it201.ask.late_penalty.b60a60e9c351.1.response.txt"
+   }
+  ],
+  "question": "Will you pay the New York tax you owe after April 15, 2026, or file this return after its due date?",
+  "lines": [
+   "ny_it201.line82"
+  ],
+  "used": [
+   {
+    "doc": "ny_it201i",
+    "revision": "Form IT-201-I (2025), Instructions for Form IT-201 (including instructions for Forms IT-195 and IT-201-ATT), 41 pages; final 2025 edition; PDF modified 2025-11-20",
+    "text_sha256": "05f677379d60faca0da08ac2dc171a937cf56878f73956511975c1dcc48aeff9",
+    "pages": [
+     24
+    ],
+    "how": "cited pages",
+    "locators": [
+     "p. 24, Line 82, \"Calculate the penalty and interest using the Penalty and Interest Calculator\"",
+     "p. 24, Line 82, \"If you owe a late filing penalty, late payment penalty, or interest:\""
+    ],
+    "cols_pages": [
+     24
+    ],
+    "cols_sha256": "460f67bd9e14ac9d7ed2e001426510569307546a5c2cf0a97784808e2678eeaf"
+   },
+   {
+    "doc": "ny_it201",
+    "revision": "Form IT-201 (2025), Resident Income Tax Return; final 2025 edition (page footers 'IT-201 (2025)', scan lines 201001250094 to 201004250094); PDF modified 2025-11-12",
+    "text_sha256": "c924371c32a986a1903c9216bd60c6df8fb52f8e506e5c462851226b71e2154d",
+    "pages": [
+     1,
+     2,
+     3,
+     4
+    ],
+    "how": "whole document",
+    "locators": [
+     "p. 4, Your refund, amount you owe, and account information, \"Other penalties and interest\""
+    ],
+    "cols_pages": [],
+    "cols_sha256": "895c4b15bba606353fd49f5779f969877e55196eda7f7b9f633f02cbd3dbbb3d"
    }
   ]
  },
@@ -2447,6 +3082,73 @@
     ],
     "cols_pages": [],
     "cols_sha256": "895c4b15bba606353fd49f5779f969877e55196eda7f7b9f633f02cbd3dbbb3d"
+   }
+  ]
+ },
+ {
+  "screen": "ny_it201.ask.other_withholding",
+  "subject_sha": "a6e92665f77f70d2f0a7d05fb4c003f9e38253abb109bbcc61f03fdebb2f903b",
+  "samples": [
+   {
+    "verdict": "UNCLEAR",
+    "findings": [
+     {
+      "kind": "UNCLEAR",
+      "situation": "A filer (or spouse) gets a Form W-2 with New York withholding for non-wage-like payments, such as third-party sick pay from an insurer or nonqualified deferred compensation (box 11) paid after retirement. The filer may read these as a 'retirement ... or other payment' rather than 'pay on a Form W-2' and answer YES, even though the tool already counts that withholding through Form IT-2.",
+      "irs_text": "ny_it201i p. 21: \"Complete Form IT-2, Summary of W-2 Statements, for all federal Forms W-2 (or W-2c) you received.\"; ny_it2 p. 2: \"Box 13 – If your federal Form W-2 has a check mark in any of the following boxes: Statutory employee, Retirement plan, or Third-party sick pay...\" and \"Boxes 8, 10, and 11 – ... nonqualified plans\"",
+      "why": "The question says 'retirement, unemployment or other payment (not pay on a Form W-2)'. A retiree or sick-pay recipient could see these W-2 amounts as retirement or other payments rather than 'pay', so they would answer YES and be refused for withholding the tool computes from IT-2. The question would be clearer if it said 'any form other than Form W-2'."
+     }
+    ],
+    "prompt_sha": "e76d21ea850d41bcf5a17c4ce4eef40c9e9f4ea0e8a985a8d18ed3661f69b84a",
+    "system_sha": "284afe417baac12b9089ad6adef77bd78e1e91f7560f897fe28e6d7cde69299e",
+    "cost": 0.069884,
+    "model": "claude-opus-5-5",
+    "date": "2026-11-30",
+    "response": "reviews/raw/transcription/ny/screens/ny_it201.ask.other_withholding.a6e92665f77f.1.response.txt"
+   }
+  ],
+  "question": "Was New York income tax taken out of any retirement, unemployment or other payment (not pay on a Form W-2) to you (or, on a joint return, your spouse)?",
+  "lines": [
+   "ny_it201.line72",
+   "ny_it201.line73"
+  ],
+  "used": [
+   {
+    "doc": "ny_it201i",
+    "revision": "Form IT-201-I (2025), Instructions for Form IT-201 (including instructions for Forms IT-195 and IT-201-ATT), 41 pages; final 2025 edition; PDF modified 2025-11-20",
+    "text_sha256": "05f677379d60faca0da08ac2dc171a937cf56878f73956511975c1dcc48aeff9",
+    "pages": [
+     21
+    ],
+    "how": "cited pages",
+    "locators": [
+     "p. 21, Lines 72, 73, and 74, \"Enter on the appropriate line your total New York State, New York City, and Yonkers tax withheld from any of the following:\"",
+     "p. 21, Lines 72, 73, and 74, \"If you had New York State, New York City, or Yonkers tax withheld from annuities, pensions, retirement pay, or IRA payments, you must complete Form IT-1099-R\"",
+     "p. 21, Lines 72, 73, and 74, \"you must complete Form IT-1099-R, Summary of Federal Form 1099-R Statements\"",
+     "p. 21, Lines 72, 73, and 74: Total New York State, New York City, and Yonkers tax withheld, \"Complete Form IT-2, Summary of W-2 Statements, for all federal Forms W-2 (or W-2c) you received.\"",
+     "p. 21, Lines 72, 73, and 74: Total New York State, New York City, and Yonkers tax withheld, \"Enter on the appropriate line your total New York State, New York City, and Yonkers tax withheld from any of the following:\""
+    ],
+    "cols_pages": [
+     21
+    ],
+    "cols_sha256": "460f67bd9e14ac9d7ed2e001426510569307546a5c2cf0a97784808e2678eeaf"
+   },
+   {
+    "doc": "ny_it2",
+    "revision": "Form IT-2 (2025), Summary of W-2 Statements; final 2025 edition (footer 'IT-2 (2025) (back)'); PDF modified 2025-09-26",
+    "text_sha256": "4884d0d4403f8d1f3bd71a6834951e51fca1ca288ff3ecbab3c6866a286c10b8",
+    "pages": [
+     1,
+     2
+    ],
+    "how": "whole document",
+    "locators": [
+     "p. 2, General instructions, \"If you received foreign earned income but did not receive a federal Form W-2 you must also complete Form IT-2.\""
+    ],
+    "cols_pages": [
+     2
+    ],
+    "cols_sha256": "a6e61a9d7a0cd5464a36232dae9d0f4d5ca5380323f1117a2077f7e621049739"
    }
   ]
  },

@@ -1,0 +1,20 @@
+```yaml
+verdict: "SOUND"
+findings:
+  - kind: "UNCLEAR"
+    pattern: "5"
+    who: "An unmarried filer whose married child is a qualifying child and lived with them all year. The child is not the filer's dependent only because the filer can be claimed as a dependent on someone else's 2025 return (Test 2, item 3)."
+    why_no: "The computed gate's first branch requires \"Your dependent\" = true. The second branch requires the child to be unmarried. Neither holds, so the gate is false, the absence question is never asked, and the line is set to false."
+    line: "dependent.hoh_absence"
+    irs_text: "i1040gi p. 14, Test 2: \"3. Your married qualifying child who isn't your dependent only because you can be claimed as a dependent on someone else's 2025 return.\""
+    severity: "low"
+    fix: "Add a third branch to dependent.hoh_test2_lived: qualifying child = true, married = true, and not a dependent only because the filer can be claimed as a dependent. The gated line itself does not change any outcome, because a false gate already denies Test 2 through this person. The gap is in the gate condition, which silently drops a valid Test 2 person."
+  - kind: "UNCLEAR"
+    pattern: "1"
+    who: "A filer whose unmarried qualifying child, who is not the filer's dependent, was lawfully placed with them for adoption, or was an eligible foster child placed with them, in October 2025. The child has lived with the filer ever since."
+    why_no: "The second-branch helper asks whether the child \"lived with you for more than half of 2025\" and omits the clause \"or since their adoption or placement\" that the dependent branch carries. The filer truthfully answers no, so the gate is false."
+    line: "dependent.hoh_absence"
+    irs_text: "p501 p. 9, Adopted child or foster child: \"The person is considered to have lived with you for more than half of 2025 if your main home was this person's main home for more than half the time since the child was adopted or placed with you in 2025.\""
+    severity: "low"
+    fix: "Give the qualifying-child residency helper the same 'or of the part of 2025 since their birth, adoption or placement' wording as the dependent helper. The gated absence line still resolves the same way, because a false gate already denies Test 2. The fix belongs in the gate's input wording."
+```

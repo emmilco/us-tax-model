@@ -608,6 +608,107 @@
     }
    ]
   },
+  "gate:ny_it201.ask.use_tax_st141": {
+   "subject_sha": "94b3c14733790c9582b88f948d75b0daf846126768db9ef771d761f4b358594b",
+   "samples": [
+    {
+     "verdict": "UNCLEAR",
+     "findings": [
+      {
+       "kind": "UNCLEAR",
+       "pattern": "3",
+       "who": "A married couple filing jointly. The husband bought a $1,400 camera online from an out-of-state seller who charged no tax. The wife, who is answering, made only small untaxed purchases.",
+       "why_no": "The gate says 'any one of those purchases' and does not say 'you or your spouse'. If the earlier question that defines 'those purchases' asked only about 'you', she truthfully answers no about her own purchases. The line's helper says 'you (or, on a joint return, your spouse)', but the question shown to the filer does not.",
+       "line": "ny_it201.use_tax_exact_if_small",
+       "irs_text": "ny_it201i p. 18: 'You must use Form ST-141 ... if any of the following apply: ... You owe sales or use tax on an item or service costing $1,000 or more'",
+       "severity": "medium",
+       "fix": "Ask: 'Leaving out a vehicle or boat taxed at the DMV, did you or your spouse make any purchase on which you owe New York sales or use tax that cost $1,000 or more ...'"
+      },
+      {
+       "kind": "UNCLEAR",
+       "pattern": "8",
+       "who": "A New York resident who bought a $2,500 item in another state and paid that state's lower sales tax. Or a Westchester resident who paid a lower New York county rate on a $1,200 item that is used where the rate is higher.",
+       "why_no": "Sales tax was paid, so the filer does not count it among 'those purchases', which they read as untaxed buys. Yet use tax is still owed on the difference, and the item costs over $1,000, so Form ST-141 is required (it also computes the credit for tax paid to another state).",
+       "line": "ny_it201.use_tax_exact_if_small",
+       "irs_text": "ny_it201i p. 18: 'You may be entitled to a credit for sales tax paid to another state. See the exact calculation method in the instructions for Form ST-141'; 'You may also owe an additional local tax if you use property or services in another locality in New York State ... and its rate of tax is higher than the rate of tax originally paid.'",
+       "severity": "medium",
+       "fix": "Say that the gate includes purchases on which tax was paid to another state, or a lower local rate was paid, and New York tax is still owed: 'including purchases where you paid a lower sales tax elsewhere'."
+      },
+      {
+       "kind": "UNCLEAR",
+       "pattern": "6",
+       "who": "A filer who paid $1,500 to an out-of-state provider for a taxable service, or who bought prewritten software or a digital product, with no New York tax charged.",
+       "why_no": "Words like 'purchases' and 'cost', plus vehicles and boats as the only examples, suggest goods. The filer does not count a service or a digital product.",
+       "line": "ny_it201.use_tax_exact_if_small",
+       "irs_text": "ny_it201i p. 18: 'You owe sales or use tax on an item or service costing $1,000 or more (excluding shipping and handling).'",
+       "severity": "low",
+       "fix": "Say 'item or service' and, per the instructions, 'excluding shipping and handling' in the gate."
+      },
+      {
+       "kind": "UNCLEAR",
+       "pattern": "7",
+       "who": "A sole proprietor who files Schedule C, such as a consultant, and never got a sales tax Certificate of Authority. They bought $300 of untaxed supplies for the business. Or an occasional landlord who bought an untaxed appliance for a rented unit.",
+       "why_no": "The consultant thinks the business is 'registered' because it has a DBA, LLC or EIN. The landlord reads 'for a rental' as renting an item, not as rental real estate. Either way the answer is no, and the chart is used when it may not be.",
+       "line": "ny_it201.use_tax_exact_if_small",
+       "irs_text": "ny_it201i p. 18: 'You may not use this chart for purchases related to a business, rental real estate, or royalty activities, regardless of the amount.'",
+       "severity": "medium",
+       "fix": "Ask whether any purchase was for a business, rental property or royalty activity at all. Then ask a separate question: 'Does that business hold a New York sales tax Certificate of Authority?'"
+      },
+      {
+       "kind": "UNCLEAR",
+       "pattern": "8",
+       "who": "A filer with one $1,100 untaxed purchase who reads the help text.",
+       "why_no": "The help text says a yes means 'this tool does not do' the return. That invites a convenient no, or a no based on rounding the cost down, so the filer can keep using the chart.",
+       "line": "ny_it201.use_tax_exact_if_small",
+       "irs_text": "ny_it201i p. 18: 'You must use Form ST-141 to calculate your sales and use tax liability ... if any of the following apply'",
+       "severity": "low",
+       "fix": "Explain the rule rather than the consequence: 'New York's chart covers only purchases under $1,000 each that are not for a business, rental or royalty activity.'"
+      },
+      {
+       "kind": "UNCLEAR",
+       "pattern": "other",
+       "who": "Any filer who reaches the gated question (gate false) and says they want the exact amount.",
+       "why_no": "The 'condition does NOT hold' rule maps the helper (owes on a large or business purchase, or wants the exact amount) = true to 'No', and = false to 'Wants the use tax figured exactly'. This looks inverted. A filer who wants the exact figure would get 'No' (chart used, no refusal), and a filer who does not would be refused.",
+       "line": "ny_it201.use_tax_exact_if_small",
+       "irs_text": "ny_it201i p. 18: 'You must use Form ST-141 ... if any of the following apply: • You prefer to calculate the exact amount of sales and use tax due.'",
+       "severity": "medium",
+       "fix": "Check the mapping. The line should be 'Wants exact' when ask.use_tax_exact = true, and 'No' otherwise."
+      }
+     ],
+     "prompt_sha": "f11fc85d5ea78e88b59e249efd7a3e13cdd3101710bb9fe305b049e07d1138b7",
+     "system_sha": "74aee435336ffe7a70e8907fcb73429f4ad2f935bac85df64379c2a059535dbb",
+     "model": "claude-opus-5-5",
+     "cost": 0.119152,
+     "date": "2026-11-30",
+     "response": "reviews/raw/transcription/ny/false_no/gate_ny_it201.ask.use_tax_st141.94b3c1473379.1.response.txt"
+    }
+   ],
+   "condition": "ny_it201.ask.use_tax_st141",
+   "lines": [
+    "ny_it201.use_tax_exact_if_small"
+   ],
+   "inputs": [
+    "ny_it201.ask.use_tax_exact"
+   ],
+   "used": [
+    {
+     "doc": "ny_it201i",
+     "revision": "Form IT-201-I (2025), Instructions for Form IT-201 (including instructions for Forms IT-195 and IT-201-ATT), 41 pages; final 2025 edition; PDF modified 2025-11-20",
+     "text_sha256": "05f677379d60faca0da08ac2dc171a937cf56878f73956511975c1dcc48aeff9",
+     "pages": [
+      18
+     ],
+     "how": "cited pages",
+     "locators": [
+      "p. 18, Line 59: Sales or use tax, \"You must use Form ST-141 to calculate your sales and use tax liability to be reported on this return if any of the following apply:\""
+     ],
+     "cols_pages": [
+      18
+     ],
+     "cols_sha256": "460f67bd9e14ac9d7ed2e001426510569307546a5c2cf0a97784808e2678eeaf"
+    }
+   ]
+  },
   "gate:ny_it201.carryover_179_used": {
    "subject_sha": "3a48c25a35ebbe3f52baf4476058fda5d40fdcf894fa76009368008335edf372",
    "samples": [
@@ -1327,6 +1428,98 @@
     }
    ]
   },
+  "gate:ny_it201.has_other_payments": {
+   "subject_sha": "a0f73dcd6fc138ecab21ecc23fd177feaeafcee1b3866c1c07d8f178fc98d38a",
+   "samples": [
+    {
+     "verdict": "FALSE_NO",
+     "findings": [
+      {
+       "kind": "FALSE_NO",
+       "pattern": "5",
+       "who": "A filer whose employer plan returned excess elective deferrals or excess contributions on a Form 1099-R (code 8 or P), with New York State tax withheld in box 14. The amount goes on Form 1040 line 1h as other earned income, not on line 4a or 5a, and it is not a disability pension.",
+       "why_no": "The gate is computed and never asked. Line 4a, line 5a, the disability-pension helper, Schedule 1 line 7 and Schedule 1 line 9 are all zero, so the condition is false even though a Form 1099-R shows New York withholding.",
+       "line": "ny_it201.gate.other_withholding",
+       "irs_text": "ny_it201i p. 21: \"If you had New York State, New York City, or Yonkers tax withheld from annuities, pensions, retirement pay, or IRA payments, you must complete Form IT-1099-R\"",
+       "severity": "high",
+       "fix": "Add to the gate: any Form 1099-R received by you or your spouse, whatever line its amount lands on. Better, gate on a fact the filer can check: 'Did you or your spouse receive any Form 1099-R, 1099-G or W-2G?'"
+      },
+      {
+       "kind": "FALSE_NO",
+       "pattern": "2",
+       "who": "A filer who received unemployment compensation with New York tax withheld and repaid it in the same year. Netting the repayment brings Schedule 1 line 7 to zero, and they have no other Schedule 1 income.",
+       "why_no": "The computed condition tests whether line 7 is greater than zero, not whether any benefits were received. A net of zero makes the gate false, but the Form 1099-G still shows the New York tax withheld.",
+       "line": "ny_it201.gate.other_withholding",
+       "irs_text": "ny_it201i p. 21: \"Enter on the appropriate line your total New York State, New York City, and Yonkers tax withheld from any of the following: ... Form 1099-G, Certain Government Payments\"",
+       "severity": "high",
+       "fix": "Gate on receipt of a Form 1099-G with an entry in the state tax withheld box, not on the net amount on line 7."
+      },
+      {
+       "kind": "FALSE_NO",
+       "pattern": "other",
+       "who": "A filer with gambling winnings on a Form W-2G with New York tax withheld, whose Schedule 1 line 9 total is exactly zero because a net operating loss deduction on line 8a offsets the winnings and other income.",
+       "why_no": "The gate tests whether line 9 (the net total of other income) is nonzero. Offsetting entries make the total zero, so the gate is false even though there are winnings with withholding.",
+       "line": "ny_it201.gate.other_withholding",
+       "irs_text": "ny_it201i p. 21: \"Enter on the appropriate line your total New York State, New York City, and Yonkers tax withheld from any of the following:\"",
+       "severity": "low",
+       "fix": "Test Schedule 1 line 8b (gambling) and each positive line 8 entry separately, or gate on receipt of a Form W-2G."
+      },
+      {
+       "kind": "UNCLEAR",
+       "pattern": "4",
+       "who": "A self-employed filer or landlord whose Form 1099-NEC, 1099-MISC, 1099-INT or 1099-DIV shows New York State tax withheld in its state boxes. They have no IRA, pension, unemployment or Schedule 1 'other income'.",
+       "why_no": "The gate covers only IRA, pension, disability, unemployment and Schedule 1 line 9 income. Schedule C, Schedule E and interest or dividend income never open the question, and the help names only Forms 1099-R, 1099-G and W-2G.",
+       "line": "ny_it201.gate.other_withholding",
+       "irs_text": "ny_it201i p. 21: \"Enter on the appropriate line your total New York State, New York City, and Yonkers tax withheld from any of the following:\" (the list continues past this page)",
+       "severity": "medium",
+       "fix": "Ask every filer, without a gate: 'Does any Form 1099 or W-2G you or your spouse received show New York State, New York City or Yonkers tax withheld?' Then accept every source the full instruction list names."
+      },
+      {
+       "kind": "UNCLEAR",
+       "pattern": "8",
+       "who": "A New York City or Yonkers resident whose Form 1099-R shows local tax withheld in the local boxes, with no State amount, or who thinks of City tax as separate from 'New York income tax'.",
+       "why_no": "The question asks about 'New York income tax', which the filer may read as State tax only. The help also says 'This tool counts New York withholding from Forms W-2 only', which reads as if other withholding is not wanted.",
+       "line": "ny_it201.gate.other_withholding",
+       "irs_text": "ny_it201i p. 21: \"your total New York State, New York City, and Yonkers tax withheld\"",
+       "severity": "medium",
+       "fix": "Reword: 'Was any New York State, New York City or Yonkers tax withheld from ...?' Change the help to explain that the W-2 entries cover only W-2 withholding, so withholding on these other forms must be reported here."
+      }
+     ],
+     "prompt_sha": "8459381d622e1833bdd9d97d46196298c849d5d8d39b696db08cab1f6726b6a6",
+     "system_sha": "74aee435336ffe7a70e8907fcb73429f4ad2f935bac85df64379c2a059535dbb",
+     "model": "claude-opus-5-5",
+     "cost": 0.096032,
+     "date": "2026-11-30",
+     "response": "reviews/raw/transcription/ny/false_no/gate_ny_it201.has_other_payments.a0f73dcd6fc1.1.response.txt"
+    }
+   ],
+   "condition": "ny_it201.has_other_payments",
+   "lines": [
+    "ny_it201.gate.other_withholding"
+   ],
+   "inputs": [
+    "ny_it201.ask.other_withholding"
+   ],
+   "used": [
+    {
+     "doc": "ny_it201i",
+     "revision": "Form IT-201-I (2025), Instructions for Form IT-201 (including instructions for Forms IT-195 and IT-201-ATT), 41 pages; final 2025 edition; PDF modified 2025-11-20",
+     "text_sha256": "05f677379d60faca0da08ac2dc171a937cf56878f73956511975c1dcc48aeff9",
+     "pages": [
+      21
+     ],
+     "how": "cited pages",
+     "locators": [
+      "p. 21, Lines 72, 73, and 74, \"Enter on the appropriate line your total New York State, New York City, and Yonkers tax withheld from any of the following:\"",
+      "p. 21, Lines 72, 73, and 74, \"Form IT-1099-R, Summary of Federal Form 1099-R Statements\""
+     ],
+     "cols_pages": [
+      21
+     ],
+     "cols_sha256": "460f67bd9e14ac9d7ed2e001426510569307546a5c2cf0a97784808e2678eeaf"
+    }
+   ]
+  },
   "gate:ny_it201.has_overpayment": {
    "subject_sha": "60f537e1bebe379d0725717aef2b1480f7118067aca23c19f35c3379e835f851",
    "samples": [
@@ -1395,6 +1588,120 @@
       23
      ],
      "cols_sha256": "460f67bd9e14ac9d7ed2e001426510569307546a5c2cf0a97784808e2678eeaf"
+    }
+   ]
+  },
+  "gate:ny_it201.has_pay_no_w2": {
+   "subject_sha": "270ffacab7bf975d9ecd0711c78b60455d38bb761f70f84655ec77e4fe4d0094",
+   "samples": [
+    {
+     "verdict": "FALSE_NO",
+     "findings": [
+      {
+       "kind": "FALSE_NO",
+       "pattern": "5",
+       "who": "A New York resident employed by a foreign company, for example a London or Toronto firm, who works abroad for part of 2025 and is paid wages with no Form W-2. The wages go on federal Form 1040 line 1a or 1h, and the filer has no household-worker wages and no Schedule C.",
+       "why_no": "The tool computes the gate from federal line 1b and Schedule 1 line 3 only. Foreign-employer wages are on neither line, so the gate is false and the question is never asked, whatever the filer would have answered.",
+       "line": "ny_it201.gate.foreign_no_w2",
+       "irs_text": "ny_it2 p. 2: \"If you received foreign earned income but did not receive a federal Form W-2 you must also complete Form IT-2. Foreign earned income includes, but is not limited to salaries, wages, commissions, bonuses ...\"",
+       "severity": "high",
+       "fix": "Do not gate on line 1b or Schedule 1 line 3. Ask every filer: 'Were you (or your spouse) paid for any work done outside the United States, including in Puerto Rico or a U.S. territory, for which you got no Form W-2? Count wages from a foreign employer, fees, commissions, bonuses, housing or other allowances, and noncash pay.' At the least, open the gate when wages on line 1a exceed the Form W-2 total, when line 1h is above $0, or when Form 2555 is filed (Schedule 1 line 8d)."
+      },
+      {
+       "kind": "FALSE_NO",
+       "pattern": "5",
+       "who": "An employee of an international organization, such as the United Nations or the World Bank, who works at an overseas post. These employers issue no Form W-2, and the filer has no Schedule C or household wages.",
+       "why_no": "The pay is reported as wages and self-employment tax, not on line 1b or Schedule 1 line 3, so the computed gate is false and the question is never asked.",
+       "line": "ny_it201.gate.foreign_no_w2",
+       "irs_text": "ny_it2 p. 2: \"Foreign earned income includes, but is not limited to salaries, wages, commissions ... and allowances or reimbursements.\"",
+       "severity": "high",
+       "fix": "Ask the foreign-pay question of every filer, or also open the gate when line 1a is above the Form W-2 total or Schedule SE is filed without a Schedule C."
+      },
+      {
+       "kind": "FALSE_NO",
+       "pattern": "5",
+       "who": "A partner who earns professional fees or guaranteed payments for work abroad, reported through a Schedule K-1 on Schedule E, or a farmer or consultant whose work-abroad income is on Schedule F. The filer has no Schedule C and no household wages.",
+       "why_no": "Pay for work reported on Schedule E or Schedule F does not reach Schedule 1 line 3 or line 1b, so the gate is false.",
+       "line": "ny_it201.gate.foreign_no_w2",
+       "irs_text": "ny_it2 p. 2: \"Foreign earned income includes, but is not limited to ... professional fees ...\"",
+       "severity": "high",
+       "fix": "Ask every filer about pay for work done outside the United States with no Form W-2. Otherwise, include Schedule 1 line 5 guaranteed payments, Schedule 1 line 6, and Form 2555 in the gate."
+      },
+      {
+       "kind": "FALSE_NO",
+       "pattern": "other",
+       "who": "A sole proprietor whose foreign consulting fees are exactly offset by expenses, so Schedule C nets to $0, and who has no household wages.",
+       "why_no": "The gate tests Schedule 1 line 3 ≠ $0. Gross foreign fees with a net of zero leave the gate false, so the question is not asked.",
+       "line": "ny_it201.gate.foreign_no_w2",
+       "irs_text": "ny_it2 p. 2: \"If you received foreign earned income but did not receive a federal Form W-2 you must also complete Form IT-2.\"",
+       "severity": "low",
+       "fix": "Open the gate whenever a Schedule C is filed (gross receipts above $0), not only when the net is non-zero, or ask every filer."
+      },
+      {
+       "kind": "UNCLEAR",
+       "pattern": "6",
+       "who": "A filer with a small domestic Schedule C, so the gate is true, who was also paid wages abroad by a foreign employer with no Form W-2.",
+       "why_no": "The question's example 'such as fees in your business or pay as a household worker' matches the gate's own two categories. The filer may read those as the only kinds that count and answer no about the foreign-employer wages.",
+       "line": "ny_it201.gate.foreign_no_w2",
+       "irs_text": "ny_it2 p. 2: \"Foreign earned income includes, but is not limited to salaries, wages, commissions, bonuses, professional fees ...\"",
+       "severity": "medium",
+       "fix": "Reword: 'such as wages from a foreign employer, fees in your business, commissions, bonuses, or allowances. Count any pay for work outside the United States that came without a Form W-2.'"
+      },
+      {
+       "kind": "UNCLEAR",
+       "pattern": "8",
+       "who": "A filer posted abroad who receives employer-provided housing, a cost-of-living or housing allowance, or reimbursements, with no Form W-2 for them.",
+       "why_no": "The word 'paid' reads as cash pay, so a filer does not count noncash benefits or allowances as being paid for work.",
+       "line": "ny_it201.gate.foreign_no_w2",
+       "irs_text": "ny_it2 p. 2: \"... certain noncash income, and allowances or reimbursements.\"",
+       "severity": "medium",
+       "fix": "Add to the help text: 'Count noncash pay (such as housing provided), allowances and reimbursements for work outside the United States.'"
+      },
+      {
+       "kind": "UNCLEAR",
+       "pattern": "1",
+       "who": "A filer who did work abroad in late 2024 but was paid for it in 2025, or who was paid in 2025 for work to be done later, with no Form W-2.",
+       "why_no": "'Were you paid for work done outside the United States' can be read as asking about work done in 2025 only, or as excluding pay received in another year from the work. The rule turns on whether foreign earned income was received.",
+       "line": "ny_it201.gate.foreign_no_w2",
+       "irs_text": "ny_it2 p. 2: \"If you received foreign earned income but did not receive a federal Form W-2 ...\"",
+       "severity": "low",
+       "fix": "Say: 'Did you receive in 2025 any pay for work done outside the United States, whenever the work was done, with no Form W-2?'"
+      }
+     ],
+     "prompt_sha": "704ac80ca335740d3d7e846c5eda57e64dc5c6d2793509526d52f7f3f409aa05",
+     "system_sha": "74aee435336ffe7a70e8907fcb73429f4ad2f935bac85df64379c2a059535dbb",
+     "model": "claude-opus-5-5",
+     "cost": 0.10446,
+     "date": "2026-11-30",
+     "response": "reviews/raw/transcription/ny/false_no/gate_ny_it201.has_pay_no_w2.270ffacab7bf.1.response.txt"
+    }
+   ],
+   "condition": "ny_it201.has_pay_no_w2",
+   "lines": [
+    "ny_it201.gate.foreign_no_w2"
+   ],
+   "inputs": [
+    "ny_it201.ask.foreign_no_w2"
+   ],
+   "used": [
+    {
+     "doc": "ny_it2",
+     "revision": "Form IT-2 (2025), Summary of W-2 Statements; final 2025 edition (footer 'IT-2 (2025) (back)'); PDF modified 2025-09-26",
+     "text_sha256": "4884d0d4403f8d1f3bd71a6834951e51fca1ca288ff3ecbab3c6866a286c10b8",
+     "pages": [
+      1,
+      2
+     ],
+     "how": "whole document",
+     "locators": [
+      "p. 2, General instructions, \"Foreign earned income includes, but is not limited to salaries, wages, commissions, bonuses, professional fees, certain noncash income, and allowances or reimbursements.\"",
+      "p. 2, General instructions, \"If you received foreign earned income but did not receive a federal Form W-2 you must also complete Form IT-2. Foreign earned income includes, but is not limited to salaries, wages, commissions, bonuses, professional fees, certain noncash income, and allowances or reimbursements.\"",
+      "p. 2, General instructions, \"If you received foreign earned income but did not receive a federal Form W-2 you must also complete Form IT-2.\""
+     ],
+     "cols_pages": [
+      2
+     ],
+     "cols_sha256": "a6e61a9d7a0cd5464a36232dae9d0f4d5ca5380323f1117a2077f7e621049739"
     }
    ]
   },
@@ -2166,6 +2473,80 @@
      ],
      "cols_pages": [],
      "cols_sha256": "6cac12fb00550d49e37f4cad6e4dbbd91d39ed9d6d1c372116571ca85101af8f"
+    }
+   ]
+  },
+  "gate:ny_it201.tax_due_positive": {
+   "subject_sha": "a9a7a847129d2e847237158fb7805f38d35e3a7b580933cdb88bf5591d682128",
+   "samples": [
+    {
+     "verdict": "FALSE_NO",
+     "findings": [
+      {
+       "kind": "FALSE_NO",
+       "pattern": "1",
+       "who": "A filer or couple missed April 15, 2026 and paid the whole 2025 balance after that date, by an online payment or a late extension payment, before filing the return in, say, July. Because that payment is credited among the payments, the tax part of line 80 is zero.",
+       "why_no": "The question is never asked. The gate is computed as 'column (80) > $0', and the balance due computed before penalties is zero because the late payment covered all the tax. If the question were shown, 'Will you pay the New York tax you owe after April 15' reads as a future act, and they owe no more tax. Yet the late payment penalty and the interest on the period from April 15 to the payment date are still owed, and so is a late filing penalty if the return is late.",
+       "line": "ny_it201.gate.late (line 82, and with it line 80)",
+       "irs_text": "ny_it201i p. 24, Line 82: 'If you owe a late filing penalty, late payment penalty, or interest: ... 2. Enter the penalty and interest amount on line 82. 3. Include that amount in the total on line 80.'; p. 23, Line 80: 'Enter on line 80 the amount of tax you owe plus any estimated tax penalty ... and any other penalties and interest you owe'",
+       "severity": "high",
+       "fix": "Do not gate on line 80, which includes line 82 and is therefore circular. Ask every filer: 'Did you or your spouse pay any 2025 New York tax after April 15, 2026 (including an extension or online payment), or will you, or are you filing after the due date?' A yes is out of scope."
+      },
+      {
+       "kind": "FALSE_NO",
+       "pattern": "other",
+       "who": "Any filer whose line 80 would be positive only because of the line 82 penalty and interest.",
+       "why_no": "The gate is circular. Line 80 is defined to include line 82, but line 82 is set to zero whenever line 80 (computed without it) is not positive. So the amount that would make the condition true can never be entered.",
+       "line": "ny_it201.gate.late",
+       "irs_text": "ny_it201i p. 24, Line 82: 'Include that amount in the total on line 80.'",
+       "severity": "high",
+       "fix": "Base the gate on facts (dates of filing and payment) rather than on line 80. At most, base it on the tax due before penalties, plus any payment made after April 15."
+      },
+      {
+       "kind": "UNCLEAR",
+       "pattern": "6",
+       "who": "A filer with a valid extension who files in June and pays the remaining balance with the return.",
+       "why_no": "They read 'file this return after its due date' as not applying, because of the extension. They may also overlook 'pay ... after April 15', since they believe the extension moved their deadline. But interest and the late payment penalty run from April 15 regardless of the extension.",
+       "line": "ny_it201.gate.late",
+       "irs_text": "ny_it201i p. 23, Line 80: 'To avoid other penalties and interest, pay any tax you owe by April 15, 2026.'",
+       "severity": "medium",
+       "fix": "Add to the help: 'An extension of time to file does not extend the time to pay; any tax paid after April 15, 2026 owes interest and may owe a late payment penalty.'"
+      }
+     ],
+     "prompt_sha": "b0ba5987633f3a3d6b002679df1f6e7e39d568d49064cae2844a6e05d231738a",
+     "system_sha": "74aee435336ffe7a70e8907fcb73429f4ad2f935bac85df64379c2a059535dbb",
+     "model": "claude-opus-5-5",
+     "cost": 0.07119600000000001,
+     "date": "2026-11-30",
+     "response": "reviews/raw/transcription/ny/false_no/gate_ny_it201.tax_due_positive.a9a7a847129d.1.response.txt"
+    }
+   ],
+   "condition": "ny_it201.tax_due_positive",
+   "lines": [
+    "ny_it201.gate.late"
+   ],
+   "inputs": [
+    "ny_it201.ask.late_penalty"
+   ],
+   "used": [
+    {
+     "doc": "ny_it201i",
+     "revision": "Form IT-201-I (2025), Instructions for Form IT-201 (including instructions for Forms IT-195 and IT-201-ATT), 41 pages; final 2025 edition; PDF modified 2025-11-20",
+     "text_sha256": "05f677379d60faca0da08ac2dc171a937cf56878f73956511975c1dcc48aeff9",
+     "pages": [
+      23,
+      24
+     ],
+     "how": "cited pages",
+     "locators": [
+      "p. 23, Line 81: Penalty for underpaying your tax (estimated tax penalty), \"You may owe an estimated tax penalty if you did not have enough tax withheld from your wages or did not make enough estimated tax payments on other income you earned during the year.\"",
+      "p. 24, Line 82, \"If you owe a late filing penalty, late payment penalty, or interest:\""
+     ],
+     "cols_pages": [
+      23,
+      24
+     ],
+     "cols_sha256": "460f67bd9e14ac9d7ed2e001426510569307546a5c2cf0a97784808e2678eeaf"
     }
    ]
   }

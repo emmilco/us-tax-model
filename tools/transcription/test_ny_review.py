@@ -121,7 +121,7 @@ class NewYorkMode(unittest.TestCase):
         self.assertIn("s1", got["ny_it201"]["federal"])
         # Federal helper lines the encoding reads, which no source text can name: review evidence.
         self.assertEqual(got["ny_it201"]["missing"], ["dependent:dependent.claimed", "dependent:dependent.one", "dependent:dependent.under_ctc_age",
-                                                  "eic:eic.limit", "f1040:f1040.line4a", "f1040:f1040.line5a", "f1040:f1040.tax_exempt_any",
+                                                  "eic:eic.limit", "f1040:f1040.line1b", "f1040:f1040.line4a", "f1040:f1040.line5a", "f1040:f1040.tax_exempt_any",
                                                   "f2441:f2441.benefits", "f2441:f2441.care", "f8863:f8863.paid",
                                                   "household:household.married", "person:person.birth_year", "person:person.bonus_all",
                                                   "person:person.dis_wages", "person:person.ira_taxable", "person:person.one",
@@ -176,7 +176,9 @@ class NewYorkMode(unittest.TestCase):
         # computed amount makes it matter), and a gated screen is still a screen.
         self.assertEqual(got["screens"], ["ny_it201.ask.414h", "ny_it201.ask.529_nonqualified", "ny_it201.ask.529_owner",
                                           "ny_it201.ask.abode_part_year", "ny_it201.ask.city_credits",
-                                          "ny_it201.ask.dependent_care", "ny_it201.ask.mctmt",
+                                          "ny_it201.ask.college_tuition", "ny_it201.ask.dependent_care",
+                                          "ny_it201.ask.foreign_no_w2", "ny_it201.ask.late_penalty", "ny_it201.ask.mctmt",
+                                          "ny_it201.ask.other_withholding",
                                           "ny_it201.ask.out_of_state_bond_interest", "ny_it201.ask.real_property_credit",
                                           "ny_it201.ask.refund_529", "ny_it201.ask.special_accrual",
                                           "ny_it201.ask.us_obligation_interest"])

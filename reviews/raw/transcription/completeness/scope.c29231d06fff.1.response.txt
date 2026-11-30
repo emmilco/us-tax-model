@@ -1,0 +1,82 @@
+```yaml
+claims:
+  - item: "scope.tips_unreported"
+    sentences:
+      - quote: "This should include any tip income you didn’t report to your employer and any allocated tips shown in box 8 on your Form(s) W-2 unless you can prove that your unreported tips are less than the amount in box 8."
+        page: "i1040gi p. 24"
+    why_uncovered: "The tips question covers tips not reported to an employer and noncash tips. It is reached only after a Yes to pay 'not on a W-2'. Allocated tips appear on the W-2 itself, in box 8 rather than box 1, so a filer with box 8 allocated tips would likely answer No and never be screened. No question asks about W-2 box 8."
+    effect: "amount"
+  - item: "scope.w2_marks"
+    sentences:
+      - quote: "If you earned wages while you were an inmate in a penal institution, report these amounts on Schedule 1, line 8u. Do not report these wages on line 1a."
+        page: "i1040gi p. 23"
+      - quote: "If you received a pension or annuity from a nonqualified deferred compensation plan or a nongovernmental section 457 plan and it was reported in box 1 of Form W-2, do not include this amount on Form 1040, line 1a."
+        page: "i1040gi p. 24"
+    why_uncovered: "The W-2 screening asks only about the statutory employee box and code H. Nothing asks whether W-2 box 1 includes wages earned while incarcerated or a nonqualified deferred compensation or nongovernmental 457 pension. These amounts must be moved off line 1a to Schedule 1, lines 8u and 8t, and they change earned income."
+    effect: "amount"
+  - item: "scope.other_income"
+    sentences:
+      - quote: "If you worked abroad, you may be able to exclude part or all of your foreign earned income."
+        page: "i1040gi p. 23"
+      - quote: "If you were a beneficiary of a foreign retirement plan, you may have to report the undistributed income earned in your plan."
+        page: "i1040gi p. 23"
+      - quote: "If you claimed the foreign earned income exclusion, housing exclusion, or housing deduction on Form 2555, you must figure your tax using the Foreign Earned Income Tax Worksheet."
+        page: "i1040gi p. 36"
+      - quote: "If you file Form 2555, you cannot claim the additional child tax credit."
+        page: "i1040s8812 p. 3"
+      - quote: "Disability pensions shown on Form 1099-R if you haven’t reached the minimum retirement age set by your employer."
+        page: "i1040gi p. 25"
+    why_uncovered: "No screening question asks about foreign earned income or the housing exclusion or deduction (Form 2555, Schedule 1 line 8d, line 24j), or about undistributed income in a foreign retirement plan. No refusal covers Form 2555, which changes the tax computation and bars the ACTC. Nothing asks about pre-retirement-age disability pensions, which must be reported on line 1h as earned income rather than on lines 5a/5b."
+    effect: "amount"
+  - item: "scope.schedule1"
+    sentences:
+      - quote: "Enter gambling winnings not attributable to a trade or business."
+        page: "i1040gi p. 91"
+      - quote: "Enter any canceled debt."
+        page: "i1040gi p. 91"
+      - quote: "Enter any jury duty pay and see the instructions for line 24a."
+        page: "i1040gi p. 91"
+      - quote: "Enter prizes and awards but see the instructions for line 8m, Olympic and Paralympic medals and USOC prize money, later."
+        page: "i1040gi p. 91"
+      - quote: "If your adjusted gross income is not more than $1,000,000 ($500,000 if married filing separately), these amounts are nontaxable and you should include the amount in box 3 of Form 1099-MISC on line 8m, then subtract it by including it on line 24c."
+        page: "i1040gi p. 91"
+      - quote: "If, in 2025, you received ordinary income in connection with digital assets that isn’t reported elsewhere on your return (for example, digital assets, such as income from forks, staking, or mining, which aren’t wages reported on line 1a or capital gain or loss reported on Form 8949 and Schedule D), report this income on line 8v."
+        page: "i1040gi p. 92"
+      - quote: "Jury duty pay. Enter your jury duty pay if you gave the pay to your employer because your employer paid your salary while you served on the jury."
+        page: "i1040gi p. 99"
+      - quote: "You must include on your return income from an activity, even if you don’t expect to make a profit from that activity."
+        page: "p525 p. 31"
+      - quote: "Unemployment benefit payments from a private (nonunion) fund to which you voluntarily contribute are taxable only if the amounts you receive are more than your total payments into the fund."
+        page: "p525 p. 29"
+    why_uncovered: "The Schedule 1 screen is true only when one of its listed questions is answered Yes. None of those questions asks about the following Schedule 1 items, so a filer with any of them passes the screen:
+      - gambling winnings (line 8b)
+      - canceled debt (line 8c)
+      - jury duty pay (line 8h) or jury pay remitted to an employer (line 24a)
+      - prizes and Olympic or Paralympic medals (lines 8i, 8m and 24c)
+      - digital asset ordinary income (line 8v)
+      - hobby income (line 8j)
+      - private unemployment fund benefits (line 8z)"
+    effect: "amount"
+  - item: "scope.disaster_distribution"
+    sentences:
+      - quote: "A qualified disaster distribution was made to you from an eligible retirement plan."
+        page: "i8915f p. 2"
+      - quote: "You received a qualified distribution."
+        page: "i8915f p. 2"
+    why_uncovered: "The question asks only about disaster distributions taken in 2023 or 2024. Form 8915-F must also be filed for a qualified 2025 disaster distribution made in 2025, and for a qualified home-purchase distribution received this year. Nothing asks about or refuses either case."
+    effect: "amount"
+  - item: "scope.archer_msa"
+    sentences:
+      - quote: "You (or your spouse, if filing jointly) were a policyholder who received payments under an LTC insurance contract or received any accelerated death benefits from a life insurance policy on a per diem or other periodic basis in 2025."
+        page: "i8853 p. 1"
+      - quote: "To claim an exclusion for accelerated death benefits made on a per diem or other periodic basis, you must file Form 8853 with your return."
+        page: "p525 p. 24"
+    why_uncovered: "The Form 8853 screening question covers only Archer MSA and Medicare Advantage MSA contributions, distributions and inheritance. It does not cover per diem long-term care insurance payments or periodic accelerated death benefits, which also require Form 8853. Their taxable part flows to Schedule 1, line 8e."
+    effect: "amount"
+  - item: "scope.household_pay"
+    sentences:
+      - quote: "You must generally add your federal employment taxes to the income tax that you will report on your 2025 federal income tax return."
+        page: "p926 p. 3"
+    why_uncovered: "The household questions screen only for the filer being paid as a household employee. Nothing asks whether the filer employed a household employee and owes household employment taxes (Schedule H, Schedule 2). No refusal covers that case."
+    effect: "amount"
+```
