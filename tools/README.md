@@ -503,9 +503,15 @@ enforces these rules (self-tests: `tools/transcription/test_rerun_all.py`):
   partial-input cases), when `--whole` is given, or for a forced rerun of a current log
   without `--lines`. Class M has no line scope. `--lines L` names the lines explicitly.
 - **Cost estimate.** Each job is first run with its tool's `--dry-run`, which builds the
-  request it would send; its prompt size is priced at the average cost per prompt character
-  of the last `PRICE_SAMPLE` (30) successful priced calls of the same tool and model family in
-  the ledger. The estimate is printed per job and in total before anything is called. A
+  requests it would send and prints a prompt line for each call (class M: one per case). Each
+  call is priced at a fixed cost per call plus a cost per prompt character, fitted (least
+  squares) to the last `PRICE_SAMPLE` (30) successful priced calls of the same tool and model
+  family in the ledger, so a class M job of six cases carries six fixed parts. The fit is then
+  checked against the ledger's latest run of that tool and family (its most recent calls no
+  more than `RUN_GAP_S`, 30 minutes, apart; at least $0.05, with ten calls before it): where
+  that run cost more than a fit over the calls before it predicted, the price is raised by
+  that factor, and the report names it; a run that cost less never lowers it (`spend.py`).
+  The estimate is printed per job, with its calls, and in total before anything is called. A
   saved response that `--resume` would reuse is still counted. `--dry-run` prints the plan
   and estimate and stops.
 - **Owner gate.** A run whose estimate exceeds `COST_GATE_USD` ($3.00), or which includes
@@ -556,7 +562,9 @@ name a directory holding the tree before the rename. Without `--write` it only r
 - **What it writes.** Index lines get the current subject and a `carried` marker (`by: rename`, the map
   entries the subject names, `from`, the subject it was proven against); a line whose log key is a
   renamed id is shown from its record's old section under the new key (`section`), and its rulings
-  sidecar is re-keyed; class M (and a log without line subjects) gets `subject_carried`; sampled
+  sidecar is re-keyed; class M (and a log without line subjects) gets `subject_carried`. Every family's
+  log is carried the same way (each family `families.json` lists for the kind, qualified or advisory, each
+  proven against its own recorded subject; a non-default family's units are reported as `<form>.<family>`); sampled
   records, their per-sample rulings and baseline entries are re-keyed to the new id with the current
   `subject_sha` and a `carried` marker; a completeness ruling's `line` and `gate` are renamed; a
   `consumers.json` ruling or baseline entry of a renamed input is re-keyed when the input's question is

@@ -115,6 +115,7 @@ Every process rule is either enforced by a tool or marked advisory. No new prose
 | A review runs after all of its form's fixes in the round; a round with only lows starts no further round | none | advisory (once per subject is enforced) |
 | A defect the change being prepared introduces is fixed before that change is committed | none | advisory |
 | `--prefer-worktree` only after checking which copy the logs were written from | none | advisory (the flag is required) |
+| The interview norms with a countable form (`docs/2026-11-13_interview_construction_protocol.md`): N10's lengths (under 25 words in a parent, under 40 in a child, help about 40), N1 (one subject), N4 (no guard question after the typical No), N6 (no "other than the following", no thing named by a form or line number alone); and the persona walk's steps and words not regressing | none; measured on demand by `interview-words --write` (`reports/<year>/interview_words.md`) and `draft-walk --summary` (steps and words per persona), neither a check-all step | advisory (N10 states an aim, not a limit, and no baseline or threshold for a regression is set); the tick-box limits (a label of at most 12 words, a heading of at most 25) are enforced by `tick-groups` |
 
 ## 6. Conventions (from the phase 0 inventory)
 

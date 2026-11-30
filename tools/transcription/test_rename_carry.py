@@ -5,7 +5,8 @@ The tree holds two forms: `t` (an input t.a_2025; line 1 reads it; line 2, t.c_2
 h.m_2025 of the other form) and `h` (helpers only: an input h.k_2025 and a computed helper h.m_2025 that t reads,
 so its transcription log key and its render log keys are ids). Each has transcription and render reviews, `t` a
 class M review, and both inputs a question review, recorded through review_store with the subjects the review
-tools compute; the render review of `h` holds a ruled disagreement on a line whose key is renamed.
+tools compute; the render review of `h` holds a ruled disagreement on a line whose key is renamed. `h` also has a
+second family's (deepseek) transcription and render logs and sidecar, which are carried like the default family's.
 
 The ids are then renamed (t.a_2025, t.c_2025, h.k_2025, h.m_2025) and line 2's label is changed too. Planted:
 - a rename with an unchanged subject (h, and the question of each input): carried, keys and rulings re-keyed;
@@ -139,7 +140,10 @@ def step_setup():
                 else:
                     secs.append(f"{key} — label\n" + agree[kind])
             rulings.write_log(kind, fid, _log(kind, fid, secs, raw[kind]))
+            if fid == "h":
+                rulings.write_log(kind, fid, _log(kind, fid, secs, raw[kind]), "deepseek")
     rule.apply("h", {"k_2025": "Ruling: scope; the amount is asked as the instructions ask it"}, "render")
+    rule.apply("h", {"k_2025": "Ruling: scope; the amount is asked as the instructions ask it"}, "render", "deepseek")
     pid = "b" * 64
     cm = [f"case classm.t.1 — prompt sha256 {pid}; branches: none\n",
           "classm.t.1 — 1 — Line one\nStatus: **AGREE**\n\nValue: $1.00\n\n",
@@ -174,6 +178,9 @@ def state():
             s = review_store.state(kind, fid, families.DEFAULT, Y)
             if s is not review_store.NO_INDEX:
                 out[f"{kind} {fid}"] = s
+            s = review_store.state(kind, fid, "deepseek", Y)
+            if s is not review_store.NO_INDEX:
+                out[f"{kind} {fid}.deepseek"] = s
     err = io.StringIO()
     with contextlib.redirect_stderr(err), contextlib.redirect_stdout(io.StringIO()):
         out["store check"] = review_store.check()
@@ -191,6 +198,8 @@ def state():
     out["consumers"] = sorted(consumers["rulings"]) + sorted(consumers["baseline"])
     out["render h keys"] = [l["key"] for l in review_store.load_index("render", "h")["lines"]]
     out["render h sidecar"] = sorted(k[0] for k in rulings.load("render", "h"))
+    out["render h.deepseek keys"] = [l["key"] for l in review_store.load_index("render", "h", "deepseek")["lines"]]
+    out["render h.deepseek sidecar"] = sorted(k[0] for k in rulings.load("render", "h", "deepseek"))
     out["view keys"] = [s[0] for s in review_store.parse("render", review_store.view("render", "h"))["sections"]]
     return out
 
@@ -286,13 +295,14 @@ def main():
         root, before = os.path.join(work, "tree"), os.path.join(work, "before")
         build(root)
         before_state = inside(root, "setup")
-        for k in ("transcription t", "transcription h", "render t", "render h", "classm t"):
-            expect(before_state.get(k) is None, f"before the rename, {k} is current: {before_state.get(k)}")
+        for k in ("transcription t", "transcription h", "render t", "render h", "classm t", "transcription h.deepseek",
+                  "render h.deepseek"):
+            expect(k in before_state and before_state[k] is None, f"before the rename, {k} is current: {before_state.get(k)}")
         expect(all(before_state["questions"].values()), "before the rename, every question review is current")
         subprocess.run(["cp", "-c", "-R", root, before], check=True)
         write_tree(root, forms(renamed=True))
         renamed = inside(root, "state")
-        expect(renamed["transcription t"] and renamed["render h"] and renamed["classm t"],
+        expect(renamed["transcription t"] and renamed["render h"] and renamed["classm t"] and renamed["render h.deepseek"],
                "after the rename and before the carry, the reviews are stale")
         # a stale map: refused whole, nothing written
         stale_map = os.path.join(work, "stale.json")
@@ -332,8 +342,9 @@ def main():
         expect(("render", "t 2") in refused and "the log was not current" in refused[("render", "t 2")],
                f"a rename with a changed label is not carried: {refused}")
         after = inside(root, "state")
-        for k in ("transcription t", "transcription h", "render h", "classm t"):
-            expect(after.get(k) is None, f"after the carry, {k} is current: {after.get(k)}")
+        for k in ("transcription t", "transcription h", "render h", "classm t", "transcription h.deepseek",
+                  "render h.deepseek"):
+            expect(k in after and after[k] is None, f"after the carry, {k} is current: {after.get(k)}")
         expect(after["render t"] and "lines changed or not yet reviewed: 2" in after["render t"],
                f"the line whose proof failed is still stale: {after['render t']}")
         expect(after["store check"] == 0, f"review_store.check accepts the carried indexes: {after['store problems']}")
@@ -341,6 +352,9 @@ def main():
         expect(after["render h keys"] == ["k_now", "m_now"] and after["view keys"] == ["k_now", "m_now"],
                f"renamed log keys: {after['render h keys']}, view {after['view keys']}")
         expect(after["render h sidecar"] == ["k_now"], f"the ruling on a renamed key is re-keyed: {after['render h sidecar']}")
+        expect(after["render h.deepseek keys"] == ["k_now", "m_now"] and after["render h.deepseek sidecar"] == ["k_now"],
+               f"a second qualified family's log and sidecar are carried: {after['render h.deepseek keys']}, "
+               f"{after['render h.deepseek sidecar']}")
         expect(after["questions"] == {"h.k_now": True, "t.a_now": True}, f"question records carried: {after['questions']}")
         expect(after["question rulings"] == ["unruled:t.a_now#1"] and after["question ruling current"] == ["unruled:t.a_now#1"],
                f"question ruling re-keyed with the current subject: {after['question rulings']}")
