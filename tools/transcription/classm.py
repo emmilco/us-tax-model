@@ -434,6 +434,7 @@ def write_outputs(form_doc, model, jobs, runs, meta_all):
     # Merge this document's cases into the family's fixture file. Runs side by side (rerun_all.py) share the
     # file, so the read, merge and write hold the jobs lock, and the write replaces the file in one step.
     import fcntl
+    os.makedirs(os.path.dirname(JOBS), exist_ok=True)
     with open(os.path.join(os.path.dirname(JOBS), "lock"), "w") as lock:
         fcntl.flock(lock, fcntl.LOCK_EX)
         _merge_fixture(fixture, fid, fixture_cases)
@@ -486,6 +487,7 @@ def main():
     # first: a run on jobs from older data would compare the model with old values. A lock keeps
     # runs side by side (rerun_all.py) from building at once.
     import fcntl
+    os.makedirs(os.path.dirname(JOBS), exist_ok=True)
     os.makedirs(os.path.dirname(JOBS), exist_ok=True)
     with open(os.path.join(os.path.dirname(JOBS), "lock"), "w") as lock:
         fcntl.flock(lock, fcntl.LOCK_EX)
